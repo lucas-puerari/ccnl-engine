@@ -1,5 +1,2138 @@
 {
   "schema_version": 1,
   "ccnl_id": "cooperative-consorzi-agricoli",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_carryover_30_months",
+      "institute": "annual_leave",
+      "variant": "carryover_30_months",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "All. 7"
+      },
+      "discriminant": "carryover_30_months",
+      "rule": "No All. 7 carryover_30_months value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode All. 7 carryover_30_months eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "annual_leave_impiegati_fixed_term_pro_rata",
+      "institute": "annual_leave",
+      "variant": "impiegati_fixed_term_pro_rata",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 29"
+      },
+      "discriminant": "impiegati_fixed_term_pro_rata",
+      "rule": "No Art. 29 impiegati_fixed_term_pro_rata value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 29 impiegati_fixed_term_pro_rata eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "annual_leave_otd_terzo_elemento_advance",
+      "institute": "annual_leave",
+      "variant": "otd_terzo_elemento_advance",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 60"
+      },
+      "discriminant": "otd_terzo_elemento_advance",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.fixed_term_pay",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add an exact-CCNL Art. 60 otd_terzo_elemento_advance test asserting the bundle value and payroll applicability."
+    },
+    {
+      "id": "annual_leave_oti_26_days_or_22_short_week",
+      "institute": "annual_leave",
+      "variant": "oti_26_days_or_22_short_week",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 29"
+      },
+      "discriminant": "oti_26_days_or_22_short_week",
+      "rule": "No Art. 29 oti_26_days_or_22_short_week value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 29 oti_26_days_or_22_short_week eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "annual_leave_solidarity_transfer_10_days",
+      "institute": "annual_leave",
+      "variant": "solidarity_transfer_10_days",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 29"
+      },
+      "discriminant": "solidarity_transfer_10_days",
+      "rule": "No Art. 29 solidarity_transfer_10_days value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 29 solidarity_transfer_10_days eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "apprenticeship_permanent_impiegati",
+      "institute": "apprenticeship",
+      "variant": "permanent_impiegati",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 24"
+      },
+      "discriminant": "permanent_impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/apprenticeship/test_coop_agricole_tracks.py::test_the_professional_progression_by_category[4-impiegato-levels0]"
+      ],
+      "remediation": "Recheck the cited bundle values and collected test against the signed text."
+    },
+    {
+      "id": "apprenticeship_permanent_operai_and_level_6",
+      "institute": "apprenticeship",
+      "variant": "permanent_operai_and_level_6",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 24"
+      },
+      "discriminant": "permanent_operai_and_level_6",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/apprenticeship/test_coop_agricole_tracks.py::test_the_professional_progression_by_category[6-operaio-levels5]"
+      ],
+      "remediation": "Check Art. 24 permanent_operai_and_level_6 against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
+    },
+    {
+      "id": "apprenticeship_seasonal_impiegati",
+      "institute": "apprenticeship",
+      "variant": "seasonal_impiegati",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 24"
+      },
+      "discriminant": "seasonal_impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/apprenticeship/test_coop_agricole_tracks.py::test_the_seasonal_cycles_pay_one_level_below_for_half[4-impiegato-levels3]"
+      ],
+      "remediation": "Check Art. 24 seasonal_impiegati against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
+    },
+    {
+      "id": "apprenticeship_seasonal_operai",
+      "institute": "apprenticeship",
+      "variant": "seasonal_operai",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 24"
+      },
+      "discriminant": "seasonal_operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/apprenticeship/test_coop_agricole_tracks.py::test_the_seasonal_cycles_pay_one_level_below_for_half[5-operaio-levels0]"
+      ],
+      "remediation": "Recheck the cited bundle values and collected test against the signed text."
+    },
+    {
+      "id": "base_salary_daily_26_hourly_169_operai",
+      "institute": "base_salary",
+      "variant": "daily_26_hourly_169_operai",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 60"
+      },
+      "discriminant": "daily_26_hourly_169_operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.hourly_divisor",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add an exact-CCNL Art. 60 daily_26_hourly_169_operai test asserting the bundle value and payroll applicability."
+    },
+    {
+      "id": "base_salary_eight_levels_2024_2025",
+      "institute": "base_salary",
+      "variant": "eight_levels_2024_2025",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "All. n. 1"
+      },
+      "discriminant": "eight_levels_2024_2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#levels",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_cooperative_agricole_minimi.py::test_each_tranche_of_the_table[1-amounts0]"
+      ],
+      "remediation": "Check All. n. 1 eight_levels_2024_2025 against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
+    },
+    {
+      "id": "base_salary_eight_levels_2026_2027",
+      "institute": "base_salary",
+      "variant": "eight_levels_2026_2027",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "All. n. 1"
+      },
+      "discriminant": "eight_levels_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#levels",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_cooperative_agricole_minimi.py::test_each_tranche_of_the_table[1-amounts0]"
+      ],
+      "remediation": "Recheck the cited bundle values and collected test against the signed text."
+    },
+    {
+      "id": "base_salary_florovivaisti_superminimo_levels_3_4_6",
+      "institute": "base_salary",
+      "variant": "florovivaisti_superminimo_levels_3_4_6",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 60"
+      },
+      "discriminant": "florovivaisti_superminimo_levels_3_4_6",
+      "rule": "No Art. 60 florovivaisti_superminimo_levels_3_4_6 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 60 florovivaisti_superminimo_levels_3_4_6 eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "base_salary_impiegati_daily_26_hourly_169",
+      "institute": "base_salary",
+      "variant": "impiegati_daily_26_hourly_169",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 48"
+      },
+      "discriminant": "impiegati_daily_26_hourly_169",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.hourly_divisor",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add an exact-CCNL Art. 48 impiegati_daily_26_hourly_169 test asserting the bundle value and payroll applicability."
+    },
+    {
+      "id": "base_salary_impiegati_salary_components",
+      "institute": "base_salary",
+      "variant": "impiegati_salary_components",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 48"
+      },
+      "discriminant": "impiegati_salary_components",
+      "rule": "No Art. 48 impiegati_salary_components value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 48 impiegati_salary_components eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "base_salary_otd_hours_vs_oti_monthly",
+      "institute": "base_salary",
+      "variant": "otd_hours_vs_oti_monthly",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 56"
+      },
+      "discriminant": "otd_hours_vs_oti_monthly",
+      "rule": "No Art. 56 otd_hours_vs_oti_monthly value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 56 otd_hours_vs_oti_monthly eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "base_salary_retroactive_2024_arrears_extra_months_tfr",
+      "institute": "base_salary",
+      "variant": "retroactive_2024_arrears_extra_months_tfr",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "All. n. 1"
+      },
+      "discriminant": "retroactive_2024_arrears_extra_months_tfr",
+      "rule": "No All. n. 1 retroactive_2024_arrears_extra_months_tfr value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode All. n. 1 retroactive_2024_arrears_extra_months_tfr eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "base_salary_second_level_terzo_elemento",
+      "institute": "base_salary",
+      "variant": "second_level_terzo_elemento",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 60"
+      },
+      "discriminant": "second_level_terzo_elemento",
+      "rule": "No Art. 60 second_level_terzo_elemento value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 60 second_level_terzo_elemento eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "base_salary_worker_member_employment",
+      "institute": "base_salary",
+      "variant": "worker_member_employment",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Preambolo"
+      },
+      "discriminant": "worker_member_employment",
+      "rule": "No Preambolo worker_member_employment value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Preambolo worker_member_employment eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "bilateral_funds_contractual_assistance_014_021",
+      "institute": "bilateral_funds",
+      "variant": "contractual_assistance_014_021",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 11"
+      },
+      "discriminant": "contractual_assistance_014_021",
+      "rule": "No Art. 11 contractual_assistance_014_021 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 11 contractual_assistance_014_021 eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "bilateral_funds_contractual_assistance_employee_014",
+      "institute": "bilateral_funds",
+      "variant": "contractual_assistance_employee_014",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "All. 5"
+      },
+      "discriminant": "contractual_assistance_employee_014",
+      "rule": "No All. 5 contractual_assistance_employee_014 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode All. 5 contractual_assistance_employee_014 eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "bilateral_funds_contractual_assistance_employer_021",
+      "institute": "bilateral_funds",
+      "variant": "contractual_assistance_employer_021",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "All. 5"
+      },
+      "discriminant": "contractual_assistance_employer_021",
+      "rule": "No All. 5 contractual_assistance_employer_021 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode All. 5 contractual_assistance_employer_021 eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "bilateral_funds_filcoop_otd_2025",
+      "institute": "bilateral_funds",
+      "variant": "filcoop_otd_2025",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 12"
+      },
+      "discriminant": "filcoop_otd_2025",
+      "rule": "No Art. 12 filcoop_otd_2025 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 12 filcoop_otd_2025 eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "bilateral_funds_filcoop_oti",
+      "institute": "bilateral_funds",
+      "variant": "filcoop_oti",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 12"
+      },
+      "discriminant": "filcoop_oti",
+      "rule": "No FILCOOP Sanitario contribution (€100/year: €74 employer, €26 employee) in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json; no fund path for this CCNL in src/ccnl_engine/fund.",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add Art. 12 FILCOOP Sanitario OTI eligibility, opt-out and annual €74/€26 contribution shares to the bundle and fund posting engine; add and collect this CCNL's OTI contribution tests (do not reuse consorzi-agrari FILCOOP rates)."
+    },
+    {
+      "id": "bilateral_funds_health_impiegati",
+      "institute": "bilateral_funds",
+      "variant": "health_impiegati",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 12"
+      },
+      "discriminant": "health_impiegati",
+      "rule": "No Art. 12 health_impiegati value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 12 health_impiegati eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "bilateral_funds_regional_safety_mutualisation",
+      "institute": "bilateral_funds",
+      "variant": "regional_safety_mutualisation",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "All. 6"
+      },
+      "discriminant": "regional_safety_mutualisation",
+      "rule": "No All. 6 regional_safety_mutualisation value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode All. 6 regional_safety_mutualisation eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "board_lodging_agricultural_oti_housing_value",
+      "institute": "board_lodging",
+      "variant": "agricultural_oti_housing_value",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 60"
+      },
+      "discriminant": "agricultural_oti_housing_value",
+      "rule": "No Art. 60 agricultural_oti_housing_value value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 60 agricultural_oti_housing_value eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "board_lodging_canteen",
+      "institute": "board_lodging",
+      "variant": "canteen",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 18"
+      },
+      "discriminant": "canteen",
+      "rule": "No Art. 18 canteen value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 18 canteen eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 3"
+      },
+      "discriminant": "company",
+      "rule": "No Art. 3 company value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 3 company eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "cash_allowance_cashier",
+      "institute": "cash_allowance",
+      "variant": "cashier",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 20bis"
+      },
+      "discriminant": "cashier",
+      "rule": "No Art. 20bis cashier €35 allowance in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json; the generic role allowance path src/ccnl_engine/compensation/element/rules.py has no value for this CCNL.",
+      "calculation": "cash_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add €35/month from 2024-08-01 to the bundle with cashier role, continuing assignment, 12 months and non-proration/absence conditions; implement any missing engine semantics and collect exact-CCNL Art. 20bis tests."
+    },
+    {
+      "id": "equalisation_element_territorial",
+      "institute": "equalisation_element",
+      "variant": "territorial",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 3"
+      },
+      "discriminant": "territorial",
+      "rule": "No Art. 3 territorial value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 3 territorial eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "fixed_term_pay_actual_hours_interpretation",
+      "institute": "fixed_term_pay",
+      "variant": "actual_hours_interpretation",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "All. 9"
+      },
+      "discriminant": "actual_hours_interpretation",
+      "rule": "No All. 9 actual_hours_interpretation value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "fixed_term_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode All. 9 actual_hours_interpretation eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "fixed_term_pay_florovivaisti_terzo_elemento_30_44",
+      "institute": "fixed_term_pay",
+      "variant": "florovivaisti_terzo_elemento_30_44",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 60"
+      },
+      "discriminant": "florovivaisti_terzo_elemento_30_44",
+      "rule": "No Art. 60 florovivaisti_terzo_elemento_30_44 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "fixed_term_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 60 florovivaisti_terzo_elemento_30_44 eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "fixed_term_pay_oti_full_month_excluding_sickness",
+      "institute": "fixed_term_pay",
+      "variant": "oti_full_month_excluding_sickness",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 56"
+      },
+      "discriminant": "oti_full_month_excluding_sickness",
+      "rule": "No Art. 56 oti_full_month_excluding_sickness value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "fixed_term_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 56 oti_full_month_excluding_sickness eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "fixed_term_pay_terzo_elemento_agricoli_30_44",
+      "institute": "fixed_term_pay",
+      "variant": "terzo_elemento_agricoli_30_44",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 60"
+      },
+      "discriminant": "terzo_elemento_agricoli_30_44",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.fixed_term_pay",
+      "calculation": "fixed_term_pay",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/fixed_term/test_rules.py::test_a_cooperative_otd_is_paid_the_hours_and_the_terzo_elemento"
+      ],
+      "remediation": "Check Art. 60 terzo_elemento_agricoli_30_44 against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
+    },
+    {
+      "id": "fourteenth_month_oti_impiegati_august",
+      "institute": "fourteenth_month",
+      "variant": "oti_impiegati_august",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 34"
+      },
+      "discriminant": "oti_impiegati_august",
+      "rule": "No Art. 34 oti_impiegati_august value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 34 oti_impiegati_august eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "function_allowance_quadri_level_1",
+      "institute": "function_allowance",
+      "variant": "quadri_level_1",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 45"
+      },
+      "discriminant": "quadri_level_1",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#levels[code=1].fixed_allowances[code=IND_FUNZIONE_1].monthly (230.00 from 2024-08-01, 14 months); read by src/ccnl_engine/compensation/element/rules.py",
+      "calculation": "function_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_4_2.py::TestLoadCooperativeConsorziAgricoli::test_a016_level_1_has_ind_funzione"
+      ],
+      "remediation": "Amount-specific collected test confirms the €230 bundle value; add a payroll test for quadro eligibility, 14 months and TFR treatment."
+    },
+    {
+      "id": "function_allowance_quadri_level_2",
+      "institute": "function_allowance",
+      "variant": "quadri_level_2",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 45"
+      },
+      "discriminant": "quadri_level_2",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#levels[code=2].fixed_allowances[code=IND_FUNZIONE_2].monthly (160.00 from 2024-08-01, 14 months); read by src/ccnl_engine/compensation/element/rules.py",
+      "calculation": "function_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact-CCNL Art. 45 level-2 test asserting €160/month from August 2024; also test quadro eligibility, 14 months and TFR treatment."
+    },
+    {
+      "id": "harmful_work_territorial",
+      "institute": "harmful_work",
+      "variant": "territorial",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 3"
+      },
+      "discriminant": "territorial",
+      "rule": "No Art. 3 territorial value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "harmful_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 3 territorial eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "higher_duties_temporary_higher_level",
+      "institute": "higher_duties",
+      "variant": "temporary_higher_level",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 21"
+      },
+      "discriminant": "temporary_higher_level",
+      "rule": "No Art. 21 temporary_higher_level value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 21 temporary_higher_level eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "interruption_pay_florovivaisti",
+      "institute": "interruption_pay",
+      "variant": "florovivaisti",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 59"
+      },
+      "discriminant": "florovivaisti",
+      "rule": "No Art. 59 florovivaisti value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "interruption_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 59 florovivaisti eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "interruption_pay_force_majeure_interpretation",
+      "institute": "interruption_pay",
+      "variant": "force_majeure_interpretation",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "All. 9"
+      },
+      "discriminant": "force_majeure_interpretation",
+      "rule": "No All. 9 force_majeure_interpretation value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "interruption_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode All. 9 force_majeure_interpretation eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "interruption_pay_otd_force_majeure_standby",
+      "institute": "interruption_pay",
+      "variant": "otd_force_majeure_standby",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 59"
+      },
+      "discriminant": "otd_force_majeure_standby",
+      "rule": "No Art. 59 otd_force_majeure_standby value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "interruption_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 59 otd_force_majeure_standby eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "maternity_otd_level_daily_topups_130_days",
+      "institute": "maternity",
+      "variant": "otd_level_daily_topups_130_days",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 30bis"
+      },
+      "discriminant": "otd_level_daily_topups_130_days",
+      "rule": "No Art. 30bis otd_level_daily_topups_130_days value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 30bis otd_level_daily_topups_130_days eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "maternity_oti_operai_and_impiegate_100_percent_net_5_months",
+      "institute": "maternity",
+      "variant": "oti_operai_and_impiegate_100_percent_net_5_months",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 30bis"
+      },
+      "discriminant": "oti_operai_and_impiegate_100_percent_net_5_months",
+      "rule": "No Art. 30bis oti_operai_and_impiegate_100_percent_net_5_months value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 30bis oti_operai_and_impiegate_100_percent_net_5_months eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "night_work_agricultural_regular_shift_10",
+      "institute": "night_work",
+      "variant": "agricultural_regular_shift_10",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 58"
+      },
+      "discriminant": "agricultural_regular_shift_10",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add an exact-CCNL Art. 58 agricultural_regular_shift_10 test asserting the bundle value and payroll applicability."
+    },
+    {
+      "id": "night_work_florovivaisti_regular_shift_15",
+      "institute": "night_work",
+      "variant": "florovivaisti_regular_shift_15",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 58"
+      },
+      "discriminant": "florovivaisti_regular_shift_15",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add an exact-CCNL Art. 58 florovivaisti_regular_shift_15 test asserting the bundle value and payroll applicability."
+    },
+    {
+      "id": "night_work_impiegati_night_50",
+      "institute": "night_work",
+      "variant": "impiegati_night_50",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 46"
+      },
+      "discriminant": "impiegati_night_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add an exact-CCNL Art. 46 impiegati_night_50 test asserting the bundle value and payroll applicability."
+    },
+    {
+      "id": "night_work_operai_night_50",
+      "institute": "night_work",
+      "variant": "operai_night_50",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 58"
+      },
+      "discriminant": "operai_night_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add an exact-CCNL Art. 58 operai_night_50 test asserting the bundle value and payroll applicability."
+    },
+    {
+      "id": "overtime_impiegati_holiday_60",
+      "institute": "overtime",
+      "variant": "impiegati_holiday_60",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 46"
+      },
+      "discriminant": "impiegati_holiday_60",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add an exact-CCNL Art. 46 impiegati_holiday_60 test asserting the bundle value and payroll applicability."
+    },
+    {
+      "id": "overtime_impiegati_weekday_30",
+      "institute": "overtime",
+      "variant": "impiegati_weekday_30",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 46"
+      },
+      "discriminant": "impiegati_weekday_30",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add an exact-CCNL Art. 46 impiegati_weekday_30 test asserting the bundle value and payroll applicability."
+    },
+    {
+      "id": "overtime_operai_holiday_50",
+      "institute": "overtime",
+      "variant": "operai_holiday_50",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 58"
+      },
+      "discriminant": "operai_holiday_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add an exact-CCNL Art. 58 operai_holiday_50 test asserting the bundle value and payroll applicability."
+    },
+    {
+      "id": "overtime_operai_weekday_25",
+      "institute": "overtime",
+      "variant": "operai_weekday_25",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 58"
+      },
+      "discriminant": "operai_weekday_25",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add an exact-CCNL Art. 58 operai_weekday_25 test asserting the bundle value and payroll applicability."
+    },
+    {
+      "id": "paid_leave_annual_12_hours",
+      "institute": "paid_leave",
+      "variant": "annual_12_hours",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 22"
+      },
+      "discriminant": "annual_12_hours",
+      "rule": "No Art. 22 annual_12_hours value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 22 annual_12_hours eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "paid_leave_assembly",
+      "institute": "paid_leave",
+      "variant": "assembly",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 8"
+      },
+      "discriminant": "assembly",
+      "rule": "No Art. 8 assembly value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 8 assembly eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "paid_leave_bereavement_and_serious_illness",
+      "institute": "paid_leave",
+      "variant": "bereavement_and_serious_illness",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 30"
+      },
+      "discriminant": "bereavement_and_serious_illness",
+      "rule": "No Art. 30 bereavement_and_serious_illness value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 30 bereavement_and_serious_illness eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "paid_leave_birth_adoption_father_one_day",
+      "institute": "paid_leave",
+      "variant": "birth_adoption_father_one_day",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 30"
+      },
+      "discriminant": "birth_adoption_father_one_day",
+      "rule": "No Art. 30 birth_adoption_father_one_day value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 30 birth_adoption_father_one_day eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "paid_leave_family_and_nursery_2024_2025",
+      "institute": "paid_leave",
+      "variant": "family_and_nursery_2024_2025",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 30"
+      },
+      "discriminant": "family_and_nursery_2024_2025",
+      "rule": "No Art. 30 family_and_nursery_2024_2025 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 30 family_and_nursery_2024_2025 eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "paid_leave_family_hospitalisation_2025",
+      "institute": "paid_leave",
+      "variant": "family_hospitalisation_2025",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 30"
+      },
+      "discriminant": "family_hospitalisation_2025",
+      "rule": "No Art. 30 family_hospitalisation_2025 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 30 family_hospitalisation_2025 eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "paid_leave_fund_assembly",
+      "institute": "paid_leave",
+      "variant": "fund_assembly",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 12"
+      },
+      "discriminant": "fund_assembly",
+      "rule": "No Art. 12 fund_assembly value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 12 fund_assembly eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "paid_leave_gender_violence_two_months",
+      "institute": "paid_leave",
+      "variant": "gender_violence_two_months",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 30"
+      },
+      "discriminant": "gender_violence_two_months",
+      "rule": "No Art. 30 gender_violence_two_months value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 30 gender_violence_two_months eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "paid_leave_impiegati_5_days",
+      "institute": "paid_leave",
+      "variant": "impiegati_5_days",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 30"
+      },
+      "discriminant": "impiegati_5_days",
+      "rule": "No Art. 30 impiegati_5_days value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 30 impiegati_5_days eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "paid_leave_marriage_otd_5_10_15_days",
+      "institute": "paid_leave",
+      "variant": "marriage_otd_5_10_15_days",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 30"
+      },
+      "discriminant": "marriage_otd_5_10_15_days",
+      "rule": "No Art. 30 marriage_otd_5_10_15_days value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 30 marriage_otd_5_10_15_days eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "paid_leave_marriage_oti_and_impiegati_15_days",
+      "institute": "paid_leave",
+      "variant": "marriage_oti_and_impiegati_15_days",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 30"
+      },
+      "discriminant": "marriage_oti_and_impiegati_15_days",
+      "rule": "No Art. 30 marriage_oti_and_impiegati_15_days value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 30 marriage_oti_and_impiegati_15_days eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "paid_leave_parent_75_hospital_8_hours",
+      "institute": "paid_leave",
+      "variant": "parent_75_hospital_8_hours",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 30"
+      },
+      "discriminant": "parent_75_hospital_8_hours",
+      "rule": "No Art. 30 parent_75_hospital_8_hours value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 30 parent_75_hospital_8_hours eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "paid_leave_professional_training",
+      "institute": "paid_leave",
+      "variant": "professional_training",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 31"
+      },
+      "discriminant": "professional_training",
+      "rule": "No Art. 31 professional_training value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 31 professional_training eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "paid_leave_safety_representative",
+      "institute": "paid_leave",
+      "variant": "safety_representative",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "All. 6"
+      },
+      "discriminant": "safety_representative",
+      "rule": "No All. 6 safety_representative value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode All. 6 safety_representative eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "paid_leave_safety_training",
+      "institute": "paid_leave",
+      "variant": "safety_training",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 7"
+      },
+      "discriminant": "safety_training",
+      "rule": "No Art. 7 safety_training value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 7 safety_training eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "paid_leave_school_recovery",
+      "institute": "paid_leave",
+      "variant": "school_recovery",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 32"
+      },
+      "discriminant": "school_recovery",
+      "rule": "No Art. 32 school_recovery value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 32 school_recovery eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "paid_leave_union_representative",
+      "institute": "paid_leave",
+      "variant": "union_representative",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 8"
+      },
+      "discriminant": "union_representative",
+      "rule": "No Art. 8 union_representative value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 8 union_representative eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "part_time_pro_rata_pay",
+      "institute": "part_time",
+      "variant": "pro_rata_pay",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 23"
+      },
+      "discriminant": "pro_rata_pay",
+      "rule": "No Art. 23 pro_rata_pay value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 23 pro_rata_pay eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "pension_previdenza_cooperativa_employer_1_5_percent",
+      "institute": "supplementary_pension",
+      "variant": "previdenza_cooperativa_employer_1_5_percent",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 12"
+      },
+      "discriminant": "previdenza_cooperativa_employer_1_5_percent",
+      "rule": "No Art. 12 previdenza_cooperativa_employer_1_5_percent value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 12 previdenza_cooperativa_employer_1_5_percent eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "pension_previdenza_cooperativa_tfr_2_or_100_percent",
+      "institute": "supplementary_pension",
+      "variant": "previdenza_cooperativa_tfr_2_or_100_percent",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 12"
+      },
+      "discriminant": "previdenza_cooperativa_tfr_2_or_100_percent",
+      "rule": "No Art. 12 previdenza_cooperativa_tfr_2_or_100_percent value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 12 previdenza_cooperativa_tfr_2_or_100_percent eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "probation_pay_impiegati",
+      "institute": "probation_pay",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 44"
+      },
+      "discriminant": "impiegati",
+      "rule": "No Art. 44 impiegati value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "probation_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 44 impiegati eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "probation_pay_operai",
+      "institute": "probation_pay",
+      "variant": "operai",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 55"
+      },
+      "discriminant": "operai",
+      "rule": "No Art. 55 operai value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "probation_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 55 operai eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "professional_allowance_special_skills",
+      "institute": "professional_allowance",
+      "variant": "special_skills",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 20"
+      },
+      "discriminant": "special_skills",
+      "rule": "No Art. 20 special_skills value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "professional_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 20 special_skills eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "relocation_allowance_moving_costs",
+      "institute": "relocation_allowance",
+      "variant": "moving_costs",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 15"
+      },
+      "discriminant": "moving_costs",
+      "rule": "No Art. 15 moving_costs value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "relocation_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 15 moving_costs eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "seniority_impiegati",
+      "institute": "seniority",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 49"
+      },
+      "discriminant": "impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/seniority/test_coop_agri_categories.py::test_each_category_has_its_own_amount[impiegato-3-26.86]"
+      ],
+      "remediation": "Recheck the cited bundle values and collected test against the signed text."
+    },
+    {
+      "id": "seniority_impiegati_level_change_revaluation",
+      "institute": "seniority",
+      "variant": "impiegati_level_change_revaluation",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 49"
+      },
+      "discriminant": "impiegati_level_change_revaluation",
+      "rule": "No Art. 49 impiegati_level_change_revaluation value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 49 impiegati_level_change_revaluation eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "seniority_impiegati_twelve_biennia",
+      "institute": "seniority",
+      "variant": "impiegati_twelve_biennia",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 49"
+      },
+      "discriminant": "impiegati_twelve_biennia",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/seniority/test_coop_agri_categories.py::test_operai_stop_at_five_increments[impiegato-12]"
+      ],
+      "remediation": "Check Art. 49 impiegati_twelve_biennia against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
+    },
+    {
+      "id": "seniority_operai",
+      "institute": "seniority",
+      "variant": "operai",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 61"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/seniority/test_coop_agri_categories.py::test_each_category_has_its_own_amount[operaio-3-12.20]"
+      ],
+      "remediation": "Recheck the cited bundle values and collected test against the signed text."
+    },
+    {
+      "id": "seniority_operai_five_biennia",
+      "institute": "seniority",
+      "variant": "operai_five_biennia",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 61"
+      },
+      "discriminant": "operai_five_biennia",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/seniority/test_coop_agri_categories.py::test_operai_stop_at_five_increments[operaio-5]"
+      ],
+      "remediation": "Check Art. 61 operai_five_biennia against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
+    },
+    {
+      "id": "seniority_operai_level_change",
+      "institute": "seniority",
+      "variant": "operai_level_change",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 61"
+      },
+      "discriminant": "operai_level_change",
+      "rule": "No Art. 61 operai_level_change value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 61 operai_level_change eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "shift_allowance_agricultural_2x6_2x7_3x6_3x7_one_euro",
+      "institute": "shift_allowance",
+      "variant": "agricultural_2x6_2x7_3x6_3x7_one_euro",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 58"
+      },
+      "discriminant": "agricultural_2x6_2x7_3x6_3x7_one_euro",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements.supplement_bands[code=U_DAY_SHIFT_8] (€1 per shift, agricultural operai, six months, paid January); no collected exact-CCNL shift-allowance test.",
+      "calculation": "shift_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact-CCNL Art. 58 test for €1 per qualifying shift, six consecutive months, January payment and non-incidence on other pay."
+    },
+    {
+      "id": "sickness_agricultural_otd_extra_legem_80_percent",
+      "institute": "sickness",
+      "variant": "agricultural_otd_extra_legem_80_percent",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 63"
+      },
+      "discriminant": "agricultural_otd_extra_legem_80_percent",
+      "rule": "No Art. 63 agricultural_otd_extra_legem_80_percent value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 63 agricultural_otd_extra_legem_80_percent eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "sickness_agricultural_oti_180_in_12",
+      "institute": "sickness",
+      "variant": "agricultural_oti_180_in_12",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 62"
+      },
+      "discriminant": "agricultural_oti_180_in_12",
+      "rule": "No Art. 62 agricultural_oti_180_in_12 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 62 agricultural_oti_180_in_12 eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "sickness_agricultural_oti_extra_legem_80_percent",
+      "institute": "sickness",
+      "variant": "agricultural_oti_extra_legem_80_percent",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 63"
+      },
+      "discriminant": "agricultural_oti_extra_legem_80_percent",
+      "rule": "No Art. 63 agricultural_oti_extra_legem_80_percent value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 63 agricultural_oti_extra_legem_80_percent eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "sickness_agricultural_oti_oncological_12_in_18",
+      "institute": "sickness",
+      "variant": "agricultural_oti_oncological_12_in_18",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 62"
+      },
+      "discriminant": "agricultural_oti_oncological_12_in_18",
+      "rule": "No Art. 62 agricultural_oti_oncological_12_in_18 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 62 agricultural_oti_oncological_12_in_18 eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "sickness_extra_legem_coverage",
+      "institute": "sickness",
+      "variant": "extra_legem_coverage",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 12"
+      },
+      "discriminant": "extra_legem_coverage",
+      "rule": "No Art. 12 extra_legem_coverage value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 12 extra_legem_coverage eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "sickness_florovivaisti_otd_30_days_45_paid",
+      "institute": "sickness",
+      "variant": "florovivaisti_otd_30_days_45_paid",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 62"
+      },
+      "discriminant": "florovivaisti_otd_30_days_45_paid",
+      "rule": "No Art. 62 florovivaisti_otd_30_days_45_paid value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 62 florovivaisti_otd_30_days_45_paid eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "sickness_florovivaisti_otd_after_30_days_45_days",
+      "institute": "sickness",
+      "variant": "florovivaisti_otd_after_30_days_45_days",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 62"
+      },
+      "discriminant": "florovivaisti_otd_after_30_days_45_days",
+      "rule": "No Art. 62 florovivaisti_otd_after_30_days_45_days value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 62 florovivaisti_otd_after_30_days_45_days eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "sickness_florovivaisti_oti_25_percent_90_days",
+      "institute": "sickness",
+      "variant": "florovivaisti_oti_25_percent_90_days",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 62"
+      },
+      "discriminant": "florovivaisti_oti_25_percent_90_days",
+      "rule": "No Art. 62 florovivaisti_oti_25_percent_90_days value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 62 florovivaisti_oti_25_percent_90_days eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "sickness_florovivaisti_oti_oncological_12_in_18",
+      "institute": "sickness",
+      "variant": "florovivaisti_oti_oncological_12_in_18",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 62"
+      },
+      "discriminant": "florovivaisti_oti_oncological_12_in_18",
+      "rule": "No Art. 62 florovivaisti_oti_oncological_12_in_18 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 62 florovivaisti_oti_oncological_12_in_18 eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "sickness_impiegati_comporto_12_in_18",
+      "institute": "sickness",
+      "variant": "impiegati_comporto_12_in_18",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 50"
+      },
+      "discriminant": "impiegati_comporto_12_in_18",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.sickness_rules_by_category",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add an exact-CCNL Art. 50 impiegati_comporto_12_in_18 test asserting the bundle value and payroll applicability."
+    },
+    {
+      "id": "sickness_impiegati_paid_bands_3_5_6_months",
+      "institute": "sickness",
+      "variant": "impiegati_paid_bands_3_5_6_months",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 50"
+      },
+      "discriminant": "impiegati_paid_bands_3_5_6_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.sickness_rules_by_category",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_coop_agricole_impiegati.py::test_the_bands[0-91-184]"
+      ],
+      "remediation": "Check Art. 50 impiegati_paid_bands_3_5_6_months against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
+    },
+    {
+      "id": "sunday_holiday_abolished_holidays_oti",
+      "institute": "sunday_holiday",
+      "variant": "abolished_holidays_oti",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 28"
+      },
+      "discriminant": "abolished_holidays_oti",
+      "rule": "No Art. 28 abolished_holidays_oti value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 28 abolished_holidays_oti eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "sunday_holiday_impiegati_holiday_50",
+      "institute": "sunday_holiday",
+      "variant": "impiegati_holiday_50",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 46"
+      },
+      "discriminant": "impiegati_holiday_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add an exact-CCNL Art. 46 impiegati_holiday_50 test asserting the bundle value and payroll applicability."
+    },
+    {
+      "id": "sunday_holiday_impiegati_night_holiday_65",
+      "institute": "sunday_holiday",
+      "variant": "impiegati_night_holiday_65",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 46"
+      },
+      "discriminant": "impiegati_night_holiday_65",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add an exact-CCNL Art. 46 impiegati_night_holiday_65 test asserting the bundle value and payroll applicability."
+    },
+    {
+      "id": "sunday_holiday_operai_holiday_40_from_august_2024",
+      "institute": "sunday_holiday",
+      "variant": "operai_holiday_40_from_august_2024",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 58"
+      },
+      "discriminant": "operai_holiday_40_from_august_2024",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add an exact-CCNL Art. 58 operai_holiday_40_from_august_2024 test asserting the bundle value and payroll applicability."
+    },
+    {
+      "id": "sunday_holiday_operai_night_holiday_65",
+      "institute": "sunday_holiday",
+      "variant": "operai_night_holiday_65",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 58"
+      },
+      "discriminant": "operai_night_holiday_65",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add an exact-CCNL Art. 58 operai_night_holiday_65 test asserting the bundle value and payroll applicability."
+    },
+    {
+      "id": "sunday_holiday_otd_terzo_elemento_holiday",
+      "institute": "sunday_holiday",
+      "variant": "otd_terzo_elemento_holiday",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 28"
+      },
+      "discriminant": "otd_terzo_elemento_holiday",
+      "rule": "No Art. 28 otd_terzo_elemento_holiday value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 28 otd_terzo_elemento_holiday eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "sunday_holiday_oti_holiday_pay_and_worked",
+      "institute": "sunday_holiday",
+      "variant": "oti_holiday_pay_and_worked",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 28"
+      },
+      "discriminant": "oti_holiday_pay_and_worked",
+      "rule": "No Art. 28 oti_holiday_pay_and_worked value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 28 oti_holiday_pay_and_worked eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "supplementary_pension_filcoop_pension",
+      "institute": "supplementary_pension",
+      "variant": "filcoop_pension",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 12"
+      },
+      "discriminant": "filcoop_pension",
+      "rule": "No Art. 12 filcoop_pension value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 12 filcoop_pension eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "supplementary_pension_previdenza_cooperativa_employee_1_percent",
+      "institute": "supplementary_pension",
+      "variant": "previdenza_cooperativa_employee_1_percent",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 12"
+      },
+      "discriminant": "previdenza_cooperativa_employee_1_percent",
+      "rule": "No Art. 12 previdenza_cooperativa_employee_1_percent value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 12 previdenza_cooperativa_employee_1_percent eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "supplementary_work_impiegati_part_time_10",
+      "institute": "supplementary_work",
+      "variant": "impiegati_part_time_10",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 46"
+      },
+      "discriminant": "impiegati_part_time_10",
+      "rule": "No Art. 46 impiegati_part_time_10 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "supplementary_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 46 impiegati_part_time_10 eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "supplementary_work_operai_part_time_10",
+      "institute": "supplementary_work",
+      "variant": "operai_part_time_10",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 58"
+      },
+      "discriminant": "operai_part_time_10",
+      "rule": "No Art. 58 operai_part_time_10 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "supplementary_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 58 operai_part_time_10 eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "supplementary_work_part_time",
+      "institute": "supplementary_work",
+      "variant": "part_time",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 23"
+      },
+      "discriminant": "part_time",
+      "rule": "No Art. 23 part_time value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "supplementary_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 23 part_time eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "termination_compensation_otd_early_termination",
+      "institute": "termination_compensation",
+      "variant": "otd_early_termination",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 37"
+      },
+      "discriminant": "otd_early_termination",
+      "rule": "No Art. 37 otd_early_termination value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "termination_compensation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 37 otd_early_termination eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "termination_notice_death_or_just_cause_indemnity",
+      "institute": "termination_notice",
+      "variant": "death_or_just_cause_indemnity",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 39"
+      },
+      "discriminant": "death_or_just_cause_indemnity",
+      "rule": "No Art. 39 death_or_just_cause_indemnity value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 39 death_or_just_cause_indemnity eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "termination_notice_levels_1_2_impiegati",
+      "institute": "termination_notice",
+      "variant": "levels_1_2_impiegati",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 39"
+      },
+      "discriminant": "levels_1_2_impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_notice_tables_a.py::test_notice_table[cooperative-consorzi-agricoli-1-60-dismissal-impiegato-expected9]"
+      ],
+      "remediation": "Recheck the cited bundle values and collected test against the signed text."
+    },
+    {
+      "id": "termination_notice_levels_3_4_impiegati_operai",
+      "institute": "termination_notice",
+      "variant": "levels_3_4_impiegati_operai",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 39"
+      },
+      "discriminant": "levels_3_4_impiegati_operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add an exact-CCNL Art. 39 levels_3_4_impiegati_operai test asserting the bundle value and payroll applicability."
+    },
+    {
+      "id": "termination_notice_levels_5_6_7_np",
+      "institute": "termination_notice",
+      "variant": "levels_5_6_7_np",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 39"
+      },
+      "discriminant": "levels_5_6_7_np",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add an exact-CCNL Art. 39 levels_5_6_7_np test asserting the bundle value and payroll applicability."
+    },
+    {
+      "id": "termination_notice_substitute_indemnity",
+      "institute": "termination_notice",
+      "variant": "substitute_indemnity",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 39"
+      },
+      "discriminant": "substitute_indemnity",
+      "rule": "No Art. 39 substitute_indemnity value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 39 substitute_indemnity eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "termination_tfr_advance_70_percent",
+      "institute": "termination_tfr",
+      "variant": "advance_70_percent",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 36"
+      },
+      "discriminant": "advance_70_percent",
+      "rule": "No Art. 36 advance_70_percent value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 36 advance_70_percent eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "termination_tfr_advance_calamity_50_percent",
+      "institute": "termination_tfr",
+      "variant": "advance_calamity_50_percent",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 36"
+      },
+      "discriminant": "advance_calamity_50_percent",
+      "rule": "No Art. 36 advance_calamity_50_percent value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 36 advance_calamity_50_percent eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "termination_tfr_advance_disbursement_40_30_30",
+      "institute": "termination_tfr",
+      "variant": "advance_disbursement_40_30_30",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 36"
+      },
+      "discriminant": "advance_disbursement_40_30_30",
+      "rule": "No Art. 36 advance_disbursement_40_30_30 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 36 advance_disbursement_40_30_30 eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "termination_tfr_enpaia_payment",
+      "institute": "termination_tfr",
+      "variant": "enpaia_payment",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 53"
+      },
+      "discriminant": "enpaia_payment",
+      "rule": "No Art. 53 enpaia_payment value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 53 enpaia_payment eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "termination_tfr_impiegati_enpaia",
+      "institute": "termination_tfr",
+      "variant": "impiegati_enpaia",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 53"
+      },
+      "discriminant": "impiegati_enpaia",
+      "rule": "No Art. 53 impiegati_enpaia value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 53 impiegati_enpaia eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "termination_tfr_otd",
+      "institute": "termination_tfr",
+      "variant": "otd",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 66"
+      },
+      "discriminant": "otd",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.fixed_term_pay.tfr_rate",
+      "calculation": "termination_tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/fixed_term/test_rules.py::test_a_cooperative_otd_is_paid_the_hours_and_the_terzo_elemento"
+      ],
+      "remediation": "The collected test checks 8.63% of the minimum and excludes terzo elemento; separate tests of overtime/integrativo are collected in the same suite."
+    },
+    {
+      "id": "termination_tfr_otd_continuous_overtime",
+      "institute": "termination_tfr",
+      "variant": "otd_continuous_overtime",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 66"
+      },
+      "discriminant": "otd_continuous_overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.fixed_term_pay.overtime_tfr_rate",
+      "calculation": "termination_tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/fixed_term/test_rules.py::test_a_cooperative_otd_accrues_the_tfr_on_continuous_overtime"
+      ],
+      "remediation": "Check Art. 66 otd_continuous_overtime against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
+    },
+    {
+      "id": "termination_tfr_oti_yearly_base_divided_13_5",
+      "institute": "termination_tfr",
+      "variant": "oti_yearly_base_divided_13_5",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 66"
+      },
+      "discriminant": "oti_yearly_base_divided_13_5",
+      "rule": "No Art. 66 oti_yearly_base_divided_13_5 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 66 oti_yearly_base_divided_13_5 eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "termination_tfr_pre_1982_seniority_legacy",
+      "institute": "termination_tfr",
+      "variant": "pre_1982_seniority_legacy",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "All. 8"
+      },
+      "discriminant": "pre_1982_seniority_legacy",
+      "rule": "No All. 8 pre_1982_seniority_legacy value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode All. 8 pre_1982_seniority_legacy eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "thirteenth_month_oti_impiegati_december",
+      "institute": "thirteenth_month",
+      "variant": "oti_impiegati_december",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 34"
+      },
+      "discriminant": "oti_impiegati_december",
+      "rule": "No Art. 34 oti_impiegati_december value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 34 oti_impiegati_december eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "transport_allowance_territorial",
+      "institute": "transport_allowance",
+      "variant": "territorial",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 3"
+      },
+      "discriminant": "territorial",
+      "rule": "No Art. 3 territorial value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "transport_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 3 territorial eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "travel_expenses_reimbursement",
+      "institute": "travel_expenses",
+      "variant": "reimbursement",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 15"
+      },
+      "discriminant": "reimbursement",
+      "rule": "No Art. 15 reimbursement value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "travel_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 15 reimbursement eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "travel_expenses_territorial",
+      "institute": "travel_expenses",
+      "variant": "territorial",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 3"
+      },
+      "discriminant": "territorial",
+      "rule": "No Art. 3 territorial value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "travel_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 3 territorial eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "unpaid_leave_post_comporto_six_months",
+      "institute": "unpaid_leave",
+      "variant": "post_comporto_six_months",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 30"
+      },
+      "discriminant": "post_comporto_six_months",
+      "rule": "No Art. 30 post_comporto_six_months value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 30 post_comporto_six_months eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "unpaid_leave_rehabilitation_no_seniority",
+      "institute": "unpaid_leave",
+      "variant": "rehabilitation_no_seniority",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 13"
+      },
+      "discriminant": "rehabilitation_no_seniority",
+      "rule": "No Art. 13 rehabilitation_no_seniority value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 13 rehabilitation_no_seniority eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "unpaid_leave_sick_child_8_days",
+      "institute": "unpaid_leave",
+      "variant": "sick_child_8_days",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 30"
+      },
+      "discriminant": "sick_child_8_days",
+      "rule": "No Art. 30 sick_child_8_days value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 30 sick_child_8_days eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "wage_support_cisoa_employer_10_percent",
+      "institute": "wage_support",
+      "variant": "cisoa_employer_10_percent",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 64"
+      },
+      "discriminant": "cisoa_employer_10_percent",
+      "rule": "No Art. 64 cisoa_employer_10_percent value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "wage_support",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 64 cisoa_employer_10_percent eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "workplace_injury_agricultural_otd_extra_legem_80_percent",
+      "institute": "workplace_injury",
+      "variant": "agricultural_otd_extra_legem_80_percent",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 63"
+      },
+      "discriminant": "agricultural_otd_extra_legem_80_percent",
+      "rule": "No Art. 63 agricultural_otd_extra_legem_80_percent value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 63 agricultural_otd_extra_legem_80_percent eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "workplace_injury_agricultural_oti_extra_legem_80_percent",
+      "institute": "workplace_injury",
+      "variant": "agricultural_oti_extra_legem_80_percent",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 63"
+      },
+      "discriminant": "agricultural_oti_extra_legem_80_percent",
+      "rule": "No Art. 63 agricultural_oti_extra_legem_80_percent value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 63 agricultural_oti_extra_legem_80_percent eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "workplace_injury_agricultural_oti_until_clinical_recovery",
+      "institute": "workplace_injury",
+      "variant": "agricultural_oti_until_clinical_recovery",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 62"
+      },
+      "discriminant": "agricultural_oti_until_clinical_recovery",
+      "rule": "No Art. 62 agricultural_oti_until_clinical_recovery value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 62 agricultural_oti_until_clinical_recovery eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "workplace_injury_florovivaisti_otd_30_days_45_paid",
+      "institute": "workplace_injury",
+      "variant": "florovivaisti_otd_30_days_45_paid",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 62"
+      },
+      "discriminant": "florovivaisti_otd_30_days_45_paid",
+      "rule": "No Art. 62 florovivaisti_otd_30_days_45_paid value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 62 florovivaisti_otd_30_days_45_paid eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "workplace_injury_florovivaisti_otd_after_30_days_45_days",
+      "institute": "workplace_injury",
+      "variant": "florovivaisti_otd_after_30_days_45_days",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 62"
+      },
+      "discriminant": "florovivaisti_otd_after_30_days_45_days",
+      "rule": "No Art. 62 florovivaisti_otd_after_30_days_45_days value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 62 florovivaisti_otd_after_30_days_45_days eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "workplace_injury_florovivaisti_oti_top_up_180_days",
+      "institute": "workplace_injury",
+      "variant": "florovivaisti_oti_top_up_180_days",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 62"
+      },
+      "discriminant": "florovivaisti_oti_top_up_180_days",
+      "rule": "No Art. 62 florovivaisti_oti_top_up_180_days value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 62 florovivaisti_oti_top_up_180_days eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "workplace_injury_impiegati_comporto_24_in_36",
+      "institute": "workplace_injury",
+      "variant": "impiegati_comporto_24_in_36",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-verbale-2024-07-19",
+        "section": "Art. 50"
+      },
+      "discriminant": "impiegati_comporto_24_in_36",
+      "rule": "No impiegati workplace-injury 24-month/36-month rolling comporto in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json; sickness_rules_by_category models sickness, not the distinct occupational-injury window.",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add Art. 50 occupational-injury 24 months in 36 and clinical-recovery rules to the bundle and injury engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "workplace_injury_impiegati_enpaia_3_90_and_later",
+      "institute": "workplace_injury",
+      "variant": "impiegati_enpaia_3_90_and_later",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 50"
+      },
+      "discriminant": "impiegati_enpaia_3_90_and_later",
+      "rule": "No Art. 50 impiegati_enpaia_3_90_and_later value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 50 impiegati_enpaia_3_90_and_later eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "workplace_injury_impiegati_enpaia_daily_base_26_and_13th_14th",
+      "institute": "workplace_injury",
+      "variant": "impiegati_enpaia_daily_base_26_and_13th_14th",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 50"
+      },
+      "discriminant": "impiegati_enpaia_daily_base_26_and_13th_14th",
+      "rule": "No Art. 50 impiegati_enpaia_daily_base_26_and_13th_14th value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 50 impiegati_enpaia_daily_base_26_and_13th_14th eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    },
+    {
+      "id": "workplace_injury_impiegati_enpaia_employer_advance",
+      "institute": "workplace_injury",
+      "variant": "impiegati_enpaia_employer_advance",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Art. 50"
+      },
+      "discriminant": "impiegati_enpaia_employer_advance",
+      "rule": "No Art. 50 impiegati_enpaia_employer_advance value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 50 impiegati_enpaia_employer_advance eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+    }
+  ]
 }

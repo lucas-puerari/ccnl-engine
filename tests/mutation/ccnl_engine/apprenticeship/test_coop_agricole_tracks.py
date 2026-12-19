@@ -44,6 +44,7 @@ def _seasonal(months: int) -> Apprentice:
     return Apprentice(months_elapsed=months, fixed_term=True, programme_months=12)
 
 
+@pytest.mark.census("cooperative-consorzi-agricoli")
 @pytest.mark.parametrize(
     ("destination", "category", "levels"),
     [
@@ -67,6 +68,7 @@ def test_the_professional_progression_by_category(
     assert paid == levels
 
 
+@pytest.mark.census("cooperative-consorzi-agricoli")
 @pytest.mark.parametrize(
     ("destination", "category", "levels"),
     [

@@ -102,6 +102,7 @@ def test_added_to_the_ordinary_contributions() -> None:
     assert inputs["solidarity"] == Decimal("3.44")
 
 
+@pytest.mark.census("edilizia-pmi-confapi-aniem")
 def test_solidarity_on_the_contractual_part() -> None:
     """Not enrolled: the 13.00 bears 10% solidarity, 1.30."""
     result = _january(NoPensionFund())

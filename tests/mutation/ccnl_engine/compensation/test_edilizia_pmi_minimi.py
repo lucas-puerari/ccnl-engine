@@ -30,6 +30,7 @@ _TABLE = (
 )
 
 
+@pytest.mark.census("edilizia-pmi-confapi-aniem")
 @pytest.mark.parametrize(("level", "amounts"), _TABLE)
 def test_each_tranche_of_the_allegati(level: str, amounts: tuple[str, ...]) -> None:
     """The printed minimo from each tranche, the day before the second too."""

@@ -138,6 +138,7 @@ def test_a_ccnl_without_work_rules_keeps_none() -> None:
     assert ccnl.parameters.hourly_pay is not None
 
 
+@pytest.mark.census("cooperative-consorzi-agricoli")
 def test_a_cooperative_otd_is_paid_the_hours_and_the_terzo_elemento() -> None:
     """Cooperative e consorzi agricoli, art. 60 (verbale 2024, p. 14)."""
     ccnl = load_ccnl("cooperative-consorzi-agricoli")
@@ -234,6 +235,7 @@ def test_overtime_tfr_counts_only_non_occasional_otd_hours() -> None:
     assert overtime_tfr(commercio, commercio.levels[0], (hours,), day) == 0
 
 
+@pytest.mark.census("cooperative-consorzi-agricoli")
 def test_a_cooperative_otd_accrues_the_tfr_on_continuous_overtime() -> None:
     """Cooperative agricole, art. 66 p. 86: 8.63% on the overtime hours.
 

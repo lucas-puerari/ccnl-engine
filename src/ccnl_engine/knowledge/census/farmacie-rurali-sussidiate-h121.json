@@ -1,5 +1,1017 @@
 {
   "schema_version": 1,
   "ccnl_id": "farmacie-rurali-sussidiate-h121",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "absence_deduction_unjustified_absence",
+      "institute": "absence_deduction",
+      "variant": "unjustified_absence",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 33"
+      },
+      "discriminant": "unjustified_absence",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement absence_deduction/unjustified_absence with facts, calculation and collected scenario; text: Art. 33."
+    },
+    {
+      "id": "annual_leave_all_levels",
+      "institute": "annual_leave",
+      "variant": "all_levels",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Artt. 26, 28-29"
+      },
+      "discriminant": "all_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.leave_rules contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Artt. 26, 28-29."
+    },
+    {
+      "id": "base_salary_rural_level_1",
+      "institute": "base_salary",
+      "variant": "rural_level_1",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Tabella B, 1°"
+      },
+      "discriminant": "rural_level_1",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels.*.base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_farmacie_rurali.py::test_the_rural_paga_base_of_tabella_b[1-1372.02-1429.19]"
+      ],
+      "remediation": "Recheck the collected rural-specific test and bundle path against Tabella B, 1° after contract changes."
+    },
+    {
+      "id": "base_salary_rural_level_2",
+      "institute": "base_salary",
+      "variant": "rural_level_2",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Tabella B, 2°"
+      },
+      "discriminant": "rural_level_2",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels.*.base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels.*.base_salary contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Tabella B, 2°."
+    },
+    {
+      "id": "base_salary_rural_level_3",
+      "institute": "base_salary",
+      "variant": "rural_level_3",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Tabella B, 3°"
+      },
+      "discriminant": "rural_level_3",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels.*.base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels.*.base_salary contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Tabella B, 3°."
+    },
+    {
+      "id": "base_salary_rural_level_4",
+      "institute": "base_salary",
+      "variant": "rural_level_4",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Tabella B, 4°"
+      },
+      "discriminant": "rural_level_4",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels.*.base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels.*.base_salary contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Tabella B, 4°."
+    },
+    {
+      "id": "base_salary_rural_level_5",
+      "institute": "base_salary",
+      "variant": "rural_level_5",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Tabella B, 5°"
+      },
+      "discriminant": "rural_level_5",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels.*.base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels.*.base_salary contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Tabella B, 5°."
+    },
+    {
+      "id": "base_salary_rural_level_6",
+      "institute": "base_salary",
+      "variant": "rural_level_6",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Tabella B, 6°"
+      },
+      "discriminant": "rural_level_6",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels.*.base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_farmacie_rurali.py::test_the_rural_paga_base_of_tabella_b[6-775.49-807.81]"
+      ],
+      "remediation": "Recheck the collected rural-specific test and bundle path against Tabella B, 6° after contract changes."
+    },
+    {
+      "id": "base_salary_rural_q1",
+      "institute": "base_salary",
+      "variant": "rural_q1",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Tabella B, Area Q1"
+      },
+      "discriminant": "rural_q1",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels.*.base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_farmacie_rurali.py::test_the_rural_paga_base_of_tabella_b[Q1-1602.21-1668.97]"
+      ],
+      "remediation": "Recheck the collected rural-specific test and bundle path against Tabella B, Area Q1 after contract changes."
+    },
+    {
+      "id": "base_salary_rural_q2",
+      "institute": "base_salary",
+      "variant": "rural_q2",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Tabella B, Area Q2"
+      },
+      "discriminant": "rural_q2",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels.*.base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels.*.base_salary contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Tabella B, Area Q2."
+    },
+    {
+      "id": "base_salary_rural_q3",
+      "institute": "base_salary",
+      "variant": "rural_q3",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Tabella B, Area Q3"
+      },
+      "discriminant": "rural_q3",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels.*.base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels.*.base_salary contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Tabella B, Area Q3."
+    },
+    {
+      "id": "bereavement_leave_four_days",
+      "institute": "bereavement_leave",
+      "variant": "four_days",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 35"
+      },
+      "discriminant": "four_days",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, selecting facts and exact scenario for bereavement_leave_four_days."
+    },
+    {
+      "id": "bilateral_funds_employer_employee",
+      "institute": "bilateral_funds",
+      "variant": "employer_employee",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 97"
+      },
+      "discriminant": "employer_employee",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bilateral_funds/employer_employee with facts, calculation and collected scenario; text: Art. 97."
+    },
+    {
+      "id": "bilateral_funds_noncompliant_employer",
+      "institute": "bilateral_funds",
+      "variant": "noncompliant_employer",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 97"
+      },
+      "discriminant": "noncompliant_employer",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bilateral_funds/noncompliant_employer with facts, calculation and collected scenario; text: Art. 97."
+    },
+    {
+      "id": "fixed_allowances_contingency_edr",
+      "institute": "fixed_allowances",
+      "variant": "contingency_edr",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 54; Tabella B"
+      },
+      "discriminant": "contingency_edr",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels.*.fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels.*.fixed_allowances contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 54; Tabella B."
+    },
+    {
+      "id": "fixed_allowances_quadro_isq",
+      "institute": "fixed_allowances",
+      "variant": "quadro_isq",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Tabella C"
+      },
+      "discriminant": "quadro_isq",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels.*.fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels.*.fixed_allowances contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Tabella C."
+    },
+    {
+      "id": "fixed_allowances_regional_indemnities",
+      "institute": "fixed_allowances",
+      "variant": "regional_indemnities",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 100 lett. b"
+      },
+      "discriminant": "regional_indemnities",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, selecting facts and exact scenario for fixed_allowances_regional_indemnities."
+    },
+    {
+      "id": "fixed_allowances_temporary_director",
+      "institute": "fixed_allowances",
+      "variant": "temporary_director",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 3"
+      },
+      "discriminant": "temporary_director",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_allowances/temporary_director with facts, calculation and collected scenario; text: Art. 3."
+    },
+    {
+      "id": "fourteenth_month_all_levels",
+      "institute": "fourteenth_month",
+      "variant": "all_levels",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 63"
+      },
+      "discriminant": "all_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#parameters.additional_months",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle parameters.additional_months contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 63."
+    },
+    {
+      "id": "fourteenth_month_already_extra_month",
+      "institute": "fourteenth_month",
+      "variant": "already_extra_month",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 63"
+      },
+      "discriminant": "already_extra_month",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fourteenth_month/already_extra_month with facts, calculation and collected scenario; text: Art. 63."
+    },
+    {
+      "id": "health_fund_indefinite_employer",
+      "institute": "health_fund",
+      "variant": "indefinite_employer",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 49"
+      },
+      "discriminant": "indefinite_employer",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/indefinite_employer with facts, calculation and collected scenario; text: Art. 49."
+    },
+    {
+      "id": "health_fund_noncompliant_employer",
+      "institute": "health_fund",
+      "variant": "noncompliant_employer",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 49"
+      },
+      "discriminant": "noncompliant_employer",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/noncompliant_employer with facts, calculation and collected scenario; text: Art. 49."
+    },
+    {
+      "id": "marriage_leave_all_levels",
+      "institute": "marriage_leave",
+      "variant": "all_levels",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 34"
+      },
+      "discriminant": "all_levels",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement marriage_leave/all_levels with facts, calculation and collected scenario; text: Art. 34."
+    },
+    {
+      "id": "night_work_closed_after_eight",
+      "institute": "night_work",
+      "variant": "closed_after_eight",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 19 lett. b"
+      },
+      "discriminant": "closed_after_eight",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.time_supplements.supplement_bands contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 19 lett. b."
+    },
+    {
+      "id": "night_work_closed_first_eight",
+      "institute": "night_work",
+      "variant": "closed_first_eight",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 19 lett. b"
+      },
+      "discriminant": "closed_first_eight",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.time_supplements.supplement_bands contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 19 lett. b."
+    },
+    {
+      "id": "night_work_holiday_service",
+      "institute": "night_work",
+      "variant": "holiday_service",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 19"
+      },
+      "discriminant": "holiday_service",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.time_supplements.supplement_bands contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 19."
+    },
+    {
+      "id": "night_work_open_after_eight",
+      "institute": "night_work",
+      "variant": "open_after_eight",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 19 lett. a"
+      },
+      "discriminant": "open_after_eight",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.time_supplements.supplement_bands contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 19 lett. a."
+    },
+    {
+      "id": "night_work_open_first_eight",
+      "institute": "night_work",
+      "variant": "open_first_eight",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 19 lett. a"
+      },
+      "discriminant": "open_first_eight",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.time_supplements.supplement_bands contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 19 lett. a."
+    },
+    {
+      "id": "on_call_night_monthly_and_call",
+      "institute": "on_call",
+      "variant": "night_monthly_and_call",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 20"
+      },
+      "discriminant": "night_monthly_and_call",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement on_call/night_monthly_and_call with facts, calculation and collected scenario; text: Art. 20."
+    },
+    {
+      "id": "on_call_sunday_partial_month",
+      "institute": "on_call",
+      "variant": "sunday_partial_month",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 20"
+      },
+      "discriminant": "sunday_partial_month",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement on_call/sunday_partial_month with facts, calculation and collected scenario; text: Art. 20."
+    },
+    {
+      "id": "overtime_holiday_30",
+      "institute": "overtime",
+      "variant": "holiday_30",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 18"
+      },
+      "discriminant": "holiday_30",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.time_supplements.overtime_bands contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 18."
+    },
+    {
+      "id": "overtime_night_40",
+      "institute": "overtime",
+      "variant": "night_40",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 18"
+      },
+      "discriminant": "night_40",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.time_supplements.overtime_bands contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 18."
+    },
+    {
+      "id": "overtime_noncumulative_night_holiday",
+      "institute": "overtime",
+      "variant": "noncumulative_night_holiday",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 18"
+      },
+      "discriminant": "noncumulative_night_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO_FESTIVO]",
+      "calculation": "",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Engine working_time/overtime/models.py reads the night_holiday band, but its 75% conflicts with Art. 18's noncumulative 30%/40%; correct the bundle and collect an exact rural night-holiday overtime calculation test."
+    },
+    {
+      "id": "overtime_weekday_20",
+      "institute": "overtime",
+      "variant": "weekday_20",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 18"
+      },
+      "discriminant": "weekday_20",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.time_supplements.overtime_bands contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 18."
+    },
+    {
+      "id": "paid_leave_ex_holidays_32",
+      "institute": "paid_leave",
+      "variant": "ex_holidays_32",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 24"
+      },
+      "discriminant": "ex_holidays_32",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.leave_rules.permits",
+      "calculation": "paid_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.leave_rules.permits contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 24."
+    },
+    {
+      "id": "paid_leave_rol_40_post_2021_small_employer",
+      "institute": "paid_leave",
+      "variant": "rol_40_post_2021_small_employer",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 24"
+      },
+      "discriminant": "rol_40_post_2021_small_employer",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.leave_rules.permits",
+      "calculation": "paid_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.leave_rules.permits contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 24."
+    },
+    {
+      "id": "paid_leave_unused_paid_or_carried",
+      "institute": "paid_leave",
+      "variant": "unused_paid_or_carried",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 24"
+      },
+      "discriminant": "unused_paid_or_carried",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.leave_rules.termination.permits_hourly",
+      "calculation": "",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The bundle's termination.permits_hourly is read by leave/settlement/services.py, but Art. 24's annual expiry/payment or carryover lacks work_rules.leave_rules.permit_deadline; model that deadline and collect an exact rural unused-permits payment/carryover test."
+    },
+    {
+      "id": "part_time_elastic_10_first_four_months",
+      "institute": "part_time",
+      "variant": "elastic_10_first_four_months",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 15 c. 8"
+      },
+      "discriminant": "elastic_10_first_four_months",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/elastic_10_first_four_months with facts, calculation and collected scenario; text: Art. 15 c. 8."
+    },
+    {
+      "id": "part_time_proportional_pay",
+      "institute": "part_time",
+      "variant": "proportional_pay",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 14"
+      },
+      "discriminant": "proportional_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels.*.base_salary; levels.*.fixed_allowances",
+      "calculation": "part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "compensation/element/services.py scales the rural bundle pay by weekly_hours/full_time_weekly_hours; collect an exact rural Art. 14 part-time proportional monthly-pay test."
+    },
+    {
+      "id": "part_time_supplemental_25",
+      "institute": "part_time",
+      "variant": "supplemental_25",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 15 c. 4"
+      },
+      "discriminant": "supplemental_25",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/supplemental_25 with facts, calculation and collected scenario; text: Art. 15 c. 4."
+    },
+    {
+      "id": "part_time_supplemental_holiday_night",
+      "institute": "part_time",
+      "variant": "supplemental_holiday_night",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 15 c. 5"
+      },
+      "discriminant": "supplemental_holiday_night",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/supplemental_holiday_night with facts, calculation and collected scenario; text: Art. 15 c. 5."
+    },
+    {
+      "id": "part_time_supplemental_over_limit_30",
+      "institute": "part_time",
+      "variant": "supplemental_over_limit_30",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 15 c. 3"
+      },
+      "discriminant": "supplemental_over_limit_30",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/supplemental_over_limit_30 with facts, calculation and collected scenario; text: Art. 15 c. 3."
+    },
+    {
+      "id": "pay_divisor_hourly_173_daily_26",
+      "institute": "pay_divisor",
+      "variant": "hourly_173_daily_26",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 57"
+      },
+      "discriminant": "hourly_173_daily_26",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#parameters.hourly_divisor; work_rules.absence_rules",
+      "calculation": "pay_divisor",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle parameters.hourly_divisor; work_rules.absence_rules contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 57."
+    },
+    {
+      "id": "pension_contributions_fonte_after_six_months",
+      "institute": "pension_contributions",
+      "variant": "fonte_after_six_months",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 81"
+      },
+      "discriminant": "fonte_after_six_months",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_contributions/fonte_after_six_months with facts, calculation and collected scenario; text: Art. 81."
+    },
+    {
+      "id": "seniority_biennial_fifteen",
+      "institute": "seniority",
+      "variant": "biennial_fifteen",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 53; Tabella D"
+      },
+      "discriminant": "biennial_fifteen",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle parameters.seniority_increments contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 53; Tabella D."
+    },
+    {
+      "id": "seniority_historic_scatti_nonrecalculation",
+      "institute": "seniority",
+      "variant": "historic_scatti_nonrecalculation",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 53"
+      },
+      "discriminant": "historic_scatti_nonrecalculation",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/historic_scatti_nonrecalculation with facts, calculation and collected scenario; text: Art. 53."
+    },
+    {
+      "id": "sickness_ordinary_100_80_100",
+      "institute": "sickness",
+      "variant": "ordinary_100_80_100",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 44"
+      },
+      "discriminant": "ordinary_100_80_100",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.sickness_rules contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 44."
+    },
+    {
+      "id": "sickness_part_time_vertical_comporto",
+      "institute": "sickness",
+      "variant": "part_time_vertical_comporto",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 15 c. 10"
+      },
+      "discriminant": "part_time_vertical_comporto",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/part_time_vertical_comporto with facts, calculation and collected scenario; text: Art. 15 c. 10."
+    },
+    {
+      "id": "study_leave_exam_preparation",
+      "institute": "study_leave",
+      "variant": "exam_preparation",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 36"
+      },
+      "discriminant": "exam_preparation",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, selecting facts and exact scenario for study_leave_exam_preparation."
+    },
+    {
+      "id": "sunday_holiday_holiday_on_sunday_extra_day",
+      "institute": "sunday_holiday",
+      "variant": "holiday_on_sunday_extra_day",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 23"
+      },
+      "discriminant": "holiday_on_sunday_extra_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.sunday_holidays; work_rules.time_supplements.supplement_bands",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.sunday_holidays; work_rules.time_supplements.supplement_bands contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 23."
+    },
+    {
+      "id": "sunday_holiday_paid_public_holidays",
+      "institute": "sunday_holiday",
+      "variant": "paid_public_holidays",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 23"
+      },
+      "discriminant": "paid_public_holidays",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.sunday_holidays.holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect specific rural-bundle payroll test for sunday_holiday_paid_public_holidays and confirm complete clause values."
+    },
+    {
+      "id": "sunday_holiday_rest_day_13",
+      "institute": "sunday_holiday",
+      "variant": "rest_day_13",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 22"
+      },
+      "discriminant": "rest_day_13",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.sunday_holidays; work_rules.time_supplements.supplement_bands",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.sunday_holidays; work_rules.time_supplements.supplement_bands contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 22."
+    },
+    {
+      "id": "suspension_pay_employer_cause",
+      "institute": "suspension_pay",
+      "variant": "employer_cause",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 38"
+      },
+      "discriminant": "employer_cause",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, selecting facts and exact scenario for suspension_pay_employer_cause."
+    },
+    {
+      "id": "termination_notice_apprentice_45",
+      "institute": "termination_notice",
+      "variant": "apprentice_45",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Allegato II, parte generale E"
+      },
+      "discriminant": "apprentice_45",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/apprentice_45 with facts, calculation and collected scenario; text: Allegato II, parte generale E."
+    },
+    {
+      "id": "termination_notice_indemnity_extra_months",
+      "institute": "termination_notice",
+      "variant": "indemnity_extra_months",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 69"
+      },
+      "discriminant": "indemnity_extra_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect specific rural-bundle payroll test for termination_notice_indemnity_extra_months and confirm complete clause values."
+    },
+    {
+      "id": "termination_notice_levels",
+      "institute": "termination_notice",
+      "variant": "levels",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 73"
+      },
+      "discriminant": "levels_and_public_competition",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.notice contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 73."
+    },
+    {
+      "id": "termination_notice_public_competition_resignation",
+      "institute": "termination_notice",
+      "variant": "public_competition_resignation",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 73"
+      },
+      "discriminant": "public_competition_resignation",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement specific termination_notice_public_competition_resignation calculation, selection facts and collected scenario."
+    },
+    {
+      "id": "termination_tfr_advance_priorities",
+      "institute": "termination_tfr",
+      "variant": "advance_priorities",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Allegato I, punti 1-4"
+      },
+      "discriminant": "advance_priorities",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, selecting facts and exact scenario for termination_tfr_advance_priorities."
+    },
+    {
+      "id": "termination_tfr_ordinary_basis_exclusions",
+      "institute": "termination_tfr",
+      "variant": "ordinary_basis_exclusions",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 79"
+      },
+      "discriminant": "ordinary_basis_exclusions",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement actual TFR accrual, valuation and Art. 79 included/excluded components; collect an exact rural test."
+    },
+    {
+      "id": "thirteenth_month_maternity_20_percent",
+      "institute": "thirteenth_month",
+      "variant": "maternity_20_percent",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 62 ultimo comma"
+      },
+      "discriminant": "maternity_20_percent",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement specific thirteenth_month_maternity_20_percent calculation, selection facts and collected scenario."
+    },
+    {
+      "id": "thirteenth_month_ordinary",
+      "institute": "thirteenth_month",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 62"
+      },
+      "discriminant": "ordinary_and_maternity",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle parameters.additional_months contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 62."
+    },
+    {
+      "id": "union_dues_authorized_withholding",
+      "institute": "union_dues",
+      "variant": "authorized_withholding",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 94"
+      },
+      "discriminant": "authorized_withholding",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, selecting facts and exact scenario for union_dues_authorized_withholding."
+    },
+    {
+      "id": "union_paid_leave_company_delegate",
+      "institute": "union_paid_leave",
+      "variant": "company_delegate",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 90"
+      },
+      "discriminant": "company_delegate",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, selecting facts and exact scenario for union_paid_leave_company_delegate."
+    },
+    {
+      "id": "union_paid_leave_provincial_national_delegate",
+      "institute": "union_paid_leave",
+      "variant": "provincial_national_delegate",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 93"
+      },
+      "discriminant": "provincial_national_delegate",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, selecting facts and exact scenario for union_paid_leave_provincial_national_delegate."
+    },
+    {
+      "id": "worker_category_apprentice_levels",
+      "institute": "worker_category",
+      "variant": "apprentice_levels",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Allegato II, Parte generale C"
+      },
+      "discriminant": "apprentice_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#apprenticeship",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle apprenticeship contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Allegato II, Parte generale C."
+    },
+    {
+      "id": "working_hours_standard_forty",
+      "institute": "working_hours",
+      "variant": "standard_forty",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 16"
+      },
+      "discriminant": "standard_forty",
+      "rule": "no payable bundle rule",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 40-hour standard and 46-hour flexible ceiling from Art. 16; collect a specific test."
+    },
+    {
+      "id": "workplace_injury_inail_100",
+      "institute": "workplace_injury",
+      "variant": "inail_100",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 44"
+      },
+      "discriminant": "inail_100",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.sickness_rules",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.sickness_rules contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 44."
+    }
+  ]
 }

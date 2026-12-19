@@ -32,6 +32,7 @@ def _increments() -> SeniorityIncrements:
     return increments
 
 
+@pytest.mark.census("cooperative-consorzi-agricoli")
 @pytest.mark.parametrize(
     ("category", "level", "amount"),
     [
@@ -57,6 +58,7 @@ def test_each_category_has_its_own_amount(
     ) == Decimal(amount)
 
 
+@pytest.mark.census("cooperative-consorzi-agricoli")
 @pytest.mark.parametrize(
     ("category", "maximum"),
     [(WorkerCategory.OPERAIO, 5), (WorkerCategory.IMPIEGATO, 12)],

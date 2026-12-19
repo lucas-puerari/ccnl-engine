@@ -31,6 +31,7 @@ _TABLE = (
 )
 
 
+@pytest.mark.census("cooperative-consorzi-agricoli")
 @pytest.mark.parametrize(("level", "amounts"), _TABLE)
 def test_each_tranche_of_the_table(level: str, amounts: tuple[str, ...]) -> None:
     """The printed minimo conglobato from each tranche."""
