@@ -73,6 +73,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | The health funds of arts. 139 and 161: the 2019 text and the renewal of 26 July 2024. | corrected | The bundle had no health fund. Art. 161 enrols the permanent non-quadri in Fondo EST: 10 EUR a month from the employer (13 from January 2027) and 2 from the worker, or an element of 16 EUR on 14 months when the firm does not pay. Art. 139 enrols the quadri in Qu.A.S.: 340 EUR a year from the employer (360 from 2025, 380 from 2026) and 50 from the quadro, plus an enrolment fee of 340. |
 | 2026-12-19 | claude-opus-5-5 (ai) | The hourly divisor of art. 146 for the 45-hour week. | corrected | Every worker took 172. Art. 146 sets 192 for the staff with a normal week of 45 hours (the discontinuous staff of art. 106 c. 4) and 172 for the 40-hour week. |
 | 2026-12-19 | claude-opus-5-5 (ai) | The Quadrifor contribution of art. 141. | corrected | The bundle had no Quadrifor contribution. Art. 141 enrols the quadri at 75 EUR a year, 50 from the employer and 25 from the quadro. |
+| 2026-12-19 | claude-opus-5-5 (ai) | The apprentice training outside the shift of art. 65 c. 4. | corrected | The bundle did not pay the training hours outside the shift. Art. 65 c. 4 pays them, out of the working time. |
 
 ## Salary table
 

@@ -981,11 +981,13 @@
         "section": "Articolo 65 comma 4"
       },
       "discriminant": "apprentice_outside_shift",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.paid_training",
       "calculation": "src/ccnl_engine: paid_training",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement remuneration for apprentice training beyond roster; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_fiavet_training_hours_text.py::test_the_training_hours_are_paid_at_the_apprentice_hour"
+      ],
+      "remediation": "Recheck art. 65 at the next renewal."
     },
     {
       "id": "paid_training_safety_representative_32",
