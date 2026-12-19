@@ -314,7 +314,7 @@
       "scenarios": [
         "tests/mutation/ccnl_engine/fund/test_terme_funds.py::test_ordinary_month_accrues_both_employer_and_worker_shares"
       ],
-      "remediation": "Verify the periodicity against the signed art. 77 and the fund regulation separately."
+      "remediation": "Art. 77 V hands the periodicity to the fund regulation (120 and 24 EUR a year, 10 and 2 a month): checked 2026-12-19; recheck at the next renewal."
     },
     {
       "id": "health_funds_temporary",
@@ -325,11 +325,15 @@
         "section": "Art. 77 VI"
       },
       "discriminant": "temporary >3 months opting in; worker pays nonworked periods",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#parameters.health_funds[fontur_terme].fixed_term_opt_in",
       "calculation": "health_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute temporary >3 months opting in; worker pays nonworked periods; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/health/fixed_term/test_terme_fixed_term_run.py::test_the_end_withholds_the_months_left[end]",
+        "tests/mutation/ccnl_engine/fund/health/fixed_term/test_terme_fixed_term_run.py::test_the_end_withholds_the_months_left[before-end]",
+        "tests/mutation/ccnl_engine/fund/health/fixed_term/test_terme_fixed_term_run.py::test_a_term_of_three_months_is_not_enrolled"
+      ],
+      "remediation": "Recheck art. 77 VI at the next renewal."
     },
     {
       "id": "higher_duties_temporary",
