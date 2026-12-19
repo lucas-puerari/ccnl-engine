@@ -172,6 +172,60 @@ def test_year_capped_at_the_boundary(days: int, *, capped: bool) -> None:
     assert result.beyond_comporto
 
 
+@pytest.mark.parametrize(
+    ("exempt", "in_hospital", "capped"),
+    [(True, True, False), (True, False, True), (False, True, True)],
+    ids=["exempt-stay", "exempt-home", "stay-not-exempt"],
+)
+def test_a_hospital_day_past_the_cap(
+    *, exempt: bool, in_hospital: bool, capped: bool
+) -> None:
+    """Only a cap that leaves the stays out keeps the day of a stay."""
+    rules = SicknessRules(
+        carenza_integration_rate=_ONE,
+        full_pay_integration_rate=_ONE,
+        integration_year_days=10,
+        integration_year_hospital_exempt=exempt,
+    )
+    day = CcnlDay(beyond_comporto=False, rate=_ONE, carenza_rate=_ONE)
+
+    result = year_capped(rules, lambda: 11, day, in_hospital=in_hospital)
+
+    assert (result.rate == _ZERO) is capped
+
+
+def test_the_stay_exemption_needs_a_cap() -> None:
+    """Leaving the stays out of no cap is refused."""
+    with pytest.raises(ValidationError, match="needs integration_year_days"):
+        SicknessRules(
+            carenza_integration_rate=_ONE,
+            full_pay_integration_rate=_ONE,
+            integration_year_hospital_exempt=True,
+        )
+
+
+@pytest.mark.parametrize(("exempt", "counted"), [(True, 7), (False, 10)])
+def test_the_capped_days_leave_the_stays_out(*, exempt: bool, counted: int) -> None:
+    """10 sick days with a stay of 3: the cap counts 7 when it exempts stays."""
+    rules = SicknessRules(
+        carenza_integration_rate=_ONE,
+        full_pay_integration_rate=_ONE,
+        integration_year_days=5,
+        integration_year_hospital_exempt=exempt,
+    )
+    start = date(2026, 3, 2)
+    episode = SicknessEpisode(
+        "a",
+        start,
+        start + timedelta(days=9),
+        hospital_stays=((start, start + timedelta(days=2)),),
+    )
+    year = YearTreatment(rules, episode, (), SicknessWorker(), lambda _i: _ONE)
+
+    assert year.capped_days(start + timedelta(days=9)) == counted
+    assert year.year_days(start + timedelta(days=9)) == 10
+
+
 def test_a_cap_alone_counts_the_year() -> None:
     """The cap opens the counted treatment even without a comporto window."""
     rules = SicknessRules(

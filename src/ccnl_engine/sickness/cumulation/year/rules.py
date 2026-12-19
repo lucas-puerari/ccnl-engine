@@ -83,6 +83,21 @@ class YearTreatment:
         """
         return self.days_from(date(day.year, 1, 1), day)
 
+    def capped_days(self, day: date) -> int:
+        """Return the sick days of the year up to ``day`` the cap counts.
+
+        Returns:
+            :meth:`year_days`, less the days of the hospital stays when
+            the cap leaves them out.
+        """
+        days = self.year_days(day)
+        if self.rules.integration_year_hospital_exempt:
+            first = date(day.year, 1, 1)
+            days -= sum(
+                hospital_days(e, first, day) for e in (*self.earlier, self.episode)
+            )
+        return days
+
     def days_from(self, first: date, day: date) -> int:
         """Return the sick days from ``first`` up to ``day``.
 
@@ -279,7 +294,10 @@ class YearTreatment:
             carenza_rate=self._carenza_rate(index) if serious is None else serious,
         )
         last = last_period(self.rules, self._months, index, treatment)
-        return year_capped(self.rules, lambda: self.year_days(day), last)
+        stay = hospital_days(self.episode, day, day) > 0
+        return year_capped(
+            self.rules, lambda: self.capped_days(day), last, in_hospital=stay
+        )
 
     @cached_property
     def _chain(self) -> tuple[SicknessEpisode, ...]:
