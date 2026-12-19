@@ -521,11 +521,13 @@
         "section": "Articolo 161 comma 12"
       },
       "discriminant": "nonpayment_edr",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.health_funds[fondo_est]",
       "calculation": "src/ccnl_engine: health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement EUR 16 EDR for 14 instalments if employer fails to remit; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_fiavet_health_funds_text.py::test_fondo_est_unpaid_owes_the_element"
+      ],
+      "remediation": "Recheck arts. 139 and 161 at the next renewal."
     },
     {
       "id": "health_fund_ordinary_and_part_time",
@@ -536,11 +538,14 @@
         "section": "Articolo 161 commi 2-4"
       },
       "discriminant": "ordinary_and_part_time",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.health_funds[fondo_est]",
       "calculation": "src/ccnl_engine: health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Fondo EST contributions EUR 10 employer EUR 2 worker for 12 months and joining fee; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_fiavet_health_funds_text.py::test_fondo_est_paid_posts_both_shares[2026-10.00]",
+        "tests/knowledge/ccnl_engine/fund/test_fiavet_health_funds_text.py::test_fondo_est_paid_posts_both_shares[2027-13.00]"
+      ],
+      "remediation": "Recheck arts. 139 and 161 at the next renewal."
     },
     {
       "id": "health_fund_quadri",
@@ -551,11 +556,13 @@
         "section": "Articolo 139"
       },
       "discriminant": "quadri",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.health_funds[quas]",
       "calculation": "src/ccnl_engine: health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement QuAS annual and joining contributions; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_fiavet_health_funds_text.py::test_quas_rates_of_art_139"
+      ],
+      "remediation": "Recheck arts. 139 and 161 at the next renewal."
     },
     {
       "id": "maternity_holiday_integration",
