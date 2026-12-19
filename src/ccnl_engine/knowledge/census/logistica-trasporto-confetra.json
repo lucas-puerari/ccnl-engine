@@ -1433,11 +1433,14 @@
         "section": "Art. 77"
       },
       "discriminant": "legacy_warehouse",
-      "rule": "ccnl/logistica-trasporto-confetra:workplace_injury",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence.legacy_section_injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement workplace_injury/legacy_warehouse per Art. 77 (text 0 p. 95), including eligibility, formula and a collected variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_logistica_section_two_injury_text.py::test_section_two_tops_up_to_the_net_pay",
+        "tests/knowledge/ccnl_engine/sickness/test_logistica_section_two_injury_text.py::test_section_two_tops_up_until_recovery"
+      ],
+      "remediation": "Recheck art. 77 c. 8 at the next renewal."
     },
     {
       "id": "workplace_injury_section_one",

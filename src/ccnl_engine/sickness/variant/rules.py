@@ -6,15 +6,56 @@ from calendar import monthrange
 from datetime import date
 from typing import TYPE_CHECKING
 
+from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.inputs import Permanent
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.employer.inputs import EmployerProfile
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.run.types import PeriodId
 
-__all__ = ["with_sickness_in_force", "with_sickness_variant"]
+__all__ = [
+    "section_issue",
+    "section_unstated",
+    "with_sickness_in_force",
+    "with_sickness_variant",
+]
+
+
+def section_unstated(ccnl: CCNL, employer: EmployerProfile) -> bool:
+    """Whether ``ccnl`` pays a legacy section's sickness apart, section unstated.
+
+    Returns:
+        True when the CCNL has ``legacy_section_sickness_rules`` and the
+        employer leaves ``legacy_section_applicable`` unstated.
+    """
+    work = ccnl.work_rules
+    return (
+        work is not None
+        and work.legacy_section_sickness_rules is not None
+        and employer.legacy_section_applicable is None
+    )
+
+
+def section_issue() -> CalculationIssue:
+    """Return the missing fact of an unstated legacy section in sickness.
+
+    Returns:
+        A missing-fact issue on ``legacy_section_applicable``; the run pays
+        the sickness of the section in force.
+    """
+    return CalculationIssue(
+        code="missing_fact",
+        message="The CCNL pays sickness by the section of the employer "
+        "(EmployerProfile.legacy_section_applicable), which is not stated: "
+        "the run pays the section in force, not the legacy one.",
+        status=CalculationStatus.INCOMPLETE,
+        fact="legacy_section_applicable",
+        capability="sickness",
+        cause=IssueCause.FACT,
+    )
 
 
 def with_sickness_in_force(
