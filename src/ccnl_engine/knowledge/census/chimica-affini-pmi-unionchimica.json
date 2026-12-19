@@ -120,7 +120,8 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_unionchimica_daily_divisor_text.py::test_the_daily_pay_is_a_twenty_fifth",
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_daily_divisor_text.py::test_a_holiday_on_sunday_pays_a_twenty_fifth",
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_daily_divisor_text.py::test_an_unpaid_day_is_a_weekday_of_the_month",
         "tests/knowledge/ccnl_engine/absence/test_unionchimica_daily_divisor_text.py::test_the_hourly_pay_is_a_hundred_and_seventy_fifth"
       ],
       "remediation": "Recheck art. 24 at the next renewal."

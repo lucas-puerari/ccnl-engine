@@ -11,7 +11,10 @@ its hourly base (:mod:`~ccnl_engine.working_time.hourly.policies`):
   at ``monthly / days`` (CCNL Turismo art. 150: the 26th is valid "ivi
   compresi i casi di trattenuta per assenze non retribuite"; Vetro art. 28:
   "per determinare la quota giornaliera dello stipendio mensile si divide
-  lo stipendio stesso per 25").
+  lo stipendio stesso per 25");
+- ``by_month_hours``: each of the ``working_days`` at ``monthly`` over the
+  Mondays to Fridays of the month (Unionchimica art. 24: "retribuzione
+  mensile / ore lavorative del mese", the hours of a full day each).
 
 The engine derives it only when the absence rule is ``verified``: a rule
 taken by analogy (``derived``, the metalmeccanici read the 1/26 of a
@@ -30,6 +33,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.absence.paid import paid_share
+from ccnl_engine.compensation.proration.rules import month_working_days
 from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
@@ -128,10 +132,12 @@ def _units(
     method = rules.daily_divisor_method
     if method is DailyDivisorMethod.BY_HOURLY:
         return event.hours, None
-    days = DAILY_DIVISORS.get(method)
+    days = (
+        month_working_days(event.event_date)
+        if method is DailyDivisorMethod.BY_MONTH_HOURS
+        else DAILY_DIVISORS[method]
+    )
     name = f"the CCNL ({terms.ruleset}) deducts an absence by {method.value}"
-    if days is None:
-        return f"{name}, whose quota of a day the engine does not derive"
     if event.working_days is None and rules.hours_at_hourly_quota:
         return event.hours, None
     if event.working_days is None:

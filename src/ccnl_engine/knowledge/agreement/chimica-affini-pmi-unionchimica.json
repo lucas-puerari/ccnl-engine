@@ -324,7 +324,8 @@
         "scope": "Daily divisor, art. 24.",
         "independence": "same_process",
         "checked": [
-          "work_rules.absence_rules"
+          "work_rules.absence_rules",
+          "work_rules.sunday_holidays.divisor"
         ],
         "outcome": "corrected",
         "sources": [
@@ -334,7 +335,7 @@
           }
         ],
         "findings": [
-          "The bundle divided the monthly pay by 26 from an unsigned web table; art. 24 divides it by 25."
+          "The bundle divided the monthly pay by 26 from an unsigned web table; art. 24 deducts the unworked hours over the working hours of the month and sets the daily pay at 1/25, which art. 19 uses for the holiday pay."
         ]
       }
     ]
@@ -2318,7 +2319,7 @@
     "effective_until": "2028-12-31",
     "source": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "915e053b00f1b85e699269418ce7da93dd3ed487f3318c6f1c33c70e1bfcfdfa",
+    "source_hash": "f553657588c0f8b2e19100af286d63762de64b250496f6e816f47a9ac5c78bde",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3073,7 +3074,7 @@
       }
     },
     "absence_rules": {
-      "daily_divisor_method": "by_25",
+      "daily_divisor_method": "by_month_hours",
       "daily_hours": null,
       "provenance": {
         "status": "verified",
@@ -3087,9 +3088,9 @@
           },
           "page": "160",
           "section": "Art. 24 - Divisore orario, Chimica - Concia e Settori accorpati",
-          "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 175. La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 25."
+          "quote": "La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 25. [...] Le quote relative alle ore normali non lavorate, o comunque non retribuibili, nell'ambito dell'orario contrattuale saranno così calcolate: retribuzione mensile / ore lavorative del mese. Per ore lavorative si intendono quelle che si sarebbero prestate secondo l'intero orario contrattuale aziendale come se non vi fossero state assenze di alcun genere (malattia, ferie, festività, ecc.)."
         },
-        "transformation": "The daily pay of the chimica-concia staff is the monthly pay over 25; the renewals of 2016, 2019, 2023 and 2026 leave art. 24 unchanged.",
+        "transformation": "Chimica - Concia e Settori accorpati: an unworked or unpaid hour is the monthly pay over the working hours of the month, weekday holidays included (by_month_hours); the daily pay of 1/25 is the divisor of the holiday pay (sunday_holidays.divisor). The renewals of 2016, 2019, 2023 and 2026 leave art. 24 unchanged.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -3239,7 +3240,8 @@
           "effective_from": "2020-01-01",
           "verification_status": "verified"
         }
-      }
+      },
+      "divisor": "25"
     },
     "parental_hourly": {
       "provenance": {
