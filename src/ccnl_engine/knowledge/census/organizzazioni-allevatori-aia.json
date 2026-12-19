@@ -480,11 +480,15 @@
         "section": "Art. 15"
       },
       "discriminant": "day_holiday_night",
-      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.time_supplements",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.time_supplements has related data; add a text-specific collected scenario for this variant and verify all quoted values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_aia_overtime_text.py::test_four_overtime_hours_at_the_rate_of_their_kind[day-30]",
+        "tests/knowledge/ccnl_engine/working_time/test_aia_overtime_text.py::test_four_overtime_hours_at_the_rate_of_their_kind[night-50]",
+        "tests/knowledge/ccnl_engine/working_time/test_aia_overtime_text.py::test_four_overtime_hours_at_the_rate_of_their_kind[holiday-50]"
+      ],
+      "remediation": "Recheck the rates of art. 15 against the signed text when it changes."
     },
     {
       "id": "overtime_holiday_night_70_percent",
@@ -495,11 +499,13 @@
         "section": "Art. 15"
       },
       "discriminant": "holiday_night_70_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.time_supplements",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Correct work_rules.time_supplements OT_NOTTURNO_FESTIVO rate 0.65 to signed art. 15 rate 0.70 and add a text-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_aia_overtime_text.py::test_four_overtime_hours_at_the_rate_of_their_kind[night-holiday-70]"
+      ],
+      "remediation": "Recheck the rate of art. 15 against the signed text when it changes."
     },
     {
       "id": "overtime_quadri_exempt",

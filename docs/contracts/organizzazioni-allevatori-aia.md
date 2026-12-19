@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 48 verified / 8 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 52 verified / 4 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-12-12 |
-| **Last review** | 2026-12-13 |
+| **Last review** | 2026-12-19 |
 | **Latest salary tranche** | 2026-09-01 |
 
 ## Review history
@@ -68,6 +68,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | The INPS rates of the agricultural apprentices against the INPS circulars 140/2012, 116/2013, 108/2018, 1/2023 and 43/2026. | corrected | The apprentice rates are sourced: employer 10% (L. 296/2006 art. 1 c. 773; INPS circ. 108/2018 p. 11), NASpI 1.31% 'dovuto per gli apprendisti, artigiani e non artigiani' (circ. 140/2012 p. 6) plus 0.30% (art. 25 L. 845/1978), CISOA 1.50% (circ. 1/2023 p. 3), the general apprentice regime applying to the agricultural contribution too (circ. 116/2013 p. 2). The disoccupazione agricola of 2.75% is not due: the apprentices are insured by the NASpI since 2013 (maintainer decision of 2026-12-05). The cooperatives of L. 240/1984 follow another regime (circ. 43/2026 p. 3) not used by this CCNL. |
 | 2026-12-10 | claude-opus-5-5 (ai) | The INPS sector of the employers of the CCNL and the CISOA of its operai and apprentices, against the INPS classification manual of May 2021, circ. 1/2023, circ. 104/2023 and allegato 1 to circ. 43/2026. | corrected | Confirmed: tax_sector agricoltura with the CISOA 1.50% in the operaio and the apprentice rates; the associazioni allevatori are aggregated to the agricoltura with the CISOA (manual PDF p. 38) and circ. 1/2023 (pp. 3, 5) makes the CISOA due on the apprentices of the imprese agricole.<br>Corrected: the apprentice note no longer says both that no source settles the CISOA and that the CISOA is sourced. |
 | 2026-12-13 | claude-opus-5-5 (ai) | The notice of art. 36 and 37, proposed by a separate model from the signed text and checked on its pages. | corrected | Art. 36 table, the cohort reduction, the halving for a resignation and the start from the middle or end of a month read on PDF pp. 39-40; the renewal of 12 December 2024 (Annex 2, pp. 62-63) changes pay only. Encoded: 48 bands over 13 levels. |
+| 2026-12-19 | claude-opus-5-5 (ai) | Art. 15 of the signed CCNL of 14 November 2023 (p. 21), the four overtime rates. | corrected | The night holiday overtime was 65%; the signed text says 'festivo notturno – 70%'. The day, holiday and night rates (30%, 50%, 50%) match and now cite the signed text instead of a press note. |
 
 ## Salary table
 
