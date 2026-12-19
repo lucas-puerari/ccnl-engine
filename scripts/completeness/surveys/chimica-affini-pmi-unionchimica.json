@@ -896,6 +896,17 @@
       "requirement_ids": [
         "workplace_injury_reinsertion_60_percent"
       ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "coincident_or_rest_day",
+      "clause": "Art. 19 b), coincidenze",
+      "text": 0,
+      "page": 148,
+      "quote": "- con il giorno destinato al riposo compensativo:",
+      "requirement_ids": [
+        "sunday_holiday_coincident_or_rest_day"
+      ]
     }
   ],
   "exclusions": [

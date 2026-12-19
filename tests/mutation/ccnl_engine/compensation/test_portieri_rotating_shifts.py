@@ -60,6 +60,7 @@ def _shift(result: PeriodResult) -> Decimal:
     )
 
 
+@pytest.mark.census("portieri-fabbricati-confedilizia")
 @pytest.mark.parametrize("kind", list(ShiftKind))
 def test_a_month_of_rotation_takes_27_percent_of_the_salario(kind: ShiftKind) -> None:
     """208 hours, day or night: 334.91 on a salario of 1240.42."""

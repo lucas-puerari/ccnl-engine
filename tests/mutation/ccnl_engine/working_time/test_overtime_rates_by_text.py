@@ -159,6 +159,7 @@ def test_dirigenza_general_fasce_have_no_art_71_band(level: str) -> None:
     assert not _bands(_DIRIGENZA, level).bands
 
 
+@pytest.mark.census("portieri-fabbricati-confedilizia")
 @pytest.mark.parametrize(
     ("level", "multiplier", "code", "tiers"),
     [
@@ -184,6 +185,7 @@ def test_portieri_daytime_overtime_by_profile(
     assert [b.code for b, _ in rate.tiers] == tiers
 
 
+@pytest.mark.census("portieri-fabbricati-confedilizia")
 @pytest.mark.parametrize(
     ("level", "multiplier", "code"),
     [("A1", "1.15", "OT_DIURNO"), ("B1", "1.20", "OT_DIURNO_PROFILI_B_C")],
@@ -198,6 +200,7 @@ def test_portieri_engine_pays_the_profile_rate(
     )
 
 
+@pytest.mark.census("portieri-fabbricati-confedilizia")
 @pytest.mark.parametrize("level", ["A1", "A9", "B2", "C3", "D2"])
 def test_portieri_night_overtime_at_forty(level: str) -> None:
     """Arts. 53 c. 4, 61 c. 3, 63 c. 3, 72 c. 4: 40% if straordinario."""

@@ -51,6 +51,7 @@ def _daily(km: str | None) -> object:
     return decision.inputs["daily_amount"]
 
 
+@pytest.mark.census("contoterzismo-caiagromec")
 @pytest.mark.parametrize(
     ("km", "daily"),
     [

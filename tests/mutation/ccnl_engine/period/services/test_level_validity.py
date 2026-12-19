@@ -53,6 +53,7 @@ def test_expired_level_must_be_restated(month: int) -> None:
         _run(2026, month)
 
 
+@pytest.mark.census("vigilanza-privata-federdat-sf")
 def test_last_valid_month() -> None:
     """June 2026 still pays the 865.68 F base plus zero allowances."""
     assert _run(2026, 6) == Decimal("865.68")

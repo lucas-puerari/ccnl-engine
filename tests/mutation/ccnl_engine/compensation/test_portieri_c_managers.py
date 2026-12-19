@@ -65,6 +65,7 @@ def _amount(result: PeriodResult, kind: str) -> Decimal:
     )
 
 
+@pytest.mark.census("portieri-fabbricati-confedilizia")
 @pytest.mark.parametrize(
     ("code", "values"),
     [
@@ -80,6 +81,7 @@ def test_printed_monthly_stipendio(code: str, values: tuple[str, str, str]) -> N
     ]
 
 
+@pytest.mark.census("portieri-fabbricati-confedilizia")
 @pytest.mark.parametrize(("code", "step"), [("C1", "23.33"), ("C2", "20.00")])
 def test_post_2004_seniority_step(code: str, step: str) -> None:
     """Art. 127 c. 4: the post-2004 triennial step of each profile."""
@@ -87,6 +89,7 @@ def test_post_2004_seniority_step(code: str, step: str) -> None:
     assert amounts[code].value_at(date(2026, 3, 1)) == Decimal(step)
 
 
+@pytest.mark.census("portieri-fabbricati-confedilizia")
 def test_c1_pays_the_function_allowance() -> None:
     """March 2026 C1: 2236.10 stipendio and 155.00 indennità di funzione."""
     result = _run("C1")
