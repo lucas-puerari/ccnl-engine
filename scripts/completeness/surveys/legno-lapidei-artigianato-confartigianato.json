@@ -1,0 +1,1274 @@
+{
+  "ccnl_id": "legno-lapidei-artigianato-confartigianato",
+  "texts": [
+    {
+      "url": "https://www.filleacgil.net/images/cannata/LAPIDEI/2014_CcnlLegnoLapideiArtigiani.pdf",
+      "sha256": "d5b66672860a63bf6e51adacccf6030ea09ddabaa88fc036f08bbb3bfcbbd6ef",
+      "version": "CCNL 25 marzo 2014",
+      "signed_on": "2014-03-25"
+    },
+    {
+      "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+      "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46",
+      "version": "Rinnovo 5 marzo 2024",
+      "signed_on": "2024-03-05"
+    },
+    {
+      "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+      "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462",
+      "version": "Verbale integrativo 15 marzo 2024",
+      "signed_on": "2024-03-15"
+    },
+    {
+      "url": "https://www.cna.it/wp-content/uploads/2025/02/Verbale-integrativo-CCNL-Area-Legno-CNA-17-febbraio-2025.pdf",
+      "sha256": "63d320183639a4a96e60d902a31d4c4cd60c8b2f3f87200928c250cd2339cd65",
+      "version": "Verbale integrativo 17 febbraio 2025",
+      "signed_on": "2025-02-17"
+    },
+    {
+      "url": "https://www.cna.it/wp-content/uploads/2024/03/Verbale-accordo-integrativo-CCNL-Area-Legno-Lapidei-Tabelle-retributive-15-marzo-2024.pdf",
+      "sha256": "105debf56f97b3227e580a42254f6bd179ab19c155107a28e3050794453e53e5",
+      "version": "Verbale integrativo 15 marzo 2024, altra riproduzione",
+      "signed_on": "2024-03-15"
+    },
+    {
+      "url": "https://www.fenealuil.it/wp-content/uploads/2014/10/CCNL-Legno-Lapidei-Artigiani-25.03.14.pdf",
+      "sha256": "6e40ca166cb3acb734bc103bf1692e60c4ca97344138d20dba07d66d59b3de30",
+      "version": "CCNL 25 marzo 2014, altra riproduzione",
+      "signed_on": "2014-03-25"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "extra_after_five_years_bundle_conflict",
+      "clause": "Art. 41",
+      "text": 0,
+      "page": 37,
+      "quote": "Il lavoratore ha diritto per ogni anno di servizio a un periodo di ferie di 160 ore retribuito pari a 4 settimane.",
+      "requirement_ids": [
+        "annual_leave_extra_after_five_years_bundle_conflict"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "standard_160_hours",
+      "clause": "Art. 41",
+      "text": 0,
+      "page": 37,
+      "quote": "Il lavoratore ha diritto per ogni anno di servizio a un periodo di ferie di 160 ore retribuito pari a 4 settimane.",
+      "requirement_ids": [
+        "annual_leave_standard_160_hours"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_stone_impiegati",
+      "clause": "Art. 55 comma 8 tabella lapidei impiegati",
+      "text": 0,
+      "page": 56,
+      "quote": "3º       70%     75%     80%       90%      95%     95%",
+      "requirement_ids": [
+        "base_salary_apprentice_stone_impiegati"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_stone_operai",
+      "clause": "Art. 55 comma 8 tabella lapidei operai",
+      "text": 0,
+      "page": 56,
+      "quote": "3º       70%     75%     80%       90%      95%",
+      "requirement_ids": [
+        "base_salary_apprentice_stone_operai"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_wood_impiegati",
+      "clause": "Art. 55 comma 8 tabella legno impiegati",
+      "text": 0,
+      "page": 56,
+      "quote": "3º       70%     75%     80%       90%      95%      95%",
+      "requirement_ids": [
+        "base_salary_apprentice_wood_impiegati"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_wood_operai",
+      "clause": "Art. 55 comma 8 tabella legno operai",
+      "text": 0,
+      "page": 56,
+      "quote": "1º        70%    70%     73%       73%      80%     80%       85%        85%        90%      90%",
+      "requirement_ids": [
+        "base_salary_apprentice_wood_operai"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "discontinuous_50_hours",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 36,
+      "quote": "la retribuzione base (minimo tabellare più indennità di contingenza) prevista per la corrispondente categoria degli operai di produzione, si divide per 174 e il quoziente ottenuto si moltiplica per 217,5.",
+      "requirement_ids": [
+        "base_salary_discontinuous_50_hours"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "higher_duties",
+      "clause": "Art. 26",
+      "text": 0,
+      "page": 30,
+      "quote": "deve essere corrisposta per il periodo in cui è adibito a tale attività, la retribuzione relativa alla categoria professionale superiore.",
+      "requirement_ids": [
+        "base_salary_higher_duties"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "hourly_divisor",
+      "clause": "Art. 42",
+      "text": 0,
+      "page": 37,
+      "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 174.",
+      "requirement_ids": [
+        "base_salary_hourly_divisor"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "stone_level_five_2026",
+      "clause": "Art. 44, terza e quarta tranche lapidei",
+      "text": 2,
+      "page": 6,
+      "quote": "5 1678,71 40 1718,71",
+      "requirement_ids": [
+        "base_salary_stone_level_five_2026"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "stone_other_levels_2026",
+      "clause": "Art. 44, terza e quarta tranche lapidei",
+      "text": 2,
+      "page": 6,
+      "quote": "1 2278,27 54,29 2332,56",
+      "requirement_ids": [
+        "base_salary_stone_other_levels_2026"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "stone_pmi_2026",
+      "clause": "Art. 44, PMI lapidei",
+      "text": 2,
+      "page": 11,
+      "quote": "5 1689,71 40 1729,71",
+      "requirement_ids": [
+        "base_salary_stone_pmi_2026"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "wood_d_january_2026",
+      "clause": "Art. 44, tabella imprese artigiane legno",
+      "text": 2,
+      "page": 3,
+      "quote": "D 1549,71 50 1599,71",
+      "requirement_ids": [
+        "base_salary_wood_d_january_2026"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "wood_october_2026",
+      "clause": "Art. 44, quarta tranche legno",
+      "text": 2,
+      "page": 4,
+      "quote": "D 1639,71 35 1674,71",
+      "requirement_ids": [
+        "base_salary_wood_october_2026"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "wood_other_levels_2026",
+      "clause": "Art. 44, tabella imprese artigiane legno",
+      "text": 2,
+      "page": 4,
+      "quote": "A 2028,59 50,72 2079,31",
+      "requirement_ids": [
+        "base_salary_wood_other_levels_2026"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "wood_pmi_2026",
+      "clause": "Art. 44, PMI legno",
+      "text": 2,
+      "page": 9,
+      "quote": "D 1650,71 36 1686,71",
+      "requirement_ids": [
+        "base_salary_wood_pmi_2026"
+      ]
+    },
+    {
+      "id": "bereavement_leave",
+      "variant": "stone",
+      "clause": "Art. 66",
+      "text": 0,
+      "page": 64,
+      "quote": "al lavoratore sarà concesso un permesso retribuito di tre giorni lavorativi all'anno in caso di decesso o di documentata grave infermità del coniuge",
+      "requirement_ids": [
+        "bereavement_leave_stone"
+      ]
+    },
+    {
+      "id": "bilateral_alternative",
+      "variant": "apprentice",
+      "clause": "Art. 17 comma 4",
+      "text": 0,
+      "page": 17,
+      "quote": "Per gli apprendisti, l’importo andrà riproporzionato alla percentuale di retribuzione riconosciuta.",
+      "requirement_ids": [
+        "bilateral_alternative_apprentice"
+      ]
+    },
+    {
+      "id": "bilateral_alternative",
+      "variant": "full_time",
+      "clause": "Art. 17 comma 4",
+      "text": 0,
+      "page": 17,
+      "quote": "le imprese non aderenti alla bilateralità e che non versano il relativo contributo dovranno erogare a ciascun lavoratore un importo forfetario pari a € 25 lordi mensili per tredici mensilità.",
+      "requirement_ids": [
+        "bilateral_alternative_full_time"
+      ]
+    },
+    {
+      "id": "bilateral_alternative",
+      "variant": "part_time",
+      "clause": "Art. 17 comma 4",
+      "text": 0,
+      "page": 17,
+      "quote": "In caso di lavoratori assunti con contratto part-time, tale importo è corrisposto proporzionalmente all’orario di lavoro e, in tal caso, il frazionamento si ottiene utilizzando il divisore previsto dal CCNL.",
+      "requirement_ids": [
+        "bilateral_alternative_part_time"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "employer",
+      "clause": "Art. 17",
+      "text": 0,
+      "page": 17,
+      "quote": "Il contributo, pari ad Euro 125 annui per ogni lavoratore dipendente, anche a tempo determinato, sarà frazionato in 12 quote mensili ciascuna delle quali di importo pari a 10,42 €.",
+      "requirement_ids": [
+        "bilateral_funds_employer"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "travel_expenses",
+      "clause": "Arts. 48 e 48 bis",
+      "text": 0,
+      "page": 46,
+      "quote": "b) rimborso delle spese di vitto e alloggio, nei limiti della normalità, quando la durata della trasferta obblighi il lavoratore a sostenere tali spese;",
+      "requirement_ids": [
+        "board_lodging_travel_expenses"
+      ]
+    },
+    {
+      "id": "cash_allowance",
+      "variant": "stone_impiegati",
+      "clause": "Art. 101",
+      "text": 0,
+      "page": 74,
+      "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile del gruppo di appartenenza e della indennità di contingenza.",
+      "requirement_ids": [
+        "cash_allowance_stone_impiegati"
+      ]
+    },
+    {
+      "id": "cash_allowance",
+      "variant": "wood_impiegati",
+      "clause": "Art. 83",
+      "text": 0,
+      "page": 68,
+      "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile del gruppo di appartenenza e della indennità di contingenza.",
+      "requirement_ids": [
+        "cash_allowance_wood_impiegati"
+      ]
+    },
+    {
+      "id": "flexibility",
+      "variant": "stone_88_hours",
+      "clause": "Art. 30 bis",
+      "text": 0,
+      "page": 33,
+      "quote": "Per le ore prestate oltre l'orario contrattuale verrà corrisposta una maggiorazione del 10% da calcolarsi sulla retribuzione oraria normale di fatto, da liquidare nei periodi di superamento dell'orario.",
+      "requirement_ids": [
+        "flexibility_stone_88_hours"
+      ]
+    },
+    {
+      "id": "flexibility",
+      "variant": "wood_61_to_96_hours",
+      "clause": "Art. 30",
+      "text": 0,
+      "page": 33,
+      "quote": "per le ore di flessibilità eccedenti le sessanta e fino al massimo delle novantasei ore, verrà riconosciuta una maggiorazione del 15%.",
+      "requirement_ids": [
+        "flexibility_wood_61_to_96_hours"
+      ]
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "stone_region",
+      "clause": "Art. 94",
+      "text": 0,
+      "page": 72,
+      "quote": "Per i lavori che presentano condizioni di particolare difficoltà quali i lavori su scale aree, con funi in tecchia o parete, su posti a sbalzo, su bilance o zattere potranno essere corrisposti compensi la cui misura verrà determinata con accordi a livello regionale.",
+      "requirement_ids": [
+        "hardship_allowance_stone_region"
+      ]
+    },
+    {
+      "id": "hazardous_work",
+      "variant": "wood",
+      "clause": "Art. 80",
+      "text": 0,
+      "page": 67,
+      "quote": "verrà corrisposta una indennità speciale del 10% sulla retribuzione tabellare con facoltà alle aziende di assorbire fino a concorrenza quanto eventualmente già concesso allo stesso titolo.",
+      "requirement_ids": [
+        "hazardous_work_wood"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "sanarti_employer",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 18,
+      "quote": "Con pari decorrenza è attivato un contributo a carico dell’azienda pari a 10,42 euro mensili per 12 mensilità.",
+      "requirement_ids": [
+        "health_fund_sanarti_employer"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "sanarti_nonmember",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 18,
+      "quote": "pari a 25€ lordi mensili per 13 mensilità cosi come previsto dal presente CCNL.",
+      "requirement_ids": [
+        "health_fund_sanarti_nonmember"
+      ]
+    },
+    {
+      "id": "holiday_pay",
+      "variant": "abolished_november_fourth",
+      "clause": "Art. 36",
+      "text": 0,
+      "page": 36,
+      "quote": "il lavoratore beneficierà del trattamento economico previsto per le festività che coincidono con la domenica.",
+      "requirement_ids": [
+        "holiday_pay_abolished_november_fourth"
+      ]
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "all",
+      "clause": "Art. 50",
+      "text": 0,
+      "page": 50,
+      "quote": "In caso di matrimonio compete al lavoratore ed alla lavoratrice non in prova, un congedo matrimoniale di 15 giorni consecutivi di calendario remunerati con la retribuzione di fatto (pari ad 80 ore) comprensiva di quanto corrisposto dall'INPS.",
+      "requirement_ids": [
+        "marriage_leave_all"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "supplement_100_net",
+      "clause": "Art. 51",
+      "text": 0,
+      "page": 50,
+      "quote": "Nel periodo di congedo di maternità (cinque mesi) alla lavoratrice sarà corrisposta una integrazione del trattamento corrisposto dall'Istituto assicuratore fino a garantire il 100% della retribuzione di fatto netta.",
+      "requirement_ids": [
+        "maternity_supplement_100_net"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "stone_nonshift",
+      "clause": "Art. 29 bis",
+      "text": 0,
+      "page": 32,
+      "quote": "- lavoro notturno non compreso in turni avvicendati: 50%",
+      "requirement_ids": [
+        "night_work_stone_nonshift"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "stone_shift",
+      "clause": "Art. 29 bis",
+      "text": 0,
+      "page": 32,
+      "quote": "- lavoro notturno in turni avvicendati: 18%",
+      "requirement_ids": [
+        "night_work_stone_shift"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "wood_regular",
+      "clause": "Art. 29",
+      "text": 0,
+      "page": 32,
+      "quote": "- lavoro notturno 35%;",
+      "requirement_ids": [
+        "night_work_wood_regular"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "wood_shift",
+      "clause": "Art. 29",
+      "text": 0,
+      "page": 32,
+      "quote": "- lavoro notturno a turni 25%;",
+      "requirement_ids": [
+        "night_work_wood_shift"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "stone_sixth_day",
+      "clause": "Art. 29 bis",
+      "text": 0,
+      "page": 32,
+      "quote": "ore successive: 50%",
+      "requirement_ids": [
+        "overtime_stone_sixth_day"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "wood_weekday",
+      "clause": "Art. 29",
+      "text": 0,
+      "page": 32,
+      "quote": "- lavoro straordinario 28%;",
+      "requirement_ids": [
+        "overtime_wood_weekday"
+      ]
+    },
+    {
+      "id": "paid_break",
+      "variant": "wood_shift",
+      "clause": "Art. 40",
+      "text": 0,
+      "page": 37,
+      "quote": "Ai lavoratori che effettuano l'orario continuo di 8 ore giornaliere è concesso un riposo retribuito di mezz'ora per consumare il pasto.",
+      "requirement_ids": [
+        "paid_break_wood_shift"
+      ]
+    },
+    {
+      "id": "paid_break",
+      "variant": "wood_shortened",
+      "clause": "Art. 31",
+      "text": 0,
+      "page": 33,
+      "quote": "tale pausa potrà essere ridotta eccezionalmente, di comune accordo, a 15 minuti retribuiti.",
+      "requirement_ids": [
+        "paid_break_wood_shortened"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "abolished_holidays",
+      "clause": "Art. 36",
+      "text": 0,
+      "page": 36,
+      "quote": "Sono istituiti gruppi di 8 ore di permessi retribuiti in sostituzione delle 4 festività abolite dalla L. n. 54/1977 e successive modificazioni.",
+      "requirement_ids": [
+        "paid_leave_abolished_holidays"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "stone_rol_16_hours",
+      "clause": "Art. 27 bis",
+      "text": 0,
+      "page": 31,
+      "quote": "Le parti convengono che, a partire dal 1º gennaio 1996, ogni lavoratore avrà diritto a permessi retribuiti pari a 16 ore per anno solare.",
+      "requirement_ids": [
+        "paid_leave_stone_rol_16_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "wood_rol_16_hours",
+      "clause": "Art. 37",
+      "text": 0,
+      "page": 36,
+      "quote": "A partire dal 1º gennaio 1989 ogni lavoratore avrà diritto a permessi retribuiti pari a 8 ore per anno solare.",
+      "requirement_ids": [
+        "paid_leave_wood_rol_16_hours"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_eight_percent",
+      "clause": "Art. 53 lett. b",
+      "text": 0,
+      "page": 51,
+      "quote": "Le variazioni della collocazione temporale della prestazione lavorativa comportano, per il periodo in cui la variazione stessa viene effettuata, una maggiorazione retributiva dell'8%.",
+      "requirement_ids": [
+        "part_time_elastic_eight_percent"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "proportional_all_institutes",
+      "clause": "Art. 53 lett. a",
+      "text": 0,
+      "page": 51,
+      "quote": "Il trattamento economico e tutti gli istituti contrattuali sono proporzionati all'orario concordato, sulla base del rapporto tra l'orario ridotto ed il corrispondente orario ordinario previsto per il personale a tempo pieno.",
+      "requirement_ids": [
+        "part_time_proportional_all_institutes"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplementary_ten_percent",
+      "clause": "Art. 53 lett. c",
+      "text": 0,
+      "page": 51,
+      "quote": "Tale lavoro supplementare, verrà compensato, salvo condizioni di miglior favore, con la maggiorazione del 10%.",
+      "requirement_ids": [
+        "part_time_supplementary_ten_percent"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "homeworkers",
+      "clause": "Art. 56 comma 5",
+      "text": 0,
+      "page": 61,
+      "quote": "una maggiorazione del 22% (ventidue per cento) da computarsi sull'ammontare complessivo della retribuzione globale percepita dal lavoratore stesso, nel corso del periodo considerato.",
+      "requirement_ids": [
+        "piecework_homeworkers"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "wood_minimum_five_percent",
+      "clause": "Art. 46",
+      "text": 0,
+      "page": 45,
+      "quote": "Le tariffe di cottimo devono essere fissate dall'impresa in modo di garantire all'operaio di normale capacità ed operosità il conseguimento di un utile di cottimo non inferiore al 5% del minimo di paga tabellare.",
+      "requirement_ids": [
+        "piecework_wood_minimum_five_percent"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "apprentice_from_2025",
+      "clause": "Art. 55, comma 21",
+      "text": 1,
+      "page": 4,
+      "quote": "L'importo dello scatto di anzianità maturato durante il periodo di apprendistato è di 8 euro.",
+      "requirement_ids": [
+        "seniority_apprentice_from_2025"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "stone_level_five_post_2025",
+      "clause": "Art. 45 bis",
+      "text": 3,
+      "page": 4,
+      "quote": "Gli scatti di anzianità che matureranno a far data dal 1° gennaio 2025 corrisponderanno ai seguenti nuovi importi:",
+      "requirement_ids": [
+        "seniority_stone_level_five_post_2025"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "stone_maxed_2024",
+      "clause": "Art. 45 bis",
+      "text": 3,
+      "page": 4,
+      "quote": "Ai lavoratori che hanno raggiunto il numero massimo di scatti previsti alla data del 31 dicembre 2024 verrà riconosciuto esclusivamente un aumento di 5 euro sull’ultimo dei 5 scatti maturati nel",
+      "requirement_ids": [
+        "seniority_stone_maxed_2024"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "stone_other_post_2025",
+      "clause": "Art. 45 bis",
+      "text": 1,
+      "page": 5,
+      "quote": "2° 16,36",
+      "requirement_ids": [
+        "seniority_stone_other_post_2025"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "wood_maxed_2024",
+      "clause": "Art. 45",
+      "text": 3,
+      "page": 2,
+      "quote": "Ai lavoratori che hanno raggiunto il numero massimo di scatti previsti alla data del 31 dicembre 2024 verrà riconosciuto esclusivamente un aumento di 5 euro sull'ultimo dei 5 scatti maturati nel",
+      "requirement_ids": [
+        "seniority_wood_maxed_2024"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "wood_other_post_2025",
+      "clause": "Art. 45",
+      "text": 3,
+      "page": 2,
+      "quote": "euro 20,494;",
+      "requirement_ids": [
+        "seniority_wood_other_post_2025"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "apprentice_stone",
+      "clause": "Art. 55, comma 13",
+      "text": 0,
+      "page": 58,
+      "quote": "Agli apprendisti trova applicazione il trattamento economico di malattia previsto per i lavoratori non apprendisti inquadrati nelle categorie di riferimento, fino al 180º giorno di evento morboso.",
+      "requirement_ids": [
+        "sickness_apprentice_stone"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "apprentice_wood",
+      "clause": "Art. 55, comma 13",
+      "text": 0,
+      "page": 58,
+      "quote": "Agli apprendisti trova applicazione il trattamento economico di malattia previsto per i lavoratori non apprendisti inquadrati nelle categorie di riferimento, fino al 180º giorno di evento morboso.",
+      "requirement_ids": [
+        "sickness_apprentice_wood"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "serious_illness",
+      "clause": "Art. 49, comporto grave infermità",
+      "text": 0,
+      "page": 50,
+      "quote": "I lavoratori affetti da patologie oncologiche certificate da parte delle strutture ospedaliere e/o delle AA.SS.LL. hanno diritto ad un prolungamento del periodo di comporto per ulteriori 12 mesi in un periodo di 24 mesi consecutivi.",
+      "requirement_ids": [
+        "sickness_serious_illness"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "stone_impiegati",
+      "clause": "Art. 49, lapidei impiegati",
+      "text": 0,
+      "page": 49,
+      "quote": "Agli impiegati in caso di malattia, sarà garantito un trattamento economico pari all'intera retribuzione globale per i primi sei mesi.",
+      "requirement_ids": [
+        "sickness_stone_impiegati"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "stone_operai",
+      "clause": "Art. 49, lapidei operai",
+      "text": 0,
+      "page": 49,
+      "quote": "- il 100% della retribuzione netta per i primi 3 giorni in caso di malattia superiore a 6 giorni;",
+      "requirement_ids": [
+        "sickness_stone_operai"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "wood_impiegati",
+      "clause": "Art. 49, legno ex impiegati",
+      "text": 0,
+      "page": 48,
+      "quote": "Ai lavoratori della Parte Ex Impiegati le imprese garantiranno, in caso di malattia, un trattamento economico pari all'intera retribuzione globale per i primi sei mesi.",
+      "requirement_ids": [
+        "sickness_wood_impiegati"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "wood_operai",
+      "clause": "Art. 49, legno ex operai",
+      "text": 0,
+      "page": 48,
+      "quote": "- il 100% della retribuzione netta per i primi 3 giorni in caso di malattia superiore a 7 giorni;",
+      "requirement_ids": [
+        "sickness_wood_operai"
+      ]
+    },
+    {
+      "id": "study_leave",
+      "variant": "courses",
+      "clause": "Art. 58",
+      "text": 0,
+      "page": 62,
+      "quote": "Il lavoratore potrà richiedere permessi retribuiti per un massimo di 150 (centocinquanta) ore di un triennio, usufruibili anche in un solo anno, sempreché il corso al quale il lavoratore intende partecipare si svolga per un numero di ore doppie di quelle richieste come permesso retribuito.",
+      "requirement_ids": [
+        "study_leave_courses"
+      ]
+    },
+    {
+      "id": "study_leave",
+      "variant": "exam_days",
+      "clause": "Art. 57",
+      "text": 0,
+      "page": 61,
+      "quote": "I lavoratori studenti, compresi quelli universitari, che devono sostenere prova di esame, hanno diritto a fruire di permessi giornalieri retribuiti.",
+      "requirement_ids": [
+        "study_leave_exam_days"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "coincident_sunday",
+      "clause": "Art. 35",
+      "text": 0,
+      "page": 35,
+      "quote": "Qualora una delle festività elencate ai punti b), c) e d) del 1º comma cada di domenica ai lavoratori è dovuta, in aggiunta alla normale retribuzione globale, l'importo di una quota giornaliera della retribuzione di fatto.",
+      "requirement_ids": [
+        "sunday_holiday_coincident_sunday"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "stone_worked",
+      "clause": "Art. 29 bis",
+      "text": 0,
+      "page": 32,
+      "quote": "- lavoro festivo con riposo compensativo: 12%",
+      "requirement_ids": [
+        "sunday_holiday_stone_worked"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "wood_worked",
+      "clause": "Art. 29",
+      "text": 0,
+      "page": 32,
+      "quote": "- lavoro festivo 40%;",
+      "requirement_ids": [
+        "sunday_holiday_wood_worked"
+      ]
+    },
+    {
+      "id": "supplementary_pension",
+      "variant": "employer_employee",
+      "clause": "Art. 77",
+      "text": 0,
+      "page": 66,
+      "quote": "- 1% a carico dell'impresa.",
+      "requirement_ids": [
+        "supplementary_pension_employer_employee"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "stone_all",
+      "clause": "Art. 99 modificato",
+      "text": 1,
+      "page": 6,
+      "quote": "59 1 mese",
+      "requirement_ids": [
+        "termination_notice_stone_all"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "wood_impiegati",
+      "clause": "Art. 86",
+      "text": 0,
+      "page": 69,
+      "quote": "Fino a 5 anni          1 mese e mezzo          1 mese",
+      "requirement_ids": [
+        "termination_notice_wood_impiegati"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "wood_operai",
+      "clause": "Art. 91 modificato",
+      "text": 1,
+      "page": 5,
+      "quote": "AS 2 mesi",
+      "requirement_ids": [
+        "termination_notice_wood_operai"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "stone_legacy",
+      "clause": "Art. 100",
+      "text": 0,
+      "page": 74,
+      "quote": "Per l'anzianità precedentemente al 31 dicembre 1989 valgono, in ogni caso, le norme contrattuali applicate o comunque indicate nelle dichiarazioni obbligatorie (INPS - INAIL - Ispettorato del lavoro, ecc.) oppure nelle contrattazioni regionali e territoriali, fra le parti, a quella data in vigore.",
+      "requirement_ids": [
+        "termination_tfr_stone_legacy"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "wood_impiegati",
+      "clause": "Art. 87",
+      "text": 0,
+      "page": 69,
+      "quote": "La quota annua è ottenuta dividendo per 13,5 gli elementi retributivi a carattere continuativo corrisposti nell'anno al lavoratore.",
+      "requirement_ids": [
+        "termination_tfr_wood_impiegati"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "wood_operai",
+      "clause": "Art. 92",
+      "text": 0,
+      "page": 71,
+      "quote": "La quota annua, ottenuta dividendo per 13,5 gli elementi retributivi a carattere continuativo corrisposti nell'anno al lavoratore, sarà computata sulla base dei trentesimi indicati nella seguente tabella.",
+      "requirement_ids": [
+        "termination_tfr_wood_operai"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "all",
+      "clause": "Arts. 47 e 47 bis",
+      "text": 0,
+      "page": 45,
+      "quote": "L'impresa è tenuta a corrispondere per ciascun anno al lavoratore considerato in servizio una gratifica pari ad una mensilità di retribuzione globale di fatto.",
+      "requirement_ids": [
+        "thirteenth_month_all"
+      ]
+    },
+    {
+      "id": "time_bank",
+      "variant": "stone_individual",
+      "clause": "Art. 34 bis",
+      "text": 0,
+      "page": 35,
+      "quote": "Il lavoratore che accetta questa modalità di recupero delle ore supplementari e straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore permesso retribuito pari al 4% delle ore accumulate come previsto dal comma precedente.",
+      "requirement_ids": [
+        "time_bank_stone_individual"
+      ]
+    },
+    {
+      "id": "time_bank",
+      "variant": "wood_individual",
+      "clause": "Arts. 33-34",
+      "text": 0,
+      "page": 34,
+      "quote": "Il lavoratore che accetta questa modalità di recupero delle ore supplementari e straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore di permesso retribuite pari al 4% delle ore accumulate come previsto dal comma precedente.",
+      "requirement_ids": [
+        "time_bank_wood_individual"
+      ]
+    },
+    {
+      "id": "tools_allowance",
+      "variant": "wood_personal_tools",
+      "clause": "Art. 79",
+      "text": 0,
+      "page": 67,
+      "quote": "Qualora il dipendente lavorasse con utensili di sua proprietà, l'azienda dovrà corrispondergli una indennità di consumo ferri la cui misura verrà stabilita dalle Organizzazioni territoriali.",
+      "requirement_ids": [
+        "tools_allowance_wood_personal_tools"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "stone_overnight",
+      "clause": "Art. 48 bis",
+      "text": 0,
+      "page": 47,
+      "quote": "20% della retribuzione giornaliera per tutto il periodo di durata della trasferta.",
+      "requirement_ids": [
+        "travel_allowance_stone_overnight"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "wood_day",
+      "clause": "Art. 48 lett. A",
+      "text": 0,
+      "page": 46,
+      "quote": "4) una indennità del 15% per le ore di lavoro effettivamente prestate.",
+      "requirement_ids": [
+        "travel_allowance_wood_day"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "wood_overnight",
+      "clause": "Art. 48 lett. B",
+      "text": 0,
+      "page": 46,
+      "quote": "d) una indennità di trasferta pari al 20% della retribuzione giornaliera.",
+      "requirement_ids": [
+        "travel_allowance_wood_overnight"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "assembly_10_hours",
+      "clause": "Art. 10",
+      "text": 0,
+      "page": 14,
+      "quote": "Vengono riconosciute a titolo di diritto di assemblea dieci ore annue di permessi retribuiti per ogni lavoratore dipendente, da usufruirsi collettivamente.",
+      "requirement_ids": [
+        "union_leave_assembly_10_hours"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "union_officers",
+      "clause": "Art. 11",
+      "text": 0,
+      "page": 14,
+      "quote": "verranno concessi permessi retribuiti nella misura di 4 ore per dipendente con un minimo di 16 ore annue.",
+      "requirement_ids": [
+        "union_leave_union_officers"
+      ]
+    },
+    {
+      "id": "violence_leave",
+      "variant": "additional_two_months",
+      "clause": "Nuovo articolo, congedi donne vittime di violenza",
+      "text": 1,
+      "page": 3,
+      "quote": "Durante questi 2 mesi la lavoratrice ha diritto ad una indennità erogata dall'azienda, pari al 30% della retribuzione tabellare.",
+      "requirement_ids": [
+        "violence_leave_additional_two_months"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "stone_entry_seven",
+      "clause": "Art. 24 bis",
+      "text": 0,
+      "page": 29,
+      "quote": "trascorsi 12 mesi di addestramento accederanno al 6º livello.",
+      "requirement_ids": [
+        "worker_category_stone_entry_seven"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "wood_entry_f",
+      "clause": "Art. 24",
+      "text": 0,
+      "page": 25,
+      "quote": "Tali lavoratori permarranno in tale categoria per un periodo massimo di 12 mesi di calendario dalla data di assunzione, decorsi i quali saranno automaticamente inquadrati nella categoria E.",
+      "requirement_ids": [
+        "worker_category_wood_entry_f"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "stone_standard",
+      "clause": "Art. 27 bis",
+      "text": 0,
+      "page": 31,
+      "quote": "La durata dell'orario di lavoro viene stabilita in 40 ore settimanali, distribuite su 5 giorni con riposo di norma cadente il sabato.",
+      "requirement_ids": [
+        "working_hours_stone_standard"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "wood_standard",
+      "clause": "Art. 27",
+      "text": 0,
+      "page": 30,
+      "quote": "La durata dell'orario di lavoro viene stabilita in 40 ore settimanali, distribuite su 5 giorni con riposo di norma cadente il sabato.",
+      "requirement_ids": [
+        "working_hours_wood_standard"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "wood_and_stone",
+      "clause": "Art. 49",
+      "text": 0,
+      "page": 48,
+      "quote": "In caso di malattia professionale o di infortunio, le imprese garantiranno ai lavoratori assenti una integrazione della indennità percepita dall'istituto assicuratore, fino al 100% della retribuzione netta dal 1º giorno e sino a guarigione clinica.",
+      "requirement_ids": [
+        "workplace_injury_wood_and_stone"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "front_matter",
+      "clause": "pp. 1-8",
+      "text": 0,
+      "page": 1,
+      "quote": "CONTRATTO COLLETTIVO",
+      "reason": "Signatures, contents and scope introduction do not state a payable rule."
+    },
+    {
+      "institute": "industrial_scope",
+      "clause": "Art. 1",
+      "text": 0,
+      "page": 9,
+      "quote": "Art. 1 - Sfera di applicazione",
+      "reason": "Defines covered industries; not a payroll entitlement."
+    },
+    {
+      "institute": "union_relations",
+      "clause": "Arts. 4-9",
+      "text": 0,
+      "page": 11,
+      "quote": "Art. 4 - Relazioni sindacali",
+      "reason": "Consultation, observatories and social responsibility only; any regional pay is separate second-level bargaining."
+    },
+    {
+      "institute": "y2014_union_renewal_fee",
+      "clause": "Art. 13",
+      "text": 0,
+      "page": 14,
+      "quote": "le aziende effettueranno una ritenuta di Euro 25 sulla retribuzione del mese di giugno 2014",
+      "reason": "One-time 2014 payroll deduction, not due 2026-27."
+    },
+    {
+      "institute": "workplace_safety",
+      "clause": "Arts. 14-16",
+      "text": 0,
+      "page": 15,
+      "quote": "Art. 15 Ambiente di lavoro per il Settore Legno, Arredamento e Mobili",
+      "reason": "Safety and dispute procedures; not a direct contractual payment."
+    },
+    {
+      "institute": "old_bilateral_transition",
+      "clause": "Art. 17 norma transitoria",
+      "text": 0,
+      "page": 18,
+      "quote": "fino alla data del 31/12/2010.",
+      "reason": "Expired transition for historical contributions, not payable 2026-27."
+    },
+    {
+      "institute": "hiring_procedure",
+      "clause": "Arts. 20-23",
+      "text": 0,
+      "page": 19,
+      "quote": "Art. 20 Assunzione",
+      "reason": "Hiring documents, certificate and medical examination are administrative."
+    },
+    {
+      "institute": "obsolete_cs_regrading",
+      "clause": "Art. 24 nota transitoria",
+      "text": 0,
+      "page": 22,
+      "quote": "entro il 31 marzo 2008.",
+      "reason": "Deadline expired in 2008; current CS qualification still applies."
+    },
+    {
+      "institute": "classification_commission",
+      "clause": "Art. 24 bis dichiarazione",
+      "text": 0,
+      "page": 29,
+      "quote": "le declaratorie ed i profili professionali per i settori cemento, calce, gesso e laterizi.",
+      "reason": "Prospective commission, no presently computable payment."
+    },
+    {
+      "institute": "regional_time_bank_agreement",
+      "clause": "Arts. 32-32 bis",
+      "text": 0,
+      "page": 34,
+      "quote": "Le parti regionali potranno altresì individuare le diverse combinazioni di utilizzo della \"banca-ore\"",
+      "reason": "Optional regional negotiations; separate regional agreements are not this national text."
+    },
+    {
+      "institute": "y2014_lump_sum",
+      "clause": "Art. 44",
+      "text": 0,
+      "page": 38,
+      "quote": "con la retribuzione del mese di settembre 2015.",
+      "reason": "Last one-time 2014 renewal instalment paid September 2015."
+    },
+    {
+      "institute": "historic_2014_salary",
+      "clause": "Art. 44 tabelle",
+      "text": 0,
+      "page": 39,
+      "quote": "€ 1.757,37",
+      "reason": "2014-2015 salaries replaced by 2024-2026 signed tables; historical pay not due 2026-27."
+    },
+    {
+      "institute": "mutual_fund_plans",
+      "clause": "Art. 49 dichiarazione",
+      "text": 0,
+      "page": 49,
+      "quote": "Le parti si incontreranno entro sei mesi dalla data di sottoscrizione del presente accordo",
+      "reason": "Merely proposal to negotiate future sickness fund; no current payable rule."
+    },
+    {
+      "institute": "fixed_term_hiring",
+      "clause": "Art. 54",
+      "text": 0,
+      "page": 52,
+      "quote": "Art. 54 Contratto a tempo determinato",
+      "reason": "Hiring quotas, extension and priority process only; no extra economic entitlement."
+    },
+    {
+      "institute": "training_plan",
+      "clause": "Art. 55 commi 9-12",
+      "text": 0,
+      "page": 57,
+      "quote": "Il tutor o referente aziendale per l'apprendistato ha il compito di affiancare l'apprendista",
+      "reason": "Training and tutor procedure; apprentice pay elsewhere separately inventoried."
+    },
+    {
+      "institute": "unpaid_education_leave",
+      "clause": "Art. 60",
+      "text": 0,
+      "page": 63,
+      "quote": "Durante il congedo il dipendente ha diritto alla sola conservazione del posto.",
+      "reason": "No wage is payable on this educational leave."
+    },
+    {
+      "institute": "unpaid_rehabilitation_leave",
+      "clause": "Art. 62",
+      "text": 0,
+      "page": 64,
+      "quote": "L'aspettativa di cui al presente articolo non comporta alcun costo diretto, indiretto e differito per l'impresa",
+      "reason": "Expressly no payroll cost."
+    },
+    {
+      "institute": "unpaid_stone_personal_leave",
+      "clause": "Arts. 67-69 bis",
+      "text": 0,
+      "page": 65,
+      "quote": "I periodi di aspettativa di cui agli articoli 67 e 68 non sono retribuiti",
+      "reason": "Explicitly unpaid personal and rehabilitation leave."
+    },
+    {
+      "institute": "discipline_wood",
+      "clause": "Arts. 84-90",
+      "text": 0,
+      "page": 68,
+      "quote": "Art. 85 Provvedimenti disciplinari per gli ex impiegati",
+      "reason": "Sanctions and disciplinary procedure, not remuneration owed; notice for normal dismissal separately covered."
+    },
+    {
+      "institute": "y2014_old_notice_wood",
+      "clause": "Art. 91",
+      "text": 0,
+      "page": 71,
+      "quote": "con un preavviso di sei giorni.",
+      "reason": "Wood operai notice superseded by signed 2024 revision."
+    },
+    {
+      "institute": "stone_work_clothes",
+      "clause": "Art. 93",
+      "text": 0,
+      "page": 72,
+      "quote": "concessa in dotazione individuale, annualmente, dalle rispettive aziende, una tuta da lavoro.",
+      "reason": "In-kind issue of work clothing, not a payroll-computed wage or cash allowance."
+    },
+    {
+      "institute": "discipline_stone",
+      "clause": "Arts. 95-98",
+      "text": 0,
+      "page": 73,
+      "quote": "Art. 97 Provvedimenti disciplinari",
+      "reason": "Sanctions and disciplinary procedure, not remuneration owed."
+    },
+    {
+      "institute": "y2014_old_notice_stone",
+      "clause": "Art. 99",
+      "text": 0,
+      "page": 74,
+      "quote": "Art. 99 Preavviso di licenziamento e di dimissioni",
+      "reason": "Stone notice table superseded by signed 2024 revision."
+    },
+    {
+      "institute": "y2024_classification_commission",
+      "clause": "Nuovo articolo commissione",
+      "text": 1,
+      "page": 2,
+      "quote": "verrà costituita una commissione tecnica",
+      "reason": "Future negotiating body, no new payable grade yet."
+    },
+    {
+      "institute": "y2024_fixed_term_conditions",
+      "clause": "Art. 54",
+      "text": 1,
+      "page": 2,
+      "quote": "Tutte le causali di ricorso al contratto a tempo determinato previste dalla legge e dal presente CCNL sono alternative tra loro.",
+      "reason": "Fixed-term contract eligibility, not payroll."
+    },
+    {
+      "institute": "y2024_training_initiative",
+      "clause": "Nota a verbale",
+      "text": 1,
+      "page": 3,
+      "quote": "Le Parti ritengono che la formazione continua erogata da Fondartigianato riveste un ruolo fondamentale",
+      "reason": "Training planning, no additional remuneration."
+    },
+    {
+      "institute": "y2024_payslip_reporting",
+      "clause": "Nuovo articolo bilateralità",
+      "text": 1,
+      "page": 4,
+      "quote": "L'azienda è tenuta a dare evidenza della quota di versamento alla Bilateralità (EBNA-FSBA) e a San.Arti. nel cedolino paga mensile.",
+      "reason": "Payslip display procedure; actual contribution obligations separately inventoried."
+    },
+    {
+      "institute": "y2024_lump_sum",
+      "clause": "Nuovo art. 44",
+      "text": 1,
+      "page": 7,
+      "quote": "la prima con la retribuzione del mese di aprile 2024, la seconda con la retribuzione del mese di maggio 2024.",
+      "reason": "Both 2024 lump-sum instalments already paid before 2026."
+    },
+    {
+      "institute": "y2024_lump_sum_detail",
+      "clause": "Nuovo art. 44",
+      "text": 2,
+      "page": 2,
+      "quote": "L'una tantum\" è esclusa dalla base di calcolo del t.f.r.",
+      "reason": "2024-only lump sum, expired for 2026-27."
+    },
+    {
+      "institute": "duplicate_tables",
+      "clause": "pp. 1-12",
+      "text": 4,
+      "page": 1,
+      "quote": "Verbale di accordo integrativo dell'ipotesi di accordo di rinnovo del CCNL Area",
+      "reason": "Duplicate signed reproduction of text 2; no additional separate entitlement."
+    },
+    {
+      "institute": "duplicate_2014_text",
+      "clause": "pp. 1-74",
+      "text": 5,
+      "page": 1,
+      "quote": "CONTRATTO COLLETTIVO",
+      "reason": "Alternate signed reproduction of same 2014 agreement, corresponding payable clauses cited from searchable text 0."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "Cannot certify: signed CCNL 3 May 2022 governing clauses not included or reviewed; 2018 and earlier agreements and the 27 January 2011 Fon.Te. pension agreement also require verification (Art. 77)."
+}

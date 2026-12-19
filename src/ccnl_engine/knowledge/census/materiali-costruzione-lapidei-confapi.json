@@ -1,5 +1,1922 @@
 {
   "schema_version": 1,
   "ccnl_id": "materiali-costruzione-lapidei-confapi",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_apprentice",
+      "institute": "annual_leave",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 8"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue four paid weeks for apprentice and pro-rata on termination."
+    },
+    {
+      "id": "annual_leave_seniority_tiers",
+      "institute": "annual_leave",
+      "variant": "seniority_tiers",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 23"
+      },
+      "discriminant": "seniority_tiers",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 4 weeks through ten years; 4 weeks+1 day 10-16; 5 weeks after 16."
+    },
+    {
+      "id": "annual_leave_unused_cashout",
+      "institute": "annual_leave",
+      "variant": "unused_cashout",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 23"
+      },
+      "discriminant": "unused_cashout",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Cash out leave at 8/174 monthly pay for each day, plus fractions and festival extension."
+    },
+    {
+      "id": "apprenticeship_absence_extension",
+      "institute": "apprenticeship",
+      "variant": "absence_extension",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 8"
+      },
+      "discriminant": "absence_extension",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Extend apprenticeship on qualifying absence >45 days."
+    },
+    {
+      "id": "apprenticeship_dual_education",
+      "institute": "apprenticeship",
+      "variant": "dual_education",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 8"
+      },
+      "discriminant": "dual_education",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Acquire signed 22 December 2016 Confapi-CGIL/CISL/UIL interconfederal agreement governing educational and higher apprenticeship remuneration; model those tracks and test."
+    },
+    {
+      "id": "apprenticeship_net_pay_ceiling",
+      "institute": "apprenticeship",
+      "variant": "net_pay_ceiling",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 8"
+      },
+      "discriminant": "net_pay_ceiling",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement comparison and cap against equivalent non-apprentice net pay."
+    },
+    {
+      "id": "apprenticeship_underclassification",
+      "institute": "apprenticeship",
+      "variant": "underclassification",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 8"
+      },
+      "discriminant": "underclassification",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement level underclassification and shorter L6 track; verify later continuation."
+    },
+    {
+      "id": "base_salary_collective_superminimum_level_eight",
+      "institute": "base_salary",
+      "variant": "collective_superminimum_level_eight",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 25"
+      },
+      "discriminant": "collective_superminimum_level_eight",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#levels.fixed_allowances",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
+    },
+    {
+      "id": "base_salary_discontinuous_217_5_divisor",
+      "institute": "base_salary",
+      "variant": "discontinuous_217_5_divisor",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 38"
+      },
+      "discriminant": "discontinuous_217_5_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
+    },
+    {
+      "id": "base_salary_edr_all_levels",
+      "institute": "base_salary",
+      "variant": "edr_all_levels",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 25"
+      },
+      "discriminant": "edr_all_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#levels.fixed_allowances",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
+    },
+    {
+      "id": "base_salary_lapidei_2025",
+      "institute": "base_salary",
+      "variant": "lapidei_2025",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 25"
+      },
+      "discriminant": "lapidei_2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#levels",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
+    },
+    {
+      "id": "base_salary_lapidei_classification",
+      "institute": "base_salary",
+      "variant": "lapidei_classification",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 9"
+      },
+      "discriminant": "lapidei_classification",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#levels",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
+    },
+    {
+      "id": "base_salary_new_worker_level_eight",
+      "institute": "base_salary",
+      "variant": "new_worker_level_eight",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 9"
+      },
+      "discriminant": "new_worker_level_eight",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model new-entrant level 8 training then progression after 12 months."
+    },
+    {
+      "id": "bilateral_funds_enfea_full_time",
+      "institute": "bilateral_funds",
+      "variant": "enfea_full_time",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 4(6)"
+      },
+      "discriminant": "enfea_full_time",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employer ENFEA €4.50/month full time."
+    },
+    {
+      "id": "bilateral_funds_enfea_part_time",
+      "institute": "bilateral_funds",
+      "variant": "enfea_part_time",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 4(6)"
+      },
+      "discriminant": "enfea_part_time",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employer ENFEA €4.25/month up to 20 hours."
+    },
+    {
+      "id": "bilateral_funds_non_member_ear",
+      "institute": "bilateral_funds",
+      "variant": "non_member_ear",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 4(3-4)"
+      },
+      "discriminant": "non_member_ear",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €25 gross on 13 months, prorated part-time/apprentice, excluded from TFR, for nonmember employers."
+    },
+    {
+      "id": "bilateral_funds_opnc_no_rls",
+      "institute": "bilateral_funds",
+      "variant": "opnc_no_rls",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 4(6)"
+      },
+      "discriminant": "opnc_no_rls",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employer OPNC €1.50/month absent RLS."
+    },
+    {
+      "id": "bilateral_funds_opnc_with_rls",
+      "institute": "bilateral_funds",
+      "variant": "opnc_with_rls",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 4(6)"
+      },
+      "discriminant": "opnc_with_rls",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employer OPNC €0.50/month with RLS."
+    },
+    {
+      "id": "board_lodging_canteen_alternative",
+      "institute": "board_lodging",
+      "variant": "canteen_alternative",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 34"
+      },
+      "discriminant": "canteen_alternative",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Acquire company meal-substitute rates."
+    },
+    {
+      "id": "bonus_pdr_apprentice_90_percent",
+      "institute": "bonus_pdr",
+      "variant": "apprentice_90_percent",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 8"
+      },
+      "discriminant": "apprentice_90_percent",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply 90% to applicable second-level PDR for apprentices."
+    },
+    {
+      "id": "bonus_pdr_second_level",
+      "institute": "bonus_pdr",
+      "variant": "second_level",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 27"
+      },
+      "discriminant": "second_level",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Require company/territorial parameters and enforce in-force-at-payment eligibility."
+    },
+    {
+      "id": "damage_withholding_max_ten_percent",
+      "institute": "damage_withholding",
+      "variant": "max_ten_percent",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 62"
+      },
+      "discriminant": "max_ten_percent",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:damage_withholding",
+      "calculation": "damage_withholding",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Withhold compensation for proven severe employee damage capped at 10% monthly."
+    },
+    {
+      "id": "disciplinary_withholding_three_hours_max",
+      "institute": "disciplinary_withholding",
+      "variant": "three_hours_max",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 64"
+      },
+      "discriminant": "three_hours_max",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:disciplinary_withholding",
+      "calculation": "disciplinary_withholding",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement authorized disciplinary fine limited to three hours."
+    },
+    {
+      "id": "equalisation_element_no_second_level",
+      "institute": "equalisation_element",
+      "variant": "no_second_level",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 27"
+      },
+      "discriminant": "no_second_level",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay €6/month if no second-level award or analogous additional compensation."
+    },
+    {
+      "id": "fixed_term_pro_rata",
+      "institute": "fixed_term",
+      "variant": "pro_rata",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 12"
+      },
+      "discriminant": "pro_rata",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:fixed_term",
+      "calculation": "fixed_term",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute and test direct/deferred pay prorated by service."
+    },
+    {
+      "id": "hardship_allowance_cavatori_4_percent",
+      "institute": "hardship_allowance",
+      "variant": "cavatori_4_percent",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 31"
+      },
+      "discriminant": "cavatori_4_percent",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:hardship_allowance",
+      "calculation": "hardship_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 4% quarry operators; excluded 13th."
+    },
+    {
+      "id": "hardship_allowance_lapidei_wet_20_percent",
+      "institute": "hardship_allowance",
+      "variant": "lapidei_wet_20_percent",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 30"
+      },
+      "discriminant": "lapidei_wet_20_percent",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:hardship_allowance",
+      "calculation": "hardship_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 20% on global wages/piecework rates for wet/high hardship work."
+    },
+    {
+      "id": "hardship_allowance_special_work_territory",
+      "institute": "hardship_allowance",
+      "variant": "special_work_territory",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 30"
+      },
+      "discriminant": "special_work_territory",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:hardship_allowance",
+      "calculation": "hardship_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Acquire territorial/company rates for specialized elevated work."
+    },
+    {
+      "id": "hardship_allowance_tunnel_10_percent",
+      "institute": "hardship_allowance",
+      "variant": "tunnel_10_percent",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 31"
+      },
+      "discriminant": "tunnel_10_percent",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:hardship_allowance",
+      "calculation": "hardship_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 10% underground work."
+    },
+    {
+      "id": "health_funds_altea_13_euro",
+      "institute": "health_funds",
+      "variant": "altea_13_euro",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 40"
+      },
+      "discriminant": "altea_13_euro",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:health_funds",
+      "calculation": "health_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay €13 monthly Altea employer contribution, compare bundle."
+    },
+    {
+      "id": "interruptions_cigo_employer_failure",
+      "institute": "interruptions",
+      "variant": "cigo_employer_failure",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 45"
+      },
+      "discriminant": "cigo_employer_failure",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:interruptions",
+      "calculation": "interruptions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Employer pays CIGO substitute where claim failed due to employer error."
+    },
+    {
+      "id": "interruptions_paid_60_minutes",
+      "institute": "interruptions",
+      "variant": "paid_60_minutes",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 45"
+      },
+      "discriminant": "paid_60_minutes",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:interruptions",
+      "calculation": "interruptions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay interruption of up to 60 mins and all retained at-work time thereafter."
+    },
+    {
+      "id": "late_payment_interest",
+      "institute": "late_payment",
+      "variant": "interest",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 24"
+      },
+      "discriminant": "interest",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:late_payment",
+      "calculation": "late_payment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement late payment interest 5% after ten days; employer breach remedy."
+    },
+    {
+      "id": "marriage_leave_fifteen_days",
+      "institute": "marriage_leave",
+      "variant": "fifteen_days",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 53"
+      },
+      "discriminant": "fifteen_days",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 15 calendar days normal wages; offset INPS for operai/intermedi."
+    },
+    {
+      "id": "maternity_leave_full_wage",
+      "institute": "maternity_leave",
+      "variant": "full_wage",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 52"
+      },
+      "discriminant": "full_wage",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Top up statutory maternity to 100% whole gross compensation."
+    },
+    {
+      "id": "medical_leave_exam_outside_shift",
+      "institute": "medical_leave",
+      "variant": "exam_outside_shift",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 56"
+      },
+      "discriminant": "exam_outside_shift",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:medical_leave",
+      "calculation": "medical_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay time for required medical exams outside normal working time at basic hourly rate."
+    },
+    {
+      "id": "night_work_ordinary",
+      "institute": "night_work",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 19"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
+    },
+    {
+      "id": "night_work_shift",
+      "institute": "night_work",
+      "variant": "shift",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 19"
+      },
+      "discriminant": "shift",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
+    },
+    {
+      "id": "overtime_banked_rest_premium",
+      "institute": "overtime",
+      "variant": "banked_rest_premium",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 17"
+      },
+      "discriminant": "banked_rest_premium",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay overtime premium when base hours banked as compensatory rest."
+    },
+    {
+      "id": "overtime_inerti_discontinuous_driver",
+      "institute": "overtime",
+      "variant": "inerti_discontinuous_driver",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 38"
+      },
+      "discriminant": "inerti_discontinuous_driver",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 4% hours 40–50 to inerti delivery drivers; absorb quarry allowance."
+    },
+    {
+      "id": "overtime_night",
+      "institute": "overtime",
+      "variant": "night",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 19"
+      },
+      "discriminant": "night",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
+    },
+    {
+      "id": "overtime_ordinary",
+      "institute": "overtime",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 19"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_lapidei_confapi_work_rules.py::test_overtime_and_the_sixth_day"
+      ],
+      "remediation": "Recheck the linked test and clause at next renewal."
+    },
+    {
+      "id": "overtime_sixth_day",
+      "institute": "overtime",
+      "variant": "sixth_day",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 19"
+      },
+      "discriminant": "sixth_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_lapidei_confapi_work_rules.py::test_overtime_and_the_sixth_day"
+      ],
+      "remediation": "Recheck the linked test and clause at next renewal."
+    },
+    {
+      "id": "overtime_smart_work_default",
+      "institute": "overtime",
+      "variant": "smart_work_default",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Allegato III art. 3(4)"
+      },
+      "discriminant": "smart_work_default",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Handle ordinarily no authorized overtime on smart-work days unless second-level agreement provides otherwise."
+    },
+    {
+      "id": "overtime_threshold_absence_credit",
+      "institute": "overtime",
+      "variant": "threshold_absence_credit",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 17"
+      },
+      "discriminant": "threshold_absence_credit",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Count holiday, sickness, injury, maternity, annual and paid leave toward overtime threshold."
+    },
+    {
+      "id": "paid_time_off_abolished_holidays",
+      "institute": "paid_time_off",
+      "variant": "abolished_holidays",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 22"
+      },
+      "discriminant": "abolished_holidays",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 32 hours/yr (pro-rata >15-day fraction), cash out unused at expiry."
+    },
+    {
+      "id": "paid_time_off_bank_carryover",
+      "institute": "paid_time_off",
+      "variant": "bank_carryover",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 18"
+      },
+      "discriminant": "bank_carryover",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue and carry forward unpaid ROL and former holiday permits to individual bank."
+    },
+    {
+      "id": "paid_time_off_bank_cashout",
+      "institute": "paid_time_off",
+      "variant": "bank_cashout",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 18"
+      },
+      "discriminant": "bank_cashout",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Cash out banked permits by Dec 31 following accrual at current monthly wage components."
+    },
+    {
+      "id": "paid_time_off_bereavement_care",
+      "institute": "paid_time_off",
+      "variant": "bereavement_care",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 47"
+      },
+      "discriminant": "bereavement_care",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay three days per death/grave illness/dialysis event; two extra travel days home country."
+    },
+    {
+      "id": "paid_time_off_family_care_16_hours",
+      "institute": "paid_time_off",
+      "variant": "family_care_16_hours",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 47"
+      },
+      "discriminant": "family_care_16_hours",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 16 hours after other ROL exhausted, childcare/elderly visits."
+    },
+    {
+      "id": "paid_time_off_ordinary",
+      "institute": "paid_time_off",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 16bis"
+      },
+      "discriminant": "ordinary",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 64 hours paid ROL annually, fractions >15 days."
+    },
+    {
+      "id": "paid_time_off_three_shift_five_six",
+      "institute": "paid_time_off",
+      "variant": "three_shift_five_six",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 16bis"
+      },
+      "discriminant": "three_shift_five_six",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 72 hours for rotating three shifts 5/6 days."
+    },
+    {
+      "id": "paid_time_off_three_shift_seven",
+      "institute": "paid_time_off",
+      "variant": "three_shift_seven",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 16bis"
+      },
+      "discriminant": "three_shift_seven",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 76 hours for rotating three shifts 7 days."
+    },
+    {
+      "id": "parental_leave_employer_topup_50_percent",
+      "institute": "parental_leave",
+      "variant": "employer_topup_50_percent",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 52"
+      },
+      "discriminant": "employer_topup_50_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.insured_absence.parental",
+      "calculation": "src/ccnl_engine: parental_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/absence/insured/parental/test_handlers.py::test_lapidei_starts_in_july_and_excludes_enhanced_months"
+      ],
+      "remediation": "Recheck the linked test and clause at next renewal."
+    },
+    {
+      "id": "parental_leave_hourly",
+      "institute": "parental_leave",
+      "variant": "hourly",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 52"
+      },
+      "discriminant": "hourly",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.parental_hourly",
+      "calculation": "src/ccnl_engine: parental_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/absence/insured/parental/hourly/test_handlers.py::test_half_day_remaining_under_collective_cap"
+      ],
+      "remediation": "Recheck the linked test and clause at next renewal."
+    },
+    {
+      "id": "part_time_elastic_10_percent",
+      "institute": "part_time",
+      "variant": "elastic_10_percent",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 13"
+      },
+      "discriminant": "elastic_10_percent",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 10% for hours added or moved under elastic clause."
+    },
+    {
+      "id": "part_time_pro_rata",
+      "institute": "part_time",
+      "variant": "pro_rata",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 13"
+      },
+      "discriminant": "pro_rata",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Prorate all direct and deferred pay to agreed hours."
+    },
+    {
+      "id": "paternity_leave_statutory_10_days",
+      "institute": "paternity_leave",
+      "variant": "statutory_10_days",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 47"
+      },
+      "discriminant": "statutory_10_days",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:paternity_leave",
+      "calculation": "paternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model statutory INPS allowance and optional day in lieu of mother; no employer top-up."
+    },
+    {
+      "id": "pension_fund_contractual_lapidei",
+      "institute": "pension_fund",
+      "variant": "contractual_lapidei",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 39"
+      },
+      "discriminant": "contractual_lapidei",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#parameters.contractual_fund_contribution",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/pension_fund/services/test_contractual.py::test_owed_without_enrolment"
+      ],
+      "remediation": "Recheck the linked test and clause at next renewal."
+    },
+    {
+      "id": "pension_fund_employer_2_4_percent",
+      "institute": "pension_fund",
+      "variant": "employer_2_4_percent",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 39"
+      },
+      "discriminant": "employer_2_4_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/pension_fund/services/test_contractual.py::test_added_to_the_ordinary_contributions"
+      ],
+      "remediation": "Recheck the linked test and clause at next renewal."
+    },
+    {
+      "id": "pension_fund_tfr_contribution_cohorts",
+      "institute": "pension_fund",
+      "variant": "tfr_contribution_cohorts",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Allegato VI"
+      },
+      "discriminant": "tfr_contribution_cohorts",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "40% pre-28 Apr 1993 first occupation; 100% later cohort for fund members."
+    },
+    {
+      "id": "pension_fund_tfr_wage_base",
+      "institute": "pension_fund",
+      "variant": "tfr_wage_base",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Allegato VI"
+      },
+      "discriminant": "tfr_wage_base",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/pension_fund/services/test_contractual.py::test_added_to_the_ordinary_contributions"
+      ],
+      "remediation": "Recheck the linked test and clause at next renewal."
+    },
+    {
+      "id": "pension_fund_worker_1_4_percent",
+      "institute": "pension_fund",
+      "variant": "worker_1_4_percent",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Allegato VI"
+      },
+      "discriminant": "worker_1_4_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/pension_fund/services/test_contractual.py::test_added_to_the_ordinary_contributions"
+      ],
+      "remediation": "Recheck the linked test and clause at next renewal."
+    },
+    {
+      "id": "probation_notice_exemption",
+      "institute": "probation",
+      "variant": "notice_exemption",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 7"
+      },
+      "discriminant": "notice_exemption",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:probation",
+      "calculation": "probation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model notice exemption for termination within probation; test."
+    },
+    {
+      "id": "probation_quadri_settlement",
+      "institute": "probation",
+      "variant": "quadri_settlement",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 10"
+      },
+      "discriminant": "quadri_settlement",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:probation",
+      "calculation": "probation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply settlement beyond first two probation months, plus no notice."
+    },
+    {
+      "id": "seniority_increments_apprenticeship_service",
+      "institute": "seniority_increments",
+      "variant": "apprenticeship_service",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 8"
+      },
+      "discriminant": "apprenticeship_service",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:seniority_increments",
+      "calculation": "seniority_increments",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Credit apprenticeship service on attainment of qualification."
+    },
+    {
+      "id": "seniority_increments_category_change",
+      "institute": "seniority_increments",
+      "variant": "category_change",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 9"
+      },
+      "discriminant": "category_change",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:seniority_increments",
+      "calculation": "seniority_increments",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve accrued increments across operaio/intermedio transitions and historical cohort entitlements."
+    },
+    {
+      "id": "seniority_increments_five_biennial",
+      "institute": "seniority_increments",
+      "variant": "five_biennial",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 26"
+      },
+      "discriminant": "five_biennial",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority_increments",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
+    },
+    {
+      "id": "seniority_increments_fixed_term_rehire",
+      "institute": "seniority_increments",
+      "variant": "fixed_term_rehire",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 12"
+      },
+      "discriminant": "fixed_term_rehire",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:seniority_increments",
+      "calculation": "seniority_increments",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Carry seniority between fixed terms with gaps <=12 months."
+    },
+    {
+      "id": "seniority_increments_legacy_impiegati",
+      "institute": "seniority_increments",
+      "variant": "legacy_impiegati",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 26"
+      },
+      "discriminant": "legacy_impiegati",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:seniority_increments",
+      "calculation": "seniority_increments",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Handle historical employees whose pre-1980/1980 scatti survive in 2026; include category-change retention."
+    },
+    {
+      "id": "seniority_increments_quadri_transition",
+      "institute": "seniority_increments",
+      "variant": "quadri_transition",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 10"
+      },
+      "discriminant": "quadri_transition",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:seniority_increments",
+      "calculation": "seniority_increments",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Restart seniority increments when qualifying as quadro."
+    },
+    {
+      "id": "shift_work_lapidei_day_2_percent",
+      "institute": "shift_work",
+      "variant": "lapidei_day_2_percent",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 29"
+      },
+      "discriminant": "lapidei_day_2_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: shift_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
+    },
+    {
+      "id": "shift_work_lapidei_holiday_20_percent",
+      "institute": "shift_work",
+      "variant": "lapidei_holiday_20_percent",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 29"
+      },
+      "discriminant": "lapidei_holiday_20_percent",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:shift_work",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 20% holiday shifts; reconcile Art. 19 holiday 50%."
+    },
+    {
+      "id": "shift_work_lapidei_night_20_percent",
+      "institute": "shift_work",
+      "variant": "lapidei_night_20_percent",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 29"
+      },
+      "discriminant": "lapidei_night_20_percent",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:shift_work",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Conflict: Art. 29 p. 104 prints 20% night shift; bundle work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT_3] uses 25% from Art. 19 p. 82. Determine priority and implement/pay the reconciled rate, test."
+    },
+    {
+      "id": "shift_work_paid_break",
+      "institute": "shift_work",
+      "variant": "paid_break",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 29"
+      },
+      "discriminant": "paid_break",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:shift_work",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay extra half hour if paid 30-minute rotating-shift meal break not taken."
+    },
+    {
+      "id": "sickness_comporto_14_of_30",
+      "institute": "sickness",
+      "variant": "comporto_14_of_30",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 51"
+      },
+      "discriminant": "comporto_14_of_30",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
+    },
+    {
+      "id": "sickness_fixed_term",
+      "institute": "sickness",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 12"
+      },
+      "discriminant": "fixed_term",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Stop employer sickness supplement at fixed-term expiry or INPS indemnity end."
+    },
+    {
+      "id": "sickness_impiegati",
+      "institute": "sickness",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 51"
+      },
+      "discriminant": "impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
+    },
+    {
+      "id": "sickness_operai_intermedi",
+      "institute": "sickness",
+      "variant": "operai_intermedi",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 51"
+      },
+      "discriminant": "operai_intermedi",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
+    },
+    {
+      "id": "sickness_severe_disease",
+      "institute": "sickness",
+      "variant": "severe_disease",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 51"
+      },
+      "discriminant": "severe_disease",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
+    },
+    {
+      "id": "study_leave_course_150_hours",
+      "institute": "study_leave",
+      "variant": "course_150_hours",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 44"
+      },
+      "discriminant": "course_150_hours",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 150 paid course hours in 3 years, 200 for literacy/basic education."
+    },
+    {
+      "id": "study_leave_exam_days",
+      "institute": "study_leave",
+      "variant": "exam_days",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 44"
+      },
+      "discriminant": "exam_days",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay one day each exam, four for graduation/diploma exams."
+    },
+    {
+      "id": "sunday_holiday_coincident_sunday",
+      "institute": "sunday_holiday",
+      "variant": "coincident_sunday",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 21"
+      },
+      "discriminant": "coincident_sunday",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Lapidei note overrides general 1/26 with 1/25 for Sunday holiday coincidence."
+    },
+    {
+      "id": "sunday_holiday_compensatory_rest",
+      "institute": "sunday_holiday",
+      "variant": "compensatory_rest",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 19"
+      },
+      "discriminant": "compensatory_rest",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
+    },
+    {
+      "id": "sunday_holiday_holiday",
+      "institute": "sunday_holiday",
+      "variant": "holiday",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 19"
+      },
+      "discriminant": "holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
+    },
+    {
+      "id": "sunday_holiday_rest_changed_without_notice",
+      "institute": "sunday_holiday",
+      "variant": "rest_changed_without_notice",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 20"
+      },
+      "discriminant": "rest_changed_without_notice",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay holiday premium on shift of weekly rest without 24-hour notice."
+    },
+    {
+      "id": "termination_notice_apprenticeship_end",
+      "institute": "termination_notice",
+      "variant": "apprenticeship_end",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 8(b)"
+      },
+      "discriminant": "apprenticeship_end",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 15-day notice at training end."
+    },
+    {
+      "id": "termination_notice_gross_misconduct",
+      "institute": "termination_notice",
+      "variant": "gross_misconduct",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 66"
+      },
+      "discriminant": "gross_misconduct",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude notice pay in grave misconduct; TFR remains owed."
+    },
+    {
+      "id": "termination_notice_impiegati_levels_seniority",
+      "institute": "termination_notice",
+      "variant": "impiegati_levels_seniority",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 69"
+      },
+      "discriminant": "impiegati_levels_seniority",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_materiali_confapi.py::test_the_band_by_category_role_and_cause[6-impiegato-roles4-resignation-30-expected4]"
+      ],
+      "remediation": "Recheck the linked test and clause at next renewal."
+    },
+    {
+      "id": "termination_notice_impiegati_resignation_half",
+      "institute": "termination_notice",
+      "variant": "impiegati_resignation_half",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 69"
+      },
+      "discriminant": "impiegati_resignation_half",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Allow impiegato half notice on written request; model substitution for missing notice."
+    },
+    {
+      "id": "termination_notice_intermedi_levels_seniority",
+      "institute": "termination_notice",
+      "variant": "intermedi_levels_seniority",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 69"
+      },
+      "discriminant": "intermedi_levels_seniority",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_materiali_confapi.py::test_the_band_by_category_role_and_cause[3-operaio-roles1-dismissal-80-expected1]"
+      ],
+      "remediation": "Recheck the linked test and clause at next renewal."
+    },
+    {
+      "id": "termination_notice_operai_seven_days",
+      "institute": "termination_notice",
+      "variant": "operai_seven_days",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 69"
+      },
+      "discriminant": "operai_seven_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_materiali_confapi.py::test_the_band_by_category_role_and_cause[5-operaio-roles0-dismissal-130-expected0]"
+      ],
+      "remediation": "Recheck the linked test and clause at next renewal."
+    },
+    {
+      "id": "termination_notice_quadri",
+      "institute": "termination_notice",
+      "variant": "quadri",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 10"
+      },
+      "discriminant": "quadri",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Art. 10 p. 64 gives quadro 3/4/5 months; bundle work_rules.notice applies impiegati level groups (level 2 >10y = 4 months), not 5. Implement quadro-specific bands and test."
+    },
+    {
+      "id": "termination_pay_death",
+      "institute": "termination_pay",
+      "variant": "death",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 72"
+      },
+      "discriminant": "death",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:termination_pay",
+      "calculation": "termination_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay TFR and notice indemnity to eligible family/estate on death."
+    },
+    {
+      "id": "termination_tfr_category_change",
+      "institute": "termination_tfr",
+      "variant": "category_change",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 70"
+      },
+      "discriminant": "category_change",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Account for service pre-category change and preserved rate per Art. 70."
+    },
+    {
+      "id": "termination_tfr_current_lapidei",
+      "institute": "termination_tfr",
+      "variant": "current_lapidei",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 70"
+      },
+      "discriminant": "current_lapidei",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual /13.5 statutory severance and specifically enumerated pay base."
+    },
+    {
+      "id": "termination_tfr_eligible_allowances",
+      "institute": "termination_tfr",
+      "variant": "eligible_allowances",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 70"
+      },
+      "discriminant": "eligible_allowances",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Include recurrent shift, quarry, cash, hardship, piecework, canteen/transport allowances."
+    },
+    {
+      "id": "termination_tfr_historical_pre_1987",
+      "institute": "termination_tfr",
+      "variant": "historical_pre_1987",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 70"
+      },
+      "discriminant": "historical_pre_1987",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Acquire CCNL 15.6.1983 Art. 70 for pre-1987 accrued TFR of surviving employees."
+    },
+    {
+      "id": "thirteenth_month_all",
+      "institute": "thirteenth_month",
+      "variant": "all",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 28"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
+    },
+    {
+      "id": "thirteenth_month_apprentice",
+      "institute": "thirteenth_month",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 8"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 13th for apprentice including >15-day fraction."
+    },
+    {
+      "id": "thirteenth_month_pieceworkers",
+      "institute": "thirteenth_month",
+      "variant": "pieceworkers",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 28"
+      },
+      "discriminant": "pieceworkers",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use last two fortnights/four weeks of piecework earnings."
+    },
+    {
+      "id": "thirteenth_month_sickness_injury_accrual",
+      "institute": "thirteenth_month",
+      "variant": "sickness_injury_accrual",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 28"
+      },
+      "discriminant": "sickness_injury_accrual",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Continue accrual during protected sickness/injury."
+    },
+    {
+      "id": "training_leave_continuous_training",
+      "institute": "training_leave",
+      "variant": "continuous_training",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 11bis"
+      },
+      "discriminant": "continuous_training",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:training_leave",
+      "calculation": "training_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track 24 paid hours in three-year window from 2026 on normal work time."
+    },
+    {
+      "id": "transfer_allowance_dependents",
+      "institute": "transfer_allowance",
+      "variant": "dependents",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 35"
+      },
+      "discriminant": "dependents",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay one month for transfer with dependents."
+    },
+    {
+      "id": "transfer_allowance_no_dependents",
+      "institute": "transfer_allowance",
+      "variant": "no_dependents",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 35"
+      },
+      "discriminant": "no_dependents",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay half month for residential transfer, no dependents."
+    },
+    {
+      "id": "travel_allowance_lapidei_over_24_hours",
+      "institute": "travel_allowance",
+      "variant": "lapidei_over_24_hours",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 36"
+      },
+      "discriminant": "lapidei_over_24_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.travel_allowance.daily_share",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_lapidei_confapi_work_rules.py::test_a_mission_past_24_hours_pays_the_diaria_and_the_travel_hours"
+      ],
+      "remediation": "Recheck the linked test and clause at next renewal."
+    },
+    {
+      "id": "travel_pay_hours",
+      "institute": "travel_pay",
+      "variant": "hours",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 36"
+      },
+      "discriminant": "hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.travel_allowance.travel_hours_share",
+      "calculation": "src/ccnl_engine: travel_pay",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_lapidei_confapi_work_rules.py::test_a_mission_past_24_hours_pays_the_diaria_and_the_travel_hours"
+      ],
+      "remediation": "Recheck the linked test and clause at next renewal."
+    },
+    {
+      "id": "union_contributions_opt_in_one_percent",
+      "institute": "union_contributions",
+      "variant": "opt_in_one_percent",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 81"
+      },
+      "discriminant": "opt_in_one_percent",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:union_contributions",
+      "calculation": "union_contributions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Withhold 1% monthly from authorized worker, at paga base+contingenza+EDR."
+    },
+    {
+      "id": "union_leave_assembly_8_10_hours",
+      "institute": "union_leave",
+      "variant": "assembly_8_10_hours",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 76"
+      },
+      "discriminant": "assembly_8_10_hours",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track paid assemblies 10h/year or 8h for unit of 10–15 staff."
+    },
+    {
+      "id": "union_leave_office_eight_hours",
+      "institute": "union_leave",
+      "variant": "office_eight_hours",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 77"
+      },
+      "discriminant": "office_eight_hours",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track paid 8 monthly hours union office, aggregated employer/syndicate limits by size."
+    },
+    {
+      "id": "union_leave_safety_assembly_one_hour",
+      "institute": "union_leave",
+      "variant": "safety_assembly_one_hour",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 55"
+      },
+      "discriminant": "safety_assembly_one_hour",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay an extra hour of assembly for safety (not another hourly pay rate)."
+    },
+    {
+      "id": "union_leave_safety_rls_40_50_hours",
+      "institute": "union_leave",
+      "variant": "safety_rls_40_50_hours",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 55"
+      },
+      "discriminant": "safety_rls_40_50_hours",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay RLS leave 40 hours until 30 employees, 50 from 31."
+    },
+    {
+      "id": "unpaid_leave_education",
+      "institute": "unpaid_leave",
+      "variant": "education",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 47"
+      },
+      "discriminant": "education",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Suspend wage and accrual during educational leave up to 11 months."
+    },
+    {
+      "id": "unpaid_leave_organ_donor",
+      "institute": "unpaid_leave",
+      "variant": "organ_donor",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 42"
+      },
+      "discriminant": "organ_donor",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model unpaid organ donation absence."
+    },
+    {
+      "id": "unpaid_leave_rehabilitation",
+      "institute": "unpaid_leave",
+      "variant": "rehabilitation",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 41"
+      },
+      "discriminant": "rehabilitation",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model unpaid leave for affected workers and carers, eligibility and nonaccrual."
+    },
+    {
+      "id": "unpaid_leave_serious_family",
+      "institute": "unpaid_leave",
+      "variant": "serious_family",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 47"
+      },
+      "discriminant": "serious_family",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Suspend wage and accrual for family leave up to two years."
+    },
+    {
+      "id": "unpaid_leave_union_office",
+      "institute": "unpaid_leave",
+      "variant": "union_office",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 78"
+      },
+      "discriminant": "union_office",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Suspend wage while retaining limited TFR seniority for union office."
+    },
+    {
+      "id": "violence_leave_six_months",
+      "institute": "violence_leave",
+      "variant": "six_months",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 47"
+      },
+      "discriminant": "six_months",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:violence_leave",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay six months of gender-violence leave; INPS/ENFEA first three, determine employer share afterward."
+    },
+    {
+      "id": "worker_category_higher_duties",
+      "institute": "worker_category",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 9"
+      },
+      "discriminant": "higher_duties",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay higher classification during qualifying assignment; model promotion timing after three months (lapidei common text unclear relative to other sector)."
+    },
+    {
+      "id": "worker_category_multifunction_higher",
+      "institute": "worker_category",
+      "variant": "multifunction_higher",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 9"
+      },
+      "discriminant": "multifunction_higher",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Determine higher pay where higher duty is prevalent/equal in time."
+    },
+    {
+      "id": "working_time_discontinuous_50_hours",
+      "institute": "working_time",
+      "variant": "discontinuous_50_hours",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 38"
+      },
+      "discriminant": "discontinuous_50_hours",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model 50-hour week, 10-hour day; overtime past thresholds."
+    },
+    {
+      "id": "working_time_flex_10_15_percent",
+      "institute": "working_time",
+      "variant": "flex_10_15_percent",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 17"
+      },
+      "discriminant": "flex_10_15_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: working_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
+    },
+    {
+      "id": "working_time_hourly_divisor",
+      "institute": "working_time",
+      "variant": "hourly_divisor",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 24"
+      },
+      "discriminant": "hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: working_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
+    },
+    {
+      "id": "working_time_weekly_40_hours",
+      "institute": "working_time",
+      "variant": "weekly_40_hours",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 16"
+      },
+      "discriminant": "weekly_40_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: working_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
+    },
+    {
+      "id": "workplace_injury_inail_advance",
+      "institute": "workplace_injury",
+      "variant": "inail_advance",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 50"
+      },
+      "discriminant": "inail_advance",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Advance INAIL during pay periods subject to reimbursement terms."
+    },
+    {
+      "id": "workplace_injury_lapidei_12_months",
+      "institute": "workplace_injury",
+      "variant": "lapidei_12_months",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 50"
+      },
+      "discriminant": "lapidei_12_months",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Top up INAIL to full net factual wage up to 12 months; retain 13th and service."
+    }
+  ]
 }

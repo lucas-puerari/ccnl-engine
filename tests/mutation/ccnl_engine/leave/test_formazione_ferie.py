@@ -11,10 +11,13 @@ from __future__ import annotations
 
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.leave.types import MonthCredit
 
 
+@pytest.mark.census("formazione-professionale")
 def test_the_ferie_are_36_days_of_a_six_day_week() -> None:
     """32 days plus the 4 of the festività soppresse."""
     work = load_ccnl("formazione-professionale").work_rules

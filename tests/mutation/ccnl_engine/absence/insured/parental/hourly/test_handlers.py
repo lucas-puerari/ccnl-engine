@@ -99,6 +99,7 @@ def test_collective_hourly_supplement_and_statutory_only() -> None:
     assert "absence_integration_item" not in plain
 
 
+@pytest.mark.census("materiali-costruzione-lapidei-confapi")
 def test_half_day_remaining_under_collective_cap() -> None:
     """With 89.5 of 90 days used, two four-hour days yield one half-day.
 

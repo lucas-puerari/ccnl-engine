@@ -1,0 +1,813 @@
+{
+  "ccnl_id": "impiegati-tecnici-agricoli",
+  "texts": [
+    {
+      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+      "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076",
+      "version": "CCNL quadri e impiegati agricoli 18 giugno 2024",
+      "signed_on": "2024-06-18"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "thirty_workdays",
+      "clause": "Art. 23",
+      "text": 0,
+      "page": 29,
+      "quote": "a un periodo di ferie retribuite di giorni 30 lavorativi",
+      "requirement_ids": [
+        "annual_leave_thirty_workdays"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "daily_divisor",
+      "clause": "Art. 31",
+      "text": 0,
+      "page": 34,
+      "quote": "la quota di retribuzione giornaliera si ottiene",
+      "requirement_ids": [
+        "base_salary_daily_divisor"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "first_employment",
+      "clause": "Art. 12",
+      "text": 0,
+      "page": 18,
+      "quote": "una retribuzione pari al 70, 80 e 90 per cento del corrispondente stipendio",
+      "requirement_ids": [
+        "base_salary_first_employment"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "higher_duties",
+      "clause": "Art. 17",
+      "text": 0,
+      "page": 23,
+      "quote": "Qualora l'impiegato sia adibito invece a mansioni di qualifica superiore",
+      "requirement_ids": [
+        "base_salary_higher_duties"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "hourly_divisor",
+      "clause": "Art. 31",
+      "text": 0,
+      "page": 34,
+      "quote": "dividendo l'importo mensile per 169.",
+      "requirement_ids": [
+        "base_salary_hourly_divisor"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "national_2024",
+      "clause": "Art. 31, Tab. 1",
+      "text": 0,
+      "page": 35,
+      "quote": "I minimi di cui alla tabella 1 trovano applicazione nei contratti territoriali stipulati in applicazione del CCNL 7",
+      "requirement_ids": [
+        "base_salary_national_2024"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "territorial_minimum",
+      "clause": "Art. 31",
+      "text": 0,
+      "page": 34,
+      "quote": "Lo \"stipendio contrattuale mensile\", definito dai contratti territoriali per ciascuna delle categorie di impiegati",
+      "requirement_ids": [
+        "base_salary_territorial_minimum"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "tranche_2025",
+      "clause": "Art. 31",
+      "text": 0,
+      "page": 34,
+      "quote": "a decorrere dal 1° gennaio 2025 del 1,9 per cento.",
+      "requirement_ids": [
+        "base_salary_tranche_2025"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "cac",
+      "clause": "Art. 67",
+      "text": 0,
+      "page": 55,
+      "quote": "Con separato accordo le Parti stabiliscono la misura",
+      "requirement_ids": [
+        "bilateral_funds_cac"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "territorial_withholdings",
+      "clause": "Art. 70 lett. C",
+      "text": 0,
+      "page": 57,
+      "quote": "gli importi mensili, in cifra fissa, che il datore di lavoro dovrà trattenere",
+      "requirement_ids": [
+        "board_lodging_territorial_withholdings"
+      ]
+    },
+    {
+      "id": "contractual_fund_contribution",
+      "variant": "agrifondo_all",
+      "clause": "Art. 43 nota a verbale",
+      "text": 0,
+      "page": 43,
+      "quote": "pari a 10 euro mensili per ciascun quadro e impiegato",
+      "requirement_ids": [
+        "contractual_fund_contribution_agrifondo_all"
+      ]
+    },
+    {
+      "id": "employer_funds",
+      "variant": "agrifondo",
+      "clause": "Art. 43",
+      "text": 0,
+      "page": 43,
+      "quote": "nella misura del 1,2 per cento della retribuzione imponibile a carico",
+      "requirement_ids": [
+        "employer_funds_agrifondo"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "cashier",
+      "clause": "Art. 36",
+      "text": 0,
+      "page": 37,
+      "quote": "una indennità mensile nella misura di € 45,00.",
+      "requirement_ids": [
+        "fixed_allowance_cashier"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "historic_degree",
+      "clause": "Allegato O",
+      "text": 0,
+      "page": 115,
+      "quote": "come \"assegni ad personam\", unicamente agli impiegati in servizio alla data del 1 ° agosto 1988",
+      "requirement_ids": [
+        "fixed_allowance_historic_degree"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "quadri_function",
+      "clause": "Art. 18 lett. b",
+      "text": 0,
+      "page": 24,
+      "quote": "una indennità mensile pari a 100 euro, da corrispondersi per 14 mensilità.",
+      "requirement_ids": [
+        "fixed_allowance_quadri_function"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "impiegati",
+      "clause": "Art. 35",
+      "text": 0,
+      "page": 37,
+      "quote": "la 14% mensilità entro il 10 agosto",
+      "requirement_ids": [
+        "fourteenth_month_impiegati"
+      ]
+    },
+    {
+      "id": "health_funds",
+      "variant": "fia",
+      "clause": "Art. 42",
+      "text": 0,
+      "page": 42,
+      "quote": "euro 520,00 annui e il dipendente contribuisce al Fondo con una quota di euro 100,00 annui",
+      "requirement_ids": [
+        "health_funds_fia"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "employer_topup",
+      "clause": "Art. 40 lett. c",
+      "text": 0,
+      "page": 41,
+      "quote": "fino al raggiungimento del 100 per cento della retribuzione",
+      "requirement_ids": [
+        "maternity_employer_topup"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "holiday",
+      "clause": "Art. 20",
+      "text": 0,
+      "page": 27,
+      "quote": "lavoro festivo notturno                                                 65%",
+      "requirement_ids": [
+        "night_work_holiday"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "ordinary",
+      "clause": "Art. 20",
+      "text": 0,
+      "page": 27,
+      "quote": "lavoro notturno                                                         50%",
+      "requirement_ids": [
+        "night_work_ordinary"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "holiday",
+      "clause": "Art. 20",
+      "text": 0,
+      "page": 27,
+      "quote": "lavoro straordinario festivo                                            60%",
+      "requirement_ids": [
+        "overtime_holiday"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "weekday",
+      "clause": "Art. 20",
+      "text": 0,
+      "page": 27,
+      "quote": "lavoro straordinario                                                    30%",
+      "requirement_ids": [
+        "overtime_weekday"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "bereavement",
+      "clause": "Art. 25",
+      "text": 0,
+      "page": 31,
+      "quote": "un permesso retribuito di giorni tre in caso di decesso",
+      "requirement_ids": [
+        "paid_leave_bereavement"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "dependent_care",
+      "clause": "Art. 26",
+      "text": 0,
+      "page": 31,
+      "quote": "Ai lavoratori spettano 8 ore complessive annue di permessi retribuiti",
+      "requirement_ids": [
+        "paid_leave_dependent_care"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "family_reasons",
+      "clause": "Art. 25",
+      "text": 0,
+      "page": 30,
+      "quote": "permessi retribuiti pari a giorni 3 per documentati motivi familiari.",
+      "requirement_ids": [
+        "paid_leave_family_reasons"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "marriage",
+      "clause": "Art. 25",
+      "text": 0,
+      "page": 30,
+      "quote": "un permesso straordinario di 18 giorni con retribuzione normale.",
+      "requirement_ids": [
+        "paid_leave_marriage"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "military_recall",
+      "clause": "Art. 46",
+      "text": 0,
+      "page": 45,
+      "quote": "per il periodo di tre mesi un'indennità mensile pari allo stipendio in danaro.",
+      "requirement_ids": [
+        "paid_leave_military_recall"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "safety_representative",
+      "clause": "Allegato C, punto 3",
+      "text": 0,
+      "page": 67,
+      "quote": "Ai rappresentanti per la sicurezza spettano, per l'espletamento dei compiti",
+      "requirement_ids": [
+        "paid_leave_safety_representative"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "study",
+      "clause": "Art. 27",
+      "text": 0,
+      "page": 31,
+      "quote": "permessi retribuiti nella misura massima di 200 ore",
+      "requirement_ids": [
+        "paid_leave_study"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_assemblies",
+      "clause": "Art. 68",
+      "text": 0,
+      "page": 55,
+      "quote": "dieci ore annue regolarmente retribuite.",
+      "requirement_ids": [
+        "paid_leave_union_assemblies"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_officers",
+      "clause": "Art. 61",
+      "text": 0,
+      "page": 53,
+      "quote": "permessi retribuiti nel numero massimo di dieci ore mensili",
+      "requirement_ids": [
+        "paid_leave_union_officers"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_hours",
+      "clause": "Art. 11",
+      "text": 0,
+      "page": 17,
+      "quote": "Le ore di lavoro prestate in attuazione delle clausole elastiche sono retribuite con una maggiorazione del 15",
+      "requirement_ids": [
+        "part_time_elastic_hours"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "proportional",
+      "clause": "Art. 11",
+      "text": 0,
+      "page": 16,
+      "quote": "in misura proporzionale alla prestazione lavorativa ridotta, rispetto a quella a tempo pieno.",
+      "requirement_ids": [
+        "part_time_proportional"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplemental_hours",
+      "clause": "Art. 11",
+      "text": 0,
+      "page": 16,
+      "quote": "II lavoro supplementare non deve superare, nell'anno, la misura del 25 per cento",
+      "requirement_ids": [
+        "part_time_supplemental_hours"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "biennial",
+      "clause": "Art. 34",
+      "text": 0,
+      "page": 36,
+      "quote": "Gli aumenti periodici per anzianità sono stabiliti nel numero massimo di dodici",
+      "requirement_ids": [
+        "seniority_biennial"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "conventional_war",
+      "clause": "Art. 56",
+      "text": 0,
+      "page": 51,
+      "quote": "l'anzianità di servizio agli effetti della maturazione degli aumenti periodici",
+      "requirement_ids": [
+        "seniority_conventional_war"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "under_five_years",
+      "clause": "Art. 39 lett. A",
+      "text": 0,
+      "page": 39,
+      "quote": "inferiore a 5 anni                      3                         3",
+      "requirement_ids": [
+        "sickness_under_five_years"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday",
+      "clause": "Art. 21",
+      "text": 0,
+      "page": 27,
+      "quote": "Nel caso di lavoro prestato di domenica, all'impiegato spetta la sola maggiorazione",
+      "requirement_ids": [
+        "sunday_holiday_sunday"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "suppressed_festivals",
+      "clause": "Art. 22",
+      "text": 0,
+      "page": 29,
+      "quote": "pari ad 1/26 della retribuzione mensile.",
+      "requirement_ids": [
+        "sunday_holiday_suppressed_festivals"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "weekday",
+      "clause": "Art. 22",
+      "text": 0,
+      "page": 28,
+      "quote": "è dovuta, oltre alla normale retribuzione globale giornaliera,",
+      "requirement_ids": [
+        "sunday_holiday_weekday"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "from_2012",
+      "clause": "Art. 51",
+      "text": 0,
+      "page": 47,
+      "quote": "Per il personale assunto a decorrere dal 1 ° dicembre 2012",
+      "requirement_ids": [
+        "termination_notice_from_2012"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "from_2021",
+      "clause": "Art. 51",
+      "text": 0,
+      "page": 47,
+      "quote": "Per il personale assunto a decorrere dal 7 luglio 2021",
+      "requirement_ids": [
+        "termination_notice_from_2021"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "pre_2012",
+      "clause": "Art. 51",
+      "text": 0,
+      "page": 47,
+      "quote": "12 mesi per anzianità di servizio oltre 15 anni.",
+      "requirement_ids": [
+        "termination_notice_pre_2012"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "resignation",
+      "clause": "Art. 51",
+      "text": 0,
+      "page": 48,
+      "quote": "2mesi per il quadro e l'impiegato",
+      "requirement_ids": [
+        "termination_notice_resignation"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "post_1982",
+      "clause": "Art. 54",
+      "text": 0,
+      "page": 50,
+      "quote": "spetta il trattamento di fine rapporto, previsto dalla legge 29 maggio 1982",
+      "requirement_ids": [
+        "termination_tfr_post_1982"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "pre_1982",
+      "clause": "Art. 54",
+      "text": 0,
+      "page": 50,
+      "quote": "Per il servizio prestato anteriormente al 1 ° giugno 1982",
+      "requirement_ids": [
+        "termination_tfr_pre_1982"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "impiegati",
+      "clause": "Art. 35",
+      "text": 0,
+      "page": 37,
+      "quote": "Gli impiegati agricoli hanno diritto alla corresponsione della 13° e 14%",
+      "requirement_ids": [
+        "thirteenth_month_impiegati"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "domestic",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 38,
+      "quote": "una indennità giornaliera pari a 15,00 euro",
+      "requirement_ids": [
+        "travel_allowance_domestic"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "foreign",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 38,
+      "quote": "elevata a 25,00 euro in caso di trasferta all'estero.",
+      "requirement_ids": [
+        "travel_allowance_foreign"
+      ]
+    },
+    {
+      "id": "travel_expenses",
+      "variant": "meals_lodging_extra",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 38,
+      "quote": "una maggiorazione del 10 per cento",
+      "requirement_ids": [
+        "travel_expenses_meals_lodging_extra"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "dual_first_level",
+      "clause": "Allegato F, punto 4",
+      "text": 0,
+      "page": 86,
+      "quote": "45%         della",
+      "requirement_ids": [
+        "worker_category_dual_first_level"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "dual_third_level",
+      "clause": "Allegato F, punto 5",
+      "text": 0,
+      "page": 88,
+      "quote": "Pari al 70 % della retribuzione di riferimento",
+      "requirement_ids": [
+        "worker_category_dual_third_level"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "first_level_55",
+      "clause": "Allegato F, punto 4",
+      "text": 0,
+      "page": 86,
+      "quote": "55     %    della",
+      "requirement_ids": [
+        "worker_category_first_level_55"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "first_level_70",
+      "clause": "Allegato F, punto 4",
+      "text": 0,
+      "page": 87,
+      "quote": "70     %    della",
+      "requirement_ids": [
+        "worker_category_first_level_70"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "level_one",
+      "clause": "Art. 17",
+      "text": 0,
+      "page": 20,
+      "quote": "Appartengono a questa categoria gli impiegati che, non investiti dei poteri",
+      "requirement_ids": [
+        "worker_category_level_one"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "levels_two_to_six",
+      "clause": "Art. 17",
+      "text": 0,
+      "page": 22,
+      "quote": "Appartengono a questa categoria gli impiegati che, in esecuzione delle disposizioni",
+      "requirement_ids": [
+        "worker_category_levels_two_to_six"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "professional_apprentice",
+      "clause": "Allegato E",
+      "text": 0,
+      "page": 72,
+      "quote": "nel primo periodo: due livelli sotto quello di destinazione finale;",
+      "requirement_ids": [
+        "worker_category_professional_apprentice"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "seasonal_apprentice",
+      "clause": "Allegato E",
+      "text": 0,
+      "page": 74,
+      "quote": "per gli impiegati: a quello previsto per la 4 categoria.",
+      "requirement_ids": [
+        "worker_category_seasonal_apprentice"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "standard",
+      "clause": "Art. 19",
+      "text": 0,
+      "page": 26,
+      "quote": "l'orario ordinario di lavoro è stabilito in 39 ore settimanali.",
+      "requirement_ids": [
+        "working_hours_standard"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "enpaia_4_to_90",
+      "clause": "Art. 39 lett. B",
+      "text": 0,
+      "page": 40,
+      "quote": "per 1'80 per cento a carico del Fondo ENPAIA",
+      "requirement_ids": [
+        "workplace_injury_enpaia_4_to_90"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "agency_workers",
+      "clause": "pp. 89-89",
+      "text": 0,
+      "page": 89,
+      "quote": "contratto di somministrazione di lavoro",
+      "reason": "Agency worker staffing limits, not a direct CCNL payroll rate."
+    },
+    {
+      "institute": "anti_harassment",
+      "clause": "pp. 90-91",
+      "text": 0,
+      "page": 90,
+      "quote": "ACCORDO QUADRO PER IL CONTRASTO ALLE MOLESTIE",
+      "reason": "Normative policy and company declaration; no payroll amount."
+    },
+    {
+      "institute": "apprentice_training_forms",
+      "clause": "pp. 75-84",
+      "text": 0,
+      "page": 75,
+      "quote": "PIANO FORMATIVO INDIVIDUALE",
+      "reason": "Forms and training profiles only; apprenticeship wages inventoried separately."
+    },
+    {
+      "institute": "dismissal_procedure",
+      "clause": "pp. 49-49",
+      "text": 0,
+      "page": 49,
+      "quote": "II licenziamento per giusta causa, con risoluzione immediata del rapporto",
+      "reason": "Grounds for dismissal, not a payroll entitlement; notice separately inventoried."
+    },
+    {
+      "institute": "fixed_term_agreement",
+      "clause": "pp. 70-70",
+      "text": 0,
+      "page": 70,
+      "quote": "Accordo sindacale in materia di lavoro a termine",
+      "reason": "Fixed-term contract eligibility, not a separate payroll computation."
+    },
+    {
+      "institute": "front_matter",
+      "clause": "pp. 1-7",
+      "text": 0,
+      "page": 1,
+      "quote": "CONTRATTO COLLETTIo",
+      "reason": "Cover, signatures and index; no operative payroll provision."
+    },
+    {
+      "institute": "fund_policy",
+      "clause": "pp. 116-117",
+      "text": 0,
+      "page": 116,
+      "quote": "AVVISO COMUNE SULLA PREVIDENZA COMPLEMENTARE",
+      "reason": "Advocacy for prospective legislative change; existing fund contributions separately inventoried."
+    },
+    {
+      "institute": "hiring",
+      "clause": "pp. 14-14",
+      "text": 0,
+      "page": 14,
+      "quote": "L'assunzione dell'impiegato può avvenire in qualsiasi periodo dell'anno",
+      "reason": "Hiring formalities and fixed-term causals do not establish a wage amount."
+    },
+    {
+      "institute": "observatory",
+      "clause": "pp. 64-65",
+      "text": 0,
+      "page": 64,
+      "quote": "Regolamento per il funzionamento degli osservatori",
+      "reason": "Institutional procedures only."
+    },
+    {
+      "institute": "organization",
+      "clause": "pp. 8-13",
+      "text": 0,
+      "page": 8,
+      "quote": "La struttura della contrattazione è articolata su due livelli: nazionale e territoriale.",
+      "reason": "Articles 1-7: scope and institutional arrangements; operative monetary contribution is inventoried separately."
+    },
+    {
+      "institute": "remote_work_protocol",
+      "clause": "pp. 92-99",
+      "text": 0,
+      "page": 92,
+      "quote": "PROTOCOLLO NAZIONALE SUL LAVORO IN MODALITA' AGILE",
+      "reason": "Interconfederal procedural guidance; equal treatment does not set a new monetary rate."
+    },
+    {
+      "institute": "rsu_elections",
+      "clause": "pp. 107-114",
+      "text": 0,
+      "page": 107,
+      "quote": "Modalità di costituzione e di funzionamento",
+      "reason": "Representation and electoral procedure; paid leave separately inventoried."
+    },
+    {
+      "institute": "second_level_bonus_guidance",
+      "clause": "pp. 60-63",
+      "text": 0,
+      "page": 60,
+      "quote": "LINEE GUIDA",
+      "reason": "Illustrative guidelines, not a self-executing bonus; requires a territorial agreement."
+    },
+    {
+      "institute": "surgery_list",
+      "clause": "pp. 100-105",
+      "text": 0,
+      "page": 100,
+      "quote": "ELENCO \"GRANDI INTERVENTI CHIRURGICI\"",
+      "reason": "Eligibility list for unpaid extension under Article 39, not an additional paid entitlement."
+    },
+    {
+      "institute": "training",
+      "clause": "pp. 32-33",
+      "text": 0,
+      "page": 32,
+      "quote": "In materia di congedi per la formazione si applicano le vigenti disposizioni di legge",
+      "reason": "Unpaid training requests and remote work procedures; paid study permits inventoried separately."
+    },
+    {
+      "institute": "union_elections",
+      "clause": "pp. 52-56",
+      "text": 0,
+      "page": 52,
+      "quote": "Certificato di servizio",
+      "reason": "Service certificate and union representation procedures; paid union leave and deductions inventoried separately."
+    },
+    {
+      "institute": "violence_leave_extension_funding",
+      "clause": "Art. 16, impegno a verbale",
+      "text": 0,
+      "page": 19,
+      "quote": "Le Parti intendono porre a carico del costituendo Comitato",
+      "reason": "Future intention to assign two additional months of benefit to a committee pending establishment and separate agreement; not an unconditional employer payroll obligation established by this text."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "Not certified: Art. 54 explicitly preserves pre-1 June 1982 severance under CCNL 26 January 1982 arts. 31-33; Art. 31 maintains wage floors negotiated under the 7 July 2021 CCNL and refers to 4 June 2008 pay consolidation; Art. 43 refers to the 16 November 2023 extension and the separate implementing Agrifondo agreement; these separately signed governing texts are not among texts. The 2024 signed CCNL was read in full (117 PDF pages)."
+}

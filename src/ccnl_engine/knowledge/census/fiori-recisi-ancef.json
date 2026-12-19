@@ -1,5 +1,1156 @@
 {
   "schema_version": 1,
   "ccnl_id": "fiori-recisi-ancef",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_ordinary",
+      "institute": "annual_leave",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 32"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Prove with a collected, text-specific test: src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules"
+    },
+    {
+      "id": "annual_leave_termination_accrual",
+      "institute": "annual_leave",
+      "variant": "termination_accrual",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 32"
+      },
+      "discriminant": "termination_accrual",
+      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Prove with a collected, text-specific test: src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules"
+    },
+    {
+      "id": "base_salary_apprentice_level_5",
+      "institute": "base_salary",
+      "variant": "apprentice_level_5",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 15"
+      },
+      "discriminant": "apprentice_level_5",
+      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#levels|apprenticeship|parameters.hourly_divisor|work_rules.absence_rules",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Resolve internal Art. 15 contradiction: half of 27 months vs explicit first 12 months; bundle apprenticeship uses 12; collect payment test."
+    },
+    {
+      "id": "base_salary_apprentice_levels_1_to_4",
+      "institute": "base_salary",
+      "variant": "apprentice_levels_1_to_4",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 15"
+      },
+      "discriminant": "apprentice_levels_1_to_4",
+      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an actual calculation test."
+    },
+    {
+      "id": "base_salary_daily_divisor",
+      "institute": "base_salary",
+      "variant": "daily_divisor",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 45"
+      },
+      "discriminant": "daily_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#levels|apprenticeship|parameters.hourly_divisor|work_rules.absence_rules",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Prove with a collected, text-specific test: src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#levels|apprenticeship|parameters.hourly_divisor|work_rules.absence_rules"
+    },
+    {
+      "id": "base_salary_higher_duties",
+      "institute": "base_salary",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 26"
+      },
+      "discriminant": "higher_duties",
+      "rule": "ccnl/fiori-recisi-ancef:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/higher_duties with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "base_salary_hourly_divisor",
+      "institute": "base_salary",
+      "variant": "hourly_divisor",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 45"
+      },
+      "discriminant": "hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#levels|apprenticeship|parameters.hourly_divisor|work_rules.absence_rules",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Prove with a collected, text-specific test: src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#levels|apprenticeship|parameters.hourly_divisor|work_rules.absence_rules"
+    },
+    {
+      "id": "base_salary_levels_2026",
+      "institute": "base_salary",
+      "variant": "levels_2026",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 45, tabella 1.01.2026"
+      },
+      "discriminant": "levels_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#levels",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Values match PDF 2026 level Q=2700.25, 1S=2460.21, 1=2185.36, 2=1920.48, 3=1792.57, 4=1655.26, 5=1576.97, 6=1478.65; collect payment test."
+    },
+    {
+      "id": "base_salary_part_time",
+      "institute": "base_salary",
+      "variant": "part_time",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 17"
+      },
+      "discriminant": "part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#levels|parameters.hourly_divisor; src/ccnl_engine/period/context/request/chain.py#base_chain",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an actual fiori-recisi-ancef part-time payroll test of prorated level pay using Employment.weekly_hours; existing catalog lookup tests do not exercise this clause."
+    },
+    {
+      "id": "base_salary_promoted_ad_personam",
+      "institute": "base_salary",
+      "variant": "promoted_ad_personam",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 26"
+      },
+      "discriminant": "promoted_ad_personam",
+      "rule": "ccnl/fiori-recisi-ancef:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test base_salary/promoted_ad_personam"
+    },
+    {
+      "id": "bereavement_leave_ordinary_and_travel",
+      "institute": "bereavement_leave",
+      "variant": "ordinary_and_travel",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 38"
+      },
+      "discriminant": "ordinary_and_travel",
+      "rule": "ccnl/fiori-recisi-ancef:bereavement_leave",
+      "calculation": "bereavement_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bereavement_leave/ordinary_and_travel with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "board_lodging_company_lodging",
+      "institute": "board_lodging",
+      "variant": "company_lodging",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 45"
+      },
+      "discriminant": "company_lodging",
+      "rule": "ccnl/fiori-recisi-ancef:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement board_lodging/company_lodging with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 2"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/fiori-recisi-ancef:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/company with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "cash_allowance_cashier",
+      "institute": "cash_allowance",
+      "variant": "cashier",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 51"
+      },
+      "discriminant": "cashier",
+      "rule": "ccnl/fiori-recisi-ancef:cash_allowance",
+      "calculation": "cash_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement cash_allowance/cashier with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "clothing_allowance_annual_or_seasonal",
+      "institute": "clothing_allowance",
+      "variant": "annual_or_seasonal",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 44"
+      },
+      "discriminant": "annual_or_seasonal",
+      "rule": "ccnl/fiori-recisi-ancef:clothing_allowance",
+      "calculation": "clothing_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement clothing_allowance/annual_or_seasonal with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "disciplinary_deduction_lateness",
+      "institute": "disciplinary_deduction",
+      "variant": "lateness",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 67"
+      },
+      "discriminant": "lateness",
+      "rule": "ccnl/fiori-recisi-ancef:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test disciplinary_deduction/lateness"
+    },
+    {
+      "id": "disciplinary_deduction_suspension",
+      "institute": "disciplinary_deduction",
+      "variant": "suspension",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Allegato A, articolo 6"
+      },
+      "discriminant": "suspension",
+      "rule": "ccnl/fiori-recisi-ancef:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test disciplinary_deduction/suspension"
+    },
+    {
+      "id": "disciplinary_deduction_unjustified_absence",
+      "institute": "disciplinary_deduction",
+      "variant": "unjustified_absence",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 67"
+      },
+      "discriminant": "unjustified_absence",
+      "rule": "ccnl/fiori-recisi-ancef:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test disciplinary_deduction/unjustified_absence"
+    },
+    {
+      "id": "family_leave_child_illness",
+      "institute": "family_leave",
+      "variant": "child_illness",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 36 bis"
+      },
+      "discriminant": "child_illness",
+      "rule": "ccnl/fiori-recisi-ancef:family_leave",
+      "calculation": "family_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement family_leave/child_illness with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "family_leave_parent_care",
+      "institute": "family_leave",
+      "variant": "parent_care",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 36 bis"
+      },
+      "discriminant": "parent_care",
+      "rule": "ccnl/fiori-recisi-ancef:family_leave",
+      "calculation": "family_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement family_leave/parent_care with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "flexibility_discomfort_prefestive",
+      "institute": "flexibility_discomfort",
+      "variant": "prefestive",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 28 bis"
+      },
+      "discriminant": "prefestive",
+      "rule": "ccnl/fiori-recisi-ancef:flexibility_discomfort",
+      "calculation": "flexibility_discomfort",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement flexibility_discomfort/prefestive with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "flexibility_discomfort_weekday",
+      "institute": "flexibility_discomfort",
+      "variant": "weekday",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 28 bis"
+      },
+      "discriminant": "weekday",
+      "rule": "ccnl/fiori-recisi-ancef:flexibility_discomfort",
+      "calculation": "flexibility_discomfort",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement flexibility_discomfort/weekday with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "fourteenth_month_ordinary",
+      "institute": "fourteenth_month",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 47"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.additional_months",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Prove with a collected, text-specific test: src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.additional_months"
+    },
+    {
+      "id": "function_allowance_quadri",
+      "institute": "function_allowance",
+      "variant": "quadri",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 23"
+      },
+      "discriminant": "quadri",
+      "rule": "ccnl/fiori-recisi-ancef:function_allowance",
+      "calculation": "function_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement function_allowance/quadri with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "gender_violence_leave_protected_absence",
+      "institute": "gender_violence_leave",
+      "variant": "protected_absence",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 61 bis"
+      },
+      "discriminant": "protected_absence",
+      "rule": "ccnl/fiori-recisi-ancef:gender_violence_leave",
+      "calculation": "gender_violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test gender_violence_leave_protected_absence"
+    },
+    {
+      "id": "health_fund_fondo_est",
+      "institute": "health_fund",
+      "variant": "fondo_est",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 54"
+      },
+      "discriminant": "fondo_est",
+      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.health_funds",
+      "calculation": "health_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/health/test_services_g01_funds.py::test_the_fund_or_its_element[fiori-recisi-ancef-3-funds2-paid2]"
+      ],
+      "remediation": "Recheck src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.health_funds against Articolo 54"
+    },
+    {
+      "id": "health_fund_fondo_est_substitute",
+      "institute": "health_fund",
+      "variant": "fondo_est_substitute",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 54"
+      },
+      "discriminant": "fondo_est_substitute",
+      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.health_funds",
+      "calculation": "health_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/health/test_services_g01_funds.py::test_the_fund_or_its_element[fiori-recisi-ancef-3-funds3-paid3]"
+      ],
+      "remediation": "Recheck src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.health_funds against Articolo 54"
+    },
+    {
+      "id": "marriage_leave_ordinary",
+      "institute": "marriage_leave",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 37"
+      },
+      "discriminant": "ordinary",
+      "rule": "ccnl/fiori-recisi-ancef:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement marriage_leave/ordinary with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "maternity_leave_holiday_top_up",
+      "institute": "maternity_leave",
+      "variant": "holiday_top_up",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 61"
+      },
+      "discriminant": "holiday_top_up",
+      "rule": "ccnl/fiori-recisi-ancef:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement maternity_leave/holiday_top_up with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "overtime_holiday",
+      "institute": "overtime",
+      "variant": "holiday",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 33"
+      },
+      "discriminant": "holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.time_supplements",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a payroll-calculation test of overtime_holiday; current collected test only reads bundle bands/rates."
+    },
+    {
+      "id": "overtime_night_and_holiday_night",
+      "institute": "overtime",
+      "variant": "night_and_holiday_night",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 33"
+      },
+      "discriminant": "night_and_holiday_night",
+      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.time_supplements",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a payroll-calculation test of overtime_night_and_holiday_night; current collected test only reads bundle bands/rates."
+    },
+    {
+      "id": "overtime_part_time_supplemental",
+      "institute": "overtime",
+      "variant": "part_time_supplemental",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 17"
+      },
+      "discriminant": "part_time_supplemental",
+      "rule": "ccnl/fiori-recisi-ancef:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/part_time_supplemental with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "overtime_part_time_vertical",
+      "institute": "overtime",
+      "variant": "part_time_vertical",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 17"
+      },
+      "discriminant": "part_time_vertical",
+      "rule": "ccnl/fiori-recisi-ancef:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/part_time_vertical with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "overtime_weekday_tiers",
+      "institute": "overtime",
+      "variant": "weekday_tiers",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 33"
+      },
+      "discriminant": "weekday_tiers",
+      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.time_supplements",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a payroll-calculation test of overtime_weekday_tiers; current collected test only reads bundle bands/rates."
+    },
+    {
+      "id": "paid_permits_annual_40_hours",
+      "institute": "paid_permits",
+      "variant": "annual_40_hours",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 29"
+      },
+      "discriminant": "annual_40_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules.permits",
+      "calculation": "paid_permits",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Prove with a collected, text-specific test: src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules.permits"
+    },
+    {
+      "id": "paid_permits_march_settlement",
+      "institute": "paid_permits",
+      "variant": "march_settlement",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 29"
+      },
+      "discriminant": "march_settlement",
+      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules.permit_deadline",
+      "calculation": "paid_permits",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/leave/test_permit_deadline.py::test_fiori_pays_the_permits_with_the_march_pay[period0-paid0]"
+      ],
+      "remediation": "Recheck src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules.permit_deadline against Articolo 29"
+    },
+    {
+      "id": "paid_permits_week_39_absorption",
+      "institute": "paid_permits",
+      "variant": "week_39_absorption",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 29"
+      },
+      "discriminant": "week_39_absorption",
+      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules.permits",
+      "calculation": "paid_permits",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an actual 39-hour employment payroll test of 32 + 16 hours absorbed and 24 hours retained."
+    },
+    {
+      "id": "parental_leave_extra_to_month_12",
+      "institute": "parental_leave",
+      "variant": "extra_to_month_12",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 61"
+      },
+      "discriminant": "extra_to_month_12",
+      "rule": "ccnl/fiori-recisi-ancef:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement parental_leave/extra_to_month_12 with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "part_time_elasticity_emergency",
+      "institute": "part_time_elasticity",
+      "variant": "emergency",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 17"
+      },
+      "discriminant": "emergency",
+      "rule": "ccnl/fiori-recisi-ancef:part_time_elasticity",
+      "calculation": "part_time_elasticity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time_elasticity/emergency with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "part_time_elasticity_standard",
+      "institute": "part_time_elasticity",
+      "variant": "standard",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 17"
+      },
+      "discriminant": "standard",
+      "rule": "ccnl/fiori-recisi-ancef:part_time_elasticity",
+      "calculation": "part_time_elasticity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time_elasticity/standard with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "seasonal_accruals_fixed_term_and_seasonal",
+      "institute": "seasonal_accruals",
+      "variant": "fixed_term_and_seasonal",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 50"
+      },
+      "discriminant": "fixed_term_and_seasonal",
+      "rule": "ccnl/fiori-recisi-ancef:seasonal_accruals",
+      "calculation": "seasonal_accruals",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seasonal_accruals/fixed_term_and_seasonal with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "seasonal_bonus_seasonal",
+      "institute": "seasonal_bonus",
+      "variant": "seasonal",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 49"
+      },
+      "discriminant": "seasonal",
+      "rule": "ccnl/fiori-recisi-ancef:seasonal_bonus",
+      "calculation": "seasonal_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seasonal_bonus/seasonal with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "seniority_level_scatti",
+      "institute": "seniority",
+      "variant": "level_scatti",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 48"
+      },
+      "discriminant": "level_scatti",
+      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Prove with a collected, text-specific test: src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.seniority_increments"
+    },
+    {
+      "id": "sickness_apprentice",
+      "institute": "sickness",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 56"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/fiori-recisi-ancef:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/apprentice with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "sickness_extended_comporto",
+      "institute": "sickness",
+      "variant": "extended_comporto",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 58"
+      },
+      "discriminant": "extended_comporto",
+      "rule": "ccnl/fiori-recisi-ancef:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/extended_comporto with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "sickness_ordinary_comporto",
+      "institute": "sickness",
+      "variant": "ordinary_comporto",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 56"
+      },
+      "discriminant": "ordinary_comporto",
+      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Only collected test reads work_rules.sickness_rules (max_duration_days=180 and comporto_calendar_year=true); collect actual multiple-episode sickness payroll computation test."
+    },
+    {
+      "id": "sickness_ordinary_pay",
+      "institute": "sickness",
+      "variant": "ordinary_pay",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 56"
+      },
+      "discriminant": "ordinary_pay",
+      "rule": "ccnl/fiori-recisi-ancef:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement day 4-20 employer top-up to 75% (bundle sickness_rules.full_pay_integration_rate=1 instead), test actual payment."
+    },
+    {
+      "id": "sickness_part_time_comporto",
+      "institute": "sickness",
+      "variant": "part_time_comporto",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 17"
+      },
+      "discriminant": "part_time_comporto",
+      "rule": "ccnl/fiori-recisi-ancef:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/part_time_comporto with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "sickness_tuberculosis_seniority",
+      "institute": "sickness",
+      "variant": "tuberculosis_seniority",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 59"
+      },
+      "discriminant": "tuberculosis_seniority",
+      "rule": "ccnl/fiori-recisi-ancef:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test sickness/tuberculosis_seniority"
+    },
+    {
+      "id": "study_leave_courses",
+      "institute": "study_leave",
+      "variant": "courses",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 35"
+      },
+      "discriminant": "courses",
+      "rule": "ccnl/fiori-recisi-ancef:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement study_leave/courses with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "study_leave_examinations",
+      "institute": "study_leave",
+      "variant": "examinations",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 35"
+      },
+      "discriminant": "examinations",
+      "rule": "ccnl/fiori-recisi-ancef:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement study_leave/examinations with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "sunday_holiday_holiday_sunday_coincidence",
+      "institute": "sunday_holiday",
+      "variant": "holiday_sunday_coincidence",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 31"
+      },
+      "discriminant": "holiday_sunday_coincidence",
+      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_g01_clauses.py::test_ognissanti_and_4_november_on_the_first_sunday[fiori-recisi-ancef-3]"
+      ],
+      "remediation": "Recheck src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.sunday_holidays against Articolo 31"
+    },
+    {
+      "id": "sunday_holiday_holiday_work",
+      "institute": "sunday_holiday",
+      "variant": "holiday_work",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 31"
+      },
+      "discriminant": "holiday_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a payroll-calculation test of sunday_holiday_holiday_work; current collected test only reads bundle bands/rates."
+    },
+    {
+      "id": "sunday_holiday_national_days",
+      "institute": "sunday_holiday",
+      "variant": "national_days",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 31"
+      },
+      "discriminant": "national_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.sunday_holidays.holidays",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add 25 April, 1 May and 2 June to paid national holidays where appropriate; bundle holiday list contains neither these three dates nor a separate national-date payment rule. Collect payroll test."
+    },
+    {
+      "id": "sunday_holiday_weekly_rest",
+      "institute": "sunday_holiday",
+      "variant": "weekly_rest",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 30"
+      },
+      "discriminant": "weekly_rest",
+      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a payroll-calculation test of sunday_holiday_weekly_rest; current collected test only reads bundle bands/rates."
+    },
+    {
+      "id": "supplementary_pension_fonte_member",
+      "institute": "supplementary_pension",
+      "variant": "fonte_member",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 55"
+      },
+      "discriminant": "fonte_member",
+      "rule": "ccnl/fiori-recisi-ancef:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement supplementary_pension/fonte_member with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "supplementary_pension_quas_quadri",
+      "institute": "supplementary_pension",
+      "variant": "quas_quadri",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 55 bis"
+      },
+      "discriminant": "quas_quadri",
+      "rule": "ccnl/fiori-recisi-ancef:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement QuAS 2026 employer EUR 390 annually plus EUR 56 first registration and EUR 37 x 14 if omitted; reconcile signed CNEL copy Art. 55 bis and ANCEF Annex 4/C."
+    },
+    {
+      "id": "suspension_pay_employer_cause",
+      "institute": "suspension_pay",
+      "variant": "employer_cause",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 34"
+      },
+      "discriminant": "employer_cause",
+      "rule": "ccnl/fiori-recisi-ancef:suspension_pay",
+      "calculation": "suspension_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement suspension_pay/employer_cause with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "termination_notice_conventional_seniority",
+      "institute": "termination_notice",
+      "variant": "conventional_seniority",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 25"
+      },
+      "discriminant": "conventional_seniority",
+      "rule": "ccnl/fiori-recisi-ancef:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/conventional_seniority with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "termination_notice_levels_and_tenure",
+      "institute": "termination_notice",
+      "variant": "levels_and_tenure",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 64"
+      },
+      "discriminant": "levels_and_tenure",
+      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a payroll-calculation test of termination_notice_levels_and_tenure; current collected test only reads bundle bands/rates."
+    },
+    {
+      "id": "termination_tfr_advance",
+      "institute": "termination_tfr",
+      "variant": "advance",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 53"
+      },
+      "discriminant": "advance",
+      "rule": "ccnl/fiori-recisi-ancef:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/advance with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "termination_tfr_ordinary_and_exclusions",
+      "institute": "termination_tfr",
+      "variant": "ordinary_and_exclusions",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 53"
+      },
+      "discriminant": "ordinary_and_exclusions",
+      "rule": "ccnl/fiori-recisi-ancef:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/ordinary_and_exclusions with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "termination_tfr_probation",
+      "institute": "termination_tfr",
+      "variant": "probation",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 11"
+      },
+      "discriminant": "probation",
+      "rule": "ccnl/fiori-recisi-ancef:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test termination_tfr_probation"
+    },
+    {
+      "id": "thirteenth_month_maternity",
+      "institute": "thirteenth_month",
+      "variant": "maternity",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 46"
+      },
+      "discriminant": "maternity",
+      "rule": "ccnl/fiori-recisi-ancef:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement thirteenth_month/maternity with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "thirteenth_month_ordinary",
+      "institute": "thirteenth_month",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 46"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Prove with a collected, text-specific test: src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.additional_months"
+    },
+    {
+      "id": "travel_allowance_continuous_tfr_excess",
+      "institute": "travel_allowance",
+      "variant": "continuous_tfr_excess",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 39"
+      },
+      "discriminant": "continuous_tfr_excess",
+      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Prove with a collected, text-specific test: src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.travel_allowance"
+    },
+    {
+      "id": "travel_allowance_domestic_abroad",
+      "institute": "travel_allowance",
+      "variant": "domestic_abroad",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 39 lett. d"
+      },
+      "discriminant": "domestic_abroad",
+      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.travel_allowance.bands",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_fiori_recisi_bands.py::test_the_share_of_the_daily_pay_by_mission_hours[abroad]"
+      ],
+      "remediation": "Recheck src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.travel_allowance.bands against Articolo 39 lett. d"
+    },
+    {
+      "id": "union_contribution_local",
+      "institute": "union_contribution",
+      "variant": "local",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 77"
+      },
+      "discriminant": "local",
+      "rule": "ccnl/fiori-recisi-ancef:union_contribution",
+      "calculation": "union_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_contribution/local with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "union_leave_assembly",
+      "institute": "union_leave",
+      "variant": "assembly",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 74"
+      },
+      "discriminant": "assembly",
+      "rule": "ccnl/fiori-recisi-ancef:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/assembly with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "union_leave_delegate",
+      "institute": "union_leave",
+      "variant": "delegate",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 71"
+      },
+      "discriminant": "delegate",
+      "rule": "ccnl/fiori-recisi-ancef:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/delegate with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "union_leave_national",
+      "institute": "union_leave",
+      "variant": "national",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 75"
+      },
+      "discriminant": "national",
+      "rule": "ccnl/fiori-recisi-ancef:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/national with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "union_leave_rsu",
+      "institute": "union_leave",
+      "variant": "rsu",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 73"
+      },
+      "discriminant": "rsu",
+      "rule": "ccnl/fiori-recisi-ancef:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/rsu with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "worker_category_levels",
+      "institute": "worker_category",
+      "variant": "levels",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 22"
+      },
+      "discriminant": "levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#levels",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Prove with a collected, text-specific test: src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#levels"
+    },
+    {
+      "id": "working_time_flexible_hours",
+      "institute": "working_time",
+      "variant": "flexible_hours",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 28"
+      },
+      "discriminant": "flexible_hours",
+      "rule": "ccnl/fiori-recisi-ancef:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement working_time/flexible_hours with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "workplace_injury_apprentice",
+      "institute": "workplace_injury",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 57"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/fiori-recisi-ancef:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement workplace_injury/apprentice with applicable employee inputs, text rates and a collected test."
+    },
+    {
+      "id": "workplace_injury_ordinary",
+      "institute": "workplace_injury",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "fiori-recisi-ancef-ccnl-testo",
+        "section": "Articolo 57"
+      },
+      "discriminant": "ordinary",
+      "rule": "ccnl/fiori-recisi-ancef:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement workplace_injury/ordinary with applicable employee inputs, text rates and a collected test."
+    }
+  ]
 }

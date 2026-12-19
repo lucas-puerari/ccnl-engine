@@ -41,6 +41,7 @@ from ccnl_engine.inputs import (
 _ENDED = date(2026, 1, 31)
 
 
+@pytest.mark.census("impiegati-tecnici-agricoli")
 @pytest.mark.parametrize(
     ("hired", "months"),
     [

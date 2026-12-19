@@ -480,6 +480,7 @@ def test_an_earlier_leave_and_the_earlier_month_of_this_one_both_count() -> None
     assert "absence_integration_item" not in _amounts(april)
 
 
+@pytest.mark.census("materiali-costruzione-lapidei-confapi")
 def test_lapidei_starts_in_july_and_excludes_enhanced_months() -> None:
     """On July 1 the 30% becomes eligible; enhanced months never qualify."""
 

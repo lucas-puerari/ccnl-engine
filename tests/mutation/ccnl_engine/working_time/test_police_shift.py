@@ -52,6 +52,7 @@ def _shift_amount(roles: frozenset[str], kind: ShiftKind, shifts: int) -> Decima
     return decision.amount
 
 
+@pytest.mark.census("forze-polizia-ordinamento-civile")
 @pytest.mark.parametrize(
     ("roles", "kind", "shifts", "amount"),
     [
