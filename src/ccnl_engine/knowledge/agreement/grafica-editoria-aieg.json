@@ -312,6 +312,27 @@
         "findings": [
           "The bundle modelled only the grafici levels. The same file prints the editori minimi (p. 146), their contingenza (p. 150), the EDR (p. 147), the TEM increments 2024-2026 (p. 19) and the scatti (Parte seconda and terza art. 9): the nine editori levels Q and 1-8 are added on a ladder of their own, as ED-prefixed codes."
         ]
+      },
+      {
+        "id": "2026-12-19-ai-grafica-night-shift-divisor",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The night-shift hourly divisor of the impiegati, Parte terza art. 3.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.week_divisors"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uilcom.it/wp-content/uploads/2023/10/CCNL-GRAFICI.pdf",
+            "sha256": "7e88da7983914d7be1b07f7d8f8c43a104f32f787e745255f5e624f544f7788c"
+          }
+        ],
+        "findings": [
+          "The impiegati on the night shift took 170. Parte terza art. 3 (p. 96) sets 156 for the hours of the night shift, whose week is 36 hours (Parte prima art. 27, p. 57)."
+        ]
       }
     ]
   },
@@ -5414,7 +5435,7 @@
     "effective_until": null,
     "source": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
     "verification_status": "unverified",
-    "source_hash": "290a713b5bffe404de2b82efe9fe55794eb733e40f9b966c232a5f4d175a96cb",
+    "source_hash": "da518bb5729a96297d17fe1338dce699ff10694a740656dff94199456dba2118",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5760,6 +5781,76 @@
               "verified_at": "2026-11-15T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-grafica-editoria-aieg-time-supplements"
+            }
+          }
+        }
+      ],
+      "week_divisors": [
+        {
+          "weekly_hours": "36",
+          "divisor": "156",
+          "categories": [
+            "impiegato"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-grafici-editoriali-2021",
+                "title": "CCNL grafici editoriali e affini, testo del 19 gennaio 2021",
+                "kind": "associazione",
+                "url": "https://www.uilcom.it/wp-content/uploads/2023/10/CCNL-GRAFICI.pdf",
+                "published_on": "2021-01-19",
+                "sha256": "7e88da7983914d7be1b07f7d8f8c43a104f32f787e745255f5e624f544f7788c"
+              },
+              "page": "96",
+              "section": "Parte terza, Art. 3 - Quota oraria",
+              "quote": "Per il computo della retribuzione normale oraria si dividerà la retribuzione mensile per 170 (centosettanta), e per l’orario collegato al turno notturno per 156 (centocinquantasei)."
+            },
+            "transformation": "The impiegato on the third (night) shift works 36 average weekly hours (Parte prima art. 27 c. 2, p. 57: \"3° turno: 36 ore medie settimanali\") and is paid the 40-hour month: the caller states full_time_weekly_hours 36 and the hourly divisor is 156 instead of 170. A worker rotating weekly between the shifts is not modelled: the caller states the week of the month's prevailing shift. Operai keep 173 on any week.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T00:00:00Z",
+              "effective_from": "2024-03-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-grafica-night-shift-divisor"
+            }
+          }
+        },
+        {
+          "weekly_hours": "36",
+          "divisor": "173",
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-grafici-editoriali-2021",
+                "title": "CCNL grafici editoriali e affini, testo del 19 gennaio 2021",
+                "kind": "associazione",
+                "url": "https://www.uilcom.it/wp-content/uploads/2023/10/CCNL-GRAFICI.pdf",
+                "published_on": "2021-01-19",
+                "sha256": "7e88da7983914d7be1b07f7d8f8c43a104f32f787e745255f5e624f544f7788c"
+              },
+              "page": "84",
+              "section": "Parte seconda, Art. 3",
+              "quote": "la conversione degli importi da mensili ad orari verrà determinata per gli operai dividendo gli importi mensili stessi per 173."
+            },
+            "transformation": "The operai divide by 173 on any week, the 36-hour third shift (Parte prima art. 27 c. 2, p. 57) included: the clause sets no other divisor for them.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T00:00:00Z",
+              "effective_from": "2024-03-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-grafica-night-shift-divisor"
             }
           }
         }

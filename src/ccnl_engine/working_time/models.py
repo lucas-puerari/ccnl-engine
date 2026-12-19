@@ -21,7 +21,7 @@ from ccnl_engine.working_time.supplement.models import (
     IndividualElementsRule,
     SupplementBand,
 )
-from ccnl_engine.working_time.week.divisor import WeekDivisor
+from ccnl_engine.working_time.week.divisor import WeekDivisor, overlapping
 
 
 class TimeSupplementKind(StrEnum):
@@ -146,7 +146,8 @@ class TimeSupplements(BaseModel):
     only when ``hourly_base_provenance`` is verified; otherwise the caller
     states the rate.  ``hourly_divisor_weekly_hours``, when set, is the
     full-time week of the divisor: another full-time week is not derived,
-    unless ``week_divisors`` holds the divisor of its week.
+    unless ``week_divisors`` holds its divisor; unset, the divisor holds for
+    every week but those (Grafica: 156 on the night-shift week).
     ``individual_elements`` says whether the worker's individual elements
     enter the base (:class:`IndividualElementsRule`).
     ``hourly_minimum_by_level`` holds direct hourly floors selected from a
@@ -210,24 +211,24 @@ class TimeSupplements(BaseModel):
 
     @model_validator(mode="after")
     def _distinct_weeks(self) -> Self:
-        """Reject a week divisor without the week of the CCNL divisor, or twice.
+        """Reject a week divisor of the week of the CCNL divisor, or twice.
 
         Returns:
             The validated instance.
 
         Raises:
-            ValueError: When ``week_divisors`` is set without
-                ``hourly_divisor_weekly_hours`` or names a week twice or
-                that week.
+            ValueError: When ``week_divisors`` names
+                ``hourly_divisor_weekly_hours`` or a week twice for the same
+                worker.
         """
         weeks = [w.weekly_hours for w in self.week_divisors]
         if not weeks:
             return self
         own = self.hourly_divisor_weekly_hours
-        if own is None or own in weeks or len(set(weeks)) < len(weeks):
+        if own in weeks or overlapping(self.week_divisors):
             msg = (
-                "week_divisors need hourly_divisor_weekly_hours and name each "
-                f"other week once: {own} and {weeks}"
+                "week_divisors name each week other than "
+                f"hourly_divisor_weekly_hours once: {own} and {weeks}"
             )
             raise ValueError(msg)
         return self
