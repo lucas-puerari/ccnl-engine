@@ -93,3 +93,9 @@ def test_the_night_shift_week_of_the_impiegati(
 ) -> None:
     """On the 36-hour night-shift week the impiegati divide by 156."""
     assert _holiday(category, 36) == Decimal(amount)
+
+
+@pytest.mark.parametrize("week", [38, 39, 40])
+def test_any_other_week_keeps_the_divisor_of_the_category(week: int) -> None:
+    """Parte terza art. 3: 170 whatever the week, but the night shift."""
+    assert _holiday(WorkerCategory.IMPIEGATO, week) == Decimal("43.57")

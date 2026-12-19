@@ -87,5 +87,5 @@ def test_a_week_twice_for_the_same_worker_is_refused(
     categories: tuple[frozenset[WorkerCategory] | None, ...],
 ) -> None:
     """Two divisors of one week reaching the same worker are refused."""
-    with pytest.raises(ValidationError, match="each other week once"):
+    with pytest.raises(ValidationError, match="each week other than"):
         TimeSupplements.model_validate(_rules(*categories))

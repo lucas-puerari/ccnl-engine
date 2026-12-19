@@ -3262,7 +3262,7 @@
     "effective_until": null,
     "source": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
     "verification_status": "unverified",
-    "source_hash": "658ef75c4ffb85510b66e1a7cd61afe139da305ed0653946ed166e2739ce7954",
+    "source_hash": "9538c0f002ac82dc6152e526d2fc3633f0b1af2ba6c6527f1fd947e42b702ac9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3612,7 +3612,6 @@
           }
         }
       ],
-      "hourly_divisor_weekly_hours": 40,
       "week_divisors": [
         {
           "weekly_hours": "36",
