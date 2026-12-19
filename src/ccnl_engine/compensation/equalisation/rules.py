@@ -93,8 +93,10 @@ def _pays(
         an earlier month of the year.
     """
     month, year = request.period_id.month, request.period_id.year
-    if element.paid_in_year not in {None, year} or (
-        element.paid_from_year is not None and year < element.paid_from_year
+    if (
+        element.paid_in_year not in {None, year}
+        or (element.paid_from_year is not None and year < element.paid_from_year)
+        or (element.paid_until_year is not None and year > element.paid_until_year)
     ):
         return False
     if kind is RunKind.REGULAR:
@@ -126,14 +128,15 @@ def _amount(
     Returns:
         The yearly amount times the share of the year served, less the
         individual elements of the run, at their amount on 31 December of
-        the year before, paid over the same share, not below zero.
+        the year before, paid over the same share, not below zero; an
+        element with a floor pays at least the floor while the pay above
+        stays within ``taper_until - floor``, then ``taper_until`` less it.
     """
     yearly = element.yearly or element.yearly_by_level.get(request.level_code)
     if yearly is None:
         return Decimal(0)
-    owed = yearly * share
-    if element.part_time_proportional:
-        owed *= _ratio(request)
+    scale = share * (_ratio(request) if element.part_time_proportional else 1)
+    owed = yearly * scale
     if not element.deduct_individual:
         return money(owed)
     above = request.prior_year.pay_above_ccnl
@@ -149,7 +152,10 @@ def _amount(
         above = monthly * _MONTHS * share * _ratio(request)
     if element.individual_excludes:
         return Decimal(0) if above else money(owed)
-    return money(max(owed - above, Decimal(0)))
+    net = owed - above
+    if element.floor is not None and element.taper_until is not None:
+        net = max(net, min(element.floor * scale, element.taper_until * scale - above))
+    return money(max(net, Decimal(0)))
 
 
 def equalisation_outcome(
