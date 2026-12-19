@@ -4803,7 +4803,7 @@
     "effective_until": null,
     "source": "https://www.assosistema.it/11527-2/",
     "verification_status": "unverified",
-    "source_hash": "48231fbe1aa51848c4eae459bc01954947ba9636d9a7b6e02aff502f805c0bdb",
+    "source_hash": "cc3119123df6df43b03c816bfb9c09b43dc5e6358fe79067a76f5aafacd58bb3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5355,36 +5355,64 @@
       }
     },
     "sickness_rules": {
-      "carenza_integration_rate": "1",
+      "carenza_integration_rate": "0.50",
       "full_pay_integration_rate": "1",
-      "max_duration_days": 180,
-      "provenance": {
-        "status": "derived",
-        "location": {
-          "source_document": {
-            "document_id": "ccnl-lavanderie-industria-assosistema",
-            "title": "CCNL Lavanderie e Tintorie — Industria (Assosistema)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.assosistema.it/11527-2/"
-          },
-          "section": "Art. malattia — integrazione al 100% per 180 giorni"
-        },
-        "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
+      "day_bands": [
+        {
+          "day_from": 181,
+          "integration_rate": "0.50"
         }
-      },
+      ],
+      "serious_day_bands": [
+        {
+          "day_from": 181,
+          "integration_rate": "1"
+        }
+      ],
+      "comporto_bands": [
+        {
+          "seniority_months_from": 0,
+          "comporto_days": 395,
+          "serious_comporto_days": 455
+        }
+      ],
       "comporto_windows": [
         {
           "seniority_months_from": 0,
           "window_months": 30,
           "window_days": 912,
           "comporto_days": 395,
+          "serious_comporto_days": 455,
           "hospital_excluded": true
         }
-      ]
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-lavanderie-2023",
+            "title": "CCNL Lavanderie industriali 28 marzo 2023, testo unico (CNEL)",
+            "kind": "cnel",
+            "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2026%2F1785247097907%2FCCNL%20Lavanderie%20industriali%2028%20marzo%202023.pdf",
+            "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+          },
+          "page": "115-116, 132-133",
+          "section": "Artt. 84 (comporto) and 112 (operai)",
+          "quote": "Al lavoratore ammalato non in prova sarà conservato il posto di lavoro [...] per 395 gg. [...] L'obbligo di conservazione del posto per l'azienda cesserà comunque ove nell'arco di 30 mesi si superi il predetto limite di 395 gg. anche con più malattie, con esclusione, per entrambi i limiti, dei periodi di ricovero ospedaliero. Ai lavoratori affetti da gravi patologie oncologiche [...] l'impresa riconoscerà un limite più ampio del termine di conservazione del posto, fissato in complessivi 455 giorni nell'arco di 30 mesi [...] Il trattamento economico dovuto al lavoratore in caso di malattia sarà corrisposto per un massimo di 13 mesi secondo la disciplina di cui agli artt. 112 e 122 [...] il periodo di conservazione del posto si considera nell'ambito di un periodo mobile da determinare con riferimento ai 912 giorni di calendario immediatamente precedenti. [...] all'operaio non in prova saranno corrisposti trattamenti assistenziali, a integrazione dell'indennità di malattia riconosciuta dall'INPS, fino al raggiungimento dei seguenti limiti massimi: a) dal 1° al 3° giorno di malattia, il 50% della retribuzione normale di fatto; b) dal 4° al 180° giorno di malattia, il 100% della retribuzione normale di fatto. In aggiunta a quanto sopra, all'operaio ammalato, ove venisse a cessare il trattamento mutualistico INPS, l'azienda riconoscerà una indennità pari al 50% della retribuzione normale di fatto per i periodi di malattia eccedenti il 6° mese compiuto e fino al termine del periodo di conservazione del posto [...] ed una indennità pari al 100% ai lavoratori affetti da gravi patologie oncologiche o malattie equivalenti, dalle quali risultino effetti invalidanti di terapie salvavita [...]"
+        },
+        "transformation": "Operai and apprentices (art. 45: the treatment of art. 112 to the apprentice operaio and impiegato): carenza at 50%, days 4-180 at 100%, from day 181 to the comporto at 50% (day_bands), at 100% for a serious illness (serious_day_bands, SicknessEpisode.serious_illness). Comporto 395 days, 455 for a serious illness, in the 912 days before the day, hospital stays left out (comporto_windows). One illness is paid up to 395 days, 455 for a serious one (comporto_bands): art. 84 caps the pay at 13 months, art. 112 pays the serious illness 'fino al termine del periodo di conservazione del posto', the worker-favourable reading.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-lavanderie-sick-pay",
+          "effective_from": "2023-03-28"
+        },
+        "note": "The renewal of 19 May 2026 leaves artt. 84, 112 and 122 unchanged. Not modelled: the day hospital left out of the 455 days; the CIG, night-shift and home-worker cases of artt. 112 and 122. The 50% past the sixth month runs from day 181 of the illness, the day INPS stops paying a long illness."
+      }
     },
     "parental_hourly": {
       "provenance": {
@@ -5747,6 +5775,176 @@
           "review_id": "2026-12-11-ai-lavanderie-notice"
         }
       }
+    },
+    "apprentice_sickness_rules": {
+      "carenza_integration_rate": "0.50",
+      "full_pay_integration_rate": "1",
+      "day_bands": [
+        {
+          "day_from": 181,
+          "integration_rate": "0.50"
+        }
+      ],
+      "serious_day_bands": [
+        {
+          "day_from": 181,
+          "integration_rate": "1"
+        }
+      ],
+      "comporto_bands": [
+        {
+          "seniority_months_from": 0,
+          "comporto_days": 395,
+          "serious_comporto_days": 455
+        }
+      ],
+      "comporto_windows": [
+        {
+          "seniority_months_from": 0,
+          "window_months": 30,
+          "window_days": 912,
+          "comporto_days": 395,
+          "serious_comporto_days": 455,
+          "hospital_excluded": true
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-lavanderie-2023",
+            "title": "CCNL Lavanderie industriali 28 marzo 2023, testo unico (CNEL)",
+            "kind": "cnel",
+            "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2026%2F1785247097907%2FCCNL%20Lavanderie%20industriali%2028%20marzo%202023.pdf",
+            "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+          },
+          "page": "115-116, 132-133",
+          "section": "Artt. 84 (comporto) and 112 (operai)",
+          "quote": "Al lavoratore ammalato non in prova sarà conservato il posto di lavoro [...] per 395 gg. [...] L'obbligo di conservazione del posto per l'azienda cesserà comunque ove nell'arco di 30 mesi si superi il predetto limite di 395 gg. anche con più malattie, con esclusione, per entrambi i limiti, dei periodi di ricovero ospedaliero. Ai lavoratori affetti da gravi patologie oncologiche [...] l'impresa riconoscerà un limite più ampio del termine di conservazione del posto, fissato in complessivi 455 giorni nell'arco di 30 mesi [...] Il trattamento economico dovuto al lavoratore in caso di malattia sarà corrisposto per un massimo di 13 mesi secondo la disciplina di cui agli artt. 112 e 122 [...] il periodo di conservazione del posto si considera nell'ambito di un periodo mobile da determinare con riferimento ai 912 giorni di calendario immediatamente precedenti. [...] all'operaio non in prova saranno corrisposti trattamenti assistenziali, a integrazione dell'indennità di malattia riconosciuta dall'INPS, fino al raggiungimento dei seguenti limiti massimi: a) dal 1° al 3° giorno di malattia, il 50% della retribuzione normale di fatto; b) dal 4° al 180° giorno di malattia, il 100% della retribuzione normale di fatto. In aggiunta a quanto sopra, all'operaio ammalato, ove venisse a cessare il trattamento mutualistico INPS, l'azienda riconoscerà una indennità pari al 50% della retribuzione normale di fatto per i periodi di malattia eccedenti il 6° mese compiuto e fino al termine del periodo di conservazione del posto [...] ed una indennità pari al 100% ai lavoratori affetti da gravi patologie oncologiche o malattie equivalenti, dalle quali risultino effetti invalidanti di terapie salvavita [...]"
+        },
+        "transformation": "Operai and apprentices (art. 45: the treatment of art. 112 to the apprentice operaio and impiegato): carenza at 50%, days 4-180 at 100%, from day 181 to the comporto at 50% (day_bands), at 100% for a serious illness (serious_day_bands, SicknessEpisode.serious_illness). Comporto 395 days, 455 for a serious illness, in the 912 days before the day, hospital stays left out (comporto_windows). One illness is paid up to 395 days, 455 for a serious one (comporto_bands): art. 84 caps the pay at 13 months, art. 112 pays the serious illness 'fino al termine del periodo di conservazione del posto', the worker-favourable reading.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-lavanderie-sick-pay",
+          "effective_from": "2023-03-28"
+        },
+        "note": "The renewal of 19 May 2026 leaves artt. 84, 112 and 122 unchanged. Not modelled: the day hospital left out of the 455 days; the CIG, night-shift and home-worker cases of artt. 112 and 122. The 50% past the sixth month runs from day 181 of the illness, the day INPS stops paying a long illness."
+      }
+    },
+    "sickness_rules_by_category": {
+      "impiegato": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "day_bands": [
+          {
+            "day_from": 123,
+            "integration_rate": "0.50"
+          }
+        ],
+        "comporto_bands": [
+          {
+            "seniority_months_from": 0,
+            "comporto_days": 395,
+            "serious_comporto_days": 455
+          }
+        ],
+        "comporto_windows": [
+          {
+            "seniority_months_from": 0,
+            "window_months": 30,
+            "window_days": 912,
+            "comporto_days": 395,
+            "serious_comporto_days": 455,
+            "hospital_excluded": true
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-lavanderie-2023",
+              "title": "CCNL Lavanderie industriali 28 marzo 2023, testo unico (CNEL)",
+              "kind": "cnel",
+              "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2026%2F1785247097907%2FCCNL%20Lavanderie%20industriali%2028%20marzo%202023.pdf",
+              "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+            },
+            "page": "115-116, 139",
+            "section": "Artt. 84 (comporto) and 122 (impiegati)",
+            "quote": "Al lavoratore ammalato non in prova sarà conservato il posto di lavoro [...] per 395 gg. [...] L'obbligo di conservazione del posto per l'azienda cesserà comunque ove nell'arco di 30 mesi si superi il predetto limite di 395 gg. anche con più malattie, con esclusione, per entrambi i limiti, dei periodi di ricovero ospedaliero. Ai lavoratori affetti da gravi patologie oncologiche [...] l'impresa riconoscerà un limite più ampio del termine di conservazione del posto, fissato in complessivi 455 giorni nell'arco di 30 mesi [...] Il trattamento economico dovuto al lavoratore in caso di malattia sarà corrisposto per un massimo di 13 mesi secondo la disciplina di cui agli artt. 112 e 122 [...] il periodo di conservazione del posto si considera nell'ambito di un periodo mobile da determinare con riferimento ai 912 giorni di calendario immediatamente precedenti. [...] l'impiegato non in prova, nell'ambito della conservazione del posto prevista all'art. 84 – Parte Generale, avrà diritto al seguente trattamento economico: a) corresponsione dell'intera retribuzione di fatto, per i primi 4 mesi di ogni malattia; b) corresponsione di metà retribuzione di fatto, per i successivi mesi."
+          },
+          "transformation": "Impiegati and quadri (L. 190/1985 art. 2: the rules of the impiegati apply to the quadri unless stated otherwise): the whole pay for 122 days of each illness (four months of 365/12 days, rounded half up), carenza included, then half to the comporto; comporto as the operai (comporto_bands and comporto_windows).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-lavanderie-sick-pay",
+            "effective_from": "2023-03-28"
+          },
+          "note": "The renewal of 19 May 2026 leaves artt. 84, 112 and 122 unchanged. Not modelled: the day hospital left out of the 455 days; the CIG, night-shift and home-worker cases of artt. 112 and 122."
+        }
+      },
+      "quadro": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "day_bands": [
+          {
+            "day_from": 123,
+            "integration_rate": "0.50"
+          }
+        ],
+        "comporto_bands": [
+          {
+            "seniority_months_from": 0,
+            "comporto_days": 395,
+            "serious_comporto_days": 455
+          }
+        ],
+        "comporto_windows": [
+          {
+            "seniority_months_from": 0,
+            "window_months": 30,
+            "window_days": 912,
+            "comporto_days": 395,
+            "serious_comporto_days": 455,
+            "hospital_excluded": true
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-lavanderie-2023",
+              "title": "CCNL Lavanderie industriali 28 marzo 2023, testo unico (CNEL)",
+              "kind": "cnel",
+              "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2026%2F1785247097907%2FCCNL%20Lavanderie%20industriali%2028%20marzo%202023.pdf",
+              "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+            },
+            "page": "115-116, 139",
+            "section": "Artt. 84 (comporto) and 122 (impiegati)",
+            "quote": "Al lavoratore ammalato non in prova sarà conservato il posto di lavoro [...] per 395 gg. [...] L'obbligo di conservazione del posto per l'azienda cesserà comunque ove nell'arco di 30 mesi si superi il predetto limite di 395 gg. anche con più malattie, con esclusione, per entrambi i limiti, dei periodi di ricovero ospedaliero. Ai lavoratori affetti da gravi patologie oncologiche [...] l'impresa riconoscerà un limite più ampio del termine di conservazione del posto, fissato in complessivi 455 giorni nell'arco di 30 mesi [...] Il trattamento economico dovuto al lavoratore in caso di malattia sarà corrisposto per un massimo di 13 mesi secondo la disciplina di cui agli artt. 112 e 122 [...] il periodo di conservazione del posto si considera nell'ambito di un periodo mobile da determinare con riferimento ai 912 giorni di calendario immediatamente precedenti. [...] l'impiegato non in prova, nell'ambito della conservazione del posto prevista all'art. 84 – Parte Generale, avrà diritto al seguente trattamento economico: a) corresponsione dell'intera retribuzione di fatto, per i primi 4 mesi di ogni malattia; b) corresponsione di metà retribuzione di fatto, per i successivi mesi."
+          },
+          "transformation": "Impiegati and quadri (L. 190/1985 art. 2: the rules of the impiegati apply to the quadri unless stated otherwise): the whole pay for 122 days of each illness (four months of 365/12 days, rounded half up), carenza included, then half to the comporto; comporto as the operai (comporto_bands and comporto_windows).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-lavanderie-sick-pay",
+            "effective_from": "2023-03-28"
+          },
+          "note": "The renewal of 19 May 2026 leaves artt. 84, 112 and 122 unchanged. Not modelled: the day hospital left out of the 455 days; the CIG, night-shift and home-worker cases of artt. 112 and 122."
+        }
+      }
     }
   },
   "verification": {
@@ -5964,6 +6162,31 @@
         ],
         "findings": [
           "Operai and impiegati tables by area, modulo and service; operai from any day, impiegati from the 16th or the 1st; B1 operaio one month, B1 impiegato 1, 1.5 or 2 months."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-lavanderie-sick-pay",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Artt. 45, 84, 112 and 122 of the CCNL of 28 March 2023 (CNEL text, PDF pp. 63, 115-116, 132-133, 139), unchanged by the renewal of 19 May 2026: sick pay and comporto.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.apprentice_sickness_rules",
+          "work_rules.sickness_rules_by_category"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2026%2F1785247097907%2FCCNL%20Lavanderie%20industriali%2028%20marzo%202023.pdf",
+            "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+          }
+        ],
+        "findings": [
+          "The bundle paid every worker in full for 180 days: the operai carenza is 50% (art. 112), the days past 180 are paid at 50%, at 100% for a serious oncological illness.",
+          "Impiegati: four months of each illness in full, then half (art. 122).",
+          "Comporto 455 days for a serious oncological illness added."
         ]
       }
     ]
