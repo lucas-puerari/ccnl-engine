@@ -128,6 +128,7 @@ def test_orafi_night_holiday_overtime_has_no_band() -> None:
     assert not [b for b in bands if WorkKind.NIGHT_HOLIDAY in b.applies_to_kinds]
 
 
+@pytest.mark.census("dirigenza-funzioni-centrali-aran")
 @pytest.mark.parametrize(
     ("day", "multiplier"),
     [(date(2020, 3, 9), "1.50"), (date(2021, 6, 1), "1.50")],

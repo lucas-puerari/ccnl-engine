@@ -21,6 +21,7 @@ def _minimum(code: str, day: date) -> Decimal | None:
     return level.base_salary.value_at(day)
 
 
+@pytest.mark.census("orafi-argentieri-industria-federorafi")
 @pytest.mark.parametrize(
     ("code", "september", "october", "june_2027", "june_2028"),
     [
