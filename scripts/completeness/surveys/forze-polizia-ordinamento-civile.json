@@ -1,0 +1,851 @@
+{
+  "ccnl_id": "forze-polizia-ordinamento-civile",
+  "texts": [
+    {
+      "url": "https://www.gazzettaufficiale.it/eli/gu/2025/04/18/91/so/12/sg/pdf",
+      "sha256": "7178cab9d4e678ca1e4f80c9bc99379147e126e763809f53aa3730fdf68f19e1",
+      "version": "D.P.R. 24 marzo 2025 n. 53, accordi 2022-2024",
+      "signed_on": "2025-03-24"
+    },
+    {
+      "url": "https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf",
+      "sha256": "30b0b583de9df7a0320773a1563beb1c380f1b3f5b753290e6b5e7cfbf7ec147",
+      "version": "D.P.R. 13 ottobre 2026 n. 226, accordi 2025-2027",
+      "signed_on": "2026-10-13"
+    },
+    {
+      "url": "https://www.gazzettaufficiale.it/eli/gu/2022/05/31/126/so/21/sg/pdf",
+      "sha256": "fca529b223d710a51d410f2a2f9617753d58bfc149e9b66ec06c9896ad27af03",
+      "version": "D.P.R. 20 aprile 2022 n. 57",
+      "signed_on": "2022-04-20"
+    },
+    {
+      "url": "https://www.gazzettaufficiale.it/eli/gu/2009/05/25/119/so/77/sg/pdf",
+      "sha256": "778e13a8366ebc22c47690cb1caf9abb7ba09ef0d00488c2a40861fdfaf8e658",
+      "version": "D.P.R. 16 aprile 2009 n. 51",
+      "signed_on": "2009-04-16"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "base_salary",
+      "variant": "rank_2024",
+      "clause": "Art. 2(3)",
+      "text": 0,
+      "page": 45,
+      "quote": "A decorrere dal 1° gennaio 2024, il valore del punto parametrale di cui all’articolo 2 del decreto legislativo",
+      "requirement_ids": [
+        "base_salary_rank_2024"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "rank_2025",
+      "clause": "Art. 2(1)",
+      "text": 1,
+      "page": 26,
+      "quote": "il valore del",
+      "requirement_ids": [
+        "base_salary_rank_2025"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "rank_2026",
+      "clause": "Art. 2(2)",
+      "text": 1,
+      "page": 27,
+      "quote": "A decorrere dal 1° gennaio 2026, il valore del punto parametrale",
+      "requirement_ids": [
+        "base_salary_rank_2026"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "rank_2027",
+      "clause": "Art. 2(3)",
+      "text": 1,
+      "page": 28,
+      "quote": "A decorrere dal 1° gennaio 2027, il valore del punto parametrale",
+      "requirement_ids": [
+        "base_salary_rank_2027"
+      ]
+    },
+    {
+      "id": "command_allowance",
+      "variant": "commissariat",
+      "clause": "Art. 14",
+      "text": 0,
+      "page": 50,
+      "quote": "pari a euro 100,00, purché non assenti per l’intero mese.",
+      "requirement_ids": [
+        "command_allowance_commissariat"
+      ]
+    },
+    {
+      "id": "command_allowance",
+      "variant": "prison",
+      "clause": "Art. 15",
+      "text": 0,
+      "page": 50,
+      "quote": "è attribuita un’indennità mensile pari a euro 100,00.",
+      "requirement_ids": [
+        "command_allowance_prison"
+      ]
+    },
+    {
+      "id": "operational_allowance",
+      "variant": "aviation_marine_march",
+      "clause": "Art. 8",
+      "text": 0,
+      "page": 49,
+      "quote": "le relative indennità supplementari attribuite al personale delle Forze di",
+      "requirement_ids": [
+        "operational_allowance_aviation_marine_march"
+      ]
+    },
+    {
+      "id": "organ_donor_leave",
+      "variant": "general",
+      "clause": "Art. 11",
+      "text": 1,
+      "page": 35,
+      "quote": "Al personale donatore di organi è concesso il",
+      "requirement_ids": [
+        "organ_donor_leave_general"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "rank_2024",
+      "clause": "Art. 6",
+      "text": 0,
+      "page": 48,
+      "quote": "Lavoro straordinario",
+      "requirement_ids": [
+        "overtime_rank_2024"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "rank_2025",
+      "clause": "Art. 6(1)",
+      "text": 1,
+      "page": 32,
+      "quote": "a decorrere dal 1° gennaio 2025 le misure orarie",
+      "requirement_ids": [
+        "overtime_rank_2025"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "rank_2026",
+      "clause": "Art. 6(2)",
+      "text": 1,
+      "page": 33,
+      "quote": "Misure orarie del lavoro straordinario",
+      "requirement_ids": [
+        "overtime_rank_2026"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "rank_2027",
+      "clause": "Art. 6(3)",
+      "text": 1,
+      "page": 34,
+      "quote": "Misure orarie del lavoro straordinario",
+      "requirement_ids": [
+        "overtime_rank_2027"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "child_3_14",
+      "clause": "Art. 8",
+      "text": 1,
+      "page": 35,
+      "quote": "malattia del figlio di età compresa tra i tre e i quattordici",
+      "requirement_ids": [
+        "parental_leave_child_3_14"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "general",
+      "clause": "Art. 19",
+      "text": 0,
+      "page": 50,
+      "quote": "Congedo parentale",
+      "requirement_ids": [
+        "parental_leave_general"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "paternity",
+      "clause": "Art. 7",
+      "text": 1,
+      "page": 34,
+      "quote": "Al lavoratore padre che ne faccia richiesta sono concessi i seguenti periodi di congedo straordinario:",
+      "requirement_ids": [
+        "parental_leave_paternity"
+      ]
+    },
+    {
+      "id": "penitentiary_allowance",
+      "variant": "general",
+      "clause": "Art. 10",
+      "text": 0,
+      "page": 49,
+      "quote": "è rideterminata nella misura di euro 4,20.",
+      "requirement_ids": [
+        "penitentiary_allowance_general"
+      ]
+    },
+    {
+      "id": "pensionable_allowance",
+      "variant": "rank_2024",
+      "clause": "Art. 4",
+      "text": 0,
+      "page": 46,
+      "quote": "A decorrere dal 1° gennaio 2024, le misure dell’indennità pensionabile",
+      "requirement_ids": [
+        "pensionable_allowance_rank_2024"
+      ]
+    },
+    {
+      "id": "pensionable_allowance",
+      "variant": "rank_2026",
+      "clause": "Art. 4(1)",
+      "text": 1,
+      "page": 30,
+      "quote": "le misure dell’indennità pensionabile",
+      "requirement_ids": [
+        "pensionable_allowance_rank_2026"
+      ]
+    },
+    {
+      "id": "pensionable_allowance",
+      "variant": "rank_2027",
+      "clause": "Art. 4(2)",
+      "text": 1,
+      "page": 31,
+      "quote": "Commissario capo/ Commissario capo penitenziario",
+      "requirement_ids": [
+        "pensionable_allowance_rank_2027"
+      ]
+    },
+    {
+      "id": "risk_allowance",
+      "variant": "diver",
+      "clause": "Art. 7",
+      "text": 0,
+      "page": 49,
+      "quote": "Indennità di rischio per operatori subacquei",
+      "requirement_ids": [
+        "risk_allowance_diver"
+      ]
+    },
+    {
+      "id": "short_leave",
+      "variant": "deduction",
+      "clause": "Art. 10",
+      "text": 1,
+      "page": 35,
+      "quote": "",
+      "requirement_ids": [
+        "short_leave_deduction"
+      ]
+    },
+    {
+      "id": "specialisation_allowance",
+      "variant": "canine",
+      "clause": "Art. 12",
+      "text": 0,
+      "page": 50,
+      "quote": "come conduttore cinofilo, impiegato nello specifico ambito",
+      "requirement_ids": [
+        "specialisation_allowance_canine"
+      ]
+    },
+    {
+      "id": "specialisation_allowance",
+      "variant": "cyber",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 50,
+      "quote": "è rideterminata nella misura di",
+      "requirement_ids": [
+        "specialisation_allowance_cyber"
+      ]
+    },
+    {
+      "id": "specialisation_allowance",
+      "variant": "negotiator",
+      "clause": "Art. 13",
+      "text": 0,
+      "page": 50,
+      "quote": "qualificato come negoziatore, sia di primo che",
+      "requirement_ids": [
+        "specialisation_allowance_negotiator"
+      ]
+    },
+    {
+      "id": "specialisation_allowance",
+      "variant": "uopi",
+      "clause": "Art. 11",
+      "text": 0,
+      "page": 49,
+      "quote": "è attribuita un’indennità mensile",
+      "requirement_ids": [
+        "specialisation_allowance_uopi"
+      ]
+    },
+    {
+      "id": "territory_allowance",
+      "variant": "patrol",
+      "clause": "Art. 9",
+      "text": 0,
+      "page": 49,
+      "quote": "è cumulabile con l’indennità di missione e continua a non essere cumulabile",
+      "requirement_ids": [
+        "territory_allowance_patrol"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "general",
+      "clause": "Art. 3(1)",
+      "text": 0,
+      "page": 46,
+      "quote": "le nuove misure degli stipendi risultanti",
+      "requirement_ids": [
+        "thirteenth_month_general"
+      ]
+    },
+    {
+      "id": "seniority_allowance",
+      "variant": "coordinator_2022",
+      "clause": "Art. 5",
+      "text": 2,
+      "page": 37,
+      "quote": "Assegno funzionale",
+      "requirement_ids": [
+        "seniority_allowance_coordinator_2022"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "rank_2021",
+      "clause": "Art. 8",
+      "text": 2,
+      "page": 37,
+      "quote": "Lavoro straordinario",
+      "requirement_ids": [
+        "overtime_rank_2021"
+      ]
+    },
+    {
+      "id": "mission_allowance",
+      "variant": "travel_2022",
+      "clause": "Art. 9",
+      "text": 2,
+      "page": 38,
+      "quote": "l’indennità di missione prevista",
+      "requirement_ids": [
+        "mission_allowance_travel_2022"
+      ]
+    },
+    {
+      "id": "mission_allowance",
+      "variant": "meal_2022",
+      "clause": "Art. 9",
+      "text": 2,
+      "page": 38,
+      "quote": "rimborso delle spese",
+      "requirement_ids": [
+        "mission_allowance_meal_2022"
+      ]
+    },
+    {
+      "id": "risk_allowance",
+      "variant": "diver_2022",
+      "clause": "Art. 11",
+      "text": 2,
+      "page": 39,
+      "quote": "Indennità di rischio",
+      "requirement_ids": [
+        "risk_allowance_diver_2022"
+      ]
+    },
+    {
+      "id": "special_operations_allowance",
+      "variant": "nocs_2022",
+      "clause": "Art. 13",
+      "text": 2,
+      "page": 40,
+      "quote": "Indennità di impiego per il personale del Nucleo operativo centrale di sicurezza (NOCS)",
+      "requirement_ids": [
+        "special_operations_allowance_nocs_2022"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "shift_2022",
+      "clause": "Art. 14",
+      "text": 2,
+      "page": 41,
+      "quote": "Indennità di presenza notturna e festiva",
+      "requirement_ids": [
+        "night_work_shift_2022"
+      ]
+    },
+    {
+      "id": "parachute_allowance",
+      "variant": "instructor_2022",
+      "clause": "Art. 15",
+      "text": 2,
+      "page": 41,
+      "quote": "Indennità per servizio aviolancistico",
+      "requirement_ids": [
+        "parachute_allowance_instructor_2022"
+      ]
+    },
+    {
+      "id": "mountain_rescue_allowance",
+      "variant": "specialist_2022",
+      "clause": "Art. 21",
+      "text": 2,
+      "page": 42,
+      "quote": "Indennità per soccorritori alpini",
+      "requirement_ids": [
+        "mountain_rescue_allowance_specialist_2022"
+      ]
+    },
+    {
+      "id": "relocation_allowance",
+      "variant": "housing_2022",
+      "clause": "Art. 23",
+      "text": 2,
+      "page": 43,
+      "quote": "il rimborso:",
+      "requirement_ids": [
+        "relocation_allowance_housing_2022"
+      ]
+    },
+    {
+      "id": "violence_leave",
+      "variant": "general_2022",
+      "clause": "Art. 25",
+      "text": 2,
+      "page": 43,
+      "quote": "novanta giorni di congedo straordinario",
+      "requirement_ids": [
+        "violence_leave_general_2022"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "accrual_2022",
+      "clause": "Art. 26",
+      "text": 2,
+      "page": 44,
+      "quote": "Congedo parentale",
+      "requirement_ids": [
+        "parental_leave_accrual_2022"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "service_injury_2022",
+      "clause": "Art. 29",
+      "text": 2,
+      "page": 44,
+      "quote": "Congedi straordinari e aspettativa",
+      "requirement_ids": [
+        "sickness_service_injury_2022"
+      ]
+    },
+    {
+      "id": "meal_voucher",
+      "variant": "general_2009",
+      "clause": "Art. 7",
+      "text": 3,
+      "page": 12,
+      "quote": "buoni pasto",
+      "requirement_ids": [
+        "meal_voucher_general_2009"
+      ]
+    },
+    {
+      "id": "seniority_allowance",
+      "variant": "years_17_27_32_2009",
+      "clause": "Art. 8",
+      "text": 3,
+      "page": 12,
+      "quote": "Assegno funzionale",
+      "requirement_ids": [
+        "seniority_allowance_years_17_27_32_2009"
+      ]
+    },
+    {
+      "id": "special_operations_allowance",
+      "variant": "nocs_2009",
+      "clause": "Art. 9",
+      "text": 3,
+      "page": 14,
+      "quote": "Indennità di impiego per il personale del Nucleo operativo di sicurezza (NOCS)",
+      "requirement_ids": [
+        "special_operations_allowance_nocs_2009"
+      ]
+    },
+    {
+      "id": "risk_allowance",
+      "variant": "diver_2009",
+      "clause": "Art. 10",
+      "text": 3,
+      "page": 15,
+      "quote": "Indennità per operatori subacquei",
+      "requirement_ids": [
+        "risk_allowance_diver_2009"
+      ]
+    },
+    {
+      "id": "operational_allowance",
+      "variant": "aviation_marine_2009",
+      "clause": "Art. 11",
+      "text": 3,
+      "page": 16,
+      "quote": "Indennità di impiego operativo per attività di aeronavigazione",
+      "requirement_ids": [
+        "operational_allowance_aviation_marine_2009"
+      ]
+    },
+    {
+      "id": "fixed_police_supplement",
+      "variant": "superintendent_2009",
+      "clause": "Art. 11(4)",
+      "text": 3,
+      "page": 16,
+      "quote": "l’emolumento fisso aggiuntivo di polizia",
+      "requirement_ids": [
+        "fixed_police_supplement_superintendent_2009"
+      ]
+    },
+    {
+      "id": "bilingualism",
+      "variant": "bolzano_valle_daosta_2009",
+      "clause": "Art. 12",
+      "text": 3,
+      "page": 17,
+      "quote": "Indennità speciale di seconda lingua",
+      "requirement_ids": [
+        "bilingualism_bolzano_valle_daosta_2009"
+      ]
+    },
+    {
+      "id": "relocation_allowance",
+      "variant": "housing_2009",
+      "clause": "Art. 14",
+      "text": 3,
+      "page": 18,
+      "quote": "rimborso del canone dell’alloggio",
+      "requirement_ids": [
+        "relocation_allowance_housing_2009"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "recalled_2009",
+      "clause": "Art. 15",
+      "text": 3,
+      "page": 19,
+      "quote": "il giorno di riposo settimanale",
+      "requirement_ids": [
+        "sunday_holiday_recalled_2009"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "service_injury_2009",
+      "clause": "Art. 16",
+      "text": 3,
+      "page": 19,
+      "quote": "Congedi straordinari e aspettativa",
+      "requirement_ids": [
+        "sickness_service_injury_2009"
+      ]
+    },
+    {
+      "id": "childcare_reimbursement",
+      "variant": "general_2009",
+      "clause": "Art. 20",
+      "text": 3,
+      "page": 21,
+      "quote": "rimborso, anche",
+      "requirement_ids": [
+        "childcare_reimbursement_general_2009"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "rank_2019_2022",
+      "clause": "Art. 2(1)",
+      "text": 2,
+      "page": 33,
+      "quote": "179,30 annui lordi",
+      "requirement_ids": [
+        "base_salary_rank_2019_2022"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "rank_2021_2022",
+      "clause": "Art. 2(3)",
+      "text": 2,
+      "page": 34,
+      "quote": "183,15 annui lordi",
+      "requirement_ids": [
+        "base_salary_rank_2021_2022"
+      ]
+    },
+    {
+      "id": "pensionable_allowance",
+      "variant": "rank_2021",
+      "clause": "Art. 4",
+      "text": 2,
+      "page": 36,
+      "quote": "Indennità pensionabile",
+      "requirement_ids": [
+        "pensionable_allowance_rank_2021"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "festive_shift_2022",
+      "clause": "Art. 14",
+      "text": 2,
+      "page": 41,
+      "quote": "Indennità di presenza notturna e festiva",
+      "requirement_ids": [
+        "sunday_holiday_festive_shift_2022"
+      ]
+    },
+    {
+      "id": "territory_control_allowance",
+      "variant": "shift_2022",
+      "clause": "Art. 16",
+      "text": 2,
+      "page": 41,
+      "quote": "controllo del territorio",
+      "requirement_ids": [
+        "territory_control_allowance_shift_2022"
+      ]
+    },
+    {
+      "id": "cyber_allowance",
+      "variant": "specialist_2022",
+      "clause": "Art. 17",
+      "text": 2,
+      "page": 41,
+      "quote": "qualifiche professionali nel settore cyber",
+      "requirement_ids": [
+        "cyber_allowance_specialist_2022"
+      ]
+    },
+    {
+      "id": "prison_allowance",
+      "variant": "detention_2022",
+      "clause": "Art. 18",
+      "text": 2,
+      "page": 42,
+      "quote": "Indennità di specificità",
+      "requirement_ids": [
+        "prison_allowance_detention_2022"
+      ]
+    },
+    {
+      "id": "prison_allowance",
+      "variant": "y41bis_2022",
+      "clause": "Art. 19",
+      "text": 2,
+      "page": 42,
+      "quote": "Indennità 41-bis",
+      "requirement_ids": [
+        "prison_allowance_41bis_2022"
+      ]
+    },
+    {
+      "id": "bomb_disposal_allowance",
+      "variant": "specialist_2022",
+      "clause": "Art. 20",
+      "text": 2,
+      "page": 42,
+      "quote": "Indennità mensile artificieri",
+      "requirement_ids": [
+        "bomb_disposal_allowance_specialist_2022"
+      ]
+    },
+    {
+      "id": "professional_leave",
+      "variant": "scientific_2022",
+      "clause": "Art. 27",
+      "text": 2,
+      "page": 44,
+      "quote": "Congedo per aggiornamento scientifico",
+      "requirement_ids": [
+        "professional_leave_scientific_2022"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "general_2022",
+      "clause": "Art. 28",
+      "text": 2,
+      "page": 44,
+      "quote": "Congedo ordinario",
+      "requirement_ids": [
+        "annual_leave_general_2022"
+      ]
+    },
+    {
+      "id": "mission_allowance",
+      "variant": "travel_2009",
+      "clause": "Art. 13",
+      "text": 3,
+      "page": 17,
+      "quote": "Al personale inviato in missione compete",
+      "requirement_ids": [
+        "mission_allowance_travel_2009"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "life_saving_2009",
+      "clause": "Art. 17",
+      "text": 3,
+      "page": 20,
+      "quote": "esclusi dal computo dei giorni di congedo straordinario",
+      "requirement_ids": [
+        "sickness_life_saving_2009"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "military_dpr_52",
+      "clause": "pp. 5-40",
+      "text": 0,
+      "page": 5,
+      "quote": "Recepimento dell’accordo sindacale relativo al triennio",
+      "reason": "DPR 52/2025 covers the armed forces, not the civil police covered by this ccnl_id."
+    },
+    {
+      "institute": "administrative_preamble",
+      "clause": "Preamble",
+      "text": 0,
+      "page": 41,
+      "quote": "Visto l’articolo 87 della Costituzione;",
+      "reason": "Recitals; no payroll formula."
+    },
+    {
+      "institute": "historic_pay_2022",
+      "clause": "Art. 2(1-2)",
+      "text": 0,
+      "page": 43,
+      "quote": "A decorrere dal 1° aprile 2022 al 30 giugno 2022,",
+      "reason": "Historic pay ranges do not apply to 2026-2027."
+    },
+    {
+      "institute": "efficiency_fund_allocation",
+      "clause": "Art. 5",
+      "text": 0,
+      "page": 47,
+      "quote": "le risorse destinate al fondo per l’efficienza",
+      "reason": "Aggregate budget allocation, individual awards determined separately."
+    },
+    {
+      "institute": "leave_donation",
+      "clause": "Art. 17",
+      "text": 0,
+      "page": 50,
+      "quote": "Il personale può cedere, in tutto o in parte,",
+      "reason": "Voluntary donation of existing leave, not an additional payable amount."
+    },
+    {
+      "institute": "night_exemption",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 50,
+      "quote": "Tutela della genitorialità",
+      "reason": "Scheduling protection, not an independent payroll benefit."
+    },
+    {
+      "institute": "union_administration",
+      "clause": "Art. 20-24",
+      "text": 0,
+      "page": 51,
+      "quote": "Disposizioni concernenti le federazioni sindacali",
+      "reason": "Union representation and procedural rules; not salary entitlement."
+    },
+    {
+      "institute": "military_police_title",
+      "clause": "pp. 52-64",
+      "text": 0,
+      "page": 52,
+      "quote": "FORZE DI POLIZIA AD ORDINAMENTO MILITARE",
+      "reason": "Title II is Carabinieri and Guardia di finanza, a different ccnl_id."
+    },
+    {
+      "institute": "military_dpr_225",
+      "clause": "pp. 5-25",
+      "text": 1,
+      "page": 5,
+      "quote": "Recepimento dell’accordo sindacale relativo al triennio 2025-2027 per il personale delle Forze armate.",
+      "reason": "DPR 225 is exclusively armed forces, not civil police."
+    },
+    {
+      "institute": "explanatory_notes",
+      "clause": "pp. 71-88",
+      "text": 0,
+      "page": 71,
+      "quote": "Il testo delle note qui pubblicato è stato redatto",
+      "reason": "Non-operative explanatory reprints; original governing agreements need separate review."
+    },
+    {
+      "institute": "headcount_budget",
+      "clause": "Annex 1",
+      "text": 0,
+      "page": 63,
+      "quote": "Tabella n. 1 - Unità di personale",
+      "reason": "Headcount is not an individual pay entitlement."
+    },
+    {
+      "institute": "study_leave",
+      "clause": "Art. 9",
+      "text": 1,
+      "page": 35,
+      "quote": "Diritto allo studio",
+      "reason": "Scheduling of study leave; no new payroll rate."
+    },
+    {
+      "institute": "military_police_2022",
+      "clause": "Art. 31–60",
+      "text": 2,
+      "page": 46,
+      "quote": "FORZE DI POLIZIA AD ORDINAMENTO MILITARE",
+      "reason": "Military police provisions are outside this ccnl_id."
+    },
+    {
+      "institute": "military_police_2009",
+      "clause": "Art. 25–48",
+      "text": 3,
+      "page": 22,
+      "quote": "FORZE DI POLIZIA AD ORDINAMENTO MILITARE",
+      "reason": "Military police provisions are outside this ccnl_id."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "All 344 pages of four retained Gazzetta issues were logged, but continuing signed agreements DPR 39/2018, DPR 164/2002 and DPR 395/1995 (and other agreements preserved by DPR 57/2022 art. 59) remain outside the acquired signed-text perimeter. No fresh origin/main archive, bundle match, or collected pytest node IDs; the implementation census is provisional."
+}

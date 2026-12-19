@@ -85,6 +85,7 @@ def test_first_level(
     assert _base(ccnl_id, level, apprentice) == _expected(ccnl_id, paid_at, 0, rate)
 
 
+@pytest.mark.census("impiegati-tecnici-agricoli")
 @pytest.mark.parametrize(
     ("track", "school_year", "months", "rate"),
     [

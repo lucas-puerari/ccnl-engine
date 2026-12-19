@@ -129,6 +129,7 @@ def test_alimentari_pmi_widens_the_window_after_five_years() -> None:
     assert rules.net_basis
 
 
+@pytest.mark.census("formazione-professionale")
 def test_formazione_pays_two_tiers_over_eighteen_months() -> None:
     """540 days of one illness and over three years; 100% then 75%."""
     rules = _sickness("formazione-professionale")

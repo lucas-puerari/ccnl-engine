@@ -55,6 +55,7 @@ def _gross(days: int, *, outside: bool, abroad: bool = False) -> Decimal:
     return daily * days
 
 
+@pytest.mark.census("impiegati-tecnici-agricoli")
 @pytest.mark.parametrize(
     ("days", "outside", "abroad", "gross"),
     [

@@ -59,6 +59,7 @@ def _daily(hours: str, *, abroad: bool = False) -> object:
     return decision.inputs["daily_amount"]
 
 
+@pytest.mark.census("fiori-recisi-ancef")
 @pytest.mark.parametrize(
     ("hours", "abroad", "daily"),
     [

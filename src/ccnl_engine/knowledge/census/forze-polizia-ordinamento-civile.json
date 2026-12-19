@@ -1,5 +1,966 @@
 {
   "schema_version": 1,
   "ccnl_id": "forze-polizia-ordinamento-civile",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_general_2022",
+      "institute": "annual_leave",
+      "variant": "general_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 28"
+      },
+      "discriminant": "general_2022",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Unverified: compare signed text with bundle/engine values and collect exact pytest node ID from fresh origin/main archive."
+    },
+    {
+      "id": "base_salary_rank_2019_2022",
+      "institute": "base_salary",
+      "variant": "rank_2019_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 2(1)"
+      },
+      "discriminant": "rank_2019_2022",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Unverified: compare signed text with bundle/engine values and collect exact pytest node ID from fresh origin/main archive."
+    },
+    {
+      "id": "base_salary_rank_2021_2022",
+      "institute": "base_salary",
+      "variant": "rank_2021_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 2(3)"
+      },
+      "discriminant": "rank_2021_2022",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Unverified: compare signed text with bundle/engine values and collect exact pytest node ID from fresh origin/main archive."
+    },
+    {
+      "id": "base_salary_rank_2024",
+      "institute": "base_salary",
+      "variant": "rank_2024",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 2(3)"
+      },
+      "discriminant": "rank_2024",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and verify this specific variant against the signed text; collect a specific test."
+    },
+    {
+      "id": "base_salary_rank_2025",
+      "institute": "base_salary",
+      "variant": "rank_2025",
+      "source": {
+        "document_id": "gu-2026-12-04-283-so-44-dpr-226-2026",
+        "section": "Art. 2(1)"
+      },
+      "discriminant": "rank_2025",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement period- and rank-specific treatment from DPR 226/2026 and collect a test."
+    },
+    {
+      "id": "base_salary_rank_2026",
+      "institute": "base_salary",
+      "variant": "rank_2026",
+      "source": {
+        "document_id": "gu-2026-12-04-283-so-44-dpr-226-2026",
+        "section": "Art. 2(2)"
+      },
+      "discriminant": "rank_2026",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement period- and rank-specific treatment from DPR 226/2026 and collect a test."
+    },
+    {
+      "id": "base_salary_rank_2027",
+      "institute": "base_salary",
+      "variant": "rank_2027",
+      "source": {
+        "document_id": "gu-2026-12-04-283-so-44-dpr-226-2026",
+        "section": "Art. 2(3)"
+      },
+      "discriminant": "rank_2027",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement period- and rank-specific treatment from DPR 226/2026 and collect a test."
+    },
+    {
+      "id": "bilingualism_bolzano_valle_daosta_2009",
+      "institute": "bilingualism",
+      "variant": "bolzano_valle_daosta_2009",
+      "source": {
+        "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+        "section": "Art. 12"
+      },
+      "discriminant": "bolzano_valle_daosta_2009",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:bilingualism",
+      "calculation": "bilingualism",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provisional classification only: verify bundle values, engine behavior and exact collected pytest node ID before assigning an implementation state."
+    },
+    {
+      "id": "bomb_disposal_allowance_specialist_2022",
+      "institute": "bomb_disposal_allowance",
+      "variant": "specialist_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 20"
+      },
+      "discriminant": "specialist_2022",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:bomb_disposal_allowance",
+      "calculation": "bomb_disposal_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Unverified: compare signed text with bundle/engine values and collect exact pytest node ID from fresh origin/main archive."
+    },
+    {
+      "id": "childcare_reimbursement_general_2009",
+      "institute": "childcare_reimbursement",
+      "variant": "general_2009",
+      "source": {
+        "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+        "section": "Art. 20"
+      },
+      "discriminant": "general_2009",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:childcare_reimbursement",
+      "calculation": "childcare_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provisional classification only: verify bundle values, engine behavior and exact collected pytest node ID before assigning an implementation state."
+    },
+    {
+      "id": "command_allowance_commissariat",
+      "institute": "command_allowance",
+      "variant": "commissariat",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 14"
+      },
+      "discriminant": "commissariat",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:command_allowance",
+      "calculation": "command_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and verify this specific variant against the signed text; collect a specific test."
+    },
+    {
+      "id": "command_allowance_prison",
+      "institute": "command_allowance",
+      "variant": "prison",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 15"
+      },
+      "discriminant": "prison",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:command_allowance",
+      "calculation": "command_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and verify this specific variant against the signed text; collect a specific test."
+    },
+    {
+      "id": "cyber_allowance_specialist_2022",
+      "institute": "cyber_allowance",
+      "variant": "specialist_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 17"
+      },
+      "discriminant": "specialist_2022",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:cyber_allowance",
+      "calculation": "cyber_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Unverified: compare signed text with bundle/engine values and collect exact pytest node ID from fresh origin/main archive."
+    },
+    {
+      "id": "fixed_police_supplement_superintendent_2009",
+      "institute": "fixed_police_supplement",
+      "variant": "superintendent_2009",
+      "source": {
+        "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+        "section": "Art. 11(4)"
+      },
+      "discriminant": "superintendent_2009",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:fixed_police_supplement",
+      "calculation": "fixed_police_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provisional classification only: verify bundle values, engine behavior and exact collected pytest node ID before assigning an implementation state."
+    },
+    {
+      "id": "meal_voucher_general_2009",
+      "institute": "meal_voucher",
+      "variant": "general_2009",
+      "source": {
+        "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+        "section": "Art. 7"
+      },
+      "discriminant": "general_2009",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:meal_voucher",
+      "calculation": "meal_voucher",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provisional classification only: verify bundle values, engine behavior and exact collected pytest node ID before assigning an implementation state."
+    },
+    {
+      "id": "mission_allowance_meal_2022",
+      "institute": "mission_allowance",
+      "variant": "meal_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 9"
+      },
+      "discriminant": "meal_2022",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:mission_allowance",
+      "calculation": "mission_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provisional classification only: verify bundle values, engine behavior and exact collected pytest node ID before assigning an implementation state."
+    },
+    {
+      "id": "mission_allowance_travel_2009",
+      "institute": "mission_allowance",
+      "variant": "travel_2009",
+      "source": {
+        "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+        "section": "Art. 13"
+      },
+      "discriminant": "travel_2009",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:mission_allowance",
+      "calculation": "mission_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Unverified: compare signed text with bundle/engine values and collect exact pytest node ID from fresh origin/main archive."
+    },
+    {
+      "id": "mission_allowance_travel_2022",
+      "institute": "mission_allowance",
+      "variant": "travel_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 9"
+      },
+      "discriminant": "travel_2022",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:mission_allowance",
+      "calculation": "mission_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provisional classification only: verify bundle values, engine behavior and exact collected pytest node ID before assigning an implementation state."
+    },
+    {
+      "id": "mountain_rescue_allowance_specialist_2022",
+      "institute": "mountain_rescue_allowance",
+      "variant": "specialist_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 21"
+      },
+      "discriminant": "specialist_2022",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:mountain_rescue_allowance",
+      "calculation": "mountain_rescue_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provisional classification only: verify bundle values, engine behavior and exact collected pytest node ID before assigning an implementation state."
+    },
+    {
+      "id": "night_work_shift_2022",
+      "institute": "night_work",
+      "variant": "shift_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 14"
+      },
+      "discriminant": "shift_2022",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provisional classification only: verify bundle values, engine behavior and exact collected pytest node ID before assigning an implementation state."
+    },
+    {
+      "id": "operational_allowance_aviation_marine_2009",
+      "institute": "operational_allowance",
+      "variant": "aviation_marine_2009",
+      "source": {
+        "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+        "section": "Art. 11"
+      },
+      "discriminant": "aviation_marine_2009",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:operational_allowance",
+      "calculation": "operational_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provisional classification only: verify bundle values, engine behavior and exact collected pytest node ID before assigning an implementation state."
+    },
+    {
+      "id": "operational_allowance_aviation_marine_march",
+      "institute": "operational_allowance",
+      "variant": "aviation_marine_march",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 8"
+      },
+      "discriminant": "aviation_marine_march",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:operational_allowance",
+      "calculation": "operational_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and verify this specific variant against the signed text; collect a specific test."
+    },
+    {
+      "id": "organ_donor_leave_general",
+      "institute": "organ_donor_leave",
+      "variant": "general",
+      "source": {
+        "document_id": "gu-2026-12-04-283-so-44-dpr-226-2026",
+        "section": "Art. 11"
+      },
+      "discriminant": "general",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:organ_donor_leave",
+      "calculation": "organ_donor_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement period- and rank-specific treatment from DPR 226/2026 and collect a test."
+    },
+    {
+      "id": "overtime_rank_2021",
+      "institute": "overtime",
+      "variant": "rank_2021",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 8"
+      },
+      "discriminant": "rank_2021",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provisional classification only: verify bundle values, engine behavior and exact collected pytest node ID before assigning an implementation state."
+    },
+    {
+      "id": "overtime_rank_2024",
+      "institute": "overtime",
+      "variant": "rank_2024",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 6"
+      },
+      "discriminant": "rank_2024",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and verify this specific variant against the signed text; collect a specific test."
+    },
+    {
+      "id": "overtime_rank_2025",
+      "institute": "overtime",
+      "variant": "rank_2025",
+      "source": {
+        "document_id": "gu-2026-12-04-283-so-44-dpr-226-2026",
+        "section": "Art. 6(1)"
+      },
+      "discriminant": "rank_2025",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement period- and rank-specific treatment from DPR 226/2026 and collect a test."
+    },
+    {
+      "id": "overtime_rank_2026",
+      "institute": "overtime",
+      "variant": "rank_2026",
+      "source": {
+        "document_id": "gu-2026-12-04-283-so-44-dpr-226-2026",
+        "section": "Art. 6(2)"
+      },
+      "discriminant": "rank_2026",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement period- and rank-specific treatment from DPR 226/2026 and collect a test."
+    },
+    {
+      "id": "overtime_rank_2027",
+      "institute": "overtime",
+      "variant": "rank_2027",
+      "source": {
+        "document_id": "gu-2026-12-04-283-so-44-dpr-226-2026",
+        "section": "Art. 6(3)"
+      },
+      "discriminant": "rank_2027",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement period- and rank-specific treatment from DPR 226/2026 and collect a test."
+    },
+    {
+      "id": "parachute_allowance_instructor_2022",
+      "institute": "parachute_allowance",
+      "variant": "instructor_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 15"
+      },
+      "discriminant": "instructor_2022",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:parachute_allowance",
+      "calculation": "parachute_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provisional classification only: verify bundle values, engine behavior and exact collected pytest node ID before assigning an implementation state."
+    },
+    {
+      "id": "parental_leave_accrual_2022",
+      "institute": "parental_leave",
+      "variant": "accrual_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 26"
+      },
+      "discriminant": "accrual_2022",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provisional classification only: verify bundle values, engine behavior and exact collected pytest node ID before assigning an implementation state."
+    },
+    {
+      "id": "parental_leave_child_3_14",
+      "institute": "parental_leave",
+      "variant": "child_3_14",
+      "source": {
+        "document_id": "gu-2026-12-04-283-so-44-dpr-226-2026",
+        "section": "Art. 8"
+      },
+      "discriminant": "child_3_14",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement period- and rank-specific treatment from DPR 226/2026 and collect a test."
+    },
+    {
+      "id": "parental_leave_general",
+      "institute": "parental_leave",
+      "variant": "general",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 19"
+      },
+      "discriminant": "general",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and verify this specific variant against the signed text; collect a specific test."
+    },
+    {
+      "id": "parental_leave_paternity",
+      "institute": "parental_leave",
+      "variant": "paternity",
+      "source": {
+        "document_id": "gu-2026-12-04-283-so-44-dpr-226-2026",
+        "section": "Art. 7"
+      },
+      "discriminant": "paternity",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement period- and rank-specific treatment from DPR 226/2026 and collect a test."
+    },
+    {
+      "id": "penitentiary_allowance_general",
+      "institute": "penitentiary_allowance",
+      "variant": "general",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 10"
+      },
+      "discriminant": "general",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:penitentiary_allowance",
+      "calculation": "penitentiary_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and verify this specific variant against the signed text; collect a specific test."
+    },
+    {
+      "id": "pensionable_allowance_rank_2021",
+      "institute": "pensionable_allowance",
+      "variant": "rank_2021",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 4"
+      },
+      "discriminant": "rank_2021",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:pensionable_allowance",
+      "calculation": "pensionable_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Unverified: compare signed text with bundle/engine values and collect exact pytest node ID from fresh origin/main archive."
+    },
+    {
+      "id": "pensionable_allowance_rank_2024",
+      "institute": "pensionable_allowance",
+      "variant": "rank_2024",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 4"
+      },
+      "discriminant": "rank_2024",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:pensionable_allowance",
+      "calculation": "pensionable_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and verify this specific variant against the signed text; collect a specific test."
+    },
+    {
+      "id": "pensionable_allowance_rank_2026",
+      "institute": "pensionable_allowance",
+      "variant": "rank_2026",
+      "source": {
+        "document_id": "gu-2026-12-04-283-so-44-dpr-226-2026",
+        "section": "Art. 4(1)"
+      },
+      "discriminant": "rank_2026",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:pensionable_allowance",
+      "calculation": "pensionable_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement period- and rank-specific treatment from DPR 226/2026 and collect a test."
+    },
+    {
+      "id": "pensionable_allowance_rank_2027",
+      "institute": "pensionable_allowance",
+      "variant": "rank_2027",
+      "source": {
+        "document_id": "gu-2026-12-04-283-so-44-dpr-226-2026",
+        "section": "Art. 4(2)"
+      },
+      "discriminant": "rank_2027",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:pensionable_allowance",
+      "calculation": "pensionable_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement period- and rank-specific treatment from DPR 226/2026 and collect a test."
+    },
+    {
+      "id": "prison_allowance_41bis_2022",
+      "institute": "prison_allowance",
+      "variant": "y41bis_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 19"
+      },
+      "discriminant": "41bis_2022",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:prison_allowance",
+      "calculation": "prison_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Unverified: compare signed text with bundle/engine values and collect exact pytest node ID from fresh origin/main archive."
+    },
+    {
+      "id": "prison_allowance_detention_2022",
+      "institute": "prison_allowance",
+      "variant": "detention_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 18"
+      },
+      "discriminant": "detention_2022",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:prison_allowance",
+      "calculation": "prison_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Unverified: compare signed text with bundle/engine values and collect exact pytest node ID from fresh origin/main archive."
+    },
+    {
+      "id": "professional_leave_scientific_2022",
+      "institute": "professional_leave",
+      "variant": "scientific_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 27"
+      },
+      "discriminant": "scientific_2022",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:professional_leave",
+      "calculation": "professional_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Unverified: compare signed text with bundle/engine values and collect exact pytest node ID from fresh origin/main archive."
+    },
+    {
+      "id": "relocation_allowance_housing_2009",
+      "institute": "relocation_allowance",
+      "variant": "housing_2009",
+      "source": {
+        "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+        "section": "Art. 14"
+      },
+      "discriminant": "housing_2009",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:relocation_allowance",
+      "calculation": "relocation_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provisional classification only: verify bundle values, engine behavior and exact collected pytest node ID before assigning an implementation state."
+    },
+    {
+      "id": "relocation_allowance_housing_2022",
+      "institute": "relocation_allowance",
+      "variant": "housing_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 23"
+      },
+      "discriminant": "housing_2022",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:relocation_allowance",
+      "calculation": "relocation_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provisional classification only: verify bundle values, engine behavior and exact collected pytest node ID before assigning an implementation state."
+    },
+    {
+      "id": "risk_allowance_diver",
+      "institute": "risk_allowance",
+      "variant": "diver",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 7"
+      },
+      "discriminant": "diver",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:risk_allowance",
+      "calculation": "risk_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and verify this specific variant against the signed text; collect a specific test."
+    },
+    {
+      "id": "risk_allowance_diver_2009",
+      "institute": "risk_allowance",
+      "variant": "diver_2009",
+      "source": {
+        "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+        "section": "Art. 10"
+      },
+      "discriminant": "diver_2009",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:risk_allowance",
+      "calculation": "risk_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provisional classification only: verify bundle values, engine behavior and exact collected pytest node ID before assigning an implementation state."
+    },
+    {
+      "id": "risk_allowance_diver_2022",
+      "institute": "risk_allowance",
+      "variant": "diver_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 11"
+      },
+      "discriminant": "diver_2022",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:risk_allowance",
+      "calculation": "risk_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provisional classification only: verify bundle values, engine behavior and exact collected pytest node ID before assigning an implementation state."
+    },
+    {
+      "id": "seniority_allowance_coordinator_2022",
+      "institute": "seniority_allowance",
+      "variant": "coordinator_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 5"
+      },
+      "discriminant": "coordinator_2022",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:seniority_allowance",
+      "calculation": "seniority_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provisional classification only: verify bundle values, engine behavior and exact collected pytest node ID before assigning an implementation state."
+    },
+    {
+      "id": "seniority_allowance_years_17_27_32_2009",
+      "institute": "seniority_allowance",
+      "variant": "years_17_27_32_2009",
+      "source": {
+        "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+        "section": "Art. 8"
+      },
+      "discriminant": "years_17_27_32_2009",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:seniority_allowance",
+      "calculation": "seniority_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provisional classification only: verify bundle values, engine behavior and exact collected pytest node ID before assigning an implementation state."
+    },
+    {
+      "id": "short_leave_deduction",
+      "institute": "short_leave",
+      "variant": "deduction",
+      "source": {
+        "document_id": "gu-2026-12-04-283-so-44-dpr-226-2026",
+        "section": "Art. 10"
+      },
+      "discriminant": "deduction",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:short_leave",
+      "calculation": "short_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement period- and rank-specific treatment from DPR 226/2026 and collect a test."
+    },
+    {
+      "id": "sickness_life_saving_2009",
+      "institute": "sickness",
+      "variant": "life_saving_2009",
+      "source": {
+        "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+        "section": "Art. 17"
+      },
+      "discriminant": "life_saving_2009",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Unverified: compare signed text with bundle/engine values and collect exact pytest node ID from fresh origin/main archive."
+    },
+    {
+      "id": "sickness_service_injury_2009",
+      "institute": "sickness",
+      "variant": "service_injury_2009",
+      "source": {
+        "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+        "section": "Art. 16"
+      },
+      "discriminant": "service_injury_2009",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provisional classification only: verify bundle values, engine behavior and exact collected pytest node ID before assigning an implementation state."
+    },
+    {
+      "id": "sickness_service_injury_2022",
+      "institute": "sickness",
+      "variant": "service_injury_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 29"
+      },
+      "discriminant": "service_injury_2022",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provisional classification only: verify bundle values, engine behavior and exact collected pytest node ID before assigning an implementation state."
+    },
+    {
+      "id": "special_operations_allowance_nocs_2009",
+      "institute": "special_operations_allowance",
+      "variant": "nocs_2009",
+      "source": {
+        "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+        "section": "Art. 9"
+      },
+      "discriminant": "nocs_2009",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:special_operations_allowance",
+      "calculation": "special_operations_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provisional classification only: verify bundle values, engine behavior and exact collected pytest node ID before assigning an implementation state."
+    },
+    {
+      "id": "special_operations_allowance_nocs_2022",
+      "institute": "special_operations_allowance",
+      "variant": "nocs_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 13"
+      },
+      "discriminant": "nocs_2022",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:special_operations_allowance",
+      "calculation": "special_operations_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provisional classification only: verify bundle values, engine behavior and exact collected pytest node ID before assigning an implementation state."
+    },
+    {
+      "id": "specialisation_allowance_canine",
+      "institute": "specialisation_allowance",
+      "variant": "canine",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 12"
+      },
+      "discriminant": "canine",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:specialisation_allowance",
+      "calculation": "specialisation_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and verify this specific variant against the signed text; collect a specific test."
+    },
+    {
+      "id": "specialisation_allowance_cyber",
+      "institute": "specialisation_allowance",
+      "variant": "cyber",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 16"
+      },
+      "discriminant": "cyber",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:specialisation_allowance",
+      "calculation": "specialisation_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and verify this specific variant against the signed text; collect a specific test."
+    },
+    {
+      "id": "specialisation_allowance_negotiator",
+      "institute": "specialisation_allowance",
+      "variant": "negotiator",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 13"
+      },
+      "discriminant": "negotiator",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:specialisation_allowance",
+      "calculation": "specialisation_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and verify this specific variant against the signed text; collect a specific test."
+    },
+    {
+      "id": "specialisation_allowance_uopi",
+      "institute": "specialisation_allowance",
+      "variant": "uopi",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 11"
+      },
+      "discriminant": "uopi",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:specialisation_allowance",
+      "calculation": "specialisation_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and verify this specific variant against the signed text; collect a specific test."
+    },
+    {
+      "id": "sunday_holiday_festive_shift_2022",
+      "institute": "sunday_holiday",
+      "variant": "festive_shift_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 14"
+      },
+      "discriminant": "festive_shift_2022",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Unverified: compare signed text with bundle/engine values and collect exact pytest node ID from fresh origin/main archive."
+    },
+    {
+      "id": "sunday_holiday_recalled_2009",
+      "institute": "sunday_holiday",
+      "variant": "recalled_2009",
+      "source": {
+        "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+        "section": "Art. 15"
+      },
+      "discriminant": "recalled_2009",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provisional classification only: verify bundle values, engine behavior and exact collected pytest node ID before assigning an implementation state."
+    },
+    {
+      "id": "territory_allowance_patrol",
+      "institute": "territory_allowance",
+      "variant": "patrol",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 9"
+      },
+      "discriminant": "patrol",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:territory_allowance",
+      "calculation": "territory_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and verify this specific variant against the signed text; collect a specific test."
+    },
+    {
+      "id": "territory_control_allowance_shift_2022",
+      "institute": "territory_control_allowance",
+      "variant": "shift_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 16"
+      },
+      "discriminant": "shift_2022",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:territory_control_allowance",
+      "calculation": "territory_control_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Unverified: compare signed text with bundle/engine values and collect exact pytest node ID from fresh origin/main archive."
+    },
+    {
+      "id": "thirteenth_month_general",
+      "institute": "thirteenth_month",
+      "variant": "general",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 3(1)"
+      },
+      "discriminant": "general",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and verify this specific variant against the signed text; collect a specific test."
+    },
+    {
+      "id": "violence_leave_general_2022",
+      "institute": "violence_leave",
+      "variant": "general_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 25"
+      },
+      "discriminant": "general_2022",
+      "rule": "ccnl/forze-polizia-ordinamento-civile:violence_leave",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provisional classification only: verify bundle values, engine behavior and exact collected pytest node ID before assigning an implementation state."
+    }
+  ]
 }

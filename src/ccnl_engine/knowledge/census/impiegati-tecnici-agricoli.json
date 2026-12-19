@@ -1,5 +1,928 @@
 {
   "schema_version": 1,
   "ccnl_id": "impiegati-tecnici-agricoli",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_thirty_workdays",
+      "institute": "annual_leave",
+      "variant": "thirty_workdays",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 23"
+      },
+      "discriminant": "thirty_workdays",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+    },
+    {
+      "id": "base_salary_daily_divisor",
+      "institute": "base_salary",
+      "variant": "daily_divisor",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 31"
+      },
+      "discriminant": "daily_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.absence_rules",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+    },
+    {
+      "id": "base_salary_first_employment",
+      "institute": "base_salary",
+      "variant": "first_employment",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 12"
+      },
+      "discriminant": "first_employment",
+      "rule": "ccnl/impiegati-tecnici-agricoli:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/first_employment from Art. 12 (PDF p. 18); add input facts and a collected test."
+    },
+    {
+      "id": "base_salary_higher_duties",
+      "institute": "base_salary",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 17"
+      },
+      "discriminant": "higher_duties",
+      "rule": "ccnl/impiegati-tecnici-agricoli:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/higher_duties from Art. 17 (PDF p. 23); add input facts and a collected test."
+    },
+    {
+      "id": "base_salary_hourly_divisor",
+      "institute": "base_salary",
+      "variant": "hourly_divisor",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 31"
+      },
+      "discriminant": "hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.hourly_divisor",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+    },
+    {
+      "id": "base_salary_national_2024",
+      "institute": "base_salary",
+      "variant": "national_2024",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 31, Tab. 1"
+      },
+      "discriminant": "national_2024",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+    },
+    {
+      "id": "base_salary_territorial_minimum",
+      "institute": "base_salary",
+      "variant": "territorial_minimum",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 31"
+      },
+      "discriminant": "territorial_minimum",
+      "rule": "ccnl/impiegati-tecnici-agricoli:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/territorial_minimum from Art. 31 (PDF p. 34); add input facts and a collected test."
+    },
+    {
+      "id": "base_salary_tranche_2025",
+      "institute": "base_salary",
+      "variant": "tranche_2025",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 31"
+      },
+      "discriminant": "tranche_2025",
+      "rule": "ccnl/impiegati-tecnici-agricoli:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/tranche_2025 from Art. 31 (PDF p. 34); add input facts and a collected test."
+    },
+    {
+      "id": "bilateral_funds_cac",
+      "institute": "bilateral_funds",
+      "variant": "cac",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 67"
+      },
+      "discriminant": "cac",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.health_funds",
+      "calculation": "bilateral_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add collected test tied to the exact clause and variant."
+    },
+    {
+      "id": "board_lodging_territorial_withholdings",
+      "institute": "board_lodging",
+      "variant": "territorial_withholdings",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 70 lett. C"
+      },
+      "discriminant": "territorial_withholdings",
+      "rule": "ccnl/impiegati-tecnici-agricoli:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement board_lodging/territorial_withholdings per Art. 70 lett. C and collect specific test."
+    },
+    {
+      "id": "contractual_fund_contribution_agrifondo_all",
+      "institute": "contractual_fund_contribution",
+      "variant": "agrifondo_all",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 43 nota a verbale"
+      },
+      "discriminant": "agrifondo_all",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.contractual_fund_contribution",
+      "calculation": "contractual_fund_contribution",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/pension_fund/services/test_agrifondo_impiegati_agricoli.py::test_ten_euros_without_enrolment"
+      ],
+      "remediation": "Recheck exact values against the signed text and linked test."
+    },
+    {
+      "id": "employer_funds_agrifondo",
+      "institute": "employer_funds",
+      "variant": "agrifondo",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 43"
+      },
+      "discriminant": "agrifondo",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.employer_funds",
+      "calculation": "employer_funds",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/pension_fund/services/test_agrifondo_impiegati_agricoli.py::test_enrolled_pays_the_rates_and_the_ten_euros"
+      ],
+      "remediation": "Recheck exact values against the signed text and linked test."
+    },
+    {
+      "id": "fixed_allowance_cashier",
+      "institute": "fixed_allowance",
+      "variant": "cashier",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 36"
+      },
+      "discriminant": "cashier",
+      "rule": "ccnl/impiegati-tecnici-agricoli:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_allowance/cashier from Art. 36 (PDF p. 37); add input facts and a collected test."
+    },
+    {
+      "id": "fixed_allowance_historic_degree",
+      "institute": "fixed_allowance",
+      "variant": "historic_degree",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Allegato O"
+      },
+      "discriminant": "historic_degree",
+      "rule": "ccnl/impiegati-tecnici-agricoli:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_allowance/historic_degree from Allegato O (PDF p. 115); add input facts and a collected test."
+    },
+    {
+      "id": "fixed_allowance_quadri_function",
+      "institute": "fixed_allowance",
+      "variant": "quadri_function",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 18 lett. b"
+      },
+      "discriminant": "quadri_function",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#levels[code=1Q].fixed_allowances",
+      "calculation": "fixed_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+    },
+    {
+      "id": "fourteenth_month_impiegati",
+      "institute": "fourteenth_month",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 35"
+      },
+      "discriminant": "impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.additional_months",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+    },
+    {
+      "id": "health_funds_fia",
+      "institute": "health_funds",
+      "variant": "fia",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 42"
+      },
+      "discriminant": "fia",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.health_funds",
+      "calculation": "health_funds",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/pension_fund/services/test_agrifondo_impiegati_agricoli.py::test_the_fia_is_charged_in_january_and_june[6-260.86-50.86]"
+      ],
+      "remediation": "Recheck exact values against the signed text and linked test."
+    },
+    {
+      "id": "maternity_employer_topup",
+      "institute": "maternity",
+      "variant": "employer_topup",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 40 lett. c"
+      },
+      "discriminant": "employer_topup",
+      "rule": "ccnl/impiegati-tecnici-agricoli:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement maternity/employer_topup from Art. 40 lett. c (PDF p. 41); add input facts and a collected test."
+    },
+    {
+      "id": "night_work_holiday",
+      "institute": "night_work",
+      "variant": "holiday",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 20"
+      },
+      "discriminant": "holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+    },
+    {
+      "id": "night_work_ordinary",
+      "institute": "night_work",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 20"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[impiegati-tecnici-agricoli-5-event4-night_work-30.26]"
+      ],
+      "remediation": "Recheck exact values against the signed text and linked test."
+    },
+    {
+      "id": "overtime_holiday",
+      "institute": "overtime",
+      "variant": "holiday",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 20"
+      },
+      "discriminant": "holiday",
+      "rule": "ccnl/impiegati-tecnici-agricoli:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/holiday from Art. 20 (PDF p. 27); add input facts and a collected test."
+    },
+    {
+      "id": "overtime_weekday",
+      "institute": "overtime",
+      "variant": "weekday",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 20"
+      },
+      "discriminant": "weekday",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+    },
+    {
+      "id": "paid_leave_bereavement",
+      "institute": "paid_leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 25"
+      },
+      "discriminant": "bereavement",
+      "rule": "ccnl/impiegati-tecnici-agricoli:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/bereavement per Art. 25 and collect specific test."
+    },
+    {
+      "id": "paid_leave_dependent_care",
+      "institute": "paid_leave",
+      "variant": "dependent_care",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 26"
+      },
+      "discriminant": "dependent_care",
+      "rule": "ccnl/impiegati-tecnici-agricoli:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/dependent_care from Art. 26 (PDF p. 31); add input facts and a collected test."
+    },
+    {
+      "id": "paid_leave_family_reasons",
+      "institute": "paid_leave",
+      "variant": "family_reasons",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 25"
+      },
+      "discriminant": "family_reasons",
+      "rule": "ccnl/impiegati-tecnici-agricoli:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/family_reasons from Art. 25 (PDF p. 30); add input facts and a collected test."
+    },
+    {
+      "id": "paid_leave_marriage",
+      "institute": "paid_leave",
+      "variant": "marriage",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 25"
+      },
+      "discriminant": "marriage",
+      "rule": "ccnl/impiegati-tecnici-agricoli:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/marriage from Art. 25 (PDF p. 30); add input facts and a collected test."
+    },
+    {
+      "id": "paid_leave_military_recall",
+      "institute": "paid_leave",
+      "variant": "military_recall",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 46"
+      },
+      "discriminant": "military_recall",
+      "rule": "ccnl/impiegati-tecnici-agricoli:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/military_recall per Art. 46 and collect specific test."
+    },
+    {
+      "id": "paid_leave_safety_representative",
+      "institute": "paid_leave",
+      "variant": "safety_representative",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Allegato C, punto 3"
+      },
+      "discriminant": "safety_representative",
+      "rule": "ccnl/impiegati-tecnici-agricoli:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/safety_representative from Allegato C, punto 3 (PDF p. 67); add input facts and a collected test."
+    },
+    {
+      "id": "paid_leave_study",
+      "institute": "paid_leave",
+      "variant": "study",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 27"
+      },
+      "discriminant": "study",
+      "rule": "ccnl/impiegati-tecnici-agricoli:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/study from Art. 27 (PDF p. 31); add input facts and a collected test."
+    },
+    {
+      "id": "paid_leave_union_assemblies",
+      "institute": "paid_leave",
+      "variant": "union_assemblies",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 68"
+      },
+      "discriminant": "union_assemblies",
+      "rule": "ccnl/impiegati-tecnici-agricoli:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/union_assemblies per Art. 68 and collect specific test."
+    },
+    {
+      "id": "paid_leave_union_officers",
+      "institute": "paid_leave",
+      "variant": "union_officers",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 61"
+      },
+      "discriminant": "union_officers",
+      "rule": "ccnl/impiegati-tecnici-agricoli:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/union_officers per Art. 61 and collect specific test."
+    },
+    {
+      "id": "part_time_elastic_hours",
+      "institute": "part_time",
+      "variant": "elastic_hours",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 11"
+      },
+      "discriminant": "elastic_hours",
+      "rule": "ccnl/impiegati-tecnici-agricoli:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/elastic_hours from Art. 11 (PDF p. 17); add input facts and a collected test."
+    },
+    {
+      "id": "part_time_proportional",
+      "institute": "part_time",
+      "variant": "proportional",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 11"
+      },
+      "discriminant": "proportional",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules",
+      "calculation": "part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+    },
+    {
+      "id": "part_time_supplemental_hours",
+      "institute": "part_time",
+      "variant": "supplemental_hours",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 11"
+      },
+      "discriminant": "supplemental_hours",
+      "rule": "ccnl/impiegati-tecnici-agricoli:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/supplemental_hours from Art. 11 (PDF p. 16); add input facts and a collected test."
+    },
+    {
+      "id": "seniority_biennial",
+      "institute": "seniority",
+      "variant": "biennial",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 34"
+      },
+      "discriminant": "biennial",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+    },
+    {
+      "id": "seniority_conventional_war",
+      "institute": "seniority",
+      "variant": "conventional_war",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 56"
+      },
+      "discriminant": "conventional_war",
+      "rule": "ccnl/impiegati-tecnici-agricoli:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/conventional_war per Art. 56 and collect specific test."
+    },
+    {
+      "id": "sickness_under_five_years",
+      "institute": "sickness",
+      "variant": "under_five_years",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 39 lett. A"
+      },
+      "discriminant": "under_five_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+    },
+    {
+      "id": "sunday_holiday_sunday",
+      "institute": "sunday_holiday",
+      "variant": "sunday",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 21"
+      },
+      "discriminant": "sunday",
+      "rule": "ccnl/impiegati-tecnici-agricoli:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sunday_holiday/sunday from Art. 21 (PDF p. 27); add input facts and a collected test."
+    },
+    {
+      "id": "sunday_holiday_suppressed_festivals",
+      "institute": "sunday_holiday",
+      "variant": "suppressed_festivals",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 22"
+      },
+      "discriminant": "suppressed_festivals",
+      "rule": "ccnl/impiegati-tecnici-agricoli:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sunday_holiday/suppressed_festivals from Art. 22 (PDF p. 29); add input facts and a collected test."
+    },
+    {
+      "id": "sunday_holiday_weekday",
+      "institute": "sunday_holiday",
+      "variant": "weekday",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 22"
+      },
+      "discriminant": "weekday",
+      "rule": "ccnl/impiegati-tecnici-agricoli:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sunday_holiday/weekday from Art. 22 (PDF p. 28); add input facts and a collected test."
+    },
+    {
+      "id": "termination_notice_from_2012",
+      "institute": "termination_notice",
+      "variant": "from_2012",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 51"
+      },
+      "discriminant": "from_2012",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_cohorts.py::test_the_hire_date_selects_the_ladder[2012_cohort]"
+      ],
+      "remediation": "Recheck exact values against the signed text and linked test."
+    },
+    {
+      "id": "termination_notice_from_2021",
+      "institute": "termination_notice",
+      "variant": "from_2021",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 51"
+      },
+      "discriminant": "from_2021",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_cohorts.py::test_the_hire_date_selects_the_ladder[2021_cohort]"
+      ],
+      "remediation": "Recheck exact values against the signed text and linked test."
+    },
+    {
+      "id": "termination_notice_pre_2012",
+      "institute": "termination_notice",
+      "variant": "pre_2012",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 51"
+      },
+      "discriminant": "pre_2012",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_cohorts.py::test_the_hire_date_selects_the_ladder[earlier_cohort]"
+      ],
+      "remediation": "Recheck exact values against the signed text and linked test."
+    },
+    {
+      "id": "termination_notice_resignation",
+      "institute": "termination_notice",
+      "variant": "resignation",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 51"
+      },
+      "discriminant": "resignation",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+    },
+    {
+      "id": "termination_tfr_post_1982",
+      "institute": "termination_tfr",
+      "variant": "post_1982",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 54"
+      },
+      "discriminant": "post_1982",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+    },
+    {
+      "id": "termination_tfr_pre_1982",
+      "institute": "termination_tfr",
+      "variant": "pre_1982",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 54"
+      },
+      "discriminant": "pre_1982",
+      "rule": "ccnl/impiegati-tecnici-agricoli:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/pre_1982 from Art. 54 (PDF p. 50); add input facts and a collected test."
+    },
+    {
+      "id": "thirteenth_month_impiegati",
+      "institute": "thirteenth_month",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 35"
+      },
+      "discriminant": "impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+    },
+    {
+      "id": "travel_allowance_domestic",
+      "institute": "travel_allowance",
+      "variant": "domestic",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 38"
+      },
+      "discriminant": "domestic",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_impiegati_agricoli.py::test_the_daily_allowance_outside_the_comune[italy]"
+      ],
+      "remediation": "Recheck exact values against the signed text and linked test."
+    },
+    {
+      "id": "travel_allowance_foreign",
+      "institute": "travel_allowance",
+      "variant": "foreign",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 38"
+      },
+      "discriminant": "foreign",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_impiegati_agricoli.py::test_the_daily_allowance_outside_the_comune[abroad]"
+      ],
+      "remediation": "Recheck exact values against the signed text and linked test."
+    },
+    {
+      "id": "travel_expenses_meals_lodging_extra",
+      "institute": "travel_expenses",
+      "variant": "meals_lodging_extra",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 38"
+      },
+      "discriminant": "meals_lodging_extra",
+      "rule": "ccnl/impiegati-tecnici-agricoli:travel_expenses",
+      "calculation": "travel_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_expenses/meals_lodging_extra per Art. 38 and collect specific test."
+    },
+    {
+      "id": "worker_category_dual_first_level",
+      "institute": "worker_category",
+      "variant": "dual_first_level",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Allegato F, punto 4"
+      },
+      "discriminant": "dual_first_level",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#dual_apprenticeship",
+      "calculation": "worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/apprenticeship/dual/test_rules_ccnl_tracks.py::test_agricoli_first_level_by_school_year[qualifica-2-0-0.45]"
+      ],
+      "remediation": "Recheck exact values against the signed text and linked test."
+    },
+    {
+      "id": "worker_category_dual_third_level",
+      "institute": "worker_category",
+      "variant": "dual_third_level",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Allegato F, punto 5"
+      },
+      "discriminant": "dual_third_level",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#dual_apprenticeship",
+      "calculation": "worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/apprenticeship/dual/test_rules_ccnl_tracks.py::test_third_level[impiegati-tecnici-agricoli-3-3-13-0-0.70]"
+      ],
+      "remediation": "Recheck exact values against the signed text and linked test."
+    },
+    {
+      "id": "worker_category_first_level_55",
+      "institute": "worker_category",
+      "variant": "first_level_55",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Allegato F, punto 4"
+      },
+      "discriminant": "first_level_55",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#dual_apprenticeship",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add collected test tied to the exact clause and variant."
+    },
+    {
+      "id": "worker_category_first_level_70",
+      "institute": "worker_category",
+      "variant": "first_level_70",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Allegato F, punto 4"
+      },
+      "discriminant": "first_level_70",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#dual_apprenticeship",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add collected test tied to the exact clause and variant."
+    },
+    {
+      "id": "worker_category_level_one",
+      "institute": "worker_category",
+      "variant": "level_one",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 17"
+      },
+      "discriminant": "level_one",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#levels",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+    },
+    {
+      "id": "worker_category_levels_two_to_six",
+      "institute": "worker_category",
+      "variant": "levels_two_to_six",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 17"
+      },
+      "discriminant": "levels_two_to_six",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#levels",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+    },
+    {
+      "id": "worker_category_professional_apprentice",
+      "institute": "worker_category",
+      "variant": "professional_apprentice",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Allegato E"
+      },
+      "discriminant": "professional_apprentice",
+      "rule": "ccnl/impiegati-tecnici-agricoli:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/professional_apprentice from Allegato E (PDF p. 72); add input facts and a collected test."
+    },
+    {
+      "id": "worker_category_seasonal_apprentice",
+      "institute": "worker_category",
+      "variant": "seasonal_apprentice",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Allegato E"
+      },
+      "discriminant": "seasonal_apprentice",
+      "rule": "ccnl/impiegati-tecnici-agricoli:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/seasonal_apprentice from Allegato E (PDF p. 74); add input facts and a collected test."
+    },
+    {
+      "id": "working_hours_standard",
+      "institute": "working_hours",
+      "variant": "standard",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 19"
+      },
+      "discriminant": "standard",
+      "rule": "ccnl/impiegati-tecnici-agricoli:working_hours",
+      "calculation": "working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement working_hours/standard from Art. 19 (PDF p. 26); add input facts and a collected test."
+    },
+    {
+      "id": "workplace_injury_enpaia_4_to_90",
+      "institute": "workplace_injury",
+      "variant": "enpaia_4_to_90",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 39 lett. B"
+      },
+      "discriminant": "enpaia_4_to_90",
+      "rule": "ccnl/impiegati-tecnici-agricoli:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement workplace_injury/enpaia_4_to_90 from Art. 39 lett. B (PDF p. 40); add input facts and a collected test."
+    }
+  ]
 }
