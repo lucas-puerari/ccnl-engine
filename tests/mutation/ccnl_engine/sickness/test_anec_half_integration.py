@@ -13,6 +13,8 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+import pytest
+
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.sickness.day.rules import SickDayKind, SickDaySegment
 from ccnl_engine.sickness.pay.reduced import reduced_integration
@@ -42,6 +44,7 @@ def _segment(inps: str, worker: str) -> SickDaySegment:
     )
 
 
+@pytest.mark.census("esercizi-cinematografici-anec")
 def test_half_of_the_gap_to_the_full_pay() -> None:
     """INPS share 60 of 100: the employer pays 20, then 16.76 grossed up."""
     segment = _segment("0.8", "0.9")

@@ -65,6 +65,7 @@ def _guarantee(
 _CODE = "garanzia_posizione_professionale_oltre_20_anni"
 
 
+@pytest.mark.census("dirigenza-sanitaria-medico-veterinaria-aran")
 @pytest.mark.parametrize(
     ("elements", "expected"),
     [

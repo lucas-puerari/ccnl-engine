@@ -1,5 +1,1752 @@
 {
   "schema_version": 1,
   "ccnl_id": "dirigenza-sanitaria-medico-veterinaria-aran",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "additional_services_2019_night_guard",
+      "institute": "additional_services",
+      "variant": "y2019_night_guard",
+      "source": {
+        "document_id": "aran-area-sanita-2016-2018",
+        "section": "Art. 115.2bis"
+      },
+      "discriminant": "2019_night_guard",
+      "rule": "No executable bundle field for Art. 115.2bis (additional_services_2019_night_guard); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: additional_services",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 115.2bis (additional_services_2019_night_guard) with '480,00 lordi', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "additional_services_hourly",
+      "institute": "additional_services",
+      "variant": "hourly",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 21 c. 3"
+      },
+      "discriminant": "hourly",
+      "rule": "No executable bundle field for Art. 21 c. 3 (additional_services_hourly); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: additional_services",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 21 c. 3 (additional_services_hourly) with 'pari a 80 euro lordi omnicomprensivi', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "additional_services_night_guard",
+      "institute": "additional_services",
+      "variant": "night_guard",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 21 c. 6 lett. d"
+      },
+      "discriminant": "night_guard",
+      "rule": "No executable bundle field for Art. 21 c. 6 lett. d (additional_services_night_guard); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: additional_services",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 21 c. 6 lett. d (additional_services_night_guard) with 'la tariffa per ogni turno di guardia notturna è fissata in 640 euro lordi', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "advance_payment_pending_2025_2027",
+      "institute": "advance_payment",
+      "variant": "pending_2025_2027",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 2 c. 6"
+      },
+      "discriminant": "pending_2025_2027",
+      "rule": "No executable bundle field for Art. 2 c. 6 (advance_payment_pending_2025_2027); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: advance_payment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 2 c. 6 (advance_payment_pending_2025_2027) with 'nelle more della definizione del CCNL relativo al triennio 2025-2027, continua ad', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "annual_leave_cashout_termination",
+      "institute": "annual_leave",
+      "variant": "cashout_termination",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 9 c. 12"
+      },
+      "discriminant": "cashout_termination",
+      "rule": "No executable bundle field for Art. 9 c. 12 (annual_leave_cashout_termination); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 9 c. 12 (annual_leave_cashout_termination) with 'Le ferie maturate e non godute per esigenze di servizio sono monetizzabili solo', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "annual_leave_five_days",
+      "institute": "annual_leave",
+      "variant": "five_days",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 9 cc. 1-4"
+      },
+      "discriminant": "five_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has 26/28 days based on seniority, whereas Art. 9 specifies 28/32 days by five-/six-day working week; correct the schedule before testing. Add an exact CCNL/clause pytest case after correction."
+    },
+    {
+      "id": "annual_leave_part_time_vertical",
+      "institute": "annual_leave",
+      "variant": "part_time_vertical",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 87 c. 9"
+      },
+      "discriminant": "part_time_vertical",
+      "rule": "No executable bundle field for Art. 87 c. 9 (annual_leave_part_time_vertical); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 87 c. 9 (annual_leave_part_time_vertical) with \"soppresse proporzionato alle giornate di lavoro prestate nell'anno.\", its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "annual_leave_six_days",
+      "institute": "annual_leave",
+      "variant": "six_days",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 9 cc. 1-4"
+      },
+      "discriminant": "six_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has 26/28 days based on seniority, whereas Art. 9 specifies 28/32 days by five-/six-day working week; correct the schedule before testing. Add an exact CCNL/clause pytest case after correction."
+    },
+    {
+      "id": "annual_leave_unpaid_sickness_exception",
+      "institute": "annual_leave",
+      "variant": "unpaid_sickness_exception",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 9 c. 16"
+      },
+      "discriminant": "unpaid_sickness_exception",
+      "rule": "No executable bundle field for Art. 9 c. 16 (annual_leave_unpaid_sickness_exception); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 9 c. 16 (annual_leave_unpaid_sickness_exception) with 'di 18 mesi che non fa maturare le ferie', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "backpay_acquitted_reinstated",
+      "institute": "backpay",
+      "variant": "acquitted_reinstated",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 52 c. 5"
+      },
+      "discriminant": "acquitted_reinstated",
+      "rule": "No executable bundle field for Art. 52 c. 5 (backpay_acquitted_reinstated); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: backpay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 52 c. 5 (backpay_acquitted_reinstated) with 'Dalla data di riammissione di cui al comma 4, il dirigente ha diritto', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "base_salary_exhaustion_comprehensive",
+      "institute": "base_salary",
+      "variant": "exhaustion_comprehensive",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 12 c. 3"
+      },
+      "discriminant": "exhaustion_comprehensive",
+      "rule": "No executable bundle field for Art. 12 c. 3 (base_salary_exhaustion_comprehensive); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 12 c. 3 (base_salary_exhaustion_comprehensive) with 'valore a regime annuo lordo è rideterminato in € 8.889,81.', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "base_salary_exhaustion_medical",
+      "institute": "base_salary",
+      "variant": "exhaustion_medical",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 12 c. 2"
+      },
+      "discriminant": "exhaustion_medical",
+      "rule": "No executable bundle field for Art. 12 c. 2 (base_salary_exhaustion_medical); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 12 c. 2 (base_salary_exhaustion_medical) with 'Medici è rideterminato in € 28.546,03 e per i dirigenti Veterinari in € 36.446,59.', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "base_salary_exhaustion_veterinary",
+      "institute": "base_salary",
+      "variant": "exhaustion_veterinary",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 12 c. 2"
+      },
+      "discriminant": "exhaustion_veterinary",
+      "rule": "No executable bundle field for Art. 12 c. 2 (base_salary_exhaustion_veterinary); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 12 c. 2 (base_salary_exhaustion_veterinary) with 'Medici è rideterminato in € 28.546,03 e per i dirigenti Veterinari in € 36.446,59.', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "base_salary_ordinary",
+      "institute": "base_salary",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 11 c. 3"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The 2019 €45,260.77 rate is absent: the first stored salary derives from the 2021 renewal, not the 2019 table. Add an exact CCNL/clause pytest case after correction."
+    },
+    {
+      "id": "base_salary_specialist_32_hours",
+      "institute": "base_salary",
+      "variant": "specialist_32_hours",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 86 c. 7"
+      },
+      "discriminant": "specialist_32_hours",
+      "rule": "No executable bundle field for Art. 86 c. 7 (base_salary_specialist_32_hours); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 86 c. 7 (base_salary_specialist_32_hours) with 'Il trattamento economico del dirigente specializzando è riproporzionato', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "bilingual_allowance_trentino_alto_adige",
+      "institute": "bilingual_allowance",
+      "variant": "trentino_alto_adige",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 82 c. 1"
+      },
+      "discriminant": "trentino_alto_adige",
+      "rule": "No executable bundle field for Art. 82 c. 1 (bilingual_allowance_trentino_alto_adige); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: bilingual_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 82 c. 1 (bilingual_allowance_trentino_alto_adige) with 'nella stessa misura e con le stesse modalità previste per il personale', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "biological_rest_radiology_15_calendar_days",
+      "institute": "biological_rest",
+      "variant": "radiology_15_calendar_days",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 78 c. 5"
+      },
+      "discriminant": "radiology_15_calendar_days",
+      "rule": "No executable bundle field for Art. 78 c. 5 (biological_rest_radiology_15_calendar_days); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: biological_rest",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 78 c. 5 (biological_rest_radiology_15_calendar_days) with 'un periodo di riposo biologico pari a 15', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "complex_structure_allowance_director",
+      "institute": "complex_structure_allowance",
+      "variant": "director",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 16"
+      },
+      "discriminant": "director",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[1].monthly.periods[2]",
+      "calculation": "src/ccnl_engine: complex_structure_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+    },
+    {
+      "id": "consultancy_2019_95_percent",
+      "institute": "consultancy",
+      "variant": "y2019_95_percent",
+      "source": {
+        "document_id": "aran-area-sanita-2016-2018",
+        "section": "Art. 117.3"
+      },
+      "discriminant": "2019_95_percent",
+      "rule": "No executable bundle field for Art. 117.3 (consultancy_2019_95_percent); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: consultancy",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 117.3 (consultancy_2019_95_percent) with 'attribuirne il 95% al dirigente', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "disciplinary_fine_two_hundred_to_five_hundred",
+      "institute": "disciplinary_fine",
+      "variant": "two_hundred_to_five_hundred",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 49 c. 4"
+      },
+      "discriminant": "two_hundred_to_five_hundred",
+      "rule": "No executable bundle field for Art. 49 c. 4 (disciplinary_fine_two_hundred_to_five_hundred); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: disciplinary_fine",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 49 c. 4 (disciplinary_fine_two_hundred_to_five_hundred) with 'multa da € 200', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "disciplinary_suspension_criminal_alimentary",
+      "institute": "disciplinary_suspension",
+      "variant": "criminal_alimentary",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 51 c. 7"
+      },
+      "discriminant": "criminal_alimentary",
+      "rule": "No executable bundle field for Art. 51 c. 7 (disciplinary_suspension_criminal_alimentary); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: disciplinary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 51 c. 7 (disciplinary_suspension_criminal_alimentary) with 'un’indennità alimentare pari al 50% dello stipendio tabellare', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "disciplinary_suspension_no_pay",
+      "institute": "disciplinary_suspension",
+      "variant": "no_pay",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 49 cc. 5-8"
+      },
+      "discriminant": "no_pay",
+      "rule": "No executable bundle field for Art. 49 cc. 5-8 (disciplinary_suspension_no_pay); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: disciplinary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 49 cc. 5-8 (disciplinary_suspension_no_pay) with 'La sospensione dal servizio con privazione della retribuzione', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "domestic_violence_leave_ninety_days",
+      "institute": "domestic_violence_leave",
+      "variant": "ninety_days",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 36 cc. 1,3"
+      },
+      "discriminant": "ninety_days",
+      "rule": "No executable bundle field for Art. 36 cc. 1,3 (domestic_violence_leave_ninety_days); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: domestic_violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 36 cc. 1,3 (domestic_violence_leave_ninety_days) with 'per un periodo massimo di congedo di 90 giorni lavorativi', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "emergency_room_allowance_twelve_hour_shift",
+      "institute": "emergency_room_allowance",
+      "variant": "twelve_hour_shift",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 79 c. 1"
+      },
+      "discriminant": "twelve_hour_shift",
+      "rule": "No executable bundle field for Art. 79 c. 1 (emergency_room_allowance_twelve_hour_shift); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: emergency_room_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 79 c. 1 (emergency_room_allowance_twelve_hour_shift) with 'una indennità di euro 12,00 lorde per ogni turno', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "exclusivity_2019_medical_5_15",
+      "institute": "exclusivity",
+      "variant": "y2019_medical_5_15",
+      "source": {
+        "document_id": "aran-area-sanita-2016-2018",
+        "section": "Art. 89.4"
+      },
+      "discriminant": "2019_medical_5_15",
+      "rule": "No executable bundle field for Art. 89.4 (exclusivity_2019_medical_5_15); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: exclusivity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 89.4 (exclusivity_2019_medical_5_15) with '10.167,99', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "exclusivity_2019_medical_gt15",
+      "institute": "exclusivity",
+      "variant": "y2019_medical_gt15",
+      "source": {
+        "document_id": "aran-area-sanita-2016-2018",
+        "section": "Art. 89.4"
+      },
+      "discriminant": "2019_medical_gt15",
+      "rule": "No executable bundle field for Art. 89.4 (exclusivity_2019_medical_gt15); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: exclusivity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 89.4 (exclusivity_2019_medical_gt15) with '13.857,58', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "exclusivity_2019_medical_le5",
+      "institute": "exclusivity",
+      "variant": "y2019_medical_le5",
+      "source": {
+        "document_id": "aran-area-sanita-2016-2018",
+        "section": "Art. 89.4"
+      },
+      "discriminant": "2019_medical_le5",
+      "rule": "No executable bundle field for Art. 89.4 (exclusivity_2019_medical_le5); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: exclusivity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 89.4 (exclusivity_2019_medical_le5) with '2.519,19', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "exclusivity_allowance_complex_structure",
+      "institute": "exclusivity_allowance",
+      "variant": "complex_structure",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 64 c. 3"
+      },
+      "discriminant": "complex_structure",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[24].monthly.periods",
+      "calculation": "src/ccnl_engine: exclusivity_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The collected CCNL test tests/mutation/ccnl_engine/compensation/allowance/test_roles.py::test_the_incarico_and_the_years_set_the_amounts[hired3-roles3-expected3] asserts rounded monthly values, but 13 × the stored monthly amount differs by cents from the cited exact annual amount. Reconcile annual-vs-monthly rounding with the contract and add a test of the precise annual entitlement."
+    },
+    {
+      "id": "exclusivity_allowance_medical_veterinary_five_to_fifteen",
+      "institute": "exclusivity_allowance",
+      "variant": "medical_veterinary_five_to_fifteen",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 64 c. 3"
+      },
+      "discriminant": "medical_veterinary_five_to_fifteen",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[26].monthly.periods",
+      "calculation": "src/ccnl_engine: exclusivity_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The collected CCNL test tests/mutation/ccnl_engine/compensation/allowance/test_roles.py::test_the_incarico_and_the_years_set_the_amounts[hired1-roles1-expected1] asserts rounded monthly values, but 13 × the stored monthly amount differs by cents from the cited exact annual amount. Reconcile annual-vs-monthly rounding with the contract and add a test of the precise annual entitlement."
+    },
+    {
+      "id": "exclusivity_allowance_medical_veterinary_over_fifteen",
+      "institute": "exclusivity_allowance",
+      "variant": "medical_veterinary_over_fifteen",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 64 c. 3"
+      },
+      "discriminant": "medical_veterinary_over_fifteen",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[27].monthly.periods",
+      "calculation": "src/ccnl_engine: exclusivity_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+    },
+    {
+      "id": "exclusivity_allowance_medical_veterinary_under_five",
+      "institute": "exclusivity_allowance",
+      "variant": "medical_veterinary_under_five",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 64 c. 3"
+      },
+      "discriminant": "medical_veterinary_under_five",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[25].monthly.periods",
+      "calculation": "src/ccnl_engine: exclusivity_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The collected CCNL test tests/mutation/ccnl_engine/compensation/allowance/test_roles.py::test_the_incarico_and_the_years_set_the_amounts[hired0-roles0-expected0] asserts rounded monthly values, but 13 × the stored monthly amount differs by cents from the cited exact annual amount. Reconcile annual-vs-monthly rounding with the contract and add a test of the precise annual entitlement."
+    },
+    {
+      "id": "exclusivity_allowance_nonmedical_five_to_fifteen",
+      "institute": "exclusivity_allowance",
+      "variant": "nonmedical_five_to_fifteen",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 64 c. 3"
+      },
+      "discriminant": "nonmedical_five_to_fifteen",
+      "rule": "No executable bundle field for Art. 64 c. 3 (exclusivity_allowance_nonmedical_five_to_fifteen); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: exclusivity_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 64 c. 3 (exclusivity_allowance_nonmedical_five_to_fifteen) with '7.346,16', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "exclusivity_allowance_nonmedical_over_fifteen",
+      "institute": "exclusivity_allowance",
+      "variant": "nonmedical_over_fifteen",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 64 c. 3"
+      },
+      "discriminant": "nonmedical_over_fifteen",
+      "rule": "No executable bundle field for Art. 64 c. 3 (exclusivity_allowance_nonmedical_over_fifteen); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: exclusivity_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 64 c. 3 (exclusivity_allowance_nonmedical_over_fifteen) with '17.095,93', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "exclusivity_allowance_nonmedical_under_five",
+      "institute": "exclusivity_allowance",
+      "variant": "nonmedical_under_five",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 64 c. 3"
+      },
+      "discriminant": "nonmedical_under_five",
+      "rule": "No executable bundle field for Art. 64 c. 3 (exclusivity_allowance_nonmedical_under_five); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: exclusivity_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 64 c. 3 (exclusivity_allowance_nonmedical_under_five) with '2.169,22', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "exclusivity_allowance_part_time_full",
+      "institute": "exclusivity_allowance",
+      "variant": "part_time_full",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 87 c. 10"
+      },
+      "discriminant": "part_time_full",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[24:28]",
+      "calculation": "src/ccnl_engine: exclusivity_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Generic part-time pro-rata applies to allowances, but the clause retains full exclusivity indemnity; reconcile exception. Add an exact CCNL/clause pytest case after correction."
+    },
+    {
+      "id": "intramural_proceeds_diagnostics_cap",
+      "institute": "intramural_proceeds",
+      "variant": "diagnostics_cap",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 91 c. 7 lett. d"
+      },
+      "discriminant": "diagnostics_cap",
+      "rule": "No executable bundle field for Art. 91 c. 7 lett. d (intramural_proceeds_diagnostics_cap); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: intramural_proceeds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 91 c. 7 lett. d (intramural_proceeds_diagnostics_cap) with 'non può essere superiore al 50 per cento della tariffa', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "intramural_proceeds_team_locally_assigned",
+      "institute": "intramural_proceeds",
+      "variant": "team_locally_assigned",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 90 c. 2 lett. f"
+      },
+      "discriminant": "team_locally_assigned",
+      "rule": "No executable bundle field for Art. 90 c. 2 lett. f (intramural_proceeds_team_locally_assigned); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: intramural_proceeds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 90 c. 2 lett. f (intramural_proceeds_team_locally_assigned) with 'su indicazione dell’équipe stessa.', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "judicial_police_2019_monthly",
+      "institute": "judicial_police",
+      "variant": "y2019_monthly",
+      "source": {
+        "document_id": "aran-area-sanita-2016-2018",
+        "section": "Art. 100.3"
+      },
+      "discriminant": "2019_monthly",
+      "rule": "No executable bundle field for Art. 100.3 (judicial_police_2019_monthly); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: judicial_police",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 100.3 (judicial_police_2019_monthly) with '80,00 mensili', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "judicial_police_allowance_inspector",
+      "institute": "judicial_police_allowance",
+      "variant": "inspector",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 19"
+      },
+      "discriminant": "inspector",
+      "rule": "No executable bundle field for Art. 19 (judicial_police_allowance_inspector); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: judicial_police_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 19 (judicial_police_allowance_inspector) with 'L’indennità di cui al comma 1 è stabilita in € 1.239,48 annui.', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "night_guard_emergency_room",
+      "institute": "night_guard",
+      "variant": "emergency_room",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 29 c. 5"
+      },
+      "discriminant": "emergency_room",
+      "rule": "No executable bundle field for Art. 29 c. 5 (night_guard_emergency_room); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: night_guard",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 29 c. 5 (night_guard_emergency_room) with 'in € 120,00 per i medesimi turni nei servizi di pronto soccorso.', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "night_guard_ordinary",
+      "institute": "night_guard",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 29 c. 5"
+      },
+      "discriminant": "ordinary",
+      "rule": "No executable bundle field for Art. 29 c. 5 (night_guard_ordinary); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: night_guard",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 29 c. 5 (night_guard_ordinary) with 'in € 100,00 per ogni turno di guardia notturno e/o festivo;', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "night_holiday_2019_holiday_over_half",
+      "institute": "night_holiday",
+      "variant": "y2019_holiday_over_half",
+      "source": {
+        "document_id": "aran-area-sanita-2016-2018",
+        "section": "Art. 98.2"
+      },
+      "discriminant": "2019_holiday_over_half",
+      "rule": "No executable bundle field for Art. 98.2 (night_holiday_2019_holiday_over_half); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: night_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 98.2 (night_holiday_2019_holiday_over_half) with '17,82 lordi', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "night_holiday_2019_holiday_up_to_half",
+      "institute": "night_holiday",
+      "variant": "y2019_holiday_up_to_half",
+      "source": {
+        "document_id": "aran-area-sanita-2016-2018",
+        "section": "Art. 98.2"
+      },
+      "discriminant": "2019_holiday_up_to_half",
+      "rule": "No executable bundle field for Art. 98.2 (night_holiday_2019_holiday_up_to_half); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: night_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 98.2 (night_holiday_2019_holiday_up_to_half) with '8,91', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "night_holiday_2019_night_hour",
+      "institute": "night_holiday",
+      "variant": "y2019_night_hour",
+      "source": {
+        "document_id": "aran-area-sanita-2016-2018",
+        "section": "Art. 98.1"
+      },
+      "discriminant": "2019_night_hour",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.time_supplements.supplement_bands[0].rate.periods[0]",
+      "calculation": "src/ccnl_engine: night_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The €2.74 band starts 2024-01-24: 2019 date coverage is missing. Add an exact CCNL/clause pytest case after correction."
+    },
+    {
+      "id": "night_work_ordinary_hourly",
+      "institute": "night_work",
+      "variant": "ordinary_hourly",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 77 c. 1"
+      },
+      "discriminant": "ordinary_hourly",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.time_supplements.supplement_bands[0].rate.periods[0]",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The €2.74 band starts 2024-01-24: 2019 date coverage is missing. Add an exact CCNL/clause pytest case after correction."
+    },
+    {
+      "id": "notice_2019_employer_eight_months",
+      "institute": "notice",
+      "variant": "y2019_employer_eight_months",
+      "source": {
+        "document_id": "aran-area-sanita-2016-2018",
+        "section": "Art. 104.1"
+      },
+      "discriminant": "2019_employer_eight_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.notice.bands[0:9]",
+      "calculation": "src/ccnl_engine: notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+    },
+    {
+      "id": "notice_2019_resignation_three_months",
+      "institute": "notice",
+      "variant": "y2019_resignation_three_months",
+      "source": {
+        "document_id": "aran-area-sanita-2016-2018",
+        "section": "Art. 104.2"
+      },
+      "discriminant": "2019_resignation_three_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.notice.bands[9]",
+      "calculation": "src/ccnl_engine: notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+    },
+    {
+      "id": "on_call_standby",
+      "institute": "on_call",
+      "variant": "standby",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 30 c. 7"
+      },
+      "discriminant": "standby",
+      "rule": "No executable bundle field for Art. 30 c. 7 (on_call_standby); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 30 c. 7 (on_call_standby) with 'La pronta disponibilità dà diritto ad una indennità oraria di euro 2,00 lorde,', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "one_time_2019_paid_2017",
+      "institute": "one_time",
+      "variant": "y2019_paid_2017",
+      "source": {
+        "document_id": "aran-area-sanita-2016-2018",
+        "section": "Art. 90ter.1"
+      },
+      "discriminant": "2019_paid_2017",
+      "rule": "Art. 90ter.1 (2017 una tantum; no 2026–2027 accrual)",
+      "calculation": "src/ccnl_engine: one_time",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "No 2026–2027 payment: one-off expressly belongs to 2017; retain historical record only."
+    },
+    {
+      "id": "overtime_day",
+      "institute": "overtime",
+      "variant": "day",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 8 c. 3"
+      },
+      "discriminant": "day",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.time_supplements.overtime_bands[0].rate.periods[3]",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+    },
+    {
+      "id": "overtime_night_holiday",
+      "institute": "overtime",
+      "variant": "night_holiday",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 8 c. 3"
+      },
+      "discriminant": "night_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.time_supplements.overtime_bands[2].rate.periods[3]",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+    },
+    {
+      "id": "overtime_night_or_holiday",
+      "institute": "overtime",
+      "variant": "night_or_holiday",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 8 c. 3"
+      },
+      "discriminant": "night_or_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.time_supplements.overtime_bands[1].rate.periods[3]",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+    },
+    {
+      "id": "paid_consultation_ninety_five_percent",
+      "institute": "paid_consultation",
+      "variant": "ninety_five_percent",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 91 c. 3"
+      },
+      "discriminant": "ninety_five_percent",
+      "rule": "No executable bundle field for Art. 91 c. 3 (paid_consultation_ninety_five_percent); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: paid_consultation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 91 c. 3 (paid_consultation_ninety_five_percent) with 'il 95% al dirigente avente diritto', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "paid_leave_bereavement",
+      "institute": "paid_leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 33 c. 1"
+      },
+      "discriminant": "bereavement",
+      "rule": "No executable bundle field for Art. 33 c. 1 (paid_leave_bereavement); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 33 c. 1 (paid_leave_bereavement) with 'giorni tre per evento da fruire entro sette giorni lavorativi dal decesso', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "paid_leave_personal_hours",
+      "institute": "paid_leave",
+      "variant": "personal_hours",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 34 c. 1"
+      },
+      "discriminant": "personal_hours",
+      "rule": "No executable bundle field for Art. 34 c. 1 (paid_leave_personal_hours); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 34 c. 1 (paid_leave_personal_hours) with 'per 18 ore retribuite nell’anno solare per motivi personali o familiari', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "paid_leave_wedding",
+      "institute": "paid_leave",
+      "variant": "wedding",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 33 c. 2"
+      },
+      "discriminant": "wedding",
+      "rule": "No executable bundle field for Art. 33 c. 2 (paid_leave_wedding); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 33 c. 2 (paid_leave_wedding) with '15 giorni consecutivi in occasione di', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "parental_leave_first_thirty_days",
+      "institute": "parental_leave",
+      "variant": "first_thirty_days",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 41 c. 3"
+      },
+      "discriminant": "first_thirty_days",
+      "rule": "No executable bundle field for Art. 41 c. 3 (parental_leave_first_thirty_days); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 41 c. 3 (parental_leave_first_thirty_days) with 'sono retribuiti per intero secondo quanto previsto dal', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "parental_leave_maternity_paternity",
+      "institute": "parental_leave",
+      "variant": "maternity_paternity",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 41 c. 2"
+      },
+      "discriminant": "maternity_paternity",
+      "rule": "No executable bundle field for Art. 41 c. 2 (parental_leave_maternity_paternity); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 41 c. 2 (parental_leave_maternity_paternity) with 'inclusi i ratei di tredicesima ove maturati.', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "part_time_2019_supplemental_15_percent",
+      "institute": "part_time",
+      "variant": "y2019_supplemental_15_percent",
+      "source": {
+        "document_id": "aran-area-sanita-2016-2018",
+        "section": "Art. 112.5"
+      },
+      "discriminant": "2019_supplemental_15_percent",
+      "rule": "No executable bundle field for Art. 112.5 (part_time_2019_supplemental_15_percent); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 112.5 (part_time_2019_supplemental_15_percent) with 'pari al 15 %', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "part_time_2019_supplemental_25_percent",
+      "institute": "part_time",
+      "variant": "y2019_supplemental_25_percent",
+      "source": {
+        "document_id": "aran-area-sanita-2016-2018",
+        "section": "Art. 112.6"
+      },
+      "discriminant": "2019_supplemental_25_percent",
+      "rule": "No executable bundle field for Art. 112.6 (part_time_2019_supplemental_25_percent); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 112.6 (part_time_2019_supplemental_25_percent) with 'elevata al 25%', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "pay_divisor_daily_26",
+      "institute": "pay_divisor",
+      "variant": "daily_26",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 59 c. 3"
+      },
+      "discriminant": "daily_26",
+      "rule": "No executable bundle field for Art. 59 c. 3 (pay_divisor_daily_26); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: pay_divisor",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 59 c. 3 (pay_divisor_daily_26) with 'La retribuzione giornaliera si ottiene dividendo le corrispondenti retribuzioni', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "pay_divisor_hourly_156",
+      "institute": "pay_divisor",
+      "variant": "hourly_156",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 59 c. 4"
+      },
+      "discriminant": "hourly_156",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#parameters.hourly_divisor.periods[0]",
+      "calculation": "src/ccnl_engine: pay_divisor",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+    },
+    {
+      "id": "performance_bonus_highest_rated",
+      "institute": "performance_bonus",
+      "variant": "highest_rated",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 70 cc. 6-7"
+      },
+      "discriminant": "highest_rated",
+      "rule": "No executable bundle field for Art. 70 cc. 6-7 (performance_bonus_highest_rated); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 70 cc. 6-7 (performance_bonus_highest_rated) with 'materie), non potrà comunque essere inferiore al 30%', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "performance_bonus_individual",
+      "institute": "performance_bonus",
+      "variant": "individual",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 70 c. 4"
+      },
+      "discriminant": "individual",
+      "rule": "No executable bundle field for Art. 70 c. 4 (performance_bonus_individual); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 70 c. 4 (performance_bonus_individual) with 'La retribuzione di risultato è attribuita, anche nel periodo di prova,', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "performance_bonus_regional_performance",
+      "institute": "performance_bonus",
+      "variant": "regional_performance",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 18 c. 3"
+      },
+      "discriminant": "regional_performance",
+      "rule": "No executable bundle field for Art. 18 c. 3 (performance_bonus_regional_performance); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 18 c. 3 (performance_bonus_regional_performance) with 'Tali risorse sono integralmente destinate ai premi collegati', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "position_2019_fixed_base",
+      "institute": "position",
+      "variant": "y2019_fixed_base",
+      "source": {
+        "document_id": "aran-area-sanita-2016-2018",
+        "section": "Art. 91.3"
+      },
+      "discriminant": "2019_fixed_base",
+      "rule": "No executable bundle field for Art. 91.3 (position_2019_fixed_base); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: position",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 91.3 (position_2019_fixed_base) with '1.500,00', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "position_2019_guarantee_15_20",
+      "institute": "position",
+      "variant": "y2019_guarantee_15_20",
+      "source": {
+        "document_id": "aran-area-sanita-2016-2018",
+        "section": "Art. 92.2"
+      },
+      "discriminant": "2019_guarantee_15_20",
+      "rule": "No executable bundle field for Art. 92.2 (position_2019_guarantee_15_20); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: position",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 92.2 (position_2019_guarantee_15_20) with '6.000,00', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "position_2019_guarantee_20_plus",
+      "institute": "position",
+      "variant": "y2019_guarantee_20_plus",
+      "source": {
+        "document_id": "aran-area-sanita-2016-2018",
+        "section": "Art. 92.2"
+      },
+      "discriminant": "2019_guarantee_20_plus",
+      "rule": "No executable bundle field for Art. 92.2 (position_2019_guarantee_20_plus); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: position",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 92.2 (position_2019_guarantee_20_plus) with '7.000,00', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "position_2019_guarantee_5_15",
+      "institute": "position",
+      "variant": "y2019_guarantee_5_15",
+      "source": {
+        "document_id": "aran-area-sanita-2016-2018",
+        "section": "Art. 92.2"
+      },
+      "discriminant": "2019_guarantee_5_15",
+      "rule": "No executable bundle field for Art. 92.2 (position_2019_guarantee_5_15); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: position",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 92.2 (position_2019_guarantee_5_15) with '5.000,00', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "position_pay_department_head",
+      "institute": "position_pay",
+      "variant": "department_head",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 14 c. 10"
+      },
+      "discriminant": "department_head",
+      "rule": "No executable bundle field for Art. 14 c. 10 (position_pay_department_head); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 14 c. 10 (position_pay_department_head) with 'è prevista una maggiorazione fra il 30% ed il 50%', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "position_pay_fixed_complex_chirurgical",
+      "institute": "position_pay",
+      "variant": "fixed_complex_chirurgical",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 14 c. 3"
+      },
+      "discriminant": "fixed_complex_chirurgical",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[4].monthly.periods",
+      "calculation": "src/ccnl_engine: position_pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+    },
+    {
+      "id": "position_pay_fixed_complex_medical",
+      "institute": "position_pay",
+      "variant": "fixed_complex_medical",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 14 c. 3"
+      },
+      "discriminant": "fixed_complex_medical",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[6].monthly.periods",
+      "calculation": "src/ccnl_engine: position_pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The collected CCNL test tests/mutation/ccnl_engine/compensation/allowance/test_roles.py::test_the_incarico_and_the_years_set_the_amounts[hired3-roles3-expected3] asserts rounded monthly values, but 13 × the stored monthly amount differs by cents from the cited exact annual amount. Reconcile annual-vs-monthly rounding with the contract and add a test of the precise annual entitlement."
+    },
+    {
+      "id": "position_pay_fixed_complex_veterinary",
+      "institute": "position_pay",
+      "variant": "fixed_complex_veterinary",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 14 c. 3"
+      },
+      "discriminant": "fixed_complex_veterinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[8].monthly.periods",
+      "calculation": "src/ccnl_engine: position_pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+    },
+    {
+      "id": "position_pay_fixed_high_specialization",
+      "institute": "position_pay",
+      "variant": "fixed_high_specialization",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 14 c. 3"
+      },
+      "discriminant": "fixed_high_specialization",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[18].monthly.periods",
+      "calculation": "src/ccnl_engine: position_pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+    },
+    {
+      "id": "position_pay_fixed_initial",
+      "institute": "position_pay",
+      "variant": "fixed_initial",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 14 c. 3"
+      },
+      "discriminant": "fixed_initial",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[22].monthly.periods",
+      "calculation": "src/ccnl_engine: position_pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+    },
+    {
+      "id": "position_pay_fixed_simple_district",
+      "institute": "position_pay",
+      "variant": "fixed_simple_district",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 14 c. 3"
+      },
+      "discriminant": "fixed_simple_district",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[10].monthly.periods",
+      "calculation": "src/ccnl_engine: position_pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+    },
+    {
+      "id": "position_pay_fixed_simple_internal",
+      "institute": "position_pay",
+      "variant": "fixed_simple_internal",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 14 c. 3"
+      },
+      "discriminant": "fixed_simple_internal",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[12].monthly.periods",
+      "calculation": "src/ccnl_engine: position_pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+    },
+    {
+      "id": "position_pay_guarantee_fifteen_to_twenty",
+      "institute": "position_pay",
+      "variant": "guarantee_fifteen_to_twenty",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 17 cc. 1-4"
+      },
+      "discriminant": "guarantee_fifteen_to_twenty",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[28,32].monthly.periods[2]",
+      "calculation": "src/ccnl_engine: position_pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+    },
+    {
+      "id": "position_pay_guarantee_five_to_fifteen",
+      "institute": "position_pay",
+      "variant": "guarantee_five_to_fifteen",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 17 cc. 1-4"
+      },
+      "discriminant": "guarantee_five_to_fifteen",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[31].monthly.periods[2]",
+      "calculation": "src/ccnl_engine: position_pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+    },
+    {
+      "id": "position_pay_guarantee_twenty_plus",
+      "institute": "position_pay",
+      "variant": "guarantee_twenty_plus",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 17 cc. 1-4"
+      },
+      "discriminant": "guarantee_twenty_plus",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[29,30,33].monthly.periods[2]",
+      "calculation": "src/ccnl_engine: position_pay",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/allowance/test_position_guarantee.py::test_the_parte_variabile_absorbs_the_top_up[elements0-expected0]"
+      ],
+      "remediation": "Exact CCNL/clause pytest node collected; run this node and audit value against the signed text."
+    },
+    {
+      "id": "position_pay_nonexclusive",
+      "institute": "position_pay",
+      "variant": "nonexclusive",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 14 c. 9"
+      },
+      "discriminant": "nonexclusive",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[5,7,9,11,13,15,17,19,21,23].monthly",
+      "calculation": "src/ccnl_engine: position_pay",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/allowance/test_roles.py::test_the_incarico_and_the_years_set_the_amounts[hired2-roles2-expected2]"
+      ],
+      "remediation": "Exact CCNL/clause pytest node collected; run this node and audit value against the signed text."
+    },
+    {
+      "id": "position_pay_variable",
+      "institute": "position_pay",
+      "variant": "variable",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 14 cc. 1-2"
+      },
+      "discriminant": "variable",
+      "rule": "No executable bundle field for Art. 14 cc. 1-2 (position_pay_variable); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 14 cc. 1-2 (position_pay_variable) with 'di una parte variabile, che insieme rappresentano il valore', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "radiological_risk_2019_monthly",
+      "institute": "radiological_risk",
+      "variant": "y2019_monthly",
+      "source": {
+        "document_id": "aran-area-sanita-2016-2018",
+        "section": "Art. 99.1-2"
+      },
+      "discriminant": "2019_monthly",
+      "rule": "No executable bundle field for Art. 99.1-2 (radiological_risk_2019_monthly); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: radiological_risk",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 99.1-2 (radiological_risk_2019_monthly) with '103,29', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "radiology_risk_exposed_monthly",
+      "institute": "radiology_risk",
+      "variant": "exposed_monthly",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 78 c. 2"
+      },
+      "discriminant": "exposed_monthly",
+      "rule": "No executable bundle field for Art. 78 c. 2 (radiology_risk_exposed_monthly); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: radiology_risk",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 78 c. 2 (radiology_risk_exposed_monthly) with '€ 103,29', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "radiology_risk_specialist_monthly",
+      "institute": "radiology_risk",
+      "variant": "specialist_monthly",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 78 c. 1"
+      },
+      "discriminant": "specialist_monthly",
+      "rule": "No executable bundle field for Art. 78 c. 1 (radiology_risk_specialist_monthly); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: radiology_risk",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 78 c. 1 (radiology_risk_specialist_monthly) with '€ 103,29', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "salary_2019_former_condotti",
+      "institute": "salary",
+      "variant": "y2019_former_condotti",
+      "source": {
+        "document_id": "aran-area-sanita-2016-2018",
+        "section": "Art. 86.3"
+      },
+      "discriminant": "2019_former_condotti",
+      "rule": "No executable bundle field for Art. 86.3 (salary_2019_former_condotti); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 86.3 (salary_2019_former_condotti) with '8.044,81', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "salary_2019_legacy_medical",
+      "institute": "salary",
+      "variant": "y2019_legacy_medical",
+      "source": {
+        "document_id": "aran-area-sanita-2016-2018",
+        "section": "Art. 86.2"
+      },
+      "discriminant": "2019_legacy_medical",
+      "rule": "No executable bundle field for Art. 86.2 (salary_2019_legacy_medical); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 86.2 (salary_2019_legacy_medical) with '25.842,03', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "salary_2019_legacy_veterinary",
+      "institute": "salary",
+      "variant": "y2019_legacy_veterinary",
+      "source": {
+        "document_id": "aran-area-sanita-2016-2018",
+        "section": "Art. 86.2"
+      },
+      "discriminant": "2019_legacy_veterinary",
+      "rule": "No executable bundle field for Art. 86.2 (salary_2019_legacy_veterinary); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 86.2 (salary_2019_legacy_veterinary) with '32.988,59', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "salary_2019_ordinary",
+      "institute": "salary",
+      "variant": "y2019_ordinary",
+      "source": {
+        "document_id": "aran-area-sanita-2016-2018",
+        "section": "Art. 85.3"
+      },
+      "discriminant": "2019_ordinary",
+      "rule": "No executable bundle field for Art. 85.3 (salary_2019_ordinary); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 85.3 (salary_2019_ordinary) with '45.260,77', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "sickness_comporto_rolling_three_years",
+      "institute": "sickness",
+      "variant": "comporto_rolling_three_years",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 38 c. 1"
+      },
+      "discriminant": "comporto_rolling_three_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_comporto_texts.py::test_the_comporto_summed_over_a_window[dirigenza-sanitaria-medico-veterinaria-aran-36-540]"
+      ],
+      "remediation": "work_rules.sickness_rules.comporto_windows; exact collected test."
+    },
+    {
+      "id": "sickness_fixed_term",
+      "institute": "sickness",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 85 c. 1 lett. b-c"
+      },
+      "discriminant": "fixed_term",
+      "rule": "No executable bundle field for Art. 85 c. 1 lett. b-c (sickness_fixed_term); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 85 c. 1 lett. b-c (sickness_fixed_term) with 'il trattamento economico non può comunque essere erogato oltre la cessazione', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "sickness_lifesaving",
+      "institute": "sickness",
+      "variant": "lifesaving",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 39 c. 1"
+      },
+      "discriminant": "lifesaving",
+      "rule": "No executable bundle field for Art. 39 c. 1 (sickness_lifesaving); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 39 c. 1 (sickness_lifesaving) with 'In tali giornate il dirigente ha diritto all’intero trattamento economico', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "sickness_ordinary_pay_bands",
+      "institute": "sickness",
+      "variant": "ordinary_pay_bands",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 38 c. 10"
+      },
+      "discriminant": "ordinary_pay_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.sickness_rules.tiers",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+    },
+    {
+      "id": "specificity_2019_former_ii",
+      "institute": "specificity",
+      "variant": "y2019_former_ii",
+      "source": {
+        "document_id": "aran-area-sanita-2016-2018",
+        "section": "Art. 90bis.2"
+      },
+      "discriminant": "2019_former_II",
+      "rule": "No executable bundle field for Art. 90bis.2 (specificity_2019_former_II); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: specificity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 90bis.2 (specificity_2019_former_II) with '11.273,82', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "specificity_2019_medical",
+      "institute": "specificity",
+      "variant": "y2019_medical",
+      "source": {
+        "document_id": "aran-area-sanita-2016-2018",
+        "section": "Art. 90bis.1"
+      },
+      "discriminant": "2019_medical",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[0].monthly.periods[0]",
+      "calculation": "src/ccnl_engine: specificity",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "2019 source €8,476.34/13 differs from stored €652.03/month; reconcile dates and rounding. Add an exact CCNL/clause pytest case after correction."
+    },
+    {
+      "id": "specificity_allowance_medical_veterinary",
+      "institute": "specificity_allowance",
+      "variant": "medical_veterinary",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 15 c. 1"
+      },
+      "discriminant": "medical_veterinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[0].monthly.periods[2]",
+      "calculation": "src/ccnl_engine: specificity_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+    },
+    {
+      "id": "specificity_allowance_medical_veterinary_ex_ii",
+      "institute": "specificity_allowance",
+      "variant": "medical_veterinary_ex_ii",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 15 c. 2"
+      },
+      "discriminant": "medical_veterinary_ex_ii",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[3].monthly.periods[3]",
+      "calculation": "src/ccnl_engine: specificity_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+    },
+    {
+      "id": "specificity_allowance_other_health",
+      "institute": "specificity_allowance",
+      "variant": "other_health",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 15 c. 3"
+      },
+      "discriminant": "other_health",
+      "rule": "No executable bundle field for Art. 15 c. 3 (specificity_allowance_other_health); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: specificity_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 15 c. 3 (specificity_allowance_other_health) with 'è rideterminato in euro 1.614,46.', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "substitution_pay_director",
+      "institute": "substitution_pay",
+      "variant": "director",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 25 c. 5"
+      },
+      "discriminant": "director",
+      "rule": "No executable bundle field for Art. 25 c. 5 (substitution_pay_director); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: substitution_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 25 c. 5 (substitution_pay_director) with 'pari al 50% del valore della retribuzione di', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "sunday_holiday_holiday_hourly",
+      "institute": "sunday_holiday",
+      "variant": "holiday_hourly",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 77 c. 2"
+      },
+      "discriminant": "holiday_hourly",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.time_supplements.supplement_bands[1].rate.periods[0]",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+    },
+    {
+      "id": "supplemental_work_part_time_15_percent",
+      "institute": "supplemental_work",
+      "variant": "part_time_15_percent",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 87 c. 5"
+      },
+      "discriminant": "part_time_15_percent",
+      "rule": "No executable bundle field for Art. 87 c. 5 (supplemental_work_part_time_15_percent); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: supplemental_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 87 c. 5 (supplemental_work_part_time_15_percent) with 'maggiorata di una percentuale pari al 15%.', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "supplemental_work_part_time_25_percent",
+      "institute": "supplemental_work",
+      "variant": "part_time_25_percent",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 87 c. 6"
+      },
+      "discriminant": "part_time_25_percent",
+      "rule": "No executable bundle field for Art. 87 c. 6 (supplemental_work_part_time_25_percent); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: supplemental_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 87 c. 6 (supplemental_work_part_time_25_percent) with 'la percentuale di maggiorazione di cui al precedente comma 5 è elevata', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "supplementary_indemnity_age_46_to_56",
+      "institute": "supplementary_indemnity",
+      "variant": "age_46_to_56",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 54 c. 2"
+      },
+      "discriminant": "age_46_to_56",
+      "rule": "No executable bundle field for Art. 54 c. 2 (supplementary_indemnity_age_46_to_56); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: supplementary_indemnity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 54 c. 2 (supplementary_indemnity_age_46_to_56) with '7 mensilità in corrispondenza del 51esimo anno compiuto;', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "supplementary_indemnity_unlawful_dismissal",
+      "institute": "supplementary_indemnity",
+      "variant": "unlawful_dismissal",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 54 c. 1"
+      },
+      "discriminant": "unlawful_dismissal",
+      "rule": "No executable bundle field for Art. 54 c. 1 (supplementary_indemnity_unlawful_dismissal); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: supplementary_indemnity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 54 c. 1 (supplementary_indemnity_unlawful_dismissal) with 'tra un minimo pari al corrispettivo del preavviso maturato', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "teaching_pay_inside_hours",
+      "institute": "teaching_pay",
+      "variant": "inside_hours",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 45 c. 9"
+      },
+      "discriminant": "inside_hours",
+      "rule": "No executable bundle field for Art. 45 c. 9 (teaching_pay_inside_hours); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: teaching_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 45 c. 9 (teaching_pay_inside_hours) with 'nella misura oraria di 6 euro', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "teaching_pay_outside_hours",
+      "institute": "teaching_pay",
+      "variant": "outside_hours",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 45 c. 9"
+      },
+      "discriminant": "outside_hours",
+      "rule": "No executable bundle field for Art. 45 c. 9 (teaching_pay_outside_hours); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: teaching_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 45 c. 9 (teaching_pay_outside_hours) with 'un compenso orario € 25,82, lorde,', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "termination_notice_death_or_disability",
+      "institute": "termination_notice",
+      "variant": "death_or_disability",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 20 c. 8"
+      },
+      "discriminant": "death_or_disability",
+      "rule": "No executable bundle field for Art. 20 c. 8 (termination_notice_death_or_disability); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 20 c. 8 (termination_notice_death_or_disability) with \"l'Azienda o Ente corrisponde agli aventi diritto l'indennità sostitutiva del preavviso\", its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "termination_notice_employer",
+      "institute": "termination_notice",
+      "variant": "employer",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 20 c. 1"
+      },
+      "discriminant": "employer",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.notice.bands[0:9]",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+    },
+    {
+      "id": "termination_notice_fixed_term",
+      "institute": "termination_notice",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 85 c. 4"
+      },
+      "discriminant": "fixed_term",
+      "rule": "No executable bundle field for Art. 85 c. 4 (termination_notice_fixed_term); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 85 c. 4 (termination_notice_fixed_term) with 'il termine di preavviso è fissato in un giorno per ogni periodo di lavoro di 15 giorni', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "termination_notice_resignation",
+      "institute": "termination_notice",
+      "variant": "resignation",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 20 c. 2"
+      },
+      "discriminant": "resignation",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.notice.bands[9]",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+    },
+    {
+      "id": "termination_tfr_new_salary_effect",
+      "institute": "termination_tfr",
+      "variant": "new_salary_effect",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 13 c. 1"
+      },
+      "discriminant": "new_salary_effect",
+      "rule": "No executable bundle field for Art. 13 c. 1 (termination_tfr_new_salary_effect); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 13 c. 1 (termination_tfr_new_salary_effect) with 'sulla tredicesima mensilità, sul trattamento ordinario di quiescenza, sul trattamento', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "thirteenth_month_daily_accrual",
+      "institute": "thirteenth_month",
+      "variant": "daily_accrual",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 67 cc. 2-6"
+      },
+      "discriminant": "daily_accrual",
+      "rule": "No executable bundle field for Art. 67 cc. 2-6 (thirteenth_month_daily_accrual); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 67 cc. 2-6 (thirteenth_month_daily_accrual) with 'Il diritto alla tredicesima mensilità matura per 365esimi', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "thirteenth_month_ordinary",
+      "institute": "thirteenth_month",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 11 cc. 1,3"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#parameters.additional_months.periods[0]",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+    },
+    {
+      "id": "travel_allowance_outside_office",
+      "institute": "travel_allowance",
+      "variant": "outside_office",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 58 c. 2"
+      },
+      "discriminant": "outside_office",
+      "rule": "No executable bundle field for Art. 58 c. 2 (travel_allowance_outside_office); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 58 c. 2 (travel_allowance_outside_office) with 'al dirigente compete il rimborso delle spese per i mezzi di trasporto pubblico', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "welfare_integrative_company",
+      "institute": "welfare_integrative",
+      "variant": "company",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 57 c. 1"
+      },
+      "discriminant": "company",
+      "rule": "No executable bundle field for Art. 57 c. 1 (welfare_integrative_company); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: welfare_integrative",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 57 c. 1 (welfare_integrative_company) with 'la concessione di benefici di natura assistenziale e sociale', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    },
+    {
+      "id": "workplace_injury_full_pay",
+      "institute": "workplace_injury",
+      "variant": "full_pay",
+      "source": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "section": "Art. 40 c. 1"
+      },
+      "discriminant": "full_pay",
+      "rule": "No executable bundle field for Art. 40 c. 1 (workplace_injury_full_pay); checked src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/ccnl_engine",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 40 c. 1 (workplace_injury_full_pay) with 'al dirigente spetta la retribuzione di cui di cui all’art. 59, comma', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+    }
+  ]
 }

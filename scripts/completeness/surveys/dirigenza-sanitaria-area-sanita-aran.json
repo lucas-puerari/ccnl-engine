@@ -1,0 +1,1345 @@
+{
+  "ccnl_id": "dirigenza-sanitaria-area-sanita-aran",
+  "texts": [
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+      "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a",
+      "version": "CCNL Area Sanità 2022–2024",
+      "signed_on": "2026-02-27"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375",
+      "version": "CCNL Area Sanità 2019–2021",
+      "signed_on": "2024-01-23"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9",
+      "version": "CCNL Area Sanità 2016–2018",
+      "signed_on": "2019-12-19"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "additional_services",
+      "variant": "hourly",
+      "clause": "Art. 21(3)",
+      "text": 0,
+      "page": 29,
+      "quote": "pari a 80 euro lordi omnicomprensivi",
+      "requirement_ids": [
+        "additional_services_hourly"
+      ]
+    },
+    {
+      "id": "additional_services",
+      "variant": "night_guard",
+      "clause": "Art. 21(6)(d)",
+      "text": 0,
+      "page": 30,
+      "quote": "la tariffa per ogni turno di guardia notturna è fissata in 640 euro lordi",
+      "requirement_ids": [
+        "additional_services_night_guard"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "first_three_years",
+      "clause": "Art. 9(4)",
+      "text": 0,
+      "page": 13,
+      "quote": "spettano 26 giorni di ferie in caso di articolazione dell'orario di lavoro su cinque giorni, oppure 30 giorni di ferie in caso di articolazione dell'orario di lavoro su sei giorni;",
+      "requirement_ids": [
+        "annual_leave_first_three_years"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "five_days",
+      "clause": "Art. 9(2)",
+      "text": 0,
+      "page": 13,
+      "quote": "la durata delle ferie è di 28 giorni lavorativi.",
+      "requirement_ids": [
+        "annual_leave_five_days"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "fixed_term",
+      "clause": "Art. 85(1)(a)",
+      "text": 1,
+      "page": 120,
+      "quote": "le ferie maturano in proporzione alla durata del servizio prestato",
+      "requirement_ids": [
+        "annual_leave_fixed_term"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "part_time_vertical",
+      "clause": "Art. 87(9)",
+      "text": 1,
+      "page": 127,
+      "quote": "proporzionato alle giornate di lavoro prestate nell",
+      "requirement_ids": [
+        "annual_leave_part_time_vertical"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "six_days",
+      "clause": "Art. 9(3)",
+      "text": 0,
+      "page": 13,
+      "quote": "la durata delle ferie è di 32 giorni lavorativi.",
+      "requirement_ids": [
+        "annual_leave_six_days"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "termination_cashout",
+      "clause": "Art. 9(12)",
+      "text": 0,
+      "page": 15,
+      "quote": "Le ferie maturate e non godute per esigenze di servizio sono monetizzabili solo all’atto della cessazione del rapporto di lavoro, nei limiti delle vigenti norme di legge e delle relative disposizioni applicative.",
+      "requirement_ids": [
+        "annual_leave_termination_cashout"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "ordinary",
+      "clause": "Art. 11(3)",
+      "text": 0,
+      "page": 17,
+      "quote": "il nuovo valore a regime annuo lordo per 13 mensilità dello stipendio tabellare è rideterminato in € 50.005,77.",
+      "requirement_ids": [
+        "base_salary_ordinary"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "trainee_prorated",
+      "clause": "Art. 86(7)",
+      "text": 1,
+      "page": 124,
+      "quote": "Il trattamento economico del dirigente specializzando è riproporzionato",
+      "requirement_ids": [
+        "base_salary_trainee_prorated"
+      ]
+    },
+    {
+      "id": "bilingualism_allowance",
+      "variant": "special_region",
+      "clause": "Art. 82(1)",
+      "text": 1,
+      "page": 115,
+      "quote": "è confermata l’apposita indennità di bilinguismo",
+      "requirement_ids": [
+        "bilingualism_allowance_special_region"
+      ]
+    },
+    {
+      "id": "biological_rest",
+      "variant": "radiology",
+      "clause": "Art. 78(5)",
+      "text": 1,
+      "page": 113,
+      "quote": "pari a 15 giorni consecutivi di calendario",
+      "requirement_ids": [
+        "biological_rest_radiology"
+      ]
+    },
+    {
+      "id": "complex_director_allowance",
+      "variant": "all",
+      "clause": "Art. 16(1)",
+      "text": 0,
+      "page": 23,
+      "quote": "è rideterminato in € 11.157,00.",
+      "requirement_ids": [
+        "complex_director_allowance_all"
+      ]
+    },
+    {
+      "id": "consultation_proceeds",
+      "variant": "diagnostic_fifty_percent_cap",
+      "clause": "Art. 117(8)(d)",
+      "text": 2,
+      "page": 148,
+      "quote": "La partecipazione ai proventi per le prestazioni di diagnostica strumentale e di\nlaboratorio non può essere superiore al 50 per cento della tariffa",
+      "requirement_ids": [
+        "consultation_proceeds_diagnostic_fifty_percent_cap"
+      ]
+    },
+    {
+      "id": "consultation_proceeds",
+      "variant": "third_party_ninety_five_percent",
+      "clause": "Art. 91(3)",
+      "text": 1,
+      "page": 134,
+      "quote": "il 95% al dirigente avente diritto",
+      "requirement_ids": [
+        "consultation_proceeds_third_party_ninety_five_percent"
+      ]
+    },
+    {
+      "id": "daily_divisor",
+      "variant": "all",
+      "clause": "Art. 59(3)",
+      "text": 1,
+      "page": 96,
+      "quote": "per 26.",
+      "requirement_ids": [
+        "daily_divisor_all"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "suspension",
+      "clause": "Art. 48(1)(c)",
+      "text": 1,
+      "page": 79,
+      "quote": "sospensione dal servizio con privazione della retribuzione",
+      "requirement_ids": [
+        "disciplinary_deduction_suspension"
+      ]
+    },
+    {
+      "id": "disciplinary_fine",
+      "variant": "two_hundred_to_five_hundred",
+      "clause": "Art. 49(4)",
+      "text": 1,
+      "page": 81,
+      "quote": "multa da € 200",
+      "requirement_ids": [
+        "disciplinary_fine_two_hundred_to_five_hundred"
+      ]
+    },
+    {
+      "id": "exclusivity_allowance",
+      "variant": "complex_structure",
+      "clause": "Art. 64(3), table",
+      "text": 1,
+      "page": 100,
+      "quote": "23.461,08",
+      "requirement_ids": [
+        "exclusivity_allowance_complex_structure"
+      ]
+    },
+    {
+      "id": "exclusivity_allowance",
+      "variant": "five_to_fifteen_years",
+      "clause": "Art. 64(3), table",
+      "text": 1,
+      "page": 100,
+      "quote": "7.346,16",
+      "requirement_ids": [
+        "exclusivity_allowance_five_to_fifteen_years"
+      ]
+    },
+    {
+      "id": "exclusivity_allowance",
+      "variant": "negative_evaluation",
+      "clause": "Art. 62(2)",
+      "text": 2,
+      "page": 77,
+      "quote": "struttura complessa ove attribuita e l’attribuzione dell’indennità di esclusività della",
+      "requirement_ids": [
+        "exclusivity_allowance_negative_evaluation"
+      ]
+    },
+    {
+      "id": "exclusivity_allowance",
+      "variant": "nonexclusive_zero",
+      "clause": "Art. 20(1)(e)",
+      "text": 1,
+      "page": 31,
+      "quote": "cessazione di corresponsione dell’indennità di esclusività",
+      "requirement_ids": [
+        "exclusivity_allowance_nonexclusive_zero"
+      ]
+    },
+    {
+      "id": "exclusivity_allowance",
+      "variant": "over_fifteen_years",
+      "clause": "Art. 64(3), table",
+      "text": 1,
+      "page": 100,
+      "quote": "17.095,93",
+      "requirement_ids": [
+        "exclusivity_allowance_over_fifteen_years"
+      ]
+    },
+    {
+      "id": "exclusivity_allowance",
+      "variant": "part_time_full",
+      "clause": "Art. 87(10)",
+      "text": 1,
+      "page": 127,
+      "quote": "rimane riconosciuta in misura intera",
+      "requirement_ids": [
+        "exclusivity_allowance_part_time_full"
+      ]
+    },
+    {
+      "id": "exclusivity_allowance",
+      "variant": "under_five_years",
+      "clause": "Art. 64(3), table",
+      "text": 1,
+      "page": 100,
+      "quote": "2.169,22",
+      "requirement_ids": [
+        "exclusivity_allowance_under_five_years"
+      ]
+    },
+    {
+      "id": "guard_allowance",
+      "variant": "emergency_room",
+      "clause": "Art. 29(5)",
+      "text": 1,
+      "page": 52,
+      "quote": "in € 120,00 per i medesimi turni nei servizi di pronto soccorso.",
+      "requirement_ids": [
+        "guard_allowance_emergency_room"
+      ]
+    },
+    {
+      "id": "guard_allowance",
+      "variant": "night_or_holiday",
+      "clause": "Art. 29(5)",
+      "text": 1,
+      "page": 52,
+      "quote": "in € 100,00 per ogni turno di guardia notturno e/o festivo;",
+      "requirement_ids": [
+        "guard_allowance_night_or_holiday"
+      ]
+    },
+    {
+      "id": "health_specificity",
+      "variant": "nonmedical",
+      "clause": "Art. 15(3)",
+      "text": 0,
+      "page": 23,
+      "quote": "è rideterminato in euro 1.614,46.",
+      "requirement_ids": [
+        "health_specificity_nonmedical"
+      ]
+    },
+    {
+      "id": "hourly_divisor",
+      "variant": "all",
+      "clause": "Art. 59(4)",
+      "text": 1,
+      "page": 96,
+      "quote": "per 156.",
+      "requirement_ids": [
+        "hourly_divisor_all"
+      ]
+    },
+    {
+      "id": "judicial_police_allowance",
+      "variant": "inspector",
+      "clause": "Art. 19(1-2)",
+      "text": 0,
+      "page": 26,
+      "quote": "L’indennità di cui al comma 1 è stabilita in € 1.239,48 annui.",
+      "requirement_ids": [
+        "judicial_police_allowance_inspector"
+      ]
+    },
+    {
+      "id": "medical_visits",
+      "variant": "hourly",
+      "clause": "Art. 37(1-3)",
+      "text": 1,
+      "page": 63,
+      "quote": "nella misura massima di 18 ore annuali",
+      "requirement_ids": [
+        "medical_visits_hourly"
+      ]
+    },
+    {
+      "id": "missing_hours",
+      "variant": "salary_deduction",
+      "clause": "Art. 27(15)",
+      "text": 1,
+      "page": 50,
+      "quote": "In caso di mancato recupero, si opera",
+      "requirement_ids": [
+        "missing_hours_salary_deduction"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "hourly",
+      "clause": "Art. 77(1)",
+      "text": 1,
+      "page": 112,
+      "quote": "€ 2,74 lordi per ogni ora di servizio",
+      "requirement_ids": [
+        "night_work_hourly"
+      ]
+    },
+    {
+      "id": "on_call",
+      "variant": "hourly",
+      "clause": "Art. 30(7)",
+      "text": 1,
+      "page": 54,
+      "quote": "La pronta disponibilità dà diritto ad una indennità oraria di euro 2,00 lorde,",
+      "requirement_ids": [
+        "on_call_hourly"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "agile_work_zero",
+      "clause": "Art. 95(3)",
+      "text": 1,
+      "page": 139,
+      "quote": "non è possibile effettuare lavoro straordinario",
+      "requirement_ids": [
+        "overtime_agile_work_zero"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "day",
+      "clause": "Art. 8(3)",
+      "text": 0,
+      "page": 13,
+      "quote": "€ 30,72 per lo straordinario diurno;",
+      "requirement_ids": [
+        "overtime_day"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "night_holiday",
+      "clause": "Art. 8(3)",
+      "text": 0,
+      "page": 13,
+      "quote": "€ 40,07 per lo straordinario notturno-festivo.",
+      "requirement_ids": [
+        "overtime_night_holiday"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "night_or_holiday",
+      "clause": "Art. 8(3)",
+      "text": 0,
+      "page": 13,
+      "quote": "€ 34,73 per lo straordinario notturno o festivo;",
+      "requirement_ids": [
+        "overtime_night_or_holiday"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "bereavement",
+      "clause": "Art. 33(1)(b)",
+      "text": 1,
+      "page": 58,
+      "quote": "giorni tre per evento da fruire entro sette giorni lavorativi dal decesso",
+      "requirement_ids": [
+        "paid_leave_bereavement"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "disability_caregiver",
+      "clause": "Art. 35(1)",
+      "text": 1,
+      "page": 60,
+      "quote": "tre giorni di cui all",
+      "requirement_ids": [
+        "paid_leave_disability_caregiver"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "personal_hours",
+      "clause": "Art. 34(1)",
+      "text": 1,
+      "page": 59,
+      "quote": "per 18 ore",
+      "requirement_ids": [
+        "paid_leave_personal_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "wedding",
+      "clause": "Art. 33(2)",
+      "text": 1,
+      "page": 59,
+      "quote": "15 giorni consecutivi in occasione di",
+      "requirement_ids": [
+        "paid_leave_wedding"
+      ]
+    },
+    {
+      "id": "paid_union_assembly",
+      "variant": "all",
+      "clause": "Art. 12(1)",
+      "text": 1,
+      "page": 21,
+      "quote": "per n. 12 ore annue pro capite senza decurtazione della retribuzione.",
+      "requirement_ids": [
+        "paid_union_assembly_all"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "child_illness",
+      "clause": "Art. 41(4)",
+      "text": 1,
+      "page": 70,
+      "quote": "trenta giorni per ciascun anno",
+      "requirement_ids": [
+        "parental_leave_child_illness"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "first_thirty_days",
+      "clause": "Art. 41(3)",
+      "text": 1,
+      "page": 69,
+      "quote": "i primi trenta giorni, computati complessivamente per entrambi i genitori",
+      "requirement_ids": [
+        "parental_leave_first_thirty_days"
+      ]
+    },
+    {
+      "id": "position_guarantee",
+      "variant": "fifteen_to_nineteen",
+      "clause": "Art. 17(2)",
+      "text": 0,
+      "page": 24,
+      "quote": "anzianità uguale o superiore a 15 anni e inferiore a 20 anni € 7.600,00;",
+      "requirement_ids": [
+        "position_guarantee_fifteen_to_nineteen"
+      ]
+    },
+    {
+      "id": "position_guarantee",
+      "variant": "five_to_fourteen",
+      "clause": "Art. 17(2)",
+      "text": 0,
+      "page": 24,
+      "quote": "anzianità uguale o superiore a 5 anni e inferiore a 15 anni   € 6.798,00;",
+      "requirement_ids": [
+        "position_guarantee_five_to_fourteen"
+      ]
+    },
+    {
+      "id": "position_guarantee",
+      "variant": "twenty_plus",
+      "clause": "Art. 17(2)",
+      "text": 0,
+      "page": 24,
+      "quote": "anzianità uguale o superiore a 20 anni                        € 9.100,00.",
+      "requirement_ids": [
+        "position_guarantee_twenty_plus"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "department_director",
+      "clause": "Art. 14(10)",
+      "text": 0,
+      "page": 22,
+      "quote": "è prevista una maggiorazione fra il 30% ed il 50%",
+      "requirement_ids": [
+        "position_pay_department_director"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "fixed_complex_health",
+      "clause": "Art. 14(3), table",
+      "text": 0,
+      "page": 20,
+      "quote": "Dirigenza sanitaria",
+      "requirement_ids": [
+        "position_pay_fixed_complex_health"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "fixed_high_specialisation",
+      "clause": "Art. 14(3), table",
+      "text": 0,
+      "page": 20,
+      "quote": "8.034,00",
+      "requirement_ids": [
+        "position_pay_fixed_high_specialisation"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "fixed_initial",
+      "clause": "Art. 14(3), table",
+      "text": 0,
+      "page": 20,
+      "quote": "2.511,00",
+      "requirement_ids": [
+        "position_pay_fixed_initial"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "fixed_professional",
+      "clause": "Art. 14(3), table",
+      "text": 0,
+      "page": 20,
+      "quote": "6.798,00",
+      "requirement_ids": [
+        "position_pay_fixed_professional"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "fixed_simple_department",
+      "clause": "Art. 14(3), table",
+      "text": 0,
+      "page": 20,
+      "quote": "14.935,00",
+      "requirement_ids": [
+        "position_pay_fixed_simple_department"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "fixed_simple_internal",
+      "clause": "Art. 14(3), table",
+      "text": 0,
+      "page": 20,
+      "quote": "13.143,00",
+      "requirement_ids": [
+        "position_pay_fixed_simple_internal"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "maximum_role",
+      "clause": "Art. 14(4), tables",
+      "text": 0,
+      "page": 21,
+      "quote": "52.966,00",
+      "requirement_ids": [
+        "position_pay_maximum_role"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "negative_evaluation",
+      "clause": "Art. 62(5)",
+      "text": 2,
+      "page": 77,
+      "quote": "complessiva, è decurtata in una misura non superiore al 40%.",
+      "requirement_ids": [
+        "position_pay_negative_evaluation"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "nonexclusive",
+      "clause": "Art. 14(9)",
+      "text": 0,
+      "page": 22,
+      "quote": "spetta il 65% della sola retribuzione di posizione – parte fissa.",
+      "requirement_ids": [
+        "position_pay_nonexclusive"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "signed_appointment",
+      "clause": "Art. 23(12)",
+      "text": 1,
+      "page": 39,
+      "quote": "In assenza della sottoscrizione del contratto di incarico da parte dell’incaricato non potrà essere erogato il relativo trattamento economico",
+      "requirement_ids": [
+        "position_pay_signed_appointment"
+      ]
+    },
+    {
+      "id": "precautionary_suspension",
+      "variant": "criminal_half_base",
+      "clause": "Art. 51(7)",
+      "text": 1,
+      "page": 86,
+      "quote": "pari al 50% dello stipendio tabellare",
+      "requirement_ids": [
+        "precautionary_suspension_criminal_half_base"
+      ]
+    },
+    {
+      "id": "precautionary_suspension",
+      "variant": "disciplinary_full_pay",
+      "clause": "Art. 73(1)",
+      "text": 2,
+      "page": 91,
+      "quote": "con la corresponsione del trattamento economico complessivo in godimento.",
+      "requirement_ids": [
+        "precautionary_suspension_disciplinary_full_pay"
+      ]
+    },
+    {
+      "id": "radiology_risk",
+      "variant": "permanently_exposed",
+      "clause": "Art. 78(2)",
+      "text": 1,
+      "page": 113,
+      "quote": "per tutta la durata del periodo di esposizione.",
+      "requirement_ids": [
+        "radiology_risk_permanently_exposed"
+      ]
+    },
+    {
+      "id": "radiology_risk",
+      "variant": "physicists",
+      "clause": "Art. 78(1)",
+      "text": 1,
+      "page": 113,
+      "quote": "nonché ai fisici-sanitari, nella misura di € 103,29",
+      "requirement_ids": [
+        "radiology_risk_physicists"
+      ]
+    },
+    {
+      "id": "rehabilitation_leave",
+      "variant": "paid_two_hours",
+      "clause": "Art. 42(1)(b)",
+      "text": 1,
+      "page": 71,
+      "quote": "concessione di permessi giornalieri orari retribuiti nel limite massimo di due",
+      "requirement_ids": [
+        "rehabilitation_leave_paid_two_hours"
+      ]
+    },
+    {
+      "id": "reinstatement_compensation",
+      "variant": "age_increment",
+      "clause": "Art. 77(2)",
+      "text": 2,
+      "page": 97,
+      "quote": "7 mensilità in corrispondenza del 51esimo anno compiuto;",
+      "requirement_ids": [
+        "reinstatement_compensation_age_increment"
+      ]
+    },
+    {
+      "id": "reinstatement_compensation",
+      "variant": "unlawful_dismissal",
+      "clause": "Art. 54(1)",
+      "text": 1,
+      "page": 90,
+      "quote": "tra un minimo pari al corrispettivo del preavviso maturato",
+      "requirement_ids": [
+        "reinstatement_compensation_unlawful_dismissal"
+      ]
+    },
+    {
+      "id": "result_pay",
+      "variant": "nonexclusive_zero",
+      "clause": "Art. 20(1)(c)",
+      "text": 1,
+      "page": 31,
+      "quote": "non spettanza della retribuzione di risultato;",
+      "requirement_ids": [
+        "result_pay_nonexclusive_zero"
+      ]
+    },
+    {
+      "id": "result_pay",
+      "variant": "performance",
+      "clause": "Art. 70(4)",
+      "text": 1,
+      "page": 106,
+      "quote": "La retribuzione di risultato è attribuita, anche nel periodo di prova, in modo",
+      "requirement_ids": [
+        "result_pay_performance"
+      ]
+    },
+    {
+      "id": "result_pay",
+      "variant": "top_performer",
+      "clause": "Art. 70(7)",
+      "text": 1,
+      "page": 107,
+      "quote": "non potrà comunque essere inferiore al 30%",
+      "requirement_ids": [
+        "result_pay_top_performer"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "extra_unpaid",
+      "clause": "Art. 38(10)(d)",
+      "text": 1,
+      "page": 66,
+      "quote": "i periodi di assenza previsti dal comma 2 non sono retribuiti;",
+      "requirement_ids": [
+        "sickness_extra_unpaid"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "first_nine_months",
+      "clause": "Art. 38(10)(a)",
+      "text": 1,
+      "page": 66,
+      "quote": "per i primi nove mesi di assenza;",
+      "requirement_ids": [
+        "sickness_first_nine_months"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "fixed_term",
+      "clause": "Art. 85(1)(b)",
+      "text": 1,
+      "page": 121,
+      "quote": "il trattamento economico non può comunque essere erogato oltre la cessazione",
+      "requirement_ids": [
+        "sickness_fixed_term"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "lifesaving_treatment",
+      "clause": "Art. 39(1)",
+      "text": 1,
+      "page": 68,
+      "quote": "In tali giornate il dirigente ha diritto all’intero trattamento economico",
+      "requirement_ids": [
+        "sickness_lifesaving_treatment"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "next_six_months",
+      "clause": "Art. 38(10)(c)",
+      "text": 1,
+      "page": 66,
+      "quote": "50 % della retribuzione",
+      "requirement_ids": [
+        "sickness_next_six_months"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "next_three_months",
+      "clause": "Art. 38(10)(b)",
+      "text": 1,
+      "page": 66,
+      "quote": "90% della retribuzione",
+      "requirement_ids": [
+        "sickness_next_three_months"
+      ]
+    },
+    {
+      "id": "substitution_allowance",
+      "variant": "complex_structure",
+      "clause": "Art. 22(7)",
+      "text": 2,
+      "page": 38,
+      "quote": "pari a €600,00 qualora il dirigente sostituito abbia un incarico di direzione di struttura",
+      "requirement_ids": [
+        "substitution_allowance_complex_structure"
+      ]
+    },
+    {
+      "id": "substitution_allowance",
+      "variant": "district_simple",
+      "clause": "Art. 22(7)",
+      "text": 2,
+      "page": 38,
+      "quote": "pari a € 300,00 qualora il dirigente sostituito abbia un incarico di",
+      "requirement_ids": [
+        "substitution_allowance_district_simple"
+      ]
+    },
+    {
+      "id": "substitution_allowance",
+      "variant": "fifty_percent",
+      "clause": "Art. 25(5)",
+      "text": 1,
+      "page": 44,
+      "quote": "pari al 50% del valore della retribuzione di",
+      "requirement_ids": [
+        "substitution_allowance_fifty_percent"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "festive_hour",
+      "clause": "Art. 77(2)",
+      "text": 1,
+      "page": 112,
+      "quote": "un’indennità oraria pari a euro",
+      "requirement_ids": [
+        "sunday_holiday_festive_hour"
+      ]
+    },
+    {
+      "id": "supplementary_work",
+      "variant": "part_time_fifteen_percent",
+      "clause": "Art. 87(5)",
+      "text": 1,
+      "page": 126,
+      "quote": "maggiorata di una percentuale pari al 15%.",
+      "requirement_ids": [
+        "supplementary_work_part_time_fifteen_percent"
+      ]
+    },
+    {
+      "id": "supplementary_work",
+      "variant": "part_time_twenty_five_percent",
+      "clause": "Art. 87(6)",
+      "text": 1,
+      "page": 126,
+      "quote": "è elevata",
+      "requirement_ids": [
+        "supplementary_work_part_time_twenty_five_percent"
+      ]
+    },
+    {
+      "id": "teaching_allowance",
+      "variant": "inside_hours",
+      "clause": "Art. 45(9)",
+      "text": 1,
+      "page": 75,
+      "quote": "nella misura oraria di 6 euro",
+      "requirement_ids": [
+        "teaching_allowance_inside_hours"
+      ]
+    },
+    {
+      "id": "teaching_allowance",
+      "variant": "outside_hours",
+      "clause": "Art. 45(9)",
+      "text": 1,
+      "page": 75,
+      "quote": "un compenso orario € 25,82, lorde,",
+      "requirement_ids": [
+        "teaching_allowance_outside_hours"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "death_or_disability",
+      "clause": "Art. 20(8)",
+      "text": 0,
+      "page": 27,
+      "quote": "l'Azienda o Ente corrisponde agli aventi diritto l'indennità sostitutiva del preavviso",
+      "requirement_ids": [
+        "termination_notice_death_or_disability"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "employer",
+      "clause": "Art. 20(1)",
+      "text": 0,
+      "page": 27,
+      "quote": "8 mesi per dirigenti con anzianità di servizio fino a 2 anni;",
+      "requirement_ids": [
+        "termination_notice_employer"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "fixed_term",
+      "clause": "Art. 85(4)",
+      "text": 1,
+      "page": 122,
+      "quote": "il termine di preavviso è fissato in un giorno per ogni periodo di lavoro di 15 giorni",
+      "requirement_ids": [
+        "termination_notice_fixed_term"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "pay_basis",
+      "clause": "Art. 20(9)",
+      "text": 0,
+      "page": 28,
+      "quote": "L'indennità sostitutiva del preavviso deve calcolarsi computando la retribuzione di",
+      "requirement_ids": [
+        "termination_notice_pay_basis"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "resignation",
+      "clause": "Art. 20(2)",
+      "text": 0,
+      "page": 27,
+      "quote": "In caso di dimissioni del dirigente il termine di cui al comma 1 è di tre mesi.",
+      "requirement_ids": [
+        "termination_notice_resignation"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "reinstated_pensioner",
+      "clause": "Art. 18(5)",
+      "text": 1,
+      "page": 30,
+      "quote": "si applica l’art. 34 del CCNL 10.2.2004 (Trattamento di fine rapporto).",
+      "requirement_ids": [
+        "termination_tfr_reinstated_pensioner"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "days_365",
+      "clause": "Art. 67(3-4)",
+      "text": 1,
+      "page": 101,
+      "quote": "matura per 365esimi in proporzione ai giorni di",
+      "requirement_ids": [
+        "thirteenth_month_days_365"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "unpaid_absence",
+      "clause": "Art. 67(5-6)",
+      "text": 1,
+      "page": 101,
+      "quote": "I ratei della tredicesima non spettano",
+      "requirement_ids": [
+        "thirteenth_month_unpaid_absence"
+      ]
+    },
+    {
+      "id": "travel_reimbursement",
+      "variant": "advance",
+      "clause": "Art. 80(3)",
+      "text": 2,
+      "page": 101,
+      "quote": "ha diritto ad una\nanticipazione non inferiore al 75% del trattamento complessivo presumibilmente\nspettante per la trasferta.",
+      "requirement_ids": [
+        "travel_reimbursement_advance"
+      ]
+    },
+    {
+      "id": "travel_reimbursement",
+      "variant": "local",
+      "clause": "Art. 58(2)",
+      "text": 1,
+      "page": 94,
+      "quote": "al dirigente compete il rimborso delle spese",
+      "requirement_ids": [
+        "travel_reimbursement_local"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "voluntary",
+      "clause": "Art. 13(1)",
+      "text": 1,
+      "page": 22,
+      "quote": "per la riscossione di una quota mensile dello stipendio",
+      "requirement_ids": [
+        "union_dues_voluntary"
+      ]
+    },
+    {
+      "id": "violence_leave",
+      "variant": "ninety_days",
+      "clause": "Art. 36(1-3)",
+      "text": 1,
+      "page": 61,
+      "quote": "per un periodo massimo di",
+      "requirement_ids": [
+        "violence_leave_ninety_days"
+      ]
+    },
+    {
+      "id": "wage_advance",
+      "variant": "vacancy_ipca",
+      "clause": "Art. 2(6)",
+      "text": 1,
+      "page": 9,
+      "quote": "Dopo sei mesi di vacanza contrattuale, detto",
+      "requirement_ids": [
+        "wage_advance_vacancy_ipca"
+      ]
+    },
+    {
+      "id": "welfare_integrative",
+      "variant": "company",
+      "clause": "Art. 57(1)",
+      "text": 1,
+      "page": 93,
+      "quote": "la concessione di benefici di natura assistenziale e sociale",
+      "requirement_ids": [
+        "welfare_integrative_company"
+      ]
+    },
+    {
+      "id": "work_schedule",
+      "variant": "thirty_eight_hours",
+      "clause": "Art. 27(2)",
+      "text": 1,
+      "page": 46,
+      "quote": "L’orario di lavoro dei dirigenti è di 38 ore settimanali",
+      "requirement_ids": [
+        "work_schedule_thirty_eight_hours"
+      ]
+    },
+    {
+      "id": "work_schedule",
+      "variant": "trainee_thirty_two_hours",
+      "clause": "Art. 86(4)",
+      "text": 1,
+      "page": 124,
+      "quote": "l’orario di lavoro è di 32 ore settimanali",
+      "requirement_ids": [
+        "work_schedule_trainee_thirty_two_hours"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "full_pay",
+      "clause": "Art. 40(1)",
+      "text": 1,
+      "page": 69,
+      "quote": "al dirigente spetta la retribuzione",
+      "requirement_ids": [
+        "workplace_injury_full_pay"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "medical_veterinary_only",
+      "clause": "Art. 12",
+      "text": 0,
+      "page": 18,
+      "quote": "Il presente articolo si applica ai dirigenti medici e veterinari e agli ex medici",
+      "reason": "This bundle covers non-medical health managers; medical/veterinary transitional cohort is outside its scope."
+    },
+    {
+      "institute": "legal_defense",
+      "clause": "Art. 10",
+      "text": 0,
+      "page": 16,
+      "quote": "L’Azienda o Ente è tenuta a garantire la sicurezza del dirigente nel luogo di lavoro",
+      "reason": "Employer litigation defense and insurance, not ordinary payroll."
+    },
+    {
+      "institute": "company_funds",
+      "clause": "Art. 18(1-4)",
+      "text": 0,
+      "page": 24,
+      "quote": "Sono confermate le modalità di costituzione e di utilizzo del “Fondo per la",
+      "reason": "Aggregate employer fund financing is not a per-employee payroll amount; underlying payable allowances inventoried separately."
+    },
+    {
+      "institute": "mountain_allowance_future",
+      "clause": "Dichiarazione congiunta n. 2",
+      "text": 0,
+      "page": 32,
+      "quote": "rinviano la discussione della relativa disciplina e relative modalità applicative alla stagione contrattuale 2025-2027.",
+      "reason": "No contractual entitlement specified for 2026–2027; deferred to next bargaining round."
+    },
+    {
+      "institute": "union_information",
+      "clause": "Artt. 4–10",
+      "text": 1,
+      "page": 11,
+      "quote": "La contrattazione integrativa è finalizzata alla stipulazione di contratti",
+      "reason": "Union bargaining/information processes, not individual payroll computations; resulting pay rules inventoried in operative articles."
+    },
+    {
+      "institute": "one_off_2021",
+      "clause": "Art. 68",
+      "text": 1,
+      "page": 102,
+      "quote": "Al personale in servizio e retribuito alla data del 31 dicembre 2021",
+      "reason": "Historic one-off payable only to the 2021 cohort, not a recurring 2026–2027 obligation."
+    },
+    {
+      "institute": "emergency_allowance_medical_only",
+      "clause": "Art. 79",
+      "text": 1,
+      "page": 114,
+      "quote": "ai dirigenti medici operanti nei servizi di pronto soccorso",
+      "reason": "Art. 79 specifically limits this allowance to medical directors, out of scope for the non-medical bundle."
+    },
+    {
+      "institute": "guard_service_annex",
+      "clause": "Allegato 1",
+      "text": 1,
+      "page": 142,
+      "quote": "il servizio di guardia in generale va organizzato per unità operativa:",
+      "reason": "Roster guidance, guard-pay obligation is separately inventoried."
+    },
+    {
+      "institute": "regional_allocation_table",
+      "clause": "Tabella A",
+      "text": 1,
+      "page": 143,
+      "quote": "Coefficienti percentuali per il riparto tra le regioni",
+      "reason": "Regional distribution of collective funding, not individual payroll entitlement."
+    },
+    {
+      "institute": "language_declaration",
+      "clause": "Dichiarazione congiunta n. 4",
+      "text": 1,
+      "page": 144,
+      "quote": "le parti auspicano l’adozione da parte delle Aziende",
+      "reason": "Aspirational inclusive-language measure, not a payroll entitlement."
+    },
+    {
+      "institute": "old_union_provisions",
+      "clause": "Artt. 3–10",
+      "text": 2,
+      "page": 12,
+      "quote": "Il sistema delle relazioni sindacali è lo strumento per costruire relazioni stabili",
+      "reason": "Union bargaining/information procedures; subsequently replaced by 2024 CCNL, not individual payroll."
+    },
+    {
+      "institute": "old_probation",
+      "clause": "Artt. 11–16",
+      "text": 2,
+      "page": 21,
+      "quote": "Il rapporto di lavoro a tempo indeterminato o determinato è costituito e regolato da",
+      "reason": "Earlier hiring and probation provisions replaced by 2024 and 2026 agreements; operative payroll effects inventoried under those editions."
+    },
+    {
+      "institute": "not_payroll",
+      "clause": "Art. 121",
+      "text": 2,
+      "page": 151,
+      "quote": "forniscono adeguate informazioni",
+      "reason": "information about pension fund; no contribution rate or payroll payment"
+    },
+    {
+      "institute": "not_payroll",
+      "clause": "Art. 122",
+      "text": 2,
+      "page": 151,
+      "quote": "cessano di avere efficacia i seguenti articoli:",
+      "reason": "historical provisions expressly disapplied"
+    },
+    {
+      "institute": "not_payroll",
+      "clause": "Dichiarazioni congiunte n. 1–4",
+      "text": 2,
+      "page": 152,
+      "quote": "non comporta l’assoggettamento ad un ulteriore periodo di prova.",
+      "reason": "interpretation/procedure, not an additional wage entitlement; declaration 2 conditions existing leave cashout"
+    },
+    {
+      "institute": "not_payroll",
+      "clause": "Dichiarazioni congiunte n. 5–8",
+      "text": 2,
+      "page": 153,
+      "quote": "le parti auspicano che si",
+      "reason": "aspirations for future rules; no vested 2026–2027 amount"
+    },
+    {
+      "institute": "not_payroll",
+      "clause": "Dichiarazioni congiunte n. 9–12",
+      "text": 2,
+      "page": 154,
+      "quote": "il prossimo rinnovo contrattuale debba affrontare la questione del",
+      "reason": "future hoped-for allowances; not owed under signed text"
+    },
+    {
+      "institute": "not_payroll",
+      "clause": "Dichiarazione congiunta n. 13",
+      "text": 2,
+      "page": 154,
+      "quote": "Le parti ritengono opportuno effettuare un approfondimento",
+      "reason": "proposed future study, no present severance computation rule"
+    },
+    {
+      "institute": "not_payroll",
+      "clause": "pp. 31-37",
+      "text": 2,
+      "page": 31,
+      "quote": "La definizione della tipologia degli incarichi",
+      "reason": "job types and appointment procedures, not separate payroll rate"
+    },
+    {
+      "institute": "not_payroll",
+      "clause": "pp. 39-44",
+      "text": 2,
+      "page": 39,
+      "quote": "La sostituzione è affidata con provvedimento",
+      "reason": "procedure, disapplication, scheduling and leave calculations already inventoried"
+    },
+    {
+      "institute": "not_payroll",
+      "clause": "pp. 52-53",
+      "text": 2,
+      "page": 52,
+      "quote": "Le ferie sono sospese da malattie",
+      "reason": "leave planning/donation and historical disapplications"
+    },
+    {
+      "institute": "not_payroll",
+      "clause": "pp. 66-70",
+      "text": 2,
+      "page": 66,
+      "quote": "Formazione",
+      "reason": "training administration and voluntary mobility, not fixed payroll rate"
+    },
+    {
+      "institute": "not_payroll",
+      "clause": "pp. 71-73",
+      "text": 2,
+      "page": 71,
+      "quote": "la mobilità non comporta novazione del rapporto di lavoro;",
+      "reason": "mobility and appraisal procedures, not additional direct wages"
+    },
+    {
+      "institute": "not_payroll",
+      "clause": "pp. 78-84",
+      "text": 2,
+      "page": 78,
+      "quote": "Coperture assicurative per utilizzo di mezzo di trasporto proprio o aziendale",
+      "reason": "insurance and conduct provisions not monthly salary computations"
+    },
+    {
+      "institute": "not_payroll",
+      "clause": "pp. 116-122",
+      "text": 2,
+      "page": 116,
+      "quote": "Fondo per la retribuzione degli incarichi",
+      "reason": "aggregate employer-level fund financing, not individual calculation"
+    },
+    {
+      "institute": "not_payroll",
+      "clause": "pp. 128-130",
+      "text": 2,
+      "page": 128,
+      "quote": "Cause di cessazione del rapporto di lavoro",
+      "reason": "dismissal/committee procedures and disapplications; notice recorded separately"
+    },
+    {
+      "institute": "not_payroll",
+      "clause": "pp. 131-132",
+      "text": 2,
+      "page": 131,
+      "quote": "Assunzioni a tempo determinato",
+      "reason": "fixed-term staffing and recruitment, not salary computations"
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "All 331 pages of the three signed CCNLs are read; the earlier CCNLs of 1996-2010 they keep in force are not yet read."
+}

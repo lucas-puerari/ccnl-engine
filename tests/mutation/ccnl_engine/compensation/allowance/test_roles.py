@@ -56,6 +56,7 @@ def _allowances(hired: date, roles: frozenset[str]) -> dict[str, Decimal]:
     }
 
 
+@pytest.mark.census("dirigenza-sanitaria-medico-veterinaria-aran")
 @pytest.mark.parametrize(
     ("hired", "roles", "expected"),
     [

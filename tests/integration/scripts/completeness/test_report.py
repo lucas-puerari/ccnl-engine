@@ -351,11 +351,11 @@ _COMPLETE_CCNLS = [
 
 
 def test_the_complete_ccnls() -> None:
-    """105 CCNLs have a survey; every census is still open: none is complete."""
+    """110 CCNLs have a survey; every census is still open: none is complete."""
     built = report.build_report()
 
     assert not built.complete
-    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 31
+    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 26
     assert [row.ccnl_id for row in built.rows if "survey missing" not in row.gaps] == [
         "acconciatura-estetica-confartigianato",
         "afam-aran",
@@ -392,6 +392,9 @@ def test_the_complete_ccnls() -> None:
         "cooperative-sociali",
         "dirigenza-funzioni-centrali-aran",
         "dirigenza-funzioni-locali-aran",
+        "dirigenza-istruzione-ricerca-aran",
+        "dirigenza-sanitaria-area-sanita-aran",
+        "dirigenza-sanitaria-medico-veterinaria-aran",
         "distribuzione-cooperativa-ancc",
         "dmo-federdistribuzione",
         "edilizia-ance",
@@ -401,6 +404,8 @@ def test_the_complete_ccnls() -> None:
         "elettrico-elettricita-futura",
         "energia-petrolio-confindustria",
         "enti-ricerca-aran",
+        "esercizi-cinematografici-anec",
+        "farmacie-municipalizzate-assofarm",
         "farmacie-private-h121",
         "federcasa",
         "funivie-anef",

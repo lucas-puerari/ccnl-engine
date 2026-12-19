@@ -1,5 +1,1525 @@
 {
   "schema_version": 1,
   "ccnl_id": "dirigenza-sanitaria-area-sanita-aran",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "additional_services_hourly",
+      "institute": "additional_services",
+      "variant": "hourly",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 21(3)"
+      },
+      "discriminant": "hourly",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:additional_services",
+      "calculation": "additional_services",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "additional_services_night_guard",
+      "institute": "additional_services",
+      "variant": "night_guard",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 21(6)(d)"
+      },
+      "discriminant": "night_guard",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:additional_services",
+      "calculation": "additional_services",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "annual_leave_first_three_years",
+      "institute": "annual_leave",
+      "variant": "first_three_years",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 9(4)"
+      },
+      "discriminant": "first_three_years",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.leave_rules.entitlement_tiers[0]",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "26 days for a five-day rota are encoded; the quoted 30-day six-day rota is missing. Add the six-day tier and a collected CCNL-specific test for both rotas."
+    },
+    {
+      "id": "annual_leave_five_days",
+      "institute": "annual_leave",
+      "variant": "five_days",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 9(2)"
+      },
+      "discriminant": "five_days",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.leave_rules.default_annual_days; work_rules.leave_rules.entitlement_tiers[1]",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has the quoted value but no collected CCNL-specific test exercises this exact clause; add one covering its value and eligibility in 2026–2027."
+    },
+    {
+      "id": "annual_leave_fixed_term",
+      "institute": "annual_leave",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 85(1)(a)"
+      },
+      "discriminant": "fixed_term",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "annual_leave_part_time_vertical",
+      "institute": "annual_leave",
+      "variant": "part_time_vertical",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 87(9)"
+      },
+      "discriminant": "part_time_vertical",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "annual_leave_six_days",
+      "institute": "annual_leave",
+      "variant": "six_days",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 9(3)"
+      },
+      "discriminant": "six_days",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "annual_leave_termination_cashout",
+      "institute": "annual_leave",
+      "variant": "termination_cashout",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 9(12)"
+      },
+      "discriminant": "termination_cashout",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "base_salary_ordinary",
+      "institute": "base_salary",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 11(3)"
+      },
+      "discriminant": "ordinary",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaSanitariaAreaSanitaAran::test_dirigenza_sanitaria_area_sanita_aran_salary_tranche2"
+      ],
+      "remediation": "Recheck bundle value and collected scenario after contract revision."
+    },
+    {
+      "id": "base_salary_trainee_prorated",
+      "institute": "base_salary",
+      "variant": "trainee_prorated",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 86(7)"
+      },
+      "discriminant": "trainee_prorated",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "bilingualism_allowance_special_region",
+      "institute": "bilingualism_allowance",
+      "variant": "special_region",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 82(1)"
+      },
+      "discriminant": "special_region",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:bilingualism_allowance",
+      "calculation": "bilingualism_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "biological_rest_radiology",
+      "institute": "biological_rest",
+      "variant": "radiology",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 78(5)"
+      },
+      "discriminant": "radiology",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:biological_rest",
+      "calculation": "biological_rest",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "complex_director_allowance_all",
+      "institute": "complex_director_allowance",
+      "variant": "all",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 16(1)"
+      },
+      "discriminant": "all",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:complex_director_allowance",
+      "calculation": "complex_director_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaSanitariaAreaSanitaAran::test_dirigenza_sanitaria_area_sanita_aran_specificita_allowance"
+      ],
+      "remediation": "Recheck bundle value and collected scenario after contract revision."
+    },
+    {
+      "id": "consultation_proceeds_diagnostic_fifty_percent_cap",
+      "institute": "consultation_proceeds",
+      "variant": "diagnostic_fifty_percent_cap",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2016-2018",
+        "section": "Art. 117(8)(d)"
+      },
+      "discriminant": "diagnostic_fifty_percent_cap",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:consultation_proceeds",
+      "calculation": "consultation_proceeds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "consultation_proceeds_third_party_ninety_five_percent",
+      "institute": "consultation_proceeds",
+      "variant": "third_party_ninety_five_percent",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 91(3)"
+      },
+      "discriminant": "third_party_ninety_five_percent",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:consultation_proceeds",
+      "calculation": "consultation_proceeds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "daily_divisor_all",
+      "institute": "daily_divisor",
+      "variant": "all",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 59(3)"
+      },
+      "discriminant": "all",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.absence_rules.daily_divisor_method; work_rules.absence_rules.daily_hours",
+      "calculation": "daily_divisor",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle uses 7.6 hours × hourly rate (156 divisor), not the quoted monthly remuneration / 26. Correct the daily divisor and collect a CCNL-specific /26 test."
+    },
+    {
+      "id": "disciplinary_deduction_suspension",
+      "institute": "disciplinary_deduction",
+      "variant": "suspension",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 48(1)(c)"
+      },
+      "discriminant": "suspension",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "disciplinary_fine_two_hundred_to_five_hundred",
+      "institute": "disciplinary_fine",
+      "variant": "two_hundred_to_five_hundred",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 49(4)"
+      },
+      "discriminant": "two_hundred_to_five_hundred",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:disciplinary_fine",
+      "calculation": "disciplinary_fine",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "exclusivity_allowance_complex_structure",
+      "institute": "exclusivity_allowance",
+      "variant": "complex_structure",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 64(3), table"
+      },
+      "discriminant": "complex_structure",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:exclusivity_allowance",
+      "calculation": "exclusivity_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "exclusivity_allowance_five_to_fifteen_years",
+      "institute": "exclusivity_allowance",
+      "variant": "five_to_fifteen_years",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 64(3), table"
+      },
+      "discriminant": "five_to_fifteen_years",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:exclusivity_allowance",
+      "calculation": "exclusivity_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "exclusivity_allowance_negative_evaluation",
+      "institute": "exclusivity_allowance",
+      "variant": "negative_evaluation",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2016-2018",
+        "section": "Art. 62(2)"
+      },
+      "discriminant": "negative_evaluation",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:exclusivity_allowance",
+      "calculation": "exclusivity_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "exclusivity_allowance_nonexclusive_zero",
+      "institute": "exclusivity_allowance",
+      "variant": "nonexclusive_zero",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 20(1)(e)"
+      },
+      "discriminant": "nonexclusive_zero",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:exclusivity_allowance",
+      "calculation": "exclusivity_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "exclusivity_allowance_over_fifteen_years",
+      "institute": "exclusivity_allowance",
+      "variant": "over_fifteen_years",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 64(3), table"
+      },
+      "discriminant": "over_fifteen_years",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:exclusivity_allowance",
+      "calculation": "exclusivity_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "exclusivity_allowance_part_time_full",
+      "institute": "exclusivity_allowance",
+      "variant": "part_time_full",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 87(10)"
+      },
+      "discriminant": "part_time_full",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:exclusivity_allowance",
+      "calculation": "exclusivity_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "exclusivity_allowance_under_five_years",
+      "institute": "exclusivity_allowance",
+      "variant": "under_five_years",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 64(3), table"
+      },
+      "discriminant": "under_five_years",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:exclusivity_allowance",
+      "calculation": "exclusivity_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "guard_allowance_emergency_room",
+      "institute": "guard_allowance",
+      "variant": "emergency_room",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 29(5)"
+      },
+      "discriminant": "emergency_room",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:guard_allowance",
+      "calculation": "guard_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "guard_allowance_night_or_holiday",
+      "institute": "guard_allowance",
+      "variant": "night_or_holiday",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 29(5)"
+      },
+      "discriminant": "night_or_holiday",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:guard_allowance",
+      "calculation": "guard_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "health_specificity_nonmedical",
+      "institute": "health_specificity",
+      "variant": "nonmedical",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 15(3)"
+      },
+      "discriminant": "nonmedical",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:health_specificity",
+      "calculation": "health_specificity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaSanitariaAreaSanitaAran::test_dirigenza_sanitaria_area_sanita_aran_specificita_allowance"
+      ],
+      "remediation": "Recheck bundle value and collected scenario after contract revision."
+    },
+    {
+      "id": "hourly_divisor_all",
+      "institute": "hourly_divisor",
+      "variant": "all",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 59(4)"
+      },
+      "discriminant": "all",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:hourly_divisor",
+      "calculation": "hourly_divisor",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaSanitariaAreaSanitaAran::test_dirigenza_sanitaria_area_sanita_aran_hourly_divisor"
+      ],
+      "remediation": "Recheck bundle value and collected scenario after contract revision."
+    },
+    {
+      "id": "judicial_police_allowance_inspector",
+      "institute": "judicial_police_allowance",
+      "variant": "inspector",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 19(1-2)"
+      },
+      "discriminant": "inspector",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:judicial_police_allowance",
+      "calculation": "judicial_police_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "medical_visits_hourly",
+      "institute": "medical_visits",
+      "variant": "hourly",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 37(1-3)"
+      },
+      "discriminant": "hourly",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:medical_visits",
+      "calculation": "medical_visits",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "missing_hours_salary_deduction",
+      "institute": "missing_hours",
+      "variant": "salary_deduction",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 27(15)"
+      },
+      "discriminant": "salary_deduction",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:missing_hours",
+      "calculation": "missing_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "night_work_hourly",
+      "institute": "night_work",
+      "variant": "hourly",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 77(1)"
+      },
+      "discriminant": "hourly",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.time_supplements.supplement_bands[0].rate.periods[0]",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has the quoted value but no collected CCNL-specific test exercises this exact clause; add one covering its value and eligibility in 2026–2027."
+    },
+    {
+      "id": "on_call_hourly",
+      "institute": "on_call",
+      "variant": "hourly",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 30(7)"
+      },
+      "discriminant": "hourly",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "overtime_agile_work_zero",
+      "institute": "overtime",
+      "variant": "agile_work_zero",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 95(3)"
+      },
+      "discriminant": "agile_work_zero",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "overtime_day",
+      "institute": "overtime",
+      "variant": "day",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 8(3)"
+      },
+      "discriminant": "day",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:overtime",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/overtime/test_hourly_bands.py::test_dirigenza_hourly_band_is_paid[day4-weekday-30.72]"
+      ],
+      "remediation": "Recheck bundle value and collected scenario after contract revision."
+    },
+    {
+      "id": "overtime_night_holiday",
+      "institute": "overtime",
+      "variant": "night_holiday",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 8(3)"
+      },
+      "discriminant": "night_holiday",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:overtime",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/overtime/test_hourly_bands.py::test_dirigenza_hourly_band_is_paid[day7-night_holiday-40.07]"
+      ],
+      "remediation": "Recheck bundle value and collected scenario after contract revision."
+    },
+    {
+      "id": "overtime_night_or_holiday",
+      "institute": "overtime",
+      "variant": "night_or_holiday",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 8(3)"
+      },
+      "discriminant": "night_or_holiday",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:overtime",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/overtime/test_hourly_bands.py::test_dirigenza_hourly_band_is_paid[day5-night-34.73]",
+        "tests/mutation/ccnl_engine/working_time/overtime/test_hourly_bands.py::test_dirigenza_hourly_band_is_paid[day6-holiday-34.73]"
+      ],
+      "remediation": "Recheck bundle value and collected scenario after contract revision."
+    },
+    {
+      "id": "paid_leave_bereavement",
+      "institute": "paid_leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 33(1)(b)"
+      },
+      "discriminant": "bereavement",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "paid_leave_disability_caregiver",
+      "institute": "paid_leave",
+      "variant": "disability_caregiver",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 35(1)"
+      },
+      "discriminant": "disability_caregiver",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "paid_leave_personal_hours",
+      "institute": "paid_leave",
+      "variant": "personal_hours",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 34(1)"
+      },
+      "discriminant": "personal_hours",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "paid_leave_wedding",
+      "institute": "paid_leave",
+      "variant": "wedding",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 33(2)"
+      },
+      "discriminant": "wedding",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "paid_union_assembly_all",
+      "institute": "paid_union_assembly",
+      "variant": "all",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 12(1)"
+      },
+      "discriminant": "all",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:paid_union_assembly",
+      "calculation": "paid_union_assembly",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "parental_leave_child_illness",
+      "institute": "parental_leave",
+      "variant": "child_illness",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 41(4)"
+      },
+      "discriminant": "child_illness",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "parental_leave_first_thirty_days",
+      "institute": "parental_leave",
+      "variant": "first_thirty_days",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 41(3)"
+      },
+      "discriminant": "first_thirty_days",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "position_guarantee_fifteen_to_nineteen",
+      "institute": "position_guarantee",
+      "variant": "fifteen_to_nineteen",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 17(2)"
+      },
+      "discriminant": "fifteen_to_nineteen",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_guarantee",
+      "calculation": "position_guarantee",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "position_guarantee_five_to_fourteen",
+      "institute": "position_guarantee",
+      "variant": "five_to_fourteen",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 17(2)"
+      },
+      "discriminant": "five_to_fourteen",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_guarantee",
+      "calculation": "position_guarantee",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "position_guarantee_twenty_plus",
+      "institute": "position_guarantee",
+      "variant": "twenty_plus",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 17(2)"
+      },
+      "discriminant": "twenty_plus",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_guarantee",
+      "calculation": "position_guarantee",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "position_pay_department_director",
+      "institute": "position_pay",
+      "variant": "department_director",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 14(10)"
+      },
+      "discriminant": "department_director",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "position_pay_fixed_complex_health",
+      "institute": "position_pay",
+      "variant": "fixed_complex_health",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 14(3), table"
+      },
+      "discriminant": "fixed_complex_health",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "position_pay_fixed_high_specialisation",
+      "institute": "position_pay",
+      "variant": "fixed_high_specialisation",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 14(3), table"
+      },
+      "discriminant": "fixed_high_specialisation",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "position_pay_fixed_initial",
+      "institute": "position_pay",
+      "variant": "fixed_initial",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 14(3), table"
+      },
+      "discriminant": "fixed_initial",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "position_pay_fixed_professional",
+      "institute": "position_pay",
+      "variant": "fixed_professional",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 14(3), table"
+      },
+      "discriminant": "fixed_professional",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "position_pay_fixed_simple_department",
+      "institute": "position_pay",
+      "variant": "fixed_simple_department",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 14(3), table"
+      },
+      "discriminant": "fixed_simple_department",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "position_pay_fixed_simple_internal",
+      "institute": "position_pay",
+      "variant": "fixed_simple_internal",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 14(3), table"
+      },
+      "discriminant": "fixed_simple_internal",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "position_pay_maximum_role",
+      "institute": "position_pay",
+      "variant": "maximum_role",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 14(4), tables"
+      },
+      "discriminant": "maximum_role",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "position_pay_negative_evaluation",
+      "institute": "position_pay",
+      "variant": "negative_evaluation",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2016-2018",
+        "section": "Art. 62(5)"
+      },
+      "discriminant": "negative_evaluation",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "position_pay_nonexclusive",
+      "institute": "position_pay",
+      "variant": "nonexclusive",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 14(9)"
+      },
+      "discriminant": "nonexclusive",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "position_pay_signed_appointment",
+      "institute": "position_pay",
+      "variant": "signed_appointment",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 23(12)"
+      },
+      "discriminant": "signed_appointment",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "precautionary_suspension_criminal_half_base",
+      "institute": "precautionary_suspension",
+      "variant": "criminal_half_base",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 51(7)"
+      },
+      "discriminant": "criminal_half_base",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:precautionary_suspension",
+      "calculation": "precautionary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "precautionary_suspension_disciplinary_full_pay",
+      "institute": "precautionary_suspension",
+      "variant": "disciplinary_full_pay",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2016-2018",
+        "section": "Art. 73(1)"
+      },
+      "discriminant": "disciplinary_full_pay",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:precautionary_suspension",
+      "calculation": "precautionary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "radiology_risk_permanently_exposed",
+      "institute": "radiology_risk",
+      "variant": "permanently_exposed",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 78(2)"
+      },
+      "discriminant": "permanently_exposed",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:radiology_risk",
+      "calculation": "radiology_risk",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "radiology_risk_physicists",
+      "institute": "radiology_risk",
+      "variant": "physicists",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 78(1)"
+      },
+      "discriminant": "physicists",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:radiology_risk",
+      "calculation": "radiology_risk",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "rehabilitation_leave_paid_two_hours",
+      "institute": "rehabilitation_leave",
+      "variant": "paid_two_hours",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 42(1)(b)"
+      },
+      "discriminant": "paid_two_hours",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:rehabilitation_leave",
+      "calculation": "rehabilitation_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "reinstatement_compensation_age_increment",
+      "institute": "reinstatement_compensation",
+      "variant": "age_increment",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2016-2018",
+        "section": "Art. 77(2)"
+      },
+      "discriminant": "age_increment",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:reinstatement_compensation",
+      "calculation": "reinstatement_compensation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "reinstatement_compensation_unlawful_dismissal",
+      "institute": "reinstatement_compensation",
+      "variant": "unlawful_dismissal",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 54(1)"
+      },
+      "discriminant": "unlawful_dismissal",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:reinstatement_compensation",
+      "calculation": "reinstatement_compensation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "result_pay_nonexclusive_zero",
+      "institute": "result_pay",
+      "variant": "nonexclusive_zero",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 20(1)(c)"
+      },
+      "discriminant": "nonexclusive_zero",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:result_pay",
+      "calculation": "result_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "result_pay_performance",
+      "institute": "result_pay",
+      "variant": "performance",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 70(4)"
+      },
+      "discriminant": "performance",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:result_pay",
+      "calculation": "result_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "result_pay_top_performer",
+      "institute": "result_pay",
+      "variant": "top_performer",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 70(7)"
+      },
+      "discriminant": "top_performer",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:result_pay",
+      "calculation": "result_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "sickness_extra_unpaid",
+      "institute": "sickness",
+      "variant": "extra_unpaid",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 38(10)(d)"
+      },
+      "discriminant": "extra_unpaid",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.sickness_rules.tiers[2]; work_rules.sickness_rules.max_duration_days",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The 50% final tier has no end date and max_duration_days=540 is a comporto limit, not a zero-pay rule for the extra period. Encode the unpaid period and collect a CCNL-specific post-comporto test."
+    },
+    {
+      "id": "sickness_first_nine_months",
+      "institute": "sickness",
+      "variant": "first_nine_months",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 38(10)(a)"
+      },
+      "discriminant": "first_nine_months",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.sickness_rules.tiers[0]",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the first-ten-day accessory-pay exception as well as the nine-month 100% tier in a collected CCNL-specific test."
+    },
+    {
+      "id": "sickness_fixed_term",
+      "institute": "sickness",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 85(1)(b)"
+      },
+      "discriminant": "fixed_term",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "sickness_lifesaving_treatment",
+      "institute": "sickness",
+      "variant": "lifesaving_treatment",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 39(1)"
+      },
+      "discriminant": "lifesaving_treatment",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "sickness_next_six_months",
+      "institute": "sickness",
+      "variant": "next_six_months",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 38(10)(c)"
+      },
+      "discriminant": "next_six_months",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.sickness_rules.tiers[2]",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bound the 50% tier to months 13–18 and collect a CCNL-specific six-month test."
+    },
+    {
+      "id": "sickness_next_three_months",
+      "institute": "sickness",
+      "variant": "next_three_months",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 38(10)(b)"
+      },
+      "discriminant": "next_three_months",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.sickness_rules.tiers[1]",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has the quoted value but no collected CCNL-specific test exercises this exact clause; add one covering its value and eligibility in 2026–2027."
+    },
+    {
+      "id": "substitution_allowance_complex_structure",
+      "institute": "substitution_allowance",
+      "variant": "complex_structure",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2016-2018",
+        "section": "Art. 22(7)"
+      },
+      "discriminant": "complex_structure",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:substitution_allowance",
+      "calculation": "substitution_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "substitution_allowance_district_simple",
+      "institute": "substitution_allowance",
+      "variant": "district_simple",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2016-2018",
+        "section": "Art. 22(7)"
+      },
+      "discriminant": "district_simple",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:substitution_allowance",
+      "calculation": "substitution_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "substitution_allowance_fifty_percent",
+      "institute": "substitution_allowance",
+      "variant": "fifty_percent",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 25(5)"
+      },
+      "discriminant": "fifty_percent",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:substitution_allowance",
+      "calculation": "substitution_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "sunday_holiday_festive_hour",
+      "institute": "sunday_holiday",
+      "variant": "festive_hour",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 77(2)"
+      },
+      "discriminant": "festive_hour",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.time_supplements.supplement_bands[1].rate.periods[0]",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The bundle pays the €2.55 national festive-hour base; test the CCNL-specific holiday event and confirm any employer increment separately."
+    },
+    {
+      "id": "supplementary_work_part_time_fifteen_percent",
+      "institute": "supplementary_work",
+      "variant": "part_time_fifteen_percent",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 87(5)"
+      },
+      "discriminant": "part_time_fifteen_percent",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:supplementary_work",
+      "calculation": "supplementary_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "supplementary_work_part_time_twenty_five_percent",
+      "institute": "supplementary_work",
+      "variant": "part_time_twenty_five_percent",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 87(6)"
+      },
+      "discriminant": "part_time_twenty_five_percent",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:supplementary_work",
+      "calculation": "supplementary_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "teaching_allowance_inside_hours",
+      "institute": "teaching_allowance",
+      "variant": "inside_hours",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 45(9)"
+      },
+      "discriminant": "inside_hours",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:teaching_allowance",
+      "calculation": "teaching_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "teaching_allowance_outside_hours",
+      "institute": "teaching_allowance",
+      "variant": "outside_hours",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 45(9)"
+      },
+      "discriminant": "outside_hours",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:teaching_allowance",
+      "calculation": "teaching_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "termination_notice_death_or_disability",
+      "institute": "termination_notice",
+      "variant": "death_or_disability",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 20(8)"
+      },
+      "discriminant": "death_or_disability",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "termination_notice_employer",
+      "institute": "termination_notice",
+      "variant": "employer",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 20(1)"
+      },
+      "discriminant": "employer",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:termination_notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_dirigenti_grow_by_fifteen_days_a_year[1-8-0-8-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_dirigenti_grow_by_fifteen_days_a_year[30-8-15-8.5-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_dirigenti_grow_by_fifteen_days_a_year[114-12-0-12-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Recheck bundle value and collected scenario after contract revision."
+    },
+    {
+      "id": "termination_notice_fixed_term",
+      "institute": "termination_notice",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 85(4)"
+      },
+      "discriminant": "fixed_term",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "termination_notice_pay_basis",
+      "institute": "termination_notice",
+      "variant": "pay_basis",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 20(9)"
+      },
+      "discriminant": "pay_basis",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "termination_notice_resignation",
+      "institute": "termination_notice",
+      "variant": "resignation",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 20(2)"
+      },
+      "discriminant": "resignation",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.notice.bands[9]",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has the quoted value but no collected CCNL-specific test exercises this exact clause; add one covering its value and eligibility in 2026–2027."
+    },
+    {
+      "id": "termination_tfr_reinstated_pensioner",
+      "institute": "termination_tfr",
+      "variant": "reinstated_pensioner",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 18(5)"
+      },
+      "discriminant": "reinstated_pensioner",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "thirteenth_month_days_365",
+      "institute": "thirteenth_month",
+      "variant": "days_365",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 67(3-4)"
+      },
+      "discriminant": "days_365",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has the quoted value but no collected CCNL-specific test exercises this exact clause; add one covering its value and eligibility in 2026–2027."
+    },
+    {
+      "id": "thirteenth_month_unpaid_absence",
+      "institute": "thirteenth_month",
+      "variant": "unpaid_absence",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 67(5-6)"
+      },
+      "discriminant": "unpaid_absence",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The 365-day service-accrual rule is encoded, but unpaid-absence exclusion is not proven. Collect a CCNL-specific unpaid-absence accrual test and correct any mismatch."
+    },
+    {
+      "id": "travel_reimbursement_advance",
+      "institute": "travel_reimbursement",
+      "variant": "advance",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2016-2018",
+        "section": "Art. 80(3)"
+      },
+      "discriminant": "advance",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:travel_reimbursement",
+      "calculation": "travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "travel_reimbursement_local",
+      "institute": "travel_reimbursement",
+      "variant": "local",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 58(2)"
+      },
+      "discriminant": "local",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:travel_reimbursement",
+      "calculation": "travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "union_dues_voluntary",
+      "institute": "union_dues",
+      "variant": "voluntary",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 13(1)"
+      },
+      "discriminant": "voluntary",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "violence_leave_ninety_days",
+      "institute": "violence_leave",
+      "variant": "ninety_days",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 36(1-3)"
+      },
+      "discriminant": "ninety_days",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:violence_leave",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "wage_advance_vacancy_ipca",
+      "institute": "wage_advance",
+      "variant": "vacancy_ipca",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 2(6)"
+      },
+      "discriminant": "vacancy_ipca",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:wage_advance",
+      "calculation": "wage_advance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "welfare_integrative_company",
+      "institute": "welfare_integrative",
+      "variant": "company",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 57(1)"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:welfare_integrative",
+      "calculation": "welfare_integrative",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "work_schedule_thirty_eight_hours",
+      "institute": "work_schedule",
+      "variant": "thirty_eight_hours",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 27(2)"
+      },
+      "discriminant": "thirty_eight_hours",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.absence_rules.daily_hours",
+      "calculation": "work_schedule",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "7.6 daily hours implies 38 only for a five-day week; the bundle has no explicit 38-hour full-time weekly rule. Encode/verify weekly hours and collect a CCNL-specific test."
+    },
+    {
+      "id": "work_schedule_trainee_thirty_two_hours",
+      "institute": "work_schedule",
+      "variant": "trainee_thirty_two_hours",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 86(4)"
+      },
+      "discriminant": "trainee_thirty_two_hours",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:work_schedule",
+      "calculation": "work_schedule",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    },
+    {
+      "id": "workplace_injury_full_pay",
+      "institute": "workplace_injury",
+      "variant": "full_pay",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2019-2021",
+        "section": "Art. 40(1)"
+      },
+      "discriminant": "full_pay",
+      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+    }
+  ]
 }

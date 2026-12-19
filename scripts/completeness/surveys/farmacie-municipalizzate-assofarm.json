@@ -1,0 +1,486 @@
+{
+  "ccnl_id": "farmacie-municipalizzate-assofarm",
+  "texts": [
+    {
+      "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+      "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365",
+      "version": "CCNL 7 luglio 2022",
+      "signed_on": "2022-07-07"
+    },
+    {
+      "url": "https://www.assofarm.it/wp-content/uploads/2026/09/CCNL-Assofarm-2027-2029-firmato.pdf",
+      "sha256": "063a3548487866acce38f2771d8b29271b07a993c954294288b244854be1aae5",
+      "version": "Ipotesi 15 settembre 2026",
+      "signed_on": "2026-09-15"
+    },
+    {
+      "url": "https://www.assofarm.it/wp-content/uploads/2026/10/03299_54dfff78-a8e5-49c5-9e3d-880f4e4c5a1b-1.pdf",
+      "sha256": "f2d483ad43109956a4cc7e51bda2dfe5883da8e4cf43222464fb433e3f200c87",
+      "version": "Accordo definitivo 22 ottobre 2026",
+      "signed_on": "2026-10-22"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "six_day",
+      "clause": "Art. 14 c. 2",
+      "text": 0,
+      "page": 18,
+      "quote": "Il periodo di ferie è pari 26 giorni in caso di orario settimanale di lavoro distribuito su 6 giorni;",
+      "requirement_ids": [
+        "annual_leave_six_day"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "uneven_hours",
+      "clause": "Art. 14 c. 2",
+      "text": 0,
+      "page": 18,
+      "quote": "in caso di distribuzione disomogenea dell’orario di lavoro il periodo di ferie è pari a 173 ore riferite ad",
+      "requirement_ids": [
+        "annual_leave_uneven_hours"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "dated_levels",
+      "clause": "Art. 60; Allegato B",
+      "text": 2,
+      "page": 21,
+      "quote": "ALLEGATO B) - TABELLA INCREMENTI RETRIBUZIONE BASE MENSILE ($ E&O)",
+      "requirement_ids": [
+        "base_salary_dated_levels"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "daily_hourly_divisors",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 20,
+      "quote": "La quota oraria di retribuzione si ottiene dividendo la retribuzione mensile per 173.",
+      "requirement_ids": [
+        "base_salary_daily_hourly_divisors"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "legacy_superminimum",
+      "clause": "Art. 3 c. 3",
+      "text": 0,
+      "page": 8,
+      "quote": "Il superminimo contrattuale eventualmente spettante ai dipendenti già in forza al 31 dicembre 2012",
+      "requirement_ids": [
+        "base_salary_legacy_superminimum"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "company",
+      "clause": "Art. 56 c. 8",
+      "text": 0,
+      "page": 40,
+      "quote": "Il premio di produttività viene erogato in relazione al raggiungimento degli obiettivi concordati ed",
+      "requirement_ids": [
+        "bonus_pdr_company"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "all",
+      "clause": "Art. 20 cc. 1-2",
+      "text": 0,
+      "page": 20,
+      "quote": "L’azienda corrisponderà per ogni anno solare nei mesi di giugno e dicembre una quattordicesima",
+      "requirement_ids": [
+        "fourteenth_month_all"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "fondo_est",
+      "clause": "Art. 55",
+      "text": 0,
+      "page": 39,
+      "quote": "Con decorrenza 1° gennaio 2014, il contributo a carico dell'azienda per il personale assunto a tempo",
+      "requirement_ids": [
+        "health_fund_fondo_est"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "full_global",
+      "clause": "Art. 33 c. 2",
+      "text": 2,
+      "page": 16,
+      "quote": "In caso di assenza per maternità la lavoratrice avrà diritto ad una integrazione retributiva rispetto a",
+      "requirement_ids": [
+        "maternity_full_global"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "pharmacy_open_closed",
+      "clause": "Art. 21 c. 3",
+      "text": 0,
+      "page": 20,
+      "quote": "servizio a porte/battenti aperti ininterrottamente durante le ore notturne: viene compensato con la",
+      "requirement_ids": [
+        "night_work_pharmacy_open_closed"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "festive_2026",
+      "clause": "Art. 22 c. 2",
+      "text": 2,
+      "page": 15,
+      "quote": "maggiorata del 20% se prestato nei giorni feriali e del 40% se prestato nei giorni festivi.",
+      "requirement_ids": [
+        "overtime_festive_2026"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "universal_2027",
+      "clause": "Art. 12 bis c. 3",
+      "text": 2,
+      "page": 11,
+      "quote": "A decorrere dal 1° gennaio 2027 tutti i lavoratori hanno diritto annualmente ad ulteriori 32 ore di",
+      "requirement_ids": [
+        "paid_leave_universal_2027"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "civil_union",
+      "clause": "Art. 16 c. 9",
+      "text": 2,
+      "page": 12,
+      "quote": "Durante il periodo di congedo straordinario per matrimonio o unione civile, il lavoratore sarà",
+      "requirement_ids": [
+        "paid_leave_civil_union"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "four_months_or_disabled_child",
+      "clause": "Art. 33 c. 5",
+      "text": 2,
+      "page": 16,
+      "quote": "L'assenza dal lavoro per congedo parentale sarà integrata con una maggiorazione aggiuntiva del",
+      "requirement_ids": [
+        "parental_leave_four_months_or_disabled_child"
+      ]
+    },
+    {
+      "id": "pension_contribution",
+      "variant": "previambiente",
+      "clause": "Art. 54 c. 1",
+      "text": 0,
+      "page": 39,
+      "quote": "- a carico dell’azienda 1,5%;",
+      "requirement_ids": [
+        "pension_contribution_previambiente"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "level_scatti",
+      "clause": "Art. 23; Allegato E",
+      "text": 0,
+      "page": 21,
+      "quote": "Il lavoratore a tempo indeterminato ha diritto a 15 scatti biennali di anzianità",
+      "requirement_ids": [
+        "seniority_level_scatti"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "ordinary_chain",
+      "clause": "Art. 32 cc. 1, 2, 7",
+      "text": 0,
+      "page": 25,
+      "quote": "100% della retribuzione globale per i primi 6 mesi;",
+      "requirement_ids": [
+        "sickness_ordinary_chain"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "oncology",
+      "clause": "Art. 32 c. 17",
+      "text": 0,
+      "page": 25,
+      "quote": "il trattamento di malattia sarà integrato a carico dell’azienda al 100% per ì primi 365 giorni.",
+      "requirement_ids": [
+        "sickness_oncology"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "diurnal_96_hour_threshold",
+      "clause": "Art. 13 cc. 3, 3 bis",
+      "text": 2,
+      "page": 12,
+      "quote": "60% per le prestazioni successive alle prime 96 ore per ciascun anno civile",
+      "requirement_ids": [
+        "sunday_holiday_diurnal_96_hour_threshold"
+      ]
+    },
+    {
+      "id": "supplementary_work",
+      "variant": "part_time_35_percent",
+      "clause": "Art. 8 c. 12",
+      "text": 2,
+      "page": 8,
+      "quote": "La percentuale di maggiorazione da applicarsi al lavoro supplementare è pari al 35%, da calcolarsi",
+      "requirement_ids": [
+        "supplementary_work_part_time_35_percent"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "level_seniority",
+      "clause": "Art. 43 c. 1",
+      "text": 0,
+      "page": 31,
+      "quote": "In caso di cessazione del rapporto di lavoro a tempo indeterminato, ad eccezione dei casi in cui la",
+      "requirement_ids": [
+        "termination_notice_level_seniority"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "excluded_elements",
+      "clause": "Art. 44 c. 2",
+      "text": 0,
+      "page": 32,
+      "quote": "sono escluse dalla quota annua della retribuzione utile ai fini del calcolo del",
+      "requirement_ids": [
+        "termination_tfr_excluded_elements"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "all",
+      "clause": "Art. 20 cc. 1-2",
+      "text": 0,
+      "page": 20,
+      "quote": "una tredicesima mensilità; il loro importo sarà pari alla retribuzione del mese precedente a quello",
+      "requirement_ids": [
+        "thirteenth_month_all"
+      ]
+    },
+    {
+      "id": "time_bank",
+      "variant": "unspent_hours",
+      "clause": "Art. 15 c. 7",
+      "text": 0,
+      "page": 18,
+      "quote": "ore e non fruite saranno liquidate con maggiorazione del 20%.",
+      "requirement_ids": [
+        "time_bank_unspent_hours"
+      ]
+    },
+    {
+      "id": "training_pay",
+      "variant": "ecm_outside_hours",
+      "clause": "Art. 41 bis b",
+      "text": 2,
+      "page": 17,
+      "quote": "dipendente una somma corrispondente a 6 ore di retribuzione ordinaria.",
+      "requirement_ids": [
+        "training_pay_ecm_outside_hours"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "overnight",
+      "clause": "Art. 26 c. 3 lett. c",
+      "text": 0,
+      "page": 23,
+      "quote": "un'indennità giornaliera, per ogni pernottamento fuori sede, corrispondente ad un importo al 1,5%",
+      "requirement_ids": [
+        "travel_allowance_overnight"
+      ]
+    },
+    {
+      "id": "una_tantum",
+      "variant": "cohort_2027",
+      "clause": "Art. 60; Allegato D",
+      "text": 2,
+      "page": 17,
+      "quote": "un importo economico forfettario pari a euro 500,00 al 1° livello, riparametrato",
+      "requirement_ids": [
+        "una_tantum_cohort_2027"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "former_level_six",
+      "clause": "Art. 10",
+      "text": 2,
+      "page": 10,
+      "quote": "passa automaticamente al quinto livello con decorrenza dal 1° ottobre",
+      "requirement_ids": [
+        "worker_category_former_level_six"
+      ]
+    },
+    {
+      "id": "allowances",
+      "variant": "pharmacist_professional",
+      "clause": "Art. 19 ter",
+      "text": 2,
+      "page": 15,
+      "quote": "euro 30,00 mensili corrisposta per 14 mensilità, non riparametrati per livelli contrattuali.",
+      "requirement_ids": [
+        "allowances_pharmacist_professional"
+      ]
+    },
+    {
+      "id": "allowances",
+      "variant": "vaccinator",
+      "clause": "Art. 19 quater",
+      "text": 2,
+      "page": 15,
+      "quote": "un’Indennità Vaccinatori del valore di",
+      "requirement_ids": [
+        "allowances_vaccinator"
+      ]
+    },
+    {
+      "id": "allowances",
+      "variant": "director_turnover",
+      "clause": "Art. 19",
+      "text": 2,
+      "page": 14,
+      "quote": "- Farmacia con fatturato annuale oltre 2 milioni di euro: € 60,00",
+      "requirement_ids": [
+        "allowances_director_turnover"
+      ]
+    },
+    {
+      "id": "allowances",
+      "variant": "quadri",
+      "clause": "Art. 19; Allegato C",
+      "text": 2,
+      "page": 22,
+      "quote": "1° livello Q 160,00",
+      "requirement_ids": [
+        "allowances_quadri"
+      ]
+    },
+    {
+      "id": "allowances",
+      "variant": "pharmacist_special_cumulative",
+      "clause": "Arts. 10, 19 bis",
+      "text": 2,
+      "page": 9,
+      "quote": "contratto di lavoro subordinato per un periodo cumulativo di almeno 24 mesi.",
+      "requirement_ids": [
+        "allowances_pharmacist_special_cumulative"
+      ]
+    },
+    {
+      "id": "reperibility",
+      "variant": "peripheral_pharmacist",
+      "clause": "Art. 24",
+      "text": 0,
+      "page": 22,
+      "quote": "una indennità pari al 15% della",
+      "requirement_ids": [
+        "reperibility_peripheral_pharmacist"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "travel_hours",
+      "clause": "Art. 26 c. 3 lett. b",
+      "text": 0,
+      "page": 23,
+      "quote": "un’indennità di trasferta corrispondente a un importo pari al 80% della retribuzione oraria",
+      "requirement_ids": [
+        "travel_allowance_travel_hours"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "preamble",
+      "clause": "pp. 2-6",
+      "text": 2,
+      "page": 2,
+      "quote": "PREMESSE",
+      "reason": "Political objectives and sector background, not a determinable payroll amount."
+    },
+    {
+      "institute": "ratification",
+      "clause": "p. 1",
+      "text": 2,
+      "page": 1,
+      "quote": "in data 05 ottobre 2026 le parti hanno sottoscritto un accordo di rettifica tecnica",
+      "reason": "Signature and ratification history; the separate technical rectification governs insurance, not payroll."
+    },
+    {
+      "institute": "training_curricula",
+      "clause": "pp. 46-54",
+      "text": 0,
+      "page": 46,
+      "quote": "ALLEGATO F)",
+      "reason": "Professional training syllabus and recordkeeping, not an additional payable amount."
+    },
+    {
+      "institute": "una_tantum_2022",
+      "clause": "Art. 60; Allegato D, pp. 42-45",
+      "text": 0,
+      "page": 42,
+      "quote": "Per quanto concerne il periodo di vacanza contrattuale",
+      "reason": "The 2022-2023 one-off instalments are not owed in 2026-2027."
+    },
+    {
+      "institute": "strike_protocol",
+      "clause": "pp. 35-37",
+      "text": 0,
+      "page": 35,
+      "quote": "ARTICOLO 50 - DISCIPLINA DELLO SCIOPERO",
+      "reason": "Essential-service strike procedure, no contractual payment formula."
+    },
+    {
+      "institute": "harassment_policy",
+      "clause": "pp. 13-14",
+      "text": 2,
+      "page": 13,
+      "quote": "ARTICOLO 16 BIS - CONTRASTO ALLE VIOLENZE DI GENERE NEI LUOGHI DI LAVORO",
+      "reason": "Preventive and organizational measures; the paid assembly hour is separately inventoried."
+    },
+    {
+      "institute": "insurance",
+      "clause": "Art. 30, p. 16",
+      "text": 2,
+      "page": 16,
+      "quote": "copertura assicurativa per la responsabilità professionale di colpa",
+      "reason": "Insurer coverage is contracted by ASSOFARM; no wage or worker-paid payroll amount."
+    },
+    {
+      "institute": "future_ipca",
+      "clause": "Art. 60, p. 17",
+      "text": 2,
+      "page": 17,
+      "quote": "con decorrenza dal mese di luglio 2030.",
+      "reason": "Potential adjustment takes effect in July 2030, not owed in 2026-2027."
+    },
+    {
+      "institute": "second_level_procedure",
+      "clause": "pp. 37-38",
+      "text": 0,
+      "page": 37,
+      "quote": "ARTICOLO 51 - CONTRATTAZIONE DI SECONDO LIVELLO",
+      "reason": "Negotiation process; the contingent productivity payment is separately inventoried."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "The 2022 CCNL and the definitive agreement are read; the technical rectification of art. 30 c. 3 and the CISPEL protocols of 1989-1991 incorporated by art. 50 are not yet read."
+}
