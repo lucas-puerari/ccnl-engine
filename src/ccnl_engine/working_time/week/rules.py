@@ -10,7 +10,8 @@ so the overtime, the supplements, the permits and the absences read the
 same divisor; a week with a ``pay_share`` also pays the minimo and the
 allowances of the hourly base in that share (Laterizi art. 68), so the
 hourly quota stays the CCNL's and the 13th, the ferie and the holidays read
-the pay of the worker's own week.  A level with a divisor of its own
+the pay of the worker's own week, and its overtime the bands of a longer
+week (:func:`long_week_bands`).  A level with a divisor of its own
 (Edilizia ANCE art. 11: the operai discontinui of the art. 6 tables b)
 and c), "1/208 dell'ex indennità di contingenza mensile") takes the place
 of the CCNL divisor in the same way (:func:`with_level_divisor`).
@@ -29,6 +30,7 @@ from typing import TYPE_CHECKING, Protocol
 
 from ccnl_engine.leave.permit.models import PermitHours
 from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.working_time.week.long.rules import long_week_bands
 
 if TYPE_CHECKING:
     from decimal import Decimal
@@ -90,11 +92,18 @@ def with_week_divisor(
         for p in params.hourly_divisor.periods
     )
     divisor = params.hourly_divisor.model_copy(update={"periods": periods})
+    share = week.pay_share
     supplements = supplements.model_copy(
-        update={"hourly_divisor_weekly_hours": week.weekly_hours}
+        update={
+            "hourly_divisor_weekly_hours": week.weekly_hours,
+            "overtime_bands": supplements.overtime_bands
+            if share is None
+            else long_week_bands(
+                supplements.overtime_bands, supplements.long_week_overtime_bands
+            ),
+        }
     )
     excluded = frozenset(supplements.hourly_base_excluded)
-    share = week.pay_share
     return ccnl.model_copy(
         update={
             "parameters": params.model_copy(update={"hourly_divisor": divisor}),

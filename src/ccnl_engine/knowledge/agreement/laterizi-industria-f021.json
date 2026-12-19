@@ -481,6 +481,28 @@
           "The bundle paid a discontinuous worker the 40-hour pay and divided it by 174. Art. 68 adds an hourly quota for each weekly hour beyond 40, art. 23 divides by 217.5 at 50 hours: the minimo and contingenza are now times hours/40 and the divisor 4.35 x hours, the hourly quota unchanged.",
           "Not modelled: the 27% and 30% for the hours beyond 50 and 60 (they need a discontinuous role on the overtime bands) and the 5% of the workers 'collegate col ciclo produttivo' between 40 and 50 hours."
         ]
+      },
+      {
+        "id": "2026-12-19-ai-laterizi-discontinuous-overtime",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 68 of the CCNL of 12 February 2020 (PDF pp. 70-71): the overtime of the discontinuous operai beyond 50 and 60 weekly hours.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.long_week_overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+            "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+          }
+        ],
+        "findings": [
+          "The discontinuous operai were paid the 30% of art. 67 from the 49th weekly hour; art. 68 pays 27% to the 60th and 30% beyond.",
+          "The 5% for the hours from the 41st to the 50th of the workers linked to the production cycle is not modelled: it needs to know which discontinuous workers are so linked."
+        ]
       }
     ]
   },
@@ -4403,7 +4425,7 @@
     "effective_until": null,
     "source": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
     "verification_status": "unverified",
-    "source_hash": "ae0d77940fdfead2761aa2a5eebe04891c97877cacc9870d8105b7edc9d5b06f",
+    "source_hash": "0d2ae13b973c5d8d9ec0e364b0d0221342ec3bbb6d39986433519d547bba4945",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5162,6 +5184,101 @@
             }
           },
           "hour_threshold_per_week": "48"
+        }
+      ],
+      "long_week_overtime_bands": [
+        {
+          "code": "OT_DISCONTINUO_FINO_60",
+          "description": "Straordinario feriale diurno, operai discontinui, oltre l'orario normale e fino a 60 ore settimanali",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-04-01",
+                "value": "0.27",
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "www-filleacgil-net-images-morello-ccnl12-2-2020laterizi-manufatti-industria-pdf",
+                "title": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "70-71",
+              "section": "Parte seconda, operai, Art. 68 - Personale addetto a lavori discontinui o di semplice attesa o custodia",
+              "quote": "per i lavoratori discontinui l'orario normale di lavoro non dovrà superare le 50 ore settimanali. [...] Le ore prestate oltre le 50 e fino alle 60 settimanali sono retribuite con la maggiorazione del 27%. Le ore prestate oltre le 60 settimanali sono retribuite con la maggiorazione del 30%."
+            },
+            "transformation": "27% on minimo and contingenza for the weekday overtime of a discontinuous operaio (a normal week of 41 to 50 hours, a week_divisors entry with a pay_share) up to 60 weekly hours; it replaces the 27% and the 30% beyond 48 of art. 67.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T20:00:00Z",
+              "effective_from": "2019-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T20:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-laterizi-discontinuous-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_DISCONTINUO_OLTRE_60",
+          "description": "Straordinario feriale diurno, operai discontinui, oltre le 60 ore settimanali",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-04-01",
+                "value": "0.30",
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "hour_threshold_per_week": "60",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "www-filleacgil-net-images-morello-ccnl12-2-2020laterizi-manufatti-industria-pdf",
+                "title": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "70-71",
+              "section": "Parte seconda, operai, Art. 68 - Personale addetto a lavori discontinui o di semplice attesa o custodia",
+              "quote": "per i lavoratori discontinui l'orario normale di lavoro non dovrà superare le 50 ore settimanali. [...] Le ore prestate oltre le 50 e fino alle 60 settimanali sono retribuite con la maggiorazione del 27%. Le ore prestate oltre le 60 settimanali sono retribuite con la maggiorazione del 30%."
+            },
+            "transformation": "30% on minimo and contingenza for the weekday overtime of a discontinuous operaio beyond 60 weekly hours (OvertimeEvent.weekly_hours_before). Night and holiday overtime keep the bands of art. 67, which art. 68 does not change.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T20:00:00Z",
+              "effective_from": "2019-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T20:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-laterizi-discontinuous-overtime"
+            }
+          }
         }
       ],
       "hourly_base_excluded": [
