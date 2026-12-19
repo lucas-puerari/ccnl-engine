@@ -18,7 +18,7 @@ get the full pay; in May the junior one gets half, below the 75% of INAIL,
 so no top-up, the senior one still the full pay.  A c. 14 subtracts only the part
 of the indemnity for the monthly pay, grossed up by the worker's contributions;
 the engine subtracts the whole indemnity: the census rows stay unverified.
-The pay compared is the minimum and the scatti (art. 61 c. 1 points 1 and 2).
+The pay compared is the minimum, the EPA and the scatti.
 """
 
 from __future__ import annotations
@@ -73,7 +73,11 @@ def _injury_pay(month: int, hired: date, *, injured: bool = True) -> Decimal:
             facts=PeriodFacts(events=events if injured else ()),
         )
     )
-    kinds = ("_inail", "_intg") if injured else ("base_salary_", "seniority_")
+    kinds = (
+        ("_inail", "_intg")
+        if injured
+        else ("base_salary_", "seniority_", "allowance_EPA_")
+    )
     return sum(
         (i.amount for i in result.pay_items if any(k in i.item_id for k in kinds)),
         Decimal(0),

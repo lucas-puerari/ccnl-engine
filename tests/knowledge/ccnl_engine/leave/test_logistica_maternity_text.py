@@ -93,7 +93,7 @@ def test_inps_and_the_top_up_make_the_monthly_pay(ccnl: str, level: str) -> None
         (
             i.amount
             for i in result.pay_items
-            if i.item_id.startswith(("base_salary_", "seniority_"))
+            if i.item_id.startswith(("base_salary_", "seniority_", "allowance_EPA_"))
         ),
         Decimal(0),
     )

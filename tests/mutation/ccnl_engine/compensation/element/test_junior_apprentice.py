@@ -5,13 +5,15 @@ saranno inquadrati al 6° livello dopo 24 mesi"; the level ends on
 31 December 2025.  Art. 57 Table A: 6° Junior 75% and 85%; "Dopo un biennio
 di apprendistato al 6° livello Junior il lavoratore prosegue l'apprendistato
 per un ulteriore anno al 6° livello" (6°: 75%, 85%, 100%).  The EDR of 2021
-is not scaled (6J 7.58, 6 8.26).
+is not scaled (6J 7.58, 6 8.26), nor is the EPA (6J none in 2025, 6 23.33):
+art. 57 c. 8 scales "il minimo contrattuale" alone (maintainer decision of
+2026-12-19).
 
 - June 2025, month 5: 1,464.53 x 75% = 1,098.3975 = 1,098.40;
 - June 2025, month 15: 1,464.53 x 85% = 1,244.8505 = 1,244.85;
-- November 2025, month 25: level 6, 100% of 1,615.71;
-- January 2026, month 5: level 6 by the cutoff, 1,648.74 x 75% =
-  1,236.555 = 1,236.56, + 8.26 = 1,244.82 gross.
+- November 2025, month 25: level 6, 100% of the minimo 1,592.38, + EPA 23.33;
+- January 2026, month 5: level 6 by the cutoff, 1,625.41 x 75% =
+  1,219.0575 = 1,219.06, + EPA 23.33 + 8.26 = 1,250.65 gross.
 """
 
 from __future__ import annotations
@@ -43,18 +45,18 @@ if TYPE_CHECKING:
 
 
 @pytest.mark.parametrize(
-    ("month", "months", "base", "pct", "edr"),
+    ("month", "months", "base", "pct", "epa", "edr"),
     [
-        (date(2025, 6, 1), 5, "1098.40", "0.75", "7.58"),
-        (date(2025, 6, 1), 15, "1244.85", "0.85", "7.58"),
-        (date(2025, 6, 1), 23, "1244.85", "0.85", "7.58"),
-        (date(2025, 11, 1), 24, "1615.71", "1.00", "8.26"),
-        (date(2025, 11, 1), 25, "1615.71", "1.00", "8.26"),
+        (date(2025, 6, 1), 5, "1098.40", "0.75", "0.00", "7.58"),
+        (date(2025, 6, 1), 15, "1244.85", "0.85", "0.00", "7.58"),
+        (date(2025, 6, 1), 23, "1244.85", "0.85", "0.00", "7.58"),
+        (date(2025, 11, 1), 24, "1592.38", "1.00", "23.33", "8.26"),
+        (date(2025, 11, 1), 25, "1592.38", "1.00", "23.33", "8.26"),
     ],
     ids=["year-1", "year-2", "month-23", "month-24", "month-25"],
 )
 def test_the_apprentice_moves_to_level_six_after_24_months(
-    month: date, months: int, base: str, pct: str, edr: str
+    month: date, months: int, base: str, pct: str, epa: str, edr: str
 ) -> None:
     """75% and 85% of the 6J minimum, then level 6 at 100% from month 24."""
     ccnl = load_ccnl("logistica-trasporto-confetra")
@@ -70,11 +72,14 @@ def test_the_apprentice_moves_to_level_six_after_24_months(
     assert chain.base == Decimal(base)
     assert scaling is not None
     assert scaling.percentage == Decimal(pct)
-    assert [(a.code, v) for a, v in chain.allowances] == [("EDR_2021", Decimal(edr))]
+    assert [(a.code, v) for a, v in chain.allowances] == [
+        ("EPA", Decimal(epa)),
+        ("EDR_2021", Decimal(edr)),
+    ]
 
 
 def test_the_cutoff_keeps_the_apprenticeship_year() -> None:
-    """January 2026, month 5: 1,648.74 x 75% = 1,236.56 + 8.26 = 1,244.82."""
+    """January 2026, month 5: 1,625.41 x 75% = 1,219.06 + 23.33 + 8.26 = 1,250.65."""
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(year=2026, month=1),
@@ -89,7 +94,7 @@ def test_the_cutoff_keeps_the_apprenticeship_year() -> None:
             facts=PeriodFacts(regione="IT-25", comune_belfiore="F205"),
         )
     )
-    assert result.period_gross == Decimal("1244.82")
+    assert result.period_gross == Decimal("1250.65")
 
 
 def test_the_apprentice_needs_no_level_start() -> None:

@@ -40,16 +40,16 @@ class TestLoadLogisticaTrasportoConfetra:
         assert junior.transition_by == date(2026, 1, 1)
 
     def test_logistica_trasporto_confetra_level_3s_salary_jan2025(self) -> None:
-        """3S minimo plus EPA at the first tranche (Jan 2025): 1930.37 + 30.00."""
+        """3S minimo at the first tranche (Jan 2025): 1930.37, the EPA apart."""
         ccnl = load_ccnl("logistica-trasporto-confetra")
         lv = next(lvl for lvl in ccnl.levels if lvl.code == "3S")
-        assert lv.base_salary.value_at(date(2025, 1, 1)) == Decimal("1960.37")
+        assert lv.base_salary.value_at(date(2025, 1, 1)) == Decimal("1930.37")
 
     def test_logistica_trasporto_confetra_level_3s_salary_jan2026(self) -> None:
-        """3S minimo plus EPA at the second tranche (Jan 2026): 1970.37 + 30.00."""
+        """3S minimo at the second tranche (Jan 2026): 1970.37, the EPA apart."""
         ccnl = load_ccnl("logistica-trasporto-confetra")
         lv = next(lvl for lvl in ccnl.levels if lvl.code == "3S")
-        assert lv.base_salary.value_at(date(2026, 1, 1)) == Decimal("2000.37")
+        assert lv.base_salary.value_at(date(2026, 1, 1)) == Decimal("1970.37")
 
     def test_logistica_trasporto_confetra_level_ordering(self) -> None:
         """Quadro has the highest order, and junior 6J the lowest."""
@@ -71,19 +71,21 @@ class TestLoadLogisticaTrasportoConfetra:
         assert ccnl.parameters.hourly_divisor.periods[0].value == Decimal(168)
 
     def test_logistica_trasporto_confetra_fixed_allowances(self) -> None:
-        """Every level holds the EDRs of 2011 and 2021 (4J and 6J only 2021).
+        """Every level holds the EPA and the EDRs of 2011 and 2021 (4J, 6J no 2011).
 
         The Quadri also hold 51.65 of indennità di funzione.
         """
         ccnl = load_ccnl("logistica-trasporto-confetra")
         codes = {lv.code: {a.code for a in lv.fixed_allowances} for lv in ccnl.levels}
-        assert codes.pop("Q") == {"IND_FUN", "EDR_2021", "EDR_2011"}
-        assert codes.pop("4J") == {"EDR_2021"}
-        assert codes.pop("6J") == {"EDR_2021"}
-        junior = ccnl.level_by_code("6J").fixed_allowances[0]
-        assert junior.monthly.value_at(date(2025, 11, 1)) == Decimal("7.58")
-        assert all(c == {"EDR_2021", "EDR_2011"} for c in codes.values())
-        quadro = ccnl.level_by_code("Q").fixed_allowances[0]
+        assert codes.pop("Q") == {"EPA", "IND_FUN", "EDR_2021", "EDR_2011"}
+        assert codes.pop("4J") == {"EPA", "EDR_2021"}
+        assert codes.pop("6J") == {"EPA", "EDR_2021"}
+        junior = {a.code: a for a in ccnl.level_by_code("6J").fixed_allowances}
+        assert junior["EDR_2021"].monthly.value_at(date(2025, 11, 1)) == Decimal("7.58")
+        assert all(c == {"EPA", "EDR_2021", "EDR_2011"} for c in codes.values())
+        quadro = {a.code: a for a in ccnl.level_by_code("Q").fixed_allowances}[
+            "IND_FUN"
+        ]
         assert quadro.monthly.value_at(date(2026, 1, 1)) == Decimal("51.65")
 
     def test_logistica_trasporto_confetra_tax_sector(self) -> None:

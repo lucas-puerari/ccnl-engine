@@ -31,8 +31,10 @@
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#apprenticeship",
       "calculation": "src/ccnl_engine",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#apprenticeship but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_logistica_apprentice_epa_text.py::test_the_driver_apprentice_is_paid_the_epa_whole[first-year]"
+      ],
+      "remediation": "The percentage scales the minimo alone and the EPA is paid whole (art. 57 c. 8, maintainer decision of 2026-12-19, collected test). Still open: match the durations and percentages of tabella A (p. 75, page image) for the G and H drivers and the riders."
     },
     {
       "id": "base_salary_apprentice_q3_q2",

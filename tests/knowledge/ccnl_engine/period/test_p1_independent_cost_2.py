@@ -65,11 +65,15 @@ def test_logistica_impiegato_3s_january_2026() -> None:
     items = result.pay_items
     (base,) = [i.amount for i in items if isinstance(i, BaseSalaryEarning)]
     (scatti,) = [i.amount for i in items if isinstance(i, SeniorityEarning)]
-    (edr,) = [i.amount for i in items if isinstance(i, FixedAllowanceEarning)]
+    fixed = {
+        i.allowance_code: i.amount
+        for i in items
+        if isinstance(i, FixedAllowanceEarning)
+    }
 
-    assert base == _monthly("24004.44")
+    assert base == _monthly("23644.44")
+    assert fixed == {"EPA": _monthly("360"), "EDR_2021": _monthly("120.00")}
     assert scatti == _monthly("892.44")
-    assert edr == _monthly("120.00")
 
 
 @pytest.mark.parametrize(
