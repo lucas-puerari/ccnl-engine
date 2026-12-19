@@ -558,11 +558,14 @@
         "section": "Art. 35ter"
       },
       "discriminant": "company_full_pay",
-      "rule": "ccnl/laterizi-industria-f021:maternity",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No F021 bundle value or engine path for Art. 35ter (L’integrazione conto azienda viene erogata fino al raggiungimento del 100% della retribuzione ordinaria.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_laterizi_maternity_text.py::test_the_top_up_reaches_the_ordinary_pay[march]",
+        "tests/knowledge/ccnl_engine/absence/test_laterizi_maternity_text.py::test_the_top_up_reaches_the_ordinary_pay[july-to-day-150]"
+      ],
+      "remediation": "Recheck the 100% of art. 35 ter against the signed text when it changes."
     },
     {
       "id": "night_work_operai_shift",

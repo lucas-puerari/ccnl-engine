@@ -396,6 +396,27 @@
         "findings": [
           "The bundle gave every worker 20 days; art. 88 gives the impiegati one more day after 10 years and five weeks after 16."
         ]
+      },
+      {
+        "id": "2026-12-19-ai-laterizi-maternity-top-up",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 35 ter of the renewal of 31 May 2022 (p. 10), the maternity top-up.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
+            "sha256": "dccfdf857610cec1aeabeddda4eaf60d8b0214a3f632c8fe87dd1464143a0bf6"
+          }
+        ],
+        "findings": [
+          "The bundle had no maternity top-up: INPS 80% alone. The 2022 renewal tops it up to 100% of the ordinary pay."
+        ]
       }
     ]
   },
@@ -4030,7 +4051,7 @@
     "effective_until": null,
     "source": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
     "verification_status": "unverified",
-    "source_hash": "59a9e273feea37eae8ff34cf6c5556b1617b62722388df6328100c911307e46d",
+    "source_hash": "5c8d983c57475be61d6fe5f32fb5a07ec7496024c2263d7ed3955f99a8cda785",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5848,6 +5869,39 @@
             "verified_at": "2026-12-19T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-19-ai-laterizi-sickness"
+          }
+        }
+      }
+    },
+    "insured_absence": {
+      "maternity": {
+        "integration_rate": "1",
+        "integration_days": 150,
+        "net_basis": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-laterizi-manufatti-rinnovo-2022",
+              "title": "CCNL Laterizi e manufatti cementizi, industria, rinnovo 31 maggio 2022",
+              "kind": "associazione",
+              "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
+              "sha256": "dccfdf857610cec1aeabeddda4eaf60d8b0214a3f632c8fe87dd1464143a0bf6"
+            },
+            "page": "10",
+            "section": "Art. 35 ter - Maternità Obbligatoria",
+            "quote": "Art. 35 ter. - Maternità Obbligatoria. Omissis L’integrazione conto azienda viene erogata fino al raggiungimento del 100% della retribuzione ordinaria."
+          },
+          "transformation": "The employer tops the INPS indemnity of the compulsory maternity leave up to 100% of the ordinary gross pay, for the whole leave (150 days). The clause sets no net measure, so the gross pay is the target.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T23:45:00Z",
+            "effective_from": "2022-05-31",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T23:45:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-laterizi-maternity-top-up"
           }
         }
       }

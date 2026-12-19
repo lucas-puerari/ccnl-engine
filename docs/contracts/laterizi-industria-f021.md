@@ -70,6 +70,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | Sickness pay and comporto, arts. 77 and 93. | corrected | The bundle paid 180 days in full per episode with no half-pay band; arts. 77 and 93 pay 6 months in full and 6 at half, the episodes summed over 30 months, the operai on the net pay. |
 | 2026-12-19 | claude-opus-5-5 (ai) | The overtime premiums of arts. 67 (operai) and 87 (impiegati and quadri) of the CCNL of 12 February 2020, unchanged by the renewals of 2022 and 2025. | corrected | The bundle paid every overtime hour 30% weekday, 50% night, 60% holiday and 80% night holiday for all categories, on an unverified derived source; the text pays 27% up to 48 weekly hours and 30% beyond, with night, holiday and night-holiday rates that differ between operai (37/50, 47/50, 57/60) and impiegati (47/50, 52/55, 72/75). |
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 88 of the signed CCNL of 12 February 2020 (p. 79), the ferie of the impiegati by seniority. | corrected | The bundle gave every worker 20 days; art. 88 gives the impiegati one more day after 10 years and five weeks after 16. |
+| 2026-12-19 | claude-opus-5-5 (ai) | Art. 35 ter of the renewal of 31 May 2022 (p. 10), the maternity top-up. | corrected | The bundle had no maternity top-up: INPS 80% alone. The 2022 renewal tops it up to 100% of the ordinary pay. |
 
 ## Salary table
 
