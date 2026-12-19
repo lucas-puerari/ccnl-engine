@@ -280,6 +280,80 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-12-19-ai-laterizi-arco-altea",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Pension fund ARCO and health fund ALTEA, art. 55 (2020) and its renewal of 31 October 2025.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds",
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+            "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+            "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
+          },
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
+            "sha256": "dccfdf857610cec1aeabeddda4eaf60d8b0214a3f632c8fe87dd1464143a0bf6"
+          }
+        ],
+        "findings": [
+          "The bundle had no ARCO and no ALTEA. Art. 55 sets ARCO at 1.80% employer and 1.50% worker, 1.90% employer from July 2026 and 2% from January 2028; ALTEA 3 euro worker and 6 employer, 7 from January 2025 and 12 from January 2026."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-laterizi-leave",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Annual leave, arts. 81 and 88.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules",
+          "work_rules.leave_rules_by_category"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+            "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+          }
+        ],
+        "findings": [
+          "The bundle gave 20 days to every worker; art. 88 gives the impiegati 21 days beyond 10 years and 25 beyond 16."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-laterizi-sickness",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Sickness pay and comporto, arts. 77 and 93.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+            "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+          }
+        ],
+        "findings": [
+          "The bundle paid 180 days in full per episode with no half-pay band; arts. 77 and 93 pay 6 months in full and 6 at half, the episodes summed over 30 months, the operai on the net pay."
+        ]
       }
     ]
   },
@@ -463,7 +537,143 @@
           "review_id": "2026-10-18-ai-accrual-rule"
         }
       }
-    }
+    },
+    "employer_funds": [
+      {
+        "code": "ARCO",
+        "description": "ARCO - Fondo nazionale di previdenza complementare dei lavoratori dei settori legno, arredamento, laterizi e manufatti cementizi",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2019-03-01",
+              "valid_until": "2020-07-01",
+              "value": "0.017"
+            },
+            {
+              "valid_from": "2020-07-01",
+              "valid_until": "2026-07-01",
+              "value": "0.018"
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2028-01-01",
+              "value": "0.019"
+            },
+            {
+              "valid_from": "2028-01-01",
+              "valid_until": null,
+              "value": "0.020"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2019-03-01",
+              "valid_until": null,
+              "value": "0.015"
+            }
+          ]
+        },
+        "contribution_base": "contractual_minimum",
+        "minimum_allowances": [
+          "CONTINGENZA",
+          "EDR",
+          "IND_FUNZIONE_QUADRI"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-laterizi-manufatti-2020",
+              "title": "CCNL Laterizi e manufatti cementizi, industria, 12 febbraio 2020",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+              "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+            },
+            "page": "66-67 (2020); 12 (2025)",
+            "section": "2020 Art. 55, Previdenza complementare, 3) Contribuzioni; rinnovo 2025 Art. 55",
+            "quote": "La contribuzione da versare ad Arco [...] 1% a carico dell’azienda e 1% a carico del lavoratore riferito alla retribuzione utile minimo tabellare, contingenza, EDR e indennità funzione quadri; [...] A partire dalla data dell’1.3.2019, il contributo delle aziende sarà dell’1,7% mentre quello del lavoratore sarà dell’1,5%. [...] alla data dell’1.7.2020, il contributo delle aziende sarà dell’1,80 % mentre quello del lavoratore sarà dell’1,50 %. || 2025: A partire dal 1° luglio 2026 la contribuzione da versare al fondo ARCO, da parte delle aziende con esclusivo riferimento ai lavoratori iscritti al fondo, viene fissata nella misura dell’1,90%, ferma restando la base di calcolo. A partire dal 1° gennaio 2028 [...] viene fissata nella misura del 2%, ferma restando la base di calcolo."
+          },
+          "transformation": "For the workers enrolled in ARCO: employer 1.70% from March 2019, 1.80% from July 2020, 1.90% from July 2026 (renewal of 31 October 2025, p. 12) and 2% from January 2028; the worker at least 1.50%. The base is the minimo tabellare, the contingenza, the EDR and the indennità di funzione quadri. The TFR shares (100%, 40%) follow the enrolment.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "effective_from": "2019-03-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-laterizi-arco-altea"
+          }
+        }
+      }
+    ],
+    "health_funds": [
+      {
+        "code": "altea",
+        "description": "Fondo ALTEA - assistenza sanitaria integrativa (art. 55)",
+        "opt_in_from": "2016-11-01",
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2016-11-01",
+                "valid_until": "2025-01-01",
+                "value": "6"
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "7"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "12"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2016-11-01",
+                "valid_until": null,
+                "value": "3"
+              }
+            ]
+          }
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-laterizi-manufatti-2020",
+              "title": "CCNL Laterizi e manufatti cementizi, industria, 12 febbraio 2020",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+              "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+            },
+            "page": "67 (2020); 11 (2022); 12 (2025)",
+            "section": "2020 Art. 55, Assistenza sanitaria integrativa; rinnovo 2022; rinnovo 2025 Art. 55",
+            "quote": "A partire dalla data dell’1.11.2016 viene individuato come Fondo di assistenza sanitaria il FONDO ALTEA. La contribuzione [...] sarà pari ad € 3 mensili a carico dei lavoratori che decidano di aderire e di € 6 mensili da parte delle aziende in favore degli stessi dipendenti che aderiranno al Fondo. || 2025: A partire dalla data dell’1.1.2026 la contribuzione [...] al Fondo Altea sarà pari ad 3 euro mensili a carico dei lavoratori che decidano di aderire e di 12 euro mensili da parte delle aziende in favore degli stessi dipendenti che aderiranno al Fondo. || 2022: A partire dalla retribuzione del mese di gennaio 2025 la contribuzione da parte dell’azienda passerà da 6 a 7 euro mensili, fermo restando il contributo di 3 euro da parte del lavoratore iscritto."
+          },
+          "transformation": "Only for the workers who join (Employment.fund_opt_ins): employer 6 euro a month from November 2016, 7 from January 2025 (renewal of 31 May 2022, p. 11), 12 from January 2026 (renewal of 31 October 2025, p. 12); worker 3.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "effective_from": "2016-11-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-laterizi-arco-altea"
+          }
+        }
+      }
+    ]
   },
   "apprenticeship": [
     {
@@ -3776,7 +3986,7 @@
     "effective_until": null,
     "source": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
     "verification_status": "unverified",
-    "source_hash": "3e54a7aee5deaa775657b200153605c8b628a638d1865bd849bb7714ac34ec7c",
+    "source_hash": "be84a14b8d8a1fcffe3185e1abe1f7883b346fc4154a0877b41cd628723d32d5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4615,54 +4825,83 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-laterizi-industria-2022",
-            "title": "CCNL Laterizi e Manufatti — Industria 31/05/2022",
-            "kind": "tabella_retributiva",
-            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+            "document_id": "ccnl-laterizi-manufatti-2020",
+            "title": "CCNL Laterizi e manufatti cementizi, industria, 12 febbraio 2020",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+            "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
           },
-          "section": "Art. ferie — 20 giorni lavorativi (4 settimane)"
+          "page": "75-76",
+          "section": "Parte seconda, Art. 81 Ferie",
+          "quote": "I lavoratori hanno diritto, per ogni anno di servizio prestato presso l’azienda, a quattro settimane di ferie retribuite con la retribuzione globale di fatto. In caso di ferie frazionate, 5 giorni lavorativi fruiti come ferie equivalgono ad una settimana."
         },
+        "transformation": "The operai: 4 weeks of 5 working days, 20 days at every seniority.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-04-01"
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "effective_from": "2020-02-12",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-laterizi-leave"
         }
       }
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
-      "max_duration_days": 180,
+      "cumulation": {
+        "window_years": 3,
+        "reset_after_days": 180,
+        "restart_after_full_pay_months": 12,
+        "reduced_integration_rate": "0",
+        "bands": [
+          {
+            "seniority_months_from": 0,
+            "full_pay_days": 180,
+            "comporto_days": 420,
+            "window_months": 30,
+            "steps": [
+              {
+                "day_from": 181,
+                "day_until": 361,
+                "integration_rate": "0.5"
+              }
+            ]
+          }
+        ]
+      },
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-laterizi-industria-2022",
-            "title": "CCNL Laterizi e Manufatti — Industria 31/05/2022",
-            "kind": "tabella_retributiva",
-            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+            "document_id": "ccnl-laterizi-manufatti-2020",
+            "title": "CCNL Laterizi e manufatti cementizi, industria, 12 febbraio 2020",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+            "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
           },
-          "section": "Art. malattia — integrazione al 100% per 180 giorni"
+          "page": "74",
+          "section": "Parte seconda, Art. 77 Trattamento economico in caso di malattia e infortunio non sul lavoro",
+          "quote": "l’operaio non in prova ha diritto ad una integrazione della indennità a carico dell’INPS sino a raggiungere le seguenti misure della retribuzione netta che avrebbe percepito se avesse normalmente lavorato: — per 6 mesi di calendario (compresa la carenza): 100% della retribuzione netta; — per ulteriori 6 mesi di calendario (compresa la carenza): 50% della retribuzione netta. Ai fini del trattamento di cui sopra si procede al cumulo dei periodi di assenza per malattia verificatisi nell’arco temporale degli ultimi 30 mesi consecutivi che precedono l’ultimo giorno di malattia considerato. Il trattamento economico di cui al primo comma sarà corrisposto ex novo in caso di malattia o infortunio non sul lavoro intervenuti dopo un periodo di 6 mesi senza alcuna assenza per tali titoli e comunque dopo 12 mesi dal giorno in cui è cessato il diritto del lavoratore a percepire il trattamento economico al 100%."
         },
+        "transformation": "The operai: the INPS indemnity topped up to the net pay, the waiting days included. Months of 30 days: days 1-180 in full, 181-360 at half, summed over the 30 months before the day; the job is kept 420 days (14 months, art. 33 as renewed in 2022). The treatment restarts after 6 months (180 days) without sickness and for a sickness beginning 12 months after the full pay ended. The serious illness of the 2025 renewal (art. 33: 8 months in full and 6 at half) is not modelled.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-04-01"
-        },
-        "transformation": "Comporto of several illnesses (2026-11-01): the comporto sums the sick days of the 30 months before the day, up to 425 (14 months, which the CCNL itself converts to 425 calendar days), on top of the 180 days of one illness. Source: https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf, p. 9 (sha256 dccfdf857610cec1aeabeddda4eaf60d8b0214a3f632c8fe87dd1464143a0bf6): 'A titolo esemplificativo ai fini del conteggio del periodo di comporto espresso in mesi la conversione in giorni corrisponde a 425 giorni (14 mesi) di calendario su 912 (30 mesi).'"
-      },
-      "comporto_windows": [
-        {
-          "seniority_months_from": 0,
-          "window_months": 30,
-          "comporto_days": 425
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "effective_from": "2020-02-12",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-laterizi-sickness"
         }
-      ]
+      },
+      "net_basis": true
     },
     "parental_hourly": {
       "regulated": true,
@@ -4768,6 +5007,198 @@
         "transformation": "Impiegati and quadri (art. 7): 15% of the normal daily pay, the monthly pay over 26 (the daily treatment of art. 15, 'pari ad 1/26 della retribuzione mensile'), for a day past 12 hours away outside the comune; not pay, no TFR. Operai (art. 76): documented expenses only, the overnight diaria left to company agreements: none. The hours of travel outside the working hours (TravelAllowanceEvent.travel_hours) are paid 35% of the hourly base of art. 23 (monthly over 174)."
       },
       "travel_hours_share": "0.35"
+    },
+    "leave_rules_by_category": {
+      "impiegato": {
+        "default_annual_days": "20",
+        "entitlement_tiers": [
+          {
+            "service_months_min": 0,
+            "annual_days": "20"
+          },
+          {
+            "service_months_min": 120,
+            "annual_days": "21"
+          },
+          {
+            "service_months_min": 192,
+            "annual_days": "25"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-laterizi-manufatti-2020",
+              "title": "CCNL Laterizi e manufatti cementizi, industria, 12 febbraio 2020",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+              "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+            },
+            "page": "79",
+            "section": "Parte terza, Art. 88 Ferie",
+            "quote": "— 4 settimane in caso di anzianità di servizio da 1 a 10 anni compiuti; — 4 settimane più 1 giorno in caso di anzianità di servizio da oltre 10 fino a 16 anni compiuti; — 5 settimane in caso di anzianità di servizio oltre i 16 anni compiuti. In caso di ferie frazionate, 5 giorni lavorativi fruiti come ferie equivalgono ad una settimana."
+          },
+          "transformation": "The impiegati and quadri (Parte terza): 20 days, 21 beyond 10 years of service (from 120 months), 25 beyond 16 (from 192 months), five working days a week.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "effective_from": "2020-02-12",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-laterizi-leave"
+          }
+        }
+      },
+      "quadro": {
+        "default_annual_days": "20",
+        "entitlement_tiers": [
+          {
+            "service_months_min": 0,
+            "annual_days": "20"
+          },
+          {
+            "service_months_min": 120,
+            "annual_days": "21"
+          },
+          {
+            "service_months_min": 192,
+            "annual_days": "25"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-laterizi-manufatti-2020",
+              "title": "CCNL Laterizi e manufatti cementizi, industria, 12 febbraio 2020",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+              "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+            },
+            "page": "79",
+            "section": "Parte terza, Art. 88 Ferie",
+            "quote": "— 4 settimane in caso di anzianità di servizio da 1 a 10 anni compiuti; — 4 settimane più 1 giorno in caso di anzianità di servizio da oltre 10 fino a 16 anni compiuti; — 5 settimane in caso di anzianità di servizio oltre i 16 anni compiuti. In caso di ferie frazionate, 5 giorni lavorativi fruiti come ferie equivalgono ad una settimana."
+          },
+          "transformation": "The impiegati and quadri (Parte terza): 20 days, 21 beyond 10 years of service (from 120 months), 25 beyond 16 (from 192 months), five working days a week.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "effective_from": "2020-02-12",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-laterizi-leave"
+          }
+        }
+      }
+    },
+    "sickness_rules_by_category": {
+      "impiegato": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "cumulation": {
+          "window_years": 3,
+          "reset_after_days": 180,
+          "restart_after_full_pay_months": 12,
+          "reduced_integration_rate": "0",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 180,
+              "comporto_days": 420,
+              "window_months": 30,
+              "steps": [
+                {
+                  "day_from": 181,
+                  "day_until": 361,
+                  "integration_rate": "0.5"
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-laterizi-manufatti-2020",
+              "title": "CCNL Laterizi e manufatti cementizi, industria, 12 febbraio 2020",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+              "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+            },
+            "page": "80-81",
+            "section": "Parte terza, Art. 93 Trattamento economico in caso di malattia e infortunio non sul lavoro",
+            "quote": "l’impiegato non in prova ha diritto al seguente trattamento economico: — per 6 mesi di calendario: 100% della retribuzione; — per ulteriori 6 mesi di calendario: 50% della retribuzione. Ai fini del trattamento di cui sopra, si procede al cumulo dei periodi di assenza per malattia verificatasi nell’arco temporale degli ultimi 30 mesi consecutivi che precedono l’ultimo giorno di malattia considerato. Il trattamento economico di cui al primo comma sarà corrisposto ex novo in caso di malattia o infortunio non sul lavoro intervenuti dopo un periodo di 6 mesi senza alcuna assenza per tali titoli e comunque dopo 12 mesi dal giorno in cui è cessato il diritto del lavoratore a percepire il trattamento economico al 100%."
+          },
+          "transformation": "The impiegati and quadri: the gross pay. Months of 30 days: days 1-180 in full, 181-360 at half, summed over the 30 months before the day; the job is kept 420 days (14 months, art. 33 as renewed in 2022). The treatment restarts after 6 months (180 days) without sickness and for a sickness beginning 12 months after the full pay ended. The serious illness of the 2025 renewal (art. 33: 8 months in full and 6 at half) is not modelled.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "effective_from": "2020-02-12",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-laterizi-sickness"
+          }
+        }
+      },
+      "quadro": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "cumulation": {
+          "window_years": 3,
+          "reset_after_days": 180,
+          "restart_after_full_pay_months": 12,
+          "reduced_integration_rate": "0",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 180,
+              "comporto_days": 420,
+              "window_months": 30,
+              "steps": [
+                {
+                  "day_from": 181,
+                  "day_until": 361,
+                  "integration_rate": "0.5"
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-laterizi-manufatti-2020",
+              "title": "CCNL Laterizi e manufatti cementizi, industria, 12 febbraio 2020",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+              "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+            },
+            "page": "80-81",
+            "section": "Parte terza, Art. 93 Trattamento economico in caso di malattia e infortunio non sul lavoro",
+            "quote": "l’impiegato non in prova ha diritto al seguente trattamento economico: — per 6 mesi di calendario: 100% della retribuzione; — per ulteriori 6 mesi di calendario: 50% della retribuzione. Ai fini del trattamento di cui sopra, si procede al cumulo dei periodi di assenza per malattia verificatasi nell’arco temporale degli ultimi 30 mesi consecutivi che precedono l’ultimo giorno di malattia considerato. Il trattamento economico di cui al primo comma sarà corrisposto ex novo in caso di malattia o infortunio non sul lavoro intervenuti dopo un periodo di 6 mesi senza alcuna assenza per tali titoli e comunque dopo 12 mesi dal giorno in cui è cessato il diritto del lavoratore a percepire il trattamento economico al 100%."
+          },
+          "transformation": "The impiegati and quadri: the gross pay. Months of 30 days: days 1-180 in full, 181-360 at half, summed over the 30 months before the day; the job is kept 420 days (14 months, art. 33 as renewed in 2022). The treatment restarts after 6 months (180 days) without sickness and for a sickness beginning 12 months after the full pay ended. The serious illness of the 2025 renewal (art. 33: 8 months in full and 6 at half) is not modelled.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "effective_from": "2020-02-12",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-laterizi-sickness"
+          }
+        }
+      }
     }
   }
 }
