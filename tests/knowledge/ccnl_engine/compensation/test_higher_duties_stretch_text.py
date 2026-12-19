@@ -19,8 +19,9 @@ the higher duties, from the first day:
   i minimi contrattuali integrati delle due categorie", from the first day;
 - Logistica art. 7 c. 2, for both of its bundles: "un compenso non
   inferiore alla differenza tra le retribuzioni contrattuali dei due
-  livelli, composte dai minimi conglobati": the minimi alone, the EPA
-  is an allowance of its own.
+  livelli, composte dai minimi conglobati": the base salary holds the
+  minimi; the EPA, an allowance of its own, follows the level of each
+  stretch too (24.69 and 44.09 in March 2026), so the gap keeps it.
 The month paid by level gives the difference between the two base
 salaries, the minimum each clause sets.
 
