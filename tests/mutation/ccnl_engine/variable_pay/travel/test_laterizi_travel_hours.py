@@ -77,6 +77,7 @@ def _gross(hours: str, travel: str | None, **kwargs: object) -> object:
     return decision.inputs["daily_amount"]
 
 
+@pytest.mark.census("laterizi-industria-f021")
 @pytest.mark.parametrize(
     ("hours", "travel", "kwargs", "gross"),
     [

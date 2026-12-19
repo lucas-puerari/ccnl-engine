@@ -351,11 +351,11 @@ _COMPLETE_CCNLS = [
 
 
 def test_the_complete_ccnls() -> None:
-    """84 CCNLs have a survey; every census is still open: none is complete."""
+    """87 CCNLs have a survey; every census is still open: none is complete."""
     built = report.build_report()
 
     assert not built.complete
-    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 52
+    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 49
     assert [row.ccnl_id for row in built.rows if "survey missing" not in row.gaps] == [
         "acconciatura-estetica-confartigianato",
         "agenti-immobiliari-fiaip",
@@ -405,6 +405,7 @@ def test_the_complete_ccnls() -> None:
         "istituzioni-servizi-socio-assistenziali-anaste",
         "istruzione-ricerca-aran",
         "lapidei-industria",
+        "laterizi-industria-f021",
         "lavanderie-industriali-assosistema",
         "lavoro-domestico-convivente",
         "lavoro-domestico-convivente-orario-ridotto",
@@ -422,6 +423,7 @@ def test_the_complete_ccnls() -> None:
         "noleggio-autobus-conducente-anav",
         "ooss-unsic-confsal",
         "operai-agricoli-florovivaisti",
+        "pelli-cuoio-industria-assopellettieri",
         "poste-italiane-k700",
         "pubblici-esercizi-fipe-angem",
         "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
@@ -438,6 +440,7 @@ def test_the_complete_ccnls() -> None:
         "turismo-federalberghi",
         "uneba-uneba",
         "universita-aran",
+        "vetro-meccanizzato-assovetro",
         "vigilanza-privata-assiv",
         "vigilanza-privata-assiv-sf",
         "vigilanza-privata-federdat-gpg",
