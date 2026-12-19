@@ -16,6 +16,7 @@ from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from tests.knowledge.ccnl_engine.support import regular_period
 
 
+@pytest.mark.census("scuole-materne-fism")
 @pytest.mark.parametrize(
     ("hours", "days", "abroad", "amount"),
     [

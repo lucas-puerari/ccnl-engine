@@ -40,6 +40,7 @@ def _salario(result: PeriodResult) -> list[Decimal]:
     return [i.amount for i in result.pay_items if "SALARIO_ANZIANITA" in i.item_id]
 
 
+@pytest.mark.census("scuole-materne-fism")
 @pytest.mark.parametrize(
     ("level", "hired", "roles", "expected"),
     [

@@ -17,6 +17,7 @@ from ccnl_engine.employment.period.inputs import TerminationCause
 _D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
 
 
+@pytest.mark.census("portieri-fabbricati-confedilizia")
 @pytest.mark.parametrize(
     ("level", "cause", "months", "ground", "expected"),
     [
