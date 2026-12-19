@@ -65,7 +65,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/agenti-immobiliari-fiaip",
       "ruleset_version": "2026.2",
-      "source_hash": "173975c14d23b693ecf227bcf47628c3e944b72be4035cb27ff6c80faf903d49",
+      "source_hash": "1cd503d0ced085d59d0c19181218f2def2ea14a227c8c1ccfc13460b52cefb95",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/agenti-immobiliari-fiaip.json.gz"
@@ -2461,7 +2461,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "091e5db8cdb5f0b878a7b94a91db14b02b869ce741f2749da3b20b6d967d74bd",
+      "source_hash": "a317b668ad9b50c419376a21aa36dceb5e644cdeaf4d65f4b573ed712e90ea92",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/agenti-immobiliari-fiaip.json.gz",

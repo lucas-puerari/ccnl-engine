@@ -593,11 +593,13 @@
         "section": "Art. 163"
       },
       "discriminant": "cohort_2024_2025",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#parameters.una_tantum",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#parameters.una_tantum[UT_2025]",
       "calculation": "one_off",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Riconciliare le finestre di assunzione divergenti tra i due testi firmati e il bundle; aggiungere test pytest FIAIP raccolto per coorte, rateo e importo."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_una_tantum.py::test_a_hire_within_the_vacancy_is_paid_its_months"
+      ],
+      "remediation": "The definitive CCNL text (p. 98) is followed: full to a hire before 1 January 2024, pro rata to a hire from 1 January 2024 to 1 May 2025. The signed ipotesi (p. 8) gives other dates (full before 1 January 2025, pro rata from 1 January 2023 to 1 September 2025), which overlap and contradict each other; recheck if the parties publish a correction."
     },
     {
       "id": "one_off_cohort_pre_2024",
@@ -608,11 +610,13 @@
         "section": "Art. 163"
       },
       "discriminant": "cohort_pre_2024",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#parameters.una_tantum",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#parameters.una_tantum[UT_2025]",
       "calculation": "one_off",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Riconciliare le finestre di assunzione divergenti tra i due testi firmati e il bundle; aggiungere test pytest FIAIP raccolto per coorte, rateo e importo."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_una_tantum.py::test_may_2026_pays_the_whole_installment_apart"
+      ],
+      "remediation": "The definitive CCNL text (p. 98) is followed: full to a hire before 1 January 2024, pro rata to a hire from 1 January 2024 to 1 May 2025. The signed ipotesi (p. 8) gives other dates (full before 1 January 2025, pro rata from 1 January 2023 to 1 September 2025), which overlap and contradict each other; recheck if the parties publish a correction."
     },
     {
       "id": "overtime_holiday_30",
