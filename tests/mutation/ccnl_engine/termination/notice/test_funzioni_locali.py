@@ -67,6 +67,7 @@ def _notice(
     return inputs, issues
 
 
+@pytest.mark.census("dirigenza-funzioni-locali-aran")
 @pytest.mark.parametrize("role", ["ral", "pta"])
 def test_the_dismissal_of_a_dirigente_with_six_years(role: str) -> None:
     """Ten months for RAL and PTA alike."""

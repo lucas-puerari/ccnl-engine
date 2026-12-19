@@ -12,10 +12,13 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine.working_time.inputs import NightShiftEvent
 from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
 
 
+@pytest.mark.census("panificazione-assipan")
 def test_eight_night_hours_add_half_the_hourly_pay() -> None:
     """The band adds the 50% alone: no hours paid apart."""
     event = NightShiftEvent(date(2026, 3, 10), hours=Decimal(8))

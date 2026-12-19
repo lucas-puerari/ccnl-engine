@@ -3231,6 +3231,6 @@
       "reason": "Machine safety technical indications listed on request, not payroll."
     }
   ],
-  "perimeter_verified": true,
-  "perimeter_reason": "All 308 pages of five signed editions examined and logged individually: signed 2014 CCNL 284 pp., 2020 renewal 7 pp., 2012 apprenticeship agreement 7 pp., 2024 renewal 7 pp., signed 2024 pay tables 3 pp.; operative institutes and exclusions inventoried. Payroll computation and exact-test coverage are incomplete."
+  "perimeter_verified": false,
+  "perimeter_reason": "All 308 pages of the 2014 CCNL, the 2012 apprenticeship agreement and the 2020 and 2024 renewals are read. The renewal of 16 November 2016 (final text 12 June 2017) is missing: the 2020 and 2024 renewals raise the Foncer rate 'come disciplinata nel CCNL 16 novembre 2016', so the base rate, and any other clause that text changed, are not yet known."
 }

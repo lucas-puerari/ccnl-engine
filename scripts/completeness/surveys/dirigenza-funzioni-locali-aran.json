@@ -1,0 +1,1977 @@
+{
+  "ccnl_id": "dirigenza-funzioni-locali-aran",
+  "texts": [
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026_02_23_AREA-FL-2022-2024.pdf",
+      "sha256": "2f2980b58b803cb535dc8f86c895a491049c7cc835021100e07341dabfa407bd",
+      "version": "CCNL Area Funzioni Locali 2022-2024, sottoscritto 23 febbraio 2026",
+      "signed_on": "2026-02-23"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/CCNL-Area-Funzioni-Locali.pdf",
+      "sha256": "b8ea493408be4c5d850c960a7c58a6d04a83f01c9aa4524a4b46a9b0f1a7dc76",
+      "version": "CCNL Area Funzioni Locali 2016-2018",
+      "signed_on": "2020-12-17"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "accrual",
+      "clause": "Art. 10 c. 8",
+      "text": 0,
+      "page": 20,
+      "quote": "Nell’anno di assunzione o di cessazione dal servizio la durata delle ferie è",
+      "requirement_ids": [
+        "annual_leave_accrual"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "five_day_first_hire",
+      "clause": "Art. 10 cc. 5-6",
+      "text": 0,
+      "page": 20,
+      "quote": "la durata delle ferie è rispettivamente\ndi 26 e di 30 giorni lavorativi,",
+      "requirement_ids": [
+        "annual_leave_five_day_first_hire"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "five_day_standard",
+      "clause": "Art. 10 c. 2",
+      "text": 0,
+      "page": 19,
+      "quote": "In caso di distribuzione dell’orario settimanale di lavoro su cinque giorni, la durata",
+      "requirement_ids": [
+        "annual_leave_five_day_standard"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "interrupted_expenses",
+      "clause": "Art. 10 c. 14",
+      "text": 0,
+      "page": 21,
+      "quote": "Qualora le ferie già in godimento siano motivatamente interrotte o sospese per",
+      "requirement_ids": [
+        "annual_leave_interrupted_expenses"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "rest_days",
+      "clause": "Art. 10 c. 7",
+      "text": 0,
+      "page": 20,
+      "quote": "Sono altresì attribuite quattro giornate di riposo da fruire nell’anno solare",
+      "requirement_ids": [
+        "annual_leave_rest_days"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "sick_suspension",
+      "clause": "Art. 10 cc. 16-17",
+      "text": 0,
+      "page": 21,
+      "quote": "Le ferie sono sospese da malattie adeguatamente e debitamente documentate che si",
+      "requirement_ids": [
+        "annual_leave_sick_suspension"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "six_day_first_hire",
+      "clause": "Art. 10 cc. 5-6",
+      "text": 0,
+      "page": 20,
+      "quote": "la durata delle ferie è rispettivamente\ndi 26 e di 30 giorni lavorativi,",
+      "requirement_ids": [
+        "annual_leave_six_day_first_hire"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "six_day_standard",
+      "clause": "Art. 10 c. 3",
+      "text": 0,
+      "page": 20,
+      "quote": "In caso di distribuzione dell’orario settimanale di lavoro su sei giorni, la durata del",
+      "requirement_ids": [
+        "annual_leave_six_day_standard"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "termination_payout",
+      "clause": "Art. 10 c. 13; Dichiarazione congiunta n. 2 CCNL 17.12.2020",
+      "text": 1,
+      "page": 129,
+      "quote": "le ferie non fruite sono monetizzabili solo nei\ncasi in cui l’impossibilità di fruire delle ferie non è imputabile o riconducibile al",
+      "requirement_ids": [
+        "annual_leave_termination_payout"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "pta",
+      "clause": "Art. 30 cc. 1-3",
+      "text": 0,
+      "page": 45,
+      "quote": "lordo per 13 mensilità dello stipendio tabellare è rideterminato in € 50.005,77.",
+      "requirement_ids": [
+        "base_salary_pta"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "ral",
+      "clause": "Art. 22 cc. 1-3",
+      "text": 0,
+      "page": 36,
+      "quote": "il nuovo valore a regime annuo\nlordo per 13 mensilità dello stipendio tabellare è rideterminato in € 50.005,77.",
+      "requirement_ids": [
+        "base_salary_ral"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "secretary_a",
+      "clause": "Art. 35 c. 3",
+      "text": 0,
+      "page": 51,
+      "quote": "50.005,77",
+      "requirement_ids": [
+        "base_salary_secretary_a"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "secretary_b",
+      "clause": "Art. 35 c. 3",
+      "text": 0,
+      "page": 51,
+      "quote": "50.005,77",
+      "requirement_ids": [
+        "base_salary_secretary_b"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "secretary_c",
+      "clause": "Art. 35 c. 3",
+      "text": 0,
+      "page": 51,
+      "quote": "40.004,59",
+      "requirement_ids": [
+        "base_salary_secretary_c"
+      ]
+    },
+    {
+      "id": "bilingual_allowance",
+      "variant": "pta",
+      "clause": "Art. 95",
+      "text": 1,
+      "page": 110,
+      "quote": "È confermata l’indennità di bilinguismo, nelle misure di cui all’art. 52",
+      "requirement_ids": [
+        "bilingual_allowance_pta"
+      ]
+    },
+    {
+      "id": "child_sickness",
+      "variant": "thirty_days",
+      "clause": "Art. 12 c. 4",
+      "text": 0,
+      "page": 23,
+      "quote": "alle lavoratrici madri\ned ai lavoratori padri sono riconosciuti trenta giorni per ciascun anno,",
+      "requirement_ids": [
+        "child_sickness_thirty_days"
+      ]
+    },
+    {
+      "id": "complex_structure_allowance",
+      "variant": "pta",
+      "clause": "Art. 32",
+      "text": 0,
+      "page": 47,
+      "quote": "rideterminato in € 11.265,00.",
+      "requirement_ids": [
+        "complex_structure_allowance_pta"
+      ]
+    },
+    {
+      "id": "complex_structure_allowance",
+      "variant": "pta_lost_negative",
+      "clause": "Art. 81 c. 2",
+      "text": 1,
+      "page": 94,
+      "quote": "comporta la perdita dell’indennità di struttura complessa ove attribuita.",
+      "requirement_ids": [
+        "complex_structure_allowance_pta_lost_negative"
+      ]
+    },
+    {
+      "id": "consulting_pay",
+      "variant": "pta_external",
+      "clause": "Art. 84 c. 3",
+      "text": 1,
+      "page": 97,
+      "quote": "provvede ad attribuirne il 95% al dirigente avente diritto quale",
+      "requirement_ids": [
+        "consulting_pay_pta_external"
+      ]
+    },
+    {
+      "id": "contractual_advance",
+      "variant": "all_roles",
+      "clause": "Art. 2 c. 6",
+      "text": 0,
+      "page": 9,
+      "quote": "L’anticipazione economica di cui all’art. 47-bis, comma 2, del D. Lgs. n. 165/2001,",
+      "requirement_ids": [
+        "contractual_advance_all_roles"
+      ]
+    },
+    {
+      "id": "contractual_advance",
+      "variant": "historic_ipca",
+      "clause": "Art. 2 c. 6",
+      "text": 1,
+      "page": 12,
+      "quote": "L’importo di tale\ncopertura è pari al 30% della previsione Istat dell’inflazione,",
+      "requirement_ids": [
+        "contractual_advance_historic_ipca"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "fine",
+      "clause": "Art. 35 c. 1 lett. a",
+      "text": 1,
+      "page": 42,
+      "quote": "sanzione pecuniaria da un minimo di € 200 ad un massimo di € 500;",
+      "requirement_ids": [
+        "disciplinary_deduction_fine"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "result_loss",
+      "clause": "Art. 36 c. 6",
+      "text": 1,
+      "page": 45,
+      "quote": "con la mancata attribuzione della retribuzione di risultato per un importo",
+      "requirement_ids": [
+        "disciplinary_deduction_result_loss"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "suspension",
+      "clause": "Art. 36 cc. 5-8",
+      "text": 1,
+      "page": 45,
+      "quote": "La sospensione dal servizio con privazione della retribuzione fino ad un massimo",
+      "requirement_ids": [
+        "disciplinary_deduction_suspension"
+      ]
+    },
+    {
+      "id": "disciplinary_reinstatement",
+      "variant": "backpay_ral_pta",
+      "clause": "Art. 39 c. 4",
+      "text": 1,
+      "page": 52,
+      "quote": "hanno diritto a tutti gli assegni che sarebbero\nstati corrisposti nel periodo di licenziamento",
+      "requirement_ids": [
+        "disciplinary_reinstatement_backpay_ral_pta"
+      ]
+    },
+    {
+      "id": "disciplinary_reinstatement",
+      "variant": "backpay_secretary",
+      "clause": "Art. 39 cc. 5-7",
+      "text": 1,
+      "page": 52,
+      "quote": "i segretari hanno diritto a tutti gli\nassegni che sarebbero stati corrisposti nel periodo di licenziamento",
+      "requirement_ids": [
+        "disciplinary_reinstatement_backpay_secretary"
+      ]
+    },
+    {
+      "id": "disciplinary_reinstatement",
+      "variant": "supplemental_indemnity_ral_pta",
+      "clause": "Art. 41 cc. 1-3",
+      "text": 1,
+      "page": 54,
+      "quote": "tra un minimo pari al corrispettivo del preavviso maturato,",
+      "requirement_ids": [
+        "disciplinary_reinstatement_supplemental_indemnity_ral_pta"
+      ]
+    },
+    {
+      "id": "disciplinary_suspension",
+      "variant": "acquittal_adjustment",
+      "clause": "Art. 38 cc. 8-9",
+      "text": 1,
+      "page": 50,
+      "quote": "quanto corrisposto, durante il periodo di sospensione\ncautelare, a titolo di assegno alimentare verrà conguagliato",
+      "requirement_ids": [
+        "disciplinary_suspension_acquittal_adjustment"
+      ]
+    },
+    {
+      "id": "disciplinary_suspension",
+      "variant": "criminal_unpaid",
+      "clause": "Art. 38 c. 1",
+      "text": 1,
+      "page": 49,
+      "quote": "con privazione della retribuzione, per tutta la durata dello",
+      "requirement_ids": [
+        "disciplinary_suspension_criminal_unpaid"
+      ]
+    },
+    {
+      "id": "disciplinary_suspension",
+      "variant": "managerial_precautionary",
+      "clause": "Art. 49 c. 2",
+      "text": 1,
+      "page": 65,
+      "quote": "con la corresponsione del trattamento economico\ncomplessivo in godimento",
+      "requirement_ids": [
+        "disciplinary_suspension_managerial_precautionary"
+      ]
+    },
+    {
+      "id": "disciplinary_suspension",
+      "variant": "precautionary_full_pay",
+      "clause": "Art. 37",
+      "text": 1,
+      "page": 48,
+      "quote": "con la corresponsione del trattamento\neconomico complessivo in godimento.",
+      "requirement_ids": [
+        "disciplinary_suspension_precautionary_full_pay"
+      ]
+    },
+    {
+      "id": "disciplinary_suspension",
+      "variant": "subsistence",
+      "clause": "Art. 38 c. 7",
+      "text": 1,
+      "page": 50,
+      "quote": "un’indennità alimentare pari al 50% dello stipendio tabellare,",
+      "requirement_ids": [
+        "disciplinary_suspension_subsistence"
+      ]
+    },
+    {
+      "id": "interim_assignment",
+      "variant": "pta",
+      "clause": "Art. 29 c. 1 lett. i",
+      "text": 0,
+      "page": 43,
+      "quote": "i criteri per l’integrazione della retribuzione di risultato del dirigente in ragione",
+      "requirement_ids": [
+        "interim_assignment_pta"
+      ]
+    },
+    {
+      "id": "interim_assignment",
+      "variant": "pta_complex_substitution",
+      "clause": "Art. 73 c. 7",
+      "text": 1,
+      "page": 89,
+      "quote": "pari a Euro 600,00 qualora il dirigente sostituito abbia un incarico di\ndirezione di struttura complessa",
+      "requirement_ids": [
+        "interim_assignment_pta_complex_substitution"
+      ]
+    },
+    {
+      "id": "interim_assignment",
+      "variant": "pta_interim",
+      "clause": "Art. 73 c. 8",
+      "text": 1,
+      "page": 89,
+      "quote": "non verrà corrisposta la\nrelativa indennità mensile di cui al precedente comma 7.",
+      "requirement_ids": [
+        "interim_assignment_pta_interim"
+      ]
+    },
+    {
+      "id": "interim_assignment",
+      "variant": "pta_simple_substitution",
+      "clause": "Art. 73 c. 7",
+      "text": 1,
+      "page": 89,
+      "quote": "pari a Euro 300,00 qualora il dirigente sostituito",
+      "requirement_ids": [
+        "interim_assignment_pta_simple_substitution"
+      ]
+    },
+    {
+      "id": "interim_assignment",
+      "variant": "ral",
+      "clause": "Art. 21 c. 1 lett. c; Art. 58 CCNL 17.12.2020",
+      "text": 1,
+      "page": 71,
+      "quote": "un importo di valore compreso tra\nil 15% ed il 30% del valore economico della retribuzione di posizione prevista per la",
+      "requirement_ids": [
+        "interim_assignment_ral"
+      ]
+    },
+    {
+      "id": "intramural_support",
+      "variant": "pta",
+      "clause": "Art. 29 c. 1 lett. j",
+      "text": 0,
+      "page": 43,
+      "quote": "i criteri generali per l'attribuzione dei proventi dell’attività di supporto alla libera",
+      "requirement_ids": [
+        "intramural_support_pta"
+      ]
+    },
+    {
+      "id": "leave_donation",
+      "variant": "donor",
+      "clause": "Art. 17 c. 1",
+      "text": 1,
+      "page": 25,
+      "quote": "Su base volontaria ed a titolo gratuito, il dirigente e i dirigenti amministrativi,",
+      "requirement_ids": [
+        "leave_donation_donor"
+      ]
+    },
+    {
+      "id": "leave_donation",
+      "variant": "recipient",
+      "clause": "Art. 17 cc. 2-9",
+      "text": 1,
+      "page": 26,
+      "quote": "una misura massima di 30 giorni per\nciascuna domanda,",
+      "requirement_ids": [
+        "leave_donation_recipient"
+      ]
+    },
+    {
+      "id": "legal_assistance",
+      "variant": "aggression",
+      "clause": "Art. 14 c. 2",
+      "text": 0,
+      "page": 25,
+      "quote": "assume ogni onere a difesa per tutti i gradi di giudizio",
+      "requirement_ids": [
+        "legal_assistance_aggression"
+      ]
+    },
+    {
+      "id": "legal_assistance",
+      "variant": "pta_defence",
+      "clause": "Art. 82 cc. 1-2",
+      "text": 1,
+      "page": 95,
+      "quote": "assume a proprio carico, a condizione che non sussista conflitto di interesse,",
+      "requirement_ids": [
+        "legal_assistance_pta_defence"
+      ]
+    },
+    {
+      "id": "legal_assistance",
+      "variant": "pta_recovery",
+      "clause": "Art. 82 c. 4",
+      "text": 1,
+      "page": 96,
+      "quote": "tutti gli oneri sostenuti dall’Azienda o Ente per la sua difesa.",
+      "requirement_ids": [
+        "legal_assistance_pta_recovery"
+      ]
+    },
+    {
+      "id": "legal_assistance",
+      "variant": "secretary_defence",
+      "clause": "Art. 104",
+      "text": 1,
+      "page": 121,
+      "quote": "assumerà a proprio carico, a condizione che non sussista conflitto di",
+      "requirement_ids": [
+        "legal_assistance_secretary_defence"
+      ]
+    },
+    {
+      "id": "legal_fees",
+      "variant": "lawyers",
+      "clause": "Art. 21 c. 1 lett. h",
+      "text": 0,
+      "page": 35,
+      "quote": "i criteri per l’attribuzione dei compensi professionali degli avvocati",
+      "requirement_ids": [
+        "legal_fees_lawyers"
+      ]
+    },
+    {
+      "id": "legal_fees",
+      "variant": "pta",
+      "clause": "Art. 29 c. 1 lett. h",
+      "text": 0,
+      "page": 43,
+      "quote": "i criteri per l’attribuzione dei compensi professionali degli avvocati",
+      "requirement_ids": [
+        "legal_fees_pta"
+      ]
+    },
+    {
+      "id": "liability_insurance",
+      "variant": "pta",
+      "clause": "Art. 83 c. 1",
+      "text": 1,
+      "page": 96,
+      "quote": "con oneri a proprio carico, sulla base di quanto",
+      "requirement_ids": [
+        "liability_insurance_pta"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "full_pay",
+      "clause": "Art. 12 c. 2",
+      "text": 0,
+      "page": 22,
+      "quote": "alla lavoratrice o al lavoratore spettano l’intera retribuzione",
+      "requirement_ids": [
+        "maternity_leave_full_pay"
+      ]
+    },
+    {
+      "id": "military_leave",
+      "variant": "difference",
+      "clause": "Art. 18 c. 2",
+      "text": 1,
+      "page": 27,
+      "quote": "l’amministrazione corrisponde l’eventuale differenza tra lo stipendio in godimento e",
+      "requirement_ids": [
+        "military_leave_difference"
+      ]
+    },
+    {
+      "id": "mobility_incentive",
+      "variant": "ral",
+      "clause": "Art. 52",
+      "text": 1,
+      "page": 67,
+      "quote": "non superiore a sei\nmensilità della retribuzione di posizione minima",
+      "requirement_ids": [
+        "mobility_incentive_ral"
+      ]
+    },
+    {
+      "id": "on_call",
+      "variant": "pta",
+      "clause": "Art. 29 c. 1 lett. k",
+      "text": 0,
+      "page": 43,
+      "quote": "l’eventuale elevazione della misura prevista dall’art.53, comma 6, del CCNL del",
+      "requirement_ids": [
+        "on_call_pta"
+      ]
+    },
+    {
+      "id": "on_call",
+      "variant": "pta_base_shift",
+      "clause": "Art. 92 c. 6",
+      "text": 1,
+      "page": 109,
+      "quote": "pari ad Euro 20,66.",
+      "requirement_ids": [
+        "on_call_pta_base_shift"
+      ]
+    },
+    {
+      "id": "on_call",
+      "variant": "pta_callout",
+      "clause": "Art. 92 c. 6",
+      "text": 1,
+      "page": 109,
+      "quote": "rispettivamente pari a Euro 70,00 e a Euro 140,00.",
+      "requirement_ids": [
+        "on_call_pta_callout"
+      ]
+    },
+    {
+      "id": "paid_absence",
+      "variant": "blood_marrow",
+      "clause": "Art. 27 c. 4",
+      "text": 1,
+      "page": 35,
+      "quote": "con conservazione della retribuzione nei casi previsti da specifiche leggi",
+      "requirement_ids": [
+        "paid_absence_blood_marrow"
+      ]
+    },
+    {
+      "id": "paid_absence",
+      "variant": "disability_care",
+      "clause": "Art. 27 c. 1",
+      "text": 1,
+      "page": 35,
+      "quote": "hanno diritto ad assentarsi per fruire dei tre giorni di cui all'",
+      "requirement_ids": [
+        "paid_absence_disability_care"
+      ]
+    },
+    {
+      "id": "paid_absence",
+      "variant": "events",
+      "clause": "Art. 19 c. 1",
+      "text": 1,
+      "page": 27,
+      "quote": "entro il limite complessivo di\ngiorni otto per ciascun anno;",
+      "requirement_ids": [
+        "paid_absence_events"
+      ]
+    },
+    {
+      "id": "paid_absence",
+      "variant": "marriage",
+      "clause": "Art. 19 cc. 2-4",
+      "text": 1,
+      "page": 27,
+      "quote": "altresì diritto ad assentarsi per 15 giorni consecutivi in occasione del matrimonio.",
+      "requirement_ids": [
+        "paid_absence_marriage"
+      ]
+    },
+    {
+      "id": "paid_assembly",
+      "variant": "union",
+      "clause": "Art. 11 c. 2",
+      "text": 1,
+      "page": 20,
+      "quote": "durante l’orario di lavoro, alle assemblee sindacali per il numero di ore annue retribuite",
+      "requirement_ids": [
+        "paid_assembly_union"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "thirty_days",
+      "clause": "Art. 12 c. 3",
+      "text": 0,
+      "page": 23,
+      "quote": "i primi trenta giorni, computati complessivamente per entrambi i genitori e fruibili",
+      "requirement_ids": [
+        "parental_leave_thirty_days"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "pta_pre_2020",
+      "clause": "Art. 96 c. 3",
+      "text": 1,
+      "page": 114,
+      "quote": "ivi incluso il trattamento\neconomico, fino alla data del loro rientro a tempo pieno.",
+      "requirement_ids": [
+        "part_time_pta_pre_2020"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "secretary",
+      "clause": "Art. 109",
+      "text": 1,
+      "page": 126,
+      "quote": "negoziale di previdenza complementare Perseo-Sirio.",
+      "requirement_ids": [
+        "pension_fund_secretary"
+      ]
+    },
+    {
+      "id": "performance_bonus",
+      "variant": "pta_delegated_duties",
+      "clause": "Art. 73 c. 1",
+      "text": 1,
+      "page": 87,
+      "quote": "Lo svolgimento delle funzioni delegate deve essere riconosciuto in sede di attribuzione",
+      "requirement_ids": [
+        "performance_bonus_pta_delegated_duties"
+      ]
+    },
+    {
+      "id": "performance_bonus",
+      "variant": "pta_large_entity",
+      "clause": "Art. 13 cc. 1-4",
+      "text": 0,
+      "page": 24,
+      "quote": "è attribuita una retribuzione di risultato con\nimporto più elevato di almeno il 25%,",
+      "requirement_ids": [
+        "performance_bonus_pta_large_entity"
+      ]
+    },
+    {
+      "id": "performance_bonus",
+      "variant": "pta_positive_evaluation",
+      "clause": "Art. 77 c. 2",
+      "text": 1,
+      "page": 92,
+      "quote": "L’esito positivo della valutazione annuale di cui al comma 1 comporta",
+      "requirement_ids": [
+        "performance_bonus_pta_positive_evaluation"
+      ]
+    },
+    {
+      "id": "performance_bonus",
+      "variant": "pta_small_entity",
+      "clause": "Art. 13 cc. 1-4",
+      "text": 0,
+      "page": 24,
+      "quote": "è attribuita una retribuzione di risultato con\nimporto più elevato di almeno il 25%,",
+      "requirement_ids": [
+        "performance_bonus_pta_small_entity"
+      ]
+    },
+    {
+      "id": "performance_bonus",
+      "variant": "ral_large_entity",
+      "clause": "Art. 13 cc. 1-4",
+      "text": 0,
+      "page": 24,
+      "quote": "è attribuita una retribuzione di risultato con\nimporto più elevato di almeno il 25%,",
+      "requirement_ids": [
+        "performance_bonus_ral_large_entity"
+      ]
+    },
+    {
+      "id": "performance_bonus",
+      "variant": "ral_small_entity",
+      "clause": "Art. 13 cc. 1-4",
+      "text": 0,
+      "page": 24,
+      "quote": "è attribuita una retribuzione di risultato con\nimporto più elevato di almeno il 25%,",
+      "requirement_ids": [
+        "performance_bonus_ral_small_entity"
+      ]
+    },
+    {
+      "id": "performance_bonus",
+      "variant": "secretary_emergency",
+      "clause": "Art. 39",
+      "text": 0,
+      "page": 54,
+      "quote": "La soglia massima di cui al comma 2 è elevata al 20%",
+      "requirement_ids": [
+        "performance_bonus_secretary_emergency"
+      ]
+    },
+    {
+      "id": "performance_bonus",
+      "variant": "secretary_metro_exception",
+      "clause": "Art. 39",
+      "text": 0,
+      "page": 55,
+      "quote": "I limiti di cui al comma 2-ter possono essere superati negli enti metropolitani",
+      "requirement_ids": [
+        "performance_bonus_secretary_metro_exception"
+      ]
+    },
+    {
+      "id": "performance_bonus",
+      "variant": "secretary_special",
+      "clause": "Art. 39",
+      "text": 0,
+      "page": 54,
+      "quote": "La soglia massima di cui al comma 2 è elevata al 15%",
+      "requirement_ids": [
+        "performance_bonus_secretary_special"
+      ]
+    },
+    {
+      "id": "performance_bonus",
+      "variant": "secretary_standard",
+      "clause": "Art. 39",
+      "text": 0,
+      "page": 54,
+      "quote": "un importo non superiore al 10% del monte salari erogato a ciascun segretario",
+      "requirement_ids": [
+        "performance_bonus_secretary_standard"
+      ]
+    },
+    {
+      "id": "police_judicial_allowance",
+      "variant": "pta",
+      "clause": "Art. 94 c. 3",
+      "text": 1,
+      "page": 110,
+      "quote": "Euro 80,00 mensili lordi,",
+      "requirement_ids": [
+        "police_judicial_allowance_pta"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "pta_complex",
+      "clause": "Art. 30 c. 4",
+      "text": 0,
+      "page": 46,
+      "quote": "Incarico di direzione di struttura complessa",
+      "requirement_ids": [
+        "position_pay_pta_complex"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "pta_director_department",
+      "clause": "Art. 70 c. 1 lett. a",
+      "text": 1,
+      "page": 83,
+      "quote": "ed è remunerato con la maggiorazione di retribuzione\nprevista all’art. 89;",
+      "requirement_ids": [
+        "position_pay_pta_director_department"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "pta_maxima",
+      "clause": "Art. 30 c. 5",
+      "text": 0,
+      "page": 46,
+      "quote": "Valori massimi di retribuzione di posizione",
+      "requirement_ids": [
+        "position_pay_pta_maxima"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "pta_negative_evaluation",
+      "clause": "Art. 81 c. 4",
+      "text": 1,
+      "page": 94,
+      "quote": "è decurtata in una misura non superiore al 40%.",
+      "requirement_ids": [
+        "position_pay_pta_negative_evaluation"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "pta_professional",
+      "clause": "Art. 30 c. 4",
+      "text": 0,
+      "page": 46,
+      "quote": "Incarico di natura professionale anche di alta specializzazione",
+      "requirement_ids": [
+        "position_pay_pta_professional"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "pta_simple",
+      "clause": "Art. 30 c. 4",
+      "text": 0,
+      "page": 46,
+      "quote": "Incarico di direzione di struttura semplice",
+      "requirement_ids": [
+        "position_pay_pta_simple"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "ral_bounds",
+      "clause": "Art. 22 c. 6",
+      "text": 0,
+      "page": 36,
+      "quote": "minimo di € 14.515,11 e nel valore massimo di € 48.084,81.",
+      "requirement_ids": [
+        "position_pay_ral_bounds"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "ral_covered",
+      "clause": "Art. 22 c. 4",
+      "text": 0,
+      "page": 36,
+      "quote": "è incrementato, a decorrere dal 1/1/2024,\ndi € 1.792,44.",
+      "requirement_ids": [
+        "position_pay_ral_covered"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "ral_uncovered",
+      "clause": "Art. 22 c. 5",
+      "text": 0,
+      "page": 36,
+      "quote": "possono adeguare il valore della retribuzione delle posizioni dirigenziali non",
+      "requirement_ids": [
+        "position_pay_ral_uncovered"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "safeguard_ral_pta",
+      "clause": "Art. 31",
+      "text": 1,
+      "page": 38,
+      "quote": "si riduce di 1/3 il primo anno, di un ulteriore terzo il",
+      "requirement_ids": [
+        "position_pay_safeguard_ral_pta"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "secretary_a_large",
+      "clause": "Art. 38 c. 1",
+      "text": 0,
+      "page": 52,
+      "quote": "38.593,00",
+      "requirement_ids": [
+        "position_pay_secretary_a_large"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "secretary_a_metro",
+      "clause": "Art. 38 c. 1",
+      "text": 0,
+      "page": 52,
+      "quote": "46.707,00",
+      "requirement_ids": [
+        "position_pay_secretary_a_metro"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "secretary_a_small",
+      "clause": "Art. 38 c. 1",
+      "text": 0,
+      "page": 52,
+      "quote": "25.507,00",
+      "requirement_ids": [
+        "position_pay_secretary_a_small"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "secretary_available",
+      "clause": "Art. 38 cc. 3-6",
+      "text": 0,
+      "page": 53,
+      "quote": "l'importo della retribuzione di posizione spetta nella misura minima indicata dal",
+      "requirement_ids": [
+        "position_pay_secretary_available"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "secretary_b_large",
+      "clause": "Art. 38 c. 1",
+      "text": 0,
+      "page": 52,
+      "quote": "18.236,00",
+      "requirement_ids": [
+        "position_pay_secretary_b_large"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "secretary_b_small",
+      "clause": "Art. 38 c. 1",
+      "text": 0,
+      "page": 52,
+      "quote": "9.374,00",
+      "requirement_ids": [
+        "position_pay_secretary_b_small"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "secretary_c_small",
+      "clause": "Art. 38 c. 1",
+      "text": 0,
+      "page": 52,
+      "quote": "8.829,00",
+      "requirement_ids": [
+        "position_pay_secretary_c_small"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "secretary_capitol",
+      "clause": "Art. 38 cc. 3-6",
+      "text": 0,
+      "page": 53,
+      "quote": "la soglia massima della retribuzione di posizione di cui al comma 1 può essere",
+      "requirement_ids": [
+        "position_pay_secretary_capitol"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "secretary_floor",
+      "clause": "Art. 38 cc. 3-6",
+      "text": 0,
+      "page": 53,
+      "quote": "la retribuzione di posizione non sia inferiore a quella stabilita nell’Ente",
+      "requirement_ids": [
+        "position_pay_secretary_floor"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "secretary_increment",
+      "clause": "Art. 36 c. 1",
+      "text": 0,
+      "page": 51,
+      "quote": "la retribuzione di posizione in godimento di cui",
+      "requirement_ids": [
+        "position_pay_secretary_increment"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "secretary_metro_cap",
+      "clause": "Art. 38 cc. 3-6",
+      "text": 0,
+      "page": 53,
+      "quote": "Negli Enti metropolitani (città metropolitane e comuni coincidenti con sedi di",
+      "requirement_ids": [
+        "position_pay_secretary_metro_cap"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "secretary_regency",
+      "clause": "Art. 99 c. 1 lett. b",
+      "text": 1,
+      "page": 117,
+      "quote": "criteri per la definizione del trattamento economico spettante al segretario nei casi",
+      "requirement_ids": [
+        "position_pay_secretary_regency"
+      ]
+    },
+    {
+      "id": "position_result_fund",
+      "variant": "absence_cap",
+      "clause": "Art. 29 c. 1",
+      "text": 1,
+      "page": 36,
+      "quote": "non può essere incrementato rispetto alla sua consistenza riferita all’anno",
+      "requirement_ids": [
+        "position_result_fund_absence_cap"
+      ]
+    },
+    {
+      "id": "position_result_fund",
+      "variant": "pta",
+      "clause": "Art. 33",
+      "text": 0,
+      "page": 47,
+      "quote": "pari a € 1.630,02 per ogni dirigente destinatario della presente",
+      "requirement_ids": [
+        "position_result_fund_pta"
+      ]
+    },
+    {
+      "id": "position_result_fund",
+      "variant": "pta_prior_base",
+      "clause": "Artt. 90-91",
+      "text": 1,
+      "page": 105,
+      "quote": "di un importo, su base annua, pari a Euro 338,00 per ogni",
+      "requirement_ids": [
+        "position_result_fund_pta_prior_base"
+      ]
+    },
+    {
+      "id": "position_result_fund",
+      "variant": "pta_result_floor",
+      "clause": "Art. 91 c. 11",
+      "text": 1,
+      "page": 108,
+      "quote": "un importo non inferiore al 70% delle risorse",
+      "requirement_ids": [
+        "position_result_fund_pta_result_floor"
+      ]
+    },
+    {
+      "id": "position_result_fund",
+      "variant": "ral",
+      "clause": "Art. 24 cc. 1-3",
+      "text": 0,
+      "page": 37,
+      "quote": "3,05% del monte salari anno 2021 relativo ai dirigenti di cui alla presente Sezione.",
+      "requirement_ids": [
+        "position_result_fund_ral"
+      ]
+    },
+    {
+      "id": "position_result_fund",
+      "variant": "ral_min_result",
+      "clause": "Art. 57 c. 3",
+      "text": 1,
+      "page": 70,
+      "quote": "a retribuzione di risultato è\ndestinato non meno del 15% delle stesse.",
+      "requirement_ids": [
+        "position_result_fund_ral_min_result"
+      ]
+    },
+    {
+      "id": "position_result_fund",
+      "variant": "secretary",
+      "clause": "Art. 40",
+      "text": 0,
+      "page": 55,
+      "quote": "pari allo 0,80% del monte\nsalari anno 2021 relativo ai segretari comunali e provinciali.",
+      "requirement_ids": [
+        "position_result_fund_secretary"
+      ]
+    },
+    {
+      "id": "secretary_fees",
+      "variant": "statutory",
+      "clause": "Art. 105 cc. 1, 3",
+      "text": 1,
+      "page": 122,
+      "quote": "Per il calcolo del compenso per diritti di segreteria",
+      "requirement_ids": [
+        "secretary_fees_statutory"
+      ]
+    },
+    {
+      "id": "secretary_shared_office",
+      "variant": "position_offset",
+      "clause": "Art. 107 c. 3",
+      "text": 1,
+      "page": 125,
+      "quote": "fino a concorrenza dei seguenti valori massimi:",
+      "requirement_ids": [
+        "secretary_shared_office_position_offset"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "pta_ria_existing",
+      "clause": "Art. 86 c. 1",
+      "text": 1,
+      "page": 99,
+      "quote": "retribuzione individuale di anzianità, ove acquisita;",
+      "requirement_ids": [
+        "seniority_pta_ria_existing"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "rehire_no_ria",
+      "clause": "Art. 68 c. 2",
+      "text": 1,
+      "page": 82,
+      "quote": "posizione iniziale, con esclusione della\nR.I.A. a suo tempo eventualmente maturata",
+      "requirement_ids": [
+        "seniority_rehire_no_ria"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "ria_existing",
+      "clause": "Art. 53 c. 1",
+      "text": 1,
+      "page": 68,
+      "quote": "retribuzione individuale di anzianità, ove acquisita;",
+      "requirement_ids": [
+        "seniority_ria_existing"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "secretary_ria_existing",
+      "clause": "Art. 105 c. 1 lett. b",
+      "text": 1,
+      "page": 122,
+      "quote": "retribuzione individuale di anzianità, ove acquisita;",
+      "requirement_ids": [
+        "seniority_secretary_ria_existing"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "comporto",
+      "clause": "Art. 20 cc. 1-2",
+      "text": 1,
+      "page": 28,
+      "quote": "si sommano\ntutte le assenze per malattia intervenute nei tre anni precedenti",
+      "requirement_ids": [
+        "sickness_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "lifesaving",
+      "clause": "Art. 11 cc. 1-3",
+      "text": 0,
+      "page": 22,
+      "quote": "In tali giornate il personale ha diritto all’intero trattamento economico.",
+      "requirement_ids": [
+        "sickness_lifesaving"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "pay_tiers",
+      "clause": "Art. 20 c. 10",
+      "text": 1,
+      "page": 29,
+      "quote": "intera retribuzione mensile, per i primi 9 mesi di assenza;",
+      "requirement_ids": [
+        "sickness_pay_tiers"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "third_party_recovery",
+      "clause": "Art. 20 c. 16",
+      "text": 1,
+      "page": 30,
+      "quote": "il\nrisarcimento del danno da mancato guadagno da parte del terzo responsabile ottenuto",
+      "requirement_ids": [
+        "sickness_third_party_recovery"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "patron_falls_sunday",
+      "clause": "Art. 10 c. 10",
+      "text": 0,
+      "page": 20,
+      "quote": "Le festività nazionali e la ricorrenza del Santo Patrono della località in cui il",
+      "requirement_ids": [
+        "sunday_holiday_patron_falls_sunday"
+      ]
+    },
+    {
+      "id": "technical_incentive",
+      "variant": "pta",
+      "clause": "Art. 29 c. 1 lett. m",
+      "text": 0,
+      "page": 44,
+      "quote": "i criteri per l’attribuzione degli incentivi per lo svolgimento di funzioni tecniche",
+      "requirement_ids": [
+        "technical_incentive_pta"
+      ]
+    },
+    {
+      "id": "technical_incentive",
+      "variant": "ral",
+      "clause": "Art. 21 c. 1 lett. m",
+      "text": 0,
+      "page": 35,
+      "quote": "i criteri per l’attribuzione degli incentivi per lo svolgimento di funzioni tecniche",
+      "requirement_ids": [
+        "technical_incentive_ral"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "death_indemnity",
+      "clause": "Art. 16 c. 7",
+      "text": 0,
+      "page": 27,
+      "quote": "In caso di decesso del dirigente, l'amministrazione corrisponde agli aventi diritto",
+      "requirement_ids": [
+        "termination_notice_death_indemnity"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "indemnity",
+      "clause": "Art. 16 cc. 3, 8",
+      "text": 0,
+      "page": 27,
+      "quote": "La parte che risolve il rapporto di lavoro senza l’osservanza dei termini di cui al",
+      "requirement_ids": [
+        "termination_notice_indemnity"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "pta_dismissal",
+      "clause": "Art. 16 c. 1",
+      "text": 0,
+      "page": 27,
+      "quote": "otto mesi per dirigenti con anzianità di servizio fino a due anni;",
+      "requirement_ids": [
+        "termination_notice_pta_dismissal"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "pta_resignation",
+      "clause": "Art. 16 c. 1",
+      "text": 0,
+      "page": 27,
+      "quote": "In caso di dimissioni del dirigente i termini di cui alle lett. a) e b) è di tre mesi.",
+      "requirement_ids": [
+        "termination_notice_pta_resignation"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "ral_dismissal",
+      "clause": "Art. 16 c. 1",
+      "text": 0,
+      "page": 26,
+      "quote": "otto mesi per dirigenti con anzianità di servizio fino a due anni;",
+      "requirement_ids": [
+        "termination_notice_ral_dismissal"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "ral_resignation",
+      "clause": "Art. 16 c. 1",
+      "text": 0,
+      "page": 26,
+      "quote": "In caso di dimissioni del dirigente i termini di cui alle lett. a) e b) sono ridotti ad un",
+      "requirement_ids": [
+        "termination_notice_ral_resignation"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "secretary_dismissal",
+      "clause": "Art. 16 c. 1",
+      "text": 0,
+      "page": 27,
+      "quote": "due mesi per i segretari con anzianità di servizio fino a 5 anni;",
+      "requirement_ids": [
+        "termination_notice_secretary_dismissal"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "secretary_resignation",
+      "clause": "Art. 16 c. 1",
+      "text": 0,
+      "page": 27,
+      "quote": "In caso di dimissioni del segretario i termini di cui alle lett. a), b) e c) sono ridotti alla",
+      "requirement_ids": [
+        "termination_notice_secretary_resignation"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "pta_adjustments",
+      "clause": "Art. 31",
+      "text": 0,
+      "page": 47,
+      "quote": "si considerano gli scaglionamenti maturati alla",
+      "requirement_ids": [
+        "termination_tfr_pta_adjustments"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "ral_adjustments",
+      "clause": "Art. 23",
+      "text": 0,
+      "page": 37,
+      "quote": "si considerano gli scaglionamenti maturati alla\ndata di cessazione del rapporto.",
+      "requirement_ids": [
+        "termination_tfr_ral_adjustments"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "secretary_adjustments",
+      "clause": "Art. 37",
+      "text": 0,
+      "page": 52,
+      "quote": "si considerano gli\nscaglionamenti maturati alla data di cessazione del rapporto.",
+      "requirement_ids": [
+        "termination_tfr_secretary_adjustments"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "secretary",
+      "clause": "Art. 105 c. 2",
+      "text": 1,
+      "page": 122,
+      "quote": "una tredicesima mensilità\ncorrisposta nel mese di dicembre di ogni anno.",
+      "requirement_ids": [
+        "thirteenth_month_secretary"
+      ]
+    },
+    {
+      "id": "traffic_fines",
+      "variant": "local_police",
+      "clause": "Art. 21 c. 1 lett. o",
+      "text": 0,
+      "page": 35,
+      "quote": "i criteri di ripartizione dei proventi delle violazioni del Codice della Strada tra le",
+      "requirement_ids": [
+        "traffic_fines_local_police"
+      ]
+    },
+    {
+      "id": "training_reimbursement",
+      "variant": "ral",
+      "clause": "Art. 51 c. 7",
+      "text": 1,
+      "page": 66,
+      "quote": "può concorrere con un proprio contributo alla spesa sostenuta e",
+      "requirement_ids": [
+        "training_reimbursement_ral"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "voluntary",
+      "clause": "Art. 10",
+      "text": 1,
+      "page": 19,
+      "quote": "una quota mensile dello\nstipendio per il pagamento dei contributi sindacali,",
+      "requirement_ids": [
+        "union_dues_voluntary"
+      ]
+    },
+    {
+      "id": "union_secondment",
+      "variant": "ral",
+      "clause": "Art. 25 cc. 1-3",
+      "text": 0,
+      "page": 37,
+      "quote": "Il trattamento economico del personale di cui alla presente sezione in distacco",
+      "requirement_ids": [
+        "union_secondment_ral"
+      ]
+    },
+    {
+      "id": "union_secondment",
+      "variant": "ral_part_time",
+      "clause": "Art. 25 c. 6",
+      "text": 0,
+      "page": 38,
+      "quote": "In caso di distacco part-time o frazionato, l’elemento di garanzia è riproporzionato",
+      "requirement_ids": [
+        "union_secondment_ral_part_time"
+      ]
+    },
+    {
+      "id": "union_secondment",
+      "variant": "ral_pre_2016",
+      "clause": "Art. 61 c. 5",
+      "text": 1,
+      "page": 73,
+      "quote": "la percentuale di cui al comma 1, lett. b) è\napplicata al valore medio nell’anno 2015",
+      "requirement_ids": [
+        "union_secondment_ral_pre_2016"
+      ]
+    },
+    {
+      "id": "union_secondment",
+      "variant": "ral_pre_2022",
+      "clause": "Art. 25 c. 5",
+      "text": 0,
+      "page": 38,
+      "quote": "la percentuale di cui al comma 1, lett. b) è\napplicata al valore medio nell’anno 2021",
+      "requirement_ids": [
+        "union_secondment_ral_pre_2022"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "family_ral_secretary",
+      "clause": "Art. 25",
+      "text": 1,
+      "page": 34,
+      "quote": "senza retribuzione e senza decorrenza dell’anzianità, per un periodo massimo di sei",
+      "requirement_ids": [
+        "unpaid_leave_family_ral_secretary"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "phd",
+      "clause": "Art. 28 c. 2",
+      "text": 1,
+      "page": 36,
+      "quote": "in aspettativa\nper motivi di studio senza assegni",
+      "requirement_ids": [
+        "unpaid_leave_phd"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "serious_family",
+      "clause": "Art. 28 c. 3",
+      "text": 1,
+      "page": 36,
+      "quote": "un’aspettativa senza retribuzione e senza decorrenza dell’anzianità,",
+      "requirement_ids": [
+        "unpaid_leave_serious_family"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "spouse_abroad",
+      "clause": "Art. 23",
+      "text": 1,
+      "page": 32,
+      "quote": "collocamento in aspettativa senza assegni qualora l’amministrazione",
+      "requirement_ids": [
+        "unpaid_leave_spouse_abroad"
+      ]
+    },
+    {
+      "id": "violence_leave",
+      "variant": "paid",
+      "clause": "Art. 14 cc. 1-3",
+      "text": 1,
+      "page": 22,
+      "quote": "Il trattamento economico spettante alla lavoratrice è quello previsto per il congedo",
+      "requirement_ids": [
+        "violence_leave_paid"
+      ]
+    },
+    {
+      "id": "welfare_integrativo",
+      "variant": "company",
+      "clause": "Art. 15 c. 1",
+      "text": 0,
+      "page": 25,
+      "quote": "Le Amministrazioni disciplinano, in sede di contrattazione integrativa di cui all’art.",
+      "requirement_ids": [
+        "welfare_integrativo_company"
+      ]
+    },
+    {
+      "id": "welfare_integrativo",
+      "variant": "fund_ceiling",
+      "clause": "Art. 15 c. 2",
+      "text": 0,
+      "page": 26,
+      "quote": "rispettivamente nel limite del 2,5% e del 5% delle",
+      "requirement_ids": [
+        "welfare_integrativo_fund_ceiling"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "distinct_comporto",
+      "clause": "Art. 22 c. 5",
+      "text": 1,
+      "page": 32,
+      "quote": "Le assenze di cui al comma 1 del presente articolo non sono cumulabili ai fini del",
+      "requirement_ids": [
+        "workplace_injury_distinct_comporto"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "full_pay",
+      "clause": "Art. 22 cc. 1-2",
+      "text": 1,
+      "page": 31,
+      "quote": "In tale periodo spetta l’intera retribuzione di cui all’art. 20 comma 10 lett. a).",
+      "requirement_ids": [
+        "workplace_injury_full_pay"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "scope",
+      "clause": "Art. 1 cc. 1-10",
+      "text": 0,
+      "page": 7,
+      "quote": "Il presente contratto si applica a tutto il personale con rapporto di lavoro a tempo",
+      "reason": "Definizioni del perimetro, non importi o algoritmo di payroll."
+    },
+    {
+      "institute": "relations",
+      "clause": "Art. 3",
+      "text": 0,
+      "page": 10,
+      "quote": "Il sistema delle relazioni sindacali è lo strumento per costruire relazioni stabili tra",
+      "reason": "Regole procedurali di relazioni sindacali, non somme dovute."
+    },
+    {
+      "institute": "union_relations",
+      "clause": "Artt. 3-8",
+      "text": 0,
+      "page": 10,
+      "quote": "Il sistema delle relazioni sindacali è lo strumento per costruire relazioni stabili tra",
+      "reason": "Union information, consultation and bargaining procedures; no directly computable employee payment."
+    },
+    {
+      "institute": "remote_work",
+      "clause": "Art. 9",
+      "text": 0,
+      "page": 18,
+      "quote": "Il lavoro agile di cui alla Legge n. 81/2017 è una delle possibili modalità di",
+      "reason": "Organizational work modality; equal remuneration is a safeguard, not a standalone monetary amount."
+    },
+    {
+      "institute": "training",
+      "clause": "Art. 17",
+      "text": 0,
+      "page": 28,
+      "quote": "Le attività di formazione, considerate ad ogni effetto come attività lavorativa sono",
+      "reason": "Organisation of paid training as work, not an additional payroll institute; 1% budget is employer training expense."
+    },
+    {
+      "institute": "age_management",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 30,
+      "quote": "Nel quadro generale delle politiche di gestione dei dirigenti RAL, dei dirigenti PTA",
+      "reason": "Organizational workforce and health policies, not directly due payroll."
+    },
+    {
+      "institute": "ral_scope",
+      "clause": "Art. 19",
+      "text": 0,
+      "page": 32,
+      "quote": "La presente sezione si applica ai dirigenti con rapporto di lavoro a tempo",
+      "reason": "Defines covered roles; does not itself specify payment."
+    },
+    {
+      "institute": "ral_consultation",
+      "clause": "Art. 20",
+      "text": 0,
+      "page": 33,
+      "quote": "Sono oggetto di confronto:",
+      "reason": "Lists consultation topics, not a payable amount."
+    },
+    {
+      "institute": "pta_scope",
+      "clause": "Art. 26",
+      "text": 0,
+      "page": 40,
+      "quote": "La presente sezione si applica ai dirigenti amministrativi, tecnici e professionali,",
+      "reason": "Defines covered roles; not a monetary institute."
+    },
+    {
+      "institute": "pta_consultation",
+      "clause": "Artt. 27-28",
+      "text": 0,
+      "page": 41,
+      "quote": "Sono oggetto di confronto:",
+      "reason": "Confrontation and regional consultation rules, not directly due remuneration."
+    },
+    {
+      "institute": "secretary_scope",
+      "clause": "Art. 34",
+      "text": 0,
+      "page": 49,
+      "quote": "La presente sezione si applica, secondo le previsioni,",
+      "reason": "Scope and register qualification, not pay."
+    },
+    {
+      "institute": "joint_declaration_1",
+      "clause": "Dichiarazione congiunta n. 1",
+      "text": 0,
+      "page": 56,
+      "quote": "Le parti sono concordi nel ritenere che tutte le somme derivanti da specifiche",
+      "reason": "Requires statutory incentive to transit fund; accounting flow, no new standalone pay amount."
+    },
+    {
+      "institute": "joint_declaration_2",
+      "clause": "Dichiarazione congiunta n. 2",
+      "text": 0,
+      "page": 56,
+      "quote": "Le parti concordano nel ritenere che agli incrementi delle risorse destinate a",
+      "reason": "Exemption from statutory fund ceiling; fund accounting rather than additional individual pay."
+    },
+    {
+      "institute": "joint_declaration_3",
+      "clause": "Dichiarazione congiunta n. 3",
+      "text": 0,
+      "page": 56,
+      "quote": "Premesso che il Ministro della Funzione pubblica ha trasmesso all’Aran",
+      "reason": "Intention to negotiate a future contract; no negotiated pay increase yet due."
+    },
+    {
+      "institute": "joint_declaration_4",
+      "clause": "Dichiarazione congiunta n. 4",
+      "text": 0,
+      "page": 57,
+      "quote": "Le parti concordano di avviare un tavolo tecnico di confronto,",
+      "reason": "Future technical meeting, no presently owed pay."
+    },
+    {
+      "institute": "scope_2020",
+      "clause": "Art. 1",
+      "text": 1,
+      "page": 10,
+      "quote": "Il presente contratto si applica a tutto il personale con rapporto di lavoro a tempo",
+      "reason": "Defines covered occupations; no directly computable payment."
+    },
+    {
+      "institute": "union_relations_2020",
+      "clause": "Artt. 3-9",
+      "text": 1,
+      "page": 13,
+      "quote": "Il sistema delle relazioni sindacali è lo strumento per costruire relazioni stabili tra",
+      "reason": "Union bargaining, consultation, representation and conflict resolution procedures; not employee pay."
+    },
+    {
+      "institute": "individual_contract",
+      "clause": "Art. 12",
+      "text": 1,
+      "page": 21,
+      "quote": "Il contratto di lavoro individuale è stipulato in forma scritta.",
+      "reason": "Contracting process and required written content; no numeric payroll obligation."
+    },
+    {
+      "institute": "civil_unions",
+      "clause": "Art. 15",
+      "text": 1,
+      "page": 23,
+      "quote": "le disposizioni dei CCNL riferite al matrimonio,",
+      "reason": "Equal application of existing marriage provisions; not a separate payment."
+    },
+    {
+      "institute": "service_cause_injury",
+      "clause": "Art. 22 cc. 3-4",
+      "text": 1,
+      "page": 31,
+      "quote": "solo al personale che ha avuto il riconoscimento della causa di servizio",
+      "reason": "Recognition must predate 2011 legislation; no newly accruing cohort in 2026-27; pre-existing cases may still require individual handling."
+    },
+    {
+      "institute": "historic_performance_uplift",
+      "clause": "Art. 30 c. 2",
+      "text": 1,
+      "page": 37,
+      "quote": "di almeno il 30%, rispetto al valore medio pro-capite",
+      "reason": "Superseded by art. 13 CCNL signed 2026; retained only historical period."
+    },
+    {
+      "institute": "disciplinary_principles",
+      "clause": "Artt. 33-34",
+      "text": 1,
+      "page": 39,
+      "quote": "In considerazione degli specifici contenuti professionali, delle particolari",
+      "reason": "Conduct duties and disciplinary procedure, not a payment formula."
+    },
+    {
+      "institute": "disciplinary_misconduct",
+      "clause": "Art. 36 cc. 8-10",
+      "text": 1,
+      "page": 46,
+      "quote": "manifestazioni offensive nei confronti dell’amministrazione",
+      "reason": "Defines misconduct grounds and dismissal grounds, not a payroll amount beyond separately recorded withholding."
+    },
+    {
+      "institute": "disciplinary_conciliation",
+      "clause": "Art. 40",
+      "text": 1,
+      "page": 53,
+      "quote": "La procedura non ha\nnatura obbligatoria.",
+      "reason": "Conciliation process determining a disciplinary sanction, not an independent entitlement."
+    },
+    {
+      "institute": "historic_disapplications",
+      "clause": "Art. 42",
+      "text": 1,
+      "page": 56,
+      "quote": "B) sono disapplicate, in particolare, le seguenti norme previgenti:",
+      "reason": "Historic clauses superseded by this signed text; no newly due pay."
+    },
+    {
+      "institute": "ral_scope_2020",
+      "clause": "Art. 43",
+      "text": 1,
+      "page": 60,
+      "quote": "La presente sezione si applica ai dirigenti con rapporto di lavoro a tempo",
+      "reason": "Defines population and does not create a new pay institute."
+    },
+    {
+      "institute": "ral_consultation_2020",
+      "clause": "Art. 44",
+      "text": 1,
+      "page": 61,
+      "quote": "Sono oggetto di confronto:",
+      "reason": "Union consultation criteria; no direct payment."
+    },
+    {
+      "institute": "territorial_bargaining",
+      "clause": "Artt. 46-47",
+      "text": 1,
+      "page": 63,
+      "quote": "La contrattazione integrativa, ai sensi dell’art. 45, comma 1, può svolgersi anche",
+      "reason": "Procedure for territorial negotiation; individual benefits addressed by applicable clauses."
+    },
+    {
+      "institute": "historic_ral_salary",
+      "clause": "Art. 54 cc. 1-3",
+      "text": 1,
+      "page": 68,
+      "quote": "€ 45.260,77.",
+      "reason": "Earlier tabellare superseded by signed 2026 art. 22 for 2026-27; no current-value row."
+    },
+    {
+      "institute": "historic_ral_position",
+      "clause": "Art. 54 cc. 4-6",
+      "text": 1,
+      "page": 69,
+      "quote": "€ 11.942,67 e nel",
+      "reason": "Earlier min/max superseded by signed 2026 art. 22 for 2026-27."
+    },
+    {
+      "institute": "ral_2020_disapplications",
+      "clause": "Art. 62",
+      "text": 1,
+      "page": 74,
+      "quote": "B) sono disapplicate, in particolare, le seguenti norme previgenti:",
+      "reason": "Prior superseded clauses; not current individual benefit."
+    },
+    {
+      "institute": "pta_2020_scope",
+      "clause": "Art. 63",
+      "text": 1,
+      "page": 76,
+      "quote": "La presente sezione si applica ai dirigenti amministrativi, tecnici e professionali,",
+      "reason": "Defines employee scope only."
+    },
+    {
+      "institute": "pta_2020_consultation",
+      "clause": "Artt. 64-66",
+      "text": 1,
+      "page": 77,
+      "quote": "Sono oggetto di confronto:",
+      "reason": "Union consultation and negotiation process; economic clauses separately inventoried."
+    },
+    {
+      "institute": "pta_contract_setup",
+      "clause": "Art. 67",
+      "text": 1,
+      "page": 80,
+      "quote": "Il rapporto di lavoro a tempo indeterminato o determinato è costituito e regolato da",
+      "reason": "Contract execution procedure; pay identified in economic sections."
+    },
+    {
+      "institute": "pta_career",
+      "clause": "Arts. 69-71",
+      "text": 1,
+      "page": 82,
+      "quote": "Il sistema degli incarichi dirigenziali disciplina le tipologie, la graduazione e le",
+      "reason": "Appointment and career process; pay rates separately surveyed."
+    },
+    {
+      "institute": "pta_evaluation",
+      "clause": "Artt. 74-75",
+      "text": 1,
+      "page": 90,
+      "quote": "la valutazione dei dirigenti costituisce un elemento strategico",
+      "reason": "Performance assessment process; formula covered by result-pay institute."
+    },
+    {
+      "institute": "pta_evaluation_implementation",
+      "clause": "Artt. 75-76, 78-79",
+      "text": 1,
+      "page": 91,
+      "quote": "Gli organismi preposti alla verifica e valutazione dei dirigenti sono:",
+      "reason": "Evaluation institutions and procedures, not themselves payout rules."
+    },
+    {
+      "institute": "pta_freelance",
+      "clause": "Art. 85",
+      "text": 1,
+      "page": 98,
+      "quote": "nessun compenso è\ndovuto per le attività del comma 1 qualora le stesse debbano essere svolte",
+      "reason": "Outside authorized work generally paid by third parties, not employer payroll; institutional functions already covered."
+    },
+    {
+      "institute": "historic_pta_salary",
+      "clause": "Art. 87 cc. 1-3",
+      "text": 1,
+      "page": 100,
+      "quote": "€ 45.260,77.",
+      "reason": "Earlier PTA tabellare superseded by 2026 art. 30."
+    },
+    {
+      "institute": "historic_pta_position",
+      "clause": "Art. 87 c. 4",
+      "text": 1,
+      "page": 100,
+      "quote": "Nuovi valori di retribuzione di posizione minima unificata",
+      "reason": "Earlier PTA fixed position schedule superseded by 2026 art. 30."
+    },
+    {
+      "institute": "pta_grading",
+      "clause": "Art. 89 cc. 8-10",
+      "text": 1,
+      "page": 103,
+      "quote": "La graduazione delle funzioni è effettuata dalle Aziende od Enti",
+      "reason": "Locally decided role grading criteria; not an independent computable amount."
+    },
+    {
+      "institute": "pta_historic_disapplications",
+      "clause": "Art. 96 cc. 1-2",
+      "text": 1,
+      "page": 112,
+      "quote": "B) sono disapplicate, in particolare, le seguenti norme previgenti",
+      "reason": "Predecessor provisions replaced by 2020 text; not standalone 2026 benefit."
+    },
+    {
+      "institute": "pta_overtime",
+      "clause": "Art. 96 c. 4",
+      "text": 1,
+      "page": 114,
+      "quote": "non sono corrisposti i compensi per lavoro straordinario o supplementare.",
+      "reason": "Explicitly no overtime or supplementary-hour remuneration, even grandfathered reduced-work PTA; result bonus may reflect effort."
+    },
+    {
+      "institute": "secretary_admin",
+      "clause": "Artt. 97-103",
+      "text": 1,
+      "page": 116,
+      "quote": "La presente sezione si applica, secondo le previsioni,",
+      "reason": "Scope and administrative appointment procedures; pay provisions inventoried separately."
+    },
+    {
+      "institute": "historic_secretary_salary",
+      "clause": "Art. 106",
+      "text": 1,
+      "page": 123,
+      "quote": "Nuova retribuzione tabellare annua",
+      "reason": "Historical secretary salary scale replaced by 2026 art. 35; no current rates."
+    },
+    {
+      "institute": "historic_secretary_position",
+      "clause": "Art. 107 c. 1",
+      "text": 1,
+      "page": 124,
+      "quote": "Nuova retribuzione di posizione dal 1° gennaio 2018",
+      "reason": "2018 band position amounts replaced by 2026 art. 38."
+    },
+    {
+      "institute": "secretary_revision_committee",
+      "clause": "Art. 110",
+      "text": 1,
+      "page": 126,
+      "quote": "Le Parti, nel concordare sull’opportunità di individuare una struttura retributiva",
+      "reason": "Future commission and research; not a new individual payment."
+    },
+    {
+      "institute": "secretary_2020_disapplications",
+      "clause": "Art. 111",
+      "text": 1,
+      "page": 128,
+      "quote": "A) sono disapplicate, in particolare, le seguenti norme previgenti:",
+      "reason": "Earlier clauses explicitly repealed, some retained previous provisions require separate signed source."
+    },
+    {
+      "institute": "declarations_2020",
+      "clause": "Dichiarazioni congiunte nn. 1, 3-5",
+      "text": 1,
+      "page": 129,
+      "quote": "Con riferimento alla valutazione della performance individuale dei dirigenti le parti,",
+      "reason": "Evaluation and prospective collaboration declarations do not establish new pay; vacation payout quoted in institute."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "All 187 pages read; the earlier agreements that art. 1 c. 11 keeps in force are not yet acquired."
+}
