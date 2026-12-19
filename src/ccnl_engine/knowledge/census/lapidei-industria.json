@@ -11,11 +11,14 @@
         "section": "Art. 93"
       },
       "discriminant": "impiegati_15_to_18",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules.entitlement_tiers",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules_by_category",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add category/seniority-specific entitlement (the only tier is 20 days for everyone), and test this CCNL and variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_lapidei_impiegati_leave_text.py::test_the_impiegati_tiers_of_art_93[impiegato]",
+        "tests/knowledge/ccnl_engine/leave/test_lapidei_impiegati_leave_text.py::test_the_impiegati_tiers_of_art_93[quadro]"
+      ],
+      "remediation": "Recheck art. 93 at the next renewal."
     },
     {
       "id": "annual_leave_impiegati_5_to_15",
@@ -26,11 +29,14 @@
         "section": "Art. 93"
       },
       "discriminant": "impiegati_5_to_15",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules.entitlement_tiers",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules_by_category",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add category/seniority-specific entitlement (the only tier is 20 days for everyone), and test this CCNL and variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_lapidei_impiegati_leave_text.py::test_the_impiegati_tiers_of_art_93[impiegato]",
+        "tests/knowledge/ccnl_engine/leave/test_lapidei_impiegati_leave_text.py::test_the_impiegati_tiers_of_art_93[quadro]"
+      ],
+      "remediation": "Recheck art. 93 at the next renewal."
     },
     {
       "id": "annual_leave_impiegati_over_18",
@@ -41,11 +47,14 @@
         "section": "Art. 93"
       },
       "discriminant": "impiegati_over_18",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules.entitlement_tiers",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules_by_category",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add category/seniority-specific entitlement (the only tier is 20 days for everyone), and test this CCNL and variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_lapidei_impiegati_leave_text.py::test_the_impiegati_tiers_of_art_93[impiegato]",
+        "tests/knowledge/ccnl_engine/leave/test_lapidei_impiegati_leave_text.py::test_the_impiegati_tiers_of_art_93[quadro]"
+      ],
+      "remediation": "Recheck art. 93 at the next renewal."
     },
     {
       "id": "annual_leave_impiegati_up_to_5",
@@ -56,11 +65,14 @@
         "section": "Art. 93"
       },
       "discriminant": "impiegati_up_to_5",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules.default_annual_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules_by_category",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The 20-day default matches four weeks but has no impiegati/seniority-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_lapidei_impiegati_leave_text.py::test_the_impiegati_tiers_of_art_93[impiegato]",
+        "tests/knowledge/ccnl_engine/leave/test_lapidei_impiegati_leave_text.py::test_the_impiegati_tiers_of_art_93[quadro]"
+      ],
+      "remediation": "Recheck art. 93 at the next renewal."
     },
     {
       "id": "annual_leave_intermedi_15_to_19",
@@ -116,11 +128,13 @@
         "section": "Art. 76"
       },
       "discriminant": "operai_four_weeks",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules.default_annual_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules",
       "calculation": "src/ccnl_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_lapidei_impiegati_leave_text.py::test_the_operai_keep_four_weeks"
+      ],
+      "remediation": "Recheck art. 76 at the next renewal."
     },
     {
       "id": "base_salary_apprentice_c_as_final_six_months",
@@ -760,11 +774,14 @@
         "section": "Art. 17"
       },
       "discriminant": "ordinary_30",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.time_supplements.overtime_bands[OT_DIURNO].rate",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.time_supplements.overtime_bands[OT_DIURNO]",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Correct 35% in bundle to signed 30%; add CCNL-specific overtime test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_lapidei_overtime_text.py::test_four_hours_of_overtime[weekday-130]",
+        "tests/knowledge/ccnl_engine/working_time/test_lapidei_overtime_text.py::test_the_bands_of_art_17[OT_DIURNO-0.30]"
+      ],
+      "remediation": "Recheck art. 17 at the next renewal."
     },
     {
       "id": "overtime_sixth_day_40",
@@ -775,11 +792,14 @@
         "section": "Art. 17"
       },
       "discriminant": "sixth_day_40",
-      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.time_supplements.overtime_bands[OT_SESTO_GIORNO]",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No 40% sixth-day overtime band or matching engine dispatch exists; add both and a CCNL-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_lapidei_overtime_text.py::test_four_hours_of_overtime[sixth-day-140]",
+        "tests/knowledge/ccnl_engine/working_time/test_lapidei_overtime_text.py::test_the_bands_of_art_17[OT_SESTO_GIORNO-0.40]"
+      ],
+      "remediation": "A sixth day other than Saturday is stated by the caller as kind saturday."
     },
     {
       "id": "overtime_threshold",

@@ -3264,7 +3264,7 @@
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/Scadenziario/Scadenza/19851/lapidei-industria",
     "verification_status": "verified",
-    "source_hash": "98ae466b144fd2b98de6bf4747211d20984d5cdbf9f87d497a5128b2f2e76d00",
+    "source_hash": "c1f1690ec8c31afeaefcfe49ddbd6d00dd306c7dc29d029270ba10d4cbd2f3c3",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3279,10 +3279,9 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2022-11-01",
-                "value": 0.35,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2008-04-17",
+                "valid_until": null,
+                "value": "0.30"
               }
             ]
           },
@@ -3290,21 +3289,72 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-lapidei-industria-2022",
-                "title": "CCNL Lapidei — Industria 2022",
-                "kind": "tabella_retributiva",
-                "url": "https://www.cdltorino.it/ccnl-lapidei-industria-con-ladeguamento-ipca-in-arrivo-nuovi-minimi/"
+                "document_id": "zione-contratti-e-tabelle-lapidei-ccnl-lapidei-industria-2008-testo-completo-pdf",
+                "title": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+                "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
               },
-              "section": "Art. straordinario — maggiorazione 35%"
+              "page": "26",
+              "section": "Art. 17, comma 8, n. 1",
+              "quote": "1) Lavoro straordinario: 30%"
             },
+            "transformation": "Weekday overtime at 30%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-11-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T00:00:00Z",
+              "effective_from": "2008-04-17",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-lapidei-overtime-rates"
+            }
+          }
+        },
+        {
+          "code": "OT_SESTO_GIORNO",
+          "description": "Straordinario effettuato nel 6° giorno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2008-04-17",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "saturday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "zione-contratti-e-tabelle-lapidei-ccnl-lapidei-industria-2008-testo-completo-pdf",
+                "title": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+                "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+              },
+              "page": "26",
+              "section": "Art. 17, comma 8, n. 1",
+              "quote": "2) Lavoro straordinario effettuato nel 6° giorno: 40%"
+            },
+            "transformation": "The sixth day of the five-day week of art. 9 is the Saturday: overtime stated as kind saturday takes 40%. A sixth day that is not a Saturday is stated by the caller as such.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T00:00:00Z",
+              "effective_from": "2008-04-17",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-lapidei-overtime-rates"
             }
           }
         },
@@ -3315,10 +3365,9 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2022-11-01",
-                "value": 0.5,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2008-04-17",
+                "valid_until": null,
+                "value": "0.50"
               }
             ]
           },
@@ -3326,21 +3375,29 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-lapidei-industria-2022",
-                "title": "CCNL Lapidei — Industria 2022",
-                "kind": "tabella_retributiva",
-                "url": "https://www.cdltorino.it/ccnl-lapidei-industria-con-ladeguamento-ipca-in-arrivo-nuovi-minimi/"
+                "document_id": "zione-contratti-e-tabelle-lapidei-ccnl-lapidei-industria-2008-testo-completo-pdf",
+                "title": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+                "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
               },
-              "section": "Art. straordinario — maggiorazione notturno 50%"
+              "page": "26",
+              "section": "Art. 17, comma 8, n. 6",
+              "quote": "6) Lavoro straordinario notturno: 50%"
             },
+            "transformation": "Night overtime at 50%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-11-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T00:00:00Z",
+              "effective_from": "2008-04-17",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-lapidei-overtime-rates"
             }
           }
         },
@@ -3351,10 +3408,9 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2022-11-01",
-                "value": 0.6,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2008-04-17",
+                "valid_until": null,
+                "value": "0.50"
               }
             ]
           },
@@ -3362,21 +3418,29 @@
             "holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-lapidei-industria-2022",
-                "title": "CCNL Lapidei — Industria 2022",
-                "kind": "tabella_retributiva",
-                "url": "https://www.cdltorino.it/ccnl-lapidei-industria-con-ladeguamento-ipca-in-arrivo-nuovi-minimi/"
+                "document_id": "zione-contratti-e-tabelle-lapidei-ccnl-lapidei-industria-2008-testo-completo-pdf",
+                "title": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+                "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
               },
-              "section": "Art. straordinario — maggiorazione festivo 60%"
+              "page": "26",
+              "section": "Art. 17, comma 8, n. 3",
+              "quote": "3) Lavoro festivo, lavoro straordinario festivi: 50%"
             },
+            "transformation": "Holiday overtime at 50%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-11-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T00:00:00Z",
+              "effective_from": "2008-04-17",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-lapidei-overtime-rates"
             }
           }
         },
@@ -3387,10 +3451,9 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2022-11-01",
-                "value": 0.7,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2008-04-17",
+                "valid_until": null,
+                "value": "0.50"
               }
             ]
           },
@@ -3398,21 +3461,29 @@
             "night_holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-lapidei-industria-2022",
-                "title": "CCNL Lapidei — Industria 2022",
-                "kind": "tabella_retributiva",
-                "url": "https://www.cdltorino.it/ccnl-lapidei-industria-con-ladeguamento-ipca-in-arrivo-nuovi-minimi/"
+                "document_id": "zione-contratti-e-tabelle-lapidei-ccnl-lapidei-industria-2008-testo-completo-pdf",
+                "title": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+                "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
               },
-              "section": "Art. straordinario — notturno festivo 70%"
+              "page": "26",
+              "section": "Art. 17, comma 8, n. 3 and n. 6; non-cumulation in the following sentence",
+              "quote": "Le percentuali di cui sopra non sono cumulabili, intendendosi che la maggiore assorbe la minore."
             },
+            "transformation": "Night holiday overtime: the two 50% rates do not add up, the higher absorbs the lower, so 50%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-11-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T00:00:00Z",
+              "effective_from": "2008-04-17",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-lapidei-overtime-rates"
             }
           }
         }
@@ -3747,6 +3818,102 @@
           "extraction_timestamp": "2026-09-08T00:00:00",
           "verification_status": "unverified",
           "effective_from": "2022-11-01"
+        }
+      }
+    },
+    "leave_rules_by_category": {
+      "impiegato": {
+        "default_annual_days": "20",
+        "entitlement_tiers": [
+          {
+            "service_months_min": 0,
+            "annual_days": "20"
+          },
+          {
+            "service_months_min": 60,
+            "annual_days": "21"
+          },
+          {
+            "service_months_min": 180,
+            "annual_days": "24"
+          },
+          {
+            "service_months_min": 216,
+            "annual_days": "25"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "zione-contratti-e-tabelle-lapidei-ccnl-lapidei-industria-2008-testo-completo-pdf",
+              "title": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+              "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+            },
+            "page": "56",
+            "section": "Art. 93 - Ferie (impiegati)",
+            "quote": "quattro settimane per anzianità di servizio fino ai 5 anni compiuti; - quattro settimane + 1 giorno per anzianità di servizio da oltre i 5 anni e fino ai 15 anni compiuti; - quattro settimane + 4 giorni per anzianità di servizio da oltre i 15 anni e fino ai 18 anni compiuti; - cinque settimane per anzianità di servizio oltre i 18 anni compiuti."
+          },
+          "transformation": "Days of a five-day week: 20, 21 after 5 years of service, 24 after 15, 25 after 18. Quadri take the impiegati's rule (worker-favourable reading). The intermedi of art. 83 have no category of their own in the engine and keep the general 20 days.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "effective_from": "2008-04-17",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-lapidei-impiegati-leave"
+          }
+        }
+      },
+      "quadro": {
+        "default_annual_days": "20",
+        "entitlement_tiers": [
+          {
+            "service_months_min": 0,
+            "annual_days": "20"
+          },
+          {
+            "service_months_min": 60,
+            "annual_days": "21"
+          },
+          {
+            "service_months_min": 180,
+            "annual_days": "24"
+          },
+          {
+            "service_months_min": 216,
+            "annual_days": "25"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "zione-contratti-e-tabelle-lapidei-ccnl-lapidei-industria-2008-testo-completo-pdf",
+              "title": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+              "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+            },
+            "page": "56",
+            "section": "Art. 93 - Ferie (impiegati)",
+            "quote": "quattro settimane per anzianità di servizio fino ai 5 anni compiuti; - quattro settimane + 1 giorno per anzianità di servizio da oltre i 5 anni e fino ai 15 anni compiuti; - quattro settimane + 4 giorni per anzianità di servizio da oltre i 15 anni e fino ai 18 anni compiuti; - cinque settimane per anzianità di servizio oltre i 18 anni compiuti."
+          },
+          "transformation": "Days of a five-day week: 20, 21 after 5 years of service, 24 after 15, 25 after 18. Quadri take the impiegati's rule (worker-favourable reading). The intermedi of art. 83 have no category of their own in the engine and keep the general 20 days.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "effective_from": "2008-04-17",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-lapidei-impiegati-leave"
+          }
         }
       }
     },
@@ -4261,6 +4428,48 @@
         ],
         "findings": [
           "Coverage note 11 called the cap across episodes unmodelled (limitation sickness_pay_cap_across_episodes), resolved on 2026-12-04 with SicknessCumulation."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-lapidei-overtime-rates",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The overtime maggiorazioni against art. 17 of the signed 2008 text (p. 26) and the renewals of 2013, 2022 and 2025, which do not amend it.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+            "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+          }
+        ],
+        "findings": [
+          "The overtime bands held 35%, 50%, 60% and 70% from an unverified payroll-consultant page. Art. 17 c. 8: overtime 30%, holiday overtime 50%, night overtime 50%, and the rates are not cumulative. The bands now hold 30%, 50%, 50% and 50%. The 40% of overtime on the sixth day (n. 2) is not modelled. The 2016 and 2019 renewals were not read; secondary consolidated texts print the same 30/40/50/50."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-lapidei-impiegati-leave",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The ferie of the impiegati, art. 93 of the signed 2008 text (p. 56).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules_by_category"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+            "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+          }
+        ],
+        "findings": [
+          "Every worker had 20 days. Art. 93 grants the impiegati four weeks up to 5 years of service, four weeks and 1 day to 15, four weeks and 4 days to 18, five weeks beyond. The impiegati and quadri now take 20, 21, 24 and 25 days. The intermedi tiers of art. 83 are not modelled: the engine has no intermedio category."
         ]
       }
     ]
