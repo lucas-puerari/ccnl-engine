@@ -42,13 +42,16 @@ class _OfDays(Protocol):
     def days(self) -> int: ...
 
 
-def with_week_divisor(ccnl: CCNL, full_time: WeeklyHours | None) -> CCNL:
+def with_week_divisor(
+    ccnl: CCNL, full_time: WeeklyHours | None, category: WorkerCategory | None = None
+) -> CCNL:
     """Return ``ccnl`` with the hourly divisor of the full-time week stated.
 
     Args:
         ccnl: The CCNL of the run.
         full_time: ``Employment.full_time_weekly_hours``, the normal week of
             the employment; ``None`` when not stated.
+        category: The worker's category, for a divisor of some categories.
 
     Returns:
         ``ccnl`` whose ``parameters.hourly_divisor`` is, in every period
@@ -61,7 +64,12 @@ def with_week_divisor(ccnl: CCNL, full_time: WeeklyHours | None) -> CCNL:
     if rules is None or supplements is None or full_time is None:
         return ccnl
     week = next(
-        (w for w in supplements.week_divisors if w.weekly_hours == full_time.value),
+        (
+            w
+            for w in supplements.week_divisors
+            if w.weekly_hours == full_time.value
+            and (w.categories is None or category in w.categories)
+        ),
         None,
     )
     if week is None:
