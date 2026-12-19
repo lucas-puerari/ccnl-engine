@@ -1190,9 +1190,22 @@
       "discriminant": "comporto 394 days 909 window; Il periodo di conservazione del posto di 13 mesi è pari a 394 giorni di calendario, incrementato di ulteriori due mesi, pari a 455 giorni di calendario per i lavoratori con disabilità certificata ex l. 68/99.",
       "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.sickness_rules.comporto_windows; work_rules.sickness_rules_by_category.operaio.comporto_windows — Il periodo di conservazione del posto di 13 mesi è pari a 394 giorni di calendario, incrementato di ulteriori due mesi, pari a 455 giorni di calendario per i lavoratori con disabilità certificata ex l. 68/99.",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a focused calzaturiero-assocalzaturifici pytest case exercising Art. 58 B comporto_394_days_909_window (including the quoted threshold/rate); check the bundle value and engine selection against the signed clause. Existing test checks one episode and hospital exclusion, not the 909-day rolling window with multiple episodes."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_comporto_window_text.py::test_two_illnesses_sum_in_the_window[94-False-impiegati]",
+        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_comporto_window_text.py::test_two_illnesses_sum_in_the_window[94-False-operai]",
+        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_comporto_window_text.py::test_two_illnesses_sum_in_the_window[95-True-impiegati]",
+        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_comporto_window_text.py::test_two_illnesses_sum_in_the_window[95-True-operai]",
+        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_comporto_window_text.py::test_the_hospital_stays_leave_the_count[124-False-impiegati]",
+        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_comporto_window_text.py::test_the_hospital_stays_leave_the_count[124-False-operai]",
+        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_comporto_window_text.py::test_the_hospital_stays_leave_the_count[125-True-impiegati]",
+        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_comporto_window_text.py::test_the_hospital_stays_leave_the_count[125-True-operai]",
+        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_comporto_window_text.py::test_an_illness_before_the_window_does_not_count[394-False-impiegati]",
+        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_comporto_window_text.py::test_an_illness_before_the_window_does_not_count[394-False-operai]",
+        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_comporto_window_text.py::test_an_illness_before_the_window_does_not_count[395-True-impiegati]",
+        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_comporto_window_text.py::test_an_illness_before_the_window_does_not_count[395-True-operai]"
+      ],
+      "remediation": "Art. 58 B (renewal of 17 July 2024, PDF pp. 16-17): 394 days of one illness or several in the 909 days up to the sick day, hospital stays left out, tested over two illnesses, a hospital stay of the earlier one and an illness before the window, for the general rules and the operai. Recheck when the text changes."
     },
     {
       "id": "sickness_fixed_term_comporto",
