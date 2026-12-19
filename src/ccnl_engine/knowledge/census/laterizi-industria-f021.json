@@ -1105,16 +1105,15 @@
         "section": "Art. 93"
       },
       "discriminant": "impiegati_six_plus_six",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sickness_rules_by_category",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_impiegati_six_months_in_full_six_at_half[day-181]",
-        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_impiegati_six_months_in_full_six_at_half[day-1]",
-        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_impiegati_six_months_in_full_six_at_half[day-361]",
-        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_impiegati_six_months_in_full_six_at_half[day-421]"
+        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_text.py::test_six_months_full_and_six_half[day-180]",
+        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_text.py::test_six_months_full_and_six_half[day-181]",
+        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_text.py::test_six_months_full_and_six_half[day-361]"
       ],
-      "remediation": "Recheck arts. 33, 77, 81, 88 and 93 at the next renewal."
+      "remediation": "Recheck the 6 + 6 months of artt. 77 and 93 against the signed text when it changes."
     },
     {
       "id": "sickness_life_saving_comporto",
@@ -1155,17 +1154,15 @@
         "section": "Art. 77"
       },
       "discriminant": "operai_six_plus_six",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sickness_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_six_months_without_sickness_restart_the_treatment",
-        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_operai_six_months_in_full_six_at_half[day-181]",
-        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_operai_six_months_in_full_six_at_half[day-1]",
-        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_operai_six_months_in_full_six_at_half[day-361]",
-        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_operai_six_months_in_full_six_at_half[day-421]"
+        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_text.py::test_six_months_full_and_six_half[day-180]",
+        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_text.py::test_six_months_full_and_six_half[day-181]",
+        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_text.py::test_six_months_full_and_six_half[day-361]"
       ],
-      "remediation": "Recheck arts. 33, 77, 81, 88 and 93 at the next renewal."
+      "remediation": "Recheck the 6 + 6 months of artt. 77 and 93 against the signed text when it changes."
     },
     {
       "id": "sickness_serious_illness_comporto",

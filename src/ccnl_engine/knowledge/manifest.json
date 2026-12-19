@@ -3881,7 +3881,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "f2ceb36d73543946153159e60519a50c7ae766db82a88c77e2cef2f1ca03647c",
+      "source_hash": "5248d9ecc930328a2aea2ef5d06e6d2d93cc348757d9b586c9d0dc0f0ff8690d",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/laterizi-industria-f021.json.gz",
