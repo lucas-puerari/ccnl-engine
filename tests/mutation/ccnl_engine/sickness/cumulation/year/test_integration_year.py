@@ -172,6 +172,120 @@ def test_year_capped_at_the_boundary(days: int, *, capped: bool) -> None:
     assert result.beyond_comporto
 
 
+def _cap_rules(*, exempt: bool, cap: int) -> SicknessRules:
+    return SicknessRules(
+        carenza_integration_rate=_ONE,
+        full_pay_integration_rate=_ONE,
+        integration_year_days=cap,
+        integration_year_hospital_exempt=exempt,
+    )
+
+
+_STAYED = SicknessEpisode(
+    "a",
+    date(2026, 3, 2),
+    date(2026, 3, 11),
+    hospital_stays=((date(2026, 3, 2), date(2026, 3, 4)),),
+)
+
+
+@pytest.mark.parametrize(
+    ("exempt", "today", "capped"),
+    [
+        (True, date(2026, 3, 4), False),
+        (True, date(2026, 3, 11), True),
+        (False, date(2026, 3, 4), True),
+    ],
+    ids=["exempt-stay", "exempt-home", "stay-not-exempt"],
+)
+def test_a_hospital_day_past_the_cap(
+    *, exempt: bool, today: date, capped: bool
+) -> None:
+    """Only a cap that leaves the stays out keeps the day of a stay."""
+    day = CcnlDay(beyond_comporto=False, rate=_ONE, carenza_rate=_ONE)
+
+    result = year_capped(
+        _cap_rules(exempt=exempt, cap=5), lambda: 20, day, (_STAYED,), today
+    )
+
+    assert (result.rate == _ZERO) is capped
+
+
+@pytest.mark.parametrize(
+    ("exempt", "year_days", "capped"),
+    [(True, 8, False), (True, 9, True), (False, 6, True)],
+    ids=["exempt-7-counted", "exempt-8-counted", "not-exempt-6"],
+)
+def test_the_cap_leaves_the_stays_of_the_year_out(
+    *, exempt: bool, year_days: int, capped: bool
+) -> None:
+    """A stay of 3 days in the year: the cap of 5 counts the days less 3."""
+    day = CcnlDay(beyond_comporto=False, rate=_ONE, carenza_rate=_ONE)
+    rules = _cap_rules(exempt=exempt, cap=5)
+
+    result = year_capped(rules, lambda: year_days, day, (_STAYED,), date(2026, 3, 11))
+
+    assert (result.rate == _ZERO) is capped
+
+
+def test_the_stays_of_a_past_year_count() -> None:
+    """Only the stays from 1 January of the day leave the count."""
+    day = CcnlDay(beyond_comporto=False, rate=_ONE, carenza_rate=_ONE)
+    rules = _cap_rules(exempt=True, cap=5)
+
+    result = year_capped(rules, lambda: 6, day, (_STAYED,), date(2027, 1, 5))
+
+    assert result.rate == _ZERO
+
+
+def test_without_the_date_the_stays_are_not_read() -> None:
+    """No date of the day: the cap counts every sick day."""
+    day = CcnlDay(beyond_comporto=False, rate=_ONE, carenza_rate=_ONE)
+    rules = _cap_rules(exempt=True, cap=5)
+
+    assert year_capped(rules, lambda: 6, day, (_STAYED,)).rate == _ZERO
+
+
+def _exempt_day(
+    episode: SicknessEpisode, nth: int, *earlier: SicknessEpisode
+) -> CcnlDay:
+    year = YearTreatment(
+        _cap_rules(exempt=True, cap=5),
+        episode,
+        earlier,
+        SicknessWorker(),
+        lambda _i: _ONE,
+    )
+    return year.day(nth, episode.started_on + timedelta(days=nth - 1))
+
+
+def test_a_day_in_hospital_past_the_cap_keeps_the_integration() -> None:
+    """10 days at home in January, then a stay: its first day is integrated."""
+    start = date(2026, 3, 2)
+    stay = SicknessEpisode(
+        "b", start, start + timedelta(days=2), hospital_stays=((start, start),)
+    )
+
+    assert _exempt_day(stay, 1, _episode("a", date(2026, 1, 5), 10)).rate == _ONE
+    assert _exempt_day(stay, 2, _episode("a", date(2026, 1, 5), 10)).rate == _ZERO
+
+
+@pytest.mark.parametrize(("nth", "rate"), [(2, _ONE), (3, _ZERO)], ids=["5th", "6th"])
+def test_the_stays_of_an_earlier_illness_leave_the_count(
+    nth: int, rate: Decimal
+) -> None:
+    """6 days in January, 3 of them in hospital: the March days count from 3."""
+    january = date(2026, 1, 5)
+    earlier = SicknessEpisode(
+        "a",
+        january,
+        january + timedelta(days=5),
+        hospital_stays=((january, january + timedelta(days=2)),),
+    )
+
+    assert _exempt_day(_episode("b", date(2026, 3, 2), 3), nth, earlier).rate == rate
+
+
 def test_a_cap_alone_counts_the_year() -> None:
     """The cap opens the counted treatment even without a comporto window."""
     rules = SicknessRules(

@@ -27,7 +27,8 @@ from ccnl_engine.termination.notice.training.rules import extended, extension
 if TYPE_CHECKING:
     from ccnl_engine.employment.period.inputs import DismissalGround
     from ccnl_engine.seniority.inputs import SeniorityFact
-    from ccnl_engine.termination.notice.models import NoticeBand, NoticeRules
+    from ccnl_engine.termination.notice.band.models import NoticeBand
+    from ccnl_engine.termination.notice.models import NoticeRules
     from ccnl_engine.termination.notice.services import NoticeTerms
 
 __all__ = ["counted_service", "per_year", "service_band"]

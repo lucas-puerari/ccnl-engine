@@ -298,6 +298,49 @@
         "findings": [
           "The bundle paid 100% for the whole 420-day comporto of one episode; art. 55 pays 8 months in full and 4 at half, summing the episodes within 30 months."
         ]
+      },
+      {
+        "id": "2026-12-19-ai-cemento-quadri-allowance",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 29 B and 44 of the CCNL 2025 (PDF pp. 105 and 135), the indennità di funzione.",
+        "independence": "same_process",
+        "checked": [
+          "levels[AD3].fixed_allowances[INDENNITA_FUNZIONE]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+            "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
+          }
+        ],
+        "findings": [
+          "The bundle paid the 41.32 indennità di funzione to every AD3 worker; arts. 29 B and 44 pay it to the quadri only, a subset of the third level of the area direttiva. Now role 'quadro'."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-cemento-minimi-2025",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 44 of the CCNL of 8 May 2025 (PDF pp. 133-135), the minimi of every level at the four dates and their start dates.",
+        "independence": "same_process",
+        "checked": [
+          "levels.*.base_salary"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+            "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
+          }
+        ],
+        "findings": [
+          "Every cell of the minimi table matches, AE1 with the superminimo collettivo of 7.75 (p. 135); each tranche is the minimo before it plus the increase of p. 133.",
+          "The increases table dates the second and third tranches 01/12/2026 and 01/12/2027, the minimi table 01/10/2026 and 01/10/2027. Maintainer decision of 2026-12-19 (general criterion: worker-favourable reading): October, as the bundle had; the press of the renewal gives 1 October too."
+        ]
       }
     ]
   },
@@ -3621,7 +3664,7 @@
         },
         {
           "code": "INDENNITA_FUNZIONE",
-          "description": "Indennita di funzione Quadro — Area Direttiva 3 (Art. 15)",
+          "description": "Indennità di funzione dei quadri, area direttiva 3° livello (artt. 29 B punto 7 e 44)",
           "months_per_year": "13",
           "monthly": {
             "periods": [
@@ -3657,22 +3700,31 @@
               }
             ]
           },
+          "role": "quadro",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "cemento-stampa-ccnl-2025-no-ugl-pdf",
-                "title": "cemento-stampa-ccnl-2025-no-ugl-pdf",
+                "document_id": "cemento-calce-gesso-industria-tables-0577ad1f",
+                "title": "cemento-calce-gesso-industria: tabelle retributive (agreement.pdf)",
                 "kind": "associazione",
-                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf"
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+                "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
               },
-              "section": "Tabella retributiva"
+              "page": "105",
+              "section": "Art. 29 B, punto 7 (quadri); art. 44, p. 135",
+              "quote": "a decorrere dalla data di attribuzione della qualifica di quadro, ai lavoratori interessati, in aggiunta al trattamento economico previsto per il terzo livello dell’area direttiva, viene corrisposta una indennità di funzione nella misura di cui al successivo art.44 [...] Tale indennità è utile ai fini del computo degli istituti determinati sulla base della retribuzione di fatto."
             },
+            "transformation": "41.32 a month to the quadri only: the AD3 workers the employer has given the qualifica di quadro (art. 29 B punti 2 and 6), stated as the role 'quadro' (Employment.roles). An AD3 worker who is not a quadro is paid none; unstated roles pay none, as every quadro allowance of the bundles.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T06:00:00Z",
+              "effective_from": "2024-12-31",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T06:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-cemento-quadri-allowance"
             }
           }
         }
@@ -3800,7 +3852,7 @@
     "effective_until": null,
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
     "verification_status": "verified",
-    "source_hash": "26b0055fb77d3c89a644c5943dbbb12954929c0bd0a0a22e2f7e6c0e614a3d43",
+    "source_hash": "0ab74f37f70884ea42f5e9ff88c51ee306ce0c5a013a4afa397982caef24e6db",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

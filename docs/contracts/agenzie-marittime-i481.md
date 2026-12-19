@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-09-13 |
-| **Last review** | 2026-12-20 |
+| **Last review** | 2026-12-19 |
 | **Latest salary tranche** | 2026-09-01 |
 
 ## Review history
@@ -69,7 +69,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | The residual function_allowance_on_fourteenth, settled by the maintainer decision of 2026-12-05. | corrected | The indennità di funzione enters the quattordicesima as one of the 'eventuali altri aumenti comunque denominati' of the retribuzione globale of art. 20 (maintainer decision of 2026-12-05). |
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 40-41 notice, CCNL Agenzie marittime 2021-2023, PDF pp. 39-40. | confirmed | Impiegati by level and service with a pre-April-2004 row over ten years; non-clerical staff six working days from Monday; resignation half of the notice; indemnity out of the TFR. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Holidays on a Sunday, Saturday or another holiday, art. 17. | corrected | The rule was derived from another copy; checked on the signed text: 1/22 on a Sunday, a Saturday or another holiday, nothing on the compensatory rest day. 4 October, a national holiday from 2026, was missing although art. 17 takes in every variation set by the authority. |
-| 2026-12-20 | claude-opus-5-5 (ai) | Art. 42 bis of the CCNL of 30 July 2021 (p. 42) and the renewal of 13 September 2024 (p. 11), the Cassa Mutua contribution. | corrected | The bundle had no Cassa Mutua: 21 euro a month from 2014 and 26 from October 2024, with the 10% solidarity contribution. The 2024 welfare (60 a year, 150 in January 2025 and 2026) is paid on a welfare platform or as ticket compliments: not a pay item. |
+| 2026-12-19 | claude-opus-5-5 (ai) | Art. 42 bis of the CCNL of 30 July 2021 (p. 42) and the renewal of 13 September 2024 (p. 11), the Cassa Mutua contribution. | corrected | The bundle had no Cassa Mutua: 21 euro a month from 2014 and 26 from October 2024, with the 10% solidarity contribution. The 2024 welfare (60 a year, 150 in January 2025 and 2026) is paid on a welfare platform or as ticket compliments: not a pay item. |
 
 ## Salary table
 
