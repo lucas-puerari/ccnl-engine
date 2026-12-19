@@ -12,21 +12,30 @@ Chimica art. 40 B-C (text of 2006) and art. 31 B (renewal of 2025):
 - the therapy days of oncological and degenerative illnesses are left out
   of the comporto "fino ad un massimo di un periodo pari al 100% del
   periodo di comporto spettante" (``therapy_cap_share``).
+
+Ceramica art. 37 keeps the pay of those days out: the 50% periods "sono
+prolungati di un ulteriore numero di giornate pari a quelle di ricovero
+ospedaliero (fino ad un massimo di 60 giorni)" (``therapy_unpaid``).
 """
 
 from __future__ import annotations
 
 import math
+from dataclasses import replace
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.errors import MissingRequiredFactError
 
 if TYPE_CHECKING:
+    from datetime import date
+
+    from ccnl_engine.sickness.cumulation.rules import CcnlDay, CumulativeTreatment
     from ccnl_engine.sickness.cumulation.worker import SicknessWorker
     from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
     from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
 
-__all__ = ["band_of", "disabled_limit", "therapy_left_out"]
+__all__ = ["band_of", "disabled_limit", "therapy_day", "therapy_left_out"]
 
 
 def band_of(
@@ -89,3 +98,20 @@ def therapy_left_out(cumulation: SicknessCumulation, days: int, limit: int) -> i
     if share is None:
         return days
     return min(days, int(limit * share))
+
+
+def therapy_day(
+    treatment: CumulativeTreatment, day: date, ccnl_day: CcnlDay
+) -> CcnlDay:
+    """Return ``ccnl_day``, unpaid past the comporto the therapy days extend.
+
+    Returns:
+        ``ccnl_day`` at no rate when the CCNL leaves those days unpaid
+        (``therapy_unpaid``) and ``day`` is past the comporto counted with
+        the therapy days; ``ccnl_day`` otherwise.
+    """
+    if not treatment.cumulation.therapy_unpaid or ccnl_day.beyond_comporto:
+        return ccnl_day
+    if treatment.comporto_count(day, therapy=False) <= treatment.comporto_limit():
+        return ccnl_day
+    return replace(ccnl_day, rate=Decimal(0), carenza_rate=Decimal(0))

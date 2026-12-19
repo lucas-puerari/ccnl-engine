@@ -1326,11 +1326,17 @@
         "section": "Art. 37"
       },
       "discriminant": "compensation",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.sickness_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.sickness_rules.cumulation",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "No collected exact test for this CCNL and clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_the_pay_steps_up_to_the_comporto[up-to-3-years]",
+        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_the_pay_steps_up_to_the_comporto[3-to-6-years]",
+        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_the_pay_steps_up_to_the_comporto[over-6-years]",
+        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_the_pay_starts_anew_after_two_months_of_work[after-two-months]",
+        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_the_pay_starts_anew_after_two_months_of_work[before-two-months]"
+      ],
+      "remediation": "Pay months converted at 365/12 rounded half up (91, 183, 243; 122, 213, 304; 213, 365), the convention of the comporto; the two months of work of the restart are 61 days. The net target (retribuzione di fatto netta) rides on net_basis; recheck art. 37 at the next renewal."
     },
     {
       "id": "sickness_comporto",
@@ -1341,12 +1347,12 @@
         "section": "Art. 37"
       },
       "discriminant": "comporto",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.sickness_rules.comporto_windows",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.sickness_rules.cumulation",
       "calculation": "src/ccnl_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_comporto_exclusions_text.py::test_the_comporto_by_seniority_over_36_months",
-        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_comporto_exclusions_text.py::test_hospital_stays_up_to_60_days"
+        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_the_comporto_by_seniority_over_36_months",
+        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_hospital_stays_prolong_the_half_pay_and_the_comporto[stay-of-90]"
       ],
       "remediation": "Recheck art. 37 at the next renewal; the comporto of a vertical part-timer (Parte V) is a separate row."
     },
@@ -1359,11 +1365,14 @@
         "section": "Art. 37"
       },
       "discriminant": "hospital_extension",
-      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.sickness_rules.cumulation",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_hospital_stays_prolong_the_half_pay_and_the_comporto[stay-of-90]",
+        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_hospital_stays_prolong_the_half_pay_and_the_comporto[stay-of-30]"
+      ],
+      "remediation": "The 50% runs to the comporto, which the stays (up to 60 days) extend: the pay is prolonged by the same days. Recheck art. 37 at the next renewal."
     },
     {
       "id": "sickness_part_time_comporto",
@@ -1389,16 +1398,16 @@
         "section": "Art. 37 amended 2024"
       },
       "discriminant": "salvavita_2024",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.sickness_rules.comporto_windows",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.sickness_rules.cumulation",
       "calculation": "src/ccnl_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_comporto_exclusions_text.py::test_therapy_days_up_to_the_whole_comporto[8-months]",
-        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_comporto_exclusions_text.py::test_therapy_days_up_to_the_whole_comporto[12-months]",
-        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_comporto_exclusions_text.py::test_the_stays_and_the_therapies_of_a_serious_illness_add_up",
-        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_comporto_exclusions_text.py::test_the_therapy_days_of_an_illness_that_is_not_serious_count"
+        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_therapy_days_keep_the_job_not_the_pay[8-months]",
+        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_therapy_days_keep_the_job_not_the_pay[10-months]",
+        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_therapy_days_keep_the_job_not_the_pay[12-months]",
+        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_sickness_text.py::test_the_stays_and_the_therapies_add_up"
       ],
-      "remediation": "The caller states the illness (SicknessEpisode.serious_illness) and the therapy days (excluded_comporto_days); the 50% of the 2014 text before 22 July 2024 is not modelled."
+      "remediation": "The caller states the therapy days (SicknessEpisode.excluded_comporto_days) only for the illnesses the clause lists (from 22 July 2024 oncological, SLA, Parkinson, Alzheimer); they keep the job, not the pay (therapy_unpaid). The 50% cap of the 2014 text before 22 July 2024 is not modelled."
     },
     {
       "id": "sunday_holiday_coincident_sunday",

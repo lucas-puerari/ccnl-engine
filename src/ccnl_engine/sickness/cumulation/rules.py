@@ -212,12 +212,13 @@ class CumulativeTreatment:
             )
         return sick - lim.counted_out(self.cumulation, episodes, first, day, days)
 
-    def comporto_count(self, day: date) -> int:
+    def comporto_count(self, day: date, *, therapy: bool = True) -> int:
         """Return the sick days the comporto counts on ``day``.
 
         Returns:
             :meth:`window_days` less the days of long hospital stays the
-            CCNL leaves out, up to their maximum, and the treatment days.
+            CCNL leaves out, up to their maximum, and, unless ``therapy`` is
+            false, the treatment days.
         """
         first, serious = self.window_first(day), self.special_eligible()
         episodes = [e for e in (*self.earlier, self.episode) if self._counted(e)]
@@ -225,12 +226,10 @@ class CumulativeTreatment:
         excluded = events.hospital_left_out(
             self.cumulation, episodes, first, day, serious=serious, days=days
         )
-        therapy = term.therapy_left_out(
-            self.cumulation,
-            lim.treatment_days(self.rules, episodes, first, day, days),
-            self.comporto_limit(),
-        )
-        return self.window_days(day) - excluded - therapy
+        treated = lim.treatment_days(self.rules, episodes, first, day, days)
+        limit = self.comporto_limit()
+        left_out = term.therapy_left_out(self.cumulation, treated * therapy, limit)
+        return self.window_days(day) - excluded - left_out
 
     def comporto_limit(self) -> int:
         """Return the comporto of the band, extended for a serious illness.
@@ -359,7 +358,7 @@ class CumulativeTreatment:
             uncovered_only=self.cumulation.reduced_uncovered_only
             and rate < self.rules.full_pay_integration_rate,
         )
-        return ext.disability_day(self, day, treated)
+        return term.therapy_day(self, day, ext.disability_day(self, day, treated))
 
     def paid_rate(self, day: date) -> Decimal:
         """Return the integration rate of ``day`` by the treatment chain.
