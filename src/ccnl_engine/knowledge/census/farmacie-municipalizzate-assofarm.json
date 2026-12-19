@@ -1,5 +1,531 @@
 {
   "schema_version": 1,
   "ccnl_id": "farmacie-municipalizzate-assofarm",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "allowances_director_turnover",
+      "institute": "allowances",
+      "variant": "director_turnover",
+      "source": {
+        "document_id": "assofarm-accordo-2026-10-22",
+        "section": "Art. 19"
+      },
+      "discriminant": "director's prior-year pharmacy turnover, assignment, leave and illness",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#levels (no turnover allowance)",
+      "calculation": "allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 0/30/60 EUR per month for 12 months, next-month reassignment and 60-day absence exclusions; test."
+    },
+    {
+      "id": "allowances_pharmacist_professional",
+      "institute": "allowances",
+      "variant": "pharmacist_professional",
+      "source": {
+        "document_id": "assofarm-accordo-2026-10-22",
+        "section": "Art. 19 ter"
+      },
+      "discriminant": "registered pharmacist from October 2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#levels[*].fixed_allowances (no IP)",
+      "calculation": "allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 30 EUR for 14 months and inclusion in individual remuneration for a registered pharmacist; test."
+    },
+    {
+      "id": "allowances_pharmacist_special_cumulative",
+      "institute": "allowances",
+      "variant": "pharmacist_special_cumulative",
+      "source": {
+        "document_id": "assofarm-accordo-2026-10-22",
+        "section": "Arts. 10, 19 bis"
+      },
+      "discriminant": "cumulative subordinate pharmacy employment 24 months or 12 years across employers",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#levels[1_2,1_12].fixed_allowances[is].monthly (100/130 EUR; static codes, no cumulative-service progression)",
+      "calculation": "allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The engine reads these level allowances, but cumulative service across employers does not automatically select 1_2/1_12; add this progression and collect an exact CCNL test of 24 months/12 years, 100/130 EUR and 14 payments."
+    },
+    {
+      "id": "allowances_quadri",
+      "institute": "allowances",
+      "variant": "quadri",
+      "source": {
+        "document_id": "assofarm-accordo-2026-10-22",
+        "section": "Art. 19; Allegato C"
+      },
+      "discriminant": "levels 1Q, 1S, 1C",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#levels[*].fixed_allowances",
+      "calculation": "allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 160/150/145 EUR monthly for 14 months and inclusion in individual remuneration."
+    },
+    {
+      "id": "allowances_vaccinator",
+      "institute": "allowances",
+      "variant": "vaccinator",
+      "source": {
+        "document_id": "assofarm-accordo-2026-10-22",
+        "section": "Art. 19 quater"
+      },
+      "discriminant": "enabled pharmacist on company vaccination list",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#levels[*].fixed_allowances (no vaccinator)",
+      "calculation": "allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 20 EUR over twelve months irrespective of vaccine season and exclusion from individual remuneration; test."
+    },
+    {
+      "id": "annual_leave_six_day",
+      "institute": "annual_leave",
+      "variant": "six_day",
+      "source": {
+        "document_id": "assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+        "section": "Art. 14 c. 2"
+      },
+      "discriminant": "six-day schedule",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#work_rules.leave_rules.default_annual_days (26)",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect exact test of 26 days and pro-rata accrual."
+    },
+    {
+      "id": "annual_leave_uneven_hours",
+      "institute": "annual_leave",
+      "variant": "uneven_hours",
+      "source": {
+        "document_id": "assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+        "section": "Art. 14 c. 2"
+      },
+      "discriminant": "uneven weekly distribution",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#work_rules.leave_rules (26 days only)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual entitlement 173 hours for uneven schedules and collect test."
+    },
+    {
+      "id": "base_salary_daily_hourly_divisors",
+      "institute": "base_salary",
+      "variant": "daily_hourly_divisors",
+      "source": {
+        "document_id": "assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+        "section": "Art. 18"
+      },
+      "discriminant": "daily versus hourly calculation",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#parameters.hourly_divisor.periods (173); #work_rules.absence_rules.daily_divisor_method (by_26)",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Engine reads hourly divisor and by_26 daily divisor; collect an exact CCNL test asserting both 173 and 26 in pay calculations."
+    },
+    {
+      "id": "base_salary_dated_levels",
+      "institute": "base_salary",
+      "variant": "dated_levels",
+      "source": {
+        "document_id": "assofarm-accordo-2026-10-22",
+        "section": "Art. 60; Allegato B"
+      },
+      "discriminant": "level and pay date",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#levels[*].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect specific tests of 2026-10 and 2027-07 level table, particularly levels 4 and 5."
+    },
+    {
+      "id": "base_salary_legacy_superminimum",
+      "institute": "base_salary",
+      "variant": "legacy_superminimum",
+      "source": {
+        "document_id": "assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+        "section": "Art. 3 c. 3"
+      },
+      "discriminant": "employee hired by 2012 with protected personal difference",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#levels (no cohort protection)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add protected non-absorbable personal supplement for 14 months, absorbed only on advancement; test."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+        "section": "Arts. 51, 56"
+      },
+      "discriminant": "company productivity agreement and actual achievement",
+      "rule": "company agreement external to bundle",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model company-level targets, pool and attendance allocation, including maternity and injury; test."
+    },
+    {
+      "id": "fourteenth_month_all",
+      "institute": "fourteenth_month",
+      "variant": "all",
+      "source": {
+        "document_id": "assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+        "section": "Art. 20"
+      },
+      "discriminant": "June and partial year",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#parameters.additional_months (14)",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test previous-month pay, 15-day rounding and interruption basis."
+    },
+    {
+      "id": "health_fund_fondo_est",
+      "institute": "health_fund",
+      "variant": "fondo_est",
+      "source": {
+        "document_id": "assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+        "section": "Art. 55"
+      },
+      "discriminant": "non-quadri worker including part-time apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#work_rules (no Fondo Est contribution)",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute employer 10 EUR monthly for eligible workers and quadri alternative; test."
+    },
+    {
+      "id": "maternity_full_global",
+      "institute": "maternity",
+      "variant": "full_global",
+      "source": {
+        "document_id": "assofarm-accordo-2026-10-22",
+        "section": "Art. 33 c. 2"
+      },
+      "discriminant": "mother or substitute father, maternity absence",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#work_rules.absence_rules (daily divisor only; no maternity integration value)",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Configure full global maternity-pay integration, including additional-month accruals and substitute father, in bundle and engine; collect an exact CCNL test."
+    },
+    {
+      "id": "night_work_pharmacy_open_closed",
+      "institute": "night_work",
+      "variant": "pharmacy_open_closed",
+      "source": {
+        "document_id": "assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+        "section": "Art. 21 c. 3"
+      },
+      "discriminant": "open/closed pharmacy door between 22 and 06",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#work_rules.time_supplements",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test distinct 20% open and 10% closed and 30% holiday, including non-cumulation."
+    },
+    {
+      "id": "overtime_festive_2026",
+      "institute": "overtime",
+      "variant": "festive_2026",
+      "source": {
+        "document_id": "assofarm-accordo-2026-10-22",
+        "section": "Art. 22 c. 2"
+      },
+      "discriminant": "holiday overtime from September 2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#work_rules.time_supplements.overtime_bands[OT_FESTIVO].rate.periods (0.30 since 2022; missing 0.40 from September 2026)",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Correct the bundle's festive overtime rate from 30% to 40% effective September 2026; collect exact CCNL tests for 40% festive, 20% weekday and 40% night."
+    },
+    {
+      "id": "paid_leave_civil_union",
+      "institute": "paid_leave",
+      "variant": "civil_union",
+      "source": {
+        "document_id": "assofarm-accordo-2026-10-22",
+        "section": "Art. 16 cc. 7-9"
+      },
+      "discriminant": "marriage or civil union",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#work_rules (no specific 15-day civil union rule)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add 15 calendar days at global daily remuneration for marriage/civil union; test."
+    },
+    {
+      "id": "paid_leave_universal_2027",
+      "institute": "paid_leave",
+      "variant": "universal_2027",
+      "source": {
+        "document_id": "assofarm-accordo-2026-10-22",
+        "section": "Art. 12 bis c. 3"
+      },
+      "discriminant": "all workers since January 2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#work_rules (no ROL entitlement)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute annual 40+32+32 hours in 2027, 2026 legacy cohorts, 38-hour schedule or payable unused balance; test."
+    },
+    {
+      "id": "parental_leave_four_months_or_disabled_child",
+      "institute": "parental_leave",
+      "variant": "four_months_or_disabled_child",
+      "source": {
+        "document_id": "assofarm-accordo-2026-10-22",
+        "section": "Art. 33 c. 5"
+      },
+      "discriminant": "four continuous months or disabled minor exception",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#work_rules.parental_hourly (not integration)",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Integrate 10 percentage points above statutory parental benefit for eligible continuous absence or disabled child; test."
+    },
+    {
+      "id": "pension_contribution_previambiente",
+      "institute": "pension_contribution",
+      "variant": "previambiente",
+      "source": {
+        "document_id": "assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+        "section": "Art. 54"
+      },
+      "discriminant": "enrollment and first employment before or after 1993-04-28",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#work_rules (no Previambiente deduction)",
+      "calculation": "pension_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model 1.5% employer, 1% worker and TFR allocation 2% or 100% by cohort; test."
+    },
+    {
+      "id": "reperibility_peripheral_pharmacist",
+      "institute": "reperibility",
+      "variant": "peripheral_pharmacist",
+      "source": {
+        "document_id": "assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+        "section": "Art. 24"
+      },
+      "discriminant": "peripheral pharmacy with sole pharmacist and on-call duty",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#work_rules.time_supplements (no Art. 24 on-call rates)",
+      "calculation": "reperibility",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Configure and compute 15% monthly on-call, 10% extended opening and 15% above 44 weekly hours; collect exact CCNL tests."
+    },
+    {
+      "id": "seniority_level_scatti",
+      "institute": "seniority",
+      "variant": "level_scatti",
+      "source": {
+        "document_id": "assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+        "section": "Art. 23; Allegato E"
+      },
+      "discriminant": "level and 2014-based biennial accrued increments",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test fifteen increment cap, level amounts and retained level-6 amount after 2026 promotion."
+    },
+    {
+      "id": "sickness_oncology",
+      "institute": "sickness",
+      "variant": "oncology",
+      "source": {
+        "document_id": "assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+        "section": "Art. 32 c. 17"
+      },
+      "discriminant": "oncological illness",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#work_rules.sickness_rules (180 full-pay days)",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 365 full-pay days for oncological cases and paid therapy permits; test."
+    },
+    {
+      "id": "sickness_ordinary_chain",
+      "institute": "sickness",
+      "variant": "ordinary_chain",
+      "source": {
+        "document_id": "assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+        "section": "Art. 32 cc. 1, 2, 7"
+      },
+      "discriminant": "service <= or > 3 years; successive episode within 60 days",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#work_rules.sickness_rules.cumulation",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect test of 180 days at 100%, 180 at 50%, comporto 16/24 months and 60-day chain."
+    },
+    {
+      "id": "sunday_holiday_diurnal_96_hour_threshold",
+      "institute": "sunday_holiday",
+      "variant": "diurnal_96_hour_threshold",
+      "source": {
+        "document_id": "assofarm-accordo-2026-10-22",
+        "section": "Art. 13 cc. 3, 3 bis"
+      },
+      "discriminant": "2026 calendar year cumulative sunday/holiday daytime hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#work_rules.time_supplements",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collected ratio test does not assert 40%, 60% or the 96-hour boundary; add exact-rate and threshold tests."
+    },
+    {
+      "id": "supplementary_work_part_time_35_percent",
+      "institute": "supplementary_work",
+      "variant": "part_time_35_percent",
+      "source": {
+        "document_id": "assofarm-accordo-2026-10-22",
+        "section": "Art. 8 c. 12"
+      },
+      "discriminant": "part-time hours beyond contractual weekly hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#work_rules.time_supplements (no 35% supplementary-work band)",
+      "calculation": "supplementary_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Configure and compute 35% supplement on individual hourly wage for part-time excess hours; collect an exact CCNL test."
+    },
+    {
+      "id": "termination_notice_level_seniority",
+      "institute": "termination_notice",
+      "variant": "level_seniority",
+      "source": {
+        "document_id": "assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+        "section": "Art. 43"
+      },
+      "discriminant": "level, tenure, dismissal or resignation",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test all three service tiers and preavviso calendar starts, interruptions and indemnity."
+    },
+    {
+      "id": "termination_tfr_excluded_elements",
+      "institute": "termination_tfr",
+      "variant": "excluded_elements",
+      "source": {
+        "document_id": "assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+        "section": "Art. 44 c. 2"
+      },
+      "discriminant": "pay element inclusion in TFR base",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#work_rules.notice.tfr_base (false; notice indemnity excluded; other Art. 44 exclusions not configured)",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Engine reads notice.tfr_base; collect an exact CCNL test of excluded notice indemnity, and configure and test remaining Art. 44 exclusions (occasional awards, overtime, holiday/nonpermanent night, unused leave, INPS/INAIL and noncontinuous travel)."
+    },
+    {
+      "id": "thirteenth_month_all",
+      "institute": "thirteenth_month",
+      "variant": "all",
+      "source": {
+        "document_id": "assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+        "section": "Art. 20"
+      },
+      "discriminant": "December and partial year",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test previous-month pay, 15-day rounding and departure pay."
+    },
+    {
+      "id": "time_bank_unspent_hours",
+      "institute": "time_bank",
+      "variant": "unspent_hours",
+      "source": {
+        "document_id": "assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+        "section": "Art. 15 c. 7"
+      },
+      "discriminant": "banked hours not used by June 30 next year",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#work_rules (no time bank)",
+      "calculation": "time_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model paid balance at hourly rate with 20% supplement; test."
+    },
+    {
+      "id": "training_pay_ecm_outside_hours",
+      "institute": "training_pay",
+      "variant": "ecm_outside_hours",
+      "source": {
+        "document_id": "assofarm-accordo-2026-10-22",
+        "section": "Art. 41 bis b"
+      },
+      "discriminant": "pharmacist in eligible ECM outside work hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#work_rules (no ECM fixed six-hour allowance)",
+      "calculation": "training_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add six ordinary paid hours for qualifying ECM course, unless company alternative; test."
+    },
+    {
+      "id": "travel_allowance_overnight",
+      "institute": "travel_allowance",
+      "variant": "overnight",
+      "source": {
+        "document_id": "assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+        "section": "Art. 26 c. 3 lett. c"
+      },
+      "discriminant": "overnight away from municipality",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#work_rules.travel_allowance.daily_share (0.015)",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collected overnight test checks only positive amount, not the contractual 1.5%; add exact-amount test."
+    },
+    {
+      "id": "travel_allowance_travel_hours",
+      "institute": "travel_allowance",
+      "variant": "travel_hours",
+      "source": {
+        "document_id": "assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+        "section": "Art. 26 c. 3 lett. b"
+      },
+      "discriminant": "travel beyond normal day, not actual work",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#work_rules.travel_allowance.travel_hours_share (0.80)",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 80% of individual hourly pay beyond normal hours and avoid stacking with overtime."
+    },
+    {
+      "id": "una_tantum_cohort_2027",
+      "institute": "una_tantum",
+      "variant": "cohort_2027",
+      "source": {
+        "document_id": "assofarm-accordo-2026-10-22",
+        "section": "Art. 60; Allegato D"
+      },
+      "discriminant": "in service on signing and each instalment, 2025-01 through 2026-09 months, level and part-time",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#parameters.una_tantum[0]",
+      "calculation": "una_tantum",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect exact test for each level instalment, cutoff and part-time prorating; collected tests of lost months alone do not verify table values."
+    },
+    {
+      "id": "worker_category_former_level_six",
+      "institute": "worker_category",
+      "variant": "former_level_six",
+      "source": {
+        "document_id": "assofarm-accordo-2026-10-22",
+        "section": "Art. 10"
+      },
+      "discriminant": "worker formerly level 6 on 2026-09-15",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#levels[6].base_salary",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test automatic promotion 2026-10-01 and preservation of old scatti 19.63 EUR each."
+    }
+  ]
 }

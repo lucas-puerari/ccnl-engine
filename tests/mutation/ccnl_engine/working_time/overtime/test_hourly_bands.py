@@ -75,6 +75,7 @@ def test_the_caller_multiplier_prevails() -> None:
     assert rate.paid(event).hourly_rate == Decimal("99.00")
 
 
+@pytest.mark.census("dirigenza-sanitaria-area-sanita-aran")
 @pytest.mark.parametrize(
     ("day", "kind", "amount"),
     [

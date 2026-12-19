@@ -280,6 +280,7 @@ class TestLoadDirigenzaSanitariaMedicoVeterinariaAran:
         assert si.maximum_count == 0
 
 
+@pytest.mark.census("dirigenza-sanitaria-area-sanita-aran")
 class TestLoadDirigenzaSanitariaAreaSanitaAran:
     """Tests for CCNL Area Sanità 2022-2024 — Dirigenti Sanitari (S225)."""
 

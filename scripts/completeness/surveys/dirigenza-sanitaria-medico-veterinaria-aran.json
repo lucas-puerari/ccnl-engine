@@ -1,0 +1,1463 @@
+{
+  "ccnl_id": "dirigenza-sanitaria-medico-veterinaria-aran",
+  "texts": [
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+      "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a",
+      "version": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+      "signed_on": "2026-02-27"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2026/03/2026.02.27-CCNL-Area-sanita-2022-2024.pdf",
+      "sha256": "f99a82fe55b0e7e333e2710df9a0b20448f71b0510f64a5bceb0c728ed78089f",
+      "version": "CCNL Area Sanità 2022-2024, riproduzione firmata",
+      "signed_on": "2026-02-27"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375",
+      "version": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+      "signed_on": "2024-01-23"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9",
+      "version": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+      "signed_on": "2019-12-19"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "additional_services",
+      "variant": "y2019_night_guard",
+      "clause": "Art. 115.2bis",
+      "text": 3,
+      "page": 144,
+      "quote": "480,00 lordi",
+      "requirement_ids": [
+        "additional_services_2019_night_guard"
+      ]
+    },
+    {
+      "id": "additional_services",
+      "variant": "hourly",
+      "clause": "Art. 21 c. 3",
+      "text": 0,
+      "page": 29,
+      "quote": "pari a 80 euro lordi omnicomprensivi",
+      "requirement_ids": [
+        "additional_services_hourly"
+      ]
+    },
+    {
+      "id": "additional_services",
+      "variant": "night_guard",
+      "clause": "Art. 21 c. 6 lett. d",
+      "text": 0,
+      "page": 30,
+      "quote": "la tariffa per ogni turno di guardia notturna è fissata in 640 euro lordi",
+      "requirement_ids": [
+        "additional_services_night_guard"
+      ]
+    },
+    {
+      "id": "advance_payment",
+      "variant": "pending_2025_2027",
+      "clause": "Art. 2 c. 6",
+      "text": 0,
+      "page": 7,
+      "quote": "nelle more della definizione del CCNL relativo al triennio 2025-2027, continua ad",
+      "requirement_ids": [
+        "advance_payment_pending_2025_2027"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "cashout_termination",
+      "clause": "Art. 9 c. 12",
+      "text": 0,
+      "page": 15,
+      "quote": "Le ferie maturate e non godute per esigenze di servizio sono monetizzabili solo",
+      "requirement_ids": [
+        "annual_leave_cashout_termination"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "five_days",
+      "clause": "Art. 9 cc. 1-4",
+      "text": 0,
+      "page": 13,
+      "quote": "la durata delle ferie è di 28 giorni lavorativi.",
+      "requirement_ids": [
+        "annual_leave_five_days"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "part_time_vertical",
+      "clause": "Art. 87 c. 9",
+      "text": 2,
+      "page": 127,
+      "quote": "soppresse proporzionato alle giornate di lavoro prestate nell'anno.",
+      "requirement_ids": [
+        "annual_leave_part_time_vertical"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "six_days",
+      "clause": "Art. 9 cc. 1-4",
+      "text": 0,
+      "page": 13,
+      "quote": "la durata delle ferie è di 32 giorni lavorativi.",
+      "requirement_ids": [
+        "annual_leave_six_days"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "unpaid_sickness_exception",
+      "clause": "Art. 9 c. 16",
+      "text": 0,
+      "page": 15,
+      "quote": "di 18 mesi che non fa maturare le ferie",
+      "requirement_ids": [
+        "annual_leave_unpaid_sickness_exception"
+      ]
+    },
+    {
+      "id": "backpay",
+      "variant": "acquitted_reinstated",
+      "clause": "Art. 52 c. 5",
+      "text": 2,
+      "page": 88,
+      "quote": "Dalla data di riammissione di cui al comma 4, il dirigente ha diritto",
+      "requirement_ids": [
+        "backpay_acquitted_reinstated"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "exhaustion_comprehensive",
+      "clause": "Art. 12 c. 3",
+      "text": 0,
+      "page": 19,
+      "quote": "valore a regime annuo lordo è rideterminato in € 8.889,81.",
+      "requirement_ids": [
+        "base_salary_exhaustion_comprehensive"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "exhaustion_medical",
+      "clause": "Art. 12 c. 2",
+      "text": 0,
+      "page": 18,
+      "quote": "Medici è rideterminato in € 28.546,03 e per i dirigenti Veterinari in € 36.446,59.",
+      "requirement_ids": [
+        "base_salary_exhaustion_medical"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "exhaustion_veterinary",
+      "clause": "Art. 12 c. 2",
+      "text": 0,
+      "page": 18,
+      "quote": "Medici è rideterminato in € 28.546,03 e per i dirigenti Veterinari in € 36.446,59.",
+      "requirement_ids": [
+        "base_salary_exhaustion_veterinary"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "ordinary",
+      "clause": "Art. 11 c. 3",
+      "text": 0,
+      "page": 17,
+      "quote": "dello stipendio tabellare è rideterminato in € 50.005,77.",
+      "requirement_ids": [
+        "base_salary_ordinary"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "specialist_32_hours",
+      "clause": "Art. 86 c. 7",
+      "text": 2,
+      "page": 124,
+      "quote": "Il trattamento economico del dirigente specializzando è riproporzionato",
+      "requirement_ids": [
+        "base_salary_specialist_32_hours"
+      ]
+    },
+    {
+      "id": "bilingual_allowance",
+      "variant": "trentino_alto_adige",
+      "clause": "Art. 82 c. 1",
+      "text": 2,
+      "page": 115,
+      "quote": "nella stessa misura e con le stesse modalità previste per il personale",
+      "requirement_ids": [
+        "bilingual_allowance_trentino_alto_adige"
+      ]
+    },
+    {
+      "id": "biological_rest",
+      "variant": "radiology_15_calendar_days",
+      "clause": "Art. 78 c. 5",
+      "text": 2,
+      "page": 113,
+      "quote": "un periodo di riposo biologico pari a 15",
+      "requirement_ids": [
+        "biological_rest_radiology_15_calendar_days"
+      ]
+    },
+    {
+      "id": "complex_structure_allowance",
+      "variant": "director",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 23,
+      "quote": "è rideterminato in € 11.157,00.",
+      "requirement_ids": [
+        "complex_structure_allowance_director"
+      ]
+    },
+    {
+      "id": "consultancy",
+      "variant": "y2019_95_percent",
+      "clause": "Art. 117.3",
+      "text": 3,
+      "page": 146,
+      "quote": "attribuirne il 95% al dirigente",
+      "requirement_ids": [
+        "consultancy_2019_95_percent"
+      ]
+    },
+    {
+      "id": "disciplinary_fine",
+      "variant": "two_hundred_to_five_hundred",
+      "clause": "Art. 49 c. 4",
+      "text": 2,
+      "page": 81,
+      "quote": "multa da € 200",
+      "requirement_ids": [
+        "disciplinary_fine_two_hundred_to_five_hundred"
+      ]
+    },
+    {
+      "id": "disciplinary_suspension",
+      "variant": "criminal_alimentary",
+      "clause": "Art. 51 c. 7",
+      "text": 2,
+      "page": 86,
+      "quote": "un’indennità alimentare pari al 50% dello stipendio tabellare",
+      "requirement_ids": [
+        "disciplinary_suspension_criminal_alimentary"
+      ]
+    },
+    {
+      "id": "disciplinary_suspension",
+      "variant": "no_pay",
+      "clause": "Art. 49 cc. 5-8",
+      "text": 2,
+      "page": 81,
+      "quote": "La sospensione dal servizio con privazione della retribuzione",
+      "requirement_ids": [
+        "disciplinary_suspension_no_pay"
+      ]
+    },
+    {
+      "id": "domestic_violence_leave",
+      "variant": "ninety_days",
+      "clause": "Art. 36 cc. 1,3",
+      "text": 2,
+      "page": 61,
+      "quote": "per un periodo massimo di congedo di 90 giorni lavorativi",
+      "requirement_ids": [
+        "domestic_violence_leave_ninety_days"
+      ]
+    },
+    {
+      "id": "emergency_room_allowance",
+      "variant": "twelve_hour_shift",
+      "clause": "Art. 79 c. 1",
+      "text": 2,
+      "page": 114,
+      "quote": "una indennità di euro 12,00 lorde per ogni turno",
+      "requirement_ids": [
+        "emergency_room_allowance_twelve_hour_shift"
+      ]
+    },
+    {
+      "id": "exclusivity",
+      "variant": "y2019_medical_5_15",
+      "clause": "Art. 89.4",
+      "text": 3,
+      "page": 108,
+      "quote": "10.167,99",
+      "requirement_ids": [
+        "exclusivity_2019_medical_5_15"
+      ]
+    },
+    {
+      "id": "exclusivity",
+      "variant": "y2019_medical_gt15",
+      "clause": "Art. 89.4",
+      "text": 3,
+      "page": 108,
+      "quote": "13.857,58",
+      "requirement_ids": [
+        "exclusivity_2019_medical_gt15"
+      ]
+    },
+    {
+      "id": "exclusivity",
+      "variant": "y2019_medical_le5",
+      "clause": "Art. 89.4",
+      "text": 3,
+      "page": 108,
+      "quote": "2.519,19",
+      "requirement_ids": [
+        "exclusivity_2019_medical_le5"
+      ]
+    },
+    {
+      "id": "exclusivity_allowance",
+      "variant": "complex_structure",
+      "clause": "Art. 64 c. 3",
+      "text": 2,
+      "page": 100,
+      "quote": "23.461,08",
+      "requirement_ids": [
+        "exclusivity_allowance_complex_structure"
+      ]
+    },
+    {
+      "id": "exclusivity_allowance",
+      "variant": "medical_veterinary_five_to_fifteen",
+      "clause": "Art. 64 c. 3",
+      "text": 2,
+      "page": 100,
+      "quote": "12.913,35",
+      "requirement_ids": [
+        "exclusivity_allowance_medical_veterinary_five_to_fifteen"
+      ]
+    },
+    {
+      "id": "exclusivity_allowance",
+      "variant": "medical_veterinary_over_fifteen",
+      "clause": "Art. 64 c. 3",
+      "text": 2,
+      "page": 100,
+      "quote": "17.599,13",
+      "requirement_ids": [
+        "exclusivity_allowance_medical_veterinary_over_fifteen"
+      ]
+    },
+    {
+      "id": "exclusivity_allowance",
+      "variant": "medical_veterinary_under_five",
+      "clause": "Art. 64 c. 3",
+      "text": 2,
+      "page": 100,
+      "quote": "3.199,37",
+      "requirement_ids": [
+        "exclusivity_allowance_medical_veterinary_under_five"
+      ]
+    },
+    {
+      "id": "exclusivity_allowance",
+      "variant": "nonmedical_five_to_fifteen",
+      "clause": "Art. 64 c. 3",
+      "text": 2,
+      "page": 100,
+      "quote": "7.346,16",
+      "requirement_ids": [
+        "exclusivity_allowance_nonmedical_five_to_fifteen"
+      ]
+    },
+    {
+      "id": "exclusivity_allowance",
+      "variant": "nonmedical_over_fifteen",
+      "clause": "Art. 64 c. 3",
+      "text": 2,
+      "page": 100,
+      "quote": "17.095,93",
+      "requirement_ids": [
+        "exclusivity_allowance_nonmedical_over_fifteen"
+      ]
+    },
+    {
+      "id": "exclusivity_allowance",
+      "variant": "nonmedical_under_five",
+      "clause": "Art. 64 c. 3",
+      "text": 2,
+      "page": 100,
+      "quote": "2.169,22",
+      "requirement_ids": [
+        "exclusivity_allowance_nonmedical_under_five"
+      ]
+    },
+    {
+      "id": "exclusivity_allowance",
+      "variant": "part_time_full",
+      "clause": "Art. 87 c. 10",
+      "text": 2,
+      "page": 127,
+      "quote": "dell’indennità di esclusività del rapporto di lavoro che",
+      "requirement_ids": [
+        "exclusivity_allowance_part_time_full"
+      ]
+    },
+    {
+      "id": "intramural_proceeds",
+      "variant": "diagnostics_cap",
+      "clause": "Art. 91 c. 7 lett. d",
+      "text": 2,
+      "page": 135,
+      "quote": "non può essere superiore al 50 per cento della tariffa",
+      "requirement_ids": [
+        "intramural_proceeds_diagnostics_cap"
+      ]
+    },
+    {
+      "id": "intramural_proceeds",
+      "variant": "team_locally_assigned",
+      "clause": "Art. 90 c. 2 lett. f",
+      "text": 2,
+      "page": 132,
+      "quote": "su indicazione dell’équipe stessa.",
+      "requirement_ids": [
+        "intramural_proceeds_team_locally_assigned"
+      ]
+    },
+    {
+      "id": "judicial_police",
+      "variant": "y2019_monthly",
+      "clause": "Art. 100.3",
+      "text": 3,
+      "page": 125,
+      "quote": "80,00 mensili",
+      "requirement_ids": [
+        "judicial_police_2019_monthly"
+      ]
+    },
+    {
+      "id": "judicial_police_allowance",
+      "variant": "inspector",
+      "clause": "Art. 19",
+      "text": 0,
+      "page": 26,
+      "quote": "L’indennità di cui al comma 1 è stabilita in € 1.239,48 annui.",
+      "requirement_ids": [
+        "judicial_police_allowance_inspector"
+      ]
+    },
+    {
+      "id": "night_guard",
+      "variant": "emergency_room",
+      "clause": "Art. 29 c. 5",
+      "text": 2,
+      "page": 52,
+      "quote": "in € 120,00 per i medesimi turni nei servizi di pronto soccorso.",
+      "requirement_ids": [
+        "night_guard_emergency_room"
+      ]
+    },
+    {
+      "id": "night_guard",
+      "variant": "ordinary",
+      "clause": "Art. 29 c. 5",
+      "text": 2,
+      "page": 52,
+      "quote": "in € 100,00 per ogni turno di guardia notturno e/o festivo;",
+      "requirement_ids": [
+        "night_guard_ordinary"
+      ]
+    },
+    {
+      "id": "night_holiday",
+      "variant": "y2019_holiday_over_half",
+      "clause": "Art. 98.2",
+      "text": 3,
+      "page": 124,
+      "quote": "17,82 lordi",
+      "requirement_ids": [
+        "night_holiday_2019_holiday_over_half"
+      ]
+    },
+    {
+      "id": "night_holiday",
+      "variant": "y2019_holiday_up_to_half",
+      "clause": "Art. 98.2",
+      "text": 3,
+      "page": 124,
+      "quote": "8,91",
+      "requirement_ids": [
+        "night_holiday_2019_holiday_up_to_half"
+      ]
+    },
+    {
+      "id": "night_holiday",
+      "variant": "y2019_night_hour",
+      "clause": "Art. 98.1",
+      "text": 3,
+      "page": 124,
+      "quote": "2,74 lordi",
+      "requirement_ids": [
+        "night_holiday_2019_night_hour"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "ordinary_hourly",
+      "clause": "Art. 77 c. 1",
+      "text": 2,
+      "page": 112,
+      "quote": "€ 2,74 lordi per ogni ora di servizio",
+      "requirement_ids": [
+        "night_work_ordinary_hourly"
+      ]
+    },
+    {
+      "id": "notice",
+      "variant": "y2019_employer_eight_months",
+      "clause": "Art. 104.1",
+      "text": 3,
+      "page": 127,
+      "quote": "8 mesi per dirigenti con anzianità di servizio fino a 2 anni",
+      "requirement_ids": [
+        "notice_2019_employer_eight_months"
+      ]
+    },
+    {
+      "id": "notice",
+      "variant": "y2019_resignation_three_months",
+      "clause": "Art. 104.2",
+      "text": 3,
+      "page": 127,
+      "quote": "è di tre mesi",
+      "requirement_ids": [
+        "notice_2019_resignation_three_months"
+      ]
+    },
+    {
+      "id": "on_call",
+      "variant": "standby",
+      "clause": "Art. 30 c. 7",
+      "text": 2,
+      "page": 54,
+      "quote": "La pronta disponibilità dà diritto ad una indennità oraria di euro 2,00 lorde,",
+      "requirement_ids": [
+        "on_call_standby"
+      ]
+    },
+    {
+      "id": "one_time",
+      "variant": "y2019_paid_2017",
+      "clause": "Art. 90ter.1",
+      "text": 3,
+      "page": 109,
+      "quote": "540,00",
+      "requirement_ids": [
+        "one_time_2019_paid_2017"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "day",
+      "clause": "Art. 8 c. 3",
+      "text": 0,
+      "page": 13,
+      "quote": "€ 30,72 per lo straordinario diurno;",
+      "requirement_ids": [
+        "overtime_day"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "night_holiday",
+      "clause": "Art. 8 c. 3",
+      "text": 0,
+      "page": 13,
+      "quote": "€ 40,07 per lo straordinario notturno-festivo.",
+      "requirement_ids": [
+        "overtime_night_holiday"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "night_or_holiday",
+      "clause": "Art. 8 c. 3",
+      "text": 0,
+      "page": 13,
+      "quote": "€ 34,73 per lo straordinario notturno o festivo;",
+      "requirement_ids": [
+        "overtime_night_or_holiday"
+      ]
+    },
+    {
+      "id": "paid_consultation",
+      "variant": "ninety_five_percent",
+      "clause": "Art. 91 c. 3",
+      "text": 2,
+      "page": 134,
+      "quote": "il 95% al dirigente avente diritto",
+      "requirement_ids": [
+        "paid_consultation_ninety_five_percent"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "bereavement",
+      "clause": "Art. 33 c. 1",
+      "text": 2,
+      "page": 58,
+      "quote": "giorni tre per evento da fruire entro sette giorni lavorativi dal decesso",
+      "requirement_ids": [
+        "paid_leave_bereavement"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "personal_hours",
+      "clause": "Art. 34 c. 1",
+      "text": 2,
+      "page": 59,
+      "quote": "per 18 ore retribuite nell’anno solare per motivi personali o familiari",
+      "requirement_ids": [
+        "paid_leave_personal_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "wedding",
+      "clause": "Art. 33 c. 2",
+      "text": 2,
+      "page": 59,
+      "quote": "15 giorni consecutivi in occasione di",
+      "requirement_ids": [
+        "paid_leave_wedding"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "first_thirty_days",
+      "clause": "Art. 41 c. 3",
+      "text": 2,
+      "page": 70,
+      "quote": "sono retribuiti per intero secondo quanto previsto dal",
+      "requirement_ids": [
+        "parental_leave_first_thirty_days"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "maternity_paternity",
+      "clause": "Art. 41 c. 2",
+      "text": 2,
+      "page": 69,
+      "quote": "inclusi i ratei di tredicesima ove maturati.",
+      "requirement_ids": [
+        "parental_leave_maternity_paternity"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "y2019_supplemental_15_percent",
+      "clause": "Art. 112.5",
+      "text": 3,
+      "page": 139,
+      "quote": "pari al 15 %",
+      "requirement_ids": [
+        "part_time_2019_supplemental_15_percent"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "y2019_supplemental_25_percent",
+      "clause": "Art. 112.6",
+      "text": 3,
+      "page": 139,
+      "quote": "elevata al 25%",
+      "requirement_ids": [
+        "part_time_2019_supplemental_25_percent"
+      ]
+    },
+    {
+      "id": "pay_divisor",
+      "variant": "daily_26",
+      "clause": "Art. 59 c. 3",
+      "text": 2,
+      "page": 96,
+      "quote": "La retribuzione giornaliera si ottiene dividendo le corrispondenti retribuzioni",
+      "requirement_ids": [
+        "pay_divisor_daily_26"
+      ]
+    },
+    {
+      "id": "pay_divisor",
+      "variant": "hourly_156",
+      "clause": "Art. 59 c. 4",
+      "text": 2,
+      "page": 96,
+      "quote": "La retribuzione oraria si ottiene dividendo le corrispondenti retribuzioni",
+      "requirement_ids": [
+        "pay_divisor_hourly_156"
+      ]
+    },
+    {
+      "id": "performance_bonus",
+      "variant": "highest_rated",
+      "clause": "Art. 70 cc. 6-7",
+      "text": 2,
+      "page": 107,
+      "quote": "materie), non potrà comunque essere inferiore al 30%",
+      "requirement_ids": [
+        "performance_bonus_highest_rated"
+      ]
+    },
+    {
+      "id": "performance_bonus",
+      "variant": "individual",
+      "clause": "Art. 70 c. 4",
+      "text": 2,
+      "page": 106,
+      "quote": "La retribuzione di risultato è attribuita, anche nel periodo di prova,",
+      "requirement_ids": [
+        "performance_bonus_individual"
+      ]
+    },
+    {
+      "id": "performance_bonus",
+      "variant": "regional_performance",
+      "clause": "Art. 18 c. 3",
+      "text": 0,
+      "page": 25,
+      "quote": "Tali risorse sono integralmente destinate ai premi collegati",
+      "requirement_ids": [
+        "performance_bonus_regional_performance"
+      ]
+    },
+    {
+      "id": "position",
+      "variant": "y2019_fixed_base",
+      "clause": "Art. 91.3",
+      "text": 3,
+      "page": 111,
+      "quote": "1.500,00",
+      "requirement_ids": [
+        "position_2019_fixed_base"
+      ]
+    },
+    {
+      "id": "position",
+      "variant": "y2019_guarantee_15_20",
+      "clause": "Art. 92.2",
+      "text": 3,
+      "page": 114,
+      "quote": "6.000,00",
+      "requirement_ids": [
+        "position_2019_guarantee_15_20"
+      ]
+    },
+    {
+      "id": "position",
+      "variant": "y2019_guarantee_20_plus",
+      "clause": "Art. 92.2",
+      "text": 3,
+      "page": 114,
+      "quote": "7.000,00",
+      "requirement_ids": [
+        "position_2019_guarantee_20_plus"
+      ]
+    },
+    {
+      "id": "position",
+      "variant": "y2019_guarantee_5_15",
+      "clause": "Art. 92.2",
+      "text": 3,
+      "page": 114,
+      "quote": "5.000,00",
+      "requirement_ids": [
+        "position_2019_guarantee_5_15"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "department_head",
+      "clause": "Art. 14 c. 10",
+      "text": 0,
+      "page": 22,
+      "quote": "è prevista una maggiorazione fra il 30% ed il 50%",
+      "requirement_ids": [
+        "position_pay_department_head"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "fixed_complex_chirurgical",
+      "clause": "Art. 14 c. 3",
+      "text": 0,
+      "page": 20,
+      "quote": "21.506,00",
+      "requirement_ids": [
+        "position_pay_fixed_complex_chirurgical"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "fixed_complex_medical",
+      "clause": "Art. 14 c. 3",
+      "text": 0,
+      "page": 20,
+      "quote": "20.312,00",
+      "requirement_ids": [
+        "position_pay_fixed_complex_medical"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "fixed_complex_veterinary",
+      "clause": "Art. 14 c. 3",
+      "text": 0,
+      "page": 20,
+      "quote": "19.117,00",
+      "requirement_ids": [
+        "position_pay_fixed_complex_veterinary"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "fixed_high_specialization",
+      "clause": "Art. 14 c. 3",
+      "text": 0,
+      "page": 20,
+      "quote": "8.034,00",
+      "requirement_ids": [
+        "position_pay_fixed_high_specialization"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "fixed_initial",
+      "clause": "Art. 14 c. 3",
+      "text": 0,
+      "page": 20,
+      "quote": "2.511,00",
+      "requirement_ids": [
+        "position_pay_fixed_initial"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "fixed_simple_district",
+      "clause": "Art. 14 c. 3",
+      "text": 0,
+      "page": 20,
+      "quote": "14.935,00",
+      "requirement_ids": [
+        "position_pay_fixed_simple_district"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "fixed_simple_internal",
+      "clause": "Art. 14 c. 3",
+      "text": 0,
+      "page": 20,
+      "quote": "13.143,00",
+      "requirement_ids": [
+        "position_pay_fixed_simple_internal"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "guarantee_fifteen_to_twenty",
+      "clause": "Art. 17 cc. 1-4",
+      "text": 0,
+      "page": 24,
+      "quote": "€ 7.600,00;",
+      "requirement_ids": [
+        "position_pay_guarantee_fifteen_to_twenty"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "guarantee_five_to_fifteen",
+      "clause": "Art. 17 cc. 1-4",
+      "text": 0,
+      "page": 24,
+      "quote": "€ 6.798,00;",
+      "requirement_ids": [
+        "position_pay_guarantee_five_to_fifteen"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "guarantee_twenty_plus",
+      "clause": "Art. 17 cc. 1-4",
+      "text": 0,
+      "page": 24,
+      "quote": "€ 9.100,00.",
+      "requirement_ids": [
+        "position_pay_guarantee_twenty_plus"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "nonexclusive",
+      "clause": "Art. 14 c. 9",
+      "text": 0,
+      "page": 22,
+      "quote": "spetta il 65% della sola retribuzione di posizione – parte fissa.",
+      "requirement_ids": [
+        "position_pay_nonexclusive"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "variable",
+      "clause": "Art. 14 cc. 1-2",
+      "text": 0,
+      "page": 19,
+      "quote": "di una parte variabile, che insieme rappresentano il valore",
+      "requirement_ids": [
+        "position_pay_variable"
+      ]
+    },
+    {
+      "id": "radiological_risk",
+      "variant": "y2019_monthly",
+      "clause": "Art. 99.1-2",
+      "text": 3,
+      "page": 124,
+      "quote": "103,29",
+      "requirement_ids": [
+        "radiological_risk_2019_monthly"
+      ]
+    },
+    {
+      "id": "radiology_risk",
+      "variant": "exposed_monthly",
+      "clause": "Art. 78 c. 2",
+      "text": 2,
+      "page": 113,
+      "quote": "€ 103,29",
+      "requirement_ids": [
+        "radiology_risk_exposed_monthly"
+      ]
+    },
+    {
+      "id": "radiology_risk",
+      "variant": "specialist_monthly",
+      "clause": "Art. 78 c. 1",
+      "text": 2,
+      "page": 113,
+      "quote": "€ 103,29",
+      "requirement_ids": [
+        "radiology_risk_specialist_monthly"
+      ]
+    },
+    {
+      "id": "salary",
+      "variant": "y2019_former_condotti",
+      "clause": "Art. 86.3",
+      "text": 3,
+      "page": 106,
+      "quote": "8.044,81",
+      "requirement_ids": [
+        "salary_2019_former_condotti"
+      ]
+    },
+    {
+      "id": "salary",
+      "variant": "y2019_legacy_medical",
+      "clause": "Art. 86.2",
+      "text": 3,
+      "page": 106,
+      "quote": "25.842,03",
+      "requirement_ids": [
+        "salary_2019_legacy_medical"
+      ]
+    },
+    {
+      "id": "salary",
+      "variant": "y2019_legacy_veterinary",
+      "clause": "Art. 86.2",
+      "text": 3,
+      "page": 106,
+      "quote": "32.988,59",
+      "requirement_ids": [
+        "salary_2019_legacy_veterinary"
+      ]
+    },
+    {
+      "id": "salary",
+      "variant": "y2019_ordinary",
+      "clause": "Art. 85.3",
+      "text": 3,
+      "page": 105,
+      "quote": "45.260,77",
+      "requirement_ids": [
+        "salary_2019_ordinary"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "comporto_rolling_three_years",
+      "clause": "Art. 38 c. 1",
+      "text": 2,
+      "page": 65,
+      "quote": "si sommano tutte le assenze per malattia intervenute nei tre anni precedenti",
+      "requirement_ids": [
+        "sickness_comporto_rolling_three_years"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "fixed_term",
+      "clause": "Art. 85 c. 1 lett. b-c",
+      "text": 2,
+      "page": 121,
+      "quote": "il trattamento economico non può comunque essere erogato oltre la cessazione",
+      "requirement_ids": [
+        "sickness_fixed_term"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "lifesaving",
+      "clause": "Art. 39 c. 1",
+      "text": 2,
+      "page": 68,
+      "quote": "In tali giornate il dirigente ha diritto all’intero trattamento economico",
+      "requirement_ids": [
+        "sickness_lifesaving"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "ordinary_pay_bands",
+      "clause": "Art. 38 c. 10",
+      "text": 2,
+      "page": 66,
+      "quote": "90% della retribuzione di cui all’art. 59, comma 2, lett. c)",
+      "requirement_ids": [
+        "sickness_ordinary_pay_bands"
+      ]
+    },
+    {
+      "id": "specificity",
+      "variant": "y2019_former_ii",
+      "clause": "Art. 90bis.2",
+      "text": 3,
+      "page": 109,
+      "quote": "11.273,82",
+      "requirement_ids": [
+        "specificity_2019_former_ii"
+      ]
+    },
+    {
+      "id": "specificity",
+      "variant": "y2019_medical",
+      "clause": "Art. 90bis.1",
+      "text": 3,
+      "page": 109,
+      "quote": "8.476,34",
+      "requirement_ids": [
+        "specificity_2019_medical"
+      ]
+    },
+    {
+      "id": "specificity_allowance",
+      "variant": "medical_veterinary",
+      "clause": "Art. 15 c. 1",
+      "text": 0,
+      "page": 23,
+      "quote": "è rideterminata in euro 9.466,00.",
+      "requirement_ids": [
+        "specificity_allowance_medical_veterinary"
+      ]
+    },
+    {
+      "id": "specificity_allowance",
+      "variant": "medical_veterinary_ex_ii",
+      "clause": "Art. 15 c. 2",
+      "text": 0,
+      "page": 23,
+      "quote": "13.202,42",
+      "requirement_ids": [
+        "specificity_allowance_medical_veterinary_ex_ii"
+      ]
+    },
+    {
+      "id": "specificity_allowance",
+      "variant": "other_health",
+      "clause": "Art. 15 c. 3",
+      "text": 0,
+      "page": 23,
+      "quote": "è rideterminato in euro 1.614,46.",
+      "requirement_ids": [
+        "specificity_allowance_other_health"
+      ]
+    },
+    {
+      "id": "substitution_pay",
+      "variant": "director",
+      "clause": "Art. 25 c. 5",
+      "text": 2,
+      "page": 44,
+      "quote": "pari al 50% del valore della retribuzione di",
+      "requirement_ids": [
+        "substitution_pay_director"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "holiday_hourly",
+      "clause": "Art. 77 c. 2",
+      "text": 2,
+      "page": 112,
+      "quote": "2,55 lorde, incrementabile da ciascuna Azienda",
+      "requirement_ids": [
+        "sunday_holiday_holiday_hourly"
+      ]
+    },
+    {
+      "id": "supplemental_work",
+      "variant": "part_time_15_percent",
+      "clause": "Art. 87 c. 5",
+      "text": 2,
+      "page": 126,
+      "quote": "maggiorata di una percentuale pari al 15%.",
+      "requirement_ids": [
+        "supplemental_work_part_time_15_percent"
+      ]
+    },
+    {
+      "id": "supplemental_work",
+      "variant": "part_time_25_percent",
+      "clause": "Art. 87 c. 6",
+      "text": 2,
+      "page": 126,
+      "quote": "la percentuale di maggiorazione di cui al precedente comma 5 è elevata",
+      "requirement_ids": [
+        "supplemental_work_part_time_25_percent"
+      ]
+    },
+    {
+      "id": "supplementary_indemnity",
+      "variant": "age_46_to_56",
+      "clause": "Art. 54 c. 2",
+      "text": 2,
+      "page": 90,
+      "quote": "7 mensilità in corrispondenza del 51esimo anno compiuto;",
+      "requirement_ids": [
+        "supplementary_indemnity_age_46_to_56"
+      ]
+    },
+    {
+      "id": "supplementary_indemnity",
+      "variant": "unlawful_dismissal",
+      "clause": "Art. 54 c. 1",
+      "text": 2,
+      "page": 90,
+      "quote": "tra un minimo pari al corrispettivo del preavviso maturato",
+      "requirement_ids": [
+        "supplementary_indemnity_unlawful_dismissal"
+      ]
+    },
+    {
+      "id": "teaching_pay",
+      "variant": "inside_hours",
+      "clause": "Art. 45 c. 9",
+      "text": 2,
+      "page": 75,
+      "quote": "nella misura oraria di 6 euro",
+      "requirement_ids": [
+        "teaching_pay_inside_hours"
+      ]
+    },
+    {
+      "id": "teaching_pay",
+      "variant": "outside_hours",
+      "clause": "Art. 45 c. 9",
+      "text": 2,
+      "page": 75,
+      "quote": "un compenso orario € 25,82, lorde,",
+      "requirement_ids": [
+        "teaching_pay_outside_hours"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "death_or_disability",
+      "clause": "Art. 20 c. 8",
+      "text": 0,
+      "page": 27,
+      "quote": "l'Azienda o Ente corrisponde agli aventi diritto l'indennità sostitutiva del preavviso",
+      "requirement_ids": [
+        "termination_notice_death_or_disability"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "employer",
+      "clause": "Art. 20 c. 1",
+      "text": 0,
+      "page": 27,
+      "quote": "8 mesi per dirigenti con anzianità di servizio fino a 2 anni;",
+      "requirement_ids": [
+        "termination_notice_employer"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "fixed_term",
+      "clause": "Art. 85 c. 4",
+      "text": 2,
+      "page": 122,
+      "quote": "il termine di preavviso è fissato in un giorno per ogni periodo di lavoro di 15 giorni",
+      "requirement_ids": [
+        "termination_notice_fixed_term"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "resignation",
+      "clause": "Art. 20 c. 2",
+      "text": 0,
+      "page": 27,
+      "quote": "In caso di dimissioni del dirigente il termine di cui al comma 1 è di tre mesi.",
+      "requirement_ids": [
+        "termination_notice_resignation"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "new_salary_effect",
+      "clause": "Art. 13 c. 1",
+      "text": 0,
+      "page": 19,
+      "quote": "sulla tredicesima mensilità, sul trattamento ordinario di quiescenza, sul trattamento",
+      "requirement_ids": [
+        "termination_tfr_new_salary_effect"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "daily_accrual",
+      "clause": "Art. 67 cc. 2-6",
+      "text": 2,
+      "page": 101,
+      "quote": "Il diritto alla tredicesima mensilità matura per 365esimi",
+      "requirement_ids": [
+        "thirteenth_month_daily_accrual"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "ordinary",
+      "clause": "Art. 11 cc. 1,3",
+      "text": 0,
+      "page": 17,
+      "quote": "con decorrenza 1° gennaio 2024, di € 230,00 lordi mensili per tredici mensilità,",
+      "requirement_ids": [
+        "thirteenth_month_ordinary"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "outside_office",
+      "clause": "Art. 58 c. 2",
+      "text": 2,
+      "page": 94,
+      "quote": "al dirigente compete il rimborso delle spese per i mezzi di trasporto pubblico",
+      "requirement_ids": [
+        "travel_allowance_outside_office"
+      ]
+    },
+    {
+      "id": "welfare_integrative",
+      "variant": "company",
+      "clause": "Art. 57 c. 1",
+      "text": 2,
+      "page": 93,
+      "quote": "la concessione di benefici di natura assistenziale e sociale",
+      "requirement_ids": [
+        "welfare_integrative_company"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "full_pay",
+      "clause": "Art. 40 c. 1",
+      "text": 2,
+      "page": 69,
+      "quote": "al dirigente spetta la retribuzione di cui di cui all’art. 59, comma",
+      "requirement_ids": [
+        "workplace_injury_full_pay"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "ambito",
+      "clause": "Art. 1",
+      "text": 0,
+      "page": 5,
+      "quote": "Il presente contratto si applica a tutti i dirigenti medici, sanitari, veterinari",
+      "reason": "Definisce il perimetro soggettivo, non un importo individuale."
+    },
+    {
+      "institute": "budget_prestazioni",
+      "clause": "Art. 21 c. 4",
+      "text": 0,
+      "page": 30,
+      "quote": "le Aziende ed Enti garantiscono annualmente",
+      "reason": "Budget aziendale; tariffe individuali censite separatamente."
+    },
+    {
+      "institute": "contratto_individuale",
+      "clause": "Art. 15",
+      "text": 2,
+      "page": 24,
+      "quote": "Nel contratto di lavoro individuale, per il quale è richiesta la forma scritta",
+      "reason": "Elementi del contratto individuale, senza nuova paga autonoma."
+    },
+    {
+      "institute": "criteri_graduazione",
+      "clause": "Art. 14 cc. 6-8",
+      "text": 0,
+      "page": 21,
+      "quote": "La graduazione delle funzioni è effettuata dalle Aziende od Enti",
+      "reason": "Criteri di scelta aziendale; non un valore ulteriore rispetto a posizione variabile."
+    },
+    {
+      "institute": "dichiarazioni_congiunte",
+      "clause": "Dichiarazioni congiunte 1-5",
+      "text": 0,
+      "page": 32,
+      "quote": "rinviano la discussione della relativa disciplina e relative",
+      "reason": "Intenti e rinvio al rinnovo 2025-2027; indennità comuni montani non definita nel testo corrente."
+    },
+    {
+      "institute": "fondi_aziendali",
+      "clause": "Art. 18 cc. 1-4",
+      "text": 0,
+      "page": 25,
+      "quote": "di un importo annuo lordo pro-capite pari ad euro",
+      "reason": "Incrementi pro-capite dei fondi, non un importo garantito a ogni dirigente."
+    },
+    {
+      "institute": "fondo_formazione",
+      "clause": "Art. 45 c. 1",
+      "text": 2,
+      "page": 73,
+      "quote": "L’Azienda o l’Ente definisce annualmente la quota di risorse",
+      "reason": "Fondo destinato a iniziative di formazione, non paga individuale."
+    },
+    {
+      "institute": "informazione",
+      "clause": "Art. 4",
+      "text": 0,
+      "page": 8,
+      "quote": "Sono altresì oggetto di sola informazione preventiva",
+      "reason": "Informativa alle organizzazioni sindacali, non paga dovuta."
+    },
+    {
+      "institute": "negoziazione",
+      "clause": "Art. 2 cc. 4-5",
+      "text": 0,
+      "page": 7,
+      "quote": "contrattuali rimangono integralmente in vigore fino a quando non siano sostituite",
+      "reason": "Durata e trattativa: nessun compenso individuale; rinvio ai CCNL precedenti da verificare."
+    },
+    {
+      "institute": "patrocinio_legale",
+      "clause": "Art. 10",
+      "text": 0,
+      "page": 16,
+      "quote": "assume ogni onere di tutela per tutti i gradi del giudizio",
+      "reason": "Tutela legale e polizza sostenute dall’ente, non importo retributivo individuale."
+    },
+    {
+      "institute": "procedura_disciplinare",
+      "clause": "Art. 48",
+      "text": 2,
+      "page": 79,
+      "quote": "Per le forme e i termini del procedimento disciplinare",
+      "reason": "Procedure e titolarità sanzionatoria; eventuali trattenute salariali da censire a parte."
+    },
+    {
+      "institute": "procedura_incarichi",
+      "clause": "Art. 23",
+      "text": 2,
+      "page": 38,
+      "quote": "Per il conferimento degli incarichi",
+      "reason": "Procedura di affidamento, non voce economica aggiuntiva."
+    },
+    {
+      "institute": "ricostituzione_procedura",
+      "clause": "Art. 6 cc. 1-4",
+      "text": 0,
+      "page": 11,
+      "quote": "può richiedere entro cinque anni dalla data di cessazione la",
+      "reason": "Procedura di riammissione, non compenso autonomo; le esclusioni RIA e TFR restano istituti."
+    },
+    {
+      "institute": "yfondi_aziendali",
+      "clause": "Art. 94 c. 3 lett. a",
+      "text": 3,
+      "page": 116,
+      "quote": "pari a Euro 248,30",
+      "reason": "Incremento pro capite del fondo aziendale, non emolumento individuale automatico."
+    },
+    {
+      "institute": "yfondo_risultato",
+      "clause": "Art. 95 c. 3 lett. a",
+      "text": 3,
+      "page": 119,
+      "quote": "pari a Euro 162,50",
+      "reason": "Risorsa del fondo aggregato, non premio individuale."
+    },
+    {
+      "institute": "yfondo_condizioni_di_lavoro",
+      "clause": "Art. 96 c. 3 lett. a",
+      "text": 3,
+      "page": 122,
+      "quote": "pari a Euro 325,00",
+      "reason": "Finanziamento del fondo, non indennità individuale."
+    },
+    {
+      "institute": "yaltre_categorie",
+      "clause": "Art. 89 c. 3",
+      "text": 3,
+      "page": 108,
+      "quote": "dirigenza sanitaria",
+      "reason": "Valori per dirigenza sanitaria non medica/veterinaria: fuori dal sotto-perimetro dei valori medico-veterinari."
+    },
+    {
+      "institute": "ydichiarazioni_congiunte",
+      "clause": "Dichiarazione congiunta n. 11",
+      "text": 3,
+      "page": 154,
+      "quote": "futuri interventi normativi",
+      "reason": "Auspicio di futura indennità rischio volo, non voce vigente."
+    },
+    {
+      "institute": "ydisapplicazioni",
+      "clause": "Art. 103 c. 1",
+      "text": 3,
+      "page": 126,
+      "quote": "sostituisce integralmente tutte le previgenti discipline in materia",
+      "reason": "Esclude il riuso indiscriminato dei trattamenti economici dei precedenti CCNL salvo richiami espressi."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "The four signed texts are read; the Area III and IV CCNLs of 1996-2010 they keep in force are not yet read."
+}

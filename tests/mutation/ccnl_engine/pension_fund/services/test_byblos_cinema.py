@@ -52,6 +52,7 @@ def _entry(result: PeriodResult, account: str) -> Decimal:
     )
 
 
+@pytest.mark.census("esercizi-cinematografici-anec")
 def test_monthly_payment_on_the_minimum_and_the_scatti() -> None:
     """1438.23 x 1% = 14.38 employer and employee, 1.44 solidarity."""
     result = regular_period(employment=_EMPLOYMENT, current_year=employment_only())
