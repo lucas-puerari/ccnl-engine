@@ -14,6 +14,8 @@ simplifying equal-base illustration.
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.sickness.day.models import SickPayRules
 from ccnl_engine.sickness.history import SicknessHistory
@@ -21,6 +23,7 @@ from ccnl_engine.sickness.indemnity.loaders import load_sick_pay_rates
 from ccnl_engine.sickness.models import SicknessEpisode
 
 
+@pytest.mark.census("agenti-immobiliari-fiaip")
 def test_level_ii_ordinary_inps_recognised_day_targets() -> None:
     """The CCNL target minus the quoted statutory shares yields the top-up."""
     ccnl = load_ccnl("agenti-immobiliari-fiaip")

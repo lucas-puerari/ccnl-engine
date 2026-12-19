@@ -60,6 +60,7 @@ def _lines(result: PeriodResult) -> dict[str, Decimal]:
     return {"base_salary": base.amount, **lines}
 
 
+@pytest.mark.census("aziende-termali-federterme")
 def test_midpoint_averages_every_component() -> None:
     """Minimo, contingenza and EDR add up to the CCNL midpoint, 1405.30."""
     lines = _lines(_run(12))

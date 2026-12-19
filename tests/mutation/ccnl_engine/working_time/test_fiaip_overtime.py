@@ -10,6 +10,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine import Employment
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.events import OvertimeEvent
@@ -21,6 +23,7 @@ from tests.knowledge.ccnl_engine.support import regular_period
 _CCNL_ID = "agenti-immobiliari-fiaip"
 
 
+@pytest.mark.census("agenti-immobiliari-fiaip")
 def test_weekday_overtime_takes_fifteen_percent() -> None:
     """122.03 for ten hours."""
     result = regular_period(
@@ -38,6 +41,7 @@ def test_weekday_overtime_takes_fifteen_percent() -> None:
     assert item.amount == Decimal("122.03")
 
 
+@pytest.mark.census("agenti-immobiliari-fiaip")
 def test_the_flexible_week_earns_45_or_70_minutes() -> None:
     """44 hours: three quarters of an hour; 48 hours: 70 minutes."""
     work = load_ccnl(_CCNL_ID).work_rules
