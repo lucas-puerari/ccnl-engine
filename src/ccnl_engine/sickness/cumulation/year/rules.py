@@ -279,7 +279,8 @@ class YearTreatment:
             carenza_rate=self._carenza_rate(index) if serious is None else serious,
         )
         last = last_period(self.rules, self._months, index, treatment)
-        return year_capped(self.rules, lambda: self.year_days(day), last)
+        episodes = (*self.earlier, self.episode)
+        return year_capped(self.rules, lambda: self.year_days(day), last, episodes, day)
 
     @cached_property
     def _chain(self) -> tuple[SicknessEpisode, ...]:
