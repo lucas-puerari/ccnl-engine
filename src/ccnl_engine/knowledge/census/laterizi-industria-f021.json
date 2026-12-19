@@ -431,11 +431,14 @@
         "section": "Art. 55, assistenza sanitaria"
       },
       "discriminant": "altea_employer_2026",
-      "rule": "ccnl/laterizi-industria-f021:health_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.health_funds",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching F021 value/engine computation: bundle #parameters has no employer_funds; add January 2026 ALTEA €12 employer and €3 employee monthly contributions and an F021 test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_laterizi_arco_altea_text.py::test_altea_only_for_the_worker_who_joins[joined]",
+        "tests/knowledge/ccnl_engine/fund/test_laterizi_arco_altea_text.py::test_altea_only_for_the_worker_who_joins[not-joined]"
+      ],
+      "remediation": "Recheck art. 55 at the next renewal."
     },
     {
       "id": "health_fund_altea_voluntary",
@@ -806,11 +809,13 @@
         "section": "Art. 55"
       },
       "discriminant": "arco_employer_2020",
-      "rule": "ccnl/laterizi-industria-f021:pension_contribution",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.employer_funds",
       "calculation": "pension_contribution",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching F021 value/engine computation: bundle #parameters has no employer_funds; add the 1.80% employer rate for January–June 2026 and transition to 1.90% in July; test both."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_laterizi_arco_altea_text.py::test_arco_on_the_minimum_contingenza_and_edr[march-2026]"
+      ],
+      "remediation": "Recheck art. 55 at the next renewal."
     },
     {
       "id": "pension_contribution_arco_employer_2026",
@@ -821,11 +826,13 @@
         "section": "Art. 55"
       },
       "discriminant": "arco_employer_2026",
-      "rule": "ccnl/laterizi-industria-f021:pension_contribution",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.employer_funds",
       "calculation": "pension_contribution",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching F021 value/engine computation: bundle #parameters has no employer_funds; add ARCO 1.90% employer from July 2026 and an F021 test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_laterizi_arco_altea_text.py::test_arco_on_the_minimum_contingenza_and_edr[july-2026]"
+      ],
+      "remediation": "Recheck art. 55 at the next renewal."
     },
     {
       "id": "piecework_operai_minimum_15",

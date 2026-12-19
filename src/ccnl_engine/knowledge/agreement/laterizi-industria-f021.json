@@ -280,6 +280,36 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-12-19-ai-laterizi-arco-altea",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Pension fund ARCO and health fund ALTEA, art. 55 (2020) and its renewal of 31 October 2025.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds",
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+            "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+            "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
+          },
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
+            "sha256": "dccfdf857610cec1aeabeddda4eaf60d8b0214a3f632c8fe87dd1464143a0bf6"
+          }
+        ],
+        "findings": [
+          "The bundle had no ARCO and no ALTEA. Art. 55 sets ARCO at 1.80% employer and 1.50% worker, 1.90% employer from July 2026 and 2% from January 2028; ALTEA 3 euro worker and 6 employer, 7 from January 2025 and 12 from January 2026."
+        ]
       }
     ]
   },
@@ -463,7 +493,143 @@
           "review_id": "2026-10-18-ai-accrual-rule"
         }
       }
-    }
+    },
+    "employer_funds": [
+      {
+        "code": "ARCO",
+        "description": "ARCO - Fondo nazionale di previdenza complementare dei lavoratori dei settori legno, arredamento, laterizi e manufatti cementizi",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2019-03-01",
+              "valid_until": "2020-07-01",
+              "value": "0.017"
+            },
+            {
+              "valid_from": "2020-07-01",
+              "valid_until": "2026-07-01",
+              "value": "0.018"
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2028-01-01",
+              "value": "0.019"
+            },
+            {
+              "valid_from": "2028-01-01",
+              "valid_until": null,
+              "value": "0.020"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2019-03-01",
+              "valid_until": null,
+              "value": "0.015"
+            }
+          ]
+        },
+        "contribution_base": "contractual_minimum",
+        "minimum_allowances": [
+          "CONTINGENZA",
+          "EDR",
+          "IND_FUNZIONE_QUADRI"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-laterizi-manufatti-2020",
+              "title": "CCNL Laterizi e manufatti cementizi, industria, 12 febbraio 2020",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+              "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+            },
+            "page": "66-67 (2020); 12 (2025)",
+            "section": "2020 Art. 55, Previdenza complementare, 3) Contribuzioni; rinnovo 2025 Art. 55",
+            "quote": "La contribuzione da versare ad Arco [...] 1% a carico dell’azienda e 1% a carico del lavoratore riferito alla retribuzione utile minimo tabellare, contingenza, EDR e indennità funzione quadri; [...] A partire dalla data dell’1.3.2019, il contributo delle aziende sarà dell’1,7% mentre quello del lavoratore sarà dell’1,5%. [...] alla data dell’1.7.2020, il contributo delle aziende sarà dell’1,80 % mentre quello del lavoratore sarà dell’1,50 %. || 2025: A partire dal 1° luglio 2026 la contribuzione da versare al fondo ARCO, da parte delle aziende con esclusivo riferimento ai lavoratori iscritti al fondo, viene fissata nella misura dell’1,90%, ferma restando la base di calcolo. A partire dal 1° gennaio 2028 [...] viene fissata nella misura del 2%, ferma restando la base di calcolo."
+          },
+          "transformation": "For the workers enrolled in ARCO: employer 1.70% from March 2019, 1.80% from July 2020, 1.90% from July 2026 (renewal of 31 October 2025, p. 12) and 2% from January 2028; the worker at least 1.50%. The base is the minimo tabellare, the contingenza, the EDR and the indennità di funzione quadri. The TFR shares (100%, 40%) follow the enrolment.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "effective_from": "2019-03-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-laterizi-arco-altea"
+          }
+        }
+      }
+    ],
+    "health_funds": [
+      {
+        "code": "altea",
+        "description": "Fondo ALTEA - assistenza sanitaria integrativa (art. 55)",
+        "opt_in_from": "2016-11-01",
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2016-11-01",
+                "valid_until": "2025-01-01",
+                "value": "6"
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "7"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "12"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2016-11-01",
+                "valid_until": null,
+                "value": "3"
+              }
+            ]
+          }
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-laterizi-manufatti-2020",
+              "title": "CCNL Laterizi e manufatti cementizi, industria, 12 febbraio 2020",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+              "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+            },
+            "page": "67 (2020); 11 (2022); 12 (2025)",
+            "section": "2020 Art. 55, Assistenza sanitaria integrativa; rinnovo 2022; rinnovo 2025 Art. 55",
+            "quote": "A partire dalla data dell’1.11.2016 viene individuato come Fondo di assistenza sanitaria il FONDO ALTEA. La contribuzione [...] sarà pari ad € 3 mensili a carico dei lavoratori che decidano di aderire e di € 6 mensili da parte delle aziende in favore degli stessi dipendenti che aderiranno al Fondo. || 2025: A partire dalla data dell’1.1.2026 la contribuzione [...] al Fondo Altea sarà pari ad 3 euro mensili a carico dei lavoratori che decidano di aderire e di 12 euro mensili da parte delle aziende in favore degli stessi dipendenti che aderiranno al Fondo. || 2022: A partire dalla retribuzione del mese di gennaio 2025 la contribuzione da parte dell’azienda passerà da 6 a 7 euro mensili, fermo restando il contributo di 3 euro da parte del lavoratore iscritto."
+          },
+          "transformation": "Only for the workers who join (Employment.fund_opt_ins): employer 6 euro a month from November 2016, 7 from January 2025 (renewal of 31 May 2022, p. 11), 12 from January 2026 (renewal of 31 October 2025, p. 12); worker 3.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "effective_from": "2016-11-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-laterizi-arco-altea"
+          }
+        }
+      }
+    ]
   },
   "apprenticeship": [
     {
@@ -3776,7 +3942,7 @@
     "effective_until": null,
     "source": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
     "verification_status": "unverified",
-    "source_hash": "3e54a7aee5deaa775657b200153605c8b628a638d1865bd849bb7714ac34ec7c",
+    "source_hash": "04c2a6e7850d3e66f617c172d033aaa47e79a81a185045e069fca61972148778",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
