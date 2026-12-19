@@ -360,6 +360,28 @@
         "findings": [
           "The bundle had night overtime at 30%, holiday overtime at 30% and night holiday overtime at 50%, from a secondary page, and no 30% after the first two hours. The table of art. 7 sets 25% for the first 2 hours and 30% after; night overtime 50% (shift workers 40% for the first 2 hours, 45% after); holiday overtime 55%; night holiday overtime 75% (shift workers 65%). The variants with compensatory rest (35%, 55% / 50%) are not modelled."
         ]
+      },
+      {
+        "id": "2026-12-19-ai-metalcoop-equalisation-element",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The elemento perequativo of Sez. Quarta Tit. IV art. 13.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.equalisation_element",
+          "parameters.equalisation_elements"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+            "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
+          }
+        ],
+        "findings": [
+          "The bundle paid no elemento perequativo. Art. 13 pays 485 EUR in June until 2025 and, from 1 January 2026, 500 EUR with a floor of 200 up to a differential of 650 and 850 less the differential between 650 and 850."
+        ]
       }
     ]
   },
@@ -566,6 +588,77 @@
           "review_id": "2026-10-18-ai-accrual-rule"
         },
         "note": "Quote read by OCR of a scanned PDF."
+      }
+    },
+    "equalisation_elements": [
+      {
+        "code": "elemento_perequativo_2026",
+        "yearly": "500",
+        "floor": "200",
+        "taper_until": "850",
+        "paid_in_month": 6,
+        "month_min_days": 16,
+        "paid_from_year": 2026,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-242519-decoded.pdf",
+              "title": "Sezione quarta, Titolo IV, Art. 13",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+              "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
+            },
+            "page": "113",
+            "section": "Sezione quarta, Titolo IV, Art. 13 - Elemento perequativo",
+            "quote": "A decorrere dal 1° gennaio 2026: A) l’elemento perequativo è elevato a 500 euro lordi annui; B) nel caso in cui il differenziale tra la retribuzione annua lorda (vedi nota a verbale) e la paga base tabellare annua lorda (comprensiva degli scatti di anzianità) sia inferiore o uguale a 650 euro lordi annui, verrà riconosciuto un elemento perequativo annuo lordo non inferiore ad € 200. [...] C) nel caso in cui il differenziale di cui alla precedente lett. b) sia superiore a 650€ lordi annui, ma inferiore a 850€ lordi annui, l’elemento perequativo verrà riconosciuto per un importo corrispondente alla differenza tra 850€ ed il differenziale calcolato."
+          },
+          "transformation": "From June 2026: 500 EUR less the differential (the pay above the CCNL of the year before: PriorYearTaxFacts.pay_above_ccnl, or the individual elements of the run), at least 200 while the differential is at most 650, then 850 less it, nothing from 850; each amount over the months of the year before. The examples of the clause: differential 130 pays 370, 300 pays 200, 325 pays 200, 700 pays 150.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-metalcoop-equalisation-element"
+          }
+        }
+      }
+    ],
+    "equalisation_element": {
+      "code": "elemento_perequativo",
+      "yearly": "485",
+      "paid_in_month": 6,
+      "month_min_days": 16,
+      "paid_from_year": 2014,
+      "paid_until_year": 2025,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-242519-decoded.pdf",
+            "title": "Sezione quarta, Titolo IV, Art. 13",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+            "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
+          },
+          "page": "113",
+          "section": "Sezione quarta, Titolo IV, Art. 13 - Elemento perequativo",
+          "quote": "è corrisposta, a titolo perequativo, con la retribuzione del mese di giugno, una cifra annua pari a 455 euro, omnicomprensiva e non incidente sul t.f.r., ovvero una cifra inferiore fino a concorrenza, in caso di presenza di retribuzioni aggiuntive a quelle fissate dal c.c.n.l., in funzione della durata, anche non consecutiva, del rapporto di lavoro nel corso dell’anno precedente. La frazione di mese superiore a 15 giorni sarà considerata, a questi effetti, come mese intero. [...] A decorrere dal 1° gennaio 2014 l’elemento perequativo è elevato a 485 euro."
+        },
+        "transformation": "485 EUR paid in June 2014-2025 to the worker in service on 1 January of a cooperative without second-level bargaining with economic content, for the months of the year before over twelve, less the pay above the CCNL of that year; out of the TFR base; paid with the final settlement of an earlier termination.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "effective_from": "2014-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-metalcoop-equalisation-element"
+        }
       }
     }
   },
@@ -2083,7 +2176,7 @@
     "effective_until": null,
     "source": "https://geps.it/rinnovo-ccnl-metalmeccanica-cooperative-2025-2028-10377/",
     "verification_status": "unverified",
-    "source_hash": "852941056c790f3af9a5b25387d7011c0733d179f92f64ec66d76794a668ba13",
+    "source_hash": "8dc4e2b258cb63113f993aff5165dcd5ce18bfec33372534f76efb010bb2b88b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -1462,7 +1462,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanica-cooperative",
       "ruleset_version": "2026.2",
-      "source_hash": "852941056c790f3af9a5b25387d7011c0733d179f92f64ec66d76794a668ba13",
+      "source_hash": "8dc4e2b258cb63113f993aff5165dcd5ce18bfec33372534f76efb010bb2b88b",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/metalmeccanica-cooperative.json.gz"
@@ -4101,7 +4101,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "3459cea11483855c21b0f22d3adcb6376abe28d87ba650b8de268a0094019d3a",
+      "source_hash": "540b50a1863007a1ca7d981fe16aed4737cc8328e9ed2a3c725a382b9e144111",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/metalmeccanica-cooperative.json.gz",
