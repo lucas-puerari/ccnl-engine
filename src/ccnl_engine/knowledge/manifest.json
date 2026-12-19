@@ -3581,7 +3581,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "e299a71d04a5c07915d1ee302b75ab8b386d989bf77b8a2dcccb1fd206be9dc2",
+      "source_hash": "994059a983bb08a96987b034723223aebdf40bfae7a0b5f683f0f67dcfb13f92",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/forze-polizia-ordinamento-civile.json.gz",

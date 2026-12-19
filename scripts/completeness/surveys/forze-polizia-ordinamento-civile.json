@@ -847,5 +847,5 @@
     }
   ],
   "perimeter_verified": false,
-  "perimeter_reason": "All 344 pages of four retained Gazzetta issues were logged, but continuing signed agreements DPR 39/2018, DPR 164/2002 and DPR 395/1995 (and other agreements preserved by DPR 57/2022 art. 59) remain outside the acquired signed-text perimeter. No fresh origin/main archive, bundle match, or collected pytest node IDs; the implementation census is provisional."
+  "perimeter_reason": "Continuing payroll clauses cite unacquired DPR 39/2018 (seniority, operational allowances, working time), DPR 164/2002 (police supplements, parental leave and mission), DPR 395/1995 (leave and sickness), DPR 254/1999 (mission and leave), DPR 170/2007 (allowances and mission), DPR 301/2004 and DPR 220/2006 (allowances), DPR 348/2003 (police pay/allowances), DPR 140/2001 (special language allowance). These are not among survey.json texts; full signed-text perimeter is not certified."
 }

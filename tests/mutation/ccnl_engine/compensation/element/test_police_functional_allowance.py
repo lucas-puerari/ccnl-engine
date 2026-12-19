@@ -9,6 +9,7 @@ from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.rules import _level_chain
 
 
+@pytest.mark.census("forze-polizia-ordinamento-civile")
 @pytest.mark.parametrize(
     ("service_months", "allowance", "monthly_total"),
     [
