@@ -2227,9 +2227,12 @@
       "discriminant": "impiegati_2023",
       "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/termination/notice/services.py."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_the_dismissal_months[impiegati]",
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_a_quadro_takes_the_level_6_terms"
+      ],
+      "remediation": "Recheck art. 98 at the next renewal."
     },
     {
       "id": "termination_notice_impiegati_resignation",
@@ -2240,11 +2243,14 @@
         "section": "Art. 98"
       },
       "discriminant": "impiegati_resignation",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The bundle has dismissal bands but NO half-duration resignation bands for impiegati/intermedi; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_a_resignation_owes_half[impiegati]",
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_a_quadro_takes_the_level_6_terms"
+      ],
+      "remediation": "Half of the dismissal terms from the 2021 ipotesi, kept by the worker-favourable reading of 2026-12-19 although the 2023 text omits the sentence; recheck at the next renewal."
     },
     {
       "id": "termination_notice_intermedi_2023",
@@ -2257,9 +2263,11 @@
       "discriminant": "intermedi_2023",
       "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/termination/notice/services.py."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_the_dismissal_months[intermedi]"
+      ],
+      "remediation": "Recheck art. 89 at the next renewal."
     },
     {
       "id": "termination_notice_intermedi_resignation",
@@ -2270,11 +2278,13 @@
         "section": "Art. 89"
       },
       "discriminant": "intermedi_resignation",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The bundle has dismissal bands but NO half-duration resignation bands for impiegati/intermedi; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_a_resignation_owes_half[intermedi]"
+      ],
+      "remediation": "Half of the dismissal terms from the 2021 ipotesi, kept by the worker-favourable reading of 2026-12-19 although the 2023 text omits the sentence; recheck at the next renewal."
     },
     {
       "id": "termination_notice_operai",
@@ -2287,9 +2297,12 @@
       "discriminant": "operai",
       "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The 2021 one-week notice differs from 2023 tiered notice; reconcile active signed terms before claiming an output test. Engine consumer: src/ccnl_engine/termination/notice/services.py."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_the_operai_weeks[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_the_operai_weeks[resignation]"
+      ],
+      "remediation": "The one week of the 2021 ipotesi is for the early resignation of a fixed-term operaio (art. 31), a separate row; recheck art. 81 at the next renewal."
     },
     {
       "id": "termination_notice_operai_2023",
@@ -2302,9 +2315,12 @@
       "discriminant": "operai_2023",
       "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/termination/notice/services.py."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_the_operai_weeks[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_the_operai_weeks[resignation]"
+      ],
+      "remediation": "Recheck art. 81 at the next renewal."
     },
     {
       "id": "termination_notice_probation_no_notice",
