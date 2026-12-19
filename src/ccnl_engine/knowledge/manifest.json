@@ -2841,7 +2841,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "892ea04f1a7af62a515ba592ff0513fbd44618e57cd686c5456dc275b4969db1",
+      "source_hash": "9a68f9cbd73aa4b1271fb1a05763b29e821ba9d9e3282077554e74320209696c",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/cemento-calce-gesso-industria.json.gz",
