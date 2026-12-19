@@ -2901,7 +2901,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "2a0a9460c0ad7d4fcb5bea1e1d219d18b1f9abf355fc001753e71e1cd42f9c0d",
+      "source_hash": "4f0175e57ef6fbf563e209fde6d4256a2ec2144acf5a9f6fbf69f9f0605d5c65",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/chimica-affini-pmi-unionchimica.json.gz",
