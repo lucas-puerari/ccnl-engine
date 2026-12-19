@@ -76,13 +76,9 @@ class SicknessRules(BaseModel):
             no integration and no carenza, the comporto unchanged (Pulizia
             artigianato art. 44: "per la durata massima di 180 giorni
             nell'anno solare (1° gennaio - 31 dicembre)"); ``None`` for none.
-        integration_year_hospital_exempt: The days of a hospital stay
-            (``SicknessEpisode.hospital_stays``) neither count towards
-            ``integration_year_days`` nor lose the integration past it (CED
-            apprentices, art. 17 of the accordo of 2012: 100% "senza
-            ricovero ospedaliero [...] per un numero massimo di 12 giorni
-            all'anno"; "in caso di ricovero ospedaliero il trattamento
-            economico [...] sarà equiparato a quello ordinario").
+        integration_year_hospital_exempt: Whether the days of a hospital
+            stay neither count towards ``integration_year_days`` nor lose
+            the integration past it (CED apprentices, accordo 2012 art. 17).
         comporto_windows: Comporto summed over the months before the day,
             by seniority, on top of ``max_duration_days`` for one illness.
         comporto_bands: Comporto of one illness by seniority, in place of
@@ -266,9 +262,6 @@ class SicknessRules(BaseModel):
         days = [c.valid_from for c in self.changes]
         if days != sorted(set(days)) or any(c.rules.changes for c in self.changes):
             msg = "sickness changes are distinct, in date order, and change once"
-            raise ValueError(msg)
-        if self.integration_year_hospital_exempt and self.integration_year_days is None:
-            msg = "integration_year_hospital_exempt needs integration_year_days"
             raise ValueError(msg)
         check_windows(self.comporto_windows)
         check_windows(self.comporto_bands)

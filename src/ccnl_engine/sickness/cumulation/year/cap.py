@@ -12,14 +12,18 @@ integration.
 from __future__ import annotations
 
 from dataclasses import replace
+from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
+
+from ccnl_engine.sickness.comporto.rules import hospital_days
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
     from ccnl_engine.sickness.cumulation.rules import CcnlDay
     from ccnl_engine.sickness.integration.models import SicknessRules
+    from ccnl_engine.sickness.models import SicknessEpisode
 
 __all__ = ["year_capped"]
 
@@ -30,18 +34,19 @@ def year_capped(
     rules: SicknessRules,
     year_days: Callable[[], int],
     day: CcnlDay,
-    *,
-    in_hospital: bool = False,
+    episodes: tuple[SicknessEpisode, ...] = (),
+    today: date | None = None,
 ) -> CcnlDay:
     """Return ``day`` without integration past the cap of the calendar year.
 
     Args:
         rules: The CCNL sickness rules of the run.
         year_days: The sick days of the calendar year up to the day, the
-            day included, that count towards the cap; called only when the
-            CCNL has a cap.
+            day included; called only when the CCNL has a cap.
         day: The treatment of the day.
-        in_hospital: Whether the day is in a stated hospital stay.
+        episodes: The episodes of the year, read for their hospital stays
+            when the cap leaves them out.
+        today: The date of the day, needed to read the stays.
 
     Returns:
         ``day`` itself without a cap, within it, or in a hospital stay the
@@ -49,8 +54,14 @@ def year_capped(
         comporto unchanged.
     """
     cap = rules.integration_year_days
-    if cap is None or (in_hospital and rules.integration_year_hospital_exempt):
+    if cap is None:
         return day
-    if year_days() <= cap:
+    left_out = 0
+    if rules.integration_year_hospital_exempt and today is not None:
+        if any(hospital_days(e, today, today) for e in episodes):
+            return day
+        first = date(today.year, 1, 1)
+        left_out = sum(hospital_days(e, first, today) for e in episodes)
+    if year_days() - left_out <= cap:
         return day
     return replace(day, rate=_NONE, carenza_rate=_NONE)
