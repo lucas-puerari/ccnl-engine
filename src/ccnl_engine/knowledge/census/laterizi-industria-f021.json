@@ -242,9 +242,13 @@
       "discriminant": "minimum_2026_2027",
       "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#levels[code=AS/ASQ].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#levels[code=AS/ASQ].base_salary; 2026/2027 values are €0.01 above the signed 2025 tranche arithmetic; resolve discrepancy and add CCNL-specific 2026 and 2027 salary tests. No collected exact F021 clause-specific pytest node ID."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/agreement/test_laterizi_minimi_2025_text.py::test_the_as_minimo",
+        "tests/knowledge/ccnl_engine/agreement/test_laterizi_minimi_2025_text.py::test_each_tranche_adds_its_increase[AS]",
+        "tests/knowledge/ccnl_engine/agreement/test_laterizi_minimi_2025_text.py::test_each_tranche_adds_its_increase[F]"
+      ],
+      "remediation": "Recheck the minimi when the renewal is signed in its final text."
     },
     {
       "id": "bonus_pdr_agency_pro_rata",
