@@ -79,11 +79,12 @@
       "discriminant": "apprentice_general",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#apprenticeship[standard]",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_logistica_apprentice_epa_text.py::test_the_staff_apprentice_is_paid_the_epa_whole[first-year]"
+        "tests/knowledge/ccnl_engine/apprenticeship/test_logistica_apprentice_epa_text.py::test_the_staff_apprentice_is_paid_the_epa_whole[first-year]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_logistica_tabella_a_text.py::test_the_general_table"
       ],
-      "remediation": "The percentage scales the minimo alone and the EPA is paid whole (art. 57 c. 8, maintainer decision of 2026-12-19, collected test). Still open: match the durations and percentages of tabella A (p. 75, page image) and the third year of the 6° Junior apprentice, which goes on 'per un ulteriore anno al 6° livello'."
+      "remediation": "Recheck tabelle A and B of art. 57 (p. 75) and the EPA paid whole (art. 57 c. 8) when the text changes."
     },
     {
       "id": "base_salary_artisan_over_29_rehire",
