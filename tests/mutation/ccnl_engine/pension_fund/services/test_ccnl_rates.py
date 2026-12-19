@@ -304,6 +304,7 @@ def test_fondapi_chemical_tiers(rate: str, employer: str, employee: str) -> None
     assert _entry(result, "pension_fund_employee") == Decimal(employee)
 
 
+@pytest.mark.census("agenti-immobiliari-fiaip")
 def test_fonte_on_the_agenti_immobiliari() -> None:
     """FIAIP art. 15: Fon.Te. 1.55% and 0.55% of the TFR base, fee included.
 

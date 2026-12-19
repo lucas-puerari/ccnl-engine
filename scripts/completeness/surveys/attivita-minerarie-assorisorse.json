@@ -1,0 +1,1993 @@
+{
+  "ccnl_id": "attivita-minerarie-assorisorse",
+  "texts": [
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/605",
+      "sha256": "b532ac1e5e655c2024a1f27e717280e0670356c19d9274fdd143ea62b77afe25",
+      "version": "CCNL 6 luglio 2004; CNEL testo senza pagine, segmentato in blocchi di 60 righe",
+      "signed_on": "2004-07-06"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/195",
+      "sha256": "d1d3b2a5320d5f0d6ea53bcd2643cdcdcdac83eb08eb88af6d94886d10c2f0d1",
+      "version": "Verbale di accordo 19 ottobre 2010",
+      "signed_on": "2010-10-19"
+    },
+    {
+      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/170215_MINIERE_RINNOVO%20CCNL%202016-2019.pdf",
+      "sha256": "fce64a969e6b787339585e45dd451523990ba61178adfaba12193a8fef68683c",
+      "version": "Rinnovo 15 febbraio 2017",
+      "signed_on": "2017-02-15"
+    },
+    {
+      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/220713_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202022-2025.pdf",
+      "sha256": "f06f40ae1f2c48cf9df9f5c7cf510851cbd15e38f7cede5d574a50f8a451bf6c",
+      "version": "Rinnovo 13 luglio 2022",
+      "signed_on": "2022-07-13"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "apprentice_minor",
+      "clause": "Art. 25 D8",
+      "text": 0,
+      "page": 49,
+      "quote": "ferie retribuite pari a 30 giorni di calendario.",
+      "requirement_ids": [
+        "annual_leave_apprentice_minor"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "impiegato_pre_2004",
+      "clause": "Parte impiegati art. 4",
+      "text": 0,
+      "page": 95,
+      "quote": "-5 settimane per anzianità di servizio oltre i 15 anni.",
+      "requirement_ids": [
+        "annual_leave_impiegato_pre_2004"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "intermedio_pre_2004",
+      "clause": "Parte intermedi art. 5",
+      "text": 0,
+      "page": 91,
+      "quote": "Per gli assunti anteriormente al 1 agosto 2004 valgono le seguenti norme:",
+      "requirement_ids": [
+        "annual_leave_intermedio_pre_2004"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "new_hires_service_bands",
+      "clause": "Art. 29 bis cc. 1-2",
+      "text": 0,
+      "page": 53,
+      "quote": "-4 settimane più 5 giorni per anzianità di servizio oltre 20 anni.",
+      "requirement_ids": [
+        "annual_leave_new_hires_service_bands"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "pay_base",
+      "clause": "Art. 29 bis c. 3",
+      "text": 0,
+      "page": 53,
+      "quote": "-minimo  tabellare,  indennità  di contingenza,  eventuale  superminimo  o",
+      "requirement_ids": [
+        "annual_leave_pay_base"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "pre_2004",
+      "clause": "Parte operai art. 7",
+      "text": 0,
+      "page": 77,
+      "quote": "Per gli assunti anteriormente al 1 agosto 2004 valgono le seguenti norme:",
+      "requirement_ids": [
+        "annual_leave_pre_2004"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "termination",
+      "clause": "Art. 29 bis c. 6",
+      "text": 0,
+      "page": 53,
+      "quote": "La  risoluzione  del  rapporto per qualsiasi  motivo  non  pregiudica",
+      "requirement_ids": [
+        "annual_leave_termination"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice",
+      "clause": "Art. 25 D9",
+      "text": 0,
+      "page": 49,
+      "quote": "72%        77%         82%          90%        95%        95%",
+      "requirement_ids": [
+        "base_salary_apprentice"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_2017",
+      "clause": "Apprendistato professionalizzante, Trattamento economico",
+      "text": 2,
+      "page": 13,
+      "quote": "inferiore a più di due livelli rispetto a",
+      "requirement_ids": [
+        "base_salary_apprentice_2017"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "contingency",
+      "clause": "Art. 19 c. 1",
+      "text": 0,
+      "page": 37,
+      "quote": "Livelli Contingenza/Importo Euro",
+      "requirement_ids": [
+        "base_salary_contingency"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "daily_25",
+      "clause": "Parte operai art. 10",
+      "text": 0,
+      "page": 83,
+      "quote": "per 25.",
+      "requirement_ids": [
+        "base_salary_daily_25"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "half_month",
+      "clause": "Parte operai art. 9 c. 5",
+      "text": 0,
+      "page": 83,
+      "quote": "corrispondenti alle presenze, quando queste non raggiungono metà mese.",
+      "requirement_ids": [
+        "base_salary_half_month"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "higher_duties",
+      "clause": "Parte operai art. 4",
+      "text": 0,
+      "page": 76,
+      "quote": "un\ncompenso  di importo non inferiore alla differenza fra la sua retribuzione",
+      "requirement_ids": [
+        "base_salary_higher_duties"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "higher_duties_impiegato",
+      "clause": "Parte impiegati art. 3",
+      "text": 0,
+      "page": 95,
+      "quote": "non inferiore  alla differenza tra la retribuzione percepita",
+      "requirement_ids": [
+        "base_salary_higher_duties_impiegato"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "impiegato_divisors",
+      "clause": "Parte impiegati art. 6",
+      "text": 0,
+      "page": 96,
+      "quote": "si  divide  la\nretribuzione mensile fissa, costituita come sopra, per 25.",
+      "requirement_ids": [
+        "base_salary_impiegato_divisors"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "legacy_2004",
+      "clause": "Art. 17",
+      "text": 0,
+      "page": 36,
+      "quote": "Pertanto i minimi di retribuzione sono i seguenti:",
+      "requirement_ids": [
+        "base_salary_legacy_2004"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "legacy_2010",
+      "clause": "Art. 17 Minimi di retribuzione",
+      "text": 1,
+      "page": 9,
+      "quote": "Minimi di retribuzione dal 1 novembre 2010",
+      "requirement_ids": [
+        "base_salary_legacy_2010"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "legacy_2017_2019",
+      "clause": "Aumento dei minimi",
+      "text": 2,
+      "page": 17,
+      "quote": "Aumento dei minimi di retribuzione",
+      "requirement_ids": [
+        "base_salary_legacy_2017_2019"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "levels_2025",
+      "clause": "Art. 17 Minimi di Retribuzione",
+      "text": 3,
+      "page": 9,
+      "quote": "1 2.684,45 2.753,45 2.868,45 2.991,12",
+      "requirement_ids": [
+        "base_salary_levels_2025"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "monthly_173",
+      "clause": "Parte operai artt. 9-10",
+      "text": 0,
+      "page": 82,
+      "quote": "sulla base del moltiplicatore  orario  173,33",
+      "requirement_ids": [
+        "base_salary_monthly_173"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "scatti_25",
+      "clause": "Scatti di anzianità",
+      "text": 2,
+      "page": 16,
+      "quote": "minimi di retribuzione verranno aumentati di Euro 25 lordi",
+      "requirement_ids": [
+        "base_salary_scatti_25"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "trial_floor",
+      "clause": "Parte operai art. 1 c. 2",
+      "text": 0,
+      "page": 75,
+      "quote": "la retribuzione non può essere inferiore  al\nminimo stabilito",
+      "requirement_ids": [
+        "base_salary_trial_floor"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "company",
+      "clause": "Art. 9 Premio di risultato",
+      "text": 0,
+      "page": 18,
+      "quote": "Esso  è,  per  sua  natura, variabile e determinato in  correlazione  alla",
+      "requirement_ids": [
+        "bonus_pdr_company"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "welfare_conversion",
+      "clause": "Protocollo sul Welfare aziendale",
+      "text": 2,
+      "page": 15,
+      "quote": "potranno essere destinate al Welfare aziendale",
+      "requirement_ids": [
+        "bonus_pdr_welfare_conversion"
+      ]
+    },
+    {
+      "id": "call_out",
+      "variant": "short_call",
+      "clause": "Art. 27 c. 2",
+      "text": 0,
+      "page": 52,
+      "quote": "-fino a 1 h. di lavoro effettivo: 3 quote orarie",
+      "requirement_ids": [
+        "call_out_short_call"
+      ]
+    },
+    {
+      "id": "cash_allowance",
+      "variant": "impiegato",
+      "clause": "Parte impiegati art. 5",
+      "text": 0,
+      "page": 96,
+      "quote": "un'indennità  del  10%  da  calcolarsi  su  minimo",
+      "requirement_ids": [
+        "cash_allowance_impiegato"
+      ]
+    },
+    {
+      "id": "company_supplement",
+      "variant": "derogation",
+      "clause": "Intese temporanee modificative",
+      "text": 2,
+      "page": 8,
+      "quote": "fatti salvi i minimi contrattuali",
+      "requirement_ids": [
+        "company_supplement_derogation"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "impiegato",
+      "clause": "Parte impiegati art. 13",
+      "text": 0,
+      "page": 100,
+      "quote": "multa non superiore all'importo di 4 ore di stipendio;",
+      "requirement_ids": [
+        "disciplinary_deduction_impiegato"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "operai",
+      "clause": "Parte operai art. 17 c. 2",
+      "text": 0,
+      "page": 86,
+      "quote": "multa, fino al massimo di 3 ore di paga base;",
+      "requirement_ids": [
+        "disciplinary_deduction_operai"
+      ]
+    },
+    {
+      "id": "edr",
+      "variant": "absorption_fourteenth",
+      "clause": "Norme da inserire nell’articolato",
+      "text": 2,
+      "page": 15,
+      "quote": "’EDR ex Protocollo 1993, sarà assorbito dagli istituti in essere",
+      "requirement_ids": [
+        "edr_absorption_fourteenth"
+      ]
+    },
+    {
+      "id": "edr",
+      "variant": "all",
+      "clause": "Art. 19 c. 2",
+      "text": 0,
+      "page": 37,
+      "quote": "Euro  10,33  mensili  per  13",
+      "requirement_ids": [
+        "edr_all"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "no_company_pdr_2010",
+      "clause": "Art. 9 Contrattazione aziendale",
+      "text": 1,
+      "page": 10,
+      "quote": "A far data dal 1 novembre 2010 tale importo è elevato ad Euro 52,00",
+      "requirement_ids": [
+        "equalisation_element_no_company_pdr_2010"
+      ]
+    },
+    {
+      "id": "er_supplement",
+      "variant": "levels_1_2",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 37,
+      "quote": "1° livello  Euro 36,15",
+      "requirement_ids": [
+        "er_supplement_levels_1_2"
+      ]
+    },
+    {
+      "id": "fixed_term",
+      "variant": "prorated",
+      "clause": "Contratto di lavoro a tempo determinato",
+      "text": 2,
+      "page": 9,
+      "quote": "proporzionalmente al periodo di lavoro",
+      "requirement_ids": [
+        "fixed_term_prorated"
+      ]
+    },
+    {
+      "id": "function_allowance",
+      "variant": "quadro",
+      "clause": "Art. 15 c. 9",
+      "text": 0,
+      "page": 35,
+      "quote": "funzione,  nella  misura  di  Euro 56.81 lorde mensili",
+      "requirement_ids": [
+        "function_allowance_quadro"
+      ]
+    },
+    {
+      "id": "gender_violence_leave",
+      "variant": "statutory",
+      "clause": "Azioni sociali 8",
+      "text": 2,
+      "page": 7,
+      "quote": "un periodo massimo di tre mesi",
+      "requirement_ids": [
+        "gender_violence_leave_statutory"
+      ]
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "company",
+      "clause": "Art. 9, rinvio art. 36",
+      "text": 0,
+      "page": 17,
+      "quote": "alla  determinazione del compenso per i lavori eseguiti in  condizioni",
+      "requirement_ids": [
+        "hardship_allowance_company"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "faschim_2011",
+      "clause": "8) Assistenza sanitaria complementare",
+      "text": 1,
+      "page": 4,
+      "quote": "aziendale è elevata ad € 192,00 (centonovantadue/00)",
+      "requirement_ids": [
+        "health_fund_faschim_2011"
+      ]
+    },
+    {
+      "id": "late_payment",
+      "variant": "interest_5",
+      "clause": "Parte impiegati art. 7",
+      "text": 0,
+      "page": 96,
+      "quote": "interessi  nella  misura del 5%",
+      "requirement_ids": [
+        "late_payment_interest_5"
+      ]
+    },
+    {
+      "id": "loyalty_bonus",
+      "variant": "grandfathered",
+      "clause": "Art. 43 c. 2",
+      "text": 0,
+      "page": 65,
+      "quote": "i  lavoratori in servizio alla data del 30 settembre 1983 rimane  in",
+      "requirement_ids": [
+        "loyalty_bonus_grandfathered"
+      ]
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "all",
+      "clause": "Art. 30 cc. 1-4",
+      "text": 0,
+      "page": 54,
+      "quote": "congedo  di  15  giorni  di  calendario  con  decorrenza  del  trattamento",
+      "requirement_ids": [
+        "marriage_leave_all"
+      ]
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "civil_union",
+      "clause": "Congedo matrimoniale o per unione civile",
+      "text": 2,
+      "page": 4,
+      "quote": "un periodo della durata di 15 giorni",
+      "requirement_ids": [
+        "marriage_leave_civil_union"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "first_five_months",
+      "clause": "Art. 38 c. 2",
+      "text": 0,
+      "page": 59,
+      "quote": "fino a raggiungere il 100% della  normale",
+      "requirement_ids": [
+        "maternity_first_five_months"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "paternity_100",
+      "clause": "Maternità e paternità",
+      "text": 2,
+      "page": 4,
+      "quote": "fino al raggiungimento del 100% della",
+      "requirement_ids": [
+        "maternity_paternity_100"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "holiday",
+      "clause": "Art. 24 c. 9 e",
+      "text": 0,
+      "page": 43,
+      "quote": "e) lavoro notturno festivo                                    55%",
+      "requirement_ids": [
+        "night_work_holiday"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "outside_shifts",
+      "clause": "Art. 24 c. 9 b",
+      "text": 0,
+      "page": 43,
+      "quote": "b) lavoro notturno non compreso in turni avvicendati          50%",
+      "requirement_ids": [
+        "night_work_outside_shifts"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "bank_hours",
+      "clause": "Art. 22 Conto Ore",
+      "text": 0,
+      "page": 40,
+      "quote": "La  quota  del  30%  degli  straordinari prestati dal  lavoratore  saranno",
+      "requirement_ids": [
+        "overtime_bank_hours"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "bank_hours_2010",
+      "clause": "Art. 22 Conto Ore",
+      "text": 1,
+      "page": 3,
+      "quote": "Le Parti hanno istituito il conto ore. La quota del 30% degli straordinari prestati dal lavoratore sarà",
+      "requirement_ids": [
+        "overtime_bank_hours_2010"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "flexible_6months_feriale",
+      "clause": "Art. 22 Flessibilità",
+      "text": 0,
+      "page": 41,
+      "quote": "maggiorazioni orarie dell'8% per giorni feriali",
+      "requirement_ids": [
+        "overtime_flexible_6months_feriale"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "flexible_6months_holiday",
+      "clause": "Art. 22 Flessibilità",
+      "text": 0,
+      "page": 41,
+      "quote": "12%\nper domeniche e festivi",
+      "requirement_ids": [
+        "overtime_flexible_6months_holiday"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "flexible_6months_saturday",
+      "clause": "Art. 22 Flessibilità",
+      "text": 0,
+      "page": 41,
+      "quote": "del 10% al sabato",
+      "requirement_ids": [
+        "overtime_flexible_6months_saturday"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "holiday",
+      "clause": "Art. 24 c. 9 d",
+      "text": 0,
+      "page": 43,
+      "quote": "d) lavoro straordinario festivo (oltre le 8h nella giornata)  55%",
+      "requirement_ids": [
+        "overtime_holiday"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "ordinary",
+      "clause": "Art. 24 c. 9",
+      "text": 0,
+      "page": 43,
+      "quote": "a) lavoro straordinario diurno                                27%",
+      "requirement_ids": [
+        "overtime_ordinary"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "underground",
+      "clause": "Art. 24 c. 9 f",
+      "text": 0,
+      "page": 43,
+      "quote": "f) lavoro straordinario diurno in sottosuolo                  30%",
+      "requirement_ids": [
+        "overtime_underground"
+      ]
+    },
+    {
+      "id": "paid_break",
+      "variant": "underground",
+      "clause": "Art. 28",
+      "text": 0,
+      "page": 52,
+      "quote": "una pausa di mezz'ora (da considerare lavoro effettivo",
+      "requirement_ids": [
+        "paid_break_underground"
+      ]
+    },
+    {
+      "id": "paid_interruption",
+      "variant": "operai",
+      "clause": "Parte operai art. 6",
+      "text": 0,
+      "page": 77,
+      "quote": "l'operaio avrà diritto alla paga di  cui  al  comma",
+      "requirement_ids": [
+        "paid_interruption_operai"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "apprentice_training",
+      "clause": "Art. 25 D4",
+      "text": 0,
+      "page": 48,
+      "quote": "120  ore\nretribuite in ragione di anno destinate alla formazione esterna.",
+      "requirement_ids": [
+        "paid_leave_apprentice_training"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "apprentice_training_2017",
+      "clause": "Apprendistato professionalizzante, Formazione",
+      "text": 2,
+      "page": 14,
+      "quote": "80 ore medie annue per il triennio",
+      "requirement_ids": [
+        "paid_leave_apprentice_training_2017"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "continuous_shift",
+      "clause": "Art. 22 c. 9 B",
+      "text": 0,
+      "page": 39,
+      "quote": "un orario di lavoro  pari  a  240",
+      "requirement_ids": [
+        "paid_leave_continuous_shift"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "day_worker",
+      "clause": "Art. 22 c. 9 A3",
+      "text": 0,
+      "page": 39,
+      "quote": "ulteriori 5 giorni di riposo di 8 ore",
+      "requirement_ids": [
+        "paid_leave_day_worker"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "donated",
+      "clause": "Azioni sociali 9",
+      "text": 2,
+      "page": 7,
+      "quote": "viene consentita la cessione, a titolo gratuito, dei ROL",
+      "requirement_ids": [
+        "paid_leave_donated"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "ex_holidays",
+      "clause": "Art. 22 c. 9 A1",
+      "text": 0,
+      "page": 39,
+      "quote": "diritto di godere annualmente di 4 giorni di riposo individuali di  8  ore",
+      "requirement_ids": [
+        "paid_leave_ex_holidays"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "safety_training",
+      "clause": "Art. 45 c. 12",
+      "text": 0,
+      "page": 68,
+      "quote": "fino a 20 ore anno  retribuite",
+      "requirement_ids": [
+        "paid_leave_safety_training"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "underground",
+      "clause": "Art. 22 c. 9 C",
+      "text": 0,
+      "page": 40,
+      "quote": "una giornata  di\nriposo supplementare ogni 214 ore di lavoro effettivo in sottosuolo.",
+      "requirement_ids": [
+        "paid_leave_underground"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "hourly",
+      "clause": "Maternità e paternità",
+      "text": 2,
+      "page": 4,
+      "quote": "il congedo parentale potrà essere fruito",
+      "requirement_ids": [
+        "parental_leave_hourly"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_10",
+      "clause": "Art. 25 C6",
+      "text": 0,
+      "page": 46,
+      "quote": "maggiorazione  pari  al 10% della retribuzione oraria  globale",
+      "requirement_ids": [
+        "part_time_elastic_10"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_15",
+      "clause": "Contratto di lavoro a tempo parziale",
+      "text": 2,
+      "page": 10,
+      "quote": "maggiorazione del 15% della retribuzione oraria globale",
+      "requirement_ids": [
+        "part_time_elastic_15"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "prorated",
+      "clause": "Art. 25 C4",
+      "text": 0,
+      "page": 45,
+      "quote": "lavoro  a  tempo  parziale sarà riproporzionato",
+      "requirement_ids": [
+        "part_time_prorated"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "prorated_2017",
+      "clause": "Contratto di lavoro a tempo parziale",
+      "text": 2,
+      "page": 10,
+      "quote": "trattamento economico e normativo del personale con rapporto di lavoro a tempo parziale sarà",
+      "requirement_ids": [
+        "part_time_prorated_2017"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplementary_26",
+      "clause": "Art. 25 C7",
+      "text": 0,
+      "page": 46,
+      "quote": "forfettariamente del 26% ed onnicomprensiva",
+      "requirement_ids": [
+        "part_time_supplementary_26"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "continued_rate",
+      "clause": "Parte operai art. 8 cc. 20-21",
+      "text": 0,
+      "page": 81,
+      "quote": "ha diritto alla conservazione dell'utile di  cottimo",
+      "requirement_ids": [
+        "piecework_continued_rate"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "guaranteed_floor",
+      "clause": "Parte operai art. 8 cc. 1-4",
+      "text": 0,
+      "page": 79,
+      "quote": "la  retribuzione  gli  verrà\nintegrata fino al raggiungimento del suddetto minimo di cottimo.",
+      "requirement_ids": [
+        "piecework_guaranteed_floor"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "monthly_90_advance",
+      "clause": "Parte operai art. 8 c. 19",
+      "text": 0,
+      "page": 81,
+      "quote": "acconti  di  circa  il  90%  del\npresumibile guadagno.",
+      "requirement_ids": [
+        "piecework_monthly_90_advance"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "settling_80_85",
+      "clause": "Parte operai art. 8 c. 12",
+      "text": 0,
+      "page": 80,
+      "quote": "non sia inferiore all'80%\ndi  quello medio realizzato nel trimestre precedente",
+      "requirement_ids": [
+        "piecework_settling_80_85"
+      ]
+    },
+    {
+      "id": "production_bonus",
+      "variant": "legacy",
+      "clause": "Art. 9 Premio di risultato",
+      "text": 0,
+      "page": 18,
+      "quote": "i  premi  di  produzione  non\nvariabili  e  gli  altri premi ed istituti retributivi di  analoga  natura",
+      "requirement_ids": [
+        "production_bonus_legacy"
+      ]
+    },
+    {
+      "id": "relocation_allowance",
+      "variant": "family",
+      "clause": "Art. 35 cc. 4-5",
+      "text": 0,
+      "page": 58,
+      "quote": "l'indennità  di\ntrasferimento è pari ad una mensilità di retribuzione",
+      "requirement_ids": [
+        "relocation_allowance_family"
+      ]
+    },
+    {
+      "id": "relocation_allowance",
+      "variant": "retirement_return",
+      "clause": "Parte impiegati art. 15 c. 2",
+      "text": 0,
+      "page": 101,
+      "quote": "corrispondere  un contributo per le spese di trasferimento",
+      "requirement_ids": [
+        "relocation_allowance_retirement_return"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "abolished_2017",
+      "clause": "Scatti di anzianità",
+      "text": 2,
+      "page": 16,
+      "quote": "L’istituto degli scatti di anzianità è abolito a far data dal 1 aprile 2017.",
+      "requirement_ids": [
+        "seniority_abolished_2017"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "apprentice",
+      "clause": "Art. 25 D12",
+      "text": 0,
+      "page": 50,
+      "quote": "ad esclusione degli aumenti periodici  di\nanzianità.",
+      "requirement_ids": [
+        "seniority_apprentice"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "promotion",
+      "clause": "Art. 21",
+      "text": 0,
+      "page": 38,
+      "quote": "In  caso  di passaggio di livello il lavoratore manterrà l'importo",
+      "requirement_ids": [
+        "seniority_promotion"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "qualification_transfer",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 35,
+      "quote": "L'anzianità   di   servizio  maturata  all'atto   del   passaggio",
+      "requirement_ids": [
+        "seniority_qualification_transfer"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "steps",
+      "clause": "Art. 20",
+      "text": 0,
+      "page": 38,
+      "quote": "ed il 1° scatto ai seguenti valori:",
+      "requirement_ids": [
+        "seniority_steps"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "day",
+      "clause": "Art. 24 c. 10 a",
+      "text": 0,
+      "page": 43,
+      "quote": "a)lavoro diurno in turni avvicendati                              4%",
+      "requirement_ids": [
+        "shift_work_day"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "night_5_6",
+      "clause": "Art. 24 c. 10 b",
+      "text": 0,
+      "page": 43,
+      "quote": "b)lavoro notturno in turni avvicendati 5 o 6 gg. su 7            25%",
+      "requirement_ids": [
+        "shift_work_night_5_6"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "night_7",
+      "clause": "Art. 24 c. 10 c",
+      "text": 0,
+      "page": 43,
+      "quote": "c)lavoro notturno in turni avvicendati 7 gg. su 7                40%",
+      "requirement_ids": [
+        "shift_work_night_7"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "sunday_day_7",
+      "clause": "Art. 24 c. 10 d",
+      "text": 0,
+      "page": 43,
+      "quote": "d)lavoro diurno domenicale in turni avvicendati 7 gg. su 7       22%",
+      "requirement_ids": [
+        "shift_work_sunday_day_7"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "sunday_night_7",
+      "clause": "Art. 24 c. 10 e",
+      "text": 0,
+      "page": 43,
+      "quote": "e)lavoro notturno domenicale in turni avvicendati 7 gg. su 7     58%",
+      "requirement_ids": [
+        "shift_work_sunday_night_7"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "apprentice",
+      "clause": "Art. 25 D11",
+      "text": 0,
+      "page": 50,
+      "quote": "sarà pari al 70% della retribuzione di cui al precedente punto  9",
+      "requirement_ids": [
+        "sickness_apprentice"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "apprentice_2017",
+      "clause": "Apprendistato professionalizzante",
+      "text": 2,
+      "page": 13,
+      "quote": "stesso trattamento per la malattia e l’infortunio previsto per i",
+      "requirement_ids": [
+        "sickness_apprentice_2017"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "cumulative_36_months",
+      "clause": "Art. 40 cc. 16-17",
+      "text": 0,
+      "page": 61,
+      "quote": "malattia  intervenuta dopo un periodo di 5 mesi senza alcuna  assenza",
+      "requirement_ids": [
+        "sickness_cumulative_36_months"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "insurer_offset",
+      "clause": "Art. 40 c. 15",
+      "text": 0,
+      "page": 61,
+      "quote": "con deduzione di tutte le somme che il lavoratore ha diritto di riscuotere",
+      "requirement_ids": [
+        "sickness_insurer_offset"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "oncological_comporto",
+      "clause": "Norme da inserire nell’articolato",
+      "text": 2,
+      "page": 15,
+      "quote": "Esclusione delle malattie oncologiche dal periodo di comporto.",
+      "requirement_ids": [
+        "sickness_oncological_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "over_six_years",
+      "clause": "Art. 40 c. 13",
+      "text": 0,
+      "page": 61,
+      "quote": "per i primi 5 mesi e della metà della stessa per i successivi 7 mesi.",
+      "requirement_ids": [
+        "sickness_over_six_years"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "pay_base",
+      "clause": "Art. 40 c. 18",
+      "text": 0,
+      "page": 62,
+      "quote": "con\nesclusione  dell'indennità di sottosuolo",
+      "requirement_ids": [
+        "sickness_pay_base"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "piecework",
+      "clause": "Art. 40 c. 25",
+      "text": 0,
+      "page": 62,
+      "quote": "guadagno realizzato nel periodo di  paga",
+      "requirement_ids": [
+        "sickness_piecework"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "service_bands",
+      "clause": "Art. 40 c. 13",
+      "text": 0,
+      "page": 61,
+      "quote": "all'intera retribuzione globale netta di fatto, per i primi 3 mesi e della",
+      "requirement_ids": [
+        "sickness_service_bands"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "up_to_three_years",
+      "clause": "Art. 40 c. 13",
+      "text": 0,
+      "page": 61,
+      "quote": "per i primi 3 mesi e della",
+      "requirement_ids": [
+        "sickness_up_to_three_years"
+      ]
+    },
+    {
+      "id": "study_leave",
+      "variant": "exam_university",
+      "clause": "Art. 33 A1",
+      "text": 0,
+      "page": 56,
+      "quote": "un giorno di permesso  retribuito  per\nogni esame sostenuto.",
+      "requirement_ids": [
+        "study_leave_exam_university"
+      ]
+    },
+    {
+      "id": "study_leave",
+      "variant": "italian_language",
+      "clause": "Art. 33 B",
+      "text": 1,
+      "page": 13,
+      "quote": "ivi incluso l’apprendimento della lingua lingua italiana per i",
+      "requirement_ids": [
+        "study_leave_italian_language"
+      ]
+    },
+    {
+      "id": "study_leave",
+      "variant": "school",
+      "clause": "Art. 33 A2",
+      "text": 0,
+      "page": 56,
+      "quote": "tanti giorni di permesso  retribuito\nquanti sono i giorni degli esami.",
+      "requirement_ids": [
+        "study_leave_school"
+      ]
+    },
+    {
+      "id": "study_leave",
+      "variant": "triennial_150",
+      "clause": "Art. 33 B",
+      "text": 0,
+      "page": 56,
+      "quote": "nella  misura massima di 150 ore triennali pro-capite",
+      "requirement_ids": [
+        "study_leave_triennial_150"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "calendar",
+      "clause": "Art. 26 c. 1",
+      "text": 0,
+      "page": 50,
+      "quote": "a)  tutte  le  domeniche, oppure con riferimento",
+      "requirement_ids": [
+        "sunday_holiday_calendar"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "calendar_2010",
+      "clause": "Articolo 26",
+      "text": 1,
+      "page": 5,
+      "quote": "Sono considerati giorni festivi:",
+      "requirement_ids": [
+        "sunday_holiday_calendar_2010"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "coincident_sunday",
+      "clause": "Art. 26 c. 5",
+      "text": 0,
+      "page": 51,
+      "quote": "è  dovuta  al lavoratore una giornata di retribuzione",
+      "requirement_ids": [
+        "sunday_holiday_coincident_sunday"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "moved_festivities",
+      "clause": "Art. 22 c. 9 A2",
+      "text": 0,
+      "page": 39,
+      "quote": "il lavoratore beneficerà\ndel trattamento previsto per le festività che coincidono con la domenica.",
+      "requirement_ids": [
+        "sunday_holiday_moved_festivities"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "ordinary",
+      "clause": "Art. 24 c. 9 c",
+      "text": 0,
+      "page": 43,
+      "quote": "c) lavoro festivo                                             50%",
+      "requirement_ids": [
+        "sunday_holiday_ordinary"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "rest_day_moved",
+      "clause": "Art. 29 c. 4",
+      "text": 0,
+      "page": 53,
+      "quote": "avrà diritto alla maggiorazione stabilita per il lavoro festivo.",
+      "requirement_ids": [
+        "sunday_holiday_rest_day_moved"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "santa_barbara",
+      "clause": "Art. 26 c. 11",
+      "text": 0,
+      "page": 51,
+      "quote": "una giornata di retribuzione, pari  ad  1/25  di",
+      "requirement_ids": [
+        "sunday_holiday_santa_barbara"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "santa_barbara_all",
+      "clause": "Articolo 26",
+      "text": 1,
+      "page": 6,
+      "quote": "Nel giorno di S. Barbara, agli operai, intermedi ed agli impiegati",
+      "requirement_ids": [
+        "sunday_holiday_santa_barbara_all"
+      ]
+    },
+    {
+      "id": "supplementary_pension",
+      "variant": "employer_2011",
+      "clause": "7) Previdenza complementare",
+      "text": 1,
+      "page": 4,
+      "quote": "data dal 1 gennaio 2011 la quota a carico della Aziende è elevata all’1,7%.",
+      "requirement_ids": [
+        "supplementary_pension_employer_2011"
+      ]
+    },
+    {
+      "id": "supplementary_pension",
+      "variant": "pre_1993",
+      "clause": "7) Previdenza complementare",
+      "text": 1,
+      "page": 4,
+      "quote": "50% della quota T.F.R. maturata nell'anno per tutti gli altri lavoratori;",
+      "requirement_ids": [
+        "supplementary_pension_pre_1993"
+      ]
+    },
+    {
+      "id": "supplementary_pension",
+      "variant": "voluntary",
+      "clause": "Relazioni industriali, 7) Previdenza complementare",
+      "text": 0,
+      "page": 10,
+      "quote": "contributo  a  carico  del  lavoratore e  dell'Azienda  pari  all'1%  dal",
+      "requirement_ids": [
+        "supplementary_pension_voluntary"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "impiegato",
+      "clause": "Parte impiegati art. 14",
+      "text": 0,
+      "page": 100,
+      "quote": "Fino a 5 anni          2 mesi        1 mese e mezzo     1 mese",
+      "requirement_ids": [
+        "termination_notice_impiegato"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "intermedio",
+      "clause": "Parte intermedi art. 6",
+      "text": 0,
+      "page": 92,
+      "quote": "Fino a 5 anni compiuti                mesi 1          mezzo mese",
+      "requirement_ids": [
+        "termination_notice_intermedio"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "operai",
+      "clause": "Parte operai art. 20",
+      "text": 0,
+      "page": 88,
+      "quote": "La durata del preavviso è pari a sei giorni lavorativi.",
+      "requirement_ids": [
+        "termination_notice_operai"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "eligible_components",
+      "clause": "Art. 51 c. 2",
+      "text": 0,
+      "page": 74,
+      "quote": "-indennità di sottosuolo;",
+      "requirement_ids": [
+        "termination_tfr_eligible_components"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "historic_cohorts",
+      "clause": "Parte operai art. 21 c. 1 a-c",
+      "text": 0,
+      "page": 88,
+      "quote": "-10/30 per ciascuno dei primi 4 anni di anzianità ininterrotta;",
+      "requirement_ids": [
+        "termination_tfr_historic_cohorts"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "impiegato",
+      "clause": "Parte impiegati art. 15",
+      "text": 0,
+      "page": 101,
+      "quote": "calcolando  1/13,5°  della retribuzione annua",
+      "requirement_ids": [
+        "termination_tfr_impiegato"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "intermedio",
+      "clause": "Parte intermedi art. 7",
+      "text": 0,
+      "page": 93,
+      "quote": "calcolando  1/13,5  della retribuzione annua",
+      "requirement_ids": [
+        "termination_tfr_intermedio"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "operai",
+      "clause": "Parte operai art. 21 c. 1 d",
+      "text": 0,
+      "page": 89,
+      "quote": "-30/30 per tutti i lavoratori per ogni anno di anzianità.",
+      "requirement_ids": [
+        "termination_tfr_operai"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "statutory",
+      "clause": "Art. 51 c. 1",
+      "text": 0,
+      "page": 73,
+      "quote": "il trattamento di fine rapporto previsto dalla legge 29  maggio",
+      "requirement_ids": [
+        "termination_tfr_statutory"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "apprentice",
+      "clause": "Art. 25 D10",
+      "text": 0,
+      "page": 49,
+      "quote": "una  gratifica ragguagliata a 173,33  ore  della  retribuzione",
+      "requirement_ids": [
+        "thirteenth_month_apprentice"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "impiegato",
+      "clause": "Parte impiegati art. 8",
+      "text": 0,
+      "page": 97,
+      "quote": "una tredicesima mensilità pari alla retribuzione",
+      "requirement_ids": [
+        "thirteenth_month_impiegato"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "intermedio",
+      "clause": "Parte intermedi art. 8",
+      "text": 0,
+      "page": 93,
+      "quote": "- tredicesima mensilità                 art.  8",
+      "requirement_ids": [
+        "thirteenth_month_intermedio"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "operai",
+      "clause": "Parte operai art. 11",
+      "text": 0,
+      "page": 83,
+      "quote": "una mensilità della\nretribuzione globale di fatto.",
+      "requirement_ids": [
+        "thirteenth_month_operai"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "operai_exclusions",
+      "clause": "Parte operai art. 11 c. 3",
+      "text": 0,
+      "page": 84,
+      "quote": "Restano  invece escluse l'indennità di sottosuolo",
+      "requirement_ids": [
+        "thirteenth_month_operai_exclusions"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "impiegato",
+      "clause": "Parte impiegati art. 10 c. 5",
+      "text": 0,
+      "page": 98,
+      "quote": "un'indennità  pari  al  15%  della",
+      "requirement_ids": [
+        "travel_allowance_impiegato"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "intermedio",
+      "clause": "Parte intermedi art. 8",
+      "text": 0,
+      "page": 93,
+      "quote": "- trasferte                             art. 14",
+      "requirement_ids": [
+        "travel_allowance_intermedio"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "operai",
+      "clause": "Parte operai art. 14",
+      "text": 0,
+      "page": 85,
+      "quote": "un'indennità  pari  al  15%  della",
+      "requirement_ids": [
+        "travel_allowance_operai"
+      ]
+    },
+    {
+      "id": "trial_pay",
+      "variant": "impiegato",
+      "clause": "Parte impiegati art. 1",
+      "text": 0,
+      "page": 94,
+      "quote": "sarà  corrisposta la retribuzione fino alla metà o alla fine del  mese",
+      "requirement_ids": [
+        "trial_pay_impiegato"
+      ]
+    },
+    {
+      "id": "trial_pay",
+      "variant": "intermedio",
+      "clause": "Parte intermedi art. 3 c. 4",
+      "text": 0,
+      "page": 90,
+      "quote": "Qualora  il  licenziamento  avvenga  oltre  il  15°  giorno",
+      "requirement_ids": [
+        "trial_pay_intermedio"
+      ]
+    },
+    {
+      "id": "underground_allowance",
+      "variant": "day_hour",
+      "clause": "Art. 42 cc. 1-3",
+      "text": 0,
+      "page": 65,
+      "quote": "giornaliere  (pari  ad  Euro  0,9375 orarie).",
+      "requirement_ids": [
+        "underground_allowance_day_hour"
+      ]
+    },
+    {
+      "id": "underground_allowance",
+      "variant": "tourist_exception",
+      "clause": "Indennità di sottosuolo",
+      "text": 2,
+      "page": 16,
+      "quote": "L'indennità di sottosuolo non spetta ai lavoratori dedicati ad attività turistica",
+      "requirement_ids": [
+        "underground_allowance_tourist_exception"
+      ]
+    },
+    {
+      "id": "union_assembly",
+      "variant": "paid_hours",
+      "clause": "Art. 2 c. 4",
+      "text": 0,
+      "page": 13,
+      "quote": "durante  l'orario  di lavoro entro il limite massimo di 10  ore  nell'anno",
+      "requirement_ids": [
+        "union_assembly_paid_hours"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "voluntary",
+      "clause": "Art. 6 cc. 1-3",
+      "text": 0,
+      "page": 15,
+      "quote": "contributo  in  percentuale  verrà  calcolato  sul   minimo",
+      "requirement_ids": [
+        "union_dues_voluntary"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "elected_office",
+      "clause": "Art. 4 c. 1",
+      "text": 0,
+      "page": 14,
+      "quote": "fino  a  8\nore  mensili,  cumulabili trimestralmente",
+      "requirement_ids": [
+        "union_leave_elected_office"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "paid_hours",
+      "clause": "Art. 1 c. 6",
+      "text": 0,
+      "page": 12,
+      "quote": "permessi  retribuiti per un monte ore annuo di 1,5 ore per  dipendente",
+      "requirement_ids": [
+        "union_leave_paid_hours"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "safety_representative",
+      "clause": "Art. 45 c. 10",
+      "text": 0,
+      "page": 68,
+      "quote": "-40  ore  annue  di  permesso  retribuito",
+      "requirement_ids": [
+        "union_leave_safety_representative"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "unpaid_office",
+      "clause": "Art. 4 c. 3",
+      "text": 0,
+      "page": 14,
+      "quote": "Durante  tali  periodi  di aspettativa non compete  retribuzione  alcuna",
+      "requirement_ids": [
+        "union_leave_unpaid_office"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "aids_care",
+      "clause": "Azioni sociali 3",
+      "text": 2,
+      "page": 6,
+      "quote": "aspettativa non retribuita per la durata della terapia",
+      "requirement_ids": [
+        "unpaid_leave_aids_care"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "expectation",
+      "clause": "Art. 31 bis",
+      "text": 0,
+      "page": 55,
+      "quote": "senza retribuzione e senza decorrenza di anzianità.",
+      "requirement_ids": [
+        "unpaid_leave_expectation"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "family_care",
+      "clause": "Azioni sociali",
+      "text": 2,
+      "page": 5,
+      "quote": "concedere permessi non retribuiti",
+      "requirement_ids": [
+        "unpaid_leave_family_care"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "impiegato",
+      "clause": "Parte impiegati art. 11",
+      "text": 0,
+      "page": 99,
+      "quote": "senza retribuzione e senza decorrenza di anzianità.",
+      "requirement_ids": [
+        "unpaid_leave_impiegato"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "justified",
+      "clause": "Art. 31 c. 2",
+      "text": 0,
+      "page": 54,
+      "quote": "senza  obbligo  di\ncorrispondere la retribuzione.",
+      "requirement_ids": [
+        "unpaid_leave_justified"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "post_comporto",
+      "clause": "Art. 40 c. 20",
+      "text": 0,
+      "page": 62,
+      "quote": "periodo  di aspettativa non retribuita successiva allo scadere",
+      "requirement_ids": [
+        "unpaid_leave_post_comporto"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_2017",
+      "clause": "Apprendistato professionalizzante",
+      "text": 2,
+      "page": 13,
+      "quote": "La durata massima del contratto e pari a 3 anni.",
+      "requirement_ids": [
+        "worker_category_apprentice_2017"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_cohort",
+      "clause": "Art. 25 D2-3",
+      "text": 0,
+      "page": 47,
+      "quote": "La durata del tirocinio non sarà inferiore a 24 mesi e superiore a 4 anni.",
+      "requirement_ids": [
+        "worker_category_apprentice_cohort"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "company_scheme",
+      "clause": "Art. 13",
+      "text": 0,
+      "page": 33,
+      "quote": "restano  confermate  nel  loro complesso e  non  sono  cumulabili",
+      "requirement_ids": [
+        "worker_category_company_scheme"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "higher_duties",
+      "clause": "Parte operai artt. 3-4",
+      "text": 0,
+      "page": 76,
+      "quote": "livello  e  il  salario corrispondenti alla mansione superiore",
+      "requirement_ids": [
+        "worker_category_higher_duties"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "higher_duties_impiegato",
+      "clause": "Parte impiegati art. 2",
+      "text": 0,
+      "page": 94,
+      "quote": "è riconosciuto il livello corrispondente alla mansione superiore",
+      "requirement_ids": [
+        "worker_category_higher_duties_impiegato"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "intermedio",
+      "clause": "Parte intermedi artt. 1-2",
+      "text": 0,
+      "page": 90,
+      "quote": "I capi-squadra ed i capi-sonda sono inquadrati nella categoria intermedia.",
+      "requirement_ids": [
+        "worker_category_intermedio"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "level_profile",
+      "clause": "Art. 12, livelli 8-1",
+      "text": 0,
+      "page": 21,
+      "quote": "I  lavoratori  sono  inquadrati  in un unico  sistema  di  classificazione",
+      "requirement_ids": [
+        "worker_category_level_profile"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "new_profiles_2010",
+      "clause": "Inserimento nuovi profili",
+      "text": 1,
+      "page": 7,
+      "quote": "6° livello operaio",
+      "requirement_ids": [
+        "worker_category_new_profiles_2010"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "new_profiles_2022",
+      "clause": "Commissione classificazione",
+      "text": 3,
+      "page": 8,
+      "quote": "Addetto cernita",
+      "requirement_ids": [
+        "worker_category_new_profiles_2022"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "quadro",
+      "clause": "Art. 15 c. 2",
+      "text": 0,
+      "page": 34,
+      "quote": "livello S.",
+      "requirement_ids": [
+        "worker_category_quadro"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "discontinuous",
+      "clause": "Parte operai art. 2",
+      "text": 0,
+      "page": 75,
+      "quote": "L'orario massimo normale di lavoro è di 48 ore settimanali.",
+      "requirement_ids": [
+        "working_time_discontinuous"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "weekly_40",
+      "clause": "Art. 22 c. 1",
+      "text": 0,
+      "page": 38,
+      "quote": "La  durata  normale  dell'orario di lavoro è  fissata  in  40  ore",
+      "requirement_ids": [
+        "working_time_weekly_40"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "comporto",
+      "clause": "Art. 41 c. 4",
+      "text": 0,
+      "page": 63,
+      "quote": "in  caso  di  infortunio, fino alla guarigione clinica comprovata",
+      "requirement_ids": [
+        "workplace_injury_comporto"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "death_grant",
+      "clause": "Art. 41 A",
+      "text": 0,
+      "page": 64,
+      "quote": "un  sussidio corrispondente a cinquanta giorni della retribuzione",
+      "requirement_ids": [
+        "workplace_injury_death_grant"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "impiegati_intermedi",
+      "clause": "Art. 41 B",
+      "text": 0,
+      "page": 64,
+      "quote": "si  fa  riferimento  a  quanto  previsto  all'articolo  sulla  malattia",
+      "requirement_ids": [
+        "workplace_injury_impiegati_intermedi"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "operai",
+      "clause": "Art. 41 A",
+      "text": 0,
+      "page": 64,
+      "quote": "un'indennità  pari all'intera retribuzione globale netta di  fatto  per  i",
+      "requirement_ids": [
+        "workplace_injury_operai"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "underground_pay",
+      "clause": "Art. 41 A-B",
+      "text": 0,
+      "page": 64,
+      "quote": "ivi  compresa\nl'indennità di sottosuolo.",
+      "requirement_ids": [
+        "workplace_injury_underground_pay"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "preamble",
+      "clause": "pp. 1-8",
+      "text": 0,
+      "page": 1,
+      "quote": "CCNL PER LE ATTIVITÀ MINERARIE - 6 LUGLIO 2004",
+      "reason": "Parties, preamble, scope, observatory, training and company information: normative/industrial relations, no payroll formula."
+    },
+    {
+      "institute": "health_fund",
+      "clause": "Assistenza sanitaria integrativa",
+      "text": 0,
+      "page": 10,
+      "quote": "Le  Parti  condividono l'opportunità dell'adesione al Fondo di  Assistenza",
+      "reason": "Only contemplated for future evaluation, not an unconditional contribution."
+    },
+    {
+      "institute": "union_representation",
+      "clause": "Art. 1, p. 10",
+      "text": 0,
+      "page": 10,
+      "quote": "ART. 1 - RAPPRESENTANZA SINDACALE UNITARIA",
+      "reason": "Election and union representation procedure, not payroll."
+    },
+    {
+      "institute": "hiring_procedure",
+      "clause": "pp. 20-21",
+      "text": 0,
+      "page": 19,
+      "quote": "ART. 10 - ASSUNZIONE",
+      "reason": "Hiring documents and process are normative, not a payroll entitlement."
+    },
+    {
+      "institute": "transitional_bonus_2005",
+      "clause": "Art. 9 Nota transitoria",
+      "text": 0,
+      "page": 19,
+      "quote": "A  titolo sperimentale, per tutte le Aziende che dal 21.12.2000 non  hanno",
+      "reason": "Experimental payment only from 2005, not owed as a general 2026-27 contractual amount."
+    },
+    {
+      "institute": "one_off_2004",
+      "clause": "Art. 17 una tantum",
+      "text": 0,
+      "page": 36,
+      "quote": "Ai  lavoratori in forza alla data del 20 luglio 2004 verrà corrisposto  un",
+      "reason": "Only due to workers employed on 20 July 2004 for April-June 2004; not an entitlement arising in 2026-27."
+    },
+    {
+      "institute": "labor_market_quotas",
+      "clause": "pp. 42-45, Art. 25 A-B",
+      "text": 0,
+      "page": 43,
+      "quote": "ART. 25 - MERCATO DEL LAVORO",
+      "reason": "Hiring quotas and conditions for fixed-term and temporary work are administrative rather than payroll calculations."
+    },
+    {
+      "institute": "sickness_notification",
+      "clause": "Art. 40 cc. 1-10",
+      "text": 0,
+      "page": 59,
+      "quote": "La  malattia  o  l'infortunio non sul lavoro che  causano  l'assenza",
+      "reason": "Notification, certification and medical-check obligations: procedure, not a contractual payment formula."
+    },
+    {
+      "institute": "protective_clothing",
+      "clause": "Artt. 36-37",
+      "text": 0,
+      "page": 58,
+      "quote": "Viene   esclusa   pertanto  la  corresponsione  di  qualsiasi   indennità",
+      "reason": "Equipment provided in kind; substitute cash allowance explicitly excluded."
+    },
+    {
+      "institute": "occupational_safety",
+      "clause": "pp. 67-70, Art. 45 cc. 1-9, 13-20",
+      "text": 0,
+      "page": 66,
+      "quote": "ART. 45 - AMBIENTE DI LAVORO",
+      "reason": "Safety elections, risk assessment, hygiene, and environmental investigation are normative/non-payroll."
+    },
+    {
+      "institute": "contract_administration",
+      "clause": "pp. 71-75, Artt. 45-50, 52-53",
+      "text": 0,
+      "page": 71,
+      "quote": "il registro dei dati biostatistici",
+      "reason": "Safety records, grievance/disciplinary process, distribution and renewal administration: not computed pay."
+    },
+    {
+      "institute": "disciplinary_procedure",
+      "clause": "pp. 86-89, Parte operai artt. 15-19",
+      "text": 0,
+      "page": 86,
+      "quote": "ART. 17 - PROVVEDIMENTI DISCIPLINARI",
+      "reason": "Attendance controls and grounds for dismissal are administrative; the fine cap is separately inventoried."
+    },
+    {
+      "institute": "military_service",
+      "clause": "Parte impiegati art. 9, p. 98",
+      "text": 0,
+      "page": 97,
+      "quote": "ART. 9 - CHIAMATA E RICHIAMO ALLE ARMI",
+      "reason": "Historic conscription rules, not an ordinary wage entitlement accruing in 2026-27."
+    },
+    {
+      "institute": "y2010_appendix_appalti",
+      "clause": "pp. 1-2, Appalti",
+      "text": 1,
+      "page": 1,
+      "quote": "VERBALE DI ACCORDO",
+      "reason": "Signature and contracting restrictions, not a payroll entitlement."
+    },
+    {
+      "institute": "y2010_fixed_term_staffing",
+      "clause": "pp. 11-12, Art. 25",
+      "text": 1,
+      "page": 11,
+      "quote": "MERCATO DEL LAVORO",
+      "reason": "Staffing caps and hiring conditions, not payroll."
+    },
+    {
+      "institute": "y2017_equal_opportunity_commission",
+      "clause": "pp. 1-3, Diritti",
+      "text": 2,
+      "page": 1,
+      "quote": "CCNL PER LE ATTIVITA' MINERARIE 15 febbraio 2017",
+      "reason": "Signatories, validity and equality committee procedures, not computed pay."
+    },
+    {
+      "institute": "telework_smart_work",
+      "clause": "pp. 11-12, Telelavoro e Smart Working",
+      "text": 2,
+      "page": 11,
+      "quote": "Telelavoro",
+      "reason": "Workplace organization and safeguards; smart work explicitly does not change pay."
+    },
+    {
+      "institute": "welfare_future_funds",
+      "clause": "p. 8, Commissione su Assistenza Integrativa",
+      "text": 2,
+      "page": 8,
+      "quote": "Commissione su Assistenza Integrativa e Previdenza Integrativa del settore",
+      "reason": "Committee merely assesses future fund changes; no new contribution enacted."
+    },
+    {
+      "institute": "y2017_2018_second_level_funds",
+      "clause": "p. 16, Aumento dei minimi",
+      "text": 2,
+      "page": 16,
+      "quote": "Negli anni 2017 e 2018 sono previsti Euro 200 per anno",
+      "reason": "Historic 2017-2018 allocation, not separately owed in 2026-27."
+    },
+    {
+      "institute": "y2022_policy_preamble",
+      "clause": "pp. 1-6, Contesto-Prevenzione",
+      "text": 3,
+      "page": 1,
+      "quote": "IPOTESI DI RINNOVO DEL CCNL 11 APRILE 2019",
+      "reason": "Signatories and programmatic industrial, training and safety policy; no definite payroll computation on these pages."
+    },
+    {
+      "institute": "y2022_future_fund_enrollment",
+      "clause": "p. 7, Previdenza Integrativa",
+      "text": 3,
+      "page": 7,
+      "quote": "Previdenza Integrativa e Assistenza Integrativa",
+      "reason": "Only financial-education sessions and plans for future enrollment changes; no new contribution rule."
+    },
+    {
+      "institute": "y2022_safety_smart_work",
+      "clause": "pp. 9-10, Artt. 25, 45, 53",
+      "text": 3,
+      "page": 9,
+      "quote": "Articolo 45 - AMBIENTE DI LAVORO",
+      "reason": "Smart-working protocol, safety legislation and agreement duration; no distinct payroll calculation."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "Read all 144 extracted pages of four signed texts; current 2025 renewal not acquired, so the 2026-27 perimeter and current salary table remain unverified. CNEL 2004 plain text has no physical pages and was segmented into 60-line blocks."
+}

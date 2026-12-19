@@ -13,6 +13,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine import (
     EmployerProfile,
     Employment,
@@ -51,6 +53,7 @@ def _funzione(run: PayrollRun, roles: frozenset[str]) -> list[Decimal]:
     return [i.amount for i in result.pay_items if "IND_FUNZIONE" in i.item_id]
 
 
+@pytest.mark.census("agenti-immobiliari-fiaip")
 def test_a_quadro_responsible_for_a_unit_is_paid_250_a_month() -> None:
     """250.00 on a monthly run; nothing without the role."""
     march = PayrollRun.regular(year=2026, month=3)

@@ -29,6 +29,7 @@ def _codes(run: str, roles: frozenset[str], average: Decimal | None) -> set[str]
     return {a.code for a in level.fixed_allowances}
 
 
+@pytest.mark.census("alimentaristi-cooperative-e016")
 def test_the_tredicesima_of_a_vp_holds_the_average() -> None:
     """A V.P. of level 2 is paid the average in the tredicesima."""
     assert COMMISSION_AVERAGE in _codes("thirteenth", _VP, Decimal("300.00"))

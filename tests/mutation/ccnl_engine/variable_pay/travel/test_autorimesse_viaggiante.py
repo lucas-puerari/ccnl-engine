@@ -68,6 +68,7 @@ def _daily(roles: frozenset[str] | None = _DRIVER, **changes: object) -> Decimal
     return value
 
 
+@pytest.mark.census("autorimesse-ic35")
 @pytest.mark.parametrize(
     ("changes", "daily"),
     [
@@ -86,6 +87,7 @@ def test_the_quotas_of_the_driver(changes: dict[str, object], daily: str) -> Non
     assert _daily(_DRIVER, **changes) == Decimal(daily)
 
 
+@pytest.mark.census("autorimesse-ic35")
 @pytest.mark.parametrize(
     ("hours", "abroad", "daily"),
     [

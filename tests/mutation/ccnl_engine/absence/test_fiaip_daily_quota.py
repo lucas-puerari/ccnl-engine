@@ -10,6 +10,8 @@ le trattenute che per il pagamento delle giornate lavorative".
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.absence.policies import resolve_absence
 from ccnl_engine.catalog.loaders import load_ccnl
@@ -18,6 +20,7 @@ from ccnl_engine.event.facade import AbsenceEvent
 from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
 
+@pytest.mark.census("agenti-immobiliari-fiaip")
 def test_an_unpaid_day_deducts_one_twenty_sixth() -> None:
     """Level IV from 1 January 2026, EUR 1,782.68 (art. 163).
 

@@ -50,6 +50,7 @@ def test_aia_pays_the_fraction_of_the_day(hours: str, abroad: bool, daily: str) 
     assert paid == Decimal(daily)
 
 
+@pytest.mark.census("agenti-immobiliari-fiaip")
 @pytest.mark.parametrize(
     ("hours", "over_month", "daily"),
     [
