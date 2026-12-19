@@ -290,6 +290,28 @@
         "findings": [
           "The bundle divided every worker's pay by 173. Only the operai do (Parte seconda art. 3: 'dividendo gli importi mensili stessi per 173'); the impiegati divide by 170 (Parte terza art. 3), 156 on the night-shift schedule. The impiegati now take 170; the night-shift 156 is not modelled."
         ]
+      },
+      {
+        "id": "2026-12-19-ai-grafica-editori-levels",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The editori levels: minimi, contingenza, EDR, TEM increments 2024-2026 and seniority increments.",
+        "independence": "same_process",
+        "checked": [
+          "levels",
+          "parameters.seniority_increments"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+            "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+          }
+        ],
+        "findings": [
+          "The bundle modelled only the grafici levels. The same file prints the editori minimi (p. 146), their contingenza (p. 150), the EDR (p. 147), the TEM increments 2024-2026 (p. 19) and the scatti (Parte seconda and terza art. 9): the nine editori levels Q and 1-8 are added on a ladder of their own, as ED-prefixed codes."
+        ]
       }
     ]
   },
@@ -812,6 +834,375 @@
                   "verification_status": "unverified",
                   "effective_from": "2024-03-01"
                 }
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": null,
+              "value": "10.33"
+            }
+          ]
+        },
+        "EDQ": {
+          "periods": [
+            {
+              "valid_from": "2024-03-01",
+              "valid_until": "2026-07-01",
+              "value": "16.01",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-grafici-editoriali-2021-uilcom",
+                    "title": "CCNL 19 gennaio 2021 per i dipendenti delle aziende grafiche ed affini e delle aziende editoriali (edizione a stampa autorizzata, UILCOM-UIL)",
+                    "kind": "associazione",
+                    "url": "https://www.uilcom.it/wp-content/uploads/2023/10/CCNL-GRAFICI.pdf",
+                    "published_on": "2021-01-19",
+                    "sha256": "7e88da7983914d7be1b07f7d8f8c43a104f32f787e745255f5e624f544f7788c"
+                  },
+                  "page": "80, 91",
+                  "section": "Parte seconda (operai) e Parte terza (impiegati), Art. 9 - Aumenti periodici di anzianita",
+                  "quote": "Editori Livelli 1 e 2= € 16,01 Livello 3= € 14,46; Livello 4= € 13,94; Livello 5= € 13,43; Livello 6= € 12,91; Livello 7= € 11,88 euro; Livello 8= € 10,33"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-19T00:00:00Z",
+                  "effective_from": "2024-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-19T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-19-ai-grafica-editori-levels"
+                },
+                "transformation": "Editori level Q: 16.01 a biennio, at most five (Parte seconda and Parte terza art. 9). The clause lists no amount for the editori quadro: it takes that of levels 1 and 2, as the grafici quadro takes that of gruppo A."
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": null,
+              "value": "16.01"
+            }
+          ]
+        },
+        "ED1": {
+          "periods": [
+            {
+              "valid_from": "2024-03-01",
+              "valid_until": "2026-07-01",
+              "value": "16.01",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-grafici-editoriali-2021-uilcom",
+                    "title": "CCNL 19 gennaio 2021 per i dipendenti delle aziende grafiche ed affini e delle aziende editoriali (edizione a stampa autorizzata, UILCOM-UIL)",
+                    "kind": "associazione",
+                    "url": "https://www.uilcom.it/wp-content/uploads/2023/10/CCNL-GRAFICI.pdf",
+                    "published_on": "2021-01-19",
+                    "sha256": "7e88da7983914d7be1b07f7d8f8c43a104f32f787e745255f5e624f544f7788c"
+                  },
+                  "page": "80, 91",
+                  "section": "Parte seconda (operai) e Parte terza (impiegati), Art. 9 - Aumenti periodici di anzianita",
+                  "quote": "Editori Livelli 1 e 2= € 16,01 Livello 3= € 14,46; Livello 4= € 13,94; Livello 5= € 13,43; Livello 6= € 12,91; Livello 7= € 11,88 euro; Livello 8= € 10,33"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-19T00:00:00Z",
+                  "effective_from": "2024-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-19T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-19-ai-grafica-editori-levels"
+                },
+                "transformation": "Editori level 1: 16.01 a biennio, at most five (Parte seconda and Parte terza art. 9)."
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": null,
+              "value": "16.01"
+            }
+          ]
+        },
+        "ED2": {
+          "periods": [
+            {
+              "valid_from": "2024-03-01",
+              "valid_until": "2026-07-01",
+              "value": "16.01",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-grafici-editoriali-2021-uilcom",
+                    "title": "CCNL 19 gennaio 2021 per i dipendenti delle aziende grafiche ed affini e delle aziende editoriali (edizione a stampa autorizzata, UILCOM-UIL)",
+                    "kind": "associazione",
+                    "url": "https://www.uilcom.it/wp-content/uploads/2023/10/CCNL-GRAFICI.pdf",
+                    "published_on": "2021-01-19",
+                    "sha256": "7e88da7983914d7be1b07f7d8f8c43a104f32f787e745255f5e624f544f7788c"
+                  },
+                  "page": "80, 91",
+                  "section": "Parte seconda (operai) e Parte terza (impiegati), Art. 9 - Aumenti periodici di anzianita",
+                  "quote": "Editori Livelli 1 e 2= € 16,01 Livello 3= € 14,46; Livello 4= € 13,94; Livello 5= € 13,43; Livello 6= € 12,91; Livello 7= € 11,88 euro; Livello 8= € 10,33"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-19T00:00:00Z",
+                  "effective_from": "2024-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-19T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-19-ai-grafica-editori-levels"
+                },
+                "transformation": "Editori level 2: 16.01 a biennio, at most five (Parte seconda and Parte terza art. 9)."
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": null,
+              "value": "16.01"
+            }
+          ]
+        },
+        "ED3": {
+          "periods": [
+            {
+              "valid_from": "2024-03-01",
+              "valid_until": "2026-07-01",
+              "value": "14.46",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-grafici-editoriali-2021-uilcom",
+                    "title": "CCNL 19 gennaio 2021 per i dipendenti delle aziende grafiche ed affini e delle aziende editoriali (edizione a stampa autorizzata, UILCOM-UIL)",
+                    "kind": "associazione",
+                    "url": "https://www.uilcom.it/wp-content/uploads/2023/10/CCNL-GRAFICI.pdf",
+                    "published_on": "2021-01-19",
+                    "sha256": "7e88da7983914d7be1b07f7d8f8c43a104f32f787e745255f5e624f544f7788c"
+                  },
+                  "page": "80, 91",
+                  "section": "Parte seconda (operai) e Parte terza (impiegati), Art. 9 - Aumenti periodici di anzianita",
+                  "quote": "Editori Livelli 1 e 2= € 16,01 Livello 3= € 14,46; Livello 4= € 13,94; Livello 5= € 13,43; Livello 6= € 12,91; Livello 7= € 11,88 euro; Livello 8= € 10,33"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-19T00:00:00Z",
+                  "effective_from": "2024-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-19T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-19-ai-grafica-editori-levels"
+                },
+                "transformation": "Editori level 3: 14.46 a biennio, at most five (Parte seconda and Parte terza art. 9)."
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": null,
+              "value": "14.46"
+            }
+          ]
+        },
+        "ED4": {
+          "periods": [
+            {
+              "valid_from": "2024-03-01",
+              "valid_until": "2026-07-01",
+              "value": "13.94",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-grafici-editoriali-2021-uilcom",
+                    "title": "CCNL 19 gennaio 2021 per i dipendenti delle aziende grafiche ed affini e delle aziende editoriali (edizione a stampa autorizzata, UILCOM-UIL)",
+                    "kind": "associazione",
+                    "url": "https://www.uilcom.it/wp-content/uploads/2023/10/CCNL-GRAFICI.pdf",
+                    "published_on": "2021-01-19",
+                    "sha256": "7e88da7983914d7be1b07f7d8f8c43a104f32f787e745255f5e624f544f7788c"
+                  },
+                  "page": "80, 91",
+                  "section": "Parte seconda (operai) e Parte terza (impiegati), Art. 9 - Aumenti periodici di anzianita",
+                  "quote": "Editori Livelli 1 e 2= € 16,01 Livello 3= € 14,46; Livello 4= € 13,94; Livello 5= € 13,43; Livello 6= € 12,91; Livello 7= € 11,88 euro; Livello 8= € 10,33"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-19T00:00:00Z",
+                  "effective_from": "2024-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-19T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-19-ai-grafica-editori-levels"
+                },
+                "transformation": "Editori level 4: 13.94 a biennio, at most five (Parte seconda and Parte terza art. 9)."
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": null,
+              "value": "13.94"
+            }
+          ]
+        },
+        "ED5": {
+          "periods": [
+            {
+              "valid_from": "2024-03-01",
+              "valid_until": "2026-07-01",
+              "value": "13.43",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-grafici-editoriali-2021-uilcom",
+                    "title": "CCNL 19 gennaio 2021 per i dipendenti delle aziende grafiche ed affini e delle aziende editoriali (edizione a stampa autorizzata, UILCOM-UIL)",
+                    "kind": "associazione",
+                    "url": "https://www.uilcom.it/wp-content/uploads/2023/10/CCNL-GRAFICI.pdf",
+                    "published_on": "2021-01-19",
+                    "sha256": "7e88da7983914d7be1b07f7d8f8c43a104f32f787e745255f5e624f544f7788c"
+                  },
+                  "page": "80, 91",
+                  "section": "Parte seconda (operai) e Parte terza (impiegati), Art. 9 - Aumenti periodici di anzianita",
+                  "quote": "Editori Livelli 1 e 2= € 16,01 Livello 3= € 14,46; Livello 4= € 13,94; Livello 5= € 13,43; Livello 6= € 12,91; Livello 7= € 11,88 euro; Livello 8= € 10,33"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-19T00:00:00Z",
+                  "effective_from": "2024-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-19T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-19-ai-grafica-editori-levels"
+                },
+                "transformation": "Editori level 5: 13.43 a biennio, at most five (Parte seconda and Parte terza art. 9)."
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": null,
+              "value": "13.43"
+            }
+          ]
+        },
+        "ED6": {
+          "periods": [
+            {
+              "valid_from": "2024-03-01",
+              "valid_until": "2026-07-01",
+              "value": "12.91",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-grafici-editoriali-2021-uilcom",
+                    "title": "CCNL 19 gennaio 2021 per i dipendenti delle aziende grafiche ed affini e delle aziende editoriali (edizione a stampa autorizzata, UILCOM-UIL)",
+                    "kind": "associazione",
+                    "url": "https://www.uilcom.it/wp-content/uploads/2023/10/CCNL-GRAFICI.pdf",
+                    "published_on": "2021-01-19",
+                    "sha256": "7e88da7983914d7be1b07f7d8f8c43a104f32f787e745255f5e624f544f7788c"
+                  },
+                  "page": "80, 91",
+                  "section": "Parte seconda (operai) e Parte terza (impiegati), Art. 9 - Aumenti periodici di anzianita",
+                  "quote": "Editori Livelli 1 e 2= € 16,01 Livello 3= € 14,46; Livello 4= € 13,94; Livello 5= € 13,43; Livello 6= € 12,91; Livello 7= € 11,88 euro; Livello 8= € 10,33"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-19T00:00:00Z",
+                  "effective_from": "2024-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-19T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-19-ai-grafica-editori-levels"
+                },
+                "transformation": "Editori level 6: 12.91 a biennio, at most five (Parte seconda and Parte terza art. 9)."
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": null,
+              "value": "12.91"
+            }
+          ]
+        },
+        "ED7": {
+          "periods": [
+            {
+              "valid_from": "2024-03-01",
+              "valid_until": "2026-07-01",
+              "value": "11.88",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-grafici-editoriali-2021-uilcom",
+                    "title": "CCNL 19 gennaio 2021 per i dipendenti delle aziende grafiche ed affini e delle aziende editoriali (edizione a stampa autorizzata, UILCOM-UIL)",
+                    "kind": "associazione",
+                    "url": "https://www.uilcom.it/wp-content/uploads/2023/10/CCNL-GRAFICI.pdf",
+                    "published_on": "2021-01-19",
+                    "sha256": "7e88da7983914d7be1b07f7d8f8c43a104f32f787e745255f5e624f544f7788c"
+                  },
+                  "page": "80, 91",
+                  "section": "Parte seconda (operai) e Parte terza (impiegati), Art. 9 - Aumenti periodici di anzianita",
+                  "quote": "Editori Livelli 1 e 2= € 16,01 Livello 3= € 14,46; Livello 4= € 13,94; Livello 5= € 13,43; Livello 6= € 12,91; Livello 7= € 11,88 euro; Livello 8= € 10,33"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-19T00:00:00Z",
+                  "effective_from": "2024-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-19T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-19-ai-grafica-editori-levels"
+                },
+                "transformation": "Editori level 7: 11.88 a biennio, at most five (Parte seconda and Parte terza art. 9)."
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": null,
+              "value": "11.88"
+            }
+          ]
+        },
+        "ED8": {
+          "periods": [
+            {
+              "valid_from": "2024-03-01",
+              "valid_until": "2026-07-01",
+              "value": "10.33",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-grafici-editoriali-2021-uilcom",
+                    "title": "CCNL 19 gennaio 2021 per i dipendenti delle aziende grafiche ed affini e delle aziende editoriali (edizione a stampa autorizzata, UILCOM-UIL)",
+                    "kind": "associazione",
+                    "url": "https://www.uilcom.it/wp-content/uploads/2023/10/CCNL-GRAFICI.pdf",
+                    "published_on": "2021-01-19",
+                    "sha256": "7e88da7983914d7be1b07f7d8f8c43a104f32f787e745255f5e624f544f7788c"
+                  },
+                  "page": "80, 91",
+                  "section": "Parte seconda (operai) e Parte terza (impiegati), Art. 9 - Aumenti periodici di anzianita",
+                  "quote": "Editori Livelli 1 e 2= € 16,01 Livello 3= € 14,46; Livello 4= € 13,94; Livello 5= € 13,43; Livello 6= € 12,91; Livello 7= € 11,88 euro; Livello 8= € 10,33"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-19T00:00:00Z",
+                  "effective_from": "2024-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-19T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-19-ai-grafica-editori-levels"
+                },
+                "transformation": "Editori level 8: 10.33 a biennio, at most five (Parte seconda and Parte terza art. 9)."
               }
             },
             {
@@ -3133,6 +3524,1788 @@
           "effective_from": "2020-01-01"
         }
       }
+    },
+    {
+      "code": "EDQ",
+      "order": 109,
+      "description": "Quadro (editori)",
+      "ladder": "editori",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2024-03-01",
+            "valid_until": "2024-10-01",
+            "value": "2598.11",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row Q, cumulative through 'Incremento TEM marzo 2024'",
+                "quote": "Q 170 107,09 35,70 35,70 59,49 61,87 299,85"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1940.70, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row 'Q 1.875,26 1.905,01 1.940,70') + indennità di contingenza nuovi livelli editori (539.99, p. 150, Allegato 1, row 'Q 539,99') + EDR 10.33 (p. 147) + TEM increments to marzo 2024 (107.09, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 2598.11",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2024-03-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2024-10-01",
+            "valid_until": "2025-05-01",
+            "value": "2633.81",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row Q, cumulative through 'Incremento TEM ottobre 2024'",
+                "quote": "Q 170 107,09 35,70 35,70 59,49 61,87 299,85"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1940.70, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row 'Q 1.875,26 1.905,01 1.940,70') + indennità di contingenza nuovi livelli editori (539.99, p. 150, Allegato 1, row 'Q 539,99') + EDR 10.33 (p. 147) + TEM increments to ottobre 2024 (142.79, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 2633.81",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2024-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-05-01",
+            "valid_until": "2025-10-01",
+            "value": "2669.51",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row Q, cumulative through 'Incremento TEM maggio 2025'",
+                "quote": "Q 170 107,09 35,70 35,70 59,49 61,87 299,85"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1940.70, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row 'Q 1.875,26 1.905,01 1.940,70') + indennità di contingenza nuovi livelli editori (539.99, p. 150, Allegato 1, row 'Q 539,99') + EDR 10.33 (p. 147) + TEM increments to maggio 2025 (178.49, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 2669.51",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2025-05-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-07-01",
+            "value": "2729.00",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row Q, cumulative through 'Incremento TEM ottobre 2025'",
+                "quote": "Q 170 107,09 35,70 35,70 59,49 61,87 299,85"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1940.70, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row 'Q 1.875,26 1.905,01 1.940,70') + indennità di contingenza nuovi livelli editori (539.99, p. 150, Allegato 1, row 'Q 539,99') + EDR 10.33 (p. 147) + TEM increments to ottobre 2025 (237.98, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 2729.00",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-07-01",
+            "valid_until": null,
+            "value": "2790.87",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row Q, cumulative through 'Incremento TEM luglio 2026'",
+                "quote": "Q 170 107,09 35,70 35,70 59,49 61,87 299,85"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1940.70, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row 'Q 1.875,26 1.905,01 1.940,70') + indennità di contingenza nuovi livelli editori (539.99, p. 150, Allegato 1, row 'Q 539,99') + EDR 10.33 (p. 147) + TEM increments to luglio 2026 (299.85, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 2790.87",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2026-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          }
+        ]
+      },
+      "fixed_allowances": [],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+            "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+            "kind": "associazione",
+            "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+            "published_on": "2024-01-11",
+            "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+          },
+          "page": "146",
+          "section": "Parte Settima, Art. 1 - Tabella dei minimi di stipendio e salario editori",
+          "quote": "TABELLA DEI MINIMI DI STIPENDIO E SALARIO EDITORI Valori base contrattuali in vigore dal: Livelli professionali e minimi retributivi 01/05/2021 01/01/2022 01/10/2022"
+        },
+        "transformation": "Editori level Q (Parte quinta, classificazione editori), on the ladder 'editori' apart from the grafici levels; code EDQ.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "effective_from": "2021-05-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-grafica-editori-levels"
+        }
+      }
+    },
+    {
+      "code": "ED1",
+      "order": 108,
+      "description": "Level 1 (editori)",
+      "ladder": "editori",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2024-03-01",
+            "valid_until": "2024-10-01",
+            "value": "2588.35",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 1, cumulative through 'Incremento TEM marzo 2024'",
+                "quote": "1 169,28 106,64 35,54 35,54 59,24 61,61 298,57"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1931.39, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '1 1.866,22 1895,84 1.931,39') + indennità di contingenza nuovi livelli editori (539.99, p. 150, Allegato 1, row 'Livello 1 539,99') + EDR 10.33 (p. 147) + TEM increments to marzo 2024 (106.64, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 2588.35",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2024-03-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2024-10-01",
+            "valid_until": "2025-05-01",
+            "value": "2623.89",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 1, cumulative through 'Incremento TEM ottobre 2024'",
+                "quote": "1 169,28 106,64 35,54 35,54 59,24 61,61 298,57"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1931.39, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '1 1.866,22 1895,84 1.931,39') + indennità di contingenza nuovi livelli editori (539.99, p. 150, Allegato 1, row 'Livello 1 539,99') + EDR 10.33 (p. 147) + TEM increments to ottobre 2024 (142.18, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 2623.89",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2024-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-05-01",
+            "valid_until": "2025-10-01",
+            "value": "2659.43",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 1, cumulative through 'Incremento TEM maggio 2025'",
+                "quote": "1 169,28 106,64 35,54 35,54 59,24 61,61 298,57"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1931.39, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '1 1.866,22 1895,84 1.931,39') + indennità di contingenza nuovi livelli editori (539.99, p. 150, Allegato 1, row 'Livello 1 539,99') + EDR 10.33 (p. 147) + TEM increments to maggio 2025 (177.72, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 2659.43",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2025-05-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-07-01",
+            "value": "2718.67",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 1, cumulative through 'Incremento TEM ottobre 2025'",
+                "quote": "1 169,28 106,64 35,54 35,54 59,24 61,61 298,57"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1931.39, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '1 1.866,22 1895,84 1.931,39') + indennità di contingenza nuovi livelli editori (539.99, p. 150, Allegato 1, row 'Livello 1 539,99') + EDR 10.33 (p. 147) + TEM increments to ottobre 2025 (236.96, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 2718.67",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-07-01",
+            "valid_until": null,
+            "value": "2780.28",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 1, cumulative through 'Incremento TEM luglio 2026'",
+                "quote": "1 169,28 106,64 35,54 35,54 59,24 61,61 298,57"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1931.39, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '1 1.866,22 1895,84 1.931,39') + indennità di contingenza nuovi livelli editori (539.99, p. 150, Allegato 1, row 'Livello 1 539,99') + EDR 10.33 (p. 147) + TEM increments to luglio 2026 (298.57, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 2780.28",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2026-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          }
+        ]
+      },
+      "fixed_allowances": [],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+            "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+            "kind": "associazione",
+            "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+            "published_on": "2024-01-11",
+            "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+          },
+          "page": "146",
+          "section": "Parte Settima, Art. 1 - Tabella dei minimi di stipendio e salario editori",
+          "quote": "TABELLA DEI MINIMI DI STIPENDIO E SALARIO EDITORI Valori base contrattuali in vigore dal: Livelli professionali e minimi retributivi 01/05/2021 01/01/2022 01/10/2022"
+        },
+        "transformation": "Editori level 1 (Parte quinta, classificazione editori), on the ladder 'editori' apart from the grafici levels; code ED1.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "effective_from": "2021-05-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-grafica-editori-levels"
+        }
+      }
+    },
+    {
+      "code": "ED2",
+      "order": 107,
+      "description": "Level 2 (editori)",
+      "ladder": "editori",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2024-03-01",
+            "valid_until": "2024-10-01",
+            "value": "2264.32",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 2, cumulative through 'Incremento TEM marzo 2024'",
+                "quote": "2 142,86 90 30 30 50 52 252"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1630.80, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '2 1.575,80 1.600,80 1.630,80') + indennità di contingenza nuovi livelli editori (533.19, p. 150, Allegato 1, row 'Livello 2 533,19') + EDR 10.33 (p. 147) + TEM increments to marzo 2024 (90, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 2264.32",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2024-03-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2024-10-01",
+            "valid_until": "2025-05-01",
+            "value": "2294.32",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 2, cumulative through 'Incremento TEM ottobre 2024'",
+                "quote": "2 142,86 90 30 30 50 52 252"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1630.80, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '2 1.575,80 1.600,80 1.630,80') + indennità di contingenza nuovi livelli editori (533.19, p. 150, Allegato 1, row 'Livello 2 533,19') + EDR 10.33 (p. 147) + TEM increments to ottobre 2024 (120, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 2294.32",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2024-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-05-01",
+            "valid_until": "2025-10-01",
+            "value": "2324.32",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 2, cumulative through 'Incremento TEM maggio 2025'",
+                "quote": "2 142,86 90 30 30 50 52 252"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1630.80, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '2 1.575,80 1.600,80 1.630,80') + indennità di contingenza nuovi livelli editori (533.19, p. 150, Allegato 1, row 'Livello 2 533,19') + EDR 10.33 (p. 147) + TEM increments to maggio 2025 (150, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 2324.32",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2025-05-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-07-01",
+            "value": "2374.32",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 2, cumulative through 'Incremento TEM ottobre 2025'",
+                "quote": "2 142,86 90 30 30 50 52 252"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1630.80, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '2 1.575,80 1.600,80 1.630,80') + indennità di contingenza nuovi livelli editori (533.19, p. 150, Allegato 1, row 'Livello 2 533,19') + EDR 10.33 (p. 147) + TEM increments to ottobre 2025 (200, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 2374.32",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-07-01",
+            "valid_until": null,
+            "value": "2426.32",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 2, cumulative through 'Incremento TEM luglio 2026'",
+                "quote": "2 142,86 90 30 30 50 52 252"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1630.80, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '2 1.575,80 1.600,80 1.630,80') + indennità di contingenza nuovi livelli editori (533.19, p. 150, Allegato 1, row 'Livello 2 533,19') + EDR 10.33 (p. 147) + TEM increments to luglio 2026 (252, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 2426.32",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2026-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          }
+        ]
+      },
+      "fixed_allowances": [],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+            "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+            "kind": "associazione",
+            "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+            "published_on": "2024-01-11",
+            "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+          },
+          "page": "146",
+          "section": "Parte Settima, Art. 1 - Tabella dei minimi di stipendio e salario editori",
+          "quote": "TABELLA DEI MINIMI DI STIPENDIO E SALARIO EDITORI Valori base contrattuali in vigore dal: Livelli professionali e minimi retributivi 01/05/2021 01/01/2022 01/10/2022"
+        },
+        "transformation": "Editori level 2 (Parte quinta, classificazione editori), on the ladder 'editori' apart from the grafici levels; code ED2.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "effective_from": "2021-05-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-grafica-editori-levels"
+        }
+      }
+    },
+    {
+      "code": "ED3",
+      "order": 106,
+      "description": "Level 3 (editori)",
+      "ladder": "editori",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2024-03-01",
+            "valid_until": "2024-10-01",
+            "value": "2151.52",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 3, cumulative through 'Incremento TEM marzo 2024'",
+                "quote": "3 137,14 86,39 28,79 28,79 47,99 49,91 241,87"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1524.40, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '3 1.471,61 1.495,61 1.524,40') + indennità di contingenza nuovi livelli editori (530.40, p. 150, Allegato 1, row 'Livello 3 530,40') + EDR 10.33 (p. 147) + TEM increments to marzo 2024 (86.39, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 2151.52",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2024-03-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2024-10-01",
+            "valid_until": "2025-05-01",
+            "value": "2180.31",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 3, cumulative through 'Incremento TEM ottobre 2024'",
+                "quote": "3 137,14 86,39 28,79 28,79 47,99 49,91 241,87"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1524.40, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '3 1.471,61 1.495,61 1.524,40') + indennità di contingenza nuovi livelli editori (530.40, p. 150, Allegato 1, row 'Livello 3 530,40') + EDR 10.33 (p. 147) + TEM increments to ottobre 2024 (115.18, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 2180.31",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2024-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-05-01",
+            "valid_until": "2025-10-01",
+            "value": "2209.10",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 3, cumulative through 'Incremento TEM maggio 2025'",
+                "quote": "3 137,14 86,39 28,79 28,79 47,99 49,91 241,87"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1524.40, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '3 1.471,61 1.495,61 1.524,40') + indennità di contingenza nuovi livelli editori (530.40, p. 150, Allegato 1, row 'Livello 3 530,40') + EDR 10.33 (p. 147) + TEM increments to maggio 2025 (143.97, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 2209.10",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2025-05-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-07-01",
+            "value": "2257.09",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 3, cumulative through 'Incremento TEM ottobre 2025'",
+                "quote": "3 137,14 86,39 28,79 28,79 47,99 49,91 241,87"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1524.40, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '3 1.471,61 1.495,61 1.524,40') + indennità di contingenza nuovi livelli editori (530.40, p. 150, Allegato 1, row 'Livello 3 530,40') + EDR 10.33 (p. 147) + TEM increments to ottobre 2025 (191.96, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 2257.09",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-07-01",
+            "valid_until": null,
+            "value": "2307.00",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 3, cumulative through 'Incremento TEM luglio 2026'",
+                "quote": "3 137,14 86,39 28,79 28,79 47,99 49,91 241,87"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1524.40, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '3 1.471,61 1.495,61 1.524,40') + indennità di contingenza nuovi livelli editori (530.40, p. 150, Allegato 1, row 'Livello 3 530,40') + EDR 10.33 (p. 147) + TEM increments to luglio 2026 (241.87, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 2307.00",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2026-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          }
+        ]
+      },
+      "fixed_allowances": [],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+            "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+            "kind": "associazione",
+            "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+            "published_on": "2024-01-11",
+            "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+          },
+          "page": "146",
+          "section": "Parte Settima, Art. 1 - Tabella dei minimi di stipendio e salario editori",
+          "quote": "TABELLA DEI MINIMI DI STIPENDIO E SALARIO EDITORI Valori base contrattuali in vigore dal: Livelli professionali e minimi retributivi 01/05/2021 01/01/2022 01/10/2022"
+        },
+        "transformation": "Editori level 3 (Parte quinta, classificazione editori), on the ladder 'editori' apart from the grafici levels; code ED3.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "effective_from": "2021-05-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-grafica-editori-levels"
+        }
+      }
+    },
+    {
+      "code": "ED4",
+      "order": 105,
+      "description": "Level 4 (editori)",
+      "ladder": "editori",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2024-03-01",
+            "valid_until": "2024-10-01",
+            "value": "2044.24",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 4, cumulative through 'Incremento TEM marzo 2024'",
+                "quote": "4 125,71 79,19 26,39 26,39 43,99 45,75 221,71"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1426.69, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '4 1.378,30 1.400,30 1.426,69') + indennità di contingenza nuovi livelli editori (528.03, p. 150, Allegato 1, row 'Livello 4 528,03') + EDR 10.33 (p. 147) + TEM increments to marzo 2024 (79.19, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 2044.24",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2024-03-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2024-10-01",
+            "valid_until": "2025-05-01",
+            "value": "2070.63",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 4, cumulative through 'Incremento TEM ottobre 2024'",
+                "quote": "4 125,71 79,19 26,39 26,39 43,99 45,75 221,71"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1426.69, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '4 1.378,30 1.400,30 1.426,69') + indennità di contingenza nuovi livelli editori (528.03, p. 150, Allegato 1, row 'Livello 4 528,03') + EDR 10.33 (p. 147) + TEM increments to ottobre 2024 (105.58, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 2070.63",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2024-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-05-01",
+            "valid_until": "2025-10-01",
+            "value": "2097.02",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 4, cumulative through 'Incremento TEM maggio 2025'",
+                "quote": "4 125,71 79,19 26,39 26,39 43,99 45,75 221,71"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1426.69, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '4 1.378,30 1.400,30 1.426,69') + indennità di contingenza nuovi livelli editori (528.03, p. 150, Allegato 1, row 'Livello 4 528,03') + EDR 10.33 (p. 147) + TEM increments to maggio 2025 (131.97, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 2097.02",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2025-05-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-07-01",
+            "value": "2141.01",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 4, cumulative through 'Incremento TEM ottobre 2025'",
+                "quote": "4 125,71 79,19 26,39 26,39 43,99 45,75 221,71"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1426.69, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '4 1.378,30 1.400,30 1.426,69') + indennità di contingenza nuovi livelli editori (528.03, p. 150, Allegato 1, row 'Livello 4 528,03') + EDR 10.33 (p. 147) + TEM increments to ottobre 2025 (175.96, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 2141.01",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-07-01",
+            "valid_until": null,
+            "value": "2186.76",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 4, cumulative through 'Incremento TEM luglio 2026'",
+                "quote": "4 125,71 79,19 26,39 26,39 43,99 45,75 221,71"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1426.69, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '4 1.378,30 1.400,30 1.426,69') + indennità di contingenza nuovi livelli editori (528.03, p. 150, Allegato 1, row 'Livello 4 528,03') + EDR 10.33 (p. 147) + TEM increments to luglio 2026 (221.71, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 2186.76",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2026-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          }
+        ]
+      },
+      "fixed_allowances": [],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+            "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+            "kind": "associazione",
+            "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+            "published_on": "2024-01-11",
+            "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+          },
+          "page": "146",
+          "section": "Parte Settima, Art. 1 - Tabella dei minimi di stipendio e salario editori",
+          "quote": "TABELLA DEI MINIMI DI STIPENDIO E SALARIO EDITORI Valori base contrattuali in vigore dal: Livelli professionali e minimi retributivi 01/05/2021 01/01/2022 01/10/2022"
+        },
+        "transformation": "Editori level 4 (Parte quinta, classificazione editori), on the ladder 'editori' apart from the grafici levels; code ED4.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "effective_from": "2021-05-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-grafica-editori-levels"
+        }
+      }
+    },
+    {
+      "code": "ED5",
+      "order": 104,
+      "description": "Level 5 (editori)",
+      "ladder": "editori",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2024-03-01",
+            "valid_until": "2024-10-01",
+            "value": "1932.52",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 5, cumulative through 'Incremento TEM marzo 2024'",
+                "quote": "5 115,71 72,89 24,29 24,29 40,49 42,11 204,07"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1323.83, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '5 1.279,29 1.299,54 1.323,83') + indennità di contingenza nuovi livelli editori (525.47, p. 150, Allegato 1, row 'Livello 5 525,47') + EDR 10.33 (p. 147) + TEM increments to marzo 2024 (72.89, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 1932.52",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2024-03-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2024-10-01",
+            "valid_until": "2025-05-01",
+            "value": "1956.81",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 5, cumulative through 'Incremento TEM ottobre 2024'",
+                "quote": "5 115,71 72,89 24,29 24,29 40,49 42,11 204,07"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1323.83, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '5 1.279,29 1.299,54 1.323,83') + indennità di contingenza nuovi livelli editori (525.47, p. 150, Allegato 1, row 'Livello 5 525,47') + EDR 10.33 (p. 147) + TEM increments to ottobre 2024 (97.18, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 1956.81",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2024-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-05-01",
+            "valid_until": "2025-10-01",
+            "value": "1981.10",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 5, cumulative through 'Incremento TEM maggio 2025'",
+                "quote": "5 115,71 72,89 24,29 24,29 40,49 42,11 204,07"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1323.83, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '5 1.279,29 1.299,54 1.323,83') + indennità di contingenza nuovi livelli editori (525.47, p. 150, Allegato 1, row 'Livello 5 525,47') + EDR 10.33 (p. 147) + TEM increments to maggio 2025 (121.47, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 1981.10",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2025-05-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-07-01",
+            "value": "2021.59",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 5, cumulative through 'Incremento TEM ottobre 2025'",
+                "quote": "5 115,71 72,89 24,29 24,29 40,49 42,11 204,07"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1323.83, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '5 1.279,29 1.299,54 1.323,83') + indennità di contingenza nuovi livelli editori (525.47, p. 150, Allegato 1, row 'Livello 5 525,47') + EDR 10.33 (p. 147) + TEM increments to ottobre 2025 (161.96, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 2021.59",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-07-01",
+            "valid_until": null,
+            "value": "2063.70",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 5, cumulative through 'Incremento TEM luglio 2026'",
+                "quote": "5 115,71 72,89 24,29 24,29 40,49 42,11 204,07"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1323.83, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '5 1.279,29 1.299,54 1.323,83') + indennità di contingenza nuovi livelli editori (525.47, p. 150, Allegato 1, row 'Livello 5 525,47') + EDR 10.33 (p. 147) + TEM increments to luglio 2026 (204.07, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 2063.70",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2026-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          }
+        ]
+      },
+      "fixed_allowances": [],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+            "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+            "kind": "associazione",
+            "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+            "published_on": "2024-01-11",
+            "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+          },
+          "page": "146",
+          "section": "Parte Settima, Art. 1 - Tabella dei minimi di stipendio e salario editori",
+          "quote": "TABELLA DEI MINIMI DI STIPENDIO E SALARIO EDITORI Valori base contrattuali in vigore dal: Livelli professionali e minimi retributivi 01/05/2021 01/01/2022 01/10/2022"
+        },
+        "transformation": "Editori level 5 (Parte quinta, classificazione editori), on the ladder 'editori' apart from the grafici levels; code ED5.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "effective_from": "2021-05-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-grafica-editori-levels"
+        }
+      }
+    },
+    {
+      "code": "ED6",
+      "order": 103,
+      "description": "Level 6 (editori)",
+      "ladder": "editori",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2024-03-01",
+            "valid_until": "2024-10-01",
+            "value": "1683.39",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 6, cumulative through 'Incremento TEM marzo 2024'",
+                "quote": "6 107,14 67,49 22,49 22,49 37,49 38,99 188,95"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1085.94, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '6 1.044,70 1.063,45 1.085,94') + indennità di contingenza nuovi livelli editori (519.63, p. 150, Allegato 1, row 'Livello 6 519,63') + EDR 10.33 (p. 147) + TEM increments to marzo 2024 (67.49, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 1683.39",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2024-03-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2024-10-01",
+            "valid_until": "2025-05-01",
+            "value": "1705.88",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 6, cumulative through 'Incremento TEM ottobre 2024'",
+                "quote": "6 107,14 67,49 22,49 22,49 37,49 38,99 188,95"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1085.94, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '6 1.044,70 1.063,45 1.085,94') + indennità di contingenza nuovi livelli editori (519.63, p. 150, Allegato 1, row 'Livello 6 519,63') + EDR 10.33 (p. 147) + TEM increments to ottobre 2024 (89.98, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 1705.88",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2024-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-05-01",
+            "valid_until": "2025-10-01",
+            "value": "1728.37",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 6, cumulative through 'Incremento TEM maggio 2025'",
+                "quote": "6 107,14 67,49 22,49 22,49 37,49 38,99 188,95"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1085.94, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '6 1.044,70 1.063,45 1.085,94') + indennità di contingenza nuovi livelli editori (519.63, p. 150, Allegato 1, row 'Livello 6 519,63') + EDR 10.33 (p. 147) + TEM increments to maggio 2025 (112.47, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 1728.37",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2025-05-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-07-01",
+            "value": "1765.86",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 6, cumulative through 'Incremento TEM ottobre 2025'",
+                "quote": "6 107,14 67,49 22,49 22,49 37,49 38,99 188,95"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1085.94, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '6 1.044,70 1.063,45 1.085,94') + indennità di contingenza nuovi livelli editori (519.63, p. 150, Allegato 1, row 'Livello 6 519,63') + EDR 10.33 (p. 147) + TEM increments to ottobre 2025 (149.96, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 1765.86",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-07-01",
+            "valid_until": null,
+            "value": "1804.85",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 6, cumulative through 'Incremento TEM luglio 2026'",
+                "quote": "6 107,14 67,49 22,49 22,49 37,49 38,99 188,95"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (1085.94, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '6 1.044,70 1.063,45 1.085,94') + indennità di contingenza nuovi livelli editori (519.63, p. 150, Allegato 1, row 'Livello 6 519,63') + EDR 10.33 (p. 147) + TEM increments to luglio 2026 (188.95, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 1804.85",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2026-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          }
+        ]
+      },
+      "fixed_allowances": [],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+            "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+            "kind": "associazione",
+            "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+            "published_on": "2024-01-11",
+            "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+          },
+          "page": "146",
+          "section": "Parte Settima, Art. 1 - Tabella dei minimi di stipendio e salario editori",
+          "quote": "TABELLA DEI MINIMI DI STIPENDIO E SALARIO EDITORI Valori base contrattuali in vigore dal: Livelli professionali e minimi retributivi 01/05/2021 01/01/2022 01/10/2022"
+        },
+        "transformation": "Editori level 6 (Parte quinta, classificazione editori), on the ladder 'editori' apart from the grafici levels; code ED6.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "effective_from": "2021-05-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-grafica-editori-levels"
+        }
+      }
+    },
+    {
+      "code": "ED7",
+      "order": 102,
+      "description": "Level 7 (editori)",
+      "ladder": "editori",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2024-03-01",
+            "valid_until": "2024-10-01",
+            "value": "1489.51",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 7, cumulative through 'Incremento TEM marzo 2024'",
+                "quote": "7 100 62,99 20,99 20,99 34,99 36,39 176,35"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (900.79, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '7 862,30 879,80 900,79') + indennità di contingenza nuovi livelli editori (515.40, p. 150, Allegato 1, row 'Livello 7 515,40') + EDR 10.33 (p. 147) + TEM increments to marzo 2024 (62.99, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 1489.51",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2024-03-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2024-10-01",
+            "valid_until": "2025-05-01",
+            "value": "1510.50",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 7, cumulative through 'Incremento TEM ottobre 2024'",
+                "quote": "7 100 62,99 20,99 20,99 34,99 36,39 176,35"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (900.79, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '7 862,30 879,80 900,79') + indennità di contingenza nuovi livelli editori (515.40, p. 150, Allegato 1, row 'Livello 7 515,40') + EDR 10.33 (p. 147) + TEM increments to ottobre 2024 (83.98, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 1510.50",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2024-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-05-01",
+            "valid_until": "2025-10-01",
+            "value": "1531.49",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 7, cumulative through 'Incremento TEM maggio 2025'",
+                "quote": "7 100 62,99 20,99 20,99 34,99 36,39 176,35"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (900.79, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '7 862,30 879,80 900,79') + indennità di contingenza nuovi livelli editori (515.40, p. 150, Allegato 1, row 'Livello 7 515,40') + EDR 10.33 (p. 147) + TEM increments to maggio 2025 (104.97, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 1531.49",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2025-05-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-07-01",
+            "value": "1566.48",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 7, cumulative through 'Incremento TEM ottobre 2025'",
+                "quote": "7 100 62,99 20,99 20,99 34,99 36,39 176,35"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (900.79, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '7 862,30 879,80 900,79') + indennità di contingenza nuovi livelli editori (515.40, p. 150, Allegato 1, row 'Livello 7 515,40') + EDR 10.33 (p. 147) + TEM increments to ottobre 2025 (139.96, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 1566.48",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-07-01",
+            "valid_until": null,
+            "value": "1602.87",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 7, cumulative through 'Incremento TEM luglio 2026'",
+                "quote": "7 100 62,99 20,99 20,99 34,99 36,39 176,35"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (900.79, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '7 862,30 879,80 900,79') + indennità di contingenza nuovi livelli editori (515.40, p. 150, Allegato 1, row 'Livello 7 515,40') + EDR 10.33 (p. 147) + TEM increments to luglio 2026 (176.35, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 1602.87",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2026-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          }
+        ]
+      },
+      "fixed_allowances": [],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+            "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+            "kind": "associazione",
+            "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+            "published_on": "2024-01-11",
+            "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+          },
+          "page": "146",
+          "section": "Parte Settima, Art. 1 - Tabella dei minimi di stipendio e salario editori",
+          "quote": "TABELLA DEI MINIMI DI STIPENDIO E SALARIO EDITORI Valori base contrattuali in vigore dal: Livelli professionali e minimi retributivi 01/05/2021 01/01/2022 01/10/2022"
+        },
+        "transformation": "Editori level 7 (Parte quinta, classificazione editori), on the ladder 'editori' apart from the grafici levels; code ED7.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "effective_from": "2021-05-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-grafica-editori-levels"
+        }
+      }
+    },
+    {
+      "code": "ED8",
+      "order": 101,
+      "description": "Level 8 (editori)",
+      "ladder": "editori",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2024-03-01",
+            "valid_until": "2024-10-01",
+            "value": "1346.91",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 8, cumulative through 'Incremento TEM marzo 2024'",
+                "quote": "8 68,38 43,07 14,35 14,35 23,93 24,88 120,58"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (780.64, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '8 754,32 766,28 780,64') + indennità di contingenza nuovi livelli editori (512.87, p. 150, Allegato 1, row 'Livello 8 512,87') + EDR 10.33 (p. 147) + TEM increments to marzo 2024 (43.07, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 1346.91",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2024-03-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2024-10-01",
+            "valid_until": "2025-05-01",
+            "value": "1361.26",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 8, cumulative through 'Incremento TEM ottobre 2024'",
+                "quote": "8 68,38 43,07 14,35 14,35 23,93 24,88 120,58"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (780.64, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '8 754,32 766,28 780,64') + indennità di contingenza nuovi livelli editori (512.87, p. 150, Allegato 1, row 'Livello 8 512,87') + EDR 10.33 (p. 147) + TEM increments to ottobre 2024 (57.42, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 1361.26",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2024-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-05-01",
+            "valid_until": "2025-10-01",
+            "value": "1375.61",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 8, cumulative through 'Incremento TEM maggio 2025'",
+                "quote": "8 68,38 43,07 14,35 14,35 23,93 24,88 120,58"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (780.64, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '8 754,32 766,28 780,64') + indennità di contingenza nuovi livelli editori (512.87, p. 150, Allegato 1, row 'Livello 8 512,87') + EDR 10.33 (p. 147) + TEM increments to maggio 2025 (71.77, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 1375.61",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2025-05-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-07-01",
+            "value": "1399.54",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 8, cumulative through 'Incremento TEM ottobre 2025'",
+                "quote": "8 68,38 43,07 14,35 14,35 23,93 24,88 120,58"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (780.64, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '8 754,32 766,28 780,64') + indennità di contingenza nuovi livelli editori (512.87, p. 150, Allegato 1, row 'Livello 8 512,87') + EDR 10.33 (p. 147) + TEM increments to ottobre 2025 (95.70, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 1399.54",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-07-01",
+            "valid_until": null,
+            "value": "1424.42",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+                  "kind": "associazione",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "published_on": "2024-01-11",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "19",
+                "section": "Misura e decorrenza dell'incremento Editori, row 8, cumulative through 'Incremento TEM luglio 2026'",
+                "quote": "8 68,38 43,07 14,35 14,35 23,93 24,88 120,58"
+              },
+              "transformation": "base_salary = minimo di stipendio e salario editori at 01/10/2022 (780.64, p. 146 of the 2021 text in the same file, Parte Settima Art. 1, row '8 754,32 766,28 780,64') + indennità di contingenza nuovi livelli editori (512.87, p. 150, Allegato 1, row 'Livello 8 512,87') + EDR 10.33 (p. 147) + TEM increments to luglio 2026 (120.58, p. 19); contingenza and EDR unchanged per the ipotesi (p. 17). = 1424.42",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
+                "effective_from": "2026-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-grafica-editori-levels"
+              }
+            }
+          }
+        ]
+      },
+      "fixed_allowances": [],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fistel-veneto-grafici-editoriali-2024-2026",
+            "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
+            "kind": "associazione",
+            "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+            "published_on": "2024-01-11",
+            "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+          },
+          "page": "146",
+          "section": "Parte Settima, Art. 1 - Tabella dei minimi di stipendio e salario editori",
+          "quote": "TABELLA DEI MINIMI DI STIPENDIO E SALARIO EDITORI Valori base contrattuali in vigore dal: Livelli professionali e minimi retributivi 01/05/2021 01/01/2022 01/10/2022"
+        },
+        "transformation": "Editori level 8 (Parte quinta, classificazione editori), on the ladder 'editori' apart from the grafici levels; code ED8.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "effective_from": "2021-05-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-grafica-editori-levels"
+        }
+      }
     }
   ],
   "apprenticeship": [
@@ -3241,7 +5414,7 @@
     "effective_until": null,
     "source": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
     "verification_status": "unverified",
-    "source_hash": "413183f619c03b3e1cde7ba4226e902cac84f7bd6d289288d1171ffa1c181b9c",
+    "source_hash": "290a713b5bffe404de2b82efe9fe55794eb733e40f9b966c232a5f4d175a96cb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
