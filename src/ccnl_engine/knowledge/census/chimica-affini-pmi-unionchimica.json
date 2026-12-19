@@ -120,8 +120,9 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_unionchimica_daily_divisor_text.py::test_a_holiday_on_sunday_pays_a_twenty_fifth",
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_daily_divisor_text.py::test_a_partial_month_pays_the_weekdays_worked",
         "tests/knowledge/ccnl_engine/absence/test_unionchimica_daily_divisor_text.py::test_an_unpaid_day_is_a_weekday_of_the_month",
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_daily_divisor_text.py::test_only_the_civil_holidays_on_sunday_pay_a_twenty_fifth[liberation-day]",
         "tests/knowledge/ccnl_engine/absence/test_unionchimica_daily_divisor_text.py::test_the_hourly_pay_is_a_hundred_and_seventy_fifth"
       ],
       "remediation": "Recheck art. 24 at the next renewal."
@@ -835,11 +836,15 @@
         "section": "Art. 19 nota a verbale"
       },
       "discriminant": "sunday_and_easter_included_in_minimum",
-      "rule": "ccnl/chimica-affini-pmi-unionchimica:sunday_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The bundle's holiday calendar does not encode the Art. 19 Sunday/Easter inclusion in minimum; add the clause-specific condition and calculation (including the Chimico exception), then collect a CCNL-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_daily_divisor_text.py::test_only_the_civil_holidays_on_sunday_pay_a_twenty_fifth[all-saints]",
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_daily_divisor_text.py::test_only_the_civil_holidays_on_sunday_pay_a_twenty_fifth[liberation-day]",
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_daily_divisor_text.py::test_only_the_civil_holidays_on_sunday_pay_a_twenty_fifth[quadro-without-function-allowance]"
+      ],
+      "remediation": "Recheck the nota a verbale of art. 19 at the next renewal; the maintainer may decide whether L. 260/1949 is absorbed too."
     },
     {
       "id": "sunday_holiday_sunday_rest_30_percent",
