@@ -199,6 +199,10 @@ class CcnlTravelAllowance(BaseModel):
             outside the CCNL's (Commercio art. 183, "fatta eccezione per gli
             operatori di vendita", whose diaria fissa is agreed): an event of
             theirs without ``daily_amount`` is paid none, with the same notice.
+        relocation_child_share: Share of the diaria of a transfer paid for
+            each dependent child moving with the worker, the other dependants
+            paid it whole (Commercio art. 186 b) 4: "ridotta a tre quinti");
+            ``None`` when the CCNL pays the worker's diaria alone.
         provenance: Source and status of the amounts.
     """
 
@@ -243,6 +247,7 @@ class CcnlTravelAllowance(BaseModel):
     subsectors: tuple[str, ...] = ()
     others_agreed: bool = False
     agreed_levels: tuple[str, ...] = ()
+    relocation_child_share: Decimal | None = Field(default=None, gt=0, le=Decimal(1))
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
