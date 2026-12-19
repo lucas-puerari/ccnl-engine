@@ -1,0 +1,1630 @@
+{
+  "ccnl_id": "scuole-private-laiche-aninsei",
+  "texts": [
+    {
+      "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+      "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65",
+      "version": "CCNL ANINSEI 1 settembre 2024 – 31 dicembre 2027, firmato 15 giugno 2024",
+      "signed_on": "2024-06-15"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "bilateral_funds",
+      "variant": "employer_monthly",
+      "clause": "Art. 3",
+      "text": 0,
+      "page": 11,
+      "quote": "un contributo, pari a 120 euro annui per ogni lavoratore dipendente,\nanche a tempo determinato, frazionato in 12 quote mensili cia-\nscuna delle quali di importo pari a 10,00 euro.",
+      "requirement_ids": [
+        "bilateral_funds_employer_monthly"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "part_time_half",
+      "clause": "Art. 3",
+      "text": 0,
+      "page": 11,
+      "quote": "Per i lavoratori\npart-time con orario di lavoro fino alle metà delle ore settimanali\npreviste per il livello e le mansioni la quota è ridotta del 50%.",
+      "requirement_ids": [
+        "bilateral_funds_part_time_half"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "non_member_ear",
+      "clause": "Art. 3",
+      "text": 0,
+      "page": 11,
+      "quote": "Le imprese non iscritte ad ANINSEI che non versano il relativo\ncontributo, dovranno erogare un importo forfettario pari a 25,00\neuro lordi mensili per tredici mensilità.",
+      "requirement_ids": [
+        "bilateral_funds_non_member_ear"
+      ]
+    },
+    {
+      "id": "supplementary_pension",
+      "variant": "employee_2027",
+      "clause": "Art. 10",
+      "text": 0,
+      "page": 17,
+      "quote": "Dal 1° gennaio 2027, il lavoratore che aderisce al Fondo Negoziale\ndi previdenza complementare e il datore di lavoro versano ciascuno\nuna contribuzione minima pari all’1% della retribuzione mensile\ntabellare lorda, in atto al 31 dicembre 2026.",
+      "requirement_ids": [
+        "supplementary_pension_employee_2027"
+      ]
+    },
+    {
+      "id": "supplementary_pension",
+      "variant": "employer_2027",
+      "clause": "Art. 10",
+      "text": 0,
+      "page": 17,
+      "quote": "Dal 1° gennaio 2027, il lavoratore che aderisce al Fondo Negoziale\ndi previdenza complementare e il datore di lavoro versano ciascuno\nuna contribuzione minima pari all’1% della retribuzione mensile\ntabellare lorda, in atto al 31 dicembre 2026.",
+      "requirement_ids": [
+        "supplementary_pension_employer_2027"
+      ]
+    },
+    {
+      "id": "supplementary_health",
+      "variant": "permanent_all",
+      "clause": "Art. 12",
+      "text": 0,
+      "page": 18,
+      "quote": "Il contributo aziendale complessivo minimo pro-capite è pari a 120\neuro annui per tutto il personale assunto a tempo indeterminato a\ntempo pieno o a tempo parziale.",
+      "requirement_ids": [
+        "supplementary_health_permanent_all"
+      ]
+    },
+    {
+      "id": "strike_deduction",
+      "variant": "hourly",
+      "clause": "Art. 15",
+      "text": 0,
+      "page": 20,
+      "quote": "Per l’astensione dal lavoro proclamata dalle OO.SS. si effettua una\nritenuta corrispondente all’effettiva quantità oraria dell’astensione\nmedesima.",
+      "requirement_ids": [
+        "strike_deduction_hourly"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "delegated",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 20,
+      "quote": "I contributi sindacali sono fissati nella misura percentuale sulla re-\ntribuzione dei singoli lavoratori secondo i deliberati degli organi\ndirigenti dei rispettivi sindacati;",
+      "requirement_ids": [
+        "union_dues_delegated"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_rep",
+      "clause": "Art. 14",
+      "text": 0,
+      "page": 20,
+      "quote": "La rappresentanza sindacale aziendale ha diritto a 1 ora e trenta\nminuti, per anno scolastico, di permesso retribuito per singolo la-\nvoratore in servizio.",
+      "requirement_ids": [
+        "paid_leave_union_rep"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_assembly",
+      "clause": "Parte I, Art. 17",
+      "text": 0,
+      "page": 21,
+      "quote": "Il diritto di partecipazione è per ciascun lavoratore di dieci ore in\norario di lavoro per anno scolastico con corresponsione della nor-\nmale retribuzione.",
+      "requirement_ids": [
+        "paid_leave_union_assembly"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_officer",
+      "clause": "Parte I, Art. 18",
+      "text": 0,
+      "page": 22,
+      "quote": "I Dirigenti e i componenti degli organismi direttivi provinciali, re-\ngionali e nazionali delle Organizzazioni Sindacali firmatarie del pre-\nsente CCNL hanno diritto a permessi retribuiti nel limite massimo\ncomplessivo di 12 gg. per anno scolastico.",
+      "requirement_ids": [
+        "paid_leave_union_officer"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "regional",
+      "clause": "Parte I, Art. 21",
+      "text": 0,
+      "page": 23,
+      "quote": "- erogazioni economiche strettamente correlate ai risultati conse-\nguiti nel-la realizzazione di programmi scolastici e sulla base di in-\nterventi legislativi a sostegno della scuola non statale paritaria, ivi\ncomprese le erogazioni per il diritto allo studio;",
+      "requirement_ids": [
+        "bonus_pdr_regional"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "institutional",
+      "clause": "Parte I, Art. 21",
+      "text": 0,
+      "page": 24,
+      "quote": "Le eventuali erogazioni della contrattazione aziendale sono stretta-\nmente correlate ai risultati conseguiti nella realizzazione di pro-\ngrammi concordati fra le parti, aventi come obiettivo incrementi di\nproduttività",
+      "requirement_ids": [
+        "bonus_pdr_institutional"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "regional",
+      "clause": "Parte I, Art. 21",
+      "text": 0,
+      "page": 23,
+      "quote": "- indennità di trasferta;",
+      "requirement_ids": [
+        "travel_allowance_regional"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "higher_duties",
+      "clause": "Parte II, Art. 6",
+      "text": 0,
+      "page": 34,
+      "quote": "Nel caso in cui il personale sia incaricato, per sei giorni lavorativi\nconsecutivi, di funzioni pertinenti ad un livello superiore sarà do-\nvuta la retribuzione corrispondente alle funzioni superiori per l'in-\ntera durata del periodo;",
+      "requirement_ids": [
+        "base_salary_higher_duties"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "mixed_ata",
+      "clause": "Parte II, Art. 7",
+      "text": 0,
+      "page": 34,
+      "quote": "Quando il dipendente non docente sia abitualmente addetto a\nmansioni promiscue entrambe dell’Area prima la retribuzione\nmensile sarà quella del livello corrispondente alla mansione supe-\nriore espletata",
+      "requirement_ids": [
+        "base_salary_mixed_ata"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "mixed_areas",
+      "clause": "Parte II, Art. 7",
+      "text": 0,
+      "page": 34,
+      "quote": "Per tutti gli altri casi, dipendente dell’Area seconda e terza o aree\ndiverse, ma in ordini scolastici diversi la retribuzione mensile sarà\npari alla somma delle retribuzioni calcolate indipendentemente e\nproporzionalmente per ciascuna mansione svolta",
+      "requirement_ids": [
+        "base_salary_mixed_areas"
+      ]
+    },
+    {
+      "id": "fixed_term_extension",
+      "variant": "first_ten_days",
+      "clause": "Parte II, Art. 8.7",
+      "text": 0,
+      "page": 39,
+      "quote": "il datore di lavoro è tenuto a corrispondere al la-\nvoratore una maggiorazione della retribuzione globale in atto per\nogni giorno di continua-zione del rapporto pari al 20% fino al de-\ncimo giorno successivo, al 40% per ciascun giorno ulteriore.",
+      "requirement_ids": [
+        "fixed_term_extension_first_ten_days"
+      ]
+    },
+    {
+      "id": "fixed_term_extension",
+      "variant": "later_days",
+      "clause": "Parte II, Art. 8.7",
+      "text": 0,
+      "page": 39,
+      "quote": "ogni giorno di continua-zione del rapporto pari al 20% fino al de-\ncimo giorno successivo, al 40% per ciascun giorno ulteriore.",
+      "requirement_ids": [
+        "fixed_term_extension_later_days"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "fixed_term",
+      "clause": "Parte II, Art. 8.11",
+      "text": 0,
+      "page": 40,
+      "quote": "Al lavoratore assunto con contratto a tempo determinato spettano\nle ferie e la tredicesima mensilità, il T.F.R. e ogni altro trattamento\nin atto per i la-voratori con contratto a tempo indeterminato.",
+      "requirement_ids": [
+        "annual_leave_fixed_term"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "fixed_term",
+      "clause": "Parte II, Art. 8.11",
+      "text": 0,
+      "page": 40,
+      "quote": "Al lavoratore assunto con contratto a tempo determinato spettano\nle ferie e la tredicesima mensilità, il T.F.R. e ogni altro trattamento\nin atto per i la-voratori con contratto a tempo indeterminato.",
+      "requirement_ids": [
+        "thirteenth_month_fixed_term"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "fixed_term",
+      "clause": "Parte II, Art. 8.11",
+      "text": 0,
+      "page": 40,
+      "quote": "Al lavoratore assunto con contratto a tempo determinato spettano\nle ferie e la tredicesima mensilità, il T.F.R. e ogni altro trattamento\nin atto per i la-voratori con contratto a tempo indeterminato.",
+      "requirement_ids": [
+        "termination_tfr_fixed_term"
+      ]
+    },
+    {
+      "id": "tutoring_allowance",
+      "variant": "actual_hours",
+      "clause": "Parte II, Art. 9.2",
+      "text": 0,
+      "page": 42,
+      "quote": "L’indennità per l’attività di tutoring è pari alla retribuzione oraria\ndel livello di appartenenza per le ore effettivamente svolte.",
+      "requirement_ids": [
+        "tutoring_allowance_actual_hours"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "year_1",
+      "clause": "Parte II, Art. 9.7",
+      "text": 0,
+      "page": 43,
+      "quote": "- primo anno: 85% della retribuzione tabellare del livello di inqua-\ndramento di cui all'art. 18 Parte Seconda del presente CCNL;",
+      "requirement_ids": [
+        "apprenticeship_year_1"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "year_2",
+      "clause": "Parte II, Art. 9.7",
+      "text": 0,
+      "page": 43,
+      "quote": "- secondo anno: 90% della retribuzione tabellare;",
+      "requirement_ids": [
+        "apprenticeship_year_2"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "year_3",
+      "clause": "Parte II, Art. 9.7",
+      "text": 0,
+      "page": 43,
+      "quote": "- terzo anno: 100% della retribuzione tabellare.",
+      "requirement_ids": [
+        "apprenticeship_year_3"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "probation",
+      "clause": "Parte II, Art. 15",
+      "text": 0,
+      "page": 46,
+      "quote": "Durante il periodo di prova le parti avranno tutti i diritti e gli ob-\nblighi derivanti dal presente CCNL compresi T.F.R., tredicesima\nmensilità e ferie.",
+      "requirement_ids": [
+        "annual_leave_probation"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "probation",
+      "clause": "Parte II, Art. 15",
+      "text": 0,
+      "page": 46,
+      "quote": "Durante il periodo di prova le parti avranno tutti i diritti e gli ob-\nblighi derivanti dal presente CCNL compresi T.F.R., tredicesima\nmensilità e ferie.",
+      "requirement_ids": [
+        "thirteenth_month_probation"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "probation",
+      "clause": "Parte II, Art. 15",
+      "text": 0,
+      "page": 46,
+      "quote": "Durante il periodo di prova le parti avranno tutti i diritti e gli ob-\nblighi derivanti dal presente CCNL compresi T.F.R., tredicesima\nmensilità e ferie.",
+      "requirement_ids": [
+        "termination_tfr_probation"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "part_time",
+      "clause": "Parte II, Art. 16.a",
+      "text": 0,
+      "page": 47,
+      "quote": "Il trattamento economico del personale con rapporto di lavoro\npart-time, fatto salvo il rapporto proporzionale, è identico a quello",
+      "requirement_ids": [
+        "base_salary_part_time"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "part_time",
+      "clause": "Parte II, Art. 16.a",
+      "text": 0,
+      "page": 48,
+      "quote": "Il personale dipendente a part-time fruisce delle ferie con le stesse\nmodalità del personale dipendente con contratto full time.",
+      "requirement_ids": [
+        "annual_leave_part_time"
+      ]
+    },
+    {
+      "id": "supplemental_hours",
+      "variant": "part_time",
+      "clause": "Parte II, Art. 16.b",
+      "text": 0,
+      "page": 48,
+      "quote": "Il lavoro supplementare svolto in aggiunta alle ore part-time con-\ncordate è ammesso nella misura massima del 25% dell'orario part-\ntime settimanale individuale di riferimento e viene retribuito come\nordinario.",
+      "requirement_ids": [
+        "supplemental_hours_part_time"
+      ]
+    },
+    {
+      "id": "elastic_clause",
+      "variant": "part_time",
+      "clause": "Parte II, Art. 16.c",
+      "text": 0,
+      "page": 48,
+      "quote": "La disponibilità del lavoratore, ad esclusione di quelli con orario a\nmonte ore annuo di cui al successivo art. 29, \"orario di lavoro\", a\nsvolgere l'attività lavorativa con le modalità di variazione temporale\ncomporta una maggiorazione della retribuzione mensile globale in\n atto pari al 15%.",
+      "requirement_ids": [
+        "elastic_clause_part_time"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "monthly_components",
+      "clause": "Parte II, Art. 19",
+      "text": 0,
+      "page": 50,
+      "quote": "La retribuzione mensile lorda è composta dai seguenti elementi:\n- paga base;\n- indennità di contingenza;\n- salario di anzianità;\n- eventuale super-minimo e salario accessorio;",
+      "requirement_ids": [
+        "base_salary_monthly_components"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "night_supervision",
+      "clause": "Parte II, Art. 19",
+      "text": 0,
+      "page": 50,
+      "quote": "Ai dipendenti di cui al comma precedente sarà corrisposta una in-\ndennità aggiuntiva per l'assistenza notturna pari a due ore di retri-\nbuzione per ogni notte di vigilanza.",
+      "requirement_ids": [
+        "board_lodging_night_supervision"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "december",
+      "clause": "Parte II, Art. 21",
+      "text": 0,
+      "page": 51,
+      "quote": "A tutto il personale dipendente viene corrisposta entro il 16 dicem-\nbre una tredicesima mensilità pari alla retribuzione in atto nel mese\ndi dicembre, esclusi gli assegni familiari.",
+      "requirement_ids": [
+        "thirteenth_month_december"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "partial_year",
+      "clause": "Parte II, Art. 21",
+      "text": 0,
+      "page": 51,
+      "quote": "Nel caso di inizio o cessazione del rapporto di lavoro nel corso\ndell'anno vanno corrisposti tanti dodicesimi dell'ultima mensilità\npercepita pari ai mesi di servizio prestati.",
+      "requirement_ids": [
+        "thirteenth_month_partial_year"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "changed_hours",
+      "clause": "Parte II, Art. 21",
+      "text": 0,
+      "page": 51,
+      "quote": "Nel caso di variazione dell'orario di lavoro in più o in meno nel\ncorso dell'anno solare, la tredicesima sarà ottenuta moltiplicando la\nmedia ponderale delle ore di lavoro ordinario medie mensili per la\nretribuzione oraria in atto nel mese di dicembre",
+      "requirement_ids": [
+        "thirteenth_month_changed_hours"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "levels_2026",
+      "clause": "Parte II, Art. 22",
+      "text": 0,
+      "page": 51,
+      "quote": "Le retribuzioni minime spettanti nel periodo di vigenza del pre-\nsente CCNL sono quelle risultanti dalle seguenti tabelle:",
+      "requirement_ids": [
+        "base_salary_levels_2026"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "levels_2027",
+      "clause": "Parte II, Art. 22",
+      "text": 0,
+      "page": 51,
+      "quote": "Le retribuzioni minime spettanti nel periodo di vigenza del pre-\nsente CCNL sono quelle risultanti dalle seguenti tabelle:",
+      "requirement_ids": [
+        "base_salary_levels_2027"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "conglobated_contingency",
+      "clause": "Parte II, Art. 23",
+      "text": 0,
+      "page": 52,
+      "quote": "L'importo della indennità di contingenza maturata al 30 novembre\n1991 comprensiva dell'EDR è inglobata nella retribuzione tabellare\ndi cui all’Art. 22 Parte Seconda.",
+      "requirement_ids": [
+        "base_salary_conglobated_contingency"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "pre_1996",
+      "clause": "Parte II, Art. 24",
+      "text": 0,
+      "page": 53,
+      "quote": "Nella tabella che segue è riportato l’importo del salario di anzianità\nspettante in base alla data di assunzione",
+      "requirement_ids": [
+        "seniority_pre_1996"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "cohort_1996_2001",
+      "clause": "Parte II, Art. 24",
+      "text": 0,
+      "page": 53,
+      "quote": "Nella tabella che segue è riportato l’importo del salario di anzianità\nspettante in base alla data di assunzione",
+      "requirement_ids": [
+        "seniority_cohort_1996_2001"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "cohort_2002_2005",
+      "clause": "Parte II, Art. 24",
+      "text": 0,
+      "page": 53,
+      "quote": "Nella tabella che segue è riportato l’importo del salario di anzianità\nspettante in base alla data di assunzione",
+      "requirement_ids": [
+        "seniority_cohort_2002_2005"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "cohort_2006_2009",
+      "clause": "Parte II, Art. 24",
+      "text": 0,
+      "page": 53,
+      "quote": "Nella tabella che segue è riportato l’importo del salario di anzianità\nspettante in base alla data di assunzione",
+      "requirement_ids": [
+        "seniority_cohort_2006_2009"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "cohort_2010_2011",
+      "clause": "Parte II, Art. 24",
+      "text": 0,
+      "page": 53,
+      "quote": "Nella tabella che segue è riportato l’importo del salario di anzianità\nspettante in base alla data di assunzione",
+      "requirement_ids": [
+        "seniority_cohort_2010_2011"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "cohort_2012_2013",
+      "clause": "Parte II, Art. 24",
+      "text": 0,
+      "page": 53,
+      "quote": "Nella tabella che segue è riportato l’importo del salario di anzianità\nspettante in base alla data di assunzione",
+      "requirement_ids": [
+        "seniority_cohort_2012_2013"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "cohort_2014_2020",
+      "clause": "Parte II, Art. 24",
+      "text": 0,
+      "page": 53,
+      "quote": "Nella tabella che segue è riportato l’importo del salario di anzianità\nspettante in base alla data di assunzione",
+      "requirement_ids": [
+        "seniority_cohort_2014_2020"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "cohort_2020_2023",
+      "clause": "Parte II, Art. 24",
+      "text": 0,
+      "page": 53,
+      "quote": "Nella tabella che segue è riportato l’importo del salario di anzianità\nspettante in base alla data di assunzione",
+      "requirement_ids": [
+        "seniority_cohort_2020_2023"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "post_2025_no_accrual",
+      "clause": "Parte II, Art. 24",
+      "text": 0,
+      "page": 54,
+      "quote": "Se la maturazione avverrà dopo il limite del 1° gennaio 2025, di cui\nal primo comma del presente articolo, non spetta il salario di an-\nzianità",
+      "requirement_ids": [
+        "seniority_post_2025_no_accrual"
+      ]
+    },
+    {
+      "id": "exam_allowance",
+      "variant": "first_five_hours",
+      "clause": "Parte II, Art. 25",
+      "text": 0,
+      "page": 54,
+      "quote": "Ai docenti chiamati a far parte delle commissioni di esame di am-\nmissione, di idoneità, di licenza media viene riconosciuta una in-\ndennità giornaliera di 15,00 euro complessive per le prime 5 ore.",
+      "requirement_ids": [
+        "exam_allowance_first_five_hours"
+      ]
+    },
+    {
+      "id": "exam_allowance",
+      "variant": "extra_hours",
+      "clause": "Parte II, Art. 25",
+      "text": 0,
+      "page": 54,
+      "quote": "Tale indennità viene incrementata di 5,00 euro per ogni ora o fra-\nzione di ora successiva.",
+      "requirement_ids": [
+        "exam_allowance_extra_hours"
+      ]
+    },
+    {
+      "id": "function_allowance",
+      "variant": "temporary",
+      "clause": "Parte II, Art. 26",
+      "text": 0,
+      "page": 54,
+      "quote": "Al personale docente con incarico temporaneo di coordinamento\ne/o vicepresidenza è corrisposta una indennità mensile per la du-\nrata dell’intero mandato pari alla quota oraria lorda dei livelli VIIIA\ne VIIIB per il numero delle ore settimanali allo scopo destinate,",
+      "requirement_ids": [
+        "function_allowance_temporary"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "daily_divisor",
+      "clause": "Parte II, Art. 27",
+      "text": 0,
+      "page": 54,
+      "quote": "La quota oraria giornaliera viene determinata dividendo la retribu-\nzione mensile per 26.La quota oraria mensile viene determinata\ncome segue:",
+      "requirement_ids": [
+        "base_salary_daily_divisor"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "hourly_divisors",
+      "clause": "Parte II, Art. 27",
+      "text": 0,
+      "page": 54,
+      "quote": "La quota oraria giornaliera viene determinata dividendo la retribu-\nzione mensile per 26.La quota oraria mensile viene determinata\ncome segue:",
+      "requirement_ids": [
+        "base_salary_hourly_divisors"
+      ]
+    },
+    {
+      "id": "supplemental_hours",
+      "variant": "teacher_cover",
+      "clause": "Parte II, Art. 29",
+      "text": 0,
+      "page": 55,
+      "quote": "Quando la supplenza è affidata al personale già in servizio le ore di\nlavoro eccedenti l'orario assegnato vengono considerate lavoro ag-\ngiuntivo a tempo determinato con trattamento economico pari a\nquello delle ore normali.",
+      "requirement_ids": [
+        "supplemental_hours_teacher_cover"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "priced_service",
+      "clause": "Parte II, Artt. 31-32",
+      "text": 0,
+      "page": 57,
+      "quote": "Detti servizi verranno pagati dagli interessati secondo i valori sta-\nbiliti all'atto dell'assunzione e aggiornati all'inizio di ogni anno sco-\nlastico in re-lazione all'aumento del costo della vita.",
+      "requirement_ids": [
+        "board_lodging_priced_service"
+      ]
+    },
+    {
+      "id": "paid_hours",
+      "variant": "meal_supervision",
+      "clause": "Parte II, Art. 32",
+      "text": 0,
+      "page": 57,
+      "quote": "Il tempo della fruizione del pasto per il personale che effettua assi-\nstenza e vigilanza durante il momento della refezione è considerato\norario di lavoro.",
+      "requirement_ids": [
+        "paid_hours_meal_supervision"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "ata_directors_38",
+      "clause": "Parte II, Art. 33",
+      "text": 0,
+      "page": 58,
+      "quote": "• 38 ore settimanali per:",
+      "requirement_ids": [
+        "working_hours_ata_directors_38"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "tutor_34",
+      "clause": "Parte II, Art. 33",
+      "text": 0,
+      "page": 58,
+      "quote": "• 34 ore settimanali convenzionali pari a un monte ore annuo di\n1767 ore per:",
+      "requirement_ids": [
+        "working_hours_tutor_34"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "models_32",
+      "clause": "Parte II, Art. 33",
+      "text": 0,
+      "page": 58,
+      "quote": "• 32 ore settimanali per:",
+      "requirement_ids": [
+        "working_hours_models_32"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "educators_36",
+      "clause": "Parte II, Art. 33",
+      "text": 0,
+      "page": 58,
+      "quote": "• 36 ore settimanali per:",
+      "requirement_ids": [
+        "working_hours_educators_36"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "kindergarten_34",
+      "clause": "Parte II, Art. 33",
+      "text": 0,
+      "page": 58,
+      "quote": "• 34 ore settimanali per:",
+      "requirement_ids": [
+        "working_hours_kindergarten_34"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "primary_24",
+      "clause": "Parte II, Art. 33",
+      "text": 0,
+      "page": 58,
+      "quote": "• 24 ore settimanali per:",
+      "requirement_ids": [
+        "working_hours_primary_24"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "courses_23",
+      "clause": "Parte II, Art. 33",
+      "text": 0,
+      "page": 58,
+      "quote": "• 23 ore settimanali convenzionali pari a un monte ore annuo di\n1196 ore per:",
+      "requirement_ids": [
+        "working_hours_courses_23"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "level_7_21",
+      "clause": "Parte II, Art. 33",
+      "text": 0,
+      "page": 59,
+      "quote": "• 21 ore settimanali convenzionali pari a un monte ore annuo di\n1091 ore per:",
+      "requirement_ids": [
+        "working_hours_level_7_21"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "secondary_18",
+      "clause": "Parte II, Art. 33",
+      "text": 0,
+      "page": 59,
+      "quote": "• 18 ore settimanali",
+      "requirement_ids": [
+        "working_hours_secondary_18"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "accessory_100",
+      "clause": "Parte II, Art. 33",
+      "text": 0,
+      "page": 59,
+      "quote": "Oltre all’orario di insegnamento e alle attività strettamente colle-\ngate gli educatori di asilo nido e il personale docente della scuola\ndell’infanzia, della scuola primarie, delle scuole secondarie di I e II\ngrado paritarie e non paritarie, è tenuto ad effettuare tutte le attività",
+      "requirement_ids": [
+        "working_hours_accessory_100"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "annual_tutor",
+      "clause": "Parte II, Art. 33",
+      "text": 0,
+      "page": 60,
+      "quote": "1767 ore annuali",
+      "requirement_ids": [
+        "working_hours_annual_tutor"
+      ]
+    },
+    {
+      "id": "supplemental_hours",
+      "variant": "excess_accessory",
+      "clause": "Parte II, Art. 33",
+      "text": 0,
+      "page": 60,
+      "quote": "Le ore eccedenti il numero massimo previsto per ogni docente\nnell'anno scolastico saranno retribuite, senza maggiorazione al-\ncuna, in un'unica soluzione con la retribuzione del mese di settem-\nbre in base alla quota oraria mensile in atto al mese di agosto.",
+      "requirement_ids": [
+        "supplemental_hours_excess_accessory"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "annual_tutor_25",
+      "clause": "Parte II, Art. 33.a",
+      "text": 0,
+      "page": 60,
+      "quote": "nel caso di supera mento dello stesso, sono\nretribuite come straordinario con una maggiorazione del 25%.",
+      "requirement_ids": [
+        "overtime_annual_tutor_25"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "annual_teacher_1196",
+      "clause": "Parte II, Art. 33.b",
+      "text": 0,
+      "page": 61,
+      "quote": "1196 ore annuali",
+      "requirement_ids": [
+        "working_hours_annual_teacher_1196"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "annual_teacher_1196_25",
+      "clause": "Parte II, Art. 33.b",
+      "text": 0,
+      "page": 61,
+      "quote": "nel caso di superamento dello stesso, so-no retribuite\ncome straordinario con una maggiorazione del 25%;",
+      "requirement_ids": [
+        "overtime_annual_teacher_1196_25"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "annual_teacher_1091",
+      "clause": "Parte II, Art. 33.b",
+      "text": 0,
+      "page": 63,
+      "quote": "pari ad un orario mensile convenzionale di 90,91 ore (monte ore\nannuo/12 mesi = 1091/12), ad un orario giornaliero convenzio-\nnale di 3,49 ore",
+      "requirement_ids": [
+        "working_hours_annual_teacher_1091"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "annual_teacher_1091_25",
+      "clause": "Parte II, Art. 33.b",
+      "text": 0,
+      "page": 63,
+      "quote": "nel caso di superamento dello stesso, sono retribuite come\nstraordinario con una maggiorazione del 25%;",
+      "requirement_ids": [
+        "overtime_annual_teacher_1091_25"
+      ]
+    },
+    {
+      "id": "supplemental_hours",
+      "variant": "annual_tutor",
+      "clause": "Parte II, Art. 33.a",
+      "text": 0,
+      "page": 61,
+      "quote": "Per lavoro supplementare si intende quello eventualmente svolto\noltre il monte ore individuale e comunque non superiore al monte\nore annuale di 1767 ore. Il lavoro supplementare sarà retribuito con\nle competenze del mese di dicembre.",
+      "requirement_ids": [
+        "supplemental_hours_annual_tutor"
+      ]
+    },
+    {
+      "id": "paid_hours",
+      "variant": "offsite_municipality",
+      "clause": "Parte II, Art. 33.b",
+      "text": 0,
+      "page": 62,
+      "quote": "può essere richiesta prestazione fuori sede presso terzi commit-\ntenti, comunque non al di fuori dell'ambito provinciale: in tal caso\nviene conteggiata in aggiunta all'orario prestato, mezz'ora per ogni\nsede nell'ambito comunale e un'ora per ogni sede nell'ambito pro-\nvinciale;",
+      "requirement_ids": [
+        "paid_hours_offsite_municipality"
+      ]
+    },
+    {
+      "id": "paid_hours",
+      "variant": "offsite_province",
+      "clause": "Parte II, Art. 33.b",
+      "text": 0,
+      "page": 62,
+      "quote": "può essere richiesta prestazione fuori sede presso terzi commit-\ntenti, comunque non al di fuori dell'ambito provinciale: in tal caso\nviene conteggiata in aggiunta all'orario prestato, mezz'ora per ogni\nsede nell'ambito comunale e un'ora per ogni sede nell'ambito pro-\nvinciale;",
+      "requirement_ids": [
+        "paid_hours_offsite_province"
+      ]
+    },
+    {
+      "id": "paid_hours",
+      "variant": "night_presence",
+      "clause": "Parte II, Art. 33.c",
+      "text": 0,
+      "page": 64,
+      "quote": "La presenza degli educatori, richiesta negli ambienti dell'istituto du-\nrante il periodo notturno, è equiparata ad un’ora di effettivo servi-\nzio ordinario.",
+      "requirement_ids": [
+        "paid_hours_night_presence"
+      ]
+    },
+    {
+      "id": "compensatory_leave",
+      "variant": "support_teaching",
+      "clause": "Parte II, Art. 34",
+      "text": 0,
+      "page": 65,
+      "quote": "A fronte di tale prestazione di ore aggiuntive, l’Istituto riconoscerà\nuna pari riduzione di ore in altro periodo dell’anno scolastico di\nattività didattica ovvero giornate di ferie aggiuntive.",
+      "requirement_ids": [
+        "compensatory_leave_support_teaching"
+      ]
+    },
+    {
+      "id": "supplemental_hours",
+      "variant": "extended_teaching",
+      "clause": "Parte II, Art. 35",
+      "text": 0,
+      "page": 66,
+      "quote": "La retribuzione spettante per ciascuna ora di prolungamento d’ora-\nrio rispettivamente oltre la 18ma, la 24ma, la 34ma e la 36ma è pari\nrispettiva-mente all’80% di un 18mo, di un 24mo, di un 34mo e di\nun 36mo della rispettiva retribuzione globale in atto.",
+      "requirement_ids": [
+        "supplemental_hours_extended_teaching"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "regular",
+      "clause": "Parte II, Art. 38",
+      "text": 0,
+      "page": 68,
+      "quote": "- lavoro notturno: 25%;",
+      "requirement_ids": [
+        "night_work_regular"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "regular",
+      "clause": "Parte II, Art. 38",
+      "text": 0,
+      "page": 68,
+      "quote": "- lavoro festivo: 40%;",
+      "requirement_ids": [
+        "sunday_holiday_regular"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "ordinary_ferial",
+      "clause": "Parte II, Art. 38",
+      "text": 0,
+      "page": 68,
+      "quote": "- lavoro straordinario diurno feriale: 1,25;",
+      "requirement_ids": [
+        "overtime_ordinary_ferial"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "night_ferial",
+      "clause": "Parte II, Art. 38",
+      "text": 0,
+      "page": 68,
+      "quote": "- lavoro straordinario notturno feriale: 1,45;",
+      "requirement_ids": [
+        "overtime_night_ferial"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "holiday",
+      "clause": "Parte II, Art. 38",
+      "text": 0,
+      "page": 68,
+      "quote": "- lavoro straordinario festivo: 1,50;",
+      "requirement_ids": [
+        "overtime_holiday"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "night_holiday",
+      "clause": "Parte II, Art. 38",
+      "text": 0,
+      "page": 68,
+      "quote": "- lavoro straordinario notturno festivo: 1,65.",
+      "requirement_ids": [
+        "overtime_night_holiday"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "holiday_on_sunday",
+      "clause": "Parte II, Art. 38",
+      "text": 0,
+      "page": 68,
+      "quote": "Tutte le festività civili e religiose se cadenti di domenica vengono\nretribuite con un 26mo della retribuzione globale oltre alla normale\nretribuzione.",
+      "requirement_ids": [
+        "sunday_holiday_holiday_on_sunday"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "patron_worked",
+      "clause": "Parte II, Art. 39",
+      "text": 0,
+      "page": 68,
+      "quote": "La ricorrenza del Santo Patrono è giornata festiva, pertanto qualora\nfosse lavorata, o va recuperata con una giornata di permesso retri-\nbuito, anche in aggiunta alle ferie estive o, retribuita con 1/26 della\nretribuzione globale mensile.",
+      "requirement_ids": [
+        "sunday_holiday_patron_worked"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "thirty_days",
+      "clause": "Parte II, Art. 39",
+      "text": 0,
+      "page": 68,
+      "quote": "I dipendenti, compresi quelli assunti ad orario ridotto, hanno di-\nritto ad un periodo annuale di ferie con corresponsione della nor-\nmale retribuzione, pari a 30 giorni lavorativi per ciascun anno.",
+      "requirement_ids": [
+        "annual_leave_thirty_days"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "accrual_partial",
+      "clause": "Parte II, Art. 39",
+      "text": 0,
+      "page": 69,
+      "quote": "sono i mesi lavo-rati, le frazioni di mese eccedenti i 15 giorni di\ncalendario verranno considerati mese intero e le frazioni fino a 15\nnon saranno considerate.",
+      "requirement_ids": [
+        "annual_leave_accrual_partial"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "abolished_holidays_four",
+      "clause": "Parte II, Art. 40",
+      "text": 0,
+      "page": 69,
+      "quote": "I dipendenti hanno diritto a 4 giorni di permesso retribuito in rela-\nzione alla soppressione di alcune festività nazionali infrasettimanali\nper ciascun anno scolastico.",
+      "requirement_ids": [
+        "paid_leave_abolished_holidays_four"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "abolished_holidays_payout",
+      "clause": "Parte II, Art. 40",
+      "text": 0,
+      "page": 69,
+      "quote": "Al personale non docente, le festività non godute verranno retri-\nbuite in 26mi della retribuzione mensile al termine dell’anno solare.",
+      "requirement_ids": [
+        "paid_leave_abolished_holidays_payout"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "days_1_10",
+      "clause": "Parte II, Art. 42",
+      "text": 0,
+      "page": 71,
+      "quote": "- il 75% della retribuzione mensile dal 1° al 10° giorno;",
+      "requirement_ids": [
+        "sickness_days_1_10"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "days_11_180",
+      "clause": "Parte II, Art. 42",
+      "text": 0,
+      "page": 71,
+      "quote": "- il 100% della retribuzione mensile dal 11° al 180° giorno.",
+      "requirement_ids": [
+        "sickness_days_11_180"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "first_180",
+      "clause": "Parte II, Art. 44",
+      "text": 0,
+      "page": 72,
+      "quote": "Alla lavoratrice ed al lavoratore sarà riconosciuto per infortunio sul\nlavoro, a partire dal 1° giorno di assenza e fino al 180° giorno, un\ntrattamento assistenziale ad integrazione di quanto corrisposto\ndall'istituto assicuratore fino al raggiungimento del 100% della nor-\nmale retribuzione.",
+      "requirement_ids": [
+        "workplace_injury_first_180"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "disabled_care",
+      "clause": "Parte II, Art. 46",
+      "text": 0,
+      "page": 73,
+      "quote": "Ai lavoratori cui sia stata riconosciuta una invalidità civile superiore\nal cinquanta per cento sono riconosciuti 30 giorni ad anno scola-\nstico (anche non continuativi) di congedo retribuito per cure me-\ndiche connesse con lo stato di invalidità debitamente documentate",
+      "requirement_ids": [
+        "paid_leave_disabled_care"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "marriage",
+      "clause": "Parte II, Art. 47",
+      "text": 0,
+      "page": 73,
+      "quote": "Il dipendente che contrae matrimonio ha diritto ad un permesso\nretribuito di 15 gg. di calendario, non frazionabili in occasione\ndell’evento.",
+      "requirement_ids": [
+        "paid_leave_marriage"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "compulsory_full_pay",
+      "clause": "Parte II, Art. 48",
+      "text": 0,
+      "page": 73,
+      "quote": "Alle lavoratrici madri in astensione obbligatoria dal lavoro spetta\nl’intera retribuzione mensile nonché le indennità fisse e ricorrenti.",
+      "requirement_ids": [
+        "maternity_compulsory_full_pay"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "study_150",
+      "clause": "Parte II, Art. 51",
+      "text": 0,
+      "page": 74,
+      "quote": "Al fine di garantire il diritto allo studio sono concessi permessi\nstraordinari retribuiti, nella misura massima di centocinquanta ore\nannue individuali",
+      "requirement_ids": [
+        "paid_leave_study_150"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "teacher_training_67",
+      "clause": "Parte II, Art. 52",
+      "text": 0,
+      "page": 75,
+      "quote": "viene garantita la possibilità di utilizzo di permessi retribuiti\nnella misura di 67 ore per la partecipazione a corsi per l’abilitazione\nin ore coincidenti con l’orario di servizio al fine del raggiungimento\ndella percentuale minima di presenze richiesta.",
+      "requirement_ids": [
+        "paid_leave_teacher_training_67"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "family_six",
+      "clause": "Parte II, Art. 53",
+      "text": 0,
+      "page": 76,
+      "quote": "b) di permessi retribuiti fino ad un massimo di giorni 6 per ciascun\nanno scolastico per la partecipazione a corsi di aggiornamento o\nper compro-vati e seri motivi familiari anche se autocertificati",
+      "requirement_ids": [
+        "paid_leave_family_six"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "urgent_four_recovery",
+      "clause": "Parte II, Art. 53",
+      "text": 0,
+      "page": 76,
+      "quote": "c) fino a 4 giorni per anno scolastico per documentate urgenti ed\ninderogabili esigenze.\nI permessi di cui alla lettera c) saranno recuperati nell’anno scola-\nstico.",
+      "requirement_ids": [
+        "paid_leave_urgent_four_recovery"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "election_duties",
+      "clause": "Parte II, Art. 55",
+      "text": 0,
+      "page": 76,
+      "quote": "I giorni di assenza dal lavoro compresi nel periodo di cui al comma\n1 so-no considerati, a tutti gli effetti, giorni di attività lavorativa.",
+      "requirement_ids": [
+        "paid_leave_election_duties"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "levels_1_2_under_10",
+      "clause": "Parte II, Art. 57",
+      "text": 0,
+      "page": 78,
+      "quote": "- I livello e II livello: mesi 1 fino a 10 anni di servizio; mesi 2 oltre\n10 anni di servizio;",
+      "requirement_ids": [
+        "termination_notice_levels_1_2_under_10"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "levels_1_2_over_10",
+      "clause": "Parte II, Art. 57",
+      "text": 0,
+      "page": 78,
+      "quote": "- I livello e II livello: mesi 1 fino a 10 anni di servizio; mesi 2 oltre\n10 anni di servizio;",
+      "requirement_ids": [
+        "termination_notice_levels_1_2_over_10"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "levels_3_7",
+      "clause": "Parte II, Art. 57",
+      "text": 0,
+      "page": 78,
+      "quote": "- III, IV, V, VI e VII livello: mesi 3",
+      "requirement_ids": [
+        "termination_notice_levels_3_7"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "levels_8",
+      "clause": "Parte II, Art. 57",
+      "text": 0,
+      "page": 78,
+      "quote": "- VIII A e VIII B livello: mesi 4.",
+      "requirement_ids": [
+        "termination_notice_levels_8"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "fixed_term_apprentice",
+      "clause": "Parte II, Art. 57",
+      "text": 0,
+      "page": 78,
+      "quote": "Il periodo è di un mese per i contratti a tempo determinato e di\napprendistato.",
+      "requirement_ids": [
+        "termination_notice_fixed_term_apprentice"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "indemnity_in_lieu",
+      "clause": "Parte II, Art. 57",
+      "text": 0,
+      "page": 78,
+      "quote": "La parte che recede dal rapporto di lavoro senza l'osservanza dei\nsuddetti termini di preavviso deve corrispondere all'altra un'inden-\nnità pari all'importo della retribuzione globale lorda in godimento",
+      "requirement_ids": [
+        "termination_notice_indemnity_in_lieu"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "death_beneficiaries",
+      "clause": "Parte II, Art. 60",
+      "text": 0,
+      "page": 79,
+      "quote": "la cessazione del rapporto di la-\nvoro che avvenga per il decesso del dipendente dà diritto, agli\naventi causa, al T.F.R. di cui all'Art. 2120 CC e all'indennità sosti-\ntutiva del preavviso",
+      "requirement_ids": [
+        "termination_notice_death_beneficiaries"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "death_beneficiaries",
+      "clause": "Parte II, Art. 60",
+      "text": 0,
+      "page": 79,
+      "quote": "la cessazione del rapporto di la-\nvoro che avvenga per il decesso del dipendente dà diritto, agli\naventi causa, al T.F.R. di cui all'Art. 2120 CC e all'indennità sosti-\ntutiva del preavviso",
+      "requirement_ids": [
+        "termination_tfr_death_beneficiaries"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "downgraded_level",
+      "clause": "Parte II, Art. 63",
+      "text": 0,
+      "page": 81,
+      "quote": "In caso di passaggio a qualifica comportante mansioni inferiori, di\nqueste ultime verrà attribuito il livello e la retribuzione.",
+      "requirement_ids": [
+        "base_salary_downgraded_level"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "statutory_formula_and_payment",
+      "clause": "Parte II, Art. 66",
+      "text": 0,
+      "page": 82,
+      "quote": "Il TFR viene corrisposto entro il mese successivo a quello in cui è\ncessato il rapporto.",
+      "requirement_ids": [
+        "termination_tfr_statutory_formula_and_payment"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "fine_four_hours",
+      "clause": "Parte II, Art. 69",
+      "text": 0,
+      "page": 84,
+      "quote": "- multa non superiore all'importo di 4 ore di retribuzione base da\nversare secondo legge;",
+      "requirement_ids": [
+        "disciplinary_deduction_fine_four_hours"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "suspension_six_days",
+      "clause": "Parte II, Art. 69",
+      "text": 0,
+      "page": 84,
+      "quote": "- sospensione dal lavoro e dalla retribuzione fino ad un massimo\ndi 6 gg. di effettivo lavoro (6/26).",
+      "requirement_ids": [
+        "disciplinary_deduction_suspension_six_days"
+      ]
+    },
+    {
+      "id": "solidarity_reduction",
+      "variant": "reduced_hours",
+      "clause": "Allegato 2, A.1",
+      "text": 0,
+      "page": 87,
+      "quote": "1) Definizione: il CdS è un accordo tra le parti (OO.SS. della scuola\ne datori di lavoro) il cui aspetto qualificante è lo \"scambio\" tra una\nriduzione di orario (da concordare caso per caso), con una propor-\nzionale riduzione della retribuzione",
+      "requirement_ids": [
+        "solidarity_reduction_reduced_hours"
+      ]
+    },
+    {
+      "id": "solidarity_integration",
+      "variant": "lost_pay_half",
+      "clause": "Allegato 2, A.7",
+      "text": 0,
+      "page": 88,
+      "quote": "7) Integrazione salariale: 50% della retribuzione persa, ripartita in\nparti uguali tra il lavoratore e il datore di lavoro.",
+      "requirement_ids": [
+        "solidarity_integration_lost_pay_half"
+      ]
+    },
+    {
+      "id": "solidarity_integration",
+      "variant": "zero_hour_months",
+      "clause": "Allegato 2, C.5",
+      "text": 0,
+      "page": 90,
+      "quote": "5) Costanza della retribuzione nei periodi in cui il personale, per\neffetto della flessibilità dell'orario di lavoro, sarà a 0 (zero) ore.",
+      "requirement_ids": [
+        "solidarity_integration_zero_hour_months"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "solidarity_resignation_waiver",
+      "clause": "Allegato 2, C.7",
+      "text": 0,
+      "page": 91,
+      "quote": "dimissioni: non può essere richiesta al dipendente che rassegni le\ndimissioni, nell'arco di vigenza del contratto di solidarietà, l'inden-\nnità sostitutiva di preavviso.",
+      "requirement_ids": [
+        "termination_notice_solidarity_resignation_waiver"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "solidarity_excess",
+      "clause": "Allegato 2, C.10",
+      "text": 0,
+      "page": 91,
+      "quote": "Le ore di attività svolte oltre il massimo consentito (ora-\nrio di lavoro settimanale individuale dell'anno precedente) do-\nvranno essere retribuite come straordinario al superamento del\nmonte ore annuo ridotto.",
+      "requirement_ids": [
+        "overtime_solidarity_excess"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "rls_up_to_15",
+      "clause": "Allegato 3, Parte I",
+      "text": 0,
+      "page": 93,
+      "quote": "negli\nistituti che occupano fino a 15 dipendenti, permessi retribuiti pari\na 12 ore annue.",
+      "requirement_ids": [
+        "paid_leave_rls_up_to_15"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "rls_16_60",
+      "clause": "Allegato 3, Parte I",
+      "text": 0,
+      "page": 93,
+      "quote": "I permessi di cui al comma precedente sono pari a 18 ore annue\nper gli istituti con numero di dipendenti da 16 a 60; pari a 24 ore\nannue per gli istituti con più di 60 dipendenti.",
+      "requirement_ids": [
+        "paid_leave_rls_16_60"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "rls_over_60",
+      "clause": "Allegato 3, Parte I",
+      "text": 0,
+      "page": 93,
+      "quote": "I permessi di cui al comma precedente sono pari a 18 ore annue\nper gli istituti con numero di dipendenti da 16 a 60; pari a 24 ore\nannue per gli istituti con più di 60 dipendenti.",
+      "requirement_ids": [
+        "paid_leave_rls_over_60"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "rls_training",
+      "clause": "Allegato 3, Parte I.C.4",
+      "text": 0,
+      "page": 94,
+      "quote": "Tale formazione, a carico del datore di lavoro, verrà rea-\nlizzata attraverso permessi retribuiti aggiuntivi, rispetto a quelli già\nprevisti per la normale attività,",
+      "requirement_ids": [
+        "paid_leave_rls_training"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "rls_course",
+      "clause": "Allegato 4, A.3-4",
+      "text": 0,
+      "page": 98,
+      "quote": "Per la durata dell'intero corso spetta al RLS la normale retribu-\n     zione e il rimborso delle spese di trasporto pubblico/collettivo\n     sostenute per la frequenza.",
+      "requirement_ids": [
+        "paid_leave_rls_course"
+      ]
+    },
+    {
+      "id": "travel_reimbursement",
+      "variant": "rls_course",
+      "clause": "Allegato 4, A.4",
+      "text": 0,
+      "page": 98,
+      "quote": "Per la durata dell'intero corso spetta al RLS la normale retribu-\n     zione e il rimborso delle spese di trasporto pubblico/collettivo\n     sostenute per la frequenza.",
+      "requirement_ids": [
+        "travel_reimbursement_rls_course"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "front_matter",
+      "clause": "pp. 1-6",
+      "text": 0,
+      "page": 5,
+      "quote": "hanno firmato il presente CCNL 2024 -2027 che disciplina il trat-\ntamento normativo ed economico per il personale direttivo, do-\ncente, educativo, amministrativo, tecnico e ausiliario occupato\nnelle scuole non statali.",
+      "reason": "Cover, publisher notices, contacts, signature, abbreviations; no payroll amount."
+    },
+    {
+      "institute": "industrial_relations",
+      "clause": "pp. 7-10, Premessa; Artt. 1-3 (inizio)",
+      "text": 0,
+      "page": 9,
+      "quote": "Operativamente, gli Istituti e le OO.SS. della scuola concordano\nsulla necessità di istituire:\n- l'Ente Bilaterale;\n- l'Osservatorio;\n- la Commissione Paritetica-Bilaterale.",
+      "reason": "Policy, collective relations and renewal procedures; entity duties not yet employee payroll."
+    },
+    {
+      "institute": "observatory_and_commissions",
+      "clause": "pp. 12-16, Artt. 4-7",
+      "text": 0,
+      "page": 13,
+      "quote": "La Commissione Paritetica costituisce, a tutti i livelli, l'organo pre-\nposto a garantire il rispetto delle intese intercorse e l'aggiorna-\nmento del CCNL in materia di classificazione del personale, con-\ntrattazione decentrata, composizione delle controversie.",
+      "reason": "Studies, dispute and representation procedures, not amounts payable."
+    },
+    {
+      "institute": "internships_and_safety",
+      "clause": "pp. 17-19, Artt. 8-9, 11, 13-14",
+      "text": 0,
+      "page": 17,
+      "quote": "Qualora se ne riscontri l’opportunità, con separati accordi collet-\ntivi, le parti firmatarie del presente CCNL potranno disciplinare\nl’applicazione agli istituti di innovazioni legislative finalizzate all’in-\nserimento dei giovani nel mondo del lavoro",
+      "reason": "Contingent future agreements, redundancy procedures, occupational safety and information rights; no additional determined payroll amount."
+    },
+    {
+      "institute": "contract_perimeter_and_governance",
+      "clause": "pp. 25-27, Parte II Artt. 1-4",
+      "text": 0,
+      "page": 26,
+      "quote": "Il presente CCNL decorre dal 1° settembre 2024 ed ha vigore fino\na tutto il 31 dicembre 2027.",
+      "reason": "Application boundaries, dates, pedagogical administration and indivisibility, not a stand-alone payable amount."
+    },
+    {
+      "institute": "union_posting_and_negotiation",
+      "clause": "pp. 22-24, Parte I Artt. 19-22",
+      "text": 0,
+      "page": 22,
+      "quote": "I RR.SS.AA. o, in mancanza, le OO.SS. della scuola firmatarie del\npresente CCN.L. potranno affiggere, in appositi spazi predisposti",
+      "reason": "Union communication and bargaining procedures; any locally negotiated amount is separately inventoried."
+    },
+    {
+      "institute": "job_classification",
+      "clause": "pp. 28-30, Parte II Art. 5 (continua)",
+      "text": 0,
+      "page": 28,
+      "quote": "Il personale è classificato secondo i profili professionali di cui alle\nrelati-ve declaratorie in tre aree:",
+      "reason": "Classifications select pay levels, but role descriptions alone do not add a separate payable institute; salary rows to be sourced from pay tables later."
+    },
+    {
+      "institute": "professional_declaratories",
+      "clause": "pp. 31-33, Parte II Art. 5",
+      "text": 0,
+      "page": 33,
+      "quote": "I docenti di sostegno sono inquadrati allo stesso livello dei docenti\ndisciplinare della stessa scuola.",
+      "reason": "Profiles and classification select pay level; no extra amount other than salary table."
+    },
+    {
+      "institute": "fixed_term_administration",
+      "clause": "pp. 35-40, Parte II Art. 8 excluding 8.7 and 8.11",
+      "text": 0,
+      "page": 35,
+      "quote": "L'apposizione del termine al contratto a tempo determinato deve\nrisultare da atto scritto, salvo che il rapporto di lavoro abbia durata\nnon superiore a 12 giorni.",
+      "reason": "Eligibility, hiring quotas, recruitment, renewal, conversion, training and precedence: procedural rather than independent payroll entitlements."
+    },
+    {
+      "institute": "apprentice_access_and_training",
+      "clause": "pp. 41-43, Parte II Art. 9 except 9.2 and 9.7",
+      "text": 0,
+      "page": 41,
+      "quote": "L’apprendistato è un contratto di lavoro a tempo indeterminato\nfinalizza-to alla formazione e alla occupazione dei giovani.",
+      "reason": "Hiring, educational training and administrative requirements; payroll percentages and tutor separately inventoried."
+    },
+    {
+      "institute": "hiring_and_reemployment",
+      "clause": "pp. 44-50, Parte II Artt. 10-15, 17-18, 20 except probation accrual",
+      "text": 0,
+      "page": 49,
+      "quote": "L'istituto, prima di procedere a nuove assunzioni deve:",
+      "reason": "Hiring quotas, papers, trainee eligibility, rehire priority, transfer and payslip procedures rather than extra payable amount."
+    },
+    {
+      "institute": "una_tantum",
+      "clause": "p. 52, Parte II Art. 22",
+      "text": 0,
+      "page": 52,
+      "quote": "e verrà erogata con la retribu-\nzione del mese di novembre 2024.",
+      "reason": "One-off €100 is payable only in November 2024; not owed during 2026-2027."
+    },
+    {
+      "institute": "statutory_social_insurance",
+      "clause": "pp. 55-56, Parte II Art. 30",
+      "text": 0,
+      "page": 56,
+      "quote": "Gli Istituti dovranno provvedere ad accendere apposita polizza\nINAIL come previsto dal DPR 1124/65 e successivi aggiorna-\nmenti.",
+      "reason": "Statutory filings and insurance registration, not a contractual employee pay item."
+    },
+    {
+      "institute": "weekly_rest",
+      "clause": "p. 70, Parte II Art. 41",
+      "text": 0,
+      "page": 70,
+      "quote": "Tutto il personale godrà di 24 ore di riposo settimanale normal-\nmente coincidente con la domenica, salvo esigenze di servizio nel\nqual caso il riposo verrà fruito in altro giorno.",
+      "reason": "Scheduling rest day; holiday work compensation inventoried separately."
+    },
+    {
+      "institute": "unpaid_absences",
+      "clause": "pp. 71-77, Parte II Artt. 43, 49-50, 54, 56",
+      "text": 0,
+      "page": 77,
+      "quote": "Dopo un anno di servizio il lavoratore può chiedere un periodo di\naspettativa senza retribuzione fino ad un massimo di anni 1.",
+      "reason": "Leave expressly without pay; no employer wage entitlement for leave period."
+    },
+    {
+      "institute": "dismissal_procedure",
+      "clause": "pp. 78-80, Parte II Artt. 58-59, 61-63",
+      "text": 0,
+      "page": 80,
+      "quote": "L'Istituto deve sempre comunicare per iscritto il licenziamento al\nlavoratore.",
+      "reason": "Fitness, retirement, grounds, notices, litigation and collective redundancy processes, not separate payroll amounts."
+    },
+    {
+      "institute": "vocational_training_separate_ccnl",
+      "clause": "p. 86, Allegato 1",
+      "text": 0,
+      "page": 86,
+      "quote": "applicano a tutto il personale il CCNL per la For-\nmazione Professionale 2007-2010 e successivi rinnovi;",
+      "reason": "Workers in publicly funded accredited vocational training follow another CCNL rather than this bundle; no ANINSEI salary table for them."
+    },
+    {
+      "institute": "discipline_and_conciliation",
+      "clause": "pp. 83-85, Parte II Artt. 67-71 except Art. 69 sanctions",
+      "text": 0,
+      "page": 85,
+      "quote": "Il tentativo di conciliazione può avvenire in sede amministrativa o\nin sede sindacale con le modalità e le procedure previste dall’Art. 6",
+      "reason": "Workplace conduct, sanctions administration and conciliation, not independent economic institute beyond logged sanctions."
+    },
+    {
+      "institute": "solidarity_agreement_procedures",
+      "clause": "pp. 87-90, Allegato 2 except A.1, A.7, C.5",
+      "text": 0,
+      "page": 89,
+      "quote": "Le parti definiscono e sottoscrivono l'accordo di solidarietà. Il\nverbale di accordo viene inviato alla direzione provinciale del la-\nvoro.",
+      "reason": "Requirements, consultations and filing of a solidarity agreement; its wage reduction and integration separately inventoried."
+    },
+    {
+      "institute": "safety_representation",
+      "clause": "pp. 92-97, Allegato 3 except paid permits",
+      "text": 0,
+      "page": 92,
+      "quote": "I luoghi di lavoro debbono essere strutturati tenendo conto di\neventuali portatori di handicap.",
+      "reason": "Elections, consultations, organization and training curriculum; paid RLS leave separately inventoried."
+    },
+    {
+      "institute": "safety_training_syllabus",
+      "clause": "pp. 98-100, Allegato 4 except pay/reimbursement",
+      "text": 0,
+      "page": 99,
+      "quote": "1. Aspetti applicativi della nuova normativa;\n2. Aspetti giuridici generali",
+      "reason": "Course content and certification; pay and transport reimbursement separately inventoried."
+    },
+    {
+      "institute": "safety_training_curriculum",
+      "clause": "p. 101, Allegato 4, D",
+      "text": 0,
+      "page": 101,
+      "quote": "1) i rischi riferiti al posto di lavoro ed alle mansioni nonché possi-\nbili danni e le conseguenti misure e procedure di prevenzione e\nprotezione.",
+      "reason": "Course subject matter; no payment."
+    },
+    {
+      "institute": "conciliation_annex",
+      "clause": "pp. 102-104, Allegato 5",
+      "text": 0,
+      "page": 102,
+      "quote": "Vengono costitute, all’interno delle Commissioni Paritetiche Re-\ngionali previste dal Contratto, Commissioni di conciliazione pro-\nvinciali.",
+      "reason": "Conciliation process and committees only."
+    },
+    {
+      "institute": "independent_collaborator_annex",
+      "clause": "pp. 105-110, Allegato 6 Artt. 1-10",
+      "text": 0,
+      "page": 107,
+      "quote": "La prestazione del collaboratore non prevede esclusività",
+      "reason": "Co.co.co. autonomous collaborators are not subordinate employees for whom this employee-payroll engine computes wages. Their individually negotiated fees, unpaid recovery/suspension and related withholding fall outside the employee census."
+    },
+    {
+      "institute": "independent_collaborator_annex_end",
+      "clause": "pp. 111-112, Allegato 6 Artt. 10-14",
+      "text": 0,
+      "page": 111,
+      "quote": "Il collaboratore ed il committente possono risolvere unilateral-\nmente il contratto prima del termine con comunicazione scritta",
+      "reason": "Autonomous co.co.co. termination and union administration, outside employee payroll."
+    },
+    {
+      "institute": "historical_social_shock_absorbers",
+      "clause": "pp. 113-114, Allegato 7",
+      "text": 0,
+      "page": 114,
+      "quote": "promuovere azioni congiunte affinché il settore educativo e della\nscuola non statale possa essere inserito negli accordi regionali tra\nle categorie beneficiarie degli ammortizzatori in deroga e del soste-\ngno al reddito;",
+      "reason": "Historical policy intention contingent on regional agreements; no defined contractual employee payment for 2026-2027."
+    },
+    {
+      "institute": "table_of_contents",
+      "clause": "pp. 115-119",
+      "text": 0,
+      "page": 115,
+      "quote": "INDICE\nPARTE PRIMA",
+      "reason": "Index only, not operative economic clauses."
+    }
+  ],
+  "perimeter_verified": true,
+  "perimeter_reason": "Read every page (119/119) of the signed 15 June 2024 CCNL including all annexes; excluded only explicit normative or out-of-period matter."
+}

@@ -74,6 +74,7 @@ def test_an_unstated_convalescence_counts() -> None:
     assert treatment.window_days(_RECOVERY + timedelta(days=1)) == 184
 
 
+@pytest.mark.census("trasporto-aereo-assaeroporti")
 def test_an_attested_disability_raises_both_limits() -> None:
     """Day 238 at full pay and day 475 kept; ordinary 50% and past comporto."""
     rules, cumulation = _rules()
