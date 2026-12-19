@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-10-08 |
-| **Last review** | 2026-12-20 |
+| **Last review** | 2026-12-19 |
 | **Latest salary tranche** | 2026-12-01 |
 
 ## Review history
@@ -75,7 +75,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-11 | claude-opus-5-5 (ai) | Workplace injury, art. 46 c. III-VI, PDF pp. 55-56. | confirmed | Read on the OCR of the scanned pages: integration to 100% of the net pay from the day after the injury, the day of the injury at full pay. |
 | 2026-12-11 | claude-opus-5-5 (ai) | Sickness rules, OCR verification of art. 44 on scanned PDF pages 53-54. | confirmed | Verified 10-month rolling comporto, six-month integration and per-event waiting-day rates on the scan. |
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 42 notice, CCNL of 8 October 2024, PDF pp. 50-51. | confirmed | Read on the OCR of the pages: two bands by service up to and beyond five years for each level group, for a dismissal or a resignation, from the 15th or the end of each month. |
-| 2026-12-20 | claude-opus-5-5 (ai) | Art. 24 of the CCNL of 8 October 2024 (PDF p. 40), row 9 of the overtime table. | corrected | Row 9 (turnisti after the 8-hour night shift, 50%) was missing: a turnista's night overtime took row 6 (55% operai, 65% impiegati). |
+| 2026-12-19 | claude-opus-5-5 (ai) | Art. 24 of the CCNL of 8 October 2024 (PDF p. 40), row 9 of the overtime table. | corrected | Row 9 (turnisti after the 8-hour night shift, 50%) was missing: a turnista's night overtime took row 6 (55% operai, 65% impiegati). |
+| 2026-12-19 | claude-opus-5-5 (ai) | Arts. 10 VI and 37 IV-V of the CCNL of 8 October 2024 (PDF pp. 19, 47), the extra months in a parental leave. | corrected | The bundle accrued the quattordicesima in every parental leave; art. 37 V counts the parental leave for it only from 1 December 2027. |
 
 ## Salary table
 
