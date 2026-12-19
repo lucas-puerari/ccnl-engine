@@ -109,12 +109,12 @@ def _divisor(week: int) -> WeekDivisor:
 
 @pytest.mark.parametrize(
     ("own", "weeks"),
-    [(None, (42,)), (40, (40,)), (40, (42, 42))],
+    [(40, (40,)), (40, (42, 42)), (None, (42, 42))],
 )
-def test_week_divisors_need_the_ccnl_week_and_distinct_weeks(
+def test_week_divisors_name_distinct_weeks(
     own: int | None, weeks: tuple[int, ...]
 ) -> None:
-    """Without the CCNL week, with it again, or one week twice: rejected."""
+    """The CCNL week again, or one week twice: rejected."""
     with pytest.raises(ValidationError, match="week_divisors"):
         TimeSupplements(
             hourly_divisor_weekly_hours=None if own is None else Decimal(own),
@@ -129,3 +129,9 @@ def test_distinct_week_divisors_are_accepted() -> None:
         week_divisors=(_divisor(42), _divisor(45)),
     )
     assert [w.weekly_hours for w in supplements.week_divisors] == [42, 45]
+
+
+def test_week_divisors_without_the_ccnl_week_are_accepted() -> None:
+    """A divisor for every week but 42: no week of the CCNL divisor."""
+    supplements = TimeSupplements(week_divisors=(_divisor(42),))
+    assert supplements.hourly_divisor_weekly_hours is None

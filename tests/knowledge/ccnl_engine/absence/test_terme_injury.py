@@ -18,6 +18,8 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+import pytest
+
 from ccnl_engine import (
     EmployerProfile,
     Employment,
@@ -85,6 +87,7 @@ def test_january_pays_the_carenza_and_the_integration() -> None:
     assert _injury(result) == (Decimal("202.73"), Decimal("202.73"), Decimal("45.66"))
 
 
+@pytest.mark.census("aziende-termali-federterme")
 def test_an_injury_into_february_goes_on_without_a_new_carenza() -> None:
     """February integrates its INAIL days, paid directly, and no carenza."""
     injury = WorkInjuryEvent(date(2026, 1, 12), date(2026, 2, 10))

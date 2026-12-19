@@ -5,6 +5,8 @@ from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
 
+import pytest
+
 from ccnl_engine.sickness.cumulation.rules import SicknessWorker
 from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
 from ccnl_engine.sickness.integration.models import SicknessRules
@@ -16,6 +18,7 @@ _AGREEMENT = (
 )
 
 
+@pytest.mark.census("aziende-termali-federterme")
 def test_federterme_sickness_pay() -> None:
     """Check a EUR 100 net daily target.
 
@@ -90,6 +93,7 @@ def test_federterme_sickness_pay() -> None:
     assert rules.comporto_windows[0].comporto_days == 300
 
 
+@pytest.mark.census("aziende-termali-federterme")
 def test_a_point_iv_episode_is_paid_in_full_and_not_counted() -> None:
     """Art. 44 point IV: a hospital stay as third event is paid at 100%.
 

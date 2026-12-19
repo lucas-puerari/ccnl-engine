@@ -211,6 +211,7 @@ def test_the_consorzi_agrari_count_from_the_1st_or_the_16th_into_the_tfr() -> No
     assert (rules.starts.value, rules.tfr_base) == ("first_or_sixteenth", True)
 
 
+@pytest.mark.census("cemento-calce-gesso-industria")
 @pytest.mark.parametrize(
     ("level", "service", "months", "days"),
     [
