@@ -33,6 +33,15 @@ class EqualisationElement(BaseModel):
             (Turismo art. 13 c. 10: A and B 186, 1-3 158...).
         paid_in_year: The only year it is paid in, ``None`` for every year.
         paid_from_year: First year the element is payable, if specified.
+        paid_until_year: Last year the element is payable, if specified.
+        floor: The least the element pays, for a share of a whole year,
+            while the pay above the CCNL leaves :attr:`taper_until` at
+            least this much (metalmeccanica cooperative art. 13 from 2026:
+            "non inferiore ad € 200" up to a differential of 650).
+        taper_until: The pay above the CCNL at which the element ends; above
+            ``taper_until - floor`` it pays the difference, so the floor
+            tapers to nothing (art. 13: "la differenza tra 850€ ed il
+            differenziale calcolato").
         in_service_month_before: Whether it is owed to the worker in service
             in the month before its month with at least six months of
             service, and never at a termination (Turismo art. 13 c. 5),
@@ -79,6 +88,9 @@ class EqualisationElement(BaseModel):
     yearly_by_level: dict[str, Decimal] = Field(default_factory=dict)
     paid_in_year: int | None = None
     paid_from_year: int | None = None
+    paid_until_year: int | None = None
+    floor: Decimal | None = Field(default=None, gt=0)
+    taper_until: Decimal | None = Field(default=None, gt=0)
     in_service_month_before: bool = False
     part_time_proportional: bool = False
     individual_excludes: bool = False
@@ -99,5 +111,8 @@ class EqualisationElement(BaseModel):
     def _one_amount(self) -> Self:
         if (self.yearly is None) == (not self.yearly_by_level):
             msg = f"element {self.code}: set yearly or yearly_by_level, not both"
+            raise ValueError(msg)
+        if (self.floor is None) != (self.taper_until is None):
+            msg = f"element {self.code}: floor and taper_until come together"
             raise ValueError(msg)
         return self

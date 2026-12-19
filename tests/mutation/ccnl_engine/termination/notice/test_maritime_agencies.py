@@ -75,6 +75,7 @@ def test_an_impiegato_s_notice_runs_from_the_16th() -> None:
     assert (period.first_day, period.last_day) == (date(2026, 3, 16), date(2026, 4, 15))
 
 
+@pytest.mark.census("agenzie-marittime-i481")
 @pytest.mark.parametrize(
     ("week_days", "last"), [(6, date(2026, 3, 21)), (5, date(2026, 3, 23))]
 )

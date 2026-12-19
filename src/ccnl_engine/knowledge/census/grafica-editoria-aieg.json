@@ -358,11 +358,14 @@
         "section": "Parte terza art. 3"
       },
       "discriminant": "impiegati_hourly_divisors",
-      "rule": "src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json#parameters.hourly_divisor_by_category.impiegato",
+      "rule": "src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json#work_rules.time_supplements.week_divisors",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The 170 of the normal schedule is computed for the impiegati (test tests/knowledge/ccnl_engine/working_time/test_grafica_hourly_divisor_text.py::test_the_hourly_quota_of_the_category[impiegato-170]); the 156 of the night-shift schedule is not modelled: it needs a divisor by shift schedule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_grafica_hourly_divisor_text.py::test_the_hourly_quota_of_the_category[impiegato-170]",
+        "tests/knowledge/ccnl_engine/working_time/test_grafica_hourly_divisor_text.py::test_the_night_shift_week_of_the_impiegati[impiegato-156]"
+      ],
+      "remediation": "Recheck Parte terza art. 3 at the next renewal."
     },
     {
       "id": "base_salary_operai_hourly_divisor_173",

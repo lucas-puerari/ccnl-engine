@@ -1,5 +1,2706 @@
 {
   "schema_version": 1,
   "ccnl_id": "pelli-cuoio-industria-assopellettieri",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_impiegati_over_eight_2023",
+      "institute": "annual_leave",
+      "variant": "impiegati_over_eight_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 94"
+      },
+      "discriminant": "impiegati_over_eight_2023",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.leave_rules_by_category.impiegato.entitlement_tiers",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/leave/handlers.py."
+    },
+    {
+      "id": "annual_leave_impiegati_over_eight_years",
+      "institute": "annual_leave",
+      "variant": "impiegati_over_eight_years",
+      "source": {
+        "document_id": "ccnl-pelli-ombrelli-ipotesi-2021-03-01",
+        "section": "Art. 94"
+      },
+      "discriminant": "impiegati_over_eight_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.leave_rules_by_category.impiegato.entitlement_tiers",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/leave/handlers.py."
+    },
+    {
+      "id": "annual_leave_impiegati_proration_2023",
+      "institute": "annual_leave",
+      "variant": "impiegati_proration_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 94"
+      },
+      "discriminant": "impiegati_proration_2023",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Annual leave tiers are in the bundle, but the quoted 1/12 accrual rule for impiegati is not; add category-specific monthly proration, wire it into leave accrual, and add an exact CCNL-specific test."
+    },
+    {
+      "id": "annual_leave_intermedi_over_18_2023",
+      "institute": "annual_leave",
+      "variant": "intermedi_over_18_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 86"
+      },
+      "discriminant": "intermedi_over_18_2023",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle has impiegato/quadro tiers, not intermedi five-week entitlement or its 1/12 accrual; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "annual_leave_intermedi_over_18_years",
+      "institute": "annual_leave",
+      "variant": "intermedi_over_18_years",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 86"
+      },
+      "discriminant": "intermedi_over_18_years",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle has impiegato/quadro tiers, not intermedi five-week entitlement or its 1/12 accrual; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "annual_leave_operai_four_weeks",
+      "institute": "annual_leave",
+      "variant": "operai_four_weeks",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 78"
+      },
+      "discriminant": "operai_four_weeks",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/leave/handlers.py."
+    },
+    {
+      "id": "annual_leave_operai_four_weeks_2023",
+      "institute": "annual_leave",
+      "variant": "operai_four_weeks_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 78"
+      },
+      "discriminant": "operai_four_weeks_2023",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/leave/handlers.py."
+    },
+    {
+      "id": "apprenticeship_level_progression",
+      "institute": "apprenticeship",
+      "variant": "level_progression",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 72 E"
+      },
+      "discriminant": "level_progression",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/employment/."
+    },
+    {
+      "id": "base_salary_actual_pay_components",
+      "institute": "base_salary",
+      "variant": "actual_pay_components",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 45"
+      },
+      "discriminant": "actual_pay_components",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle hourly gross base does not define the quoted full ERN/actual-pay component list; encode those components, wire the payroll calculation, and add a CCNL-specific test."
+    },
+    {
+      "id": "base_salary_ern_definition",
+      "institute": "base_salary",
+      "variant": "ern_definition",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 45"
+      },
+      "discriminant": "ern_definition",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "base_salary_higher_duties",
+      "institute": "base_salary",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 35"
+      },
+      "discriminant": "higher_duties",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "base_salary_higher_duties_2023",
+      "institute": "base_salary",
+      "variant": "higher_duties_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Arts. 34-35"
+      },
+      "discriminant": "higher_duties_2023",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "base_salary_hourly_divisor",
+      "institute": "base_salary",
+      "variant": "hourly_divisor",
+      "source": {
+        "document_id": "ccnl-pelli-ombrelli-ipotesi-2021-03-01",
+        "section": "Art. 46"
+      },
+      "discriminant": "hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.hourly_divisor.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/compensation/proration/hourly_rules.py."
+    },
+    {
+      "id": "base_salary_lower_duties_protection",
+      "institute": "base_salary",
+      "variant": "lower_duties_protection",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 35"
+      },
+      "discriminant": "lower_duties_protection",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "base_salary_ombrelli_2025_level_rates",
+      "institute": "base_salary",
+      "variant": "ombrelli_2025_level_rates",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 101"
+      },
+      "discriminant": "ombrelli_2025_level_rates",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle has only pelletteria salary levels, not the ombrelli 2025 table. Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "base_salary_part_time_pro_rata_2023",
+      "institute": "base_salary",
+      "variant": "part_time_pro_rata_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 39"
+      },
+      "discriminant": "part_time_pro_rata_2023",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "base_salary_pelletteria_2025_level_rates",
+      "institute": "base_salary",
+      "variant": "pelletteria_2025_level_rates",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 101"
+      },
+      "discriminant": "pelletteria_2025_level_rates",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#levels[*].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Only pelletteria levels are stored; compare every 2025 quoted level (including sector identity) and add a 2026 payroll test. Engine consumer: src/ccnl_engine/compensation/."
+    },
+    {
+      "id": "base_salary_quadri_higher_duties_six_months",
+      "institute": "base_salary",
+      "variant": "quadri_higher_duties_six_months",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 100"
+      },
+      "discriminant": "quadri_higher_duties_six_months",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "base_salary_qualified_new_hire_six_months",
+      "institute": "base_salary",
+      "variant": "qualified_new_hire_six_months",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 72"
+      },
+      "discriminant": "qualified_new_hire_six_months",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "base_salary_trainee_over_twenty",
+      "institute": "base_salary",
+      "variant": "trainee_over_twenty",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 72"
+      },
+      "discriminant": "trainee_over_twenty",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "board_lodging_missed_canteen",
+      "institute": "board_lodging",
+      "variant": "missed_canteen",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 49"
+      },
+      "discriminant": "missed_canteen",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "board_lodging_missed_canteen_1948_lire30",
+      "institute": "board_lodging",
+      "variant": "missed_canteen_1948_lire30",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Protocol V"
+      },
+      "discriminant": "missed_canteen_1948_lire30",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Historical-only rate is not a 2026–27 entitlement; confirm whether any surviving cohort is eligible before implementation."
+    },
+    {
+      "id": "cash_handling_impiegati",
+      "institute": "cash_handling",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 96"
+      },
+      "discriminant": "impiegati",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:cash_handling",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "cash_handling_impiegati_6",
+      "institute": "cash_handling",
+      "variant": "impiegati_6",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 96"
+      },
+      "discriminant": "impiegati_6",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:cash_handling",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "damage_deduction_max_12_percent",
+      "institute": "damage_deduction",
+      "variant": "max_12_percent",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 68"
+      },
+      "discriminant": "max_12_percent",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:damage_deduction",
+      "calculation": "damage_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "death_settlement_beneficiaries",
+      "institute": "death_settlement",
+      "variant": "beneficiaries",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 70"
+      },
+      "discriminant": "beneficiaries",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:death_settlement",
+      "calculation": "death_settlement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "disciplinary_deduction_fine_two_hours",
+      "institute": "disciplinary_deduction",
+      "variant": "fine_two_hours",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 62"
+      },
+      "discriminant": "fine_two_hours",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "equalisation_element_annual_no_company_agreement",
+      "institute": "equalisation_element",
+      "variant": "annual_no_company_agreement",
+      "source": {
+        "document_id": "cnel-d111-20201",
+        "section": "Art. 10, Elemento di Garanzia Retributiva"
+      },
+      "discriminant": "No company/territorial agreement or supplementary remuneration, employment months, part-time fraction, February payroll",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "expense_reimbursement_home_worker_2",
+      "institute": "expense_reimbursement",
+      "variant": "home_worker_2",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 73"
+      },
+      "discriminant": "home_worker_2",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:expense_reimbursement",
+      "calculation": "expense_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "function_allowance_quadri",
+      "institute": "function_allowance",
+      "variant": "quadri",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 100 E"
+      },
+      "discriminant": "quadri",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:function_allowance",
+      "calculation": "function_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "function_allowance_quadri_51_64",
+      "institute": "function_allowance",
+      "variant": "quadri_51_64",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 100"
+      },
+      "discriminant": "quadri_51_64",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:function_allowance",
+      "calculation": "function_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "health_fund_employer_15_2024",
+      "institute": "health_fund",
+      "variant": "employer_15_2024",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 106"
+      },
+      "discriminant": "employer_15_2024",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No fund rates for this CCNL are present in bundle fields; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "health_fund_employer_contribution",
+      "institute": "health_fund",
+      "variant": "employer_contribution",
+      "source": {
+        "document_id": "ccnl-pelli-ombrelli-ipotesi-2021-03-01",
+        "section": "Art. 106"
+      },
+      "discriminant": "employer_contribution",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No fund rates for this CCNL are present in bundle fields; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "health_fund_ltc_2_monthly",
+      "institute": "health_fund",
+      "variant": "ltc_2_monthly",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 106"
+      },
+      "discriminant": "ltc_2_monthly",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No fund rates for this CCNL are present in bundle fields; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "hourly_divisor_coefficient_173",
+      "institute": "hourly_divisor",
+      "variant": "coefficient_173",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 46"
+      },
+      "discriminant": "coefficient_173",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.hourly_divisor.periods",
+      "calculation": "hourly_divisor",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/compensation/proration/hourly_rules.py."
+    },
+    {
+      "id": "hourly_divisor_mobile_deductions",
+      "institute": "hourly_divisor",
+      "variant": "mobile_deductions",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 46"
+      },
+      "discriminant": "mobile_deductions",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.absence_rules.daily_divisor_method",
+      "calculation": "hourly_divisor",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "by_month_hours is stored, but verify the exact mobile-deduction formula and test an absence calculation. Engine consumer: src/ccnl_engine/compensation/proration/services.py."
+    },
+    {
+      "id": "hourly_divisor_operai_mobile_absence",
+      "institute": "hourly_divisor",
+      "variant": "operai_mobile_absence",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 74"
+      },
+      "discriminant": "operai_mobile_absence",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.absence_rules.daily_divisor_method",
+      "calculation": "hourly_divisor",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "by_month_hours is stored; verify the operai mobile-hour absence treatment with a payroll test. Engine consumer: src/ccnl_engine/compensation/proration/services.py."
+    },
+    {
+      "id": "interrupted_work_impiegati_full_pay",
+      "institute": "interrupted_work",
+      "variant": "impiegati_full_pay",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 93"
+      },
+      "discriminant": "impiegati_full_pay",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:interrupted_work",
+      "calculation": "interrupted_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "interrupted_work_operai_available_100",
+      "institute": "interrupted_work",
+      "variant": "operai_available_100",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 75"
+      },
+      "discriminant": "operai_available_100",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:interrupted_work",
+      "calculation": "interrupted_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "interrupted_work_operai_first_day_80",
+      "institute": "interrupted_work",
+      "variant": "operai_first_day_80",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 75"
+      },
+      "discriminant": "operai_first_day_80",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:interrupted_work",
+      "calculation": "interrupted_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "late_payment_interest_2_5",
+      "institute": "late_payment",
+      "variant": "interest_2_5",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 47"
+      },
+      "discriminant": "interest_2_5",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:late_payment",
+      "calculation": "late_payment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "marriage_leave_impiegati",
+      "institute": "marriage_leave",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 55"
+      },
+      "discriminant": "impiegati",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "marriage_leave_impiegati_14",
+      "institute": "marriage_leave",
+      "variant": "impiegati_14",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 55"
+      },
+      "discriminant": "impiegati_14",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "marriage_leave_operai_intermedi",
+      "institute": "marriage_leave",
+      "variant": "operai_intermedi",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 55"
+      },
+      "discriminant": "operai_intermedi",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "marriage_leave_operai_intermedi_15",
+      "institute": "marriage_leave",
+      "variant": "operai_intermedi_15",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 55"
+      },
+      "discriminant": "operai_intermedi_15",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "maternity_employer_top_up",
+      "institute": "maternity",
+      "variant": "employer_top_up",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 26"
+      },
+      "discriminant": "employer_top_up",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "monthly_pay_operai_actual_hours",
+      "institute": "monthly_pay",
+      "variant": "operai_actual_hours",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 74"
+      },
+      "discriminant": "operai_actual_hours",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:monthly_pay",
+      "calculation": "monthly_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "night_work_night_22_to_06_definition",
+      "institute": "night_work",
+      "variant": "night_22_to_06_definition",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 38"
+      },
+      "discriminant": "night_22_to_06_definition",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "night_work_night_30",
+      "institute": "night_work",
+      "variant": "night_30",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 38"
+      },
+      "discriminant": "night_30",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_NIGHT].rate",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/working_time/."
+    },
+    {
+      "id": "night_work_normal",
+      "institute": "night_work",
+      "variant": "normal",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 38"
+      },
+      "discriminant": "normal",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_NIGHT].rate",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/working_time/."
+    },
+    {
+      "id": "overtime_banked_hours",
+      "institute": "overtime",
+      "variant": "banked_hours",
+      "source": {
+        "document_id": "ccnl-pelli-ombrelli-ipotesi-2021-03-01",
+        "section": "Art. 36 bis"
+      },
+      "discriminant": "banked_hours",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "overtime_banked_hours_2023",
+      "institute": "overtime",
+      "variant": "banked_hours_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 36 bis"
+      },
+      "discriminant": "banked_hours_2023",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "overtime_daytime_27",
+      "institute": "overtime",
+      "variant": "daytime_27",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 38"
+      },
+      "discriminant": "daytime_27",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.overtime_bands[OT_DIURNO].rate",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/working_time/."
+    },
+    {
+      "id": "overtime_discontinuous_48h_72h",
+      "institute": "overtime",
+      "variant": "discontinuous_48h_72h",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 76"
+      },
+      "discriminant": "discontinuous_48h_72h",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "overtime_discontinuous_shift_1_05",
+      "institute": "overtime",
+      "variant": "discontinuous_shift_1_05",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 76"
+      },
+      "discriminant": "discontinuous_shift_1_05",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle shift_work capability is delegated to second level (and cites unrelated 20098.pdf), NOT the 1.05% sellerie premium; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "overtime_festive_50",
+      "institute": "overtime",
+      "variant": "festive_50",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 38"
+      },
+      "discriminant": "festive_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.overtime_bands[OT_FESTIVO].rate",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/working_time/."
+    },
+    {
+      "id": "overtime_festive_night_70",
+      "institute": "overtime",
+      "variant": "festive_night_70",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 38"
+      },
+      "discriminant": "festive_night_70",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO_FESTIVO].rate",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/working_time/."
+    },
+    {
+      "id": "overtime_flexible_saturday",
+      "institute": "overtime",
+      "variant": "flexible_saturday",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 37"
+      },
+      "discriminant": "flexible_saturday",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "overtime_flexible_weekdays",
+      "institute": "overtime",
+      "variant": "flexible_weekdays",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 37"
+      },
+      "discriminant": "flexible_weekdays",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "overtime_flexible_weekdays_2023",
+      "institute": "overtime",
+      "variant": "flexible_weekdays_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 37"
+      },
+      "discriminant": "flexible_weekdays_2023",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "overtime_night_40",
+      "institute": "overtime",
+      "variant": "night_40",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 38"
+      },
+      "discriminant": "night_40",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO].rate",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/working_time/."
+    },
+    {
+      "id": "overtime_sellerie_shift_extra",
+      "institute": "overtime",
+      "variant": "sellerie_shift_extra",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 104"
+      },
+      "discriminant": "sellerie_shift_extra",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "overtime_teleworker_unmeasured",
+      "institute": "overtime",
+      "variant": "teleworker_unmeasured",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 31 quater"
+      },
+      "discriminant": "teleworker_unmeasured",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "paid_break_sellerie_shift",
+      "institute": "paid_break",
+      "variant": "sellerie_shift",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 104"
+      },
+      "discriminant": "sellerie_shift",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:paid_break",
+      "calculation": "paid_break",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "paid_leave_child_hospital",
+      "institute": "paid_leave",
+      "variant": "child_hospital",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 53 bis"
+      },
+      "discriminant": "child_hospital",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "paid_leave_child_hospital_two_days_2023",
+      "institute": "paid_leave",
+      "variant": "child_hospital_two_days_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 53 bis"
+      },
+      "discriminant": "child_hospital_two_days_2023",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "paid_leave_family_bereavement_three_days",
+      "institute": "paid_leave",
+      "variant": "family_bereavement_three_days",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 53"
+      },
+      "discriminant": "family_bereavement_three_days",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "paid_leave_former_civil_holiday_8h",
+      "institute": "paid_leave",
+      "variant": "former_civil_holiday_8h",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 44"
+      },
+      "discriminant": "former_civil_holiday_8h",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "paid_leave_former_holidays",
+      "institute": "paid_leave",
+      "variant": "former_holidays",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 44 D"
+      },
+      "discriminant": "former_holidays",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "paid_leave_former_holidays_32h",
+      "institute": "paid_leave",
+      "variant": "former_holidays_32h",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 44"
+      },
+      "discriminant": "former_holidays_32h",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "paid_leave_gender_violence_extended_month",
+      "institute": "paid_leave",
+      "variant": "gender_violence_extended_month",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 53 bis"
+      },
+      "discriminant": "gender_violence_extended_month",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "paid_leave_home_worker_union_delegate_16h",
+      "institute": "paid_leave",
+      "variant": "home_worker_union_delegate_16h",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 73"
+      },
+      "discriminant": "home_worker_union_delegate_16h",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "paid_leave_marrow_donor",
+      "institute": "paid_leave",
+      "variant": "marrow_donor",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 53"
+      },
+      "discriminant": "marrow_donor",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "paid_leave_previmoda_delegate",
+      "institute": "paid_leave",
+      "variant": "previmoda_delegate",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 105"
+      },
+      "discriminant": "previmoda_delegate",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "paid_leave_rol_day_workers",
+      "institute": "paid_leave",
+      "variant": "rol_day_workers",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 36 B"
+      },
+      "discriminant": "rol_day_workers",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "paid_leave_rol_day_workers_2023",
+      "institute": "paid_leave",
+      "variant": "rol_day_workers_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 36"
+      },
+      "discriminant": "rol_day_workers_2023",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "paid_leave_rol_proration",
+      "institute": "paid_leave",
+      "variant": "rol_proration",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 36"
+      },
+      "discriminant": "rol_proration",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "paid_leave_rsu_representative",
+      "institute": "paid_leave",
+      "variant": "rsu_representative",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 15"
+      },
+      "discriminant": "rsu_representative",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "paid_leave_safety_representative_by_workforce",
+      "institute": "paid_leave",
+      "variant": "safety_representative_by_workforce",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 21"
+      },
+      "discriminant": "safety_representative_by_workforce",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "paid_leave_safety_representative_training",
+      "institute": "paid_leave",
+      "variant": "safety_representative_training",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 21"
+      },
+      "discriminant": "safety_representative_training",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "paid_leave_sellerie_shift_52_60h",
+      "institute": "paid_leave",
+      "variant": "sellerie_shift_52_60h",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 104"
+      },
+      "discriminant": "sellerie_shift_52_60h",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "paid_leave_sellerie_shifts",
+      "institute": "paid_leave",
+      "variant": "sellerie_shifts",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 104"
+      },
+      "discriminant": "sellerie_shifts",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Historical 1994 transition is not an active 2026–27 rate; implement only a current sellerie entitlement if evidenced."
+    },
+    {
+      "id": "paid_leave_study_and_exams",
+      "institute": "paid_leave",
+      "variant": "study_and_exams",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 59"
+      },
+      "discriminant": "study_and_exams",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "paid_leave_study_and_exams_2023",
+      "institute": "paid_leave",
+      "variant": "study_and_exams_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 59"
+      },
+      "discriminant": "study_and_exams_2023",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "paid_leave_union_assembly",
+      "institute": "paid_leave",
+      "variant": "union_assembly",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 18"
+      },
+      "discriminant": "union_assembly",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "paid_leave_union_officer",
+      "institute": "paid_leave",
+      "variant": "union_officer",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 17"
+      },
+      "discriminant": "union_officer",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "paid_leave_vocational_training",
+      "institute": "paid_leave",
+      "variant": "vocational_training",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 58"
+      },
+      "discriminant": "vocational_training",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "paid_leave_vocational_training_150h_2023",
+      "institute": "paid_leave",
+      "variant": "vocational_training_150h_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 58"
+      },
+      "discriminant": "vocational_training_150h_2023",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "paid_training_apprentice_120h",
+      "institute": "paid_training",
+      "variant": "apprentice_120h",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 72"
+      },
+      "discriminant": "apprentice_120h",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:paid_training",
+      "calculation": "paid_training",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "part_time_elastic_schedule",
+      "institute": "part_time",
+      "variant": "elastic_schedule",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 39 D"
+      },
+      "discriminant": "elastic_schedule",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "part_time_elastic_schedule_15_2023",
+      "institute": "part_time",
+      "variant": "elastic_schedule_15_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 39"
+      },
+      "discriminant": "elastic_schedule_15_2023",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "part_time_supplementary_hours",
+      "institute": "part_time",
+      "variant": "supplementary_hours",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 39 C"
+      },
+      "discriminant": "supplementary_hours",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "part_time_supplementary_hours_24_2023",
+      "institute": "part_time",
+      "variant": "supplementary_hours_24_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 39"
+      },
+      "discriminant": "supplementary_hours_24_2023",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "piecework_earning_restoration",
+      "institute": "piecework",
+      "variant": "earning_restoration",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 77"
+      },
+      "discriminant": "earning_restoration",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "piecework_home_worker",
+      "institute": "piecework",
+      "variant": "home_worker",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 73 E"
+      },
+      "discriminant": "home_worker",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "piecework_home_worker_flat_substitute",
+      "institute": "piecework",
+      "variant": "home_worker_flat_substitute",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 73 F"
+      },
+      "discriminant": "home_worker_flat_substitute",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "piecework_home_worker_flat_substitute_2023",
+      "institute": "piecework",
+      "variant": "home_worker_flat_substitute_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 73"
+      },
+      "discriminant": "home_worker_flat_substitute_2023",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "piecework_home_worker_minute_rate",
+      "institute": "piecework",
+      "variant": "home_worker_minute_rate",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 73"
+      },
+      "discriminant": "home_worker_minute_rate",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "piecework_minimum_guarantee",
+      "institute": "piecework",
+      "variant": "minimum_guarantee",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 77 B"
+      },
+      "discriminant": "minimum_guarantee",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "piecework_minimum_guarantee_3_14_2023",
+      "institute": "piecework",
+      "variant": "minimum_guarantee_3_14_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 77"
+      },
+      "discriminant": "minimum_guarantee_3_14_2023",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "relocation_moving_expenses",
+      "institute": "relocation",
+      "variant": "moving_expenses",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 51"
+      },
+      "discriminant": "moving_expenses",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:relocation",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "relocation_transfer_allowance",
+      "institute": "relocation",
+      "variant": "transfer_allowance",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 51"
+      },
+      "discriminant": "transfer_allowance",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:relocation",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "relocation_transfer_allowance_2023",
+      "institute": "relocation",
+      "variant": "transfer_allowance_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 51"
+      },
+      "discriminant": "transfer_allowance_2023",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:relocation",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "seniority_apprentice_accrual",
+      "institute": "seniority",
+      "variant": "apprentice_accrual",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 72"
+      },
+      "discriminant": "apprentice_accrual",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "seniority_ern_component",
+      "institute": "seniority",
+      "variant": "ern_component",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 45"
+      },
+      "discriminant": "ern_component",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "seniority_four_biennial_steps_2023",
+      "institute": "seniority",
+      "variant": "four_biennial_steps_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 48"
+      },
+      "discriminant": "four_biennial_steps_2023",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/seniority/services.py."
+    },
+    {
+      "id": "seniority_in_force_1979_preserved_steps",
+      "institute": "seniority",
+      "variant": "in_force_1979_preserved_steps",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Annex XII, 1979 Art. 36"
+      },
+      "discriminant": "employed_since_1979_impiegati_intermedi_or_operai",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "shift_premium_sellerie_1_05",
+      "institute": "shift_premium",
+      "variant": "sellerie_1_05",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 104"
+      },
+      "discriminant": "sellerie_1_05",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:shift_premium",
+      "calculation": "shift_premium",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle shift_work capability is delegated to second level (and cites unrelated 20098.pdf), NOT the 1.05% sellerie premium; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "shift_work_sellerie",
+      "institute": "shift_work",
+      "variant": "sellerie",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 104"
+      },
+      "discriminant": "sellerie",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:shift_work",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle shift_work capability is delegated to second level (and cites unrelated 20098.pdf), NOT the 1.05% sellerie premium; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "sickness_apprentice_2023",
+      "institute": "sickness",
+      "variant": "apprentice_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 72"
+      },
+      "discriminant": "apprentice_2023",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "sickness_cig_impiegati_2023",
+      "institute": "sickness",
+      "variant": "cig_impiegati_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 97"
+      },
+      "discriminant": "cig_impiegati_2023",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "sickness_cig_impiegati_intermedi",
+      "institute": "sickness",
+      "variant": "cig_impiegati_intermedi",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Nota tra le parti n. 2"
+      },
+      "discriminant": "cig_impiegati_intermedi",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "sickness_cig_intermedi_2023",
+      "institute": "sickness",
+      "variant": "cig_intermedi_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 88"
+      },
+      "discriminant": "cig_intermedi_2023",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "sickness_cig_operai",
+      "institute": "sickness",
+      "variant": "cig_operai",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Nota tra le parti n. 2"
+      },
+      "discriminant": "cig_operai",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "sickness_cig_operai_2023",
+      "institute": "sickness",
+      "variant": "cig_operai_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 80"
+      },
+      "discriminant": "cig_operai_2023",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "sickness_fixed_term",
+      "institute": "sickness",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "ccnl-pelli-ombrelli-ipotesi-2021-03-01",
+        "section": "Art. 31, 6"
+      },
+      "discriminant": "fixed_term",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "sickness_fixed_term_2023",
+      "institute": "sickness",
+      "variant": "fixed_term_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 31"
+      },
+      "discriminant": "fixed_term_2023",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "sickness_forfeiture_absent_control",
+      "institute": "sickness",
+      "variant": "forfeiture_absent_control",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 57"
+      },
+      "discriminant": "forfeiture_absent_control",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "sickness_impiegati",
+      "institute": "sickness",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 97"
+      },
+      "discriminant": "impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Generic sickness tiers do not independently encode the quoted first-four-months impiegati schedule; reconcile category output and test. Engine consumer: src/ccnl_engine/sickness/services.py."
+    },
+    {
+      "id": "sickness_impiegati_2023",
+      "institute": "sickness",
+      "variant": "impiegati_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 97"
+      },
+      "discriminant": "impiegati_2023",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Generic sickness tiers do not independently encode the quoted first-four-months impiegati schedule; reconcile signed 2023 and test. Engine consumer: src/ccnl_engine/sickness/services.py."
+    },
+    {
+      "id": "sickness_intermedi",
+      "institute": "sickness",
+      "variant": "intermedi",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 88"
+      },
+      "discriminant": "intermedi",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Generic sickness tiers do not independently encode the quoted first-four-months intermedi schedule; reconcile category output and test. Engine consumer: src/ccnl_engine/sickness/services.py."
+    },
+    {
+      "id": "sickness_intermedi_2023",
+      "institute": "sickness",
+      "variant": "intermedi_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 88"
+      },
+      "discriminant": "intermedi_2023",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Generic sickness tiers do not independently encode the quoted first-four-months intermedi schedule; reconcile signed 2023 and test. Engine consumer: src/ccnl_engine/sickness/services.py."
+    },
+    {
+      "id": "sickness_operai_2023",
+      "institute": "sickness",
+      "variant": "operai_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 80"
+      },
+      "discriminant": "operai_2023",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Generic sickness integration rates are not the quoted operai 50%/90% day bands; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "sickness_operai_bands",
+      "institute": "sickness",
+      "variant": "operai_bands",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 80"
+      },
+      "discriminant": "operai_bands",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Generic sickness integration rates are not the quoted operai 50%/90% day bands; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "sickness_part_time_vertical_comporto",
+      "institute": "sickness",
+      "variant": "part_time_vertical_comporto",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 39"
+      },
+      "discriminant": "part_time_vertical_comporto",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "sickness_serious_illness_retention",
+      "institute": "sickness",
+      "variant": "serious_illness_retention",
+      "source": {
+        "document_id": "ccnl-pelli-ombrelli-ipotesi-2021-03-01",
+        "section": "Art. 57 C"
+      },
+      "discriminant": "serious_illness_retention",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "sickness_serious_illness_retention_2023",
+      "institute": "sickness",
+      "variant": "serious_illness_retention_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 57"
+      },
+      "discriminant": "serious_illness_retention_2023",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "sunday_holiday_coincident_weekend",
+      "institute": "sunday_holiday",
+      "variant": "coincident_weekend",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 44 B"
+      },
+      "discriminant": "coincident_weekend",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.sunday_holidays.divisor",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/compensation/sunday_holiday/services.py."
+    },
+    {
+      "id": "sunday_holiday_discontinuous_sunday_38",
+      "institute": "sunday_holiday",
+      "variant": "discontinuous_sunday_38",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 76"
+      },
+      "discriminant": "discontinuous_sunday_38",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The generic 45% holiday supplement does not encode the quoted 38% discontinuous Sunday rate; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "sunday_holiday_festive_night_55",
+      "institute": "sunday_holiday",
+      "variant": "festive_night_55",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 38"
+      },
+      "discriminant": "festive_night_55",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_NIGHT_HOLIDAY].rate",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/working_time/."
+    },
+    {
+      "id": "sunday_holiday_holiday_45",
+      "institute": "sunday_holiday",
+      "variant": "holiday_45",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 38"
+      },
+      "discriminant": "holiday_45",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY].rate",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/working_time/."
+    },
+    {
+      "id": "sunday_holiday_holiday_coincidence_26th",
+      "institute": "sunday_holiday",
+      "variant": "holiday_coincidence_26th",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 44"
+      },
+      "discriminant": "holiday_coincidence_26th",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.sunday_holidays.divisor",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/compensation/sunday_holiday/services.py."
+    },
+    {
+      "id": "sunday_holiday_sunday_and_holiday_definition",
+      "institute": "sunday_holiday",
+      "variant": "sunday_and_holiday_definition",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 38"
+      },
+      "discriminant": "sunday_and_holiday_definition",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.sunday_holidays.holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/compensation/sunday_holiday/services.py."
+    },
+    {
+      "id": "sunday_holiday_sunday_rest",
+      "institute": "sunday_holiday",
+      "variant": "sunday_rest",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 43"
+      },
+      "discriminant": "sunday_rest",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_2].rate",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/working_time/."
+    },
+    {
+      "id": "sunday_holiday_work",
+      "institute": "sunday_holiday",
+      "variant": "work",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 38"
+      },
+      "discriminant": "work",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY].rate",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/working_time/."
+    },
+    {
+      "id": "sunday_holiday_worked_holiday",
+      "institute": "sunday_holiday",
+      "variant": "worked_holiday",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 44"
+      },
+      "discriminant": "worked_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_2].rate",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/working_time/."
+    },
+    {
+      "id": "supplementary_pension_employee_1_50",
+      "institute": "supplementary_pension",
+      "variant": "employee_1_50",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 105"
+      },
+      "discriminant": "employee_1_50",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No fund rates for this CCNL are present in bundle fields; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "supplementary_pension_employer_2_30_2025",
+      "institute": "supplementary_pension",
+      "variant": "employer_2_30_2025",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 105"
+      },
+      "discriminant": "employer_2_30_2025",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No fund rates for this CCNL are present in bundle fields; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "supplementary_pension_employer_contribution",
+      "institute": "supplementary_pension",
+      "variant": "employer_contribution",
+      "source": {
+        "document_id": "ccnl-pelli-ombrelli-ipotesi-2021-03-01",
+        "section": "Art. 105"
+      },
+      "discriminant": "employer_contribution",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No fund rates for this CCNL are present in bundle fields; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "supplementary_pension_home_worker_cohort_rates",
+      "institute": "supplementary_pension",
+      "variant": "home_worker_cohort_rates",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 73"
+      },
+      "discriminant": "home_worker_cohort_rates",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No fund rates for this CCNL are present in bundle fields; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "supplementary_pension_home_worker_enrolment",
+      "institute": "supplementary_pension",
+      "variant": "home_worker_enrolment",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 73"
+      },
+      "discriminant": "home_worker_enrolment",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No fund rates for this CCNL are present in bundle fields; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "supplementary_pension_insurance_1_20",
+      "institute": "supplementary_pension",
+      "variant": "insurance_1_20",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 105"
+      },
+      "discriminant": "insurance_1_20",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No fund rates for this CCNL are present in bundle fields; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "terminal_deduction_missing_tools",
+      "institute": "terminal_deduction",
+      "variant": "missing_tools",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 66"
+      },
+      "discriminant": "missing_tools",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:terminal_deduction",
+      "calculation": "terminal_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "termination_notice_apprentice_resignation",
+      "institute": "termination_notice",
+      "variant": "apprentice_resignation",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 72"
+      },
+      "discriminant": "apprentice_resignation",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "termination_notice_fixed_term_early_resignation",
+      "institute": "termination_notice",
+      "variant": "fixed_term_early_resignation",
+      "source": {
+        "document_id": "ccnl-pelli-ombrelli-ipotesi-2021-03-01",
+        "section": "Art. 31, 6"
+      },
+      "discriminant": "fixed_term_early_resignation",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "termination_notice_fixed_term_early_resignation_2023",
+      "institute": "termination_notice",
+      "variant": "fixed_term_early_resignation_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 31"
+      },
+      "discriminant": "fixed_term_early_resignation_2023",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "termination_notice_impiegati_2023",
+      "institute": "termination_notice",
+      "variant": "impiegati_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 98"
+      },
+      "discriminant": "impiegati_2023",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/termination/notice/services.py."
+    },
+    {
+      "id": "termination_notice_impiegati_resignation",
+      "institute": "termination_notice",
+      "variant": "impiegati_resignation",
+      "source": {
+        "document_id": "ccnl-pelli-ombrelli-ipotesi-2021-03-01",
+        "section": "Art. 98"
+      },
+      "discriminant": "impiegati_resignation",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle has dismissal bands but NO half-duration resignation bands for impiegati/intermedi; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "termination_notice_intermedi_2023",
+      "institute": "termination_notice",
+      "variant": "intermedi_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 89"
+      },
+      "discriminant": "intermedi_2023",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/termination/notice/services.py."
+    },
+    {
+      "id": "termination_notice_intermedi_resignation",
+      "institute": "termination_notice",
+      "variant": "intermedi_resignation",
+      "source": {
+        "document_id": "ccnl-pelli-ombrelli-ipotesi-2021-03-01",
+        "section": "Art. 89"
+      },
+      "discriminant": "intermedi_resignation",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle has dismissal bands but NO half-duration resignation bands for impiegati/intermedi; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "termination_notice_operai",
+      "institute": "termination_notice",
+      "variant": "operai",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 81"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The 2021 one-week notice differs from 2023 tiered notice; reconcile active signed terms before claiming an output test. Engine consumer: src/ccnl_engine/termination/notice/services.py."
+    },
+    {
+      "id": "termination_notice_operai_2023",
+      "institute": "termination_notice",
+      "variant": "operai_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 81"
+      },
+      "discriminant": "operai_2023",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/termination/notice/services.py."
+    },
+    {
+      "id": "termination_notice_probation_no_notice",
+      "institute": "termination_notice",
+      "variant": "probation_no_notice",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 32"
+      },
+      "discriminant": "probation_no_notice",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "termination_notice_protected_maternity_resignation",
+      "institute": "termination_notice",
+      "variant": "protected_maternity_resignation",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Annex VIII, Articolo 55"
+      },
+      "discriminant": "protected_maternity_resignation",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "termination_notice_refused_transfer",
+      "institute": "termination_notice",
+      "variant": "refused_transfer",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 51"
+      },
+      "discriminant": "refused_transfer",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "termination_tfr_advance_two_times_large_employer",
+      "institute": "termination_tfr",
+      "variant": "advance_two_times_large_employer",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 90"
+      },
+      "discriminant": "advance_two_times_large_employer",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "termination_tfr_all",
+      "institute": "termination_tfr",
+      "variant": "all",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 82"
+      },
+      "discriminant": "all",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "termination_tfr_home_worker_7_4",
+      "institute": "termination_tfr",
+      "variant": "home_worker_7_4",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 73"
+      },
+      "discriminant": "home_worker_7_4",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "termination_tfr_impiegati_2023",
+      "institute": "termination_tfr",
+      "variant": "impiegati_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 99"
+      },
+      "discriminant": "impiegati_2023",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "termination_tfr_intermedi_post_1982",
+      "institute": "termination_tfr",
+      "variant": "intermedi_post_1982",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 90"
+      },
+      "discriminant": "intermedi_post_1982",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "thirteenth_month_impiegati_2023",
+      "institute": "thirteenth_month",
+      "variant": "impiegati_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 95"
+      },
+      "discriminant": "impiegati_2023",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle provides 13 annual payments but not the quoted 24 December payment deadline for this category; add the deadline and a CCNL-specific scheduled-payment test."
+    },
+    {
+      "id": "thirteenth_month_intermedi_2023",
+      "institute": "thirteenth_month",
+      "variant": "intermedi_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 87"
+      },
+      "discriminant": "intermedi_2023",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle provides 13 annual payments but not the quoted 24 December payment deadline for this category; add the deadline and a CCNL-specific scheduled-payment test."
+    },
+    {
+      "id": "thirteenth_month_operai",
+      "institute": "thirteenth_month",
+      "variant": "operai",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 79"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.additional_months.periods",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/extra_month/."
+    },
+    {
+      "id": "thirteenth_month_operai_2023",
+      "institute": "thirteenth_month",
+      "variant": "operai_2023",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 79"
+      },
+      "discriminant": "operai_2023",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.additional_months.periods",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/extra_month/."
+    },
+    {
+      "id": "travel_excess_travel_hours",
+      "institute": "travel",
+      "variant": "excess_travel_hours",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 50"
+      },
+      "discriminant": "excess_travel_hours",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:travel",
+      "calculation": "travel",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "travel_reimbursed_expenses",
+      "institute": "travel",
+      "variant": "reimbursed_expenses",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 50"
+      },
+      "discriminant": "reimbursed_expenses",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:travel",
+      "calculation": "travel",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "travel_travel_time",
+      "institute": "travel",
+      "variant": "travel_time",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 50"
+      },
+      "discriminant": "travel_time",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:travel",
+      "calculation": "travel",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "union_dues_authorised",
+      "institute": "union_dues",
+      "variant": "authorised",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 20"
+      },
+      "discriminant": "authorised",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "union_dues_one_percent_ern",
+      "institute": "union_dues",
+      "variant": "one_percent_ern",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 20 modulo"
+      },
+      "discriminant": "one_percent_ern",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "union_dues_voluntary_deduction",
+      "institute": "union_dues",
+      "variant": "voluntary_deduction",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 20"
+      },
+      "discriminant": "voluntary_deduction",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "union_paid_leave_meetings",
+      "institute": "union_paid_leave",
+      "variant": "meetings",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 18"
+      },
+      "discriminant": "meetings",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:union_paid_leave",
+      "calculation": "union_paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "union_paid_leave_rls_training_additional",
+      "institute": "union_paid_leave",
+      "variant": "rls_training_additional",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Annex XV, part 1 §3"
+      },
+      "discriminant": "safety_representative_training_extra_paid_hours",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:union_paid_leave",
+      "calculation": "union_paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "union_paid_leave_rsu",
+      "institute": "union_paid_leave",
+      "variant": "rsu",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 15"
+      },
+      "discriminant": "rsu",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:union_paid_leave",
+      "calculation": "union_paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "union_paid_leave_safety_representatives",
+      "institute": "union_paid_leave",
+      "variant": "safety_representatives",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 21(4)"
+      },
+      "discriminant": "safety_representatives",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:union_paid_leave",
+      "calculation": "union_paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "union_paid_leave_union_officers",
+      "institute": "union_paid_leave",
+      "variant": "union_officers",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 17"
+      },
+      "discriminant": "union_officers",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:union_paid_leave",
+      "calculation": "union_paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "work_clothes_employer_80_percent",
+      "institute": "work_clothes",
+      "variant": "employer_80_percent",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 67"
+      },
+      "discriminant": "employer_80_percent",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:work_clothes",
+      "calculation": "work_clothes",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "worker_category_apprentice_levels_2024",
+      "institute": "worker_category",
+      "variant": "apprentice_levels_2024",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 72"
+      },
+      "discriminant": "apprentice_levels_2024",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#apprenticeship",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/employment/."
+    },
+    {
+      "id": "worker_category_apprentice_step_levels",
+      "institute": "worker_category",
+      "variant": "apprentice_step_levels",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 72"
+      },
+      "discriminant": "apprentice_step_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#apprenticeship",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/employment/."
+    },
+    {
+      "id": "workplace_injury_inail_100_net",
+      "institute": "workplace_injury",
+      "variant": "inail_100_net",
+      "source": {
+        "document_id": "filctem-pelli-rinnovo-2017-03-10",
+        "section": "Art. 56"
+      },
+      "discriminant": "inail_100_net",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    },
+    {
+      "id": "workplace_injury_net_100",
+      "institute": "workplace_injury",
+      "variant": "net_100",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Art. 56"
+      },
+      "discriminant": "net_100",
+      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+    }
+  ]
 }
