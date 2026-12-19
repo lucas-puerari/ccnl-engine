@@ -20,7 +20,12 @@ class WeekDivisor(BaseModel):
     have half hours (Distribuzione cooperativa art. 187: 167 for 38.5).
     ``categories`` restricts it to the workers of those categories (Grafica
     Parte terza art. 3: the impiegati of the third shift, 36 hours, "per
-    156"); ``None`` applies it to every worker of that week.
+    156"); ``None`` applies it to every worker of that week.  ``pay_share``
+    is the share of the monthly pay of the CCNL week the worker of this week
+    is paid, on the elements of the hourly base (Laterizi art. 68: the
+    discontinuous worker is paid the 40-hour pay plus "tante quote orarie
+    quante sono le ore retribuibili oltre le 40", 50/40 at 50 hours);
+    ``None`` keeps the pay of the CCNL week.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -29,6 +34,7 @@ class WeekDivisor(BaseModel):
     divisor: Decimal = Field(gt=Decimal(0))
     provenance: RuleProvenance
     categories: frozenset[WorkerCategory] | None = None
+    pay_share: Decimal | None = Field(default=None, gt=Decimal(1), le=Decimal(2))
 
 
 def overlapping(divisors: tuple[WeekDivisor, ...]) -> bool:

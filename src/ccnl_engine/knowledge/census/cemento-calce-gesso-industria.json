@@ -560,9 +560,13 @@
       "discriminant": "quadri_function",
       "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#levels[AD3].fixed_allowances[INDENNITA_FUNZIONE]",
       "calculation": "src/ccnl_engine: fixed_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "EUR 41.32 is stored and paid as an AD3 allowance by compensation/element/rules.py. The collected loader test checks the amount but not quadro eligibility; condition payment on quadro qualification and test quadro versus non-quadro AD3 payroll."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_cemento_quadri_allowance_text.py::test_only_the_quadri_take_the_allowance[quadro]",
+        "tests/knowledge/ccnl_engine/compensation/test_cemento_quadri_allowance_text.py::test_only_the_quadri_take_the_allowance[not-quadro]",
+        "tests/knowledge/ccnl_engine/compensation/test_cemento_quadri_allowance_text.py::test_unstated_roles_pay_none_with_a_notice"
+      ],
+      "remediation": "Recheck the amount of art. 44 at the next renewal."
     },
     {
       "id": "hardship_allowance_averaged_accrual",

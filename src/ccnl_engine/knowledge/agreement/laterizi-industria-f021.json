@@ -420,7 +420,7 @@
       },
       {
         "id": "2026-12-19-ai-laterizi-serious-sickness",
-        "date": "2026-12-20",
+        "date": "2026-12-19",
         "reviewer": "claude-opus-5-5",
         "reviewer_kind": "ai",
         "scope": "Art. 33 of the renewal of 31 October 2025 (p. 10), the sick pay of the serious illnesses.",
@@ -437,6 +437,49 @@
         ],
         "findings": [
           "The bundle paid a serious illness like any other (6 + 6 months); the 2025 renewal gives 8 months at 100% and 6 at 50%."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-laterizi-as-minimum",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The minimi of the 2025 renewal (ipotesi, p. 9), every level from October 2025 to July 2028.",
+        "independence": "same_process",
+        "checked": [
+          "levels.*.base_salary"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+            "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
+          }
+        ],
+        "findings": [
+          "AS and ASQ were one cent above the sum of the increases from July 2026 (2491.60, 2580.57, 2588.66): corrected to 2491.59, 2580.56, 2588.65. The other levels match. The tranches cited the 2022 text: now the 2025 table of increases."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-laterizi-discontinuous-divisor",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 23 and 68 of the CCNL of 12 February 2020 (PDF pp. 40 and 70-71), the pay and the hourly quota of the discontinuous workers.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.week_divisors"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+            "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+          }
+        ],
+        "findings": [
+          "The bundle paid a discontinuous worker the 40-hour pay and divided it by 174. Art. 68 adds an hourly quota for each weekly hour beyond 40, art. 23 divides by 217.5 at 50 hours: the minimo and contingenza are now times hours/40 and the divisor 4.35 x hours, the hourly quota unchanged.",
+          "Not modelled: the 27% and 30% for the hours beyond 50 and 60 (they need a discontinuous role on the overtime bands) and the 5% of the workers 'collegate col ciclo produttivo' between 40 and 50 hours."
         ]
       }
     ]
@@ -965,87 +1008,119 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 220: 145,59 88,97 88,97 8,09 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 220 on 2025-10-01: 145,59.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           },
           {
             "valid_from": "2026-07-01",
             "valid_until": "2027-07-01",
-            "value": "2491.60",
+            "value": "2491.59",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 220: 145,59 88,97 88,97 8,09 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 220 on 2026-07-01: 88,97.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2026-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           },
           {
             "valid_from": "2027-07-01",
             "valid_until": "2028-07-01",
-            "value": "2580.57",
+            "value": "2580.56",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 220: 145,59 88,97 88,97 8,09 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 220 on 2027-07-01: 88,97.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2027-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           },
           {
             "valid_from": "2028-07-01",
             "valid_until": null,
-            "value": "2588.66",
+            "value": "2588.65",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 220: 145,59 88,97 88,97 8,09 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 220 on 2028-07-01: 8,09.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2028-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           }
@@ -1374,87 +1449,119 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 220: 145,59 88,97 88,97 8,09 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 220 on 2025-10-01: 145,59.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           },
           {
             "valid_from": "2026-07-01",
             "valid_until": "2027-07-01",
-            "value": "2491.60",
+            "value": "2491.59",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 220: 145,59 88,97 88,97 8,09 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 220 on 2026-07-01: 88,97.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2026-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           },
           {
             "valid_from": "2027-07-01",
             "valid_until": "2028-07-01",
-            "value": "2580.57",
+            "value": "2580.56",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 220: 145,59 88,97 88,97 8,09 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 220 on 2027-07-01: 88,97.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2027-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           },
           {
             "valid_from": "2028-07-01",
             "valid_until": null,
-            "value": "2588.66",
+            "value": "2588.65",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 220: 145,59 88,97 88,97 8,09 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 220 on 2028-07-01: 8,09.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2028-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           }
@@ -1727,18 +1834,26 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 185: 122,43 74,82 74,82 6,80 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 185 on 2025-10-01: 122,43.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           },
@@ -1750,18 +1865,26 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 185: 122,43 74,82 74,82 6,80 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 185 on 2026-07-01: 74,82.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2026-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           },
@@ -1773,18 +1896,26 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 185: 122,43 74,82 74,82 6,80 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 185 on 2027-07-01: 74,82.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2027-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           },
@@ -1796,18 +1927,26 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 185: 122,43 74,82 74,82 6,80 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 185 on 2028-07-01: 6,80.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2028-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           }
@@ -2080,18 +2219,26 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 151: 99,93 61,07 61,07 5,55 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 151 on 2025-10-01: 99,93.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           },
@@ -2103,18 +2250,26 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 151: 99,93 61,07 61,07 5,55 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 151 on 2026-07-01: 61,07.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2026-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           },
@@ -2126,18 +2281,26 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 151: 99,93 61,07 61,07 5,55 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 151 on 2027-07-01: 61,07.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2027-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           },
@@ -2149,18 +2312,26 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 151: 99,93 61,07 61,07 5,55 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 151 on 2028-07-01: 5,55.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2028-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           }
@@ -2433,18 +2604,26 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 143: 94,63 57,83 57,83 5,26 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 143 on 2025-10-01: 94,63.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           },
@@ -2456,18 +2635,26 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 143: 94,63 57,83 57,83 5,26 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 143 on 2026-07-01: 57,83.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2026-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           },
@@ -2479,18 +2666,26 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 143: 94,63 57,83 57,83 5,26 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 143 on 2027-07-01: 57,83.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2027-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           },
@@ -2502,18 +2697,26 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 143: 94,63 57,83 57,83 5,26 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 143 on 2028-07-01: 5,26.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2028-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           }
@@ -2786,18 +2989,26 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 136: 90,00 55,00 55,00 5,00 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 136 on 2025-10-01: 90,00.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           },
@@ -2809,18 +3020,26 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 136: 90,00 55,00 55,00 5,00 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 136 on 2026-07-01: 55,00.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2026-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           },
@@ -2832,18 +3051,26 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 136: 90,00 55,00 55,00 5,00 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 136 on 2027-07-01: 55,00.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2027-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           },
@@ -2855,18 +3082,26 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 136: 90,00 55,00 55,00 5,00 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 136 on 2028-07-01: 5,00.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2028-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           }
@@ -3139,18 +3374,26 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 126: 83,38 50,96 50,96 4,63 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 126 on 2025-10-01: 83,38.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           },
@@ -3162,18 +3405,26 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 126: 83,38 50,96 50,96 4,63 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 126 on 2026-07-01: 50,96.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2026-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           },
@@ -3185,18 +3436,26 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 126: 83,38 50,96 50,96 4,63 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 126 on 2027-07-01: 50,96.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2027-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           },
@@ -3208,18 +3467,26 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 126: 83,38 50,96 50,96 4,63 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 126 on 2028-07-01: 4,63.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2028-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           }
@@ -3492,18 +3759,26 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 117: 77,43 47,32 47,32 4,30 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 117 on 2025-10-01: 77,43.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           },
@@ -3515,18 +3790,26 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 117: 77,43 47,32 47,32 4,30 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 117 on 2026-07-01: 47,32.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2026-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           },
@@ -3538,18 +3821,26 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 117: 77,43 47,32 47,32 4,30 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 117 on 2027-07-01: 47,32.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2027-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           },
@@ -3561,18 +3852,26 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 117: 77,43 47,32 47,32 4,30 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 117 on 2028-07-01: 4,30.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2028-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           }
@@ -3845,18 +4144,26 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 100: 66,18 40,44 40,44 3,68 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 100 on 2025-10-01: 66,18.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           },
@@ -3868,18 +4175,26 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 100: 66,18 40,44 40,44 3,68 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 100 on 2026-07-01: 40,44.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2026-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           },
@@ -3891,18 +4206,26 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 100: 66,18 40,44 40,44 3,68 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 100 on 2027-07-01: 40,44.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2027-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           },
@@ -3914,18 +4237,26 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
-                  "title": "ccnl-laterizi-manufatti-industria-31-5-2022-pdf",
+                  "document_id": "laterizi-ipotesi-rinnovo-2025",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)",
                   "kind": "associazione",
-                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf"
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf",
+                  "sha256": "2c8ca55ef522d7bea3f402755f97a1dcb3400355731724feab75f4d77302e191"
                 },
-                "section": "Tabella retributiva"
+                "page": "9",
+                "section": "Tabella dei minimi mensili contrattuali",
+                "quote": "Pertanto i minimi contrattuali sono incrementati a partire dalle date sotto indicate dei seguenti importi mensili: Par. 100: 66,18 40,44 40,44 3,68 (1.10.2025, 1.7.2026, 1.7.2027, 1.7.2028)"
               },
+              "transformation": "The minimo of the previous tranche plus the increase of parameter 100 on 2028-07-01: 3,68.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T04:00:00Z",
+                "effective_from": "2028-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T04:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-laterizi-as-minimum"
               }
             }
           }
@@ -4072,7 +4403,7 @@
     "effective_until": null,
     "source": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
     "verification_status": "unverified",
-    "source_hash": "a6c7ad38c566f487d37d722a787fb8fce8969044d8452fe3e7e29a4645942ef1",
+    "source_hash": "ae0d77940fdfead2761aa2a5eebe04891c97877cacc9870d8105b7edc9d5b06f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5486,6 +5817,318 @@
             "quadro"
           ]
         }
+      ],
+      "week_divisors": [
+        {
+          "weekly_hours": 41,
+          "divisor": "178.35",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-laterizi-12-02-2020",
+                "title": "CCNL Laterizi e manufatti cementizi industria 12/02/2020",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "40",
+              "section": "Art. 23 - Determinazione delle quote orarie; art. 68 - Personale addetto a lavori discontinui",
+              "quote": "A tutti i fini contrattuali, la quota oraria della retribuzione mensile si ottiene dividendo l’importo per 174. Per quanto concerne gli addetti ai lavori discontinui con 50 ore settimanali di lavoro, la quota oraria si ottiene dividendo l’importo mensile per 217,5. Per i lavoratori con orario inferiore alle 50 ore settimanali il coefficiente 217,5 sarà proporzionalmente ridotto. [Art. 68, p. 70:] Per gli addetti a lavori discontinui o di semplice attesa o custodia la retribuzione mensile sarà pari a quella del lavoratore continuo della corrispondente qualifica (40 ore). A tale importo verranno aggiunte tante quote orarie quante sono le ore retribuibili oltre le 40 e fino all’orario settimanale assegnato."
+            },
+            "transformation": "A discontinuous worker of 41 normal weekly hours (Employment.full_time_weekly_hours). Art. 68: the 40-hour monthly pay plus an hourly quota (monthly / 174) for each weekly hour beyond 40, 4.35 a month each: the minimo and the contingenza (the hourly base; the EDR is left out) times 41/40 = 1.025. Art. 23 divides that monthly pay by 217.5 x 41 / 50 = 178.35, which gives back the hourly quota of 174: the reading that the 'importo mensile' of art. 23 is the discontinuous worker's own (217.5 / 174 = 50 / 40 exactly), whose hours paid, 13th, ferie and holidays read 'la normale retribuzione percepita dal discontinuo in relazione al proprio orario' (art. 68). Only whole weekly hours are listed: a week with a fraction of an hour keeps the 40-hour pay and 174.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T05:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T05:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-laterizi-discontinuous-divisor"
+            }
+          },
+          "pay_share": "1.025"
+        },
+        {
+          "weekly_hours": 42,
+          "divisor": "182.70",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-laterizi-12-02-2020",
+                "title": "CCNL Laterizi e manufatti cementizi industria 12/02/2020",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "40",
+              "section": "Art. 23 - Determinazione delle quote orarie; art. 68 - Personale addetto a lavori discontinui",
+              "quote": "A tutti i fini contrattuali, la quota oraria della retribuzione mensile si ottiene dividendo l’importo per 174. Per quanto concerne gli addetti ai lavori discontinui con 50 ore settimanali di lavoro, la quota oraria si ottiene dividendo l’importo mensile per 217,5. Per i lavoratori con orario inferiore alle 50 ore settimanali il coefficiente 217,5 sarà proporzionalmente ridotto. [Art. 68, p. 70:] Per gli addetti a lavori discontinui o di semplice attesa o custodia la retribuzione mensile sarà pari a quella del lavoratore continuo della corrispondente qualifica (40 ore). A tale importo verranno aggiunte tante quote orarie quante sono le ore retribuibili oltre le 40 e fino all’orario settimanale assegnato."
+            },
+            "transformation": "A discontinuous worker of 42 normal weekly hours (Employment.full_time_weekly_hours). Art. 68: the 40-hour monthly pay plus an hourly quota (monthly / 174) for each weekly hour beyond 40, 4.35 a month each: the minimo and the contingenza (the hourly base; the EDR is left out) times 42/40 = 1.05. Art. 23 divides that monthly pay by 217.5 x 42 / 50 = 182.70, which gives back the hourly quota of 174: the reading that the 'importo mensile' of art. 23 is the discontinuous worker's own (217.5 / 174 = 50 / 40 exactly), whose hours paid, 13th, ferie and holidays read 'la normale retribuzione percepita dal discontinuo in relazione al proprio orario' (art. 68). Only whole weekly hours are listed: a week with a fraction of an hour keeps the 40-hour pay and 174.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T05:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T05:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-laterizi-discontinuous-divisor"
+            }
+          },
+          "pay_share": "1.05"
+        },
+        {
+          "weekly_hours": 43,
+          "divisor": "187.05",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-laterizi-12-02-2020",
+                "title": "CCNL Laterizi e manufatti cementizi industria 12/02/2020",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "40",
+              "section": "Art. 23 - Determinazione delle quote orarie; art. 68 - Personale addetto a lavori discontinui",
+              "quote": "A tutti i fini contrattuali, la quota oraria della retribuzione mensile si ottiene dividendo l’importo per 174. Per quanto concerne gli addetti ai lavori discontinui con 50 ore settimanali di lavoro, la quota oraria si ottiene dividendo l’importo mensile per 217,5. Per i lavoratori con orario inferiore alle 50 ore settimanali il coefficiente 217,5 sarà proporzionalmente ridotto. [Art. 68, p. 70:] Per gli addetti a lavori discontinui o di semplice attesa o custodia la retribuzione mensile sarà pari a quella del lavoratore continuo della corrispondente qualifica (40 ore). A tale importo verranno aggiunte tante quote orarie quante sono le ore retribuibili oltre le 40 e fino all’orario settimanale assegnato."
+            },
+            "transformation": "A discontinuous worker of 43 normal weekly hours (Employment.full_time_weekly_hours). Art. 68: the 40-hour monthly pay plus an hourly quota (monthly / 174) for each weekly hour beyond 40, 4.35 a month each: the minimo and the contingenza (the hourly base; the EDR is left out) times 43/40 = 1.075. Art. 23 divides that monthly pay by 217.5 x 43 / 50 = 187.05, which gives back the hourly quota of 174: the reading that the 'importo mensile' of art. 23 is the discontinuous worker's own (217.5 / 174 = 50 / 40 exactly), whose hours paid, 13th, ferie and holidays read 'la normale retribuzione percepita dal discontinuo in relazione al proprio orario' (art. 68). Only whole weekly hours are listed: a week with a fraction of an hour keeps the 40-hour pay and 174.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T05:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T05:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-laterizi-discontinuous-divisor"
+            }
+          },
+          "pay_share": "1.075"
+        },
+        {
+          "weekly_hours": 44,
+          "divisor": "191.40",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-laterizi-12-02-2020",
+                "title": "CCNL Laterizi e manufatti cementizi industria 12/02/2020",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "40",
+              "section": "Art. 23 - Determinazione delle quote orarie; art. 68 - Personale addetto a lavori discontinui",
+              "quote": "A tutti i fini contrattuali, la quota oraria della retribuzione mensile si ottiene dividendo l’importo per 174. Per quanto concerne gli addetti ai lavori discontinui con 50 ore settimanali di lavoro, la quota oraria si ottiene dividendo l’importo mensile per 217,5. Per i lavoratori con orario inferiore alle 50 ore settimanali il coefficiente 217,5 sarà proporzionalmente ridotto. [Art. 68, p. 70:] Per gli addetti a lavori discontinui o di semplice attesa o custodia la retribuzione mensile sarà pari a quella del lavoratore continuo della corrispondente qualifica (40 ore). A tale importo verranno aggiunte tante quote orarie quante sono le ore retribuibili oltre le 40 e fino all’orario settimanale assegnato."
+            },
+            "transformation": "A discontinuous worker of 44 normal weekly hours (Employment.full_time_weekly_hours). Art. 68: the 40-hour monthly pay plus an hourly quota (monthly / 174) for each weekly hour beyond 40, 4.35 a month each: the minimo and the contingenza (the hourly base; the EDR is left out) times 44/40 = 1.1. Art. 23 divides that monthly pay by 217.5 x 44 / 50 = 191.40, which gives back the hourly quota of 174: the reading that the 'importo mensile' of art. 23 is the discontinuous worker's own (217.5 / 174 = 50 / 40 exactly), whose hours paid, 13th, ferie and holidays read 'la normale retribuzione percepita dal discontinuo in relazione al proprio orario' (art. 68). Only whole weekly hours are listed: a week with a fraction of an hour keeps the 40-hour pay and 174.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T05:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T05:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-laterizi-discontinuous-divisor"
+            }
+          },
+          "pay_share": "1.1"
+        },
+        {
+          "weekly_hours": 45,
+          "divisor": "195.75",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-laterizi-12-02-2020",
+                "title": "CCNL Laterizi e manufatti cementizi industria 12/02/2020",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "40",
+              "section": "Art. 23 - Determinazione delle quote orarie; art. 68 - Personale addetto a lavori discontinui",
+              "quote": "A tutti i fini contrattuali, la quota oraria della retribuzione mensile si ottiene dividendo l’importo per 174. Per quanto concerne gli addetti ai lavori discontinui con 50 ore settimanali di lavoro, la quota oraria si ottiene dividendo l’importo mensile per 217,5. Per i lavoratori con orario inferiore alle 50 ore settimanali il coefficiente 217,5 sarà proporzionalmente ridotto. [Art. 68, p. 70:] Per gli addetti a lavori discontinui o di semplice attesa o custodia la retribuzione mensile sarà pari a quella del lavoratore continuo della corrispondente qualifica (40 ore). A tale importo verranno aggiunte tante quote orarie quante sono le ore retribuibili oltre le 40 e fino all’orario settimanale assegnato."
+            },
+            "transformation": "A discontinuous worker of 45 normal weekly hours (Employment.full_time_weekly_hours). Art. 68: the 40-hour monthly pay plus an hourly quota (monthly / 174) for each weekly hour beyond 40, 4.35 a month each: the minimo and the contingenza (the hourly base; the EDR is left out) times 45/40 = 1.125. Art. 23 divides that monthly pay by 217.5 x 45 / 50 = 195.75, which gives back the hourly quota of 174: the reading that the 'importo mensile' of art. 23 is the discontinuous worker's own (217.5 / 174 = 50 / 40 exactly), whose hours paid, 13th, ferie and holidays read 'la normale retribuzione percepita dal discontinuo in relazione al proprio orario' (art. 68). Only whole weekly hours are listed: a week with a fraction of an hour keeps the 40-hour pay and 174.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T05:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T05:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-laterizi-discontinuous-divisor"
+            }
+          },
+          "pay_share": "1.125"
+        },
+        {
+          "weekly_hours": 46,
+          "divisor": "200.10",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-laterizi-12-02-2020",
+                "title": "CCNL Laterizi e manufatti cementizi industria 12/02/2020",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "40",
+              "section": "Art. 23 - Determinazione delle quote orarie; art. 68 - Personale addetto a lavori discontinui",
+              "quote": "A tutti i fini contrattuali, la quota oraria della retribuzione mensile si ottiene dividendo l’importo per 174. Per quanto concerne gli addetti ai lavori discontinui con 50 ore settimanali di lavoro, la quota oraria si ottiene dividendo l’importo mensile per 217,5. Per i lavoratori con orario inferiore alle 50 ore settimanali il coefficiente 217,5 sarà proporzionalmente ridotto. [Art. 68, p. 70:] Per gli addetti a lavori discontinui o di semplice attesa o custodia la retribuzione mensile sarà pari a quella del lavoratore continuo della corrispondente qualifica (40 ore). A tale importo verranno aggiunte tante quote orarie quante sono le ore retribuibili oltre le 40 e fino all’orario settimanale assegnato."
+            },
+            "transformation": "A discontinuous worker of 46 normal weekly hours (Employment.full_time_weekly_hours). Art. 68: the 40-hour monthly pay plus an hourly quota (monthly / 174) for each weekly hour beyond 40, 4.35 a month each: the minimo and the contingenza (the hourly base; the EDR is left out) times 46/40 = 1.15. Art. 23 divides that monthly pay by 217.5 x 46 / 50 = 200.10, which gives back the hourly quota of 174: the reading that the 'importo mensile' of art. 23 is the discontinuous worker's own (217.5 / 174 = 50 / 40 exactly), whose hours paid, 13th, ferie and holidays read 'la normale retribuzione percepita dal discontinuo in relazione al proprio orario' (art. 68). Only whole weekly hours are listed: a week with a fraction of an hour keeps the 40-hour pay and 174.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T05:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T05:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-laterizi-discontinuous-divisor"
+            }
+          },
+          "pay_share": "1.15"
+        },
+        {
+          "weekly_hours": 47,
+          "divisor": "204.45",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-laterizi-12-02-2020",
+                "title": "CCNL Laterizi e manufatti cementizi industria 12/02/2020",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "40",
+              "section": "Art. 23 - Determinazione delle quote orarie; art. 68 - Personale addetto a lavori discontinui",
+              "quote": "A tutti i fini contrattuali, la quota oraria della retribuzione mensile si ottiene dividendo l’importo per 174. Per quanto concerne gli addetti ai lavori discontinui con 50 ore settimanali di lavoro, la quota oraria si ottiene dividendo l’importo mensile per 217,5. Per i lavoratori con orario inferiore alle 50 ore settimanali il coefficiente 217,5 sarà proporzionalmente ridotto. [Art. 68, p. 70:] Per gli addetti a lavori discontinui o di semplice attesa o custodia la retribuzione mensile sarà pari a quella del lavoratore continuo della corrispondente qualifica (40 ore). A tale importo verranno aggiunte tante quote orarie quante sono le ore retribuibili oltre le 40 e fino all’orario settimanale assegnato."
+            },
+            "transformation": "A discontinuous worker of 47 normal weekly hours (Employment.full_time_weekly_hours). Art. 68: the 40-hour monthly pay plus an hourly quota (monthly / 174) for each weekly hour beyond 40, 4.35 a month each: the minimo and the contingenza (the hourly base; the EDR is left out) times 47/40 = 1.175. Art. 23 divides that monthly pay by 217.5 x 47 / 50 = 204.45, which gives back the hourly quota of 174: the reading that the 'importo mensile' of art. 23 is the discontinuous worker's own (217.5 / 174 = 50 / 40 exactly), whose hours paid, 13th, ferie and holidays read 'la normale retribuzione percepita dal discontinuo in relazione al proprio orario' (art. 68). Only whole weekly hours are listed: a week with a fraction of an hour keeps the 40-hour pay and 174.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T05:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T05:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-laterizi-discontinuous-divisor"
+            }
+          },
+          "pay_share": "1.175"
+        },
+        {
+          "weekly_hours": 48,
+          "divisor": "208.80",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-laterizi-12-02-2020",
+                "title": "CCNL Laterizi e manufatti cementizi industria 12/02/2020",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "40",
+              "section": "Art. 23 - Determinazione delle quote orarie; art. 68 - Personale addetto a lavori discontinui",
+              "quote": "A tutti i fini contrattuali, la quota oraria della retribuzione mensile si ottiene dividendo l’importo per 174. Per quanto concerne gli addetti ai lavori discontinui con 50 ore settimanali di lavoro, la quota oraria si ottiene dividendo l’importo mensile per 217,5. Per i lavoratori con orario inferiore alle 50 ore settimanali il coefficiente 217,5 sarà proporzionalmente ridotto. [Art. 68, p. 70:] Per gli addetti a lavori discontinui o di semplice attesa o custodia la retribuzione mensile sarà pari a quella del lavoratore continuo della corrispondente qualifica (40 ore). A tale importo verranno aggiunte tante quote orarie quante sono le ore retribuibili oltre le 40 e fino all’orario settimanale assegnato."
+            },
+            "transformation": "A discontinuous worker of 48 normal weekly hours (Employment.full_time_weekly_hours). Art. 68: the 40-hour monthly pay plus an hourly quota (monthly / 174) for each weekly hour beyond 40, 4.35 a month each: the minimo and the contingenza (the hourly base; the EDR is left out) times 48/40 = 1.2. Art. 23 divides that monthly pay by 217.5 x 48 / 50 = 208.80, which gives back the hourly quota of 174: the reading that the 'importo mensile' of art. 23 is the discontinuous worker's own (217.5 / 174 = 50 / 40 exactly), whose hours paid, 13th, ferie and holidays read 'la normale retribuzione percepita dal discontinuo in relazione al proprio orario' (art. 68). Only whole weekly hours are listed: a week with a fraction of an hour keeps the 40-hour pay and 174.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T05:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T05:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-laterizi-discontinuous-divisor"
+            }
+          },
+          "pay_share": "1.2"
+        },
+        {
+          "weekly_hours": 49,
+          "divisor": "213.15",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-laterizi-12-02-2020",
+                "title": "CCNL Laterizi e manufatti cementizi industria 12/02/2020",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "40",
+              "section": "Art. 23 - Determinazione delle quote orarie; art. 68 - Personale addetto a lavori discontinui",
+              "quote": "A tutti i fini contrattuali, la quota oraria della retribuzione mensile si ottiene dividendo l’importo per 174. Per quanto concerne gli addetti ai lavori discontinui con 50 ore settimanali di lavoro, la quota oraria si ottiene dividendo l’importo mensile per 217,5. Per i lavoratori con orario inferiore alle 50 ore settimanali il coefficiente 217,5 sarà proporzionalmente ridotto. [Art. 68, p. 70:] Per gli addetti a lavori discontinui o di semplice attesa o custodia la retribuzione mensile sarà pari a quella del lavoratore continuo della corrispondente qualifica (40 ore). A tale importo verranno aggiunte tante quote orarie quante sono le ore retribuibili oltre le 40 e fino all’orario settimanale assegnato."
+            },
+            "transformation": "A discontinuous worker of 49 normal weekly hours (Employment.full_time_weekly_hours). Art. 68: the 40-hour monthly pay plus an hourly quota (monthly / 174) for each weekly hour beyond 40, 4.35 a month each: the minimo and the contingenza (the hourly base; the EDR is left out) times 49/40 = 1.225. Art. 23 divides that monthly pay by 217.5 x 49 / 50 = 213.15, which gives back the hourly quota of 174: the reading that the 'importo mensile' of art. 23 is the discontinuous worker's own (217.5 / 174 = 50 / 40 exactly), whose hours paid, 13th, ferie and holidays read 'la normale retribuzione percepita dal discontinuo in relazione al proprio orario' (art. 68). Only whole weekly hours are listed: a week with a fraction of an hour keeps the 40-hour pay and 174.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T05:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T05:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-laterizi-discontinuous-divisor"
+            }
+          },
+          "pay_share": "1.225"
+        },
+        {
+          "weekly_hours": 50,
+          "divisor": "217.50",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-laterizi-12-02-2020",
+                "title": "CCNL Laterizi e manufatti cementizi industria 12/02/2020",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "40",
+              "section": "Art. 23 - Determinazione delle quote orarie; art. 68 - Personale addetto a lavori discontinui",
+              "quote": "A tutti i fini contrattuali, la quota oraria della retribuzione mensile si ottiene dividendo l’importo per 174. Per quanto concerne gli addetti ai lavori discontinui con 50 ore settimanali di lavoro, la quota oraria si ottiene dividendo l’importo mensile per 217,5. Per i lavoratori con orario inferiore alle 50 ore settimanali il coefficiente 217,5 sarà proporzionalmente ridotto. [Art. 68, p. 70:] Per gli addetti a lavori discontinui o di semplice attesa o custodia la retribuzione mensile sarà pari a quella del lavoratore continuo della corrispondente qualifica (40 ore). A tale importo verranno aggiunte tante quote orarie quante sono le ore retribuibili oltre le 40 e fino all’orario settimanale assegnato."
+            },
+            "transformation": "A discontinuous worker of 50 normal weekly hours (Employment.full_time_weekly_hours). Art. 68: the 40-hour monthly pay plus an hourly quota (monthly / 174) for each weekly hour beyond 40, 4.35 a month each: the minimo and the contingenza (the hourly base; the EDR is left out) times 50/40 = 1.25. Art. 23 divides that monthly pay by 217.5 x 50 / 50 = 217.50, which gives back the hourly quota of 174: the reading that the 'importo mensile' of art. 23 is the discontinuous worker's own (217.5 / 174 = 50 / 40 exactly), whose hours paid, 13th, ferie and holidays read 'la normale retribuzione percepita dal discontinuo in relazione al proprio orario' (art. 68). Only whole weekly hours are listed: a week with a fraction of an hour keeps the 40-hour pay and 174.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T05:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T05:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-laterizi-discontinuous-divisor"
+            }
+          },
+          "pay_share": "1.25"
+        }
       ]
     },
     "absence_rules": {
@@ -5737,10 +6380,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-20T00:15:00Z",
+                "extraction_timestamp": "2026-12-19T00:15:00Z",
                 "effective_from": "2025-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-20T00:15:00Z",
+                "verified_at": "2026-12-19T00:15:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-19-ai-laterizi-serious-sickness"
               }
