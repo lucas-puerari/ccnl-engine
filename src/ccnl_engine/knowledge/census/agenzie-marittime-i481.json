@@ -898,9 +898,14 @@
       "discriminant": "coincident_holiday",
       "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle sets divisor 22 and Saturday/coincidence, but on_rest_day=false: reconcile with signed Art.17 Sunday overlap; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_marittime_sunday_holiday_text.py::test_a_holiday_on_sunday_or_saturday_pays_a_22nd[easter-and-saturday]",
+        "tests/knowledge/ccnl_engine/compensation/test_marittime_sunday_holiday_text.py::test_a_holiday_on_sunday_or_saturday_pays_a_22nd[fourth-october]",
+        "tests/knowledge/ccnl_engine/compensation/test_marittime_sunday_holiday_text.py::test_a_holiday_on_sunday_or_saturday_pays_a_22nd[november]",
+        "tests/knowledge/ccnl_engine/compensation/test_marittime_sunday_holiday_text.py::test_a_holiday_on_sunday_or_saturday_pays_a_22nd[santo-stefano]"
+      ],
+      "remediation": "Recheck art. 17 at the next renewal; on_rest_day stays false because the clause pays nothing on the compensatory rest day."
     },
     {
       "id": "sunday_holiday_holiday_normal_50",
