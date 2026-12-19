@@ -3264,7 +3264,7 @@
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/Scadenziario/Scadenza/19851/lapidei-industria",
     "verification_status": "verified",
-    "source_hash": "f7edf3cace3077017669c60d304f8c929270f80af5140e23804e5be305e9a56f",
+    "source_hash": "c1f1690ec8c31afeaefcfe49ddbd6d00dd306c7dc29d029270ba10d4cbd2f3c3",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3303,6 +3303,49 @@
               "quote": "1) Lavoro straordinario: 30%"
             },
             "transformation": "Weekday overtime at 30%.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T00:00:00Z",
+              "effective_from": "2008-04-17",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-lapidei-overtime-rates"
+            }
+          }
+        },
+        {
+          "code": "OT_SESTO_GIORNO",
+          "description": "Straordinario effettuato nel 6° giorno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2008-04-17",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "saturday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "zione-contratti-e-tabelle-lapidei-ccnl-lapidei-industria-2008-testo-completo-pdf",
+                "title": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+                "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+              },
+              "page": "26",
+              "section": "Art. 17, comma 8, n. 1",
+              "quote": "2) Lavoro straordinario effettuato nel 6° giorno: 40%"
+            },
+            "transformation": "The sixth day of the five-day week of art. 9 is the Saturday: overtime stated as kind saturday takes 40%. A sixth day that is not a Saturday is stated by the caller as such.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
