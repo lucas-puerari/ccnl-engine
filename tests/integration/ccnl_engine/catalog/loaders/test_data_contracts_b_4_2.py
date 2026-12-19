@@ -16,6 +16,7 @@ from ccnl_engine.apprenticeship.models import (
 from ccnl_engine.catalog.loaders import load_ccnl
 
 
+@pytest.mark.census("cooperative-consorzi-agricoli")
 class TestLoadCooperativeConsorziAgricoli:
     """Tests for CCNL Cooperative e Consorzi Agricoli (A016)."""
 

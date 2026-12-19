@@ -1,0 +1,1683 @@
+{
+  "ccnl_id": "edilizia-pmi-confapi-aniem",
+  "texts": [
+    {
+      "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+      "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba",
+      "version": "CCNL armonizzato 15 aprile 2025",
+      "signed_on": "2025-04-15"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_bonus",
+      "variant": "impiegati",
+      "clause": "Art. 64",
+      "text": 0,
+      "page": 96,
+      "quote": "è\ndovuto all’impiegato non in prova un premio annuo nella misura di una mensilità",
+      "requirement_ids": [
+        "annual_bonus_impiegati"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "impiegati",
+      "clause": "Art. 62",
+      "text": 0,
+      "page": 94,
+      "quote": "L’impiegato ha diritto, per ogni anno di servizio, ad un periodo di riposo feriale pari\na quattro settimane di calendario",
+      "requirement_ids": [
+        "annual_leave_impiegati"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "operai",
+      "clause": "Art. 15",
+      "text": 0,
+      "page": 40,
+      "quote": "La durata annua delle ferie è stabilita in quattro settimane di calendario (pari a 160\nore di orario normale per gli operai di produzione)",
+      "requirement_ids": [
+        "annual_leave_operai"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "operai_edilcassa_net_14_20pct",
+      "clause": "Allegato E",
+      "text": 0,
+      "page": 193,
+      "quote": "pari al 14,20%",
+      "requirement_ids": [
+        "annual_leave_operai_edilcassa_net_14_20pct"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "operai_full_absence_actual_tax",
+      "clause": "Allegato E, par. 4",
+      "text": 0,
+      "page": 193,
+      "quote": "Il sistema convenzionale previsto dai punti precedenti non si applica",
+      "requirement_ids": [
+        "annual_leave_operai_full_absence_actual_tax"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_pre_april_2024_cohort",
+      "clause": "Art. 94 S",
+      "text": 0,
+      "page": 169,
+      "quote": "I contratti di apprendistato stipulati anteriormente a tale data",
+      "requirement_ids": [
+        "base_salary_apprentice_pre_april_2024_cohort"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_prior_employer_semester",
+      "clause": "Art. 94 E",
+      "text": 0,
+      "page": 163,
+      "quote": "La retribuzione iniziale dell’apprendista",
+      "requirement_ids": [
+        "base_salary_apprentice_prior_employer_semester"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_specialist_groups",
+      "clause": "Art. 94 I",
+      "text": 0,
+      "page": 165,
+      "quote": "1 Sp         78          80",
+      "requirement_ids": [
+        "base_salary_apprentice_specialist_groups"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_standard_groups",
+      "clause": "Art. 94 F-G",
+      "text": 0,
+      "page": 164,
+      "quote": "Gruppi         I       II      III",
+      "requirement_ids": [
+        "base_salary_apprentice_standard_groups"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_suspension_progression",
+      "clause": "Art. 94 R",
+      "text": 0,
+      "page": 168,
+      "quote": "I periodi di sospensione sono ritenuti utili ai fini della determinazione della pro-\ngressione retributiva dell’apprendista.",
+      "requirement_ids": [
+        "base_salary_apprentice_suspension_progression"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "diploma_premium_8pct",
+      "clause": "Art. 77 diplomati",
+      "text": 0,
+      "page": 124,
+      "quote": "agli impiegati diplomati, se mantenuti in terza categoria, è dovuta una maggio-\n  razione dell’otto per cento sullo stipendio minimo mensile",
+      "requirement_ids": [
+        "base_salary_diploma_premium_8pct"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "directors_allowance",
+      "clause": "Art. 48",
+      "text": 0,
+      "page": 86,
+      "quote": "Il personale di cui sopra ha diritto ad una indennità speciale nella misura del",
+      "requirement_ids": [
+        "base_salary_directors_allowance"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "function_allowance_quadri",
+      "clause": "Art. 76",
+      "text": 0,
+      "page": 102,
+      "quote": "l’indennità di funzione è stabilita in un importo\npari a 140 euro mensili.",
+      "requirement_ids": [
+        "base_salary_function_allowance_quadri"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "graduate_premium_5pct",
+      "clause": "Art. 77 laureati",
+      "text": 0,
+      "page": 123,
+      "quote": "agli impiegati laureati, se mantenuti in seconda categoria, è dovuta una maggio-\n    razione del cinque per cento sullo stipendio minimo mensile",
+      "requirement_ids": [
+        "base_salary_graduate_premium_5pct"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "guardians_90pct_hourly",
+      "clause": "Allegato A",
+      "text": 0,
+      "page": 187,
+      "quote": "5,66                   6,05",
+      "requirement_ids": [
+        "base_salary_guardians_90pct_hourly"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "higher_duties_impiegati",
+      "clause": "Art. 59",
+      "text": 0,
+      "page": 92,
+      "quote": "deve essere corrisposto un compenso di importo non\ninferiore alla differenza tra il trattamento economico goduto e quello minimo con-\ntrattuale della predetta categoria superiore.",
+      "requirement_ids": [
+        "base_salary_higher_duties_impiegati"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "higher_duties_operai",
+      "clause": "Art. 3",
+      "text": 0,
+      "page": 28,
+      "quote": "All’operaio che viene temporaneamente adibito a mansioni per le quali è stabilita una re-\ntribuzione superiore a quella che normalmente percepisce deve essere corrisposta la re-\ntribuzione propria delle nuove mansioni per tutto il periodo per il quale vi resta adibito.",
+      "requirement_ids": [
+        "base_salary_higher_duties_operai"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "impiegati_2025_2027_minima",
+      "clause": "Allegato B",
+      "text": 0,
+      "page": 188,
+      "quote": "2175,96    2325,96",
+      "requirement_ids": [
+        "base_salary_impiegati_2025_2027_minima"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "mixed_duties_operai",
+      "clause": "Art. 4",
+      "text": 0,
+      "page": 29,
+      "quote": "L’operaio che sia adibito, con carattere di continuità, a mansioni relative a diverse\nqualifiche sarà classificato nella qualifica del livello superiore",
+      "requirement_ids": [
+        "base_salary_mixed_duties_operai"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "operai_2025_2027_minima",
+      "clause": "Allegato A",
+      "text": 0,
+      "page": 187,
+      "quote": "1523,17          1628,17",
+      "requirement_ids": [
+        "base_salary_operai_2025_2027_minima"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "railway_team_lead_premium",
+      "clause": "Art. 77, operai specializzati",
+      "text": 0,
+      "page": 113,
+      "quote": "maggiorazione del 10% sugli elementi\n  della retribuzione di cui al punto 3) dell’art. 24",
+      "requirement_ids": [
+        "base_salary_railway_team_lead_premium"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "smart_work_equal_pay_bonus",
+      "clause": "Allegato F2025, art. 9",
+      "text": 0,
+      "page": 288,
+      "quote": "allo stesso trattamento\n   economico e normativo complessivamente applicato",
+      "requirement_ids": [
+        "base_salary_smart_work_equal_pay_bonus"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "team_lead_10pct",
+      "clause": "Art. 77 caposquadra",
+      "text": 0,
+      "page": 124,
+      "quote": "maggiorazione del 10% da computarsi sugli elementi della retribuzione di cui al punto 3)",
+      "requirement_ids": [
+        "base_salary_team_lead_10pct"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "training_adaptation_minimum",
+      "clause": "Art. 93",
+      "text": 0,
+      "page": 156,
+      "quote": "un trattamento\neconomico non inferiore a quello dei lavoratori di primo livello",
+      "requirement_ids": [
+        "base_salary_training_adaptation_minimum"
+      ]
+    },
+    {
+      "id": "bereavement_leave",
+      "variant": "foreign_origin_three_days",
+      "clause": "Art. 84",
+      "text": 0,
+      "page": 134,
+      "quote": "Al lavoratore colpito da un lutto per il primo grado di parentela",
+      "requirement_ids": [
+        "bereavement_leave_foreign_origin_three_days"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "contractual_membership_fee_operai",
+      "clause": "Art. 36 c",
+      "text": 0,
+      "page": 71,
+      "quote": "A carico dei datori di lavoro e dei lavoratori è posta una quota nazionale di ade-\n   sione contrattuale in misura pari allo 0,18%",
+      "requirement_ids": [
+        "bilateral_funds_contractual_membership_fee_operai"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "edilcassa_2_85pct",
+      "clause": "Allegato N",
+      "text": 0,
+      "page": 203,
+      "quote": "del 2,85% della massa salari",
+      "requirement_ids": [
+        "bilateral_funds_edilcassa_2_85pct"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "edilcassa_operai",
+      "clause": "Art. 36",
+      "text": 0,
+      "page": 69,
+      "quote": "Il contributo Edilcassa è stabilito nella misura del 2,25%",
+      "requirement_ids": [
+        "bilateral_funds_edilcassa_operai"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "edilcassa_post_sanedil_2_25pct",
+      "clause": "Allegato N",
+      "text": 0,
+      "page": 204,
+      "quote": "restante aliquota dello 2,25%",
+      "requirement_ids": [
+        "bilateral_funds_edilcassa_post_sanedil_2_25pct"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "employment_incentive_0_10pct",
+      "clause": "Art. 95",
+      "text": 0,
+      "page": 169,
+      "quote": "contribuzione pari allo 0,10%",
+      "requirement_ids": [
+        "bilateral_funds_employment_incentive_0_10pct"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "posting_contributions_2025",
+      "clause": "Art. 21 Trasferta Nazionale",
+      "text": 0,
+      "page": 55,
+      "quote": "APE (aliquota regionale fissata da CCNL, fatta salva",
+      "requirement_ids": [
+        "bilateral_funds_posting_contributions_2025"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "prepensionamenti_operai",
+      "clause": "Art. 41",
+      "text": 0,
+      "page": 81,
+      "quote": "contribuzione pari allo 0,20% decorrente dal 1°\nmarzo 2019",
+      "requirement_ids": [
+        "bilateral_funds_prepensionamenti_operai"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "prepensionamento_0_20pct",
+      "clause": "Allegato B2025, art. 1",
+      "text": 0,
+      "page": 230,
+      "quote": "dello 0,20% della Massa Salari denunciata",
+      "requirement_ids": [
+        "bilateral_funds_prepensionamento_0_20pct"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "qualification_0_20pct",
+      "clause": "Art. 93",
+      "text": 0,
+      "page": 159,
+      "quote": "pari allo 0,20%",
+      "requirement_ids": [
+        "bilateral_funds_qualification_0_20pct"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "school_territorial_rate",
+      "clause": "Art. 93",
+      "text": 0,
+      "page": 154,
+      "quote": "in misura compresa fra lo 0,20% e l’1%",
+      "requirement_ids": [
+        "bilateral_funds_school_territorial_rate"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "training_safety_2025_max_one_pct",
+      "clause": "Allegato D2025",
+      "text": 0,
+      "page": 259,
+      "quote": "nella misura massima dell’1%.",
+      "requirement_ids": [
+        "bilateral_funds_training_safety_2025_max_one_pct"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "housing_support_500_2026_2027",
+      "clause": "Allegato B2025, extraordinary benefits",
+      "text": 0,
+      "page": 240,
+      "quote": "un contributo una tantum annuale di 500 euro",
+      "requirement_ids": [
+        "board_lodging_housing_support_500_2026_2027"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "isolated_camp",
+      "clause": "Art. 87",
+      "text": 0,
+      "page": 135,
+      "quote": "l’impresa deve provvedere ad alloggiare, gratuitamente",
+      "requirement_ids": [
+        "board_lodging_isolated_camp"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "overnight_site_operai",
+      "clause": "Art. 6",
+      "text": 0,
+      "page": 32,
+      "quote": "va corrisposto, in aggiunta alla retribuzione relativa alla prestazione data du-\nrante la giornata, un compenso forfettario di € 0,52 giornalieri.",
+      "requirement_ids": [
+        "board_lodging_overnight_site_operai"
+      ]
+    },
+    {
+      "id": "cash_handling",
+      "variant": "impiegati",
+      "clause": "Art. 50",
+      "text": 0,
+      "page": 87,
+      "quote": "deve\nessere corrisposta una maggiorazione dell’otto per cento dello stipendio minimo\nmensile e dell’indennità di contingenza",
+      "requirement_ids": [
+        "cash_handling_impiegati"
+      ]
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "group_a_operai",
+      "clause": "Art. 20 gruppo A",
+      "text": 0,
+      "page": 46,
+      "quote": "Gruppo A – Lavori vari",
+      "requirement_ids": [
+        "hardship_allowance_group_a_operai"
+      ]
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "mountain_malaria_operai",
+      "clause": "Art. 23",
+      "text": 0,
+      "page": 58,
+      "quote": "Restano confermate le indennità dovute agli operai per lavori eseguiti in zona mala-\nrica.",
+      "requirement_ids": [
+        "hardship_allowance_mountain_malaria_operai"
+      ]
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "tunnel_1969_operai",
+      "clause": "Art. 20 gruppo B",
+      "text": 0,
+      "page": 48,
+      "quote": "restano in vigore le indennità percentuali previste per le singole circo-\nscrizioni dal C.C.N.L. 3 dicembre 1969.",
+      "requirement_ids": [
+        "hardship_allowance_tunnel_1969_operai"
+      ]
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "tunnel_impiegati",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 88,
+      "quote": "per lavori in galleria una indennità di euro 25,82 mensili.",
+      "requirement_ids": [
+        "hardship_allowance_tunnel_impiegati"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "impiegati_part_time",
+      "clause": "Art. 90 bis",
+      "text": 0,
+      "page": 150,
+      "quote": "per gli impiegati a tempo parziale il contributo è riproporzionato",
+      "requirement_ids": [
+        "health_fund_impiegati_part_time"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "operai_min_120h",
+      "clause": "Art. 90 bis",
+      "text": 0,
+      "page": 149,
+      "quote": "su un minimo di 120 ore",
+      "requirement_ids": [
+        "health_fund_operai_min_120h"
+      ]
+    },
+    {
+      "id": "loyalty_premium",
+      "variant": "impiegati",
+      "clause": "Art. 65",
+      "text": 0,
+      "page": 96,
+      "quote": "un premio di fedeltà pari ad una mensilità degli elementi di cui ai nn. dall’1\nal 14 dell’art. 45.",
+      "requirement_ids": [
+        "loyalty_premium_impiegati"
+      ]
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "operai",
+      "clause": "Art. 28",
+      "text": 0,
+      "page": 63,
+      "quote": "viene concesso un periodo\ndi congedo della durata di 15 giorni consecutivi di calendario con diritto al tratta-\nmento economico di cui al punto 3 dell’art. 24 per 104 ore.",
+      "requirement_ids": [
+        "marriage_leave_operai"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "full_pay",
+      "clause": "Art. 81 c",
+      "text": 0,
+      "page": 133,
+      "quote": "La misura dell’indennità per il periodo di congedo di maternità",
+      "requirement_ids": [
+        "maternity_full_pay"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "night_guard",
+      "clause": "Art. 6",
+      "text": 0,
+      "page": 32,
+      "quote": "Al guardiano notturno, fermo quanto disposto ai precedenti commi, è ricono-\nsciuta una maggiorazione dell’8% sugli elementi della retribuzione di cui al punto 3\ndell’art. 24",
+      "requirement_ids": [
+        "night_work_night_guard"
+      ]
+    },
+    {
+      "id": "on_call",
+      "variant": "territorial_compensation",
+      "clause": "Art. 78",
+      "text": 0,
+      "page": 131,
+      "quote": "Alla contrattazione collettiva di livello territoriale è demandato di definire il compenso",
+      "requirement_ids": [
+        "on_call_territorial_compensation"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "impiegati",
+      "clause": "Art. 54",
+      "text": 0,
+      "page": 89,
+      "quote": "a) lavoro straordinario diurno: 35%;",
+      "requirement_ids": [
+        "overtime_impiegati"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "operai",
+      "clause": "Art. 19",
+      "text": 0,
+      "page": 45,
+      "quote": "1)    lavoro straordinario diurno:                                                              35%",
+      "requirement_ids": [
+        "overtime_operai"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "saturday_six_day_operai",
+      "clause": "Art. 5 A",
+      "text": 0,
+      "page": 29,
+      "quote": "per le ore in tal modo prestate nella giornata di sabato è do-\nvuta una maggiorazione dell’8%",
+      "requirement_ids": [
+        "overtime_saturday_six_day_operai"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "smart_work_no_default_overtime",
+      "clause": "Allegato F2025, art. 3",
+      "text": 0,
+      "page": 285,
+      "quote": "possono essere di norma previste e autorizzate prestazioni di lavoro straordinario.",
+      "requirement_ids": [
+        "overtime_smart_work_no_default_overtime"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "riposi_impiegati",
+      "clause": "Art. 44 B",
+      "text": 0,
+      "page": 85,
+      "quote": "L’impiegato ha diritto ad usufruire in un anno di permessi individuali retribuiti\n   pari a 88 ore.",
+      "requirement_ids": [
+        "paid_leave_riposi_impiegati"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "riposi_operai",
+      "clause": "Art. 5 B",
+      "text": 0,
+      "page": 30,
+      "quote": "La percentuale per i riposi annui pari al 4,95% calcolata sugli elementi della retribu-\nzione di cui al punto 4 dell’art. 24 è corrisposta alla scadenza di ciascun periodo di\npaga direttamente dall’impresa al lavoratore",
+      "requirement_ids": [
+        "paid_leave_riposi_operai"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "safety_representative_hours",
+      "clause": "Art. 89 D",
+      "text": 0,
+      "page": 141,
+      "quote": "Il rappresentante per la sicurezza ha diritto a permessi retribuiti pari a:",
+      "requirement_ids": [
+        "paid_leave_safety_representative_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "territorial_assembly_8h",
+      "clause": "Art. 106 B",
+      "text": 0,
+      "page": 181,
+      "quote": "nel limite complessivo di otto ore annue",
+      "requirement_ids": [
+        "paid_leave_territorial_assembly_8h"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_3_of_10_hours",
+      "clause": "Allegato E2025, parte II",
+      "text": 0,
+      "page": 269,
+      "quote": "le 3 delle 10 ore annue retribuite",
+      "requirement_ids": [
+        "paid_leave_union_3_of_10_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_assembly_10h",
+      "clause": "Art. 106 A",
+      "text": 0,
+      "page": 181,
+      "quote": "nei limiti di dieci ore annue retribuite",
+      "requirement_ids": [
+        "paid_leave_union_assembly_10h"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_officer_8h_month",
+      "clause": "Art. 107 B",
+      "text": 0,
+      "page": 182,
+      "quote": "fino ad otto ore lavorative al mese",
+      "requirement_ids": [
+        "paid_leave_union_officer_8h_month"
+      ]
+    },
+    {
+      "id": "paid_training",
+      "variant": "apprentice_80h_and_over26_40h",
+      "clause": "Art. 94 M",
+      "text": 0,
+      "page": 167,
+      "quote": "non\nmeno di 80 ore medie annue di formazione",
+      "requirement_ids": [
+        "paid_training_apprentice_80h_and_over26_40h"
+      ]
+    },
+    {
+      "id": "paid_training",
+      "variant": "entry_site_16_hours",
+      "clause": "Art. 93",
+      "text": 0,
+      "page": 157,
+      "quote": "il corso di 16 ore attinente le basi professionali",
+      "requirement_ids": [
+        "paid_training_entry_site_16_hours"
+      ]
+    },
+    {
+      "id": "paid_training",
+      "variant": "first_entry_safety_eight_hours",
+      "clause": "Art. 89 B",
+      "text": 0,
+      "page": 139,
+      "quote": "di otto ore retribuite",
+      "requirement_ids": [
+        "paid_training_first_entry_safety_eight_hours"
+      ]
+    },
+    {
+      "id": "paid_training",
+      "variant": "optional_saturday_normal_rate",
+      "clause": "Allegato D2025",
+      "text": 0,
+      "page": 259,
+      "quote": "fermo restando il riconoscimento della normale retribuzione.",
+      "requirement_ids": [
+        "paid_training_optional_saturday_normal_rate"
+      ]
+    },
+    {
+      "id": "paid_training",
+      "variant": "study_150h_triennium",
+      "clause": "Art. 92",
+      "text": 0,
+      "page": 151,
+      "quote": "un massimo di 150 ore in un\ntriennio",
+      "requirement_ids": [
+        "paid_training_study_150h_triennium"
+      ]
+    },
+    {
+      "id": "paid_training",
+      "variant": "study_leave",
+      "clause": "Art. 92",
+      "text": 0,
+      "page": 150,
+      "quote": "messi retributivi ai lavoratori non in prova",
+      "requirement_ids": [
+        "paid_training_study_leave"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "prorated_institutes",
+      "clause": "Art. 96 bis",
+      "text": 0,
+      "page": 172,
+      "quote": "La retribuzione diretta e indiretta, nonché tutti gli istituti contrattuali, saranno pro-\nporzionati",
+      "requirement_ids": [
+        "part_time_prorated_institutes"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "unauthorized_excess_full_time",
+      "clause": "Art. 96 bis",
+      "text": 0,
+      "page": 172,
+      "quote": "si considerano a tempo pieno sin dal momento della loro stipulazione",
+      "requirement_ids": [
+        "part_time_unauthorized_excess_full_time"
+      ]
+    },
+    {
+      "id": "pension_fund_contribution",
+      "variant": "contractual_operai_hourly_18_5pct",
+      "clause": "Allegato Y, par. 6",
+      "text": 0,
+      "page": 243,
+      "quote": "dividendo il\n      contributo medesimo per 173 e maggiorando l’importo del 18,5%.",
+      "requirement_ids": [
+        "pension_fund_contribution_contractual_operai_hourly_18_5pct"
+      ]
+    },
+    {
+      "id": "pension_fund_contribution",
+      "variant": "employer_solidarity_ten_pct",
+      "clause": "Allegato Y, par. 9",
+      "text": 0,
+      "page": 246,
+      "quote": "nella misura del 10 per cento",
+      "requirement_ids": [
+        "pension_fund_contribution_employer_solidarity_ten_pct"
+      ]
+    },
+    {
+      "id": "pension_fund_contribution",
+      "variant": "enrolled_1_10pct",
+      "clause": "Art. 90",
+      "text": 0,
+      "page": 147,
+      "quote": "1,10% riferito alla retribuzione utile ai fini del calcolo del t.f.r., a carico delle imprese",
+      "requirement_ids": [
+        "pension_fund_contribution_enrolled_1_10pct"
+      ]
+    },
+    {
+      "id": "pension_fund_contribution",
+      "variant": "impiegati_fourteen_15_day_threshold",
+      "clause": "Allegato Y, par. 6",
+      "text": 0,
+      "page": 244,
+      "quote": "il contributo contrattuale è versato per quattordici mensilità.",
+      "requirement_ids": [
+        "pension_fund_contribution_impiegati_fourteen_15_day_threshold"
+      ]
+    },
+    {
+      "id": "pension_fund_contribution",
+      "variant": "impiegati_part_time_scale",
+      "clause": "Allegato Y, par. 7",
+      "text": 0,
+      "page": 245,
+      "quote": "il contributo contrattuale mensile deve essere riproporzionato",
+      "requirement_ids": [
+        "pension_fund_contribution_impiegati_part_time_scale"
+      ]
+    },
+    {
+      "id": "pension_fund_contribution",
+      "variant": "mandatory_scaled_10_euro",
+      "clause": "Art. 90",
+      "text": 0,
+      "page": 148,
+      "quote": "ripara-\nmetrato su base 100",
+      "requirement_ids": [
+        "pension_fund_contribution_mandatory_scaled_10_euro"
+      ]
+    },
+    {
+      "id": "pension_fund_contribution",
+      "variant": "operai_hourly_table_2026",
+      "clause": "Allegato Y, table",
+      "text": 0,
+      "page": 245,
+      "quote": "0,0959",
+      "requirement_ids": [
+        "pension_fund_contribution_operai_hourly_table_2026"
+      ]
+    },
+    {
+      "id": "pension_fund_contribution",
+      "variant": "prepensionamento_2027_2029_renewal",
+      "clause": "Allegato B2025, renewal",
+      "text": 0,
+      "page": 239,
+      "quote": "dal 1° Gennaio\n   2027 al 31 Dicembre 2029",
+      "requirement_ids": [
+        "pension_fund_contribution_prepensionamento_2027_2029_renewal"
+      ]
+    },
+    {
+      "id": "pension_fund_contribution",
+      "variant": "prepensionamento_2100h_condition",
+      "clause": "Allegato B2025, art. 3",
+      "text": 0,
+      "page": 232,
+      "quote": "almeno 2.100 ore negli",
+      "requirement_ids": [
+        "pension_fund_contribution_prepensionamento_2100h_condition"
+      ]
+    },
+    {
+      "id": "pension_fund_contribution",
+      "variant": "prepensionamento_eligible_operai",
+      "clause": "Allegato B2025, art. 1",
+      "text": 0,
+      "page": 230,
+      "quote": "qualifica di operai,",
+      "requirement_ids": [
+        "pension_fund_contribution_prepensionamento_eligible_operai"
+      ]
+    },
+    {
+      "id": "pension_fund_contribution",
+      "variant": "prepensionamento_extended_2026",
+      "clause": "Allegato B2025, amendment",
+      "text": 0,
+      "page": 237,
+      "quote": "24 mesi di integrazione al reddito + 24 mesi di contribuzione volontaria",
+      "requirement_ids": [
+        "pension_fund_contribution_prepensionamento_extended_2026"
+      ]
+    },
+    {
+      "id": "pension_fund_contribution",
+      "variant": "voluntary_fondapi_extra_1pct_2026",
+      "clause": "Allegato B2025, Verbale",
+      "text": 0,
+      "page": 236,
+      "quote": "ulteriore 1% mensile della retribuzione lorda",
+      "requirement_ids": [
+        "pension_fund_contribution_voluntary_fondapi_extra_1pct_2026"
+      ]
+    },
+    {
+      "id": "pension_fund_contribution",
+      "variant": "voluntary_worker_extra_one_pct",
+      "clause": "Art. 90",
+      "text": 0,
+      "page": 149,
+      "quote": "ul-\nteriore 1% mensile della retribuzione lorda",
+      "requirement_ids": [
+        "pension_fund_contribution_voluntary_worker_extra_one_pct"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "cottimo_operai",
+      "clause": "Art. 13",
+      "text": 0,
+      "page": 37,
+      "quote": "Le tariffe di cottimo devono essere determinate in modo da garantire, ai lavoratori\na cottimo, un utile non inferiore all’8% dei minimi di paga base",
+      "requirement_ids": [
+        "piecework_cottimo_operai"
+      ]
+    },
+    {
+      "id": "relocation",
+      "variant": "impiegati",
+      "clause": "Art. 57",
+      "text": 0,
+      "page": 91,
+      "quote": "se senza familiari a carico: una indennità di trasferimento commisurata a mezza",
+      "requirement_ids": [
+        "relocation_impiegati"
+      ]
+    },
+    {
+      "id": "relocation",
+      "variant": "operai",
+      "clause": "Art. 22",
+      "text": 0,
+      "page": 57,
+      "quote": "deve essere rimborsato l’importo,\npreviamente concordato con l’impresa, delle spese di trasporto per lui e per i fami-\nliari conviventi a carico",
+      "requirement_ids": [
+        "relocation_operai"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "ape_2016_rates_and_apprentices",
+      "clause": "Allegato C, parr. 5-6",
+      "text": 0,
+      "page": 190,
+      "quote": "Per gli apprendisti, si fa riferimento al minimo di paga",
+      "requirement_ids": [
+        "seniority_ape_2016_rates_and_apprentices"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "ape_2100_hours",
+      "clause": "Allegato C, parr. 1-2",
+      "text": 0,
+      "page": 189,
+      "quote": "almeno 2.100 ore",
+      "requirement_ids": [
+        "seniority_ape_2100_hours"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "ape_local_1983_1600_hours",
+      "clause": "Allegato C, par. 4",
+      "text": 0,
+      "page": 189,
+      "quote": "continuerà a trovare applicazione in ogni sua parte il par. 2",
+      "requirement_ids": [
+        "seniority_ape_local_1983_1600_hours"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "ape_operai",
+      "clause": "Art. 29",
+      "text": 0,
+      "page": 64,
+      "quote": "Sono istituiti a favore degli operai particolari benefici connessi all’anzianità profes-\nsionale edile.",
+      "requirement_ids": [
+        "seniority_ape_operai"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "impiegati_quadri",
+      "clause": "Art. 49",
+      "text": 0,
+      "page": 87,
+      "quote": "ha diritto, indipendentemente da qualsiasi aumento di merito, ad uno scatto biennale, per\nun massimo di cinque scatti",
+      "requirement_ids": [
+        "seniority_impiegati_quadri"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "parental_leave_ape_credit",
+      "clause": "Art. 81 c",
+      "text": 0,
+      "page": 133,
+      "quote": "I periodi di congedo parentale di cui all’art. 32",
+      "requirement_ids": [
+        "seniority_parental_leave_ape_credit"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "edilcassa_refund_450h",
+      "clause": "Allegato F",
+      "text": 0,
+      "page": 195,
+      "quote": "almeno 450 ore",
+      "requirement_ids": [
+        "sickness_edilcassa_refund_450h"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "impiegati",
+      "clause": "Art. 66",
+      "text": 0,
+      "page": 97,
+      "quote": "del 75% per i successivi 3 mesi e del 50% per i restanti mesi.",
+      "requirement_ids": [
+        "sickness_impiegati"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "missed_control_deduction",
+      "clause": "Art. 99",
+      "text": 0,
+      "page": 177,
+      "quote": "decade dal diritto al trattamento economico dovuto dalla impresa e dalla Edilcassa",
+      "requirement_ids": [
+        "sickness_missed_control_deduction"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "operai_apprentice",
+      "clause": "Art. 26",
+      "text": 0,
+      "page": 60,
+      "quote": "Durante l’assenza dal lavoro per malattia, l’impresa, entro i limiti della conservazione\ndel posto di cui al presente articolo, è tenuta ad erogare mensilmente all’operaio e all’ap-\nprendista non in prova un trattamento economico giornaliero",
+      "requirement_ids": [
+        "sickness_operai_apprentice"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "severe_pathology_naspi_cap_2026_2027",
+      "clause": "Allegato B2025, extraordinary benefits",
+      "text": 0,
+      "page": 240,
+      "quote": "un indennizzo\n              mensile pari al massimale della Naspi",
+      "requirement_ids": [
+        "sickness_severe_pathology_naspi_cap_2026_2027"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "festivities_operai",
+      "clause": "Art. 17",
+      "text": 0,
+      "page": 42,
+      "quote": "Per le festività di cui al punto 3 il trattamento economico è corrisposto dall’impresa\nall’operaio, a norma di legge, nella misura di 8 ore",
+      "requirement_ids": [
+        "sunday_holiday_festivities_operai"
+      ]
+    },
+    {
+      "id": "supplementary_work",
+      "variant": "elastic_twenty_percent",
+      "clause": "Art. 96 bis",
+      "text": 0,
+      "page": 174,
+      "quote": "sarà applicata una maggiorazione del 20%",
+      "requirement_ids": [
+        "supplementary_work_elastic_twenty_percent"
+      ]
+    },
+    {
+      "id": "supplementary_work",
+      "variant": "flexible_ten_percent",
+      "clause": "Art. 96 bis",
+      "text": 0,
+      "page": 174,
+      "quote": "una maggiorazione del 10%",
+      "requirement_ids": [
+        "supplementary_work_flexible_ten_percent"
+      ]
+    },
+    {
+      "id": "supplementary_work",
+      "variant": "impiegati_twenty_percent",
+      "clause": "Art. 96 bis",
+      "text": 0,
+      "page": 173,
+      "quote": "per il lavoro supplementare sarà calcolata\nforfettariamente",
+      "requirement_ids": [
+        "supplementary_work_impiegati_twenty_percent"
+      ]
+    },
+    {
+      "id": "supplementary_work",
+      "variant": "operai_twenty_percent",
+      "clause": "Art. 96 bis",
+      "text": 0,
+      "page": 173,
+      "quote": "maggiorata di una percentuale del 20%",
+      "requirement_ids": [
+        "supplementary_work_operai_twenty_percent"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "category_transfer_seniority",
+      "clause": "Art. 102",
+      "text": 0,
+      "page": 179,
+      "quote": "utile ai soli effetti del pre-\navviso",
+      "requirement_ids": [
+        "termination_notice_category_transfer_seniority"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "impiegati",
+      "clause": "Art. 71",
+      "text": 0,
+      "page": 99,
+      "quote": "• mesi 2 per gli impiegati dei livelli 7° e 6°;",
+      "requirement_ids": [
+        "termination_notice_impiegati"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "operai",
+      "clause": "Art. 32",
+      "text": 0,
+      "page": 66,
+      "quote": "è stabilito in una settimana, per gli operai con anzianità ininterrotta fino a tre\nanni, e in giorni dieci di calendario, per gli operai con anzianità ininterrotta di oltre\ntre anni.",
+      "requirement_ids": [
+        "termination_notice_operai"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "impiegati",
+      "clause": "Art. 72",
+      "text": 0,
+      "page": 101,
+      "quote": "• 13ª mensilità;",
+      "requirement_ids": [
+        "termination_tfr_impiegati"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "operai",
+      "clause": "Art. 33 A",
+      "text": 0,
+      "page": 67,
+      "quote": "Dal 1° luglio 1983, con riferimento al sopracitato comma dell’art. 2120 del codice\n   civile, la retribuzione da prendere in considerazione agli effetti del trattamento\n   di fine rapporto è costituita esclusivamente dai seguenti elementi:",
+      "requirement_ids": [
+        "termination_tfr_operai"
+      ]
+    },
+    {
+      "id": "territorial_supplement",
+      "variant": "evr_territory",
+      "clause": "Art. 39",
+      "text": 0,
+      "page": 77,
+      "quote": "nel caso di tre indicatori pari o positivi l’E.v.r. sarà riconosciuto nella\nmisura dell’85% di quanto definito a livello nazionale",
+      "requirement_ids": [
+        "territorial_supplement_evr_territory"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "edilcassa_operai",
+      "clause": "Arts. 16, 18",
+      "text": 0,
+      "page": 42,
+      "quote": "Il trattamento economico spettante agli operai per le ferie (art. 15) e per la gratifica na-\ntalizia (art. 16) è assolto dall’impresa con la corresponsione di una percentuale comples-\nsiva del 18,5%",
+      "requirement_ids": [
+        "thirteenth_month_edilcassa_operai"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "impiegati",
+      "clause": "Art. 63",
+      "text": 0,
+      "page": 95,
+      "quote": "L’impresa deve corrispondere una tredicesima mensilità da computarsi sugli ele-\nmenti di cui ai nn. dall’1 al 14 dell’art. 45.",
+      "requirement_ids": [
+        "thirteenth_month_impiegati"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "impiegati",
+      "clause": "Art. 56",
+      "text": 0,
+      "page": 90,
+      "quote": "nel caso di pernottamento fuori sede, una indennità giornaliera del quindici per\n   cento sull’ammontare delle spese di soggiorno",
+      "requirement_ids": [
+        "travel_allowance_impiegati"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "operai",
+      "clause": "Art. 21 A",
+      "text": 0,
+      "page": 49,
+      "quote": "ha diritto a percepire una diaria del 10% da",
+      "requirement_ids": [
+        "travel_allowance_operai"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "railway_site_operai",
+      "clause": "Art. 21 B",
+      "text": 0,
+      "page": 52,
+      "quote": "è corrisposta una indennità di cantiere ferroviario del 15% da calcolarsi\nsugli elementi della retribuzione di cui al punto 3 dell’art. 24",
+      "requirement_ids": [
+        "travel_allowance_railway_site_operai"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "delegated_associative_deduction",
+      "clause": "Allegato E2025, parte I",
+      "text": 0,
+      "page": 265,
+      "quote": "Il contributo associativo non potrà essere inferiore",
+      "requirement_ids": [
+        "union_dues_delegated_associative_deduction"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "operai",
+      "clause": "Art. 40",
+      "text": 0,
+      "page": 80,
+      "quote": "senza retribuzione e senza\ndecorrenza dell’anzianità ad alcun effetto.",
+      "requirement_ids": [
+        "unpaid_leave_operai"
+      ]
+    },
+    {
+      "id": "work_stoppage",
+      "variant": "weather_operai",
+      "clause": "Art. 8",
+      "text": 0,
+      "page": 33,
+      "quote": "l’impresa è tenuta\na corrispondere all’operaio la differenza tra il trattamento di integrazione salariale e\nla retribuzione, che avrebbe percepito se avesse lavorato.",
+      "requirement_ids": [
+        "work_stoppage_weather_operai"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "certified_training_promotion",
+      "clause": "Art. 93",
+      "text": 0,
+      "page": 160,
+      "quote": "quadramento di operaio qualificato;",
+      "requirement_ids": [
+        "worker_category_certified_training_promotion"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "impiegati_first_job_level_1",
+      "clause": "Art. 77, livello 1",
+      "text": 0,
+      "page": 120,
+      "quote": "si considera personale di primo impiego:",
+      "requirement_ids": [
+        "worker_category_impiegati_first_job_level_1"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "operai_qualificati_level_2",
+      "clause": "Art. 77, livello 2",
+      "text": 0,
+      "page": 116,
+      "quote": "Per operai qualificati si intendono quegli operai che sono capaci di eseguire lavori",
+      "requirement_ids": [
+        "worker_category_operai_qualificati_level_2"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "operai_specializzati_level_3",
+      "clause": "Art. 77, livello 3",
+      "text": 0,
+      "page": 111,
+      "quote": "Per gli operai specializzati si intendono quegli operai superiori ai qualificati",
+      "requirement_ids": [
+        "worker_category_operai_specializzati_level_3"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "quadri_level_7",
+      "clause": "Art. 77",
+      "text": 0,
+      "page": 105,
+      "quote": "QUADRI\nIn attuazione di quanto disposto",
+      "requirement_ids": [
+        "worker_category_quadri_level_7"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "restoration_impiegati_level_5",
+      "clause": "Art. 77 area restauro",
+      "text": 0,
+      "page": 127,
+      "quote": "Responsabile di interventi di restauro in cantiere edile: Restauratore con",
+      "requirement_ids": [
+        "worker_category_restoration_impiegati_level_5"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "edilcassa_reduced_7_4pct",
+      "clause": "Allegato E",
+      "text": 0,
+      "page": 193,
+      "quote": "dal 4º al 90º giorno di infortunio o malattia professionale: 7,4%",
+      "requirement_ids": [
+        "workplace_injury_edilcassa_reduced_7_4pct"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "impiegati",
+      "clause": "Art. 67",
+      "text": 0,
+      "page": 98,
+      "quote": "l’impresa è tenuta a cor-\nrispondere all’impiegato il 50% del trattamento economico",
+      "requirement_ids": [
+        "workplace_injury_impiegati"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "operai",
+      "clause": "Art. 27",
+      "text": 0,
+      "page": 63,
+      "quote": "a) dal 1° giorno successivo al giorno dell’infortunio o alla data di inizio della ma-\n   lattia professionale e fino al 90° giorno di assenza: 0,2538;",
+      "requirement_ids": [
+        "workplace_injury_operai"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "survivor_child_study_2026_2027",
+      "clause": "Allegato B2025, extraordinary benefits",
+      "text": 0,
+      "page": 239,
+      "quote": "1.000 euro mensili",
+      "requirement_ids": [
+        "workplace_injury_survivor_child_study_2026_2027"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "front_matter",
+      "clause": "pp. 1-10",
+      "text": 0,
+      "page": 2,
+      "quote": "CODICE CONTRATTO CNEL – F018",
+      "reason": "Title, index and signatures; no independent payroll obligation."
+    },
+    {
+      "institute": "scope_and_concertation",
+      "clause": "Premesse, pp. 13-19",
+      "text": 0,
+      "page": 14,
+      "quote": "Il presente C.C.N.L. da far valere in tutto il territorio nazionale, per tutte le imprese",
+      "reason": "Sector scope, representative bodies and consultation, not individual payroll computations."
+    },
+    {
+      "institute": "subcontracting",
+      "clause": "Art. 14, pp. 37-39",
+      "text": 0,
+      "page": 39,
+      "quote": "L’impresa subappaltatrice deve disporre delle macchine e delle attrezzature ne-\ncessarie per l’esecuzione delle lavorazioni oggetto del subappalto.",
+      "reason": "Contractor compliance and joint liability procedure, not a separate payroll institute."
+    },
+    {
+      "institute": "regional_posting_old",
+      "clause": "Art. 21, pp. 51-52",
+      "text": 0,
+      "page": 53,
+      "quote": "Dalla medesima data del 1° ottobre 2025, sono altresì abrogati gli ultimi commi\ndell’art. 21 CCNL",
+      "reason": "Old regional transfer rules expressly repealed from 1 October 2025; not owed in 2026-27."
+    },
+    {
+      "institute": "edilcassa_reporting",
+      "clause": "Art. 21 bis, pp. 54-56",
+      "text": 0,
+      "page": 55,
+      "quote": "Il modello di denuncia unica presso le Edilcasse/Casse Edili",
+      "reason": "Reporting and inter-cassa administrative procedure, not a separate worker payroll amount."
+    },
+    {
+      "institute": "durc_certification",
+      "clause": "Art. 36 bis, pp. 73-74",
+      "text": 0,
+      "page": 74,
+      "quote": "La verifica di regolarità contributiva ai fini del DOL (Durc On Line) è disciplinata",
+      "reason": "Certification of employer regularity, not individual payroll calculation."
+    },
+    {
+      "institute": "workplace_safety",
+      "clause": "Arts. 88-89, pp. 136-140",
+      "text": 0,
+      "page": 137,
+      "quote": "Per la durata del progetto e per il relativo regolamento si rimanda all’allegato",
+      "reason": "Workplace safety and experimental 2025 health monitoring, not a payroll entitlement."
+    },
+    {
+      "institute": "unpaid_rehabilitation",
+      "clause": "Art. 85, pp. 134-135",
+      "text": 0,
+      "page": 134,
+      "quote": "un periodo di aspettativa non retribuita.",
+      "reason": "Explicitly unpaid rehabilitation leave; no additional salary owed."
+    },
+    {
+      "institute": "sickness_old_protocol",
+      "clause": "Allegato D, p. 192",
+      "text": 0,
+      "page": 192,
+      "quote": "ABROGATO",
+      "reason": "Expressly repealed sickness and injury protocol; no 2026-27 entitlement."
+    },
+    {
+      "institute": "travel_old_protocol",
+      "clause": "Allegato I, p. 199",
+      "text": 0,
+      "page": 199,
+      "quote": "ABROGATO",
+      "reason": "Expressly repealed travel protocol; no current travel amount."
+    },
+    {
+      "institute": "inter_bilateral_transfer",
+      "clause": "Allegato L, p. 200",
+      "text": 0,
+      "page": 200,
+      "quote": "Il contributo è versato direttamente dalla Edilcassa",
+      "reason": "Transfers by territorial bodies to national bodies, not an additional employer or worker payroll levy."
+    },
+    {
+      "institute": "old_bilateral_accord",
+      "clause": "Allegato M, p. 201",
+      "text": 0,
+      "page": 201,
+      "quote": "ABROGATO",
+      "reason": "Expressly repealed bilateral agreement."
+    },
+    {
+      "institute": "migrant_integration_protocol",
+      "clause": "Allegato P, p. 207",
+      "text": 0,
+      "page": 207,
+      "quote": "In attesa della sottoscrizione formale",
+      "reason": "Integration and access protocol does not state individual payroll amounts; referenced renewal not reproduced."
+    },
+    {
+      "institute": "health_fund_old_2019_35pct",
+      "clause": "Allegato R, pp. 210-212",
+      "text": 0,
+      "page": 211,
+      "quote": "a partire dal 1 Dicembre 2019",
+      "reason": "Historical transitional contribution for pre-functional SANEDIL, not an independently owed 2026-27 amount."
+    },
+    {
+      "institute": "old_labor_policies",
+      "clause": "Allegato S, p. 213",
+      "text": 0,
+      "page": 213,
+      "quote": "ABROGATO",
+      "reason": "Expressly repealed policy protocol."
+    },
+    {
+      "institute": "proposed_decontribution",
+      "clause": "Allegato T, pp. 214-216",
+      "text": 0,
+      "page": 215,
+      "quote": "La disposizione legislativa infatti dovrà prevedere che:",
+      "reason": "Proposal for future legislation, not a payroll entitlement under this CCNL."
+    },
+    {
+      "institute": "construction_congruity",
+      "clause": "Allegato U, pp. 217-218",
+      "text": 0,
+      "page": 217,
+      "quote": "Percentuali di incidenza minima della",
+      "reason": "Project-level labor cost certification, not employee payroll calculation."
+    },
+    {
+      "institute": "labor_exchange",
+      "clause": "Allegato V, pp. 219-220",
+      "text": 0,
+      "page": 219,
+      "quote": "La borsa lavoro, unitamente alle misure adottate",
+      "reason": "Employment matching and training administration, not salary."
+    },
+    {
+      "institute": "employer_hiring_incentive",
+      "clause": "Allegato A2025, pp. 222-229",
+      "text": 0,
+      "page": 222,
+      "quote": "600 euro riconosciuto sotto forma di compensazione",
+      "reason": "Edilcassa credit to employer, not employee wages; fund levy separately inventoried."
+    },
+    {
+      "institute": "incentive_application",
+      "clause": "Allegato A2025, pp. 223-229",
+      "text": 0,
+      "page": 225,
+      "quote": "Criteri per determinare la graduatoria delle domande",
+      "reason": "Administrative ranking and application for employer-only credit, not worker pay."
+    },
+    {
+      "institute": "anier_merger",
+      "clause": "Allegato K, pp. 241-242",
+      "text": 0,
+      "page": 241,
+      "quote": "cessa di produrre i propri effetti",
+      "reason": "Former ANIEM-ANIER contract ceased; sibling bundles out of this ccnl_id and not a separate payroll perimeter."
+    },
+    {
+      "institute": "qualification_employer_rewards",
+      "clause": "Allegato C2025, p. 250",
+      "text": 0,
+      "page": 250,
+      "quote": "prestazioni a\n   favore dei datori di lavoro",
+      "reason": "Employer training grants and discounts, not employee salary; underlying fund levy inventoried."
+    },
+    {
+      "institute": "qualification_fund_employer_bonus",
+      "clause": "Allegato C2025, pp. 250-257",
+      "text": 0,
+      "page": 251,
+      "quote": "L’importo dell’incentivo, riconosciuto, una volta l’anno",
+      "reason": "Credit and training vouchers to employer, not employee wages."
+    },
+    {
+      "institute": "qualification_fund_rankings",
+      "clause": "Allegato C2025, pp. 252-257",
+      "text": 0,
+      "page": 255,
+      "quote": "Criteri per determinare la graduatoria delle domande e punteggi",
+      "reason": "Ranking procedure for employer subsidy; no employee payroll amount."
+    },
+    {
+      "institute": "safety_surveillance_trial",
+      "clause": "Allegato D2025, pp. 261-263",
+      "text": 0,
+      "page": 261,
+      "quote": "a decorrere dal 1° Gennaio 2025 e fino al 31 dicembre 2025",
+      "reason": "Time-limited 2025 project for occupational health checks; not 2026 payroll."
+    },
+    {
+      "institute": "representation_elections",
+      "clause": "Allegato E2025, pp. 264-270",
+      "text": 0,
+      "page": 264,
+      "quote": "ACCORDO INTERCONFEDERALE SULLA RAPPRESENTANZA",
+      "reason": "Electoral and certification procedures; separate delegated payroll deduction inventoried."
+    },
+    {
+      "institute": "union_elections_and_bargaining",
+      "clause": "Allegato E2025, pp. 271-280",
+      "text": 0,
+      "page": 271,
+      "quote": "Presentazione delle liste",
+      "reason": "RSU elections, certification and bargaining procedures, not individually computed payroll; union dues and paid leave separately inventoried."
+    },
+    {
+      "institute": "smart_work_protocol_preamble",
+      "clause": "Allegato F2025, pp. 282-284",
+      "text": 0,
+      "page": 282,
+      "quote": "PROTOCOLLO NAZIONALE SUL LAVORO IN MODALITÀ AGILE",
+      "reason": "Sector-general voluntary organisational guidelines; separate wage parity and overtime restriction inventoried."
+    },
+    {
+      "institute": "smart_work_technology_and_privacy",
+      "clause": "Allegato F2025, pp. 286-290",
+      "text": 0,
+      "page": 289,
+      "quote": "protezione dei dati personali dei lavoratori",
+      "reason": "Workplace technology, safety and data privacy not computable salary; own-device compensation only if individually agreed with no contractual amount."
+    },
+    {
+      "institute": "remote_employer_tax_incentive",
+      "clause": "Allegato F2025, p. 291",
+      "text": 0,
+      "page": 291,
+      "quote": "incentivo pubblico destinato alle aziende",
+      "reason": "Only policy request for government incentive, no employee wages."
+    },
+    {
+      "institute": "interconfederal_bargaining_framework",
+      "clause": "Allegato G2025, pp. 292-300",
+      "text": 0,
+      "page": 292,
+      "quote": "ACCORDO INTERCONFEDERALE",
+      "reason": "National and second-level bargaining framework; no computable individual pay percentage or rate in this annex."
+    },
+    {
+      "institute": "bilateral_governance",
+      "clause": "Allegato G2025, p. 301",
+      "text": 0,
+      "page": 301,
+      "quote": "separazione tra indirizzo politico",
+      "reason": "Governance of bilateral entities, no individual payroll rate."
+    },
+    {
+      "institute": "anti_harassment_guidelines",
+      "clause": "Allegato H2025, pp. 302-303",
+      "text": 0,
+      "page": 302,
+      "quote": "LINEE GUIDA PER CONTRASTO DELLE MOLESTIE SESSUALI E DEL MOBBING",
+      "reason": "Normative prevention guidance, no individual payroll entitlement."
+    },
+    {
+      "institute": "pension_fund_contribution_prepensionamento_income_options",
+      "clause": "Allegato B2025, art. 2",
+      "text": 0,
+      "page": 231,
+      "quote": "12 mesi di integrazione al reddito + 12 mesi di contribuzione volontaria",
+      "reason": "Earlier 12+12/24/18 month options superseded in 2026-27 by annex B2025 amended 24+24/48/36 month options."
+    },
+    {
+      "institute": "health_fund_prelaunch_0_35pct",
+      "clause": "Allegato R",
+      "text": 0,
+      "page": 210,
+      "quote": "l’aliquota\ndel contributo è fissata nella misura dello 0,35%",
+      "reason": "Historic prelaunch 0.35% ended on SANEDIL full activation; operative 0.60% is inventoried."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "All 306 pages of the signed texts are read; the CCNL of 3 December 1969 (tunnel allowances), the earlier mountain and malaria agreements and the 2014 CCNL with the 2015 bilateral protocol, which still govern clauses, are not yet read."
+}

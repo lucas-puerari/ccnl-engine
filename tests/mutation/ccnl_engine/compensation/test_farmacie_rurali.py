@@ -20,6 +20,7 @@ _RURAL = load_ccnl("farmacie-rurali-sussidiate-h121")
 _URBAN = load_ccnl("farmacie-private-h121")
 
 
+@pytest.mark.census("farmacie-rurali-sussidiate-h121")
 @pytest.mark.parametrize(
     ("level", "rural", "urban"),
     [
