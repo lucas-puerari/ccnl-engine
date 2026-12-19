@@ -241,6 +241,176 @@
         }
       }
     ],
+    "health_funds": [
+      {
+        "code": "fondo_est",
+        "description": "Fondo EST, assistenza sanitaria integrativa, Art. 161",
+        "levels": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6S",
+          "6",
+          "7"
+        ],
+        "permanent_only": true,
+        "apprentices_permanent": true,
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-07-01",
+                "valid_until": "2027-01-01",
+                "value": "10.00"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": null,
+                "value": "13.00"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-07-01",
+                "valid_until": "2019-11-01",
+                "value": "1.00"
+              },
+              {
+                "valid_from": "2019-11-01",
+                "valid_until": null,
+                "value": "2.00"
+              }
+            ]
+          }
+        },
+        "employee_deductible": true,
+        "solidarity_rate": "0.1",
+        "alternative": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "valid_until": null,
+                "value": "16.00"
+              }
+            ]
+          }
+        },
+        "alternative_extra_months": true,
+        "alternative_tfr": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fiavet-rinnovo-2024-07-26",
+              "title": "Ipotesi di accordo di rinnovo CCNL imprese di viaggi e turismo, 26 luglio 2024 (firmata, deposito CNEL)",
+              "kind": "associazione",
+              "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2F6eb60a17-3cc4-4200-8c8f-570a782c3c87%2F20396.pdf",
+              "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
+            },
+            "page": "31-32",
+            "section": "Articolo 161 - Assistenza sanitaria integrativa",
+            "quote": "Dal 1 novembre 2019 per il finanziamento del fondo è dovuto un contributo pari a 12,00 euro mensili, per dodici mensilità, di cui 10 euro mensili a carico del datore di lavoro e di 2 euro mensili a carico del lavoratore. A decorrere da gennaio 2027, il contributo obbligatorio a favore del Fondo e incrementato di 3 euro mensili a carico del datore di lavoro."
+          },
+          "transformation": "Permanent workers other than the quadri (cc. 2-3): employer 10 EUR a month, 13 from January 2027 (renewal of 26 July 2024, pp. 31-32); worker 1 EUR from July 2019 and 2 from November 2019 (2019 text, art. 161 c. 4, p. 62). The worker share leaves the IRPEF base and the employer share owes the 10% INPS solidarity contribution, as for any health fund. A firm that does not pay owes an element of 16 EUR on 14 months, in the retribuzione of art. 143 and so in the TFR base (c. 12, p. 63). The enrolment fees of 15 and 8 EUR (cc. 2-3) are not modelled.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "effective_from": "2019-07-24",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-fiavet-health-funds"
+          }
+        }
+      },
+      {
+        "code": "quas",
+        "description": "Cassa Qu.A.S., assistenza sanitaria quadri, Art. 139",
+        "levels": [
+          "QA",
+          "QB"
+        ],
+        "employer": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "valid_until": "2025-01-01",
+                "value": "340.00"
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "360.00"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "380.00"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "valid_until": null,
+                "value": "50.00"
+              }
+            ]
+          }
+        },
+        "employee_deductible": true,
+        "solidarity_rate": "0.1",
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "valid_until": null,
+                "value": "340.00"
+              }
+            ]
+          }
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fiavet-rinnovo-2024-07-26",
+              "title": "Ipotesi di accordo di rinnovo CCNL imprese di viaggi e turismo, 26 luglio 2024 (firmata, deposito CNEL)",
+              "kind": "associazione",
+              "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2F6eb60a17-3cc4-4200-8c8f-570a782c3c87%2F20396.pdf",
+              "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
+            },
+            "page": "28",
+            "section": "Articolo 139 - Assistenza sanitaria integrativa",
+            "quote": "La relativa quota contributiva annua è fissata in euro 340,00 a carico dell'azienda e in euro 50,00 a carico del Quadro. (3) A decorrere dal 1° gennaio 2025, il contributo obbligatorio annuo a favore della cassa è incrementato di euro 20,00 € a carico del datore di lavoro a favore della categoria dei Quadri. (4) A decorrere dal 1° gennaio 2026, il contributo obbligatorio annuo a favore della cassa è incrementato di euro 20,00 € a carico del datore di lavoro a favore della categoria dei Quadri. (5) La quota costitutiva una tantum è fissata in euro 340,00 a carico dell'azienda."
+          },
+          "transformation": "Quadri A and B: employer 340 EUR a year, 360 from 2025, 380 from 2026; quadro 50 EUR a year; enrolment fee 340 EUR from the employer. The 340 / 50 of the 2019 text (art. 139, p. 55) run from its signature. The worker share leaves the IRPEF base and the employer share owes the 10% INPS solidarity contribution. The text sets no element for a firm that does not pay.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "effective_from": "2019-07-24",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-fiavet-health-funds"
+          }
+        }
+      }
+    ],
     "accrual_rule": {
       "comparison": "cumulated_fractions",
       "provenance": {
@@ -2500,7 +2670,7 @@
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
     "verification_status": "unverified",
-    "source_hash": "cd6fa718e9db206acc8b503f9144e26ef26527a540123f576e30fb8f5ecde610",
+    "source_hash": "c5afffdb99ef45c1356953a31751ea4daec291034528c5513bdb704b4cc45ba0",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3441,6 +3611,31 @@
         ],
         "findings": [
           "The bundle topped up to 100% from day 4. Art. 165 c. 1 b): 'il cento per cento della normale retribuzione per i primi tre giorni (periodi di carenza); il settantacinque per cento della normale retribuzione per i giorni dal quarto al ventesimo; il cento per cento della normale retribuzione per i giorni dal ventunesimo in poi.' Days 4-20 now reach 75%, day 21 on 100%."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-fiavet-health-funds",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The health funds of arts. 139 and 161: the 2019 text and the renewal of 26 July 2024.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+          },
+          {
+            "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2F6eb60a17-3cc4-4200-8c8f-570a782c3c87%2F20396.pdf",
+            "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
+          }
+        ],
+        "findings": [
+          "The bundle had no health fund. Art. 161 enrols the permanent non-quadri in Fondo EST: 10 EUR a month from the employer (13 from January 2027) and 2 from the worker, or an element of 16 EUR on 14 months when the firm does not pay. Art. 139 enrols the quadri in Qu.A.S.: 340 EUR a year from the employer (360 from 2025, 380 from 2026) and 50 from the quadro, plus an enrolment fee of 340."
         ]
       }
     ]
