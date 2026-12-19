@@ -919,11 +919,13 @@
         "section": "Allegato 6"
       },
       "discriminant": "azienda_2026_215_4",
-      "rule": "ccnl/metalmeccanica-cooperative:health_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#parameters.health_funds[dircoop]",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement health_fund/azienda_2026_215_4 from Allegato 6 with applicable inputs and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_metalcoop_dircoop_text.py::test_dircoop_posts_a_twelfth_of_the_year[2026-215-40]"
+      ],
+      "remediation": "Recheck Allegato 6 at the next renewal."
     },
     {
       "id": "health_fund_azienda_2027_243",
@@ -934,11 +936,13 @@
         "section": "Allegato 6"
       },
       "discriminant": "azienda_2027_243",
-      "rule": "ccnl/metalmeccanica-cooperative:health_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#parameters.health_funds[dircoop]",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement health_fund/azienda_2027_243 from Allegato 6 with applicable inputs and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_metalcoop_dircoop_text.py::test_dircoop_posts_a_twelfth_of_the_year[2027-243]"
+      ],
+      "remediation": "Recheck Allegato 6 at the next renewal."
     },
     {
       "id": "health_fund_somministrati_termine_5",

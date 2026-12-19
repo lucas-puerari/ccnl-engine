@@ -71,6 +71,7 @@ fatte salve diverse intese fra le Parti contraenti. |
 | 2026-11-28 | claude-opus-5-5 (ai) | The INPS sector of a metalworking cooperative di produzione e lavoro: L. 88/1989 art. 49 and D.Lgs. 148/2015 art. 10, by sha256. | confirmed | The industria rates apply to a manufacturing cooperative: the limitation is resolved. |
 | 2026-12-11 | claude-opus-5-5 (ai) | Notice article and adjacent PDF pages compared against the agreement level codes and dated sources. | confirmed | The cited 2025 coordinated text is relied on for the 2025 renewal. |
 | 2026-12-19 | claude-opus-5-5 (ai) | The Previdenza Cooperativa contributions of Sez. Quarta Tit. IV art. 15. | corrected | The bundle had no pension fund. Art. 15 sets Previdenza Cooperativa at 2% of the minimum from the employer (2.2% for a member under 35 enrolled from June 2021, 2.3% for all from June 2025) and at least 1.2% from the worker. |
+| 2026-12-19 | claude-opus-5-5 (ai) | The Dircoop Open health fund of art. 16 and Allegati 6 and 6-bis. | corrected | The bundle had no health fund. Art. 16 and Allegato 6 set Dircoop Open at 156 EUR a year from October 2017, 180 from 2025, 215.4 from 2026, 243 from 2027 and 270.6 from 2028, all from the employer. |
 
 ## Salary table
 
