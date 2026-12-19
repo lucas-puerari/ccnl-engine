@@ -1,5 +1,1588 @@
 {
   "schema_version": 1,
   "ccnl_id": "trasporto-aereo-assaeroporti",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_hire_termination_accrual",
+      "institute": "annual_leave",
+      "variant": "hire_termination_accrual",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G18 c. 4"
+      },
+      "discriminant": "hire_termination_accrual",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:annual_leave | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The leave accrual engine reads leave_rules, but this bundle has no 15-day month_credit (parameters.accrual_rule applies to extra months, not ferie). Add the G18 15-day rule and a source-specific hire/termination test."
+    },
+    {
+      "id": "annual_leave_seniority_tiers",
+      "institute": "annual_leave",
+      "variant": "seniority_tiers",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G18 c. 1"
+      },
+      "discriminant": "seniority_tiers",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:annual_leave | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.leave_rules.entitlement_tiers",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Current bundle pays 26 days at all seniorities, contradicting G18 20/21/22/23 on five-day weeks. Correct the tiers and add a source-specific test for each threshold."
+    },
+    {
+      "id": "annual_leave_six_day_coefficient",
+      "institute": "annual_leave",
+      "variant": "six_day_coefficient",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G18 c. 2"
+      },
+      "discriminant": "six_day_coefficient",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:annual_leave | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Current bundle pays 26 irrespective of schedule; G18 requires 1.2 × 20/21/22/23 on six-day weeks. Add schedule-specific conversion and a source-specific test."
+    },
+    {
+      "id": "apprenticeship_entry_level",
+      "institute": "apprenticeship",
+      "variant": "entry_level",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "Art. G14 c. 2"
+      },
+      "discriminant": "entry_level",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use entry grade for apprentice under G6."
+    },
+    {
+      "id": "apprenticeship_professionalizzante_18m",
+      "institute": "apprenticeship",
+      "variant": "professionalizzante_18m",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G14 c. 16"
+      },
+      "discriminant": "professionalizzante_18m",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:apprenticeship | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#apprenticeship[professionalizzante_18m]",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#apprenticeship[professionalizzante_18m]; add collected source-specific scenario to establish implementation."
+    },
+    {
+      "id": "apprenticeship_professionalizzante_24m",
+      "institute": "apprenticeship",
+      "variant": "professionalizzante_24m",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G14 c. 16"
+      },
+      "discriminant": "professionalizzante_24m",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:apprenticeship | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#apprenticeship[professionalizzante_24m]",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#apprenticeship[professionalizzante_24m]; add collected source-specific scenario to establish implementation."
+    },
+    {
+      "id": "apprenticeship_professionalizzante_36m",
+      "institute": "apprenticeship",
+      "variant": "professionalizzante_36m",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G14 c. 16"
+      },
+      "discriminant": "professionalizzante_36m",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:apprenticeship | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#apprenticeship[professionalizzante_36m]",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#apprenticeship[professionalizzante_36m]; add collected source-specific scenario to establish implementation."
+    },
+    {
+      "id": "base_salary_contingency",
+      "institute": "base_salary",
+      "variant": "contingency",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G21 c. 2"
+      },
+      "discriminant": "contingency",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].fixed_allowances[CONTINGENZA]",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].fixed_allowances[CONTINGENZA]; add collected source-specific scenario to establish implementation."
+    },
+    {
+      "id": "base_salary_convergence_cohort",
+      "institute": "base_salary",
+      "variant": "convergence_cohort",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "Annex 3 p. 68"
+      },
+      "discriminant": "convergence_cohort",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement year-of-entry 80/85/90/95% transitional minimum and overtime premium, floor to prior remuneration, for employers newly adopting contract."
+    },
+    {
+      "id": "base_salary_daily_hourly_divisors",
+      "institute": "base_salary",
+      "variant": "daily_hourly_divisors",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G28 cc. 1-2"
+      },
+      "discriminant": "daily_hourly_divisors",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.hourly_divisor",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.hourly_divisor; work_rules.absence_rules.daily_divisor_method; add collected source-specific scenario to establish implementation."
+    },
+    {
+      "id": "base_salary_dated_levels",
+      "institute": "base_salary",
+      "variant": "dated_levels",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G20 c. 5"
+      },
+      "discriminant": "dated_levels",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels[].base_salary.periods matches G20 schedule (e.g. level 4 €1307.47/1367.47/1417.47); add a collected test asserting exact 2026 and 2027 salaries."
+    },
+    {
+      "id": "base_salary_edr",
+      "institute": "base_salary",
+      "variant": "edr",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G22 cc. 1-2"
+      },
+      "discriminant": "edr",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].fixed_allowances[EDR]",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].fixed_allowances[EDR]; add collected source-specific scenario to establish implementation."
+    },
+    {
+      "id": "base_salary_edrn",
+      "institute": "base_salary",
+      "variant": "edrn",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G22 cc. 3-4"
+      },
+      "discriminant": "edrn",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay €8 EDRN for employees outside EDR, prorated part-time."
+    },
+    {
+      "id": "base_salary_grade",
+      "institute": "base_salary",
+      "variant": "grade",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "Art. G6 c. 1"
+      },
+      "discriminant": "grade",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels[].base_salary has G20 grade amounts but does not disallow assignment to level 9 after March 2026; add classification check and tests; add a source-specific collected test for this clause."
+    },
+    {
+      "id": "base_salary_higher_duties",
+      "institute": "base_salary",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "Art. G6 c. 10"
+      },
+      "discriminant": "higher_duties",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Old G6 six-month rule only until 28 February 2026; from 1 March 2026 three-month new G6 c.7 applies; bundle has no automatic higher-duty promotion/pay rule."
+    },
+    {
+      "id": "base_salary_higher_duties_three_months",
+      "institute": "base_salary",
+      "variant": "higher_duties_three_months",
+      "source": {
+        "document_id": "assaeroporti-ccnl-2025-2027-accessibile",
+        "section": "G6 c. 7"
+      },
+      "discriminant": "higher_duties_three_months",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay wage difference for higher duties and grant new grade after three months (not six)."
+    },
+    {
+      "id": "base_salary_ladder_eight_seven_nine",
+      "institute": "base_salary",
+      "variant": "ladder_eight_seven_nine",
+      "source": {
+        "document_id": "assaeroporti-ccnl-2025-2027-accessibile",
+        "section": "G6 c. 5"
+      },
+      "discriminant": "ladder_eight_seven_nine",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add professional-profile and service-length facts; implement signed March 2026 G6 ladder 8→7, 9 months and test retroactive grade wages."
+    },
+    {
+      "id": "base_salary_ladder_eight_seven_six",
+      "institute": "base_salary",
+      "variant": "ladder_eight_seven_six",
+      "source": {
+        "document_id": "assaeroporti-ccnl-2025-2027-accessibile",
+        "section": "G6 c. 5"
+      },
+      "discriminant": "ladder_eight_seven_six",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add professional-profile and service-length facts; implement signed March 2026 G6 ladder 8→7, 9 months; 7→6, 15 more and test retroactive grade wages."
+    },
+    {
+      "id": "base_salary_ladder_eight_seven_sixmonths",
+      "institute": "base_salary",
+      "variant": "ladder_eight_seven_sixmonths",
+      "source": {
+        "document_id": "assaeroporti-ccnl-2025-2027-accessibile",
+        "section": "G6 c. 5"
+      },
+      "discriminant": "ladder_eight_seven_sixmonths",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add professional-profile and service-length facts; implement signed March 2026 G6 ladder 8→7, 6 months and test retroactive grade wages."
+    },
+    {
+      "id": "base_salary_ladder_five_four_three",
+      "institute": "base_salary",
+      "variant": "ladder_five_four_three",
+      "source": {
+        "document_id": "assaeroporti-ccnl-2025-2027-accessibile",
+        "section": "G6 c. 5"
+      },
+      "discriminant": "ladder_five_four_three",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add professional-profile and service-length facts; implement signed March 2026 G6 ladder 5→4, 9 months; 4→3, 12 more and test retroactive grade wages."
+    },
+    {
+      "id": "base_salary_ladder_seven_six_five_exam",
+      "institute": "base_salary",
+      "variant": "ladder_seven_six_five_exam",
+      "source": {
+        "document_id": "assaeroporti-ccnl-2025-2027-accessibile",
+        "section": "G6 c. 5"
+      },
+      "discriminant": "ladder_seven_six_five_exam",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add professional-profile and service-length facts; implement signed March 2026 G6 ladder 7→6, 13 months; 6→5, exam after 9 more and test retroactive grade wages."
+    },
+    {
+      "id": "base_salary_ladder_seven_six_twelve",
+      "institute": "base_salary",
+      "variant": "ladder_seven_six_twelve",
+      "source": {
+        "document_id": "assaeroporti-ccnl-2025-2027-accessibile",
+        "section": "G6 c. 5"
+      },
+      "discriminant": "ladder_seven_six_twelve",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add professional-profile and service-length facts; implement signed March 2026 G6 ladder 7→6, 12 months and test retroactive grade wages."
+    },
+    {
+      "id": "base_salary_ladder_seven_six_twentyfour",
+      "institute": "base_salary",
+      "variant": "ladder_seven_six_twentyfour",
+      "source": {
+        "document_id": "assaeroporti-ccnl-2025-2027-accessibile",
+        "section": "G6 c. 5"
+      },
+      "discriminant": "ladder_seven_six_twentyfour",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add professional-profile and service-length facts; implement signed March 2026 G6 ladder 7→6, 24 months and test retroactive grade wages."
+    },
+    {
+      "id": "base_salary_ladder_six_five_four",
+      "institute": "base_salary",
+      "variant": "ladder_six_five_four",
+      "source": {
+        "document_id": "assaeroporti-ccnl-2025-2027-accessibile",
+        "section": "G6 c. 5"
+      },
+      "discriminant": "ladder_six_five_four",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add professional-profile and service-length facts; implement signed March 2026 G6 ladder 6→5, 9 months; 5→4, 12 more and test retroactive grade wages."
+    },
+    {
+      "id": "base_salary_ladder_six_five_nine",
+      "institute": "base_salary",
+      "variant": "ladder_six_five_nine",
+      "source": {
+        "document_id": "assaeroporti-ccnl-2025-2027-accessibile",
+        "section": "G6 c. 5"
+      },
+      "discriminant": "ladder_six_five_nine",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add professional-profile and service-length facts; implement signed March 2026 G6 ladder 6→5, 9 months and test retroactive grade wages."
+    },
+    {
+      "id": "base_salary_ladder_six_five_twentyfour",
+      "institute": "base_salary",
+      "variant": "ladder_six_five_twentyfour",
+      "source": {
+        "document_id": "assaeroporti-ccnl-2025-2027-accessibile",
+        "section": "G6 c. 5"
+      },
+      "discriminant": "ladder_six_five_twentyfour",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add professional-profile and service-length facts; implement signed March 2026 G6 ladder 6→5, 24 months and test retroactive grade wages."
+    },
+    {
+      "id": "base_salary_ladder_three_to_two_b",
+      "institute": "base_salary",
+      "variant": "ladder_three_to_two_b",
+      "source": {
+        "document_id": "assaeroporti-ccnl-2025-2027-accessibile",
+        "section": "G6 c. 5"
+      },
+      "discriminant": "ladder_three_to_two_b",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add professional-profile and service-length facts; implement signed March 2026 G6 ladder 3→2B, 6 months and test retroactive grade wages."
+    },
+    {
+      "id": "base_salary_level_1",
+      "institute": "base_salary",
+      "variant": "level_1",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G20 c. 5"
+      },
+      "discriminant": "level_1",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[1].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Values 1820.06/1903.58/1973.18 from July 2025/2026/2027 match src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[1].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
+    },
+    {
+      "id": "base_salary_level_1s",
+      "institute": "base_salary",
+      "variant": "level_1s",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G20 c. 5"
+      },
+      "discriminant": "level_1s",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[1S].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Values 2005.78/2097.82/2174.53 from July 2025/2026/2027 match src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[1S].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
+    },
+    {
+      "id": "base_salary_level_2a",
+      "institute": "base_salary",
+      "variant": "level_2a",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G20 c. 5"
+      },
+      "discriminant": "level_2a",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[2A].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Values 1664.05/1740.42/1804.05 from July 2025/2026/2027 match src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[2A].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
+    },
+    {
+      "id": "base_salary_level_2b",
+      "institute": "base_salary",
+      "variant": "level_2b",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G20 c. 5"
+      },
+      "discriminant": "level_2b",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[2B].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Values 1560.05/1631.64/1691.30 from July 2025/2026/2027 match src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[2B].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
+    },
+    {
+      "id": "base_salary_level_3",
+      "institute": "base_salary",
+      "variant": "level_3",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G20 c. 5"
+      },
+      "discriminant": "level_3",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[3].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Values 1448.62/1515.09/1570.49 from July 2025/2026/2027 match src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[3].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
+    },
+    {
+      "id": "base_salary_level_4",
+      "institute": "base_salary",
+      "variant": "level_4",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G20 c. 5"
+      },
+      "discriminant": "level_4",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[4].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Values 1307.47/1367.47/1417.47 from July 2025/2026/2027 match src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[4].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
+    },
+    {
+      "id": "base_salary_level_5",
+      "institute": "base_salary",
+      "variant": "level_5",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G20 c. 5"
+      },
+      "discriminant": "level_5",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[5].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Values 1233.18/1289.77/1336.93 from July 2025/2026/2027 match src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[5].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
+    },
+    {
+      "id": "base_salary_level_6",
+      "institute": "base_salary",
+      "variant": "level_6",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G20 c. 5"
+      },
+      "discriminant": "level_6",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[6].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Values 1158.89/1212.08/1256.39 from July 2025/2026/2027 match src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[6].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
+    },
+    {
+      "id": "base_salary_level_7",
+      "institute": "base_salary",
+      "variant": "level_7",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G20 c. 5"
+      },
+      "discriminant": "level_7",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[7].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Values 1040.03/1087.76/1127.53 from July 2025/2026/2027 match src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[7].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
+    },
+    {
+      "id": "base_salary_level_8",
+      "institute": "base_salary",
+      "variant": "level_8",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G20 c. 5"
+      },
+      "discriminant": "level_8",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[8].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Values 936.03/978.98/1014.78 from July 2025/2026/2027 match src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[8].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
+    },
+    {
+      "id": "base_salary_level_9",
+      "institute": "base_salary",
+      "variant": "level_9",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G20 c. 5"
+      },
+      "discriminant": "level_9",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[9].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Values 742.88/776.97/805.38 from July 2025/2026/2027 match src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[9].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
+    },
+    {
+      "id": "base_salary_operations_agent_level_3",
+      "institute": "base_salary",
+      "variant": "operations_agent_level_3",
+      "source": {
+        "document_id": "assaeroporti-ccnl-2025-2027-accessibile",
+        "section": "G6 c. 4"
+      },
+      "discriminant": "operations_agent_level_3",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Recognize level 3 after 18 months at level 4, professional suitability, education and languages."
+    },
+    {
+      "id": "base_salary_part_time_pro_rata",
+      "institute": "base_salary",
+      "variant": "part_time_pro_rata",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "Art. G11 c. 3"
+      },
+      "discriminant": "part_time_pro_rata",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#engine employment part-time factor; add collected source-specific scenario to establish implementation."
+    },
+    {
+      "id": "base_salary_part_time_progression",
+      "institute": "base_salary",
+      "variant": "part_time_progression",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "Art. G6 c. 5 nota a verbale"
+      },
+      "discriminant": "part_time_progression",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply part-time pro rata to grade progression periods."
+    },
+    {
+      "id": "base_salary_prior_fixed_term_service",
+      "institute": "base_salary",
+      "variant": "prior_fixed_term_service",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "Art. G12 c. 2"
+      },
+      "discriminant": "prior_fixed_term_service",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Count 50% previous fixed-term service in grade progression."
+    },
+    {
+      "id": "base_salary_probation_dismissal",
+      "institute": "base_salary",
+      "variant": "probation_dismissal",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "Art. G5 c. 7"
+      },
+      "discriminant": "probation_dismissal",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement half/end-month compensation on employer probation termination."
+    },
+    {
+      "id": "base_salary_progression_by_profile",
+      "institute": "base_salary",
+      "variant": "progression_by_profile",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "Art. G6 c. 5"
+      },
+      "discriminant": "progression_by_profile",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement profile-specific time-in-role level changes."
+    },
+    {
+      "id": "base_salary_progression_from_march_2026",
+      "institute": "base_salary",
+      "variant": "progression_from_march_2026",
+      "source": {
+        "document_id": "assaeroporti-ccnl-2025-2027-accessibile",
+        "section": "Verbale 23 marzo 2026 punti 1,2,5"
+      },
+      "discriminant": "progression_from_march_2026",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use revised G6 time-in-profile grade transitions from 1 March 2026 including prior service."
+    },
+    {
+      "id": "base_salary_retroactive_grade_effect",
+      "institute": "base_salary",
+      "variant": "retroactive_grade_effect",
+      "source": {
+        "document_id": "assaeroporti-ccnl-2025-2027-accessibile",
+        "section": "Verbale 23 marzo 2026 punto 6"
+      },
+      "discriminant": "retroactive_grade_effect",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Backpay from grade maturity but never before 1 March 2026."
+    },
+    {
+      "id": "base_salary_revised_2026_profile_ladders",
+      "institute": "base_salary",
+      "variant": "revised_2026_profile_ladders",
+      "source": {
+        "document_id": "assaeroporti-ccnl-2025-2027-accessibile",
+        "section": "G6 c. 5"
+      },
+      "discriminant": "revised_2026_profile_ladders",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply eleven revised progressions from March 2026, 3→2B in six months, 5→4→3 in nine plus twelve, 6→5→4 in nine plus twelve, plus remaining ladders."
+    },
+    {
+      "id": "base_salary_revised_part_time_progression",
+      "institute": "base_salary",
+      "variant": "revised_part_time_progression",
+      "source": {
+        "document_id": "assaeroporti-ccnl-2025-2027-accessibile",
+        "section": "G6 c. 5 nota a verbale"
+      },
+      "discriminant": "revised_part_time_progression",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Prorate revised grade progression periods to reduced working time."
+    },
+    {
+      "id": "board_lodging_business_trip",
+      "institute": "board_lodging",
+      "variant": "business_trip",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G31 cc. 1-3"
+      },
+      "discriminant": "business_trip",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Company-set meals and hotel reimbursements, transport and incidentals."
+    },
+    {
+      "id": "board_lodging_part_time_meals",
+      "institute": "board_lodging",
+      "variant": "part_time_meals",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "Art. G11 c. 4"
+      },
+      "discriminant": "part_time_meals",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply six-hour threshold to company meal service/vouchers."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "Art. G1 cc. 8-18"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement company-agreement performance parameters and employee presence."
+    },
+    {
+      "id": "cash_handling_responsible_cashier",
+      "institute": "cash_handling",
+      "variant": "responsible_cashier",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G27 cc. 1-2"
+      },
+      "discriminant": "responsible_cashier",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:cash_handling",
+      "calculation": "cash_handling",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_cashier_allowance.py::test_assaeroporti_money_handling_and_dpi_by_role"
+      ],
+      "remediation": "Verified against src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].fixed_allowances[IND_MANEGGIO_DENARO]; value and collected source-specific test match the clause."
+    },
+    {
+      "id": "daily_allowance_nonshift",
+      "institute": "daily_allowance",
+      "variant": "nonshift",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G24 c. 2"
+      },
+      "discriminant": "nonshift",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:daily_allowance",
+      "calculation": "daily_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/presence/test_daily_allowances.py::test_nonscheduled_and_airport_near[20]"
+      ],
+      "remediation": "Verified against src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.daily_presence_allowances[G24_NONSHIFT_DAILY]; value and collected source-specific test match the clause."
+    },
+    {
+      "id": "daily_allowance_shift",
+      "institute": "daily_allowance",
+      "variant": "shift",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G24 c. 1"
+      },
+      "discriminant": "shift",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:daily_allowance",
+      "calculation": "daily_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/presence/test_daily_allowances.py::test_rotating_shift_and_far_airport"
+      ],
+      "remediation": "Verified against src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.daily_presence_allowances[G24_SHIFT_DAILY]; value and collected source-specific test match the clause."
+    },
+    {
+      "id": "disciplinary_deduction_fine_up_to_four_hours",
+      "institute": "disciplinary_deduction",
+      "variant": "fine_up_to_four_hours",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G40 c. 2"
+      },
+      "discriminant": "fine_up_to_four_hours",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply employer-recorded fine capped at four hours."
+    },
+    {
+      "id": "disciplinary_deduction_suspension_up_to_ten_days",
+      "institute": "disciplinary_deduction",
+      "variant": "suspension_up_to_ten_days",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G40 c. 2"
+      },
+      "discriminant": "suspension_up_to_ten_days",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Deduct wages for recorded suspension up to ten days."
+    },
+    {
+      "id": "dpi_allowance_no_company_laundry",
+      "institute": "dpi_allowance",
+      "variant": "no_company_laundry",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G37 ter c. 1"
+      },
+      "discriminant": "no_company_laundry",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:dpi_allowance",
+      "calculation": "dpi_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_cashier_allowance.py::test_assaeroporti_money_handling_and_dpi_by_role"
+      ],
+      "remediation": "Verified against src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].fixed_allowances[CONTRIBUTO_DPI]; value and collected source-specific test match the clause."
+    },
+    {
+      "id": "equalisation_element_no_company_agreement",
+      "institute": "equalisation_element",
+      "variant": "no_company_agreement",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "Art. G1 cc. 19-20"
+      },
+      "discriminant": "no_company_agreement",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €250 second-half EGR subject to absence of company bargaining and other treatment."
+    },
+    {
+      "id": "field_allowance_airport_over_20km",
+      "institute": "field_allowance",
+      "variant": "airport_over_20km",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G26 c. 1"
+      },
+      "discriminant": "airport_over_20km",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:field_allowance",
+      "calculation": "field_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/presence/test_daily_allowances.py::test_rotating_shift_and_far_airport"
+      ],
+      "remediation": "Verified against src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.daily_presence_allowances[G26_FAR_DAILY]; value and collected source-specific test match the clause."
+    },
+    {
+      "id": "field_allowance_airport_upto_20km",
+      "institute": "field_allowance",
+      "variant": "airport_upto_20km",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G26 c. 1"
+      },
+      "discriminant": "airport_upto_20km",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:field_allowance",
+      "calculation": "field_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/presence/test_daily_allowances.py::test_nonscheduled_and_airport_near[20]"
+      ],
+      "remediation": "Verified against src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.daily_presence_allowances[G26_NEAR_DAILY]; value and collected source-specific test match the clause."
+    },
+    {
+      "id": "fourteenth_month_june",
+      "institute": "fourteenth_month",
+      "variant": "june",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G30"
+      },
+      "discriminant": "june",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:fourteenth_month | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.additional_months",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.additional_months; add collected source-specific scenario to establish implementation."
+    },
+    {
+      "id": "health_fund_permanent_2026",
+      "institute": "health_fund",
+      "variant": "permanent_2026",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G43 c. 4"
+      },
+      "discriminant": "permanent_2026",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "At least €240 employer-funded annually for permanent staff."
+    },
+    {
+      "id": "maternity_mandatory_leave_integration",
+      "institute": "maternity",
+      "variant": "mandatory_leave_integration",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "Art. G2 c. 1"
+      },
+      "discriminant": "mandatory_leave_integration",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employer integration of INPS indemnity to 100% effective monthly wages, including Prevaer contribution."
+    },
+    {
+      "id": "night_work_nonshift_55_percent",
+      "institute": "night_work",
+      "variant": "nonshift_55_percent",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G15 c. 7 e"
+      },
+      "discriminant": "nonshift_55_percent",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:night_work | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_NIGHT_1]",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_NIGHT_1]; add collected source-specific scenario to establish implementation."
+    },
+    {
+      "id": "night_work_shift_50_percent",
+      "institute": "night_work",
+      "variant": "shift_50_percent",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G15 c. 7 d"
+      },
+      "discriminant": "shift_50_percent",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:night_work | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT_0]",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT_0]; add collected source-specific scenario to establish implementation."
+    },
+    {
+      "id": "night_work_shift_holiday_55_percent",
+      "institute": "night_work",
+      "variant": "shift_holiday_55_percent",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G15 c. 7 f"
+      },
+      "discriminant": "shift_holiday_55_percent",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:night_work | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_NIGHT_HOLIDAY_SHIFT_2]",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_NIGHT_HOLIDAY_SHIFT_2]; add collected source-specific scenario to establish implementation."
+    },
+    {
+      "id": "on_call_company",
+      "institute": "on_call",
+      "variant": "company",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "Art. G9 c. 4"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add company agreement on-call allowances and callout."
+    },
+    {
+      "id": "overtime_callout_four_hours",
+      "institute": "overtime",
+      "variant": "callout_four_hours",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G15 c. 9"
+      },
+      "discriminant": "callout_four_hours",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Minimum four hours for call-out after leaving work."
+    },
+    {
+      "id": "overtime_convergence_cohort",
+      "institute": "overtime",
+      "variant": "convergence_cohort",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "Annex 3 p. 68"
+      },
+      "discriminant": "convergence_cohort",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement year-of-entry 80/85/90/95% transitional minimum and overtime premium, floor to prior remuneration, for employers newly adopting contract."
+    },
+    {
+      "id": "overtime_flexible_hours_residue",
+      "institute": "overtime",
+      "variant": "flexible_hours_residue",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "Art. G8 C.II"
+      },
+      "discriminant": "flexible_hours_residue",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay unused flexible-hours bank with G15 a/b uplift."
+    },
+    {
+      "id": "overtime_night_holiday_45_percent",
+      "institute": "overtime",
+      "variant": "night_holiday_45_percent",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G15 c. 7 c"
+      },
+      "discriminant": "night_holiday_45_percent",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:overtime | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO_FESTIVO]",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO_FESTIVO]; add collected source-specific scenario to establish implementation."
+    },
+    {
+      "id": "overtime_ordinary_day_25_percent",
+      "institute": "overtime",
+      "variant": "ordinary_day_25_percent",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G15 c. 7 a"
+      },
+      "discriminant": "ordinary_day_25_percent",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:overtime | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.overtime_bands[OT_DIURNO]",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.overtime_bands[OT_DIURNO]; add collected source-specific scenario to establish implementation."
+    },
+    {
+      "id": "overtime_rest_day_30_percent",
+      "institute": "overtime",
+      "variant": "rest_day_30_percent",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G15 c. 7 b"
+      },
+      "discriminant": "rest_day_30_percent",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:overtime | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.overtime_bands[OT_FESTIVO]",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The 30% band exists but is keyed to holiday, not the non-working weekday of G15(b). Correct the day-kind and add a source-specific weekday-rest-day overtime test (distinct from holiday pay)."
+    },
+    {
+      "id": "paid_leave_gender_violence_extra_three_months",
+      "institute": "paid_leave",
+      "variant": "gender_violence_extra_three_months",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "Art. G2 bis c. 1"
+      },
+      "discriminant": "gender_violence_extra_three_months",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement extra paid leave up to three months for eligible protected employees."
+    },
+    {
+      "id": "paid_leave_job_search_during_notice",
+      "institute": "paid_leave",
+      "variant": "job_search_during_notice",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G38 c. 7"
+      },
+      "discriminant": "job_search_during_notice",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track paid job-search leave during employer notice."
+    },
+    {
+      "id": "paid_leave_union_officers",
+      "institute": "paid_leave",
+      "variant": "union_officers",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "Art. G3 c. 8"
+      },
+      "discriminant": "union_officers",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement company-specific paid union-office leave and appropriate worker eligibility."
+    },
+    {
+      "id": "paid_leave_unused_rol",
+      "institute": "paid_leave",
+      "variant": "unused_rol",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G17 cc. 3-4"
+      },
+      "discriminant": "unused_rol",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Four ROL days paid by March following year if unused."
+    },
+    {
+      "id": "pension_fund_prevaer_employee_one_percent",
+      "institute": "pension_fund",
+      "variant": "prevaer_employee_one_percent",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G42 c. 1"
+      },
+      "discriminant": "prevaer_employee_one_percent",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Deduct 1% of min+contingency+steps if enrolled."
+    },
+    {
+      "id": "pension_fund_prevaer_employer_three_percent",
+      "institute": "pension_fund",
+      "variant": "prevaer_employer_three_percent",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G42 c. 2"
+      },
+      "discriminant": "prevaer_employer_three_percent",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Contribute employer 3% from Jan 2026 on specified base."
+    },
+    {
+      "id": "relocation_family",
+      "institute": "relocation",
+      "variant": "family",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G32 c. 1"
+      },
+      "discriminant": "family",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:relocation",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay ten daily shares worker, five per family member plus moving costs."
+    },
+    {
+      "id": "seniority_apprentice_half_service",
+      "institute": "seniority",
+      "variant": "apprentice_half_service",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G14 c. 7"
+      },
+      "discriminant": "apprentice_half_service",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:seniority | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.seniority_increments.apprentice_amount",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The engine reads apprentice_amount=0.00 (no increments during training), but apprenticeship_credit_share is absent: the G14 half-service credit after confirmation is NOT computed. Set share=0.50 and add a source-specific test for confirmed apprentices at the biennial threshold."
+    },
+    {
+      "id": "seniority_biennial_cap",
+      "institute": "seniority",
+      "variant": "biennial_cap",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G23 cc. 1-4"
+      },
+      "discriminant": "biennial_cap",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:seniority | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Cadence 24 and maximum 8 are read by the seniority engine, but G23(3) 73% cap on minimum + €88.83 and revaluation after grade changes are missing. Add cap/revaluation and source-specific boundary tests."
+    },
+    {
+      "id": "seniority_eighth_step_2026",
+      "institute": "seniority",
+      "variant": "eighth_step_2026",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G23 c. 5"
+      },
+      "discriminant": "eighth_step_2026",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:seniority | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.seniority_increments.maximum_count",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.seniority_increments.maximum_count; add collected source-specific scenario to establish implementation."
+    },
+    {
+      "id": "seniority_transfer_continuity",
+      "institute": "seniority",
+      "variant": "transfer_continuity",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "Art. G4 c. 11"
+      },
+      "discriminant": "transfer_continuity",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Retain service seniority after social-clause transfer."
+    },
+    {
+      "id": "shift_allowance_part_time_flexible_schedule",
+      "institute": "shift_allowance",
+      "variant": "part_time_flexible_schedule",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "Art. G11 c. 6"
+      },
+      "discriminant": "part_time_flexible_schedule",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:shift_allowance",
+      "calculation": "shift_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay €0.52/day for agreed flexible scheduling of part-time staff."
+    },
+    {
+      "id": "shift_allowance_shift_rotating",
+      "institute": "shift_allowance",
+      "variant": "shift_rotating",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G25 c. 1"
+      },
+      "discriminant": "shift_rotating",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:shift_allowance",
+      "calculation": "shift_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/presence/test_daily_allowances.py::test_rotating_shift_and_far_airport"
+      ],
+      "remediation": "Verified against src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.daily_presence_allowances[G25_SHIFT_DAILY]; value and collected source-specific test match the clause."
+    },
+    {
+      "id": "sickness_apprentice_66_percent",
+      "institute": "sickness",
+      "variant": "apprentice_66_percent",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G14 c. 9"
+      },
+      "discriminant": "apprentice_66_percent",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:sickness | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The sickness engine reads the bundle full-pay integration_rate=1, not G14 apprentice 66% through day 180. Add apprentice-specific sickness rules and a source-specific day-180 test."
+    },
+    {
+      "id": "sickness_disability",
+      "institute": "sickness",
+      "variant": "disability",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G34 c. 10"
+      },
+      "discriminant": "disability",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:sickness",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_assaeroporti_convalescence.py::test_an_attested_disability_raises_both_limits"
+      ],
+      "remediation": "Verified against src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.sickness_rules.cumulation.disability_increase; value and collected source-specific test match the clause."
+    },
+    {
+      "id": "sickness_ordinary",
+      "institute": "sickness",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G34 c. 6"
+      },
+      "discriminant": "ordinary",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:sickness",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_assaeroporti_counts.py::test_hospital_and_following_convalescence_count"
+      ],
+      "remediation": "Verified against src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.sickness_rules.cumulation; value and collected source-specific test match the clause."
+    },
+    {
+      "id": "sickness_severe_disease",
+      "institute": "sickness",
+      "variant": "severe_disease",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G34 c. 9"
+      },
+      "discriminant": "severe_disease",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:sickness",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_assaeroporti_counts.py::test_documented_illness_extends_overall_limit[oncological]"
+      ],
+      "remediation": "Verified against src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.sickness_rules.cumulation.qualifying_kinds; value and collected source-specific test match the clause."
+    },
+    {
+      "id": "sunday_holiday_holiday_on_rest",
+      "institute": "sunday_holiday",
+      "variant": "holiday_on_rest",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G17 c. 2 ii"
+      },
+      "discriminant": "holiday_on_rest",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:sunday_holiday | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.sunday_holidays.on_rest_day",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.sunday_holidays.on_rest_day; add collected source-specific scenario to establish implementation."
+    },
+    {
+      "id": "sunday_holiday_holiday_worked",
+      "institute": "sunday_holiday",
+      "variant": "holiday_worked",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G17 c. 2 iii"
+      },
+      "discriminant": "holiday_worked",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:sunday_holiday | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_4]",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_4]; add collected source-specific scenario to establish implementation."
+    },
+    {
+      "id": "sunday_holiday_sunday_day_10_percent",
+      "institute": "sunday_holiday",
+      "variant": "sunday_day_10_percent",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G15 c. 7 g"
+      },
+      "discriminant": "sunday_day_10_percent",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:sunday_holiday | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_3]",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_3]; add collected source-specific scenario to establish implementation."
+    },
+    {
+      "id": "supplemental_hours_part_time_tiers",
+      "institute": "supplemental_hours",
+      "variant": "part_time_tiers",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "Art. G11 cc. 7a-7c"
+      },
+      "discriminant": "part_time_tiers",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:supplemental_hours",
+      "calculation": "supplemental_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply 15% to first 50% added hours, 20% to remainder, overtime above full-time."
+    },
+    {
+      "id": "termination_notice_apprentice_end_training",
+      "institute": "termination_notice",
+      "variant": "apprentice_end_training",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G14 c. 6"
+      },
+      "discriminant": "apprentice_end_training",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "15 days at end of apprenticeship"
+    },
+    {
+      "id": "termination_notice_employee_half",
+      "institute": "termination_notice",
+      "variant": "employee_half",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G38 c. 3"
+      },
+      "discriminant": "employee_half",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:termination_notice | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.notice.bands[resignation]",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.notice.bands[resignation]; add collected source-specific scenario to establish implementation."
+    },
+    {
+      "id": "termination_notice_employer_grade_seniority",
+      "institute": "termination_notice",
+      "variant": "employer_grade_seniority",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G38 cc. 2,5-6"
+      },
+      "discriminant": "employer_grade_seniority",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:termination_notice | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.notice.bands[dismissal]",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.notice.bands[dismissal]; add collected source-specific scenario to establish implementation."
+    },
+    {
+      "id": "termination_notice_probation_no_notice",
+      "institute": "termination_notice",
+      "variant": "probation_no_notice",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "Art. G5 c. 6"
+      },
+      "discriminant": "probation_no_notice",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Handle zero notice indemnity during probation."
+    },
+    {
+      "id": "termination_tfr_continuous_allowances",
+      "institute": "termination_tfr",
+      "variant": "continuous_allowances",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G19 c. 4"
+      },
+      "discriminant": "continuous_allowances",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:termination_tfr | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].fixed_allowances; parameters.additional_months",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The engine reads allowance tfr_relevant flags and the 14 monthly payments, but no source-specific test establishes that every continuous G19 allowance and both extra months enter TFR. Add a source-specific TFR base test."
+    },
+    {
+      "id": "thirteenth_month_december",
+      "institute": "thirteenth_month",
+      "variant": "december",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G29"
+      },
+      "discriminant": "december",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:thirteenth_month | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.additional_months; add collected source-specific scenario to establish implementation."
+    },
+    {
+      "id": "travel_allowance_outside_hours",
+      "institute": "travel_allowance",
+      "variant": "outside_hours",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G31 c. 4"
+      },
+      "discriminant": "outside_hours",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_assaeroporti_travel_hours.py::test_only_the_hours_of_travel_are_paid[5-5.29]"
+      ],
+      "remediation": "Verified against src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.travel_allowance.travel_hours_share,travel_hours_base; value and collected source-specific test match the clause."
+    },
+    {
+      "id": "union_dues_delegated",
+      "institute": "union_dues",
+      "variant": "delegated",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G46 c. 1"
+      },
+      "discriminant": "delegated",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Deduct 1% base + contingency over 14 instalments with signed delegation."
+    },
+    {
+      "id": "workplace_injury_apprentice_100_percent",
+      "institute": "workplace_injury",
+      "variant": "apprentice_100_percent",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G14 c. 8"
+      },
+      "discriminant": "apprentice_100_percent",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "INAIL employer integration to full apprentice pay."
+    },
+    {
+      "id": "workplace_injury_ordinary",
+      "institute": "workplace_injury",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+        "section": "G37 cc. 1,4-5"
+      },
+      "discriminant": "ordinary",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:workplace_injury | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.absence_rules",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.absence_rules; add collected source-specific scenario to establish implementation."
+    }
+  ]
 }

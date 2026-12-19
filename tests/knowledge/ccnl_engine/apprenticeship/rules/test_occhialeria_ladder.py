@@ -47,6 +47,7 @@ def _run(level: str, months_elapsed: int | None) -> Decimal:
     )
 
 
+@pytest.mark.census("occhiali-occhialeria-industria")
 @pytest.mark.parametrize(
     ("destination", "months_elapsed", "paid_as"),
     [

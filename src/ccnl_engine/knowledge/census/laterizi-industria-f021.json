@@ -41,11 +41,17 @@
         "section": "Art. 88"
       },
       "discriminant": "impiegati_tenure",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.leave_rules.entitlement_tiers",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.leave_rules_by_category",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.leave_rules.entitlement_tiers; 20 days present; 10-year +1 day and 16-year 5-week tiers missing; add both and test impiegati at each threshold. No collected exact F021 clause-specific pytest node ID."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_impiegati_gain_days_with_seniority[0-20]",
+        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_impiegati_gain_days_with_seniority[119-20]",
+        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_impiegati_gain_days_with_seniority[120-21]",
+        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_impiegati_gain_days_with_seniority[191-21]",
+        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_impiegati_gain_days_with_seniority[192-25]"
+      ],
+      "remediation": "Recheck arts. 33, 77, 81, 88 and 93 at the next renewal."
     },
     {
       "id": "annual_leave_operai_four_weeks",
@@ -58,9 +64,13 @@
       "discriminant": "operai_four_weeks",
       "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.leave_rules",
       "calculation": "src/ccnl_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.leave_rules is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 81 (I lavoratori hanno diritto, per ogni anno di servizio prestato presso l’azienda, a quattro settimane di ferie). No collected clause-specific test exists."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_operai_have_four_weeks[0]",
+        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_operai_have_four_weeks[120]",
+        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_operai_have_four_weeks[240]"
+      ],
+      "remediation": "Recheck arts. 33, 77, 81, 88 and 93 at the next renewal."
     },
     {
       "id": "annual_leave_operai_piecework",
@@ -431,11 +441,14 @@
         "section": "Art. 55, assistenza sanitaria"
       },
       "discriminant": "altea_employer_2026",
-      "rule": "ccnl/laterizi-industria-f021:health_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.health_funds",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching F021 value/engine computation: bundle #parameters has no employer_funds; add January 2026 ALTEA €12 employer and €3 employee monthly contributions and an F021 test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_laterizi_arco_altea_text.py::test_altea_only_for_the_worker_who_joins[joined]",
+        "tests/knowledge/ccnl_engine/fund/test_laterizi_arco_altea_text.py::test_altea_only_for_the_worker_who_joins[not-joined]"
+      ],
+      "remediation": "Recheck art. 55 at the next renewal."
     },
     {
       "id": "health_fund_altea_voluntary",
@@ -806,11 +819,13 @@
         "section": "Art. 55"
       },
       "discriminant": "arco_employer_2020",
-      "rule": "ccnl/laterizi-industria-f021:pension_contribution",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.employer_funds",
       "calculation": "pension_contribution",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching F021 value/engine computation: bundle #parameters has no employer_funds; add the 1.80% employer rate for January–June 2026 and transition to 1.90% in July; test both."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_laterizi_arco_altea_text.py::test_arco_on_the_minimum_contingenza_and_edr[march-2026]"
+      ],
+      "remediation": "Recheck art. 55 at the next renewal."
     },
     {
       "id": "pension_contribution_arco_employer_2026",
@@ -821,11 +836,13 @@
         "section": "Art. 55"
       },
       "discriminant": "arco_employer_2026",
-      "rule": "ccnl/laterizi-industria-f021:pension_contribution",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.employer_funds",
       "calculation": "pension_contribution",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching F021 value/engine computation: bundle #parameters has no employer_funds; add ARCO 1.90% employer from July 2026 and an F021 test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_laterizi_arco_altea_text.py::test_arco_on_the_minimum_contingenza_and_edr[july-2026]"
+      ],
+      "remediation": "Recheck art. 55 at the next renewal."
     },
     {
       "id": "piecework_operai_minimum_15",
@@ -1046,13 +1063,14 @@
         "section": "Art. 33"
       },
       "discriminant": "comporto_425_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sickness_rules.comporto_windows",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sickness_rules",
       "calculation": "src/ccnl_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_comporto_texts.py::test_the_comporto_summed_over_a_window[laterizi-industria-f021-30-425]"
+        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_impiegati_six_months_in_full_six_at_half[day-421]",
+        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_operai_six_months_in_full_six_at_half[day-421]"
       ],
-      "remediation": "Recheck the collected test against the cited signed text on renewal."
+      "remediation": "Recheck arts. 33, 77, 81, 88 and 93 at the next renewal. The comporto is 420 days, 14 months of 30."
     },
     {
       "id": "sickness_fibrocemento_over_ten_years",
@@ -1078,11 +1096,16 @@
         "section": "Art. 93"
       },
       "discriminant": "impiegati_six_plus_six",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sickness_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sickness_rules_by_category",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sickness_rules; 180-day full-pay value present but 50% for the following six months is missing; add tier and test both periods for impiegati. No collected exact F021 clause-specific pytest node ID."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_impiegati_six_months_in_full_six_at_half[day-181]",
+        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_impiegati_six_months_in_full_six_at_half[day-1]",
+        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_impiegati_six_months_in_full_six_at_half[day-361]",
+        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_impiegati_six_months_in_full_six_at_half[day-421]"
+      ],
+      "remediation": "Recheck arts. 33, 77, 81, 88 and 93 at the next renewal."
     },
     {
       "id": "sickness_life_saving_comporto",
@@ -1125,9 +1148,15 @@
       "discriminant": "operai_six_plus_six",
       "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sickness_rules; 180-day full-pay value present but 50% for the following six months is missing; add tier and test both periods for operai. No collected exact F021 clause-specific pytest node ID."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_six_months_without_sickness_restart_the_treatment",
+        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_operai_six_months_in_full_six_at_half[day-181]",
+        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_operai_six_months_in_full_six_at_half[day-1]",
+        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_operai_six_months_in_full_six_at_half[day-361]",
+        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_operai_six_months_in_full_six_at_half[day-421]"
+      ],
+      "remediation": "Recheck arts. 33, 77, 81, 88 and 93 at the next renewal."
     },
     {
       "id": "sickness_serious_illness_comporto",
