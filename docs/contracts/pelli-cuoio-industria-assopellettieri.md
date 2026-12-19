@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 44 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 48 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -72,6 +72,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | Previmoda and Sanimoda, arts. 105 and 106. | corrected | Neither fund was in the bundle. Art. 105: employer 2.30% from July 2025 plus 0.20% insurance on the ERN (read on the page image: 0,20%, not the 1,20% of the OCR), worker 1.50%. Art. 106: Sanimoda 15 euro from January 2024 plus 2 euro LTC from October 2023, employer only. |
 | 2026-12-19 | claude-opus-5-5 (ai) | The clauses cited from 20098.pdf, a CCNL signed by UNILAVORO PMI, UNIPEL, FILP and CONFSAL, checked against the Assopellettieri definitive text of 22 December 2023. | corrected | The overtime divisor 173 and the premiums for Sunday, rest-day and night rest-day work (45%, 45%, 55%) are the same in arts. 38, 43 and 44 of the Assopellettieri text; only the citation changes.<br>The Assopellettieri text has no daily travel allowance (art. 50 refunds expenses) and no general shift premium (only Parte Sellerie art. 104, 1.05%): both capability bases become none_in_ccnl. |
 | 2026-12-19 | claude-opus-5-5 (ai) | The Elemento di Garanzia Retributiva of art. 10 of the Assopellettieri definitive text. | corrected | Art. 10 sets an EGR of 230 euro, raised to 310 from 2024, paid in February for the year before, in twelfths and in proportion to the hours, to workers of firms without second-level bargaining who receive no other individual or collective treatment; the bundle had none. |
+| 2026-12-19 | claude-opus-5-5 (ai) | Parte Sellerie art. 104 and Parte generale art. 76 of the definitive text of 22/12/2023 (PDF pp. 117-118, 151-152): the premium of squad work. | corrected | The 1.05% of the retribuzione di fatto on the hours of squad work of the saddlery was not modelled; now two supplement bands of the subsector sellerie.<br>Art. 76 extends the 1.05% to the discontinuous workers of every sector on rotating shifts over the 24 hours: two bands of the role discontinuo.<br>The 2021 text (art. 104, p. 87) has the same 1.05%. |
 
 ## Salary table
 
