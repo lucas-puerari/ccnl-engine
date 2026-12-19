@@ -1,5 +1,1753 @@
 {
   "schema_version": 1,
   "ccnl_id": "laterizi-industria-f021",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "absence_deduction_operai",
+      "institute": "absence_deduction",
+      "variant": "operai",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 78"
+      },
+      "discriminant": "operai",
+      "rule": "ccnl/laterizi-industria-f021:absence_deduction",
+      "calculation": "absence_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching F021 value/engine computation: bundle #work_rules.absence_rules specifies daily divisor but not proportional deduction for hours not worked; add the hourly absence rule and an F021 test."
+    },
+    {
+      "id": "annual_leave_impiegati_cashout",
+      "institute": "annual_leave",
+      "variant": "impiegati_cashout",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 88"
+      },
+      "discriminant": "impiegati_cashout",
+      "rule": "ccnl/laterizi-industria-f021:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching F021 value/engine computation: bundle #work_rules.leave_rules has entitlement only; add 8/174 cashout per unused day for impiegati and an F021 test."
+    },
+    {
+      "id": "annual_leave_impiegati_tenure",
+      "institute": "annual_leave",
+      "variant": "impiegati_tenure",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 88"
+      },
+      "discriminant": "impiegati_tenure",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.leave_rules.entitlement_tiers",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.leave_rules.entitlement_tiers; 20 days present; 10-year +1 day and 16-year 5-week tiers missing; add both and test impiegati at each threshold. No collected exact F021 clause-specific pytest node ID."
+    },
+    {
+      "id": "annual_leave_operai_four_weeks",
+      "institute": "annual_leave",
+      "variant": "operai_four_weeks",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 81"
+      },
+      "discriminant": "operai_four_weeks",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.leave_rules is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 81 (I lavoratori hanno diritto, per ogni anno di servizio prestato presso l’azienda, a quattro settimane di ferie). No collected clause-specific test exists."
+    },
+    {
+      "id": "annual_leave_operai_piecework",
+      "institute": "annual_leave",
+      "variant": "operai_piecework",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 81"
+      },
+      "discriminant": "operai_piecework",
+      "rule": "ccnl/laterizi-industria-f021:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 81 (sarà ragguagliata alla retribuzione ad economia maggiorata della percentuale minima di cottimo di cui all’art. 69.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "apprenticeship_high_training_ten_percent",
+      "institute": "apprenticeship",
+      "variant": "high_training_ten_percent",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2025",
+        "section": "Art. 9bis"
+      },
+      "discriminant": "high_training_ten_percent",
+      "rule": "ccnl/laterizi-industria-f021:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 9bis (Per le ore di formazione a carico del datore di lavoro è riconosciuta al lavoratore una retribuzione pari al 10 per cento di quella che gli sareb); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "arduous_work_fibrocemento_five_operations",
+      "institute": "arduous_work",
+      "variant": "fibrocemento_five_operations",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Protocollo fibrocemento (5)"
+      },
+      "discriminant": "fibrocemento_five_operations",
+      "rule": "ccnl/laterizi-industria-f021:arduous_work",
+      "calculation": "arduous_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Protocollo fibrocemento (5) (recupero di materiali all’interno di volumi chiusi o tramogge                                                  17,85%); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "attendance_late_rounding",
+      "institute": "attendance",
+      "variant": "late_rounding",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 49"
+      },
+      "discriminant": "late_rounding",
+      "rule": "ccnl/laterizi-industria-f021:attendance",
+      "calculation": "attendance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 49 (Al ritardatario il conteggio delle ore di lavoro sarà effettuato a partire da mezz’ora dopo l’orario normale di ingresso in azienda); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "base_salary_categoria_f_superminimo",
+      "institute": "base_salary",
+      "variant": "categoria_f_superminimo",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 8"
+      },
+      "discriminant": "categoria_f_superminimo",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#levels[code=F].base_salary (4.13 embedded)",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#levels[code=F].base_salary (4.13 embedded) is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 8 (Ai lavoratori della Categoria F, oltre al minimo tabellare, sono dovute, a titolo di superminimo collettivo, E). No collected clause-specific test exists."
+    },
+    {
+      "id": "base_salary_commission_floor_impiegati",
+      "institute": "base_salary",
+      "variant": "commission_floor_impiegati",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 90"
+      },
+      "discriminant": "commission_floor_impiegati",
+      "rule": "ccnl/laterizi-industria-f021:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 90 (sarà garantito, come media annuale, il minimo di retribuzione della categoria di appartenenza dello stesso.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "base_salary_contingency_edr",
+      "institute": "base_salary",
+      "variant": "contingency_edr",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 24"
+      },
+      "discriminant": "contingency_edr",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#levels[*].fixed_allowances is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 24 (è corrisposta a tutti i lavoratori una somma forfetaria a titolo di Elemento Distinto dalla Retribuzione di li). No collected clause-specific test exists."
+    },
+    {
+      "id": "base_salary_discontinuous_divisor",
+      "institute": "base_salary",
+      "variant": "discontinuous_divisor",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 23"
+      },
+      "discriminant": "discontinuous_divisor",
+      "rule": "ccnl/laterizi-industria-f021:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching F021 value/engine computation: bundle #parameters.hourly_divisor holds 174 but not the 217.5 divisor for discontinuous 50-hour workers; add the variant and a CCNL-specific calculation test."
+    },
+    {
+      "id": "base_salary_discontinuous_operai",
+      "institute": "base_salary",
+      "variant": "discontinuous_operai",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 68"
+      },
+      "discriminant": "discontinuous_operai",
+      "rule": "ccnl/laterizi-industria-f021:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching F021 value/engine computation: bundle #parameters.hourly_divisor holds 174 only; add payable hours over 40 for discontinuous operai and an F021 test."
+    },
+    {
+      "id": "base_salary_fibrocemento_superminimo",
+      "institute": "base_salary",
+      "variant": "fibrocemento_superminimo",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Protocollo fibrocemento (3)"
+      },
+      "discriminant": "fibrocemento_superminimo",
+      "rule": "ccnl/laterizi-industria-f021:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Protocollo fibrocemento (3) (Superminimo collettivo); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "base_salary_hourly_divisor",
+      "institute": "base_salary",
+      "variant": "hourly_divisor",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 23"
+      },
+      "discriminant": "hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.hourly_divisor is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 23 (A tutti i fini contrattuali, la quota oraria della retribuzione mensile si ottiene dividendo l’importo per 174). No collected clause-specific test exists."
+    },
+    {
+      "id": "base_salary_minimum_2026_2027",
+      "institute": "base_salary",
+      "variant": "minimum_2026_2027",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2025",
+        "section": "Art. 21, tranches 2025-2028"
+      },
+      "discriminant": "minimum_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#levels[code=AS/ASQ].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#levels[code=AS/ASQ].base_salary; 2026/2027 values are €0.01 above the signed 2025 tranche arithmetic; resolve discrepancy and add CCNL-specific 2026 and 2027 salary tests. No collected exact F021 clause-specific pytest node ID."
+    },
+    {
+      "id": "bonus_pdr_agency_pro_rata",
+      "institute": "bonus_pdr",
+      "variant": "agency_pro_rata",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 13"
+      },
+      "discriminant": "agency_pro_rata",
+      "rule": "ccnl/laterizi-industria-f021:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 13 (il premio di risultato sarà riconosciuto ai lavoratori somministrati a tempo determinato, in proporzione diretta al periodo di missione complessi); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "bonus_pdr_apprentice",
+      "institute": "bonus_pdr",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 9"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/laterizi-industria-f021:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 9 (Il Premio di risultato verrà corrisposto nella misura del 50% nel primo anno di apprendistato e nella misura del 100% a partire dal secondo anno); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 25"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/laterizi-industria-f021:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 25 (un Premio di norma annuale calcolato solo con riferimento ai risultati conseguiti nella realizzazione di programmi, concordati tra le Parti); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "cash_handling_impiegati_eight_percent",
+      "institute": "cash_handling",
+      "variant": "impiegati_eight_percent",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 91"
+      },
+      "discriminant": "impiegati_eight_percent",
+      "rule": "ccnl/laterizi-industria-f021:cash_handling",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 91 (una particolare indennità pari all’8% del minimo contrattuale della categoria di appartenenza e della contingenza); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "damage_deduction_monthly_cap",
+      "institute": "damage_deduction",
+      "variant": "monthly_cap",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 27"
+      },
+      "discriminant": "monthly_cap",
+      "rule": "ccnl/laterizi-industria-f021:damage_deduction",
+      "calculation": "damage_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 27 (mediante trattenute rateali sulla retribuzione mensile con quote non superiori al 10%della retribuzione stessa.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "disciplinary_deduction_fine_suspension",
+      "institute": "disciplinary_deduction",
+      "variant": "fine_suspension",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 51"
+      },
+      "discriminant": "fine_suspension",
+      "rule": "ccnl/laterizi-industria-f021:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 51 (la multa fino ad un massimo di 3 ore di retribuzione;); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "equalisation_element_no_second_level",
+      "institute": "equalisation_element",
+      "variant": "no_second_level",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 25bis"
+      },
+      "discriminant": "no_second_level",
+      "rule": "ccnl/laterizi-industria-f021:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 25bis (viene istituito un elemento di garanzia retributiva pari a 6,00 euro mensili per 12 mensilità dal gennaio 2012.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "family_leave_bereavement_serious_illness",
+      "institute": "family_leave",
+      "variant": "bereavement_serious_illness",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 35bis(A)"
+      },
+      "discriminant": "bereavement_serious_illness",
+      "rule": "ccnl/laterizi-industria-f021:family_leave",
+      "calculation": "family_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 35bis(A) (hanno diritto a tre giorni complessivi di permesso retribuito all’anno in caso di decesso o di documentata grave infermità del coniuge); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "family_leave_per_event_2025",
+      "institute": "family_leave",
+      "variant": "per_event_2025",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2025",
+        "section": "Art. 35bis(A)"
+      },
+      "discriminant": "per_event_2025",
+      "rule": "ccnl/laterizi-industria-f021:family_leave",
+      "calculation": "family_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 35bis(A) (tre gioni complessivi di permesso retribuito all'anno, per singolo evento,); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "fixed_term_extension_actual_extension",
+      "institute": "fixed_term_extension",
+      "variant": "actual_extension",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 13"
+      },
+      "discriminant": "actual_extension",
+      "rule": "ccnl/laterizi-industria-f021:fixed_term_extension",
+      "calculation": "fixed_term_extension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 13 (al 20% fino al decimo giorno successivo;); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "function_allowance_quadri",
+      "institute": "function_allowance",
+      "variant": "quadri",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 7"
+      },
+      "discriminant": "quadri",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#levels[code=ASQ].fixed_allowances",
+      "calculation": "src/ccnl_engine: function_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#levels[code=ASQ].fixed_allowances is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 7 (Ai suddetti lavoratori verrà corrisposta un’indennità di funzione pari ad un importo mensile di € 51,65.). No collected clause-specific test exists."
+    },
+    {
+      "id": "health_fund_altea_employer_2025",
+      "institute": "health_fund",
+      "variant": "altea_employer_2025",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2022",
+        "section": "Art. 55bis"
+      },
+      "discriminant": "altea_employer_2025",
+      "rule": "ccnl/laterizi-industria-f021:health_fund",
+      "calculation": "health_fund",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "€7/month employer ALTEA rate from the 2025 text was superseded by €12/month from January 2026; no 2026–2027 months use €7."
+    },
+    {
+      "id": "health_fund_altea_employer_2026",
+      "institute": "health_fund",
+      "variant": "altea_employer_2026",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2025",
+        "section": "Art. 55, assistenza sanitaria"
+      },
+      "discriminant": "altea_employer_2026",
+      "rule": "ccnl/laterizi-industria-f021:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching F021 value/engine computation: bundle #parameters has no employer_funds; add January 2026 ALTEA €12 employer and €3 employee monthly contributions and an F021 test."
+    },
+    {
+      "id": "health_fund_altea_voluntary",
+      "institute": "health_fund",
+      "variant": "altea_voluntary",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 55"
+      },
+      "discriminant": "altea_voluntary",
+      "rule": "ccnl/laterizi-industria-f021:health_fund",
+      "calculation": "health_fund",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "2020 €6/month employer ALTEA rate was superseded by €7 in 2025 and €12 from January 2026; this rate cannot apply in 2026–2027."
+    },
+    {
+      "id": "higher_duties_impiegati",
+      "institute": "higher_duties",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 85"
+      },
+      "discriminant": "impiegati",
+      "rule": "ccnl/laterizi-industria-f021:higher_duties",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 85 (pari alla differenza tra la retribuzione stessa e la retribuzione che verrebbe a percepire se venisse promosso alla categoria superiore.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "higher_duties_operai",
+      "institute": "higher_duties",
+      "variant": "operai",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 72"
+      },
+      "discriminant": "operai",
+      "rule": "ccnl/laterizi-industria-f021:higher_duties",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 72 (un compenso di importo non inferiore alla differenza fra la retribuzione individuale di fatto ed il minimo della predetta categoria superiore.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "interruption_pay_operai_60_minutes",
+      "institute": "interruption_pay",
+      "variant": "operai_60_minutes",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 73"
+      },
+      "discriminant": "operai_60_minutes",
+      "rule": "ccnl/laterizi-industria-f021:interruption_pay",
+      "calculation": "interruption_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 73 (nel conteggio della retribuzione non si terrà conto delle interruzioni stesse, quando queste – nel loro complesso — non superino i 60 minuti nell); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "loyalty_bonus_manufatti_pre_2005",
+      "institute": "loyalty_bonus",
+      "variant": "manufatti_pre_2005",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 48"
+      },
+      "discriminant": "manufatti_pre_2005",
+      "rule": "ccnl/laterizi-industria-f021:loyalty_bonus",
+      "calculation": "loyalty_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 48 (Ai lavoratori in forza al 1° gennaio 2005 sarà riconosciuta, in via convenzionale, ai fini della maturazione del premio di fedeltà il 50% dell’an); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "loyalty_bonus_twenty_years_laterizi",
+      "institute": "loyalty_bonus",
+      "variant": "twenty_years_laterizi",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 48"
+      },
+      "discriminant": "twenty_years_laterizi",
+      "rule": "ccnl/laterizi-industria-f021:loyalty_bonus",
+      "calculation": "loyalty_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 48 (verrà corrisposto un premio di fedeltà «una tantum» pari ad una mensilità della retribuzione globale di fatto.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "marriage_leave_fifteen_days",
+      "institute": "marriage_leave",
+      "variant": "fifteen_days",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 18"
+      },
+      "discriminant": "fifteen_days",
+      "rule": "ccnl/laterizi-industria-f021:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 18 (In caso di matrimonio o di unione civile in base alla legge 20 maggio 2016 n.76 compete ai lavoratori non in prova un congedo matrimoniale di 15); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "maternity_company_full_pay",
+      "institute": "maternity",
+      "variant": "company_full_pay",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2022",
+        "section": "Art. 35ter"
+      },
+      "discriminant": "company_full_pay",
+      "rule": "ccnl/laterizi-industria-f021:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 35ter (L’integrazione conto azienda viene erogata fino al raggiungimento del 100% della retribuzione ordinaria.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "night_work_operai_shift",
+      "institute": "night_work",
+      "variant": "operai_shift",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 67"
+      },
+      "discriminant": "operai_shift",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.supplement_bands is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 67 (2 - lavoro notturno in turni avvicendati                                                  20%). No collected clause-specific test exists."
+    },
+    {
+      "id": "night_work_operai_unshifted",
+      "institute": "night_work",
+      "variant": "operai_unshifted",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 67"
+      },
+      "discriminant": "operai_unshifted",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.supplement_bands is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 67 (4 - lavoro notturno non in turni                                                          35%). No collected clause-specific test exists."
+    },
+    {
+      "id": "overtime_discontinuous_operai",
+      "institute": "overtime",
+      "variant": "discontinuous_operai",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 68"
+      },
+      "discriminant": "discontinuous_operai",
+      "rule": "ccnl/laterizi-industria-f021:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 68 (Le ore prestate oltre le 50 e fino alle 60 settimanali sono retribuite con la maggiorazione del 27%.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "overtime_flexible_10",
+      "institute": "overtime",
+      "variant": "flexible_10",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 10(10)"
+      },
+      "discriminant": "flexible_10",
+      "rule": "ccnl/laterizi-industria-f021:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 10(10) (In tal caso per le ore di lavoro prestate oltre le 40 settimanali sarà corrisposta una maggiorazione del 10% del minimo tabellare e indennità di); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "overtime_impiegati_weekly_bands",
+      "institute": "overtime",
+      "variant": "impiegati_weekly_bands",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 87"
+      },
+      "discriminant": "impiegati_weekly_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.overtime_bands (30% only; 27% omitted)",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.overtime_bands (30% only; 27% omitted) is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 87 (10 - lavoro straordinario (fino a 48 ore settimanali)                                     27%). Correct partial/mismatched values before marking implemented."
+    },
+    {
+      "id": "overtime_operai_weekly_bands",
+      "institute": "overtime",
+      "variant": "operai_weekly_bands",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 67"
+      },
+      "discriminant": "operai_weekly_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.overtime_bands (30% only; 27% omitted)",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.overtime_bands (30% only; 27% omitted) is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 67 (11 - lavoro straordinario (fino a 48 ore settimanali)                                      27%). Correct partial/mismatched values before marking implemented."
+    },
+    {
+      "id": "overtime_preparatory_27",
+      "institute": "overtime",
+      "variant": "preparatory_27",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 10(6)"
+      },
+      "discriminant": "preparatory_27",
+      "rule": "ccnl/laterizi-industria-f021:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 10(6) (dietro corresponsione di una maggiorazione del 27% computata su paga base e contingenza); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "paid_break_laterizi_shift",
+      "institute": "paid_break",
+      "variant": "laterizi_shift",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 70"
+      },
+      "discriminant": "laterizi_shift",
+      "rule": "ccnl/laterizi-industria-f021:paid_break",
+      "calculation": "paid_break",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 70 (tale pausa si intende retribuita ove non comporti modifiche all’assetto organizzativo e alla continuità della normale attività produttiva.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "paid_break_manufatti_shift",
+      "institute": "paid_break",
+      "variant": "manufatti_shift",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 70"
+      },
+      "discriminant": "manufatti_shift",
+      "rule": "ccnl/laterizi-industria-f021:paid_break",
+      "calculation": "paid_break",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 70 (è concesso un intervallo di mezz’ora di riposo con decorrenza della retribuzione.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "paid_time_off_abolished_holidays_32",
+      "institute": "paid_time_off",
+      "variant": "abolished_holidays_32",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 15"
+      },
+      "discriminant": "abolished_holidays_32",
+      "rule": "ccnl/laterizi-industria-f021:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 15 (In sostituzione delle 4 festività infrasettimanali abolite dalla Legge n.54/1977 vengono concessi a tutti i lavoratori gruppi di 8 ore di permess); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "paid_time_off_annual_64_hours",
+      "institute": "paid_time_off",
+      "variant": "annual_64_hours",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 10(11)"
+      },
+      "discriminant": "annual_64_hours",
+      "rule": "ccnl/laterizi-industria-f021:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 10(11) (l’orario di lavoro è ridotto di 64 ore su base annua.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "paid_time_off_bank_hours_payout",
+      "institute": "paid_time_off",
+      "variant": "bank_hours_payout",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 10(12)"
+      },
+      "discriminant": "bank_hours_payout",
+      "rule": "ccnl/laterizi-industria-f021:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 10(12) (Al 31 dicembre dell’anno come sopra indicato le eventuali ore che risultassero ancora accantonate saranno pagate con la retribuzione in atto a qu); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "paid_time_off_fibrocemento_shift_68",
+      "institute": "paid_time_off",
+      "variant": "fibrocemento_shift_68",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Protocollo fibrocemento (2)"
+      },
+      "discriminant": "fibrocemento_shift_68",
+      "rule": "ccnl/laterizi-industria-f021:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Protocollo fibrocemento (2) (è stabilita in 68 ore annue.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "paid_time_off_three_shift_additional",
+      "institute": "paid_time_off",
+      "variant": "three_shift_additional",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 10(11)"
+      },
+      "discriminant": "three_shift_additional",
+      "rule": "ccnl/laterizi-industria-f021:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 10(11) (Per i lavoratori che prestano la propria opera in tre turni avvicendati, in aggiunta alla riduzione di cui sopra, saranno riconosciute le seguent); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "parental_hourly_permitted",
+      "institute": "parental_hourly",
+      "variant": "permitted",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 35ter"
+      },
+      "discriminant": "permitted",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.parental_hourly",
+      "calculation": "src/ccnl_engine: parental_hourly",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.parental_hourly is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 35ter (Al padre e alla madre lavoratori sarà concesso, anche in unità orarie, l’utilizzo dei congedi di cui all’artic). No collected clause-specific test exists."
+    },
+    {
+      "id": "part_time_proportional_pay",
+      "institute": "part_time",
+      "variant": "proportional_pay",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 12"
+      },
+      "discriminant": "proportional_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.accrual_rule",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.accrual_rule is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 12 (La retribuzione diretta e indiretta e tutti gli istituti del presente contratto saranno proporzionati all’orar). No collected clause-specific test exists."
+    },
+    {
+      "id": "pension_contribution_arco_employer_2020",
+      "institute": "pension_contribution",
+      "variant": "arco_employer_2020",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 55"
+      },
+      "discriminant": "arco_employer_2020",
+      "rule": "ccnl/laterizi-industria-f021:pension_contribution",
+      "calculation": "pension_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching F021 value/engine computation: bundle #parameters has no employer_funds; add the 1.80% employer rate for January–June 2026 and transition to 1.90% in July; test both."
+    },
+    {
+      "id": "pension_contribution_arco_employer_2026",
+      "institute": "pension_contribution",
+      "variant": "arco_employer_2026",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2025",
+        "section": "Art. 55"
+      },
+      "discriminant": "arco_employer_2026",
+      "rule": "ccnl/laterizi-industria-f021:pension_contribution",
+      "calculation": "pension_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching F021 value/engine computation: bundle #parameters has no employer_funds; add ARCO 1.90% employer from July 2026 and an F021 test."
+    },
+    {
+      "id": "piecework_operai_minimum_15",
+      "institute": "piecework",
+      "variant": "operai_minimum_15",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 69"
+      },
+      "discriminant": "operai_minimum_15",
+      "rule": "ccnl/laterizi-industria-f021:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 69 (un utile di cottimo non inferiore al 15% dei minimi tabellari vigenti.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "relocation_company_housing",
+      "institute": "relocation",
+      "variant": "company_housing",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 28"
+      },
+      "discriminant": "company_housing",
+      "rule": "ccnl/laterizi-industria-f021:relocation",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 28 (Nel caso in cui l’azienda metta a disposizione del lavoratore nella nuova residenza un alloggio, detta indennità sarà ridotta alla metà.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "relocation_household",
+      "institute": "relocation",
+      "variant": "household",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 28"
+      },
+      "discriminant": "household",
+      "rule": "ccnl/laterizi-industria-f021:relocation",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 28 (se capofamiglia, una indennità di trasferimento commisurata ad una mensilità di retribuzione globale.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "relocation_single",
+      "institute": "relocation",
+      "variant": "single",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 28"
+      },
+      "discriminant": "single",
+      "rule": "ccnl/laterizi-industria-f021:relocation",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 28 (se celibe senza congiunti conviventi a carico, una indennità di trasferimento commisurata a mezzo mese di retribuzione globale.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "seniority_bonus_fibrocemento_ex_intermedi",
+      "institute": "seniority_bonus",
+      "variant": "fibrocemento_ex_intermedi",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Protocollo fibrocemento (6)"
+      },
+      "discriminant": "fibrocemento_ex_intermedi",
+      "rule": "ccnl/laterizi-industria-f021:seniority_bonus",
+      "calculation": "seniority_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Protocollo fibrocemento (6) (una al compimento del quindicesimo anno di anzianità di servizio e l’altra al compimento del ventitreesimo anno); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "seniority_bonus_fibrocemento_impiegati",
+      "institute": "seniority_bonus",
+      "variant": "fibrocemento_impiegati",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Protocollo fibrocemento (7)"
+      },
+      "discriminant": "fibrocemento_impiegati",
+      "rule": "ccnl/laterizi-industria-f021:seniority_bonus",
+      "calculation": "seniority_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Protocollo fibrocemento (7) (un importo pari alla retribuzione mensile (minimo tabellare, eventuale superminimo, indennità di contingenza,); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "seniority_fibrocemento_pre_1999",
+      "institute": "seniority",
+      "variant": "fibrocemento_pre_1999",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Protocollo fibrocemento, capitolo B(1)"
+      },
+      "discriminant": "fibrocemento_pre_1999",
+      "rule": "ccnl/laterizi-industria-f021:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Protocollo fibrocemento, capitolo B(1) (Gli importi degli aumenti periodici previsti dall’art. 22 sono sostituiti dai seguenti:); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "seniority_post_1980",
+      "institute": "seniority",
+      "variant": "post_1980",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 22"
+      },
+      "discriminant": "post_1980",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.seniority_increments is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 22 (a 5 aumenti periodici biennali complessivi del valore sotto indicato e riferito alla categoria di appartenenza). No collected clause-specific test exists."
+    },
+    {
+      "id": "seniority_pre_1980_impiegati",
+      "institute": "seniority",
+      "variant": "pre_1980_impiegati",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 22"
+      },
+      "discriminant": "pre_1980_impiegati",
+      "rule": "ccnl/laterizi-industria-f021:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching F021 value/engine computation: bundle #parameters.seniority_increments holds only five post-1980 increases; add the grandfathered 14-scatti cohort and an F021 test."
+    },
+    {
+      "id": "seniority_pre_1980_operai",
+      "institute": "seniority",
+      "variant": "pre_1980_operai",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 22"
+      },
+      "discriminant": "pre_1980_operai",
+      "rule": "ccnl/laterizi-industria-f021:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 22 (Ai lavoratori suddetti si applica la normativa di carattere generale.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "seniority_seasonal_laterizi",
+      "institute": "seniority",
+      "variant": "seasonal_laterizi",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 82"
+      },
+      "discriminant": "seasonal_laterizi",
+      "rule": "ccnl/laterizi-industria-f021:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 82 (viene riconosciuto, a tutti gli effetti contrattuali, ivi compreso il premio di fedeltà, il cumulo dell’anzianità per il servizio effettivamente); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "shift_allowance_fibrocemento_night_day_sunday",
+      "institute": "shift_allowance",
+      "variant": "fibrocemento_night_day_sunday",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Protocollo fibrocemento (4)"
+      },
+      "discriminant": "fibrocemento_night_day_sunday",
+      "rule": "ccnl/laterizi-industria-f021:shift_allowance",
+      "calculation": "shift_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Protocollo fibrocemento (4) (35% per le ore lavorate di notte;); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "shift_allowance_operai_laterizi_day",
+      "institute": "shift_allowance",
+      "variant": "operai_laterizi_day",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 67"
+      },
+      "discriminant": "operai_laterizi_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: shift_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.supplement_bands is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 67 (3 - lavoro diurno in turni avvicendati (per il settore laterizi)                          4%). No collected clause-specific test exists."
+    },
+    {
+      "id": "sickness_apprentice",
+      "institute": "sickness",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 9"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/laterizi-industria-f021:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 9 (corrisposto il 100 per cento della retribuzione spettante per un massimo di 6 mesi per ogni anno solare e nei limiti di durata dell’apprendistato); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "sickness_comporto_425_days",
+      "institute": "sickness",
+      "variant": "comporto_425_days",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 33"
+      },
+      "discriminant": "comporto_425_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sickness_rules.comporto_windows",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_comporto_texts.py::test_the_comporto_summed_over_a_window[laterizi-industria-f021-30-425]"
+      ],
+      "remediation": "Recheck the collected test against the cited signed text on renewal."
+    },
+    {
+      "id": "sickness_fibrocemento_over_ten_years",
+      "institute": "sickness",
+      "variant": "fibrocemento_over_ten_years",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Protocollo fibrocemento, capitolo B(2)"
+      },
+      "discriminant": "fibrocemento_over_ten_years",
+      "rule": "ccnl/laterizi-industria-f021:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Protocollo fibrocemento, capitolo B(2) (100 per cento per i primi 8 mesi;); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "sickness_impiegati_six_plus_six",
+      "institute": "sickness",
+      "variant": "impiegati_six_plus_six",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 93"
+      },
+      "discriminant": "impiegati_six_plus_six",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sickness_rules; 180-day full-pay value present but 50% for the following six months is missing; add tier and test both periods for impiegati. No collected exact F021 clause-specific pytest node ID."
+    },
+    {
+      "id": "sickness_life_saving_comporto",
+      "institute": "sickness",
+      "variant": "life_saving_comporto",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2022",
+        "section": "Art. 33"
+      },
+      "discriminant": "life_saving_comporto",
+      "rule": "ccnl/laterizi-industria-f021:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 33 (non verranno computate ai fini dei termini di cui sopra per ulteriori 6 mesi); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "sickness_life_saving_eight_plus_six",
+      "institute": "sickness",
+      "variant": "life_saving_eight_plus_six",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2025",
+        "section": "Art. 33"
+      },
+      "discriminant": "life_saving_eight_plus_six",
+      "rule": "ccnl/laterizi-industria-f021:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 33 (per8 mesidi calendario (compresa la carenza) 100% della retribuzione netta;); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "sickness_operai_six_plus_six",
+      "institute": "sickness",
+      "variant": "operai_six_plus_six",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 77"
+      },
+      "discriminant": "operai_six_plus_six",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sickness_rules; 180-day full-pay value present but 50% for the following six months is missing; add tier and test both periods for operai. No collected exact F021 clause-specific pytest node ID."
+    },
+    {
+      "id": "sickness_serious_illness_comporto",
+      "institute": "sickness",
+      "variant": "serious_illness_comporto",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 33"
+      },
+      "discriminant": "serious_illness_comporto",
+      "rule": "ccnl/laterizi-industria-f021:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 33 (del prolungamento del periodo di comporto fino ad un massimo di 12 mesi (365 giorni).); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "study_leave_general_150_hours",
+      "institute": "study_leave",
+      "variant": "general_150_hours",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 37"
+      },
+      "discriminant": "general_150_hours",
+      "rule": "ccnl/laterizi-industria-f021:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 37 (Il lavoratore potrà richiedere permessi retribuiti per un massimo di 150 ore in un triennio,); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "study_leave_italian_50_hours",
+      "institute": "study_leave",
+      "variant": "italian_50_hours",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 37"
+      },
+      "discriminant": "italian_50_hours",
+      "rule": "ccnl/laterizi-industria-f021:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 37 (saranno concessi permessi fino ad un massimo di 50 ore.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "study_leave_remedial_200_hours",
+      "institute": "study_leave",
+      "variant": "remedial_200_hours",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 37"
+      },
+      "discriminant": "remedial_200_hours",
+      "rule": "ccnl/laterizi-industria-f021:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 37 (le ore di permesso retribuito sono elevate fino ad un massimo di 200 ore in un triennio,); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "sunday_holiday_operai_coincidence_26",
+      "institute": "sunday_holiday",
+      "variant": "operai_coincidence_26",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 80"
+      },
+      "discriminant": "operai_coincidence_26",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sunday_holidays is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 80 (è dovuto, in aggiunta alla retribuzione mensile, un compenso pari a 1/26 della stessa.). No collected clause-specific test exists."
+    },
+    {
+      "id": "sunday_holiday_operai_sunday_compensatory",
+      "institute": "sunday_holiday",
+      "variant": "operai_sunday_compensatory",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 67"
+      },
+      "discriminant": "operai_sunday_compensatory",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.supplement_bands is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 67 (15 - lavoro domenicale con riposo compensativo                                             23%). No collected clause-specific test exists."
+    },
+    {
+      "id": "sunday_holiday_patron_coincidence",
+      "institute": "sunday_holiday",
+      "variant": "patron_coincidence",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 16"
+      },
+      "discriminant": "patron_coincidence",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sunday_holidays; patron and divisor 26 are modeled, but patron-day coincidence/alternative compensatory day is not; add rule and test the F021 coincidence choice. No collected exact F021 clause-specific pytest node ID."
+    },
+    {
+      "id": "termination_notice_apprentice_end",
+      "institute": "termination_notice",
+      "variant": "apprentice_end",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 9"
+      },
+      "discriminant": "apprentice_end",
+      "rule": "ccnl/laterizi-industria-f021:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 9 (di quindici giorni. Durante il periodo di preavviso continua ad applicarsi la disciplina del contratto dl apprendistato.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "termination_notice_company_closure",
+      "institute": "termination_notice",
+      "variant": "company_closure",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 63"
+      },
+      "discriminant": "company_closure",
+      "rule": "ccnl/laterizi-industria-f021:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 63 (al lavoratore non in prova è dovuto il trattamento di licenziamento (trattamento di fine rapporto ed indennità di preavviso).); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "termination_notice_death",
+      "institute": "termination_notice",
+      "variant": "death",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 57"
+      },
+      "discriminant": "death",
+      "rule": "ccnl/laterizi-industria-f021:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 57 (In caso di morte del lavoratore, l’indennità sostitutiva del preavviso ed il trattamento di fine rapporto saranno corrisposti al coniuge); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "termination_notice_disciplinary_absence_2025",
+      "institute": "termination_notice",
+      "variant": "disciplinary_absence_2025",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2025",
+        "section": "Art. 53"
+      },
+      "discriminant": "disciplinary_absence_2025",
+      "rule": "ccnl/laterizi-industria-f021:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 53 (assenza ingiustificata per (ridotto a) 3 giorni di seguito); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "termination_notice_impiegati_tiers",
+      "institute": "termination_notice",
+      "variant": "impiegati_tiers",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 96"
+      },
+      "discriminant": "impiegati_tiers",
+      "rule": "ccnl/laterizi-industria-f021:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 96 (mesi quattro di preavviso per i lavoratori delle categorie A e AS;); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "termination_notice_operai",
+      "institute": "termination_notice",
+      "variant": "operai",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 83"
+      },
+      "discriminant": "operai",
+      "rule": "ccnl/laterizi-industria-f021:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 83 (6 giornate lavorative in caso di anzianità presso l’azienda fino a 5 anni;); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "termination_notice_operai_dismissal_2022",
+      "institute": "termination_notice",
+      "variant": "operai_dismissal_2022",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2022",
+        "section": "Art. 83"
+      },
+      "discriminant": "operai_dismissal_2022",
+      "rule": "ccnl/laterizi-industria-f021:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 83 (— 6 giornate lavorative in caso di anzianità presso l’azienda fino a 5 anni;); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "termination_notice_probation_impiegati",
+      "institute": "termination_notice",
+      "variant": "probation_impiegati",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 4"
+      },
+      "discriminant": "probation_impiegati",
+      "rule": "ccnl/laterizi-industria-f021:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 4 (qualora, invece, il licenziamento avvenga oltre il termine predetto verrà corrisposta all’impiegato la retribuzione fino alla metà o alla fine de); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "termination_notice_sickness_beyond_comporto",
+      "institute": "termination_notice",
+      "variant": "sickness_beyond_comporto",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 33"
+      },
+      "discriminant": "sickness_beyond_comporto",
+      "rule": "ccnl/laterizi-industria-f021:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 33 (ivi compresa l’indennità sostitutiva del preavviso.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "termination_tfr_included_earnings",
+      "institute": "termination_tfr",
+      "variant": "included_earnings",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 54"
+      },
+      "discriminant": "included_earnings",
+      "rule": "ccnl/laterizi-industria-f021:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 54 (La retribuzione annua da prendere in considerazione agli effetti della suddetta legge è composta esclusivamente dai seguenti elementi:); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "thirteenth_month_general",
+      "institute": "thirteenth_month",
+      "variant": "general",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 26"
+      },
+      "discriminant": "general",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.additional_months is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 26 (hanno diritto ad una tredicesima mensilità di retribuzione globale di fatto, da corrispondersi normalmente all). No collected clause-specific test exists."
+    },
+    {
+      "id": "thirteenth_month_prorated",
+      "institute": "thirteenth_month",
+      "variant": "prorated",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 26"
+      },
+      "discriminant": "prorated",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.accrual_rule; more_than 15 days accrual is encoded and consumed by extra_month/qualification/services.py; add an exact F021 test of the 15/16-day boundary and monthly twelfths. No collected exact F021 clause-specific pytest node ID."
+    },
+    {
+      "id": "thirteenth_month_shift_and_cottimo",
+      "institute": "thirteenth_month",
+      "variant": "shift_and_cottimo",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 26"
+      },
+      "discriminant": "shift_and_cottimo",
+      "rule": "ccnl/laterizi-industria-f021:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 26 (Per gli operai cottimisti si farà riferimento al guadagno medio dell’ultimo mese.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "training_paid_apprentice",
+      "institute": "training_paid",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 9"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/laterizi-industria-f021:training_paid",
+      "calculation": "training_paid",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 9 (Ai fini del conseguimento della qualificazione è destinato un monte ore di 120 ore medie annue retribuite); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "travel_allowance_impiegati_above_twelve_hours",
+      "institute": "travel_allowance",
+      "variant": "impiegati_above_twelve_hours",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 89"
+      },
+      "discriminant": "impiegati_above_twelve_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_laterizi_travel_hours.py::test_the_hours_of_travel_on_top_of_the_daily_share[14h]",
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_laterizi_travel_hours.py::test_the_hours_of_travel_on_top_of_the_daily_share[no-travel]"
+      ],
+      "remediation": "Recheck the collected test against the cited signed text on renewal."
+    },
+    {
+      "id": "travel_allowance_impiegati_travel_hours",
+      "institute": "travel_allowance",
+      "variant": "impiegati_travel_hours",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 89"
+      },
+      "discriminant": "impiegati_travel_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_laterizi_travel_hours.py::test_the_hours_of_travel_on_top_of_the_daily_share[10h]"
+      ],
+      "remediation": "Recheck the collected test against the cited signed text on renewal."
+    },
+    {
+      "id": "travel_allowance_operai_travel_hours",
+      "institute": "travel_allowance",
+      "variant": "operai_travel_hours",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 76"
+      },
+      "discriminant": "operai_travel_hours",
+      "rule": "ccnl/laterizi-industria-f021:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 76 (Le ore di effettivo viaggio saranno compensate con la normale retribuzione fino ad un massimo di 8 ore giornaliere.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "union_dues_one_percent",
+      "institute": "union_dues",
+      "variant": "one_percent",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 42"
+      },
+      "discriminant": "one_percent",
+      "rule": "ccnl/laterizi-industria-f021:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 42 (il contributo sindacale è stabilito nella misura dell’1% degli elementi utili al calcolo della retribuzione per 13 mensilità.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "union_paid_leave_assembly_10_or_8_hours",
+      "institute": "union_paid_leave",
+      "variant": "assembly_10_or_8_hours",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 40"
+      },
+      "discriminant": "assembly_10_or_8_hours",
+      "rule": "ccnl/laterizi-industria-f021:union_paid_leave",
+      "calculation": "union_paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 40 (nei limiti di 10 ore annue, per le quali verrà corrisposta la normale retribuzione.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "union_paid_leave_official_8_hours",
+      "institute": "union_paid_leave",
+      "variant": "official_8_hours",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 38"
+      },
+      "discriminant": "official_8_hours",
+      "rule": "ccnl/laterizi-industria-f021:union_paid_leave",
+      "calculation": "union_paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 38 (potranno essere concessi brevi permessi retribuiti, fino a 8 ore mensili); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "union_paid_leave_rsu_pool",
+      "institute": "union_paid_leave",
+      "variant": "rsu_pool",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 43(5)"
+      },
+      "discriminant": "rsu_pool",
+      "rule": "ccnl/laterizi-industria-f021:union_paid_leave",
+      "calculation": "union_paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 43(5) (Il monte-ore-anno di permessi è pari a n. 2 ore per ogni dipendente in forza presso l’unità produttiva alla data del 1° gennaio di ogni anno.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "union_paid_leave_safety_representative",
+      "institute": "union_paid_leave",
+      "variant": "safety_representative",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 31(B)(5)"
+      },
+      "discriminant": "safety_representative",
+      "rule": "ccnl/laterizi-industria-f021:union_paid_leave",
+      "calculation": "union_paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 31(B)(5) (i rappresentanti per la sicurezza oltre ai permessi già previsti per le RSU, utilizzano permessi retribuiti pari a 56 ore annue); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "union_paid_leave_safety_training",
+      "institute": "union_paid_leave",
+      "variant": "safety_training",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 31(B)(6)"
+      },
+      "discriminant": "safety_training",
+      "rule": "ccnl/laterizi-industria-f021:union_paid_leave",
+      "calculation": "union_paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 31(B)(6) (Nelle 32 ore retribuite previste ai fini della formazione di ciascun rappresentante per la sicurezza); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "violence_leave_company_extra_three_months",
+      "institute": "violence_leave",
+      "variant": "company_extra_three_months",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2022",
+        "section": "Art. 35bis(B1)"
+      },
+      "discriminant": "company_extra_three_months",
+      "rule": "ccnl/laterizi-industria-f021:violence_leave",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 35bis(B1) (un periodo retribuito di ulteriori tre mesi.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "violence_leave_inps_three_months",
+      "institute": "violence_leave",
+      "variant": "inps_three_months",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 35bis(B1)"
+      },
+      "discriminant": "inps_three_months",
+      "rule": "ccnl/laterizi-industria-f021:violence_leave",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 35bis(B1) (hanno diritto ad un congedo retribuito indennizzato conto Inps); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "wage_advance_cig_operai",
+      "institute": "wage_advance",
+      "variant": "cig_operai",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 74"
+      },
+      "discriminant": "cig_operai",
+      "rule": "ccnl/laterizi-industria-f021:wage_advance",
+      "calculation": "wage_advance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 74 (l’acconto di cui sopra non deve comportare l’esposizione dell’impresa per un importo complessivo superiore a 80 ore di integrazioni non ancora au); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "worker_category_apprentice_step_pay",
+      "institute": "worker_category",
+      "variant": "apprentice_step_pay",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 9"
+      },
+      "discriminant": "apprentice_step_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#apprenticeship",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#apprenticeship is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 9 (nel terzo ed ultimo periodo: fermo l’inquadramento di cui al secondo periodo di apprendistato, la retribuzione). No collected clause-specific test exists."
+    },
+    {
+      "id": "worker_category_categoria_f_promotion",
+      "institute": "worker_category",
+      "variant": "categoria_f_promotion",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 8"
+      },
+      "discriminant": "categoria_f_promotion",
+      "rule": "ccnl/laterizi-industria-f021:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 8 (I lavoratori addetti alla produzione verranno inquadrati in Categoria E dopo un periodo di permanenza in Categoria F non superiore a mesi 12.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "worker_category_mixed_duties",
+      "institute": "worker_category",
+      "variant": "mixed_duties",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 59"
+      },
+      "discriminant": "mixed_duties",
+      "rule": "ccnl/laterizi-industria-f021:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 59 (sarà classificato nella categoria superiore e ne percepirà la retribuzione qualora le mansioni inerenti a tale categoria abbiano carattere di pre); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "worker_category_quadri_promotion",
+      "institute": "worker_category",
+      "variant": "quadri_promotion",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 7"
+      },
+      "discriminant": "quadri_promotion",
+      "rule": "ccnl/laterizi-industria-f021:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 7 (l’attribuzione della qualifica di quadro sarà effettuata trascorso un periodo continuativo di 6 mesi.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "worker_category_qualification",
+      "institute": "worker_category",
+      "variant": "qualification",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 5"
+      },
+      "discriminant": "qualification",
+      "rule": "ccnl/laterizi-industria-f021:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 5 (I lavoratori sono inquadrati in un’unica scala classificatoria composta dalle categorie indicate all’ottavo comma del presente articolo alle qual); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "workplace_injury_apprentice",
+      "institute": "workplace_injury",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 9"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/laterizi-industria-f021:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 9 (In caso di infortunio sul lavoro è corrisposta la stessa integrazione spettante ai lavoratori di cui agli articoli 77 e 93 del vigente CCNL); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "workplace_injury_normal_net_18_months",
+      "institute": "workplace_injury",
+      "variant": "normal_net_18_months",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 32"
+      },
+      "discriminant": "normal_net_18_months",
+      "rule": "ccnl/laterizi-industria-f021:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 32 (fino al raggiungimento della normale retribuzione netta, per un periodo massimo di diciotto mesi); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    },
+    {
+      "id": "workplace_injury_rescue_overtime",
+      "institute": "workplace_injury",
+      "variant": "rescue_overtime",
+      "source": {
+        "document_id": "ccnl-laterizi-industria-2020",
+        "section": "Art. 32"
+      },
+      "discriminant": "rescue_overtime",
+      "rule": "ccnl/laterizi-industria-f021:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No F021 bundle value or engine path for Art. 32 (I lavoratori trattenuti oltre il normale orario per prestare la loro opera di assistenza e soccorso nel caso di infortunio di altri lavoratori, d); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+    }
+  ]
 }

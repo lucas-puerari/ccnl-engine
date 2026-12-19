@@ -22,6 +22,7 @@ from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
 from ccnl_engine.working_time.overtime.policies import resolve_overtime_rate
 
 
+@pytest.mark.census("chimica-affini-pmi-unionchimica")
 @pytest.mark.parametrize(
     ("day", "kind", "before", "hours", "expected"),
     [

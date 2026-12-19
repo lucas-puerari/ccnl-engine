@@ -57,6 +57,7 @@ from ccnl_engine.sickness.pay.handlers import (
     episode_pay,
 )
 from ccnl_engine.sickness.short.rules import short_notice, with_short_deduction
+from ccnl_engine.sickness.variant.rules import section_issue
 
 if TYPE_CHECKING:
     from datetime import date
@@ -226,6 +227,8 @@ def _handle_sickness_episode(
         )
         if missing is not None:
             issues = (*issues, missing)
+        elif terms.section_unstated:
+            issues = (*issues, section_issue())
     effect = EventEffect(
         decisions=[episode_decision(event, span, pay, terms, issues)],
         issues=list(issues),

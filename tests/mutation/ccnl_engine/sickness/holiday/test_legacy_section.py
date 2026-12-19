@@ -36,7 +36,7 @@ from tests.knowledge.ccnl_engine.seniority.builders import new_hire
             "4",
             Decimal("504.61"),
             Decimal("336.37"),
-            Decimal("28.04"),
+            Decimal("138.85"),
         ),
         (
             "logistica-trasporto-confetra-viaggiante",
@@ -52,9 +52,9 @@ def test_legacy_section_holiday_in_sickness(
 ) -> None:
     """May 1 is one of six paid days May 1-8, at two-thirds INPS.
 
-    Non-travelling daily pay is 504.61 / 6 = 84.10 (the EDR 2021 is out of
-    the quota); its INPS daily
-    share is 336.37 / 6 = 56.06, so 84.10 - 56.06 = 28.04.
+    Non-travelling: the employer of section two takes the sickness of art.
+    77 c. 8, the whole net pay for the first six months, so days 121-128
+    are topped up in full (138.85), the holiday of art. 71 c. 5 within it.
     Travelling: 548.28 / 6 = 91.38, 365.48 / 6 = 60.91,
     and 91.38 - 60.91 = 30.47. Without eligibility no top-up is due.
     """
