@@ -27,6 +27,7 @@ def _chain(
     )
 
 
+@pytest.mark.census("pulizia-artigianato-confartigianato")
 @pytest.mark.parametrize(
     ("level", "day", "base", "special"),
     [

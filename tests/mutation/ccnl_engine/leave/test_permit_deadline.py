@@ -258,6 +258,7 @@ def test_hourly_elements_are_added_only_when_stated_at_expiry() -> None:
 _ORTO = "ortofrutticoli-agrumari"
 
 
+@pytest.mark.census("ortofrutticoli-agrumari")
 @pytest.mark.parametrize(
     ("carryover", "period", "paid"),
     [

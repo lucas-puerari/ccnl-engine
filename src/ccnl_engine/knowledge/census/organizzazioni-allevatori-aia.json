@@ -1,5 +1,1222 @@
 {
   "schema_version": 1,
   "ccnl_id": "organizzazioni-allevatori-aia",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_five_six_day",
+      "institute": "annual_leave",
+      "variant": "five_six_day",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 21"
+      },
+      "discriminant": "five_six_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.leave_rules.week_days_annual_days",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_aia_ferie_text.py::test_the_ferie_of_the_week[five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_aia_ferie_text.py::test_the_ferie_of_the_week[six-days]"
+      ],
+      "remediation": "Recheck the 30 and 26 days of art. 21 against the signed text when it changes."
+    },
+    {
+      "id": "annual_leave_solidarity",
+      "institute": "annual_leave",
+      "variant": "solidarity",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 21"
+      },
+      "discriminant": "solidarity",
+      "rule": "ccnl/organizzazioni-allevatori-aia:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/solidarity for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "annual_leave_termination_payout",
+      "institute": "annual_leave",
+      "variant": "termination_payout",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 21"
+      },
+      "discriminant": "termination_payout",
+      "rule": "ccnl/organizzazioni-allevatori-aia:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/termination_payout for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "annual_leave_vertical_part_time",
+      "institute": "annual_leave",
+      "variant": "vertical_part_time",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 10"
+      },
+      "discriminant": "vertical_part_time",
+      "rule": "ccnl/organizzazioni-allevatori-aia:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/vertical_part_time for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "apprenticeship_duration_by_level",
+      "institute": "apprenticeship",
+      "variant": "duration_by_level",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 9"
+      },
+      "discriminant": "duration_by_level",
+      "rule": "ccnl/organizzazioni-allevatori-aia:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprenticeship/duration_by_level for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "apprenticeship_staged_salary",
+      "institute": "apprenticeship",
+      "variant": "staged_salary",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 9"
+      },
+      "discriminant": "staged_salary",
+      "rule": "ccnl/organizzazioni-allevatori-aia:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprenticeship/staged_salary for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "base_salary_career_progression_15_years",
+      "institute": "base_salary",
+      "variant": "career_progression_15_years",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 6"
+      },
+      "discriminant": "career_progression_15_years",
+      "rule": "ccnl/organizzazioni-allevatori-aia:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/career_progression_15_years for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "base_salary_career_progression_7_years",
+      "institute": "base_salary",
+      "variant": "career_progression_7_years",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 6"
+      },
+      "discriminant": "career_progression_7_years",
+      "rule": "ccnl/organizzazioni-allevatori-aia:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/career_progression_7_years for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "base_salary_cohort_transition_2025",
+      "institute": "base_salary",
+      "variant": "cohort_transition_2025",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 6"
+      },
+      "discriminant": "cohort_transition_2025",
+      "rule": "ccnl/organizzazioni-allevatori-aia:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/cohort_transition_2025 for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "base_salary_economic_progression",
+      "institute": "base_salary",
+      "variant": "economic_progression",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 6"
+      },
+      "discriminant": "economic_progression",
+      "rule": "ccnl/organizzazioni-allevatori-aia:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/economic_progression for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "base_salary_hourly_divisor",
+      "institute": "base_salary",
+      "variant": "hourly_divisor",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 15"
+      },
+      "discriminant": "hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.hourly_divisor",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_1_2.py::TestLoadOrganizzazioniAllevatoriAia::test_organizzazioni_allevatori_aia_hourly_divisor"
+      ],
+      "remediation": "Recheck the linked test and bundle against Art. 15 at renewal."
+    },
+    {
+      "id": "base_salary_junior_two_years",
+      "institute": "base_salary",
+      "variant": "junior_two_years",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 6"
+      },
+      "discriminant": "junior_two_years",
+      "rule": "ccnl/organizzazioni-allevatori-aia:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/junior_two_years for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "base_salary_levels_2025_2026",
+      "institute": "base_salary",
+      "variant": "levels_2025_2026",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 16 / Allegato 2"
+      },
+      "discriminant": "levels_2025_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#levels[*].base_salary has related data; add a text-specific collected scenario for this variant and verify all quoted values."
+    },
+    {
+      "id": "base_salary_promotion_three_months",
+      "institute": "base_salary",
+      "variant": "promotion_three_months",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 8"
+      },
+      "discriminant": "promotion_three_months",
+      "rule": "ccnl/organizzazioni-allevatori-aia:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/promotion_three_months for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "bilingual_allowance_company",
+      "institute": "bilingual_allowance",
+      "variant": "company",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 44"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/organizzazioni-allevatori-aia:bilingual_allowance",
+      "calculation": "bilingual_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bilingual_allowance/company for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "board_lodging_institutional",
+      "institute": "board_lodging",
+      "variant": "institutional",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 12"
+      },
+      "discriminant": "institutional",
+      "rule": "ccnl/organizzazioni-allevatori-aia:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement board_lodging/institutional for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "board_lodging_mission",
+      "institute": "board_lodging",
+      "variant": "mission",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 25"
+      },
+      "discriminant": "mission",
+      "rule": "ccnl/organizzazioni-allevatori-aia:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement board_lodging/mission for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 3(d)"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/organizzazioni-allevatori-aia:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/company for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "cash_allowance_national_7_percent",
+      "institute": "cash_allowance",
+      "variant": "national_7_percent",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 19"
+      },
+      "discriminant": "national_7_percent",
+      "rule": "ccnl/organizzazioni-allevatori-aia:cash_allowance",
+      "calculation": "cash_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement cash_allowance/national_7_percent for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "cash_allowance_territorial_up_to_8",
+      "institute": "cash_allowance",
+      "variant": "territorial_up_to_8",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 44"
+      },
+      "discriminant": "territorial_up_to_8",
+      "rule": "ccnl/organizzazioni-allevatori-aia:cash_allowance",
+      "calculation": "cash_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement cash_allowance/territorial_up_to_8 for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "compensatory_rest_mission",
+      "institute": "compensatory_rest",
+      "variant": "mission",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 25"
+      },
+      "discriminant": "mission",
+      "rule": "ccnl/organizzazioni-allevatori-aia:compensatory_rest",
+      "calculation": "compensatory_rest",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement compensatory_rest/mission for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "disciplinary_deduction_four_hours",
+      "institute": "disciplinary_deduction",
+      "variant": "four_hours",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 34"
+      },
+      "discriminant": "four_hours",
+      "rule": "ccnl/organizzazioni-allevatori-aia:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement disciplinary_deduction/four_hours for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "disciplinary_suspension_half_two_thirds",
+      "institute": "disciplinary_suspension",
+      "variant": "half_two_thirds",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 34"
+      },
+      "discriminant": "half_two_thirds",
+      "rule": "ccnl/organizzazioni-allevatori-aia:disciplinary_suspension",
+      "calculation": "disciplinary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement disciplinary_suspension/half_two_thirds for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "fixed_term_proportional",
+      "institute": "fixed_term",
+      "variant": "proportional",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 5"
+      },
+      "discriminant": "proportional",
+      "rule": "ccnl/organizzazioni-allevatori-aia:fixed_term",
+      "calculation": "fixed_term",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_term/proportional for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "fourteenth_month_general",
+      "institute": "fourteenth_month",
+      "variant": "general",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 17"
+      },
+      "discriminant": "general",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.additional_months",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.additional_months has related data; add a text-specific collected scenario for this variant and verify all quoted values."
+    },
+    {
+      "id": "function_allowance_quadri_13_percent",
+      "institute": "function_allowance",
+      "variant": "quadri_13_percent",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 19"
+      },
+      "discriminant": "quadri_13_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#levels[*].fixed_allowances",
+      "calculation": "function_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_1_2.py::TestLoadOrganizzazioniAllevatoriAia::test_organizzazioni_allevatori_aia_quadro_month"
+      ],
+      "remediation": "Recheck the linked test and bundle against Art. 19 at renewal."
+    },
+    {
+      "id": "health_fund_fida_formula_2023",
+      "institute": "health_fund",
+      "variant": "fida_formula_2023",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 27"
+      },
+      "discriminant": "fida_formula_2023",
+      "rule": "ccnl/organizzazioni-allevatori-aia:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/fida_formula_2023 for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "higher_duties_temporary",
+      "institute": "higher_duties",
+      "variant": "temporary",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 8"
+      },
+      "discriminant": "temporary",
+      "rule": "ccnl/organizzazioni-allevatori-aia:higher_duties",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement higher_duties/temporary for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "marriage_leave_fifteen_days",
+      "institute": "marriage_leave",
+      "variant": "fifteen_days",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 22"
+      },
+      "discriminant": "fifteen_days",
+      "rule": "ccnl/organizzazioni-allevatori-aia:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement marriage_leave/fifteen_days for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "maternity_full_pay",
+      "institute": "maternity",
+      "variant": "full_pay",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 22"
+      },
+      "discriminant": "full_pay",
+      "rule": "ccnl/organizzazioni-allevatori-aia:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement maternity/full_pay for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "meal_ticket_company",
+      "institute": "meal_ticket",
+      "variant": "company",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 44"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/organizzazioni-allevatori-aia:meal_ticket",
+      "calculation": "meal_ticket",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement meal_ticket/company for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "overtime_day_holiday_night",
+      "institute": "overtime",
+      "variant": "day_holiday_night",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 15"
+      },
+      "discriminant": "day_holiday_night",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_aia_overtime_text.py::test_four_overtime_hours_at_the_rate_of_their_kind[day-30]",
+        "tests/knowledge/ccnl_engine/working_time/test_aia_overtime_text.py::test_four_overtime_hours_at_the_rate_of_their_kind[night-50]",
+        "tests/knowledge/ccnl_engine/working_time/test_aia_overtime_text.py::test_four_overtime_hours_at_the_rate_of_their_kind[holiday-50]"
+      ],
+      "remediation": "Recheck the rates of art. 15 against the signed text when it changes."
+    },
+    {
+      "id": "overtime_holiday_night_70_percent",
+      "institute": "overtime",
+      "variant": "holiday_night_70_percent",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 15"
+      },
+      "discriminant": "holiday_night_70_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_aia_overtime_text.py::test_four_overtime_hours_at_the_rate_of_their_kind[night-holiday-70]"
+      ],
+      "remediation": "Recheck the rate of art. 15 against the signed text when it changes."
+    },
+    {
+      "id": "overtime_quadri_exempt",
+      "institute": "overtime",
+      "variant": "quadri_exempt",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 15"
+      },
+      "discriminant": "quadri_exempt",
+      "rule": "ccnl/organizzazioni-allevatori-aia:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/quadri_exempt for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "paid_leave_bereavement_three_days",
+      "institute": "paid_leave",
+      "variant": "bereavement_three_days",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 22"
+      },
+      "discriminant": "bereavement_three_days",
+      "rule": "ccnl/organizzazioni-allevatori-aia:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/bereavement_three_days for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "paid_leave_birth_two_days",
+      "institute": "paid_leave",
+      "variant": "birth_two_days",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 22"
+      },
+      "discriminant": "birth_two_days",
+      "rule": "ccnl/organizzazioni-allevatori-aia:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/birth_two_days for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "paid_leave_medical_visits",
+      "institute": "paid_leave",
+      "variant": "medical_visits",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 31(d)"
+      },
+      "discriminant": "medical_visits",
+      "rule": "ccnl/organizzazioni-allevatori-aia:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/medical_visits for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "paid_leave_ordinary_24_hours",
+      "institute": "paid_leave",
+      "variant": "ordinary_24_hours",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 22"
+      },
+      "discriminant": "ordinary_24_hours",
+      "rule": "ccnl/organizzazioni-allevatori-aia:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/ordinary_24_hours for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "paid_leave_rls_hours",
+      "institute": "paid_leave",
+      "variant": "rls_hours",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 32"
+      },
+      "discriminant": "rls_hours",
+      "rule": "ccnl/organizzazioni-allevatori-aia:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/rls_hours for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "paid_leave_technicians_extra_two_days",
+      "institute": "paid_leave",
+      "variant": "technicians_extra_two_days",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 22"
+      },
+      "discriminant": "technicians_extra_two_days",
+      "rule": "ccnl/organizzazioni-allevatori-aia:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/technicians_extra_two_days for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "paid_leave_union_assembly",
+      "institute": "paid_leave",
+      "variant": "union_assembly",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 53"
+      },
+      "discriminant": "union_assembly",
+      "rule": "ccnl/organizzazioni-allevatori-aia:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/union_assembly for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "paid_leave_union_representatives",
+      "institute": "paid_leave",
+      "variant": "union_representatives",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 51"
+      },
+      "discriminant": "union_representatives",
+      "rule": "ccnl/organizzazioni-allevatori-aia:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/union_representatives for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "parental_leave_inps_advance",
+      "institute": "parental_leave",
+      "variant": "inps_advance",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 22"
+      },
+      "discriminant": "inps_advance",
+      "rule": "ccnl/organizzazioni-allevatori-aia:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement parental_leave/inps_advance for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "part_time_flexible_40",
+      "institute": "part_time",
+      "variant": "flexible_40",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 10"
+      },
+      "discriminant": "flexible_40",
+      "rule": "ccnl/organizzazioni-allevatori-aia:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/flexible_40 for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "part_time_proportional",
+      "institute": "part_time",
+      "variant": "proportional",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 10"
+      },
+      "discriminant": "proportional",
+      "rule": "ccnl/organizzazioni-allevatori-aia:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/proportional for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "part_time_supplemental_20_40",
+      "institute": "part_time",
+      "variant": "supplemental_20_40",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 10"
+      },
+      "discriminant": "supplemental_20_40",
+      "rule": "ccnl/organizzazioni-allevatori-aia:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/supplemental_20_40 for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "pension_fund_agrifondo_employee_1_2_percent",
+      "institute": "pension_fund",
+      "variant": "agrifondo_employee_1_2_percent",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 55"
+      },
+      "discriminant": "agrifondo_employee_1_2_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.employer_funds",
+      "calculation": "pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_aia_agrifondo_text.py::test_one_point_two_percent_of_the_tfr_base[employee]"
+      ],
+      "remediation": "Recheck the 1.2% of art. 55 against the signed text when it changes."
+    },
+    {
+      "id": "pension_fund_agrifondo_employer_1_2_percent",
+      "institute": "pension_fund",
+      "variant": "agrifondo_employer_1_2_percent",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 55"
+      },
+      "discriminant": "agrifondo_employer_1_2_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.employer_funds",
+      "calculation": "pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_aia_agrifondo_text.py::test_one_point_two_percent_of_the_tfr_base[employer]"
+      ],
+      "remediation": "Recheck the 1.2% of art. 55 against the signed text when it changes."
+    },
+    {
+      "id": "pension_fund_tfr_transfer",
+      "institute": "pension_fund",
+      "variant": "tfr_transfer",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 55"
+      },
+      "discriminant": "tfr_transfer",
+      "rule": "ccnl/organizzazioni-allevatori-aia:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_fund/tfr_transfer for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "project_allowance_range_67_250",
+      "institute": "project_allowance",
+      "variant": "range_67_250",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 19"
+      },
+      "discriminant": "range_67_250",
+      "rule": "ccnl/organizzazioni-allevatori-aia:project_allowance",
+      "calculation": "project_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement project_allowance/range_67_250 for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "seniority_pre_2011_2007_reference",
+      "institute": "seniority",
+      "variant": "pre_2011_2007_reference",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 18"
+      },
+      "discriminant": "pre_2011_2007_reference",
+      "rule": "ccnl/organizzazioni-allevatori-aia:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/pre_2011_2007_reference for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "seniority_ten_biennial",
+      "institute": "seniority",
+      "variant": "ten_biennial",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 18"
+      },
+      "discriminant": "ten_biennial",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.seniority_increments has related data; add a text-specific collected scenario for this variant and verify all quoted values."
+    },
+    {
+      "id": "seniority_transition_2025",
+      "institute": "seniority",
+      "variant": "transition_2025",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 18"
+      },
+      "discriminant": "transition_2025",
+      "rule": "ccnl/organizzazioni-allevatori-aia:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/transition_2025 for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "sickness_apprentice",
+      "institute": "sickness",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 9"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/organizzazioni-allevatori-aia:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/apprentice for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "sickness_oncology_extra_half",
+      "institute": "sickness",
+      "variant": "oncology_extra_half",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 26"
+      },
+      "discriminant": "oncology_extra_half",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.sickness_rules.cumulation",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_aia_sickness_injury_text.py::test_an_oncological_disease_keeps_half_pay_past_the_year"
+      ],
+      "remediation": "Recheck the 50% of the first six months of the extended comporto (art. 26) when the text changes."
+    },
+    {
+      "id": "sickness_six_months_full_six_half",
+      "institute": "sickness",
+      "variant": "six_months_full_six_half",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 26"
+      },
+      "discriminant": "six_months_full_six_half",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_aia_sickness_injury_text.py::test_six_months_full_and_six_half_then_the_comporto[day-184]",
+        "tests/knowledge/ccnl_engine/sickness/test_aia_sickness_injury_text.py::test_six_months_full_and_six_half_then_the_comporto[day-366]"
+      ],
+      "remediation": "Count the injury days in the sickness count of the last twelve months (art. 26: 'le interruzioni per malattia o per infortunio si sommano'); each kind is counted alone today."
+    },
+    {
+      "id": "study_leave_two_hundred_hours",
+      "institute": "study_leave",
+      "variant": "two_hundred_hours",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 23"
+      },
+      "discriminant": "two_hundred_hours",
+      "rule": "ccnl/organizzazioni-allevatori-aia:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement study_leave/two_hundred_hours for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "sunday_holiday_sunday_overlap",
+      "institute": "sunday_holiday",
+      "variant": "sunday_overlap",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 14"
+      },
+      "discriminant": "sunday_overlap",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.sunday_holidays has related data; add a text-specific collected scenario for this variant and verify all quoted values."
+    },
+    {
+      "id": "termination_notice_area_seniority",
+      "institute": "termination_notice",
+      "variant": "area_seniority",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 36"
+      },
+      "discriminant": "area_seniority",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_aia_notice_by_area_from_the_middle_of_the_month[1/2-8-2026-11-15]",
+        "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_aia_notice_by_area_from_the_middle_of_the_month[2/3-6-2026-09-15]"
+      ],
+      "remediation": "Recheck the linked test and bundle against Art. 36 at renewal."
+    },
+    {
+      "id": "termination_notice_conventional_seniority",
+      "institute": "termination_notice",
+      "variant": "conventional_seniority",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 41"
+      },
+      "discriminant": "conventional_seniority",
+      "rule": "ccnl/organizzazioni-allevatori-aia:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/conventional_seniority for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "termination_notice_death",
+      "institute": "termination_notice",
+      "variant": "death",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 40"
+      },
+      "discriminant": "death",
+      "rule": "ccnl/organizzazioni-allevatori-aia:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/death for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "termination_notice_hires_2021",
+      "institute": "termination_notice",
+      "variant": "hires_2021",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 36"
+      },
+      "discriminant": "hires_2021",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.notice has related data; add a text-specific collected scenario for this variant and verify all quoted values."
+    },
+    {
+      "id": "termination_notice_indemnity",
+      "institute": "termination_notice",
+      "variant": "indemnity",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 36"
+      },
+      "discriminant": "indemnity",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.notice has related data; add a text-specific collected scenario for this variant and verify all quoted values."
+    },
+    {
+      "id": "termination_notice_part_time",
+      "institute": "termination_notice",
+      "variant": "part_time",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 10"
+      },
+      "discriminant": "part_time",
+      "rule": "ccnl/organizzazioni-allevatori-aia:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/part_time for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "termination_notice_resignation_half",
+      "institute": "termination_notice",
+      "variant": "resignation_half",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 36"
+      },
+      "discriminant": "resignation_half",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.notice has related data; add a text-specific collected scenario for this variant and verify all quoted values."
+    },
+    {
+      "id": "termination_tfr_enpaia",
+      "institute": "termination_tfr",
+      "variant": "enpaia",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 39"
+      },
+      "discriminant": "enpaia",
+      "rule": "ccnl/organizzazioni-allevatori-aia:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/enpaia for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "termination_tfr_probation",
+      "institute": "termination_tfr",
+      "variant": "probation",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 5"
+      },
+      "discriminant": "probation",
+      "rule": "ccnl/organizzazioni-allevatori-aia:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/probation for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "thirteenth_month_general",
+      "institute": "thirteenth_month",
+      "variant": "general",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 17"
+      },
+      "discriminant": "general",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.additional_months has related data; add a text-specific collected scenario for this variant and verify all quoted values."
+    },
+    {
+      "id": "time_bank_cash_out_18_months",
+      "institute": "time_bank",
+      "variant": "cash_out_18_months",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 11"
+      },
+      "discriminant": "cash_out_18_months",
+      "rule": "ccnl/organizzazioni-allevatori-aia:time_bank",
+      "calculation": "time_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement time_bank/cash_out_18_months for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "travel_expenses_car_aci",
+      "institute": "travel_expenses",
+      "variant": "car_aci",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 12"
+      },
+      "discriminant": "car_aci",
+      "rule": "ccnl/organizzazioni-allevatori-aia:travel_expenses",
+      "calculation": "travel_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_expenses/car_aci for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "travel_expenses_mission_domestic_foreign",
+      "institute": "travel_expenses",
+      "variant": "mission_domestic_foreign",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 25"
+      },
+      "discriminant": "mission_domestic_foreign",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.travel_allowance",
+      "calculation": "travel_expenses",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_travel_batch_bands.py::test_aia_pays_the_fraction_of_the_day[10-False-9.00]",
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_travel_batch_bands.py::test_aia_pays_the_fraction_of_the_day[13-True-36.00]"
+      ],
+      "remediation": "Recheck the linked test and bundle against Art. 25 at renewal."
+    },
+    {
+      "id": "union_dues_delegated",
+      "institute": "union_dues",
+      "variant": "delegated",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 52"
+      },
+      "discriminant": "delegated",
+      "rule": "ccnl/organizzazioni-allevatori-aia:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_dues/delegated for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "unpaid_leave_six_months",
+      "institute": "unpaid_leave",
+      "variant": "six_months",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 22"
+      },
+      "discriminant": "six_months",
+      "rule": "ccnl/organizzazioni-allevatori-aia:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid_leave/six_months for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "vacancy_allowance_general",
+      "institute": "vacancy_allowance",
+      "variant": "general",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 3(c)"
+      },
+      "discriminant": "general",
+      "rule": "ccnl/organizzazioni-allevatori-aia:vacancy_allowance",
+      "calculation": "vacancy_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement vacancy_allowance/general for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "weekly_rest_sunday",
+      "institute": "weekly_rest",
+      "variant": "sunday",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 14"
+      },
+      "discriminant": "sunday",
+      "rule": "ccnl/organizzazioni-allevatori-aia:weekly_rest",
+      "calculation": "weekly_rest",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement weekly_rest/sunday for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "working_hours_vdt_paid_break",
+      "institute": "working_hours",
+      "variant": "vdt_paid_break",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 32"
+      },
+      "discriminant": "vdt_paid_break",
+      "rule": "ccnl/organizzazioni-allevatori-aia:working_hours",
+      "calculation": "working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement working_hours/vdt_paid_break for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "working_hours_weekly_38",
+      "institute": "working_hours",
+      "variant": "weekly_38",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 11"
+      },
+      "discriminant": "weekly_38",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.hourly_divisor",
+      "calculation": "working_hours",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.hourly_divisor has related data; add a text-specific collected scenario for this variant and verify all quoted values."
+    },
+    {
+      "id": "workplace_injury_apprentice",
+      "institute": "workplace_injury",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 9"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/organizzazioni-allevatori-aia:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement workplace_injury/apprentice for this CCNL with dated facts and a collected text-specific test."
+    },
+    {
+      "id": "workplace_injury_six_months_full_six_half",
+      "institute": "workplace_injury",
+      "variant": "six_months_full_six_half",
+      "source": {
+        "document_id": "aia-ccnl-2023-accordo-2024",
+        "section": "Art. 26"
+      },
+      "discriminant": "six_months_full_six_half",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_aia_sickness_injury_text.py::test_an_injury_in_the_first_six_months_is_topped_up",
+        "tests/knowledge/ccnl_engine/sickness/test_aia_sickness_injury_text.py::test_an_injury_past_six_months_is_inail_alone"
+      ],
+      "remediation": "Count the sickness days of the last twelve months in the injury bands (art. 26); each injury episode is counted alone today."
+    }
+  ]
 }
