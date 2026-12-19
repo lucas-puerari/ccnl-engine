@@ -71,6 +71,7 @@ def _daily(hours: str, overnight: bool | None, *, abroad: bool = False) -> objec
     return decision.inputs["daily_amount"]
 
 
+@pytest.mark.census("autostrade-trafori")
 @pytest.mark.parametrize(
     ("hours", "overnight", "daily"),
     [

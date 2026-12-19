@@ -101,6 +101,7 @@ class TestLoadPuliziaArtigianatoConfartigianato:
         assert si.maximum_count == 5
 
 
+@pytest.mark.census("aziende-termali-federterme")
 class TestLoadAziendeTermaliFederterme:
     """Unit tests for CCNL Aziende Termali Federterme (K461)."""
 
