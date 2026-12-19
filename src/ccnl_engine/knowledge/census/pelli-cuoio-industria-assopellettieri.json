@@ -2180,11 +2180,13 @@
         "section": "Art. 72"
       },
       "discriminant": "apprentice_resignation",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_an_apprentice_who_resigns_owes_the_notice"
+      ],
+      "remediation": "Art. 72: the apprentice who resigns owes the notice of arts. 81, 89 and 98 by category, level and service; recheck at the next renewal."
     },
     {
       "id": "termination_notice_fixed_term_early_resignation",
@@ -2195,11 +2197,14 @@
         "section": "Art. 31, 6"
       },
       "discriminant": "fixed_term_early_resignation",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.fixed_term_resignation",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_a_fixed_term_resigned_early_owes_the_notice[operaio]",
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_a_fixed_term_resigned_early_owes_the_notice[impiegato]"
+      ],
+      "remediation": "Art. 31: the operai one week, the others the resignation terms of arts. 89 and 98; recheck at the next renewal whether art. 31 still confirms the week."
     },
     {
       "id": "termination_notice_fixed_term_early_resignation_2023",
@@ -2210,11 +2215,14 @@
         "section": "Art. 31"
       },
       "discriminant": "fixed_term_early_resignation_2023",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.fixed_term_resignation",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_a_fixed_term_resigned_early_owes_the_notice[operaio]",
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_a_fixed_term_resigned_early_owes_the_notice[impiegato]"
+      ],
+      "remediation": "Art. 31: the operai one week, the others the resignation terms of arts. 89 and 98; recheck at the next renewal whether art. 31 still confirms the week."
     },
     {
       "id": "termination_notice_impiegati_2023",
@@ -2227,9 +2235,12 @@
       "discriminant": "impiegati_2023",
       "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/termination/notice/services.py."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_the_dismissal_months[impiegati]",
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_a_quadro_takes_the_level_6_terms"
+      ],
+      "remediation": "Recheck art. 98 at the next renewal."
     },
     {
       "id": "termination_notice_impiegati_resignation",
@@ -2240,11 +2251,14 @@
         "section": "Art. 98"
       },
       "discriminant": "impiegati_resignation",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The bundle has dismissal bands but NO half-duration resignation bands for impiegati/intermedi; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_a_resignation_owes_half[impiegati]",
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_a_quadro_takes_the_level_6_terms"
+      ],
+      "remediation": "Half of the dismissal terms from the 2021 ipotesi, kept by the worker-favourable reading of 2026-12-19 although the 2023 text omits the sentence; recheck at the next renewal."
     },
     {
       "id": "termination_notice_intermedi_2023",
@@ -2257,9 +2271,11 @@
       "discriminant": "intermedi_2023",
       "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/termination/notice/services.py."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_the_dismissal_months[intermedi]"
+      ],
+      "remediation": "Recheck art. 89 at the next renewal."
     },
     {
       "id": "termination_notice_intermedi_resignation",
@@ -2270,11 +2286,13 @@
         "section": "Art. 89"
       },
       "discriminant": "intermedi_resignation",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The bundle has dismissal bands but NO half-duration resignation bands for impiegati/intermedi; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_a_resignation_owes_half[intermedi]"
+      ],
+      "remediation": "Half of the dismissal terms from the 2021 ipotesi, kept by the worker-favourable reading of 2026-12-19 although the 2023 text omits the sentence; recheck at the next renewal."
     },
     {
       "id": "termination_notice_operai",
@@ -2287,9 +2305,12 @@
       "discriminant": "operai",
       "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The 2021 one-week notice differs from 2023 tiered notice; reconcile active signed terms before claiming an output test. Engine consumer: src/ccnl_engine/termination/notice/services.py."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_the_operai_weeks[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_the_operai_weeks[resignation]"
+      ],
+      "remediation": "The one week of the 2021 ipotesi is for the early resignation of a fixed-term operaio (art. 31), a separate row; recheck art. 81 at the next renewal."
     },
     {
       "id": "termination_notice_operai_2023",
@@ -2302,9 +2323,12 @@
       "discriminant": "operai_2023",
       "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/termination/notice/services.py."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_the_operai_weeks[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_the_operai_weeks[resignation]"
+      ],
+      "remediation": "Recheck art. 81 at the next renewal."
     },
     {
       "id": "termination_notice_probation_no_notice",
@@ -2315,11 +2339,14 @@
         "section": "Art. 32"
       },
       "discriminant": "probation_no_notice",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_no_notice_in_probation[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_no_notice_in_probation[resignation]"
+      ],
+      "remediation": "Art. 32: no notice in probation, the statutory rule of the engine (EmploymentPeriod.probation_until); recheck at the next renewal."
     },
     {
       "id": "termination_notice_protected_maternity_resignation",
@@ -2330,11 +2357,13 @@
         "section": "Annex VIII, Articolo 55"
       },
       "discriminant": "protected_maternity_resignation",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_a_protected_mother_is_paid_the_dismissal_notice"
+      ],
+      "remediation": "Allegato VIII with D.Lgs. 151/2001 art. 55: the employer pays the dismissal notice (EmploymentPeriod.naspi_case protected maternity); recheck at the next renewal."
     },
     {
       "id": "termination_notice_refused_transfer",
@@ -2345,11 +2374,14 @@
         "section": "Art. 51"
       },
       "discriminant": "refused_transfer",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_a_refused_transfer_is_a_dismissal[refused-transfer]",
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_a_refused_transfer_is_a_dismissal[reserved-at-hiring]"
+      ],
+      "remediation": "Art. 51: the caller states a refused transfer as a dismissal (EmploymentPeriod.ended_by), with just cause for an impiegato of level 6 or 5 whose hiring reserved the transfer and no force majeure; recheck at the next renewal."
     },
     {
       "id": "termination_tfr_advance_two_times_large_employer",
@@ -2495,11 +2527,15 @@
         "section": "Art. 50"
       },
       "discriminant": "excess_travel_hours",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:travel",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.travel_allowance",
       "calculation": "travel",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pelli_travel_hours_text.py::test_each_travel_hour_pays_the_hourly_minimo",
+        "tests/knowledge/ccnl_engine/working_time/test_pelli_travel_hours_text.py::test_one_hour",
+        "tests/knowledge/ccnl_engine/working_time/test_pelli_travel_hours_text.py::test_nothing_within_the_municipality"
+      ],
+      "remediation": "Recheck art. 50 at the next renewal; the workers not subject to the limit of the working hours are left to the caller."
     },
     {
       "id": "travel_reimbursed_expenses",
@@ -2512,9 +2548,9 @@
       "discriminant": "reimbursed_expenses",
       "rule": "ccnl/pelli-cuoio-industria-assopellettieri:travel",
       "calculation": "travel",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "remediation": "Travel, board and lodging are refunded on a documented note or an agreed amount: an expense refund outside the pay, which the caller books apart."
     },
     {
       "id": "travel_travel_time",
@@ -2525,11 +2561,15 @@
         "section": "Art. 50"
       },
       "discriminant": "travel_time",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:travel",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.travel_allowance",
       "calculation": "travel",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pelli_travel_hours_text.py::test_each_travel_hour_pays_the_hourly_minimo",
+        "tests/knowledge/ccnl_engine/working_time/test_pelli_travel_hours_text.py::test_one_hour",
+        "tests/knowledge/ccnl_engine/working_time/test_pelli_travel_hours_text.py::test_nothing_within_the_municipality"
+      ],
+      "remediation": "Recheck art. 50 at the next renewal; the workers not subject to the limit of the working hours are left to the caller."
     },
     {
       "id": "union_dues_authorised",

@@ -93,9 +93,11 @@
       "discriminant": "ae1_superminimum",
       "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#levels[AE1].base_salary",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle stores levels[AE1].base_salary; no collected test proves the full contractual value/variant. Add a focused calculation test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_cemento_minimi_2025_text.py::test_every_cell_of_the_minimi_table"
+      ],
+      "remediation": "Recheck art. 44 at the next renewal."
     },
     {
       "id": "base_salary_contingency_edr",
@@ -185,9 +187,14 @@
       "discriminant": "increases_2026_2027",
       "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#levels[*].base_salary",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle stores levels[*].base_salary; no collected test proves the full contractual value/variant. Add a focused calculation test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_cemento_minimi_2025_text.py::test_each_tranche_adds_the_signed_increase",
+        "tests/knowledge/ccnl_engine/compensation/test_cemento_minimi_2025_text.py::test_the_tranches_start_in_october[october-2026]",
+        "tests/knowledge/ccnl_engine/compensation/test_cemento_minimi_2025_text.py::test_the_tranches_start_in_october[november-2026]",
+        "tests/knowledge/ccnl_engine/compensation/test_cemento_minimi_2025_text.py::test_the_tranches_start_in_october[october-2027]"
+      ],
+      "remediation": "Recheck art. 44 at the next renewal; the tranches start in October by the worker-favourable reading of 2026-12-19 (p. 133 prints December)."
     },
     {
       "id": "base_salary_monthly_levels",
@@ -200,9 +207,11 @@
       "discriminant": "monthly_levels",
       "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#levels[*].base_salary",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle stores all 12 level pay tables: 2026-10-01 AS3 1751.82 and 2027-10-01 AS3 1806.82, matching the minimi table. Collected tests cover only 2024/2025 AS3, not these tranches or other levels; add focused 2026/2027 pay-calculation tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_cemento_minimi_2025_text.py::test_every_cell_of_the_minimi_table"
+      ],
+      "remediation": "Recheck art. 44 at the next renewal."
     },
     {
       "id": "base_salary_monthly_operai",
@@ -2116,9 +2125,14 @@
       "discriminant": "day_10",
       "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.travel_allowance",
       "calculation": "src/ccnl_engine: travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle travel_allowance daily_share maps 10% to 0.22*(1-0.5454545455) with >8-hour trigger; numerical approximation may differ at cent rounding; test exactly 10% x 8/175 and boundary."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_cemento_travel_text.py::test_ten_percent_to_the_cent_without_an_overnight_stay",
+        "tests/knowledge/ccnl_engine/working_time/test_cemento_travel_text.py::test_the_normal_day_of_eight_hours_pays_nothing[normal-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_cemento_travel_text.py::test_the_normal_day_of_eight_hours_pays_nothing[past-the-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_cemento_travel_text.py::test_the_normal_day_of_eight_hours_pays_nothing[whole-day]"
+      ],
+      "remediation": "Recheck the 10% and 8/175 of art. 75 at the next renewal."
     },
     {
       "id": "travel_allowance_overnight_22",
@@ -2131,9 +2145,11 @@
       "discriminant": "overnight_22",
       "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.travel_allowance",
       "calculation": "src/ccnl_engine: travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle stores work_rules.travel_allowance; no collected test proves the full contractual value/variant. Add a focused calculation test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_cemento_travel_text.py::test_twenty_two_percent_with_an_overnight_stay"
+      ],
+      "remediation": "Recheck the 22% and 8/175 of art. 75 at the next renewal."
     },
     {
       "id": "travel_allowance_reimbursements",

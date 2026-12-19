@@ -27,6 +27,11 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
 )
 from ccnl_engine.extra_month.settlement.services import ExtraMonthSettlement
+from ccnl_engine.fund.health.alternative.rules import (
+    a_choice,
+    element_holder,
+    one_per_group,
+)
 from ccnl_engine.fund.health.default import (
     CAPABILITY,
     FACT,
@@ -95,10 +100,10 @@ def contractual_funds(ctx: RunContext) -> FundOutcome:
     if not covered:
         return FundOutcome()
     stated = ctx.request.employer.contractual_funds
-    funds = by_default(_one_per_group(covered, stated), stated)
-    chosen = tuple(f for f in funds if _a_choice(f))
+    funds = by_default(one_per_group(covered, stated), stated)
+    chosen = tuple(f for f in funds if a_choice(f))
     if stated is None and chosen:
-        owed = tuple(f for f in funds if not _a_choice(f))
+        owed = tuple(f for f in funds if not a_choice(f))
         posted = _post(ctx, owed, frozenset(f.code for f in owed))
         outcome = FundOutcome(
             elements=posted.elements,
@@ -109,27 +114,11 @@ def contractual_funds(ctx: RunContext) -> FundOutcome:
         )
     else:
         paid = frozenset(stated or ()) | frozenset(
-            f.code for f in funds if not _a_choice(f)
+            f.code for f in funds if not a_choice(f)
         )
         outcome = with_opt_ins(ctx, funds, paid, _post)
     notice = fund_notices(ctx, funds, stated)
     return replace(outcome, issues=(*outcome.issues, *notice))
-
-
-def _a_choice(fund: ContractualFund) -> bool:
-    """Whether the employer chooses between ``fund`` and something else.
-
-    A fund with an elemento distinto, its own or another fund's, or one way
-    of a group, is a choice; a fund owed with no alternative is paid.
-
-    Returns:
-        True when the fund needs ``EmployerProfile.contractual_funds``.
-    """
-    return (
-        fund.alternative is not None
-        or fund.alternative_in is not None
-        or fund.group is not None
-    )
 
 
 def _post(
@@ -140,7 +129,12 @@ def _post(
     Returns:
         The settlement and one decision per fund.
     """
-    parts = [_paid(ctx, f) if f.code in paid else _element(ctx, f) for f in funds]
+    parts = [
+        _paid(ctx, f)
+        if f.code in paid
+        else _unpaid(ctx, element_holder(f, funds, paid))
+        for f in funds
+    ]
     elements = (p for f, p in zip(funds, parts, strict=True) if f.code not in paid)
     return FundOutcome(
         elements=sum((i.amount for p in elements for i in p.items), _ZERO),
@@ -161,28 +155,6 @@ def _post(
             for f, p in zip(funds, parts, strict=True)
         ),
     )
-
-
-def _one_per_group(
-    funds: tuple[ContractualFund, ...], stated: frozenset[str] | None
-) -> tuple[ContractualFund, ...]:
-    """Keep one way of each group of alternative funds.
-
-    Returns:
-        The ungrouped funds and, of each group, the funds the employer
-        names, or its first fund when it names none (or states nothing).
-    """
-    named = stated or frozenset()
-    kept: list[ContractualFund] = []
-    for fund in funds:
-        if fund.group is None:
-            kept.append(fund)
-            continue
-        members = [f for f in funds if f.group == fund.group]
-        chosen = [f for f in members if f.code in named] or members[:1]
-        if fund in chosen:
-            kept.append(fund)
-    return tuple(kept)
 
 
 def _covers(ctx: RunContext, fund: ContractualFund) -> bool:
@@ -342,6 +314,10 @@ def _welfare(
         amount,
     )
     return ExtraMonthSettlement(items=(item,), entries=(entry,))
+
+
+def _unpaid(ctx: RunContext, fund: ContractualFund | None) -> ExtraMonthSettlement:
+    return ExtraMonthSettlement() if fund is None else _element(ctx, fund)
 
 
 def _element(ctx: RunContext, fund: ContractualFund) -> ExtraMonthSettlement:

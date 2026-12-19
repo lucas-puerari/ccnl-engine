@@ -947,14 +947,17 @@
       "variant": "apprentice_hospital",
       "source": {
         "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
-        "section": "Art. 33"
+        "section": "Accordo apprendistato 2012, art. 17 (pp. 191-192)"
       },
       "discriminant": "apprentice_hospital",
       "rule": "ccnl/ced-assoced:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No apprentice-hospital ordinary sickness treatment override in work_rules.sickness_rules; add and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_ced_apprentice_sickness_text.py::test_a_stay_does_not_count",
+        "tests/knowledge/ccnl_engine/sickness/test_ced_apprentice_sickness_text.py::test_a_stay_past_the_cap_keeps_the_ordinary_treatment"
+      ],
+      "remediation": "Recheck art. 17 of the accordo at the next renewal of the apprenticeship rules."
     },
     {
       "id": "sickness_apprentice_outpatient",
@@ -962,14 +965,18 @@
       "variant": "apprentice_outpatient",
       "source": {
         "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
-        "section": "Art. 33"
+        "section": "Accordo apprendistato 2012, art. 17 (pp. 191-192)"
       },
       "discriminant": "apprentice_outpatient",
       "rule": "ccnl/ced-assoced:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No apprentice outpatient 12-day/year cap in work_rules.sickness_rules; add rate/cap and ced-assoced test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_ced_apprentice_sickness_text.py::test_the_apprentices_take_the_cap_the_others_do_not",
+        "tests/knowledge/ccnl_engine/sickness/test_ced_apprentice_sickness_text.py::test_twelve_days_at_home_then_nothing",
+        "tests/knowledge/ccnl_engine/sickness/test_ced_apprentice_sickness_text.py::test_the_days_of_the_year_add_up"
+      ],
+      "remediation": "Recheck art. 17 of the accordo at the next renewal of the apprenticeship rules."
     },
     {
       "id": "sickness_holiday",

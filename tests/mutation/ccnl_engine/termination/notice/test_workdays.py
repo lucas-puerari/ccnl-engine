@@ -23,7 +23,7 @@ from ccnl_engine.calendar.holiday.loaders import load_national_holidays
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.events import NoticeIndemnityEvent
 from ccnl_engine.inputs import EmploymentPeriod, NaspiCase, WorkerCategory
-from ccnl_engine.termination.notice.models import NoticeBand
+from ccnl_engine.termination.notice.band.models import NoticeBand
 from ccnl_engine.termination.notice.types import NoticeStart
 from ccnl_engine.termination.notice.workdays import band_months, period_of
 from tests.knowledge.ccnl_engine.builders_configuration import (
