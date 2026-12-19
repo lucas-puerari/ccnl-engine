@@ -9,7 +9,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | Group | CCNLs | Workers | Weak | Derived | Verified | Aggregator | Anchor |
 |---|---:|---:|---:|---:|---:|---:|---|
 | pubblica-amministrazione | 14 | 7 548 000 | 0 | 316 | 358 | 0 | `funzioni-centrali-aran` |
-| terziario | 44 | 5 131 055 | 0 | 794 | 2387 | 4 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
+| terziario | 44 | 5 131 055 | 0 | 794 | 2389 | 4 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
 | industria | 47 | 5 087 600 | 0 | 1397 | 3670 | 13 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 1 800 000 | 0 | 12 | 76 | 0 | `lavoro-domestico-non-convivente` |
 | artigianato | 8 | 1 244 505 | 0 | 164 | 460 | 2 | `metalmeccanico-artigianato` |
@@ -70,7 +70,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`scuole-materne-fism`](../contracts/scuole-materne-fism.md) | 30 000 | exploratory | 0 | 8 | 61 | party or official | none | none |
 | [`agenzie-viaggio-fiavet`](../contracts/agenzie-viaggio-fiavet.md) | 25 000 | exploratory | 0 | 9 | 64 | party or official | none | none |
 | [`scuole-private-laiche-aninsei`](../contracts/scuole-private-laiche-aninsei.md) | 25 000 | exploratory | 0 | 67 | 45 | party or official | none | none |
-| [`ced-assoced`](../contracts/ced-assoced.md) | 22 000 | exploratory | 0 | 5 | 63 | party or official | none | none |
+| [`ced-assoced`](../contracts/ced-assoced.md) | 22 000 | exploratory | 0 | 5 | 65 | party or official | none | none |
 | [`formazione-professionale`](../contracts/formazione-professionale.md) | 19 800 | exploratory | 0 | 36 | 3 | party or official | none | none |
 | [`rsa-aiop`](../contracts/rsa-aiop.md) | 17 000 | exploratory | 0 | 8 | 91 | party or official | none | none |
 | [`ooss-unsic-confsal`](../contracts/ooss-unsic-confsal.md) | 7 000 | exploratory | 0 | 13 | 24 | party or official | none | none |

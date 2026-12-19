@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 63 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 65 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-07-28 |
-| **Last review** | 2026-12-16 |
+| **Last review** | 2026-12-19 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -80,6 +80,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-04 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: bands[0:day_shift], none.night_work; night shift band at the same 15% of art. 111 lett. a.<br>Travel: art. 138 diaria at twice the daily pay over 26, a third less without overnight, 10% less for long missions and habitual travel.<br>Art. 111 lett. b (25% for a fixed night or holiday shift) declared as a limitation: no fact for it. |
 | 2026-12-07 | claude-opus-5-5 (ai) | Art. 147 injury integration, art. 157 holidays in maternity and optional leave, art. 111 lett. b fixed-shift allowance, title XXIII conditional allowances and the INPS sector of the employers. | corrected | Art. 147 integration from the fourth day read as 100% (worker-favourable).<br>The art. 111 lett. b 25% allowance was missing.<br>Software production and data processing are INPS industria (CSC 10635): the employer states its sector. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The notice of arts. 188, 193 and 194 of the CCNL CED as renewed on 28 July 2025. | corrected | Arts. 188, 193 and 194: the notice was not encoded; the resignation notice grows after the training the employer gave, now EmploymentPeriod.training_hours. |
+| 2026-12-19 | claude-opus-5-5 (ai) | Elastic clauses of part time, art. 90. | corrected | The bundle had no premium for the hours of an elastic clause; art. 90 pays 15% of the hourly quota of art. 171. |
 
 ## Salary table
 
