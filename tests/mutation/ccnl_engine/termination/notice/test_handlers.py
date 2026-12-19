@@ -593,6 +593,7 @@ def test_federturismo_notice_over_ten_years_from_the_day_after(
     )
 
 
+@pytest.mark.census("industria-turistica-federturismo")
 @pytest.mark.parametrize(
     ("options", "months", "days", "last_day"),
     [

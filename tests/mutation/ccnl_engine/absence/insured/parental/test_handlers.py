@@ -438,6 +438,7 @@ def test_autorimesse_forty_days_cap_and_later_run() -> None:
     assert "insured_absence_ccnl_not_modelled" not in {i.code for i in march.issues}
 
 
+@pytest.mark.census("autorimesse-ic35")
 def test_autorimesse_prior_pieces_and_unknown_history() -> None:
     """With 25 used, five at 93.333333 * 50% add 233.33; unknown adds zero."""
 

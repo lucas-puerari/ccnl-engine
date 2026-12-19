@@ -50,6 +50,7 @@ def _amount(result: PeriodResult, kind: str) -> Decimal:
     return item.amount
 
 
+@pytest.mark.census("acconciatura-estetica-confartigianato")
 def test_apprentice_amount_is_not_reduced_by_the_percentage() -> None:
     """The base is 70% of the minimo; the two apprentice scatti are paid in full."""
     result = _run()

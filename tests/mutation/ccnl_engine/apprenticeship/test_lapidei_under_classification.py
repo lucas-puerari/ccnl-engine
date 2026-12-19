@@ -20,6 +20,7 @@ from ccnl_engine.employment.inputs import Apprentice
 _LAPIDEI = load_ccnl("lapidei-industria")
 
 
+@pytest.mark.census("lapidei-industria")
 @pytest.mark.parametrize(
     ("destination", "months", "base", "level"),
     [

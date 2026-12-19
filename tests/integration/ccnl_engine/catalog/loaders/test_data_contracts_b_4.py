@@ -7,10 +7,13 @@ Autostrade Trafori.
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine.agreement.facade import TaxSector
 from ccnl_engine.catalog.loaders import load_ccnl
 
 
+@pytest.mark.census("alimentaristi-cooperative-e016")
 class TestLoadAlimentaristiCooperativeE016:
     """Tests for CCNL Alimentaristi Cooperative (E016)."""
 
