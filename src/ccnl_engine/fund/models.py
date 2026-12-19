@@ -114,7 +114,9 @@ class EmployerFund(BaseModel):
     ``minimum_allowances`` names the allowances a ``CONTRACTUAL_MINIMUM``
     base counts with the minimum (Fondapi: the indennità di funzione quadri);
     ``minimum_seniority`` adds the seniority increments of the run (Pelli
-    art. 105: the ERN, which the increments are part of).
+    art. 105: the ERN, which the increments are part of);
+    ``minimum_individual`` the individual elements of the worker
+    (superminimi, assegni ad personam: Logistica art. 50).
     ``fixed_base_by_level`` holds dated fixed monthly bases for funds whose
     contribution base is ``FIXED_BY_LEVEL``; each level has its own source.
     """
@@ -140,6 +142,7 @@ class EmployerFund(BaseModel):
     seniority_conversion: SeniorityConversion | None = None
     minimum_allowances: tuple[str, ...] = ()
     minimum_seniority: bool = False
+    minimum_individual: bool = False
     fixed_base_by_level: dict[str, TimeSeries] = Field(default_factory=dict)
 
     def rate_series(self) -> tuple[tuple[str, TimeSeries | None], ...]:

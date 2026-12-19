@@ -31,6 +31,7 @@ from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pension_fund.conversion.services import (
     converted_seniority,
 )
+from ccnl_engine.pension_fund.decision.rules import minimum_extra
 from ccnl_engine.pension_fund.enrolment.rules import check_tfr_only
 from ccnl_engine.pension_fund.inputs import PensionFundEnrolment
 from ccnl_engine.pension_fund.rules import (
@@ -94,9 +95,7 @@ def pension_terms(ctx: RunContext, event_pay: Decimal) -> PensionFundTerms | Non
         erc_amount=erc_of(ctx),
         level_code=ctx.request.level_code,
     )
-    named = terms.fund.minimum_allowances
-    extra = sum((v for a, v in ctx.chain.allowances if a.code in named), _ZERO)
-    extra += ctx.chain.seniority if terms.fund.minimum_seniority else _ZERO
+    extra = minimum_extra(ctx.chain, terms.fund)
     terms = replace(terms, minimum_base=terms.minimum_base + extra)
     if terms.fund.paid_month_only:
         terms = _paid_part(terms, paid_share(ctx, event_pay))
