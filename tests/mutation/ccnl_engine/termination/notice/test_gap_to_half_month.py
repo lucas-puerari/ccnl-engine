@@ -30,7 +30,7 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.termination.notice.models import NoticeBand
+from ccnl_engine.termination.notice.band.models import NoticeBand
 from ccnl_engine.termination.notice.rules import notice_period
 from ccnl_engine.termination.notice.types import NoticeStart
 

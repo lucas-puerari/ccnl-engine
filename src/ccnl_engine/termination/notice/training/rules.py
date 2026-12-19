@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.termination.notice.models import NoticeBand
+    from ccnl_engine.termination.notice.band.models import NoticeBand
     from ccnl_engine.termination.notice.training.models import TrainingExtension
 
 __all__ = ["extended", "extension"]
