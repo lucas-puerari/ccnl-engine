@@ -337,7 +337,8 @@
         ],
         "findings": [
           "The bundle divided the monthly pay by 26 from an unsigned web table; art. 24 deducts the unworked hours over the working hours of the month and sets the daily pay at 1/25, which art. 19 uses for the holiday pay.",
-          "The holiday on a Sunday paid the whole monthly pay over 26 for every holiday; the nota a verbale of art. 19 includes it in the minimum for Chimica-Concia since 1 May 1994, so only the statutory holidays of L. 260/1949 stay paid, at 1/25 of art. 25 A points 1-3."
+          "The holiday on a Sunday paid the whole monthly pay over 26 for every holiday; the nota a verbale of art. 19 includes it in the minimum for Chimica-Concia since 1 May 1994, so only the statutory holidays of L. 260/1949 stay paid, at 1/25 of art. 25 A points 1-3.",
+          "The rest-day and coincident-holiday pay of art. 19 stays for every listed holiday: only the holidays on a Sunday are in the minimum (sunday_paid)."
         ]
       }
     ]
@@ -2321,7 +2322,7 @@
     "effective_until": "2028-12-31",
     "source": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "7d1aade3e6395af0eb6b29f8e2c75c75121055b9e4fbbb5ad1769f05ec8bff73",
+    "source_hash": "4309bc6225703a56ce75a594db2cf6c60b6143212dceddbdd8b833df3e59adb8",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3206,9 +3207,18 @@
     },
     "sunday_holidays": {
       "holidays": [
+        "01-01",
+        "01-06",
+        "easter_monday",
         "04-25",
         "05-01",
-        "06-02"
+        "06-02",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "patron"
       ],
       "on_rest_day": true,
       "on_coincident_holiday": true,
@@ -3222,11 +3232,11 @@
             "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
             "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
           },
-          "page": "146, 160-161",
-          "section": "Art. 19 nota a verbale per settore Chimica-Concia e settori accorpati; arts. 24 and 25",
-          "quote": "NOTA A VERBALE PER SETTORE CHIMICA-CONCIA E SETTORI ACCORPATI: Il trattamento economico delle festività cadenti di domenica e della Pasqua, dal 1.5.1994, è ricompreso nei minimi tabellari. || Art. 25 A: 1) nuovo minimo tabellare (comprensivo di: ex minimo tabellare, ex indennità di contingenza, EDR, festività cadenti di domenica e Pasqua); 2) scatti di anzianità. 3) eventuali aumenti di merito. || Art. 24: La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 25. Agli effetti di cui sopra si intende per retribuzione mensile quella prevista dai punti 1), 2) e 3) della lettera A dell'art. 25."
+          "page": "146-148, 160-161",
+          "section": "Art. 19 b), coincidences and nota a verbale per settore Chimica-Concia e settori accorpati; arts. 24 and 25",
+          "quote": "In caso di coincidenza di una o più festività di cui alla lettera b) del presente articolo: - tra di loro; - con la domenica (escluso il settore Chimico); - con il giorno destinato al riposo compensativo: qualora non si proceda a spostamento, verrà corrisposto al lavoratore, in aggiunta alla retribuzione mensile, l'importo dell'intera retribuzione giornaliera, calcolata con i criteri di cui all'art. 25. || NOTA A VERBALE PER SETTORE CHIMICA-CONCIA E SETTORI ACCORPATI: Il trattamento economico delle festività cadenti di domenica e della Pasqua, dal 1.5.1994, è ricompreso nei minimi tabellari. || Art. 24: La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 25. Agli effetti di cui sopra si intende per retribuzione mensile quella prevista dai punti 1), 2) e 3) della lettera A dell'art. 25."
         },
-        "transformation": "Chimica - Concia e Settori accorpati, whose tables the bundle carries: the holidays on a Sunday and Easter are paid within the minimum, so the clause pays no quota of its own. The civil holidays of L. 260/1949 art. 5 (25 April, 1 May, 2 June) on a Sunday stay paid at 1/25 of art. 25 A points 1-3, without the ad personam element and the function allowance: the worker-favourable reading of a statutory payment the CCNL cannot absorb by itself (open point for the maintainer). The coincidence of two holidays (art. 19, all sectors) is left with the statutory holidays only.",
+        "transformation": "A holiday of art. 19 b) coinciding with another holiday or with the compensatory rest day pays 1/25 of art. 25 A points 1-3 (without the ad personam element and the function allowance). On a Sunday the treatment is in the minimum (nota a verbale, Chimica - Concia since 1 May 1994): only the civil holidays of L. 260/1949 art. 5 (25 April, 1 May, 2 June) stay paid there, the worker-favourable reading of a statutory payment the CCNL cannot absorb by itself (open point for the maintainer).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -3242,6 +3252,11 @@
       "excluded": [
         "AGG_PERSONALE",
         "IND_FUN"
+      ],
+      "sunday_paid": [
+        "04-25",
+        "05-01",
+        "06-02"
       ]
     },
     "parental_hourly": {
