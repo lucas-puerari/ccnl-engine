@@ -10,6 +10,10 @@ Definitive text of 22 December 2023:
   il periodo di preavviso e la relativa indennità sostitutiva di cui agli
   artt 81, 89 e 98": an impiegato of level 4 under five years owes half of
   one month and a half, 22 days;
+- art. 31 (PDF p. 55): a fixed-term worker who resigns before the term owes
+  the notice of arts. 81, 89 and 98, "Per i lavoratori con qualifica di
+  operaio è confermato il preavviso di una settimana lavorativa": 7 days
+  for an operaio, 22 for an impiegato of level 4;
 - Allegato VIII with D.Lgs. 151/2001 art. 55: the mother who resigns in the
   protected period is paid the notice of a dismissal, two months and a half
   for an impiegato of level 4 over ten years (art. 98), from 16 March to
@@ -39,6 +43,7 @@ from ccnl_engine.events import NoticeIndemnityEvent
 from ccnl_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
+    FixedTerm,
     NoPensionFund,
     Permanent,
     SeniorityFact,
@@ -61,6 +66,7 @@ def _run(
     *,
     probation: date | None = None,
     case: NaspiCase | None = None,
+    category: WorkerCategory = WorkerCategory.IMPIEGATO,
 ) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -69,7 +75,7 @@ def _run(
             employment=Employment(
                 ccnl_id="pelli-cuoio-industria-assopellettieri",
                 level_code="4",
-                category=WorkerCategory.IMPIEGATO,
+                category=category,
                 contract_type=contract,
                 employment_period=EmploymentPeriod(
                     hired,
@@ -139,3 +145,21 @@ def test_a_protected_mother_is_paid_the_dismissal_notice() -> None:
         "2026-03-16",
         "2026-05-30",
     )
+
+
+@pytest.mark.parametrize(
+    ("category", "days"),
+    [(WorkerCategory.OPERAIO, "7"), (WorkerCategory.IMPIEGATO, "22")],
+    ids=["operaio", "impiegato"],
+)
+def test_a_fixed_term_resigned_early_owes_the_notice(
+    category: WorkerCategory, days: str
+) -> None:
+    """Art. 31: one week for the operaio, the art. 98 half term otherwise."""
+    term = FixedTerm(renewals=0, term_ends_on=date(2026, 9, 30))
+    result = _run(
+        term, date(2025, 10, 1), TerminationCause.RESIGNATION, category=category
+    )
+
+    owed = _notice(result)["notice_withheld_from_worker"]
+    assert owed["unworked_days"] == days

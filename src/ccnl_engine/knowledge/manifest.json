@@ -1717,7 +1717,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pelli-cuoio-industria-assopellettieri",
       "ruleset_version": "2026.2",
-      "source_hash": "fef07148be19f507132b509e9eedf60512a3d25520f652beefff37d78fd902c1",
+      "source_hash": "16ee5864bc78e245b4e690d0f3128d0cd8a2fc45161a5c0598487e9c37e2e0c1",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/pelli-cuoio-industria-assopellettieri.json.gz"
@@ -4401,7 +4401,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "3ee9b4d38a872247617b5faf67ec4c0967824d399975a483880081650ba08170",
+      "source_hash": "8f4ef6c19080e6156ba537be15370ac698c9c50515c960abcbce0a81fbe74c45",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/pelli-cuoio-industria-assopellettieri.json.gz",
