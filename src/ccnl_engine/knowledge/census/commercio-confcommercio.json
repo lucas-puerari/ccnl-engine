@@ -1731,9 +1731,14 @@
       "discriminant": "the operatori vendita clauses of the text",
       "rule": "ccnl/commercio-confcommercio:travel_allowance",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Protocol 1 art. 10 (PDF pp. 495-496): to an operatore transferred by the employer 'la diaria per giorni 10' if single or without dependants living with him, 'per giorni 20 oltre un giorno per ogni figlio a carico' with a family; art. 11 (PDF p. 496): for the days not travelled of the period agreed in the hiring letter 'una indennità [...] nella misura di 2/5 della diaria'. The diaria fissa is agreed individually (work_rules.travel_allowance.agreed_levels), so the amount is the caller's TravelAllowanceEvent.daily_amount. Not modelled: (1) the transfer diaria is an indennità di trasferimento, income for 50% within an annual cap of 1,549.37 EUR (4,648.11 abroad) for the first year (art. 51 c. 7 TUIR), not the daily cap of art. 51 c. 5 that TravelAllowanceEvent applies, and the engine has no relocation allowance; the same gap leaves open the transfer diaria of art. 186 (row travel_allowance_all); (2) the 2/5 of art. 11 is pay for days the worker is not away, fully taxable, and needs the days not travelled of the year, a fact no input carries. Remediation: a relocation allowance event with the art. 51 c. 7 TUIR treatment, the days of art. 10 from the dependent children of the family facts, and an optional count of the days not travelled (None: missing-fact blocker). Defect noted, not fixed: art. 11 makes 50% of the diaria fissa 'parte integrante della retribuzione' for the istituti riflessi (norma di interpretazione autentica, PDF p. 497), and no input carries it into the ferie, the extra months or the TFR base (TravelAllowanceEvent.tfr_base offers none, whole or above_exempt)"
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_operatore_transferred_takes_days_of_diaria[alone]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_operatore_transferred_takes_days_of_diaria[family]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_operatore_transferred_takes_days_of_diaria[family-two-children]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_operatore_transferred_takes_days_of_diaria[one-child]"
+      ],
+      "remediation": "Protocol 1 art. 10 (PDF p. 495) is tested: a transfer (TravelAllowanceEvent.relocation) of levels OV1 and OV2 pays the agreed diaria fissa 'per giorni 10' without dependants living with the worker and 'per giorni 20 oltre un giorno per ogni figlio a carico' with a family (work_rules.travel_allowance.relocation_days), whatever the event's days, none of the art. 186 diarie for the family, taxed as art. 51 c. 7 TUIR. Open, art. 11 (PDF pp. 496-497): (1) the 2/5 of the diaria for the days not travelled of the period agreed in the hiring letter, fully taxable pay, needs the days not travelled of the year, a fact no input carries; remediation an optional count of those days (None: missing-fact blocker). (2) 50% of the diaria fissa is 'parte integrante della retribuzione' for the istituti riflessi (norma di interpretazione autentica, PDF p. 497), and no input carries it into the ferie, the extra months or the TFR base (TravelAllowanceEvent.tfr_base offers none, whole or above_exempt)."
     },
     {
       "id": "travel_allowance_quadri",
