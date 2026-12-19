@@ -139,6 +139,7 @@ def prepare_year(plan: CompetenceYearPlan, repo: KnowledgeRepository) -> Prepare
             ).payment_date
             for extra in calendar.extra_months
         },
+        ccnl=ccnl,
     )
     fractions = {e.kind.value: e.max_fraction for e in calendar.extra_months}
     planned = tuple(

@@ -4580,7 +4580,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "77796d644374ebcfb453346322d81cfbc2cc7bf8cf5683784486d03b0936e7b5",
+    "source_hash": "c3a3f6b7fa4cb362ff5e62ad5177ff7297c6a78a4cd6f931b9b636af53972008",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7034,7 +7034,7 @@
             "verification_status": "verified",
             "review_id": "2026-12-17-ai-commercio-confcommercio-apprentice-injury"
           },
-          "transformation": "Art. 189: 60% for the three carenza days, 90% from the 5th to the 20th day and 100% from the 21st, counting the injury day as the first (the INAIL indemnity starts on the 5th): bands from day 4 and day 20 after the injury. For apprentices the measures of points 2) and 3) are 80% and 90% (art. 193 of the 2026 text: 'Per gli apprendisti le misure previste dai punti 2) e 3) del precedente comma sono fissate rispettivamente nell'80% e nel 90%'): apprentice_bands at the same offsets; the carenza stays at 60%. Art. 193 of the 2026 text (PDF p. 211): 'Per il periodo successivo al 180° giorno resta esclusa la maturazione della retribuzione e di tutti gli istituti contrattuali e di legge': the top-up ends after the 180th day of the injury, the injury day the first, so a last band from day 180 at 0 for workers and apprentices; the INAIL indemnity goes on. Art. 192 dichiarazione a verbale: the comporto of the injury is distinct from that of the sickness, 180 days each. Not modelled: the extra-month ratei, leave and seniority the engine still accrues after the 180th day."
+          "transformation": "Art. 189: 60% for the three carenza days, 90% from the 5th to the 20th day and 100% from the 21st, counting the injury day as the first (the INAIL indemnity starts on the 5th): bands from day 4 and day 20 after the injury. For apprentices the measures of points 2) and 3) are 80% and 90% (art. 193 of the 2026 text: 'Per gli apprendisti le misure previste dai punti 2) e 3) del precedente comma sono fissate rispettivamente nell'80% e nel 90%'): apprentice_bands at the same offsets; the carenza stays at 60%. Art. 193 of the 2026 text (PDF p. 211): 'Per il periodo successivo al 180° giorno resta esclusa la maturazione della retribuzione e di tutti gli istituti contrattuali e di legge': the top-up ends after the 180th day of the injury, the injury day the first, so a last band from day 180 at 0 for workers and apprentices; the INAIL indemnity goes on. Art. 192 dichiarazione a verbale: the comporto of the injury is distinct from that of the sickness, 180 days each. From the 181st day the injury accrues no rateo of the 13th and 14th (extra_months_until 180): maintainer criterion of 2026-12-06 (the law prevails, the worker-favourable reading), the exclusion applies to the contractual institutes; the statutory ones still accrue: the four weeks of ferie (art. 10 D.Lgs. 66/2003) and the TFR (art. 2120 c. 3 c.c.). Not modelled: the ferie of the CCNL beyond four weeks, which the clause also excludes, and the seniority, which counts when the employment goes on."
         },
         "integration_bands": [
           {
@@ -7065,6 +7065,7 @@
           }
         ],
         "net_basis": true,
+        "extra_months_until": 180,
         "holiday": {
           "rate": "1",
           "gross_basis": true,
@@ -9575,6 +9576,27 @@
         "findings": [
           "Art. 5 (PDF pp. 528-529): a programme may raise the week to 44 hours (point 1) or 48 (point 2) for up to 24 weeks; each week over the 40 contractual hours adds 45 or 70 minutes to the paid permits of art. 161, the week paid as the contractual one; the hours not taken are paid with the overtime premium (art. 8: 15%) within the sixth month after the end of the programme.",
           "The permit follows the regime of the programme, not the hours of the week; no input states the regime, so a week of 41 to 44 hours under a programme of point 2 is credited 45 minutes instead of 70 (recorded in the transformation and in the census row)."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-commercio-injury-ratei",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 193 of the 2026 testo unico (PDF p. 211), the accrual after the 180th day of an injury.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury.extra_months_until"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
+            "sha256": "76420e3a21e002e2cb37b71db515356ee260a239c7cf38e7df94f68b8f730016"
+          }
+        ],
+        "findings": [
+          "After the 180th day the engine still accrued the 13th and 14th ratei; art. 193 excludes the contractual institutes. The statutory ferie and the TFR keep accruing."
         ]
       }
     ],

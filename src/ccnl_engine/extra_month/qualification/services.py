@@ -18,6 +18,7 @@ from __future__ import annotations
 from datetime import timedelta
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.insured.inputs import WorkInjuryEvent
 from ccnl_engine.employment.category.models import parse_worker_category
 from ccnl_engine.event.facade import AbsenceEvent, ExtraordinaryLeaveEvent
 from ccnl_engine.extra_month.days import absence_days
@@ -33,6 +34,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
 
+    from ccnl_engine.absence.insured.injury_models import InjuryRules
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.calendar.models import WorkCalendar
     from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
@@ -55,16 +57,21 @@ __all__ = [
 ]
 
 
-def non_accruing_days(events: Iterable[WorkEvent]) -> frozenset[date]:
+def non_accruing_days(
+    events: Iterable[WorkEvent], ccnl: CCNL | None = None
+) -> frozenset[date]:
     """Return the days of the year's absences that suspend accrual.
 
     Args:
         events: Every event of the year, of any run.
+        ccnl: The contract, whose injury clause may end the accrual of a
+            long injury (``InjuryRules.extra_months_until``).
 
     Returns:
         Every calendar day of an :class:`AbsenceEvent` with
-        ``suspends_accrual`` set, and of an extraordinary leave, which
-        accrues no 13th (art. 42 c. 5-quinquies D.Lgs. 151/2001).
+        ``suspends_accrual`` set, of an extraordinary leave, which accrues
+        no 13th (art. 42 c. 5-quinquies D.Lgs. 151/2001), and of a work
+        injury past the ``extra_months_until`` day of ``injury``.
     """
     leave = {
         event.started_on + timedelta(days=i)
@@ -72,7 +79,32 @@ def non_accruing_days(events: Iterable[WorkEvent]) -> frozenset[date]:
         if isinstance(event, ExtraordinaryLeaveEvent)
         for i in range((event.ended_on - event.started_on).days + 1)
     }
-    return _absence_days(events, suspends=True) | leave
+    return (
+        _absence_days(events, suspends=True)
+        | leave
+        | _late_injury_days(events, _injury(ccnl))
+    )
+
+
+def _injury(ccnl: CCNL | None) -> InjuryRules | None:
+    rules = None if ccnl is None else ccnl.work_rules
+    insured = None if rules is None else rules.insured_absence
+    return None if insured is None else insured.injury
+
+
+def _late_injury_days(
+    events: Iterable[WorkEvent], injury: InjuryRules | None
+) -> frozenset[date]:
+    until = None if injury is None else injury.extra_months_until
+    if until is None:
+        return frozenset()
+    return frozenset(
+        day
+        for event in events
+        if isinstance(event, WorkInjuryEvent)
+        for day in absence_days(event.injury_on, event.ended_on)
+        if (day - event.injury_on).days >= until
+    )
 
 
 def unknown_accrual_days(events: Iterable[WorkEvent]) -> frozenset[date]:
