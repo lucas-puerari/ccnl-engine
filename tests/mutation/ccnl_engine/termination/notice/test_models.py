@@ -414,7 +414,7 @@ def test_a_calendar_notice_keeps_calendar_days() -> None:
         ("4", WorkerCategory.OPERAIO, frozenset(), 30, (0, 28)),
         ("3", WorkerCategory.OPERAIO, frozenset(), 130, (0, 28)),
         ("6", WorkerCategory.IMPIEGATO, frozenset(), 70, (3, 0)),
-        ("4", WorkerCategory.IMPIEGATO, frozenset(), 130, (3, 15)),
+        ("4", WorkerCategory.IMPIEGATO, frozenset(), 130, (2, 15)),
         ("4", WorkerCategory.IMPIEGATO, frozenset({"intermedio"}), 130, (2, 15)),
     ],
 )
@@ -432,7 +432,9 @@ def test_the_pelletteria_notice(
     band = work.notice.band(level, _D, service, category, roles=roles)
     assert band is not None
     assert (band.months, band.days) == term
-    assert work.notice.band("6", _R, service, WorkerCategory.IMPIEGATO) is None
+    resigned = work.notice.band("6", _R, 70, WorkerCategory.IMPIEGATO)
+    assert resigned is not None
+    assert (resigned.months, resigned.days) == (1, 15)
 
 
 def test_the_start_applies_from_its_day() -> None:
