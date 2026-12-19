@@ -1,5 +1,1190 @@
 {
   "schema_version": 1,
   "ccnl_id": "chimica-affini-pmi-unionchimica",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_apprentice_four_weeks",
+      "institute": "annual_leave",
+      "variant": "apprentice_four_weeks",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 1, Ferie"
+      },
+      "discriminant": "apprentice_four_weeks",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "20 days represents four five-day weeks, but apprentice entitlement is not explicitly scoped; test apprentice leave accrual."
+    },
+    {
+      "id": "annual_leave_hours_in_week",
+      "institute": "annual_leave",
+      "variant": "hours_in_week",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 21"
+      },
+      "discriminant": "hours_in_week",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 21 (hours_in_week; cited: La settimana è pari all'orario medio settimanale.). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "annual_leave_non_operai_over_18_pre_1990",
+      "institute": "annual_leave",
+      "variant": "non_operai_over_18_pre_1990",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 21"
+      },
+      "discriminant": "non_operai_over_18_pre_1990",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 21 (non_operai_over_18_pre_1990; cited: - lavoratori di cui ai gruppi 1), 2) e 3) dell'art. 11 assunti fino al 31.7.1990: 5 settimane + 2). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "annual_leave_operai_over_10_years",
+      "institute": "annual_leave",
+      "variant": "operai_over_10_years",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 21"
+      },
+      "discriminant": "operai_over_10_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.leave_rules.entitlement_tiers[1]",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle 25 days after 120 months does not establish the cited 4 weeks + 3 days for group 4; reconcile units and test an operaio after ten years."
+    },
+    {
+      "id": "annual_leave_qualification_change",
+      "institute": "annual_leave",
+      "variant": "qualification_change",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 9"
+      },
+      "discriminant": "qualification_change",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 9 (qualification_change; cited: considerata utile per il 50% della sua entità agli effetti delle ferie). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "base_salary_apprentice_chimica_concia",
+      "institute": "base_salary",
+      "variant": "apprentice_chimica_concia",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 1, Retribuzione"
+      },
+      "discriminant": "apprentice_chimica_concia",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#apprenticeship[0].periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Under-classification selects a level and its minimum; test apprentice pay including the clause’s other components."
+    },
+    {
+      "id": "base_salary_chimica_concia_2027_tranches",
+      "institute": "base_salary",
+      "variant": "chimica_concia_2027_tranches",
+      "source": {
+        "document_id": "unionchimica-ipotesi-2026-02-23",
+        "section": "Tabelle retributive"
+      },
+      "discriminant": "chimica_concia_2027_tranches",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#levels[*].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare each April/December 2027 level against the signed table and collect a dated 2027 salary test for this CCNL."
+    },
+    {
+      "id": "base_salary_divisors_175_25",
+      "institute": "base_salary",
+      "variant": "divisors_175_25",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 24"
+      },
+      "discriminant": "divisors_175_25",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#parameters.hourly_divisor.periods; work_rules.travel_allowance.daily_share.divisor; work_rules.absence_rules.daily_divisor_method",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Hourly 175 and travel daily 25 are encoded, but absence daily divisor is by_26; reconcile Art. 24 and test both hourly and daily pay."
+    },
+    {
+      "id": "base_salary_january_february_2026_arrears",
+      "institute": "base_salary",
+      "variant": "january_february_2026_arrears",
+      "source": {
+        "document_id": "unionchimica-ipotesi-2026-02-23",
+        "section": "Dichiarazione delle parti"
+      },
+      "discriminant": "january_february_2026_arrears",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#levels[*].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "January 2026 rates are present, but no retroactive January–February arrears calculation is established; add arrears handling and a dated test."
+    },
+    {
+      "id": "base_salary_merit_in_hourly_base",
+      "institute": "base_salary",
+      "variant": "merit_in_hourly_base",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 25"
+      },
+      "discriminant": "merit_in_hourly_base",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.time_supplements.individual_elements.in_hourly_base",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Included merit/individual elements enter hourly policy; collect a this-CCNL hourly-pay test with a stated merit increase."
+    },
+    {
+      "id": "base_salary_monthly_normalization_37h30m",
+      "institute": "base_salary",
+      "variant": "monthly_normalization_37h30m",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 12"
+      },
+      "discriminant": "monthly_normalization_37h30m",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 12 (monthly_normalization_37h30m; cited: i lavoratori verranno retribuiti secondo i criteri previsti per la normale mensilizzazione). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "bilateral_welfare_nonmember_25_per_month_thirteen",
+      "institute": "bilateral_welfare",
+      "variant": "nonmember_25_per_month_thirteen",
+      "source": {
+        "document_id": "unionchimica-accordo-rinnovo-2019",
+        "section": "Diritto alle prestazioni della bilateralità"
+      },
+      "discriminant": "nonmember_25_per_month_thirteen",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:bilateral_welfare",
+      "calculation": "bilateral_welfare",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Diritto alle prestazioni della bilateralità (nonmember_25_per_month_thirteen; cited: un elemento retributivo aggiuntivo pari ad euro 25,00 lordi, mensili per tredici mensilità.). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "board_lodging_company_meal",
+      "institute": "board_lodging",
+      "variant": "company_meal",
+      "source": {
+        "document_id": "unionchimica-ipotesi-2026-02-23",
+        "section": "Art. 31"
+      },
+      "discriminant": "company_meal",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 31 (company_meal; cited: la fruizione del pasto 0 eventuale indennità sostitutiva.). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "bonus_pdr_apprentice_company",
+      "institute": "bonus_pdr",
+      "variant": "apprentice_company",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 1, Premio per obiettivi"
+      },
+      "discriminant": "apprentice_company",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 1, Premio per obiettivi (apprentice_company; cited: E’ demandata alle parti al livello aziendale la definizione dell'eventuale applicabilità agli). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "cash_handling_monthly_by_parameter",
+      "institute": "cash_handling",
+      "variant": "monthly_by_parameter",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 35"
+      },
+      "discriminant": "monthly_by_parameter",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:cash_handling",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 35 (monthly_by_parameter; cited: ha diritto ad un'indennità di cassa). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "fixed_allowances_polyvalence_company",
+      "institute": "fixed_allowances",
+      "variant": "polyvalence_company",
+      "source": {
+        "document_id": "unionchimica-ipotesi-2026-02-23",
+        "section": "§5"
+      },
+      "discriminant": "polyvalence_company",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for §5 (polyvalence_company; cited: alle quali verrà attribuito in caso di polivalenza, un riconoscimento economico). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "fixed_allowances_quadro_h_function",
+      "institute": "fixed_allowances",
+      "variant": "quadro_h_function",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 11"
+      },
+      "discriminant": "quadro_h_function",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#levels[H].fixed_allowances[IND_FUN].monthly.periods",
+      "calculation": "fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "H carries €160 function allowance; collect a this-CCNL H/quadro payslip test including the allowance."
+    },
+    {
+      "id": "maternity_leave_five_months_full_pay",
+      "institute": "maternity_leave",
+      "variant": "five_months_full_pay",
+      "source": {
+        "document_id": "unionchimica-accordo-rinnovo-2019",
+        "section": "Art. 46 B"
+      },
+      "discriminant": "five_months_full_pay",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 46 B (five_months_full_pay; cited: fino a raggiungere il 100% della normale retribuzione di fatto per i primi 5 mesi di). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "night_work_hours_22_to_6",
+      "institute": "night_work",
+      "variant": "hours_22_to_6",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 13"
+      },
+      "discriminant": "hours_22_to_6",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 13 (hours_22_to_6; cited: dalle ore 22.00 alle ore 6.00.). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "night_work_night_guardian_10_percent",
+      "institute": "night_work",
+      "variant": "night_guardian_10_percent",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 16"
+      },
+      "discriminant": "night_guardian_10_percent",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 16 (night_guardian_10_percent; cited: si riconosce una maggiorazione del 10% da calcolare sulla paga oraria di fatto.). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "night_work_night_shift_34_percent",
+      "institute": "night_work",
+      "variant": "night_shift_34_percent",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 17"
+      },
+      "discriminant": "night_shift_34_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.time_supplements.supplement_bands[CH_NIGHT_SHIFT]",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "34% night-shift band is read by working_time/supplement; collect a this-CCNL night-shift test at 34%."
+    },
+    {
+      "id": "night_work_night_shift_fixed_5_no_tfr",
+      "institute": "night_work",
+      "variant": "night_shift_fixed_5_no_tfr",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 17"
+      },
+      "discriminant": "night_shift_fixed_5_no_tfr",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.time_supplements.supplement_bands[CH_NIGHT_SHIFT_EUR6]",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has €6, not the cited fixed €5; reconcile dates/eligibility and TFR exclusion, then collect a CCNL-specific test."
+    },
+    {
+      "id": "night_work_retained_55_or_32_years",
+      "institute": "night_work",
+      "variant": "retained_55_or_32_years",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 34"
+      },
+      "discriminant": "retained_55_or_32_years",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 34 (retained_55_or_32_years; cited: tanti centottantesimi dell'indennità di). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "night_work_shift_average_in_indirect_pay",
+      "institute": "night_work",
+      "variant": "shift_average_in_indirect_pay",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 34"
+      },
+      "discriminant": "shift_average_in_indirect_pay",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 34 (shift_average_in_indirect_pay; cited: maggiorazione media relativa al ciclo completo dei turni). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "overtime_beyond_48_30_percent",
+      "institute": "overtime",
+      "variant": "beyond_48_30_percent",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 17"
+      },
+      "discriminant": "beyond_48_30_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.time_supplements.overtime_bands[OT_48]",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_unionchimica_overtime.py::test_the_weekly_tiers[past-48]"
+      ],
+      "remediation": "Signed text, bundle band and collected exact scenario agree; revisit on renewal."
+    },
+    {
+      "id": "overtime_discontinuous_48_60_10_percent",
+      "institute": "overtime",
+      "variant": "discontinuous_48_60_10_percent",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 16"
+      },
+      "discriminant": "discontinuous_48_60_10_percent",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 16 (discontinuous_48_60_10_percent; cited: con quote orarie maggiorate del 10% se comprese fra questo limite e le 60 ore). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "overtime_exceed_2026_jan_apr",
+      "institute": "overtime",
+      "variant": "exceed_2026_jan_apr",
+      "source": {
+        "document_id": "unionchimica-ipotesi-2026-02-23",
+        "section": "Art. 17"
+      },
+      "discriminant": "exceed_2026_jan_apr",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.time_supplements.overtime_bands[OT_38_5]",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_unionchimica_overtime.py::test_the_weekly_tiers[april]"
+      ],
+      "remediation": "Signed text, bundle band and collected exact scenario agree; revisit on renewal."
+    },
+    {
+      "id": "overtime_exceed_2026_may_10_percent",
+      "institute": "overtime",
+      "variant": "exceed_2026_may_10_percent",
+      "source": {
+        "document_id": "unionchimica-ipotesi-2026-02-23",
+        "section": "Art. 17"
+      },
+      "discriminant": "exceed_2026_may_10_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.time_supplements.overtime_bands[OT_ECCEDENTE]",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_unionchimica_overtime.py::test_the_weekly_tiers[may]"
+      ],
+      "remediation": "Signed text and bundle amount match and this collected exact node exercises the 2026 variant."
+    },
+    {
+      "id": "overtime_flexible_32_hours_10_percent",
+      "institute": "overtime",
+      "variant": "flexible_32_hours_10_percent",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 12"
+      },
+      "discriminant": "flexible_32_hours_10_percent",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 12 (flexible_32_hours_10_percent; cited: Solo per tali 32 ore verrà corrisposta la maggiorazione del 10%). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "overtime_part_time_elastic",
+      "institute": "overtime",
+      "variant": "part_time_elastic",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 4"
+      },
+      "discriminant": "part_time_elastic",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 4 (part_time_elastic; cited: La variazione in aumento della durata della prestazione (clausola elastica), è possibile entro un tetto massim). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "overtime_part_time_flexible",
+      "institute": "overtime",
+      "variant": "part_time_flexible",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 4"
+      },
+      "discriminant": "part_time_flexible",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 4 (part_time_flexible; cited: Per le ore prestate in orari diversi da quello iniziale (clausola flessibile), il lavoratore avrà diritto). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "overtime_part_time_supplement_16",
+      "institute": "overtime",
+      "variant": "part_time_supplement_16",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 4"
+      },
+      "discriminant": "part_time_supplement_16",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 4 (part_time_supplement_16; cited: saranno retribuite con la maggiorazione del 16%). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "overtime_part_time_supplement_excess_50",
+      "institute": "overtime",
+      "variant": "part_time_supplement_excess_50",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 4"
+      },
+      "discriminant": "part_time_supplement_excess_50",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 4 (part_time_supplement_excess_50; cited: saranno retribuite con una maggiorazione del 50%). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "paid_leave_domestic_violence_five_months",
+      "institute": "paid_leave",
+      "variant": "domestic_violence_five_months",
+      "source": {
+        "document_id": "unionchimica-accordo-rinnovo-2023",
+        "section": "Art. 7-bis"
+      },
+      "discriminant": "domestic_violence_five_months",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 7-bis (domestic_violence_five_months; cited: per un periodo retribuito della durata massima di 5 mesi). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "paid_leave_marrow_donor_three_days",
+      "institute": "paid_leave",
+      "variant": "marrow_donor_three_days",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 57 F"
+      },
+      "discriminant": "marrow_donor_three_days",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 57 F (marrow_donor_three_days; cited: legge, fino a raggiungere il 100% della normale retribuzione globale di fatto.). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "paid_leave_oncology_ten_hours",
+      "institute": "paid_leave",
+      "variant": "oncology_ten_hours",
+      "source": {
+        "document_id": "unionchimica-ipotesi-2026-02-23",
+        "section": "Art. recepimento Legge 106/2025"
+      },
+      "discriminant": "oncology_ten_hours",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. recepimento Legge 106/2025 (oncology_ten_hours; cited: a dieci ore annue di permesso per i periodi utilizzati per visite, esami strumentali). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "paid_leave_partly_paid_family_or_migrant",
+      "institute": "paid_leave",
+      "variant": "partly_paid_family_or_migrant",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 57 D"
+      },
+      "discriminant": "partly_paid_family_or_migrant",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 57 D (partly_paid_family_or_migrant; cited: nell'anno pari a 3 giornate di retribuzione.). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "paid_leave_shift_3x5_3x6_16_hours",
+      "institute": "paid_leave",
+      "variant": "shift_3x5_3x6_16_hours",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 12"
+      },
+      "discriminant": "shift_3x5_3x6_16_hours",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 12 (shift_3x5_3x6_16_hours; cited: Tali lavoratori matureranno numero sedici ore di ulteriore riduzione). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "paid_leave_shift_3x7_30_days",
+      "institute": "paid_leave",
+      "variant": "shift_3x7_30_days",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 12"
+      },
+      "discriminant": "shift_3x7_30_days",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 12 (shift_3x7_30_days; cited: La collocazione dei 30 giorni). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "paid_study_leave_triennial_150_hours",
+      "institute": "paid_study_leave",
+      "variant": "triennial_150_hours",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 51 B"
+      },
+      "discriminant": "triennial_150_hours",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:paid_study_leave",
+      "calculation": "paid_study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 51 B (triennial_150_hours; cited: permessi retribuiti nella misura massima di 150 ore triennali pro-capite,). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "paid_union_leave_assembly_ten_hours",
+      "institute": "paid_union_leave",
+      "variant": "assembly_ten_hours",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 68"
+      },
+      "discriminant": "assembly_ten_hours",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:paid_union_leave",
+      "calculation": "paid_union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 68 (assembly_ten_hours; cited: durante l'orario di lavoro, è limitato a 10 ore all'anno,). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "parental_leave_three_months_2026_60_percent",
+      "institute": "parental_leave",
+      "variant": "three_months_2026_60_percent",
+      "source": {
+        "document_id": "unionchimica-ipotesi-2026-02-23",
+        "section": "Art. 46"
+      },
+      "discriminant": "three_months_2026_60_percent",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Bundle contains only hourly parental provenance, not the 60% three-month pay rate; add the clause-specific value and calculation, and collect a dated this-CCNL test."
+    },
+    {
+      "id": "pension_contributions_employer_2026",
+      "institute": "pension_contributions",
+      "variant": "employer_2026",
+      "source": {
+        "document_id": "unionchimica-ipotesi-2026-02-23",
+        "section": "Art. A-4"
+      },
+      "discriminant": "employer_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#parameters.employer_funds[0].rate.periods; parameters.employer_funds[0].employer_rate_tiers",
+      "calculation": "pension_contributions",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Fondapi 1.66%/2% is computed in collected tests/mutation/ccnl_engine/pension_fund/services/test_ccnl_rates.py::test_fondapi_chemical_tiers[base_tier] and [higher_tier], but neither establishes the signed +0.10 percentage-point change; compare preceding rate and test the transition."
+    },
+    {
+      "id": "pension_contributions_fondapi_tfr_cohorts",
+      "institute": "pension_contributions",
+      "variant": "fondapi_tfr_cohorts",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Fondapi appendix"
+      },
+      "discriminant": "fondapi_tfr_cohorts",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:pension_contributions",
+      "calculation": "pension_contributions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Fondapi appendix (fondapi_tfr_cohorts; cited: - il 33% per i lavoratori con contribuzione previdenziale antecedente il 28.04.1993). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "piecework_group_four_minimum_five_percent",
+      "institute": "piecework",
+      "variant": "group_four_minimum_five_percent",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 28"
+      },
+      "discriminant": "group_four_minimum_five_percent",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 28 (group_four_minimum_five_percent; cited: un utile di cottimo non inferiore al 5% dei minimi di paga). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "production_bonus_absence_of_company_award_2019",
+      "institute": "production_bonus",
+      "variant": "absence_of_company_award_2019",
+      "source": {
+        "document_id": "unionchimica-accordo-rinnovo-2019",
+        "section": "Art. 32"
+      },
+      "discriminant": "absence_of_company_award_2019",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:production_bonus",
+      "calculation": "production_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 32 (absence_of_company_award_2019; cited: SETTORE CHIMICA — CONCIA E SETTORI ACCORPATI). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "seniority_apprentice_no_accrual",
+      "institute": "seniority",
+      "variant": "apprentice_no_accrual",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 1, Anzianità di servizio"
+      },
+      "discriminant": "apprentice_no_accrual",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#parameters.seniority_increments.apprentice_amount.periods",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Zero apprentice increment is read by seniority/rules; test apprentice accrual and exclusion of apprenticeship from later seniority."
+    },
+    {
+      "id": "seniority_promotion_preserves_steps",
+      "institute": "seniority",
+      "variant": "promotion_preserves_steps",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 29"
+      },
+      "discriminant": "promotion_preserves_steps",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 29 (promotion_preserves_steps; cited: il lavoratore manterrà  l'importo degli scatti maturati). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "sickness_apprentice",
+      "institute": "sickness",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 1, Malattia"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "General sickness integration is read, but the apprentice-specific coverage is not shown; collect a CCNL-specific apprentice illness test and add any missing conditions."
+    },
+    {
+      "id": "sickness_disability_extra_90_days_unpaid",
+      "institute": "sickness",
+      "variant": "disability_extra_90_days_unpaid",
+      "source": {
+        "document_id": "unionchimica-ipotesi-2026-02-23",
+        "section": "Art. 45"
+      },
+      "discriminant": "disability_extra_90_days_unpaid",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.sickness_rules.cumulation",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "General comporto has 215/260 working days; extra 90 unpaid disability days and no seniority are not encoded; add and test."
+    },
+    {
+      "id": "sickness_fixed_term_quarter_max_six_months",
+      "institute": "sickness",
+      "variant": "fixed_term_quarter_max_six_months",
+      "source": {
+        "document_id": "unionchimica-accordo-rinnovo-2019",
+        "section": "Art. 3"
+      },
+      "discriminant": "fixed_term_quarter_max_six_months",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 3 (fixed_term_quarter_max_six_months; cited: è pari a un quarto della durata del contratto, fino a un massimo di 6 mesi di). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "sickness_hospital_extension_half_pay",
+      "institute": "sickness",
+      "variant": "hospital_extension_half_pay",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 45 B"
+      },
+      "discriminant": "hospital_extension_half_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.sickness_rules.cumulation.hospital_comporto",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_unionchimica_working_days.py::test_a_hospital_stay_past_215_keeps_the_job_at_half_pay"
+      ],
+      "remediation": "Bundle max_days 65 and reduced_integration_rate 0.5 match Art. 45 B; collected scenario checks 50% beyond comporto."
+    },
+    {
+      "id": "sickness_working_day_bands",
+      "institute": "sickness",
+      "variant": "working_day_bands",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 45 B"
+      },
+      "discriminant": "working_day_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.sickness_rules.cumulation.bands",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_unionchimica_working_days.py::test_the_66th_working_day_is_paid_two_thirds"
+      ],
+      "remediation": "Bundle 65/65/85 and 85/65/110 working-day bands match Art. 45 B; collected test checks day 66 at 2/3 and senior tier."
+    },
+    {
+      "id": "sunday_holiday_rest_day_short_notice",
+      "institute": "sunday_holiday",
+      "variant": "rest_day_short_notice",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 12"
+      },
+      "discriminant": "rest_day_short_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.time_supplements.supplement_bands[CH_REST_DAY]",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Rest-day 50% is encoded, but short notice and compensatory-rest condition are not; add them and test this CCNL."
+    },
+    {
+      "id": "sunday_holiday_sunday_and_easter_included_in_minimum",
+      "institute": "sunday_holiday",
+      "variant": "sunday_and_easter_included_in_minimum",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 19 nota a verbale"
+      },
+      "discriminant": "sunday_and_easter_included_in_minimum",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle's holiday calendar does not encode the Art. 19 Sunday/Easter inclusion in minimum; add the clause-specific condition and calculation (including the Chimico exception), then collect a CCNL-specific test."
+    },
+    {
+      "id": "sunday_holiday_sunday_rest_30_percent",
+      "institute": "sunday_holiday",
+      "variant": "sunday_rest_30_percent",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 17"
+      },
+      "discriminant": "sunday_rest_30_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.time_supplements.supplement_bands[CH_SUNDAY]",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "30% Sunday band is read by working_time/supplement; collect a CCNL-specific Sunday-with-rest test."
+    },
+    {
+      "id": "termination_notice_apprentice",
+      "institute": "termination_notice",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 1, Preavviso"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Ordinary notice bands exist but applicability to apprentices is not established; collect an apprentice-specific notice test."
+    },
+    {
+      "id": "termination_notice_fixed_term_resignation",
+      "institute": "termination_notice",
+      "variant": "fixed_term_resignation",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 3"
+      },
+      "discriminant": "fixed_term_resignation",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 3 (fixed_term_resignation; cited: In caso di dimissioni precedenti la scadenza naturale del contratto, il lavoratore è tenuto a). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "termination_notice_funded_training_extra_month",
+      "institute": "termination_notice",
+      "variant": "funded_training_extra_month",
+      "source": {
+        "document_id": "unionchimica-ipotesi-2026-02-23",
+        "section": "Art. 62"
+      },
+      "discriminant": "funded_training_extra_month",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.notice.training_extensions",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_chimica_pmi.py::test_training_adds_a_month_from_the_renewal[hours0-day0-2]"
+      ],
+      "remediation": "Signed text and bundle amount match and this collected exact node exercises the 2026 variant."
+    },
+    {
+      "id": "termination_notice_probation_exempt",
+      "institute": "termination_notice",
+      "variant": "probation_exempt",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 10"
+      },
+      "discriminant": "probation_exempt",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 10 (probation_exempt; cited: non fa ricorrere il reciproco obbligo del preavviso). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "termination_notice_quadri_ownership_change",
+      "institute": "termination_notice",
+      "variant": "quadri_ownership_change",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 49"
+      },
+      "discriminant": "quadri_ownership_change",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 49 (quadri_ownership_change; cited: pari ad un terzo dell'indennità sostitutiva del preavviso). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "termination_tfr_base_and_thirteen_point_five",
+      "institute": "termination_tfr",
+      "variant": "base_and_thirteen_point_five",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 63"
+      },
+      "discriminant": "base_and_thirteen_point_five",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 63 (base_and_thirteen_point_five; cited: La quota annua ottenuta dividendo per 13,5 i surriportati elementi retributivi corrisposti nell'anno). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "termination_tfr_second_advance",
+      "institute": "termination_tfr",
+      "variant": "second_advance",
+      "source": {
+        "document_id": "unionchimica-ipotesi-2026-02-23",
+        "section": "Art. 63"
+      },
+      "discriminant": "second_advance",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 63 (second_advance; cited: è ammessa la concessione dell'anticipazione per una seconda volta). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "thirteenth_month_service_months_over_fifteen_days",
+      "institute": "thirteenth_month",
+      "variant": "service_months_over_fifteen_days",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 33"
+      },
+      "discriminant": "service_months_over_fifteen_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "min_days=15, comparison=more_than is read by extra_month/qualification; collect this-CCNL 15-versus-16-days thirteenth test."
+    },
+    {
+      "id": "travel_allowance_coibenti_2024_italy_abroad",
+      "institute": "travel_allowance",
+      "variant": "coibenti_2024_italy_abroad",
+      "source": {
+        "document_id": "unionchimica-accordo-rinnovo-2023",
+        "section": "Art. 37"
+      },
+      "discriminant": "coibenti_2024_italy_abroad",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.travel_allowance.by_subsector.coibentazione.bands[0]",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "€46.48 Italy and €77.47 abroad from 2024 are read by variable_pay/travel/terms; collect this-CCNL coibentazione domestic/foreign tests."
+    },
+    {
+      "id": "travel_allowance_day_trip_without_overnight",
+      "institute": "travel_allowance",
+      "variant": "day_trip_without_overnight",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 37"
+      },
+      "discriminant": "day_trip_without_overnight",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.travel_allowance.daily_share.day_trip_levels",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_unionchimica_travel.py::test_the_chimica_concia_trasferta[day-trip]"
+      ],
+      "remediation": "Level A day-trip €14.98 in Art. 37 and bundle; collected exact scenario checks a 14-hour day without overnight stay."
+    },
+    {
+      "id": "union_dues_monthly_authorized_deduction",
+      "institute": "union_dues",
+      "variant": "monthly_authorized_deduction",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 72"
+      },
+      "discriminant": "monthly_authorized_deduction",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 72 (monthly_authorized_deduction; cited: Le trattenute ed i relativi versamenti dovranno essere effettuati mensilmente.). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "worker_category_apprentice_chimica_concia",
+      "institute": "worker_category",
+      "variant": "apprentice_chimica_concia",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 1, Inquadramento"
+      },
+      "discriminant": "apprentice_chimica_concia",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#apprenticeship[0].periods",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Two levels below then one are encoded and read by apprenticeship/ladder; collect CCNL-specific category progression tests."
+    },
+    {
+      "id": "worker_category_discontinuous_occupations",
+      "institute": "worker_category",
+      "variant": "discontinuous_occupations",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 16"
+      },
+      "discriminant": "discontinuous_occupations",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 16 (discontinuous_occupations; cited: Per i lavoratori addetti a lavori discontinui o a mansioni di semplice attesa o custodia). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "worker_category_higher_duties",
+      "institute": "worker_category",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 8"
+      },
+      "discriminant": "higher_duties",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 8 (higher_duties; cited: dopo 45 giorni di effettivo servizio). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "worker_category_level_a_b_profiles",
+      "institute": "worker_category",
+      "variant": "level_a_b_profiles",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 11"
+      },
+      "discriminant": "level_a_b_profiles",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 11 (level_a_b_profiles; cited: lavoratori svolgenti mansioni di cui al parametro B) limitatamente ai primi dodici mesi). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "worker_category_mixed_duties_higher",
+      "institute": "worker_category",
+      "variant": "mixed_duties_higher",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 7"
+      },
+      "discriminant": "mixed_duties_higher",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 7 (mixed_duties_higher; cited: è riconosciuto il livello corrispondente alla mansione superiore). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "worker_category_parameter_c_profiles",
+      "institute": "worker_category",
+      "variant": "parameter_c_profiles",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 11"
+      },
+      "discriminant": "parameter_c_profiles",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 11 (parameter_c_profiles; cited: i lavoratori che coordinano semplicemente squadre di lavoratori sottoposti (parametro C)). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "worker_category_parameter_d_profiles",
+      "institute": "worker_category",
+      "variant": "parameter_d_profiles",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 11"
+      },
+      "discriminant": "parameter_d_profiles",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 11 (parameter_d_profiles; cited: Profili parametro D:). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "worker_category_parameter_e_f_g_h",
+      "institute": "worker_category",
+      "variant": "parameter_e_f_g_h",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 11"
+      },
+      "discriminant": "parameter_e_f_g_h",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 11 (parameter_e_f_g_h; cited: i lavoratori con funzioni direttive per l'attuazione delle disposizioni generali aziendali). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "worker_category_quadri_impiegati_speciali_operai",
+      "institute": "worker_category",
+      "variant": "quadri_impiegati_speciali_operai",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 11"
+      },
+      "discriminant": "quadri_impiegati_speciali_operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#levels[*].category; work_rules.notice.bands",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Level categories distinguish operaio/impiegato/quadro, but special qualifications and group distinctions are not fully represented; reconcile and collect category tests."
+    },
+    {
+      "id": "workplace_injury_apprentice",
+      "institute": "workplace_injury",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 1, Infortunio"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and engine calculation found for Art. 1, Infortunio (apprentice; cited: Nei caso di infortunio sul lavoro o malattia professionale l'azienda integrerà). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "workplace_injury_reinsertion_60_percent",
+      "institute": "workplace_injury",
+      "variant": "reinsertion_60_percent",
+      "source": {
+        "document_id": "unionchimica-ipotesi-2026-02-23",
+        "section": "Art. 48"
+      },
+      "discriminant": "reinsertion_60_percent",
+      "rule": "ccnl/chimica-affini-pmi-unionchimica:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Bundle contains only generic absence divisor, not the 60% reinsertion advance; add the clause-specific value and calculation, and collect a dated this-CCNL test."
+    }
+  ]
 }

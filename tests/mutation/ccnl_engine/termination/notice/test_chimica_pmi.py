@@ -75,6 +75,7 @@ def test_the_band_by_group_and_area(
     assert (band.months, band.days, band.working_days) == expected
 
 
+@pytest.mark.census("chimica-affini-pmi-unionchimica")
 @pytest.mark.parametrize(
     ("hours", "day", "months"),
     [
