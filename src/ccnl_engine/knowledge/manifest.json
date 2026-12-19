@@ -2681,7 +2681,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "dbb6d93d4f5857c95c50615274883de8c989164c0a1f5f506660fe1aceb15ac2",
+      "source_hash": "869f3ed1cd1783d3f653cc3f2d30cace2981387b844013c9f3160aa67df77c10",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/autoscuole-unasca.json.gz",
