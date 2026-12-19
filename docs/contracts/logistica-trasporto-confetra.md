@@ -49,7 +49,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 83 verified / 3 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 93 verified / 3 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -114,6 +114,7 @@ minimo contrattuale.
 | 2026-12-18 | claude-opus-5-5 (ai) | Art. 50 (Previdenza complementare, pp. 63-64) of the signed consolidated text of 25 September 2025, read on the page images: the base of the Priamo contributions. | corrected | Priamo was charged on the 13th and the 14th too: the 1% of each party is 'calcolato sugli elementi della retribuzione mensile', so the extra months now pay none.<br>Open: the engine reads the TFR base of the month, which may hold items the clause does not list (the EDR of art. 60 c. 8): a residual difference of cents. |
 | 2026-12-18 | claude-opus-5-5 (ai) | Art. 56 cc. 7-17 of the signed consolidated text of 25 September 2025 (pp. 70-71), read on the page images: elastic clauses and supplementary hours. | corrected | The 15% of the elastic clauses (art. 56 c. 13) was not encoded: an elastic hour had no band and the run asked the caller for the rate. Added for moved hours (premium alone) and added hours (hour plus 15%). |
 | 2026-12-19 | claude-opus-5-5 (ai) | The sickness of section two, art. 77 cc. 7-8. | corrected | An employer of section two paid the sickness of section one (art. 63). Art. 77 c. 8 pays the net pay in full for 6 months and at half for 6 more, within 30 months; c. 7 keeps the job 15 months. |
+| 2026-12-19 | claude-opus-5-5 (ai) | The EPA of the minimum tables and the apprentice percentage of art. 57. | corrected | The base salary summed the minimo and the EPA, so the apprentice percentage reduced the EPA too; art. 57 c. 8 applies it 'sul minimo contrattuale' and the tables print the EPA apart: the EPA is now an allowance paid whole to the apprentices (maintainer decision of 2026-12-19). |
 
 ## Salary table
 
@@ -121,16 +122,16 @@ Latest effective values per level (monthly gross, EUR).
 
 | Level | Description | Base salary (monthly) | Effective from |
 |---|---|---:|:---:|
-| `Q` | Quadro — quadro with high directional and managerial expertise | € 2,681.12 | 2027-06-01 |
-| `1` | Level 1 — management role / area manager | € 2,496.84 | 2027-06-01 |
-| `2` | Level 2 — operational unit manager / junior management role | € 2,302.61 | 2027-06-01 |
-| `3S` | Level 3 Super — reference technical/operational expert or process manager | € 2,070.37 | 2027-06-01 |
-| `3` | Level 3 — highly specialised operator / department coordinator | € 2,016.54 | 2027-06-01 |
-| `4` | Level 4 — specialist operator (CED operator) | € 1,912.80 | 2027-06-01 |
-| `4J` | Level 4 Junior — recently graded senior operator | € 1,865.27 | 2027-06-01 |
-| `5` | Level 5 — qualified operator (specialist warehouse worker) | € 1,817.10 | 2027-06-01 |
-| `6` | Level 6 — worker assigned to generic operational support tasks | € 1,703.67 | 2027-06-01 |
-| `6J` | Level 6 junior — simple tasks requiring practical training | € 1,703.67 | 2027-06-01 |
+| `Q` | Quadro — quadro with high directional and managerial expertise | € 2,541.12 | 2027-06-01 |
+| `1` | Level 1 — management role / area manager | € 2,386.84 | 2027-06-01 |
+| `2` | Level 2 — operational unit manager / junior management role | € 2,192.61 | 2027-06-01 |
+| `3S` | Level 3 Super — reference technical/operational expert or process manager | € 1,980.37 | 2027-06-01 |
+| `3` | Level 3 — highly specialised operator / department coordinator | € 1,926.54 | 2027-06-01 |
+| `4` | Level 4 — specialist operator (CED operator) | € 1,832.80 | 2027-06-01 |
+| `4J` | Level 4 Junior — recently graded senior operator | € 1,785.27 | 2027-06-01 |
+| `5` | Level 5 — qualified operator (specialist warehouse worker) | € 1,747.10 | 2027-06-01 |
+| `6` | Level 6 — worker assigned to generic operational support tasks | € 1,633.67 | 2027-06-01 |
+| `6J` | Level 6 junior — simple tasks requiring practical training | € 1,633.67 | 2027-06-01 |
 
 ## Seniority increments
 
@@ -390,7 +391,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     SENIORITY INCREMENTS: biennial (24-month cadence), max 5 biennial periods. Amounts from Art. 17 consolidated text September 2025. Non-travelling staff.
     
-    EPA: Elemento Professionale d'Area, a component introduced by the 6.12.2024 renewal. Included in base_salary values from 1.1.2025. Not shown separately because it forms an integral part of the minimum pay (it affects all contractual and statutory entitlements) — see Confetra circ283-2024.
+    EPA: Elemento Professionale d'Area, a component introduced by the 6.12.2024 renewal, from 1.1.2025. The bundle keeps it as the allowance EPA, apart from base_salary: Confetra circ. 283/2024 calls it an integral part of the minimum pay, which the allowance honours (it enters the extra months, the TFR, the absences and the hourly pay), but art. 57 c. 8 applies the apprentice percentage to the minimo contrattuale alone, so the apprentice is paid the EPA whole (maintainer decision of 2026-12-19).
     
     INPS: meta.inps_sectors lists industria (contribution/2026/industria.json) and terziario (contribution/2026/terziario.json); EmployerProfile.inps_sector chooses, and without it the run reads the industria with a missing_fact inps_sector blocker (see the INPS SECTOR OF THE EMPLOYER note) (review of 2026-10-30)
     

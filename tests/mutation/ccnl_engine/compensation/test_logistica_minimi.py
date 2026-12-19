@@ -3,8 +3,9 @@
 Testo unico of the renewal of 6 December 2024 (Confetra, sha256
 99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24),
 "Minimi contrattuali mensili ed EPA", personale non viaggiante, pp. 80-81,
-read on 14 October 2026: the base salary of the bundle is the minimo plus
-the EPA of each tranche.  Three levels at each tranche change.
+read on 14 October 2026: the base salary of the bundle is the minimo of
+each tranche and the allowance EPA its EPA, apart (art. 57 c. 8, maintainer
+decision of 2026-12-19).  Three levels at each tranche change.
 """
 
 from __future__ import annotations
@@ -51,14 +52,19 @@ _TABLE = (
 
 
 @pytest.mark.parametrize(("level", "rows"), _TABLE)
-def test_base_salary_is_minimo_plus_epa(
+def test_base_salary_is_the_minimo_and_the_epa_an_allowance(
     level: str, rows: tuple[tuple[str, str], ...]
 ) -> None:
-    """Minimo plus EPA from each tranche, the tranche before the day before."""
-    salary = _CCNL.level_by_code(level).base_salary
-    totals = [Decimal(m) + Decimal(e) for m, e in rows]
+    """Minimo and EPA of each tranche, the tranche before the day before."""
+    found = _CCNL.level_by_code(level)
+    epa = next(a for a in found.fixed_allowances if a.code == "EPA")
+    pairs = [(Decimal(m), Decimal(e)) for m, e in rows]
 
-    for start, total in zip(_TRANCHES, totals, strict=True):
-        assert salary.value_at(start) == total
-    for start, previous in zip(_TRANCHES[1:], totals, strict=False):
-        assert salary.value_at(start - timedelta(days=1)) == previous
+    def at(day: date) -> tuple[Decimal, Decimal]:
+        return found.base_salary.value_at(day), epa.monthly.value_at(day)
+
+    for start, pair in zip(_TRANCHES, pairs, strict=True):
+        assert at(start) == pair
+    for start, previous in zip(_TRANCHES[1:], pairs, strict=False):
+        assert at(start - timedelta(days=1)) == previous
+    assert not epa.apprenticeship_pct_relevant

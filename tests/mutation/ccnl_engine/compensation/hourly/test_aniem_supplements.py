@@ -138,6 +138,7 @@ def test_the_impiegati_percentages_of_art_54(category: WorkerCategory) -> None:
     }
 
 
+@pytest.mark.census("edilizia-pmi-confapi-aniem")
 @pytest.mark.parametrize(
     ("level", "category", "hours", "event", "amount"),
     [

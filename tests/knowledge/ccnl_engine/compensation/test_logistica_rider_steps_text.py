@@ -6,7 +6,8 @@
 
 A rider hired on 1 January 2026 at parametro 110.  June is the sixth month
 on 110, July the first on 116.  The L rider spends nine more months on 116,
-July 2026 to March 2027, and is paid 119 from April 2027.  Minimo plus EPA,
+July 2026 to March 2027, and is paid 119 from April 2027.  Minimo plus the
+allowance EPA,
 p. 82: 2026 I 1.639,65 / 1.728,52, L 1.646,32 / 1.735,19 / 1.779,65; 1.1.2027
 I 1.738,52 (116), L 1.751,86 (116) and 1.796,32 (119).
 """
@@ -58,7 +59,14 @@ def _base(level: str, year: int, month: int, started: date | None = _HIRED) -> D
             employer=EmployerProfile(headcount=Headcount(20)),
         )
     )
-    return next(i.amount for i in result.pay_items if i.item_id.startswith("base_"))
+    return sum(
+        (
+            i.amount
+            for i in result.pay_items
+            if i.item_id.startswith(("base_", "allowance_EPA_"))
+        ),
+        Decimal(0),
+    )
 
 
 @pytest.mark.parametrize(

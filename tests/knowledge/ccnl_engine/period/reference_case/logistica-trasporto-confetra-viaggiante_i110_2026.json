@@ -9,9 +9,9 @@
   ],
   "_description": "CCNL Logistica, Trasporto Merci e Spedizione, personale viaggiante level I (parametro 110), March 2026 regular run, permanent, full time.",
   "_notes": [
-    "Minimi contrattuali mensili ed EPA, personale viaggiante, tranche of 1 January 2026, p. 81: 'I (+33,09) 1.629,65 10,00 1.639,65 110': minimo 1,629.65 and EPA 10.00, total 1,639.65.",
-    "EDR ex accordo 18 maggio 2021, personale viaggiante, pp. 82-83: 'I 8,27' a month.",
-    "Period gross = 1,639.65 + 8.27 = 1,647.92.",
+    "Minimi contrattuali mensili ed EPA, personale viaggiante, tranche of 1 January 2026, p. 81: 'I (+33,09) 1.629,65 10,00 1.639,65 110': minimo 1,629.65 (base salary) and EPA 10.00 (fixed allowance).",
+    "EDR ex accordo 18 maggio 2021, personale viaggiante, pp. 82-83: 'I 8,27' a month; with the EPA, fixed allowances 18,27.",
+    "Period gross = 1,629.65 + 10.00 + 8.27 = 1,647.92.",
     "Pay only: the contribution class of the employer (CSC) and the INPS rate of the personale viaggiante are not compared (limitation of the review log)."
   ],
   "source": {
@@ -29,8 +29,8 @@
     "headcount": 50
   },
   "expected": {
-    "base_salary": "1639.65",
-    "fixed_allowances": "8.27",
+    "base_salary": "1629.65",
+    "fixed_allowances": "18.27",
     "period_gross": "1647.92"
   }
 }

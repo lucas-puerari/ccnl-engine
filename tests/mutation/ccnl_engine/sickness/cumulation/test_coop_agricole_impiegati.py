@@ -70,6 +70,7 @@ def test_the_bundle_rule_of_the_impiegati() -> None:
     assert WorkerCategory.DIRIGENTE not in work.sickness_rules_by_category
 
 
+@pytest.mark.census("cooperative-consorzi-agricoli")
 @pytest.mark.parametrize(
     ("start", "full", "half_until"),
     [(0, 91, 184), (60, 152, 305), (120, 183, 366)],
