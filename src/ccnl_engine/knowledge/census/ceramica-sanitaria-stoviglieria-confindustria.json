@@ -56,11 +56,15 @@
         "section": "Capitolo VII Art. 36"
       },
       "discriminant": "ex_chimici",
-      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_four_weeks_then_five_beyond_ten_years[0-20]",
+        "tests/knowledge/ccnl_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_four_weeks_then_five_beyond_ten_years[119-20]",
+        "tests/knowledge/ccnl_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_four_weeks_then_five_beyond_ten_years[120-25]"
+      ],
+      "remediation": "Recheck Capitolo VII at the next renewal."
     },
     {
       "id": "annual_leave_impiegati",
@@ -73,9 +77,9 @@
       "discriminant": "impiegati",
       "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:annual_leave",
       "calculation": "src/ccnl_engine: annual_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+      "remediation": "A clause of Capitolo I (piastrelle and refrattari); this bundle is the ceramica sanitaria e stoviglieria of Capitolo VII, which the renewals of 2020 and 2024 name apart and which has its own article."
     },
     {
       "id": "annual_leave_operai",
@@ -88,9 +92,9 @@
       "discriminant": "operai",
       "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:annual_leave",
       "calculation": "src/ccnl_engine: annual_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+      "remediation": "A clause of Capitolo I (piastrelle and refrattari); this bundle is the ceramica sanitaria e stoviglieria of Capitolo VII, which the renewals of 2020 and 2024 name apart and which has its own article."
     },
     {
       "id": "annual_leave_part_time_vertical",
@@ -512,9 +516,9 @@
       "discriminant": "quadri_ear",
       "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:fixed_allowance",
       "calculation": "fixed_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+      "remediation": "A clause of Capitolo I (piastrelle and refrattari); this bundle is the ceramica sanitaria e stoviglieria of Capitolo VII, which the renewals of 2020 and 2024 name apart and which has its own article."
     },
     {
       "id": "fixed_allowance_quadri_ear_ex_chimici",
@@ -1472,11 +1476,14 @@
         "section": "Parte IX B"
       },
       "discriminant": "fasie_enrolled",
-      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:supplementary_healthcare",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.health_funds",
       "calculation": "supplementary_healthcare",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_fasie_only_for_the_worker_who_joins[joined]",
+        "tests/knowledge/ccnl_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_fasie_only_for_the_worker_who_joins[not-joined]"
+      ],
+      "remediation": "Recheck Capitolo VII at the next renewal."
     },
     {
       "id": "supplementary_pension_ex_chimici_2023_increase",
@@ -1487,11 +1494,13 @@
         "section": "TEC 2020"
       },
       "discriminant": "ex_chimici_2023_increase",
-      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:supplementary_pension",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_foncer_on_the_tfr_pay[march-2026]"
+      ],
+      "remediation": "Recheck Capitolo VII at the next renewal."
     },
     {
       "id": "supplementary_pension_ex_chimici_2027",
@@ -1502,11 +1511,13 @@
         "section": "TEC 2024"
       },
       "discriminant": "ex_chimici_2027",
-      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:supplementary_pension",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_foncer_on_the_tfr_pay[january-2027]"
+      ],
+      "remediation": "Recheck Capitolo VII at the next renewal."
     },
     {
       "id": "supplementary_pension_ex_chimici_foncer",
@@ -1517,11 +1528,14 @@
         "section": "Capitolo VII Parte IX"
       },
       "discriminant": "ex_chimici_foncer",
-      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:supplementary_pension",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_foncer_on_the_tfr_pay[january-2027]",
+        "tests/knowledge/ccnl_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_foncer_on_the_tfr_pay[march-2026]"
+      ],
+      "remediation": "Recheck Capitolo VII at the next renewal."
     },
     {
       "id": "supplementary_pension_foncer_enrolled",
@@ -1534,9 +1548,9 @@
       "discriminant": "foncer_enrolled",
       "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:supplementary_pension",
       "calculation": "supplementary_pension",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+      "remediation": "A clause of Capitolo I (piastrelle and refrattari); this bundle is the ceramica sanitaria e stoviglieria of Capitolo VII, which the renewals of 2020 and 2024 name apart and which has its own article."
     },
     {
       "id": "termination_notice_death",
@@ -1564,9 +1578,9 @@
       "discriminant": "impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.notice.bands",
       "calculation": "src/ccnl_engine: termination_notice",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Bundle notice bands originate from ex-chimici; compare common-cohort notice, implement cohort selection, and collect an exact test."
+      "remediation": "A clause of Capitolo I (piastrelle and refrattari); this bundle is the ceramica sanitaria e stoviglieria of Capitolo VII, which the renewals of 2020 and 2024 name apart and which has its own article."
     },
     {
       "id": "termination_notice_impiegati_ex_chimici",
@@ -1594,9 +1608,9 @@
       "discriminant": "operai",
       "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:termination_notice",
       "calculation": "src/ccnl_engine: termination_notice",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+      "remediation": "A clause of Capitolo I (piastrelle and refrattari); this bundle is the ceramica sanitaria e stoviglieria of Capitolo VII, which the renewals of 2020 and 2024 name apart and which has its own article."
     },
     {
       "id": "termination_notice_operai_ex_chimici",

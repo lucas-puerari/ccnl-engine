@@ -106,12 +106,22 @@ def test_a_25th_deducts_each_stated_working_day() -> None:
     assert quota.divisor == Decimal(25)
 
 
-def test_a_quota_of_unstated_days_is_not_derived() -> None:
-    """by_month_hours deducts hours of the month, not stated days."""
+def test_a_day_of_the_month_hours_is_a_weekday_of_the_month() -> None:
+    """by_month_hours: one day of 1680 over the 22 weekdays of March 2026."""
     terms = _terms(_with_method(DailyDivisorMethod.BY_MONTH_HOURS))
 
-    with pytest.raises(MissingRuleError, match="does not derive"):
-        resolve_absence(_absence(1), terms)
+    quota = resolve_absence(_absence(1), terms)
+
+    assert (quota.amount, quota.divisor) == (Decimal("76.36"), Decimal(22))
+    assert quota.method is DailyDivisorMethod.BY_MONTH_HOURS
+
+
+def test_the_month_hours_need_the_working_days() -> None:
+    """by_month_hours without working_days: the caller states them."""
+    terms = _terms(_with_method(DailyDivisorMethod.BY_MONTH_HOURS))
+
+    with pytest.raises(InvalidInputError, match="working_days is not stated"):
+        resolve_absence(_absence(), terms)
 
 
 def test_a_ccnl_without_work_rules_has_no_verified_rule() -> None:

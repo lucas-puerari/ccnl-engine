@@ -15,6 +15,7 @@ from ccnl_engine.employment.period.inputs import DismissalGround, TerminationCau
 _D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
 
 
+@pytest.mark.census("scuole-materne-fism")
 @pytest.mark.parametrize(
     ("level", "cause", "ground", "months"),
     [

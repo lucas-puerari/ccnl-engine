@@ -116,11 +116,16 @@
         "section": "Art. 24"
       },
       "discriminant": "divisors_175_25",
-      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#parameters.hourly_divisor.periods; work_rules.travel_allowance.daily_share.divisor; work_rules.absence_rules.daily_divisor_method",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.absence_rules",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Hourly 175 and travel daily 25 are encoded, but absence daily divisor is by_26; reconcile Art. 24 and test both hourly and daily pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_daily_divisor_text.py::test_a_partial_month_pays_the_weekdays_worked",
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_daily_divisor_text.py::test_an_unpaid_day_is_a_weekday_of_the_month",
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_daily_divisor_text.py::test_only_the_civil_holidays_on_sunday_pay_a_twenty_fifth[liberation-day]",
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_daily_divisor_text.py::test_the_hourly_pay_is_a_hundred_and_seventy_fifth"
+      ],
+      "remediation": "Recheck art. 24 at the next renewal."
     },
     {
       "id": "base_salary_january_february_2026_arrears",
@@ -808,6 +813,24 @@
       "remediation": "Bundle 65/65/85 and 85/65/110 working-day bands match Art. 45 B; collected test checks day 66 at 2/3 and senior tier."
     },
     {
+      "id": "sunday_holiday_coincident_or_rest_day",
+      "institute": "sunday_holiday",
+      "variant": "coincident_or_rest_day",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 19 b), coincidenze"
+      },
+      "discriminant": "coincident_or_rest_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_daily_divisor_text.py::test_a_holiday_on_the_compensatory_rest_day_pays_a_twenty_fifth[sunday-rest-day]",
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_daily_divisor_text.py::test_a_holiday_on_the_compensatory_rest_day_pays_a_twenty_fifth[tuesday-rest-day]"
+      ],
+      "remediation": "Recheck art. 19 at the next renewal."
+    },
+    {
       "id": "sunday_holiday_rest_day_short_notice",
       "institute": "sunday_holiday",
       "variant": "rest_day_short_notice",
@@ -831,11 +854,15 @@
         "section": "Art. 19 nota a verbale"
       },
       "discriminant": "sunday_and_easter_included_in_minimum",
-      "rule": "ccnl/chimica-affini-pmi-unionchimica:sunday_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The bundle's holiday calendar does not encode the Art. 19 Sunday/Easter inclusion in minimum; add the clause-specific condition and calculation (including the Chimico exception), then collect a CCNL-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_daily_divisor_text.py::test_only_the_civil_holidays_on_sunday_pay_a_twenty_fifth[all-saints]",
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_daily_divisor_text.py::test_only_the_civil_holidays_on_sunday_pay_a_twenty_fifth[liberation-day]",
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_daily_divisor_text.py::test_only_the_civil_holidays_on_sunday_pay_a_twenty_fifth[quadro-without-function-allowance]"
+      ],
+      "remediation": "Recheck the nota a verbale of art. 19 at the next renewal; the maintainer may decide whether L. 260/1949 is absorbed too."
     },
     {
       "id": "sunday_holiday_sunday_rest_30_percent",

@@ -476,11 +476,13 @@
         "section": "Art. 106"
       },
       "discriminant": "employer_15_2024",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:health_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.health_funds",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No fund rates for this CCNL are present in bundle fields; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_sanimoda_and_ltc_seventeen_euro"
+      ],
+      "remediation": "Recheck arts. 105 and 106 at the next renewal."
     },
     {
       "id": "health_fund_employer_contribution",
@@ -491,11 +493,13 @@
         "section": "Art. 106"
       },
       "discriminant": "employer_contribution",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:health_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.health_funds",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No fund rates for this CCNL are present in bundle fields; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_sanimoda_and_ltc_seventeen_euro"
+      ],
+      "remediation": "Recheck arts. 105 and 106 at the next renewal."
     },
     {
       "id": "health_fund_ltc_2_monthly",
@@ -506,11 +510,13 @@
         "section": "Art. 106"
       },
       "discriminant": "ltc_2_monthly",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:health_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.health_funds",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No fund rates for this CCNL are present in bundle fields; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_sanimoda_and_ltc_seventeen_euro"
+      ],
+      "remediation": "Recheck arts. 105 and 106 at the next renewal."
     },
     {
       "id": "hourly_divisor_coefficient_173",
@@ -2051,11 +2057,14 @@
         "section": "Art. 105"
       },
       "discriminant": "employee_1_50",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:supplementary_pension",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No fund rates for this CCNL are present in bundle fields; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_previmoda_on_the_ern[no-increments]",
+        "tests/knowledge/ccnl_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_previmoda_on_the_ern[with-increments]"
+      ],
+      "remediation": "Recheck arts. 105 and 106 at the next renewal."
     },
     {
       "id": "supplementary_pension_employer_2_30_2025",
@@ -2066,11 +2075,14 @@
         "section": "Art. 105"
       },
       "discriminant": "employer_2_30_2025",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:supplementary_pension",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No fund rates for this CCNL are present in bundle fields; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_previmoda_on_the_ern[no-increments]",
+        "tests/knowledge/ccnl_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_previmoda_on_the_ern[with-increments]"
+      ],
+      "remediation": "Recheck arts. 105 and 106 at the next renewal."
     },
     {
       "id": "supplementary_pension_employer_contribution",
@@ -2081,11 +2093,14 @@
         "section": "Art. 105"
       },
       "discriminant": "employer_contribution",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:supplementary_pension",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No fund rates for this CCNL are present in bundle fields; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_previmoda_on_the_ern[no-increments]",
+        "tests/knowledge/ccnl_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_previmoda_on_the_ern[with-increments]"
+      ],
+      "remediation": "Recheck arts. 105 and 106 at the next renewal."
     },
     {
       "id": "supplementary_pension_home_worker_cohort_rates",
@@ -2126,11 +2141,14 @@
         "section": "Art. 105"
       },
       "discriminant": "insurance_1_20",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:supplementary_pension",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No fund rates for this CCNL are present in bundle fields; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_previmoda_on_the_ern[no-increments]",
+        "tests/knowledge/ccnl_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_previmoda_on_the_ern[with-increments]"
+      ],
+      "remediation": "Recheck arts. 105 and 106 at the next renewal. The page image reads 0,20%, not the 1,20% of the OCR."
     },
     {
       "id": "terminal_deduction_missing_tools",

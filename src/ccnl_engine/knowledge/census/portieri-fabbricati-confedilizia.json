@@ -1,5 +1,1394 @@
 {
   "schema_version": 1,
   "ccnl_id": "portieri-fabbricati-confedilizia",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_b_intermittent_30_calendar",
+      "institute": "annual_leave",
+      "variant": "b_intermittent_30_calendar",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 81, comma 2"
+      },
+      "discriminant": "b_intermittent_30_calendar",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 30 calendar days for B employees not working every weekday."
+    },
+    {
+      "id": "annual_leave_standard_26_days",
+      "institute": "annual_leave",
+      "variant": "standard_26_days",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 81, comma 1"
+      },
+      "discriminant": "standard_26_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an annual leave scenario applying 26 workdays."
+    },
+    {
+      "id": "annual_leave_termination_unused",
+      "institute": "annual_leave",
+      "variant": "termination_unused",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 81, comma 6"
+      },
+      "discriminant": "termination_unused",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unused leave payment on termination."
+    },
+    {
+      "id": "base_salary_a1_a2_a5",
+      "institute": "base_salary",
+      "variant": "a1_a2_a5",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella A-bis"
+      },
+      "discriminant": "a1_a2_a5",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_portieri_a_profiles.py::test_a_profile_printed_monthly_minimums[A1-values0]"
+      ],
+      "remediation": "Recheck the linked test against Tabella A-bis when the text changes"
+    },
+    {
+      "id": "base_salary_a3_a4",
+      "institute": "base_salary",
+      "variant": "a3_a4",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella A"
+      },
+      "discriminant": "a3_a4",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_portieri_a_profiles.py::test_a_profile_printed_monthly_minimums[A3-values2]"
+      ],
+      "remediation": "Recheck the linked test against Tabella A when the text changes"
+    },
+    {
+      "id": "base_salary_a6_a7",
+      "institute": "base_salary",
+      "variant": "a6_a7",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella A-ter"
+      },
+      "discriminant": "a6_a7",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_portieri_a_profiles.py::test_a_profile_printed_monthly_minimums[A6-values5]"
+      ],
+      "remediation": "Recheck the linked test against Tabella A-ter when the text changes"
+    },
+    {
+      "id": "base_salary_a8_a9",
+      "institute": "base_salary",
+      "variant": "a8_a9",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella A-quater"
+      },
+      "discriminant": "a8_a9",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_portieri_a_profiles.py::test_a_profile_printed_monthly_minimums[A8-values7]"
+      ],
+      "remediation": "Recheck the linked test against Tabella A-quater when the text changes"
+    },
+    {
+      "id": "base_salary_apprentice_80_85_90",
+      "institute": "base_salary",
+      "variant": "apprentice_80_85_90",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 36, comma 6"
+      },
+      "discriminant": "apprentice_80_85_90",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#apprenticeship",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect exact staged apprentice payroll tests for seven eligible profiles."
+    },
+    {
+      "id": "base_salary_b1_b5",
+      "institute": "base_salary",
+      "variant": "b1_b5",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella B"
+      },
+      "discriminant": "b1_b5",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect specific B-profile salary scenarios for 2026 and 2027."
+    },
+    {
+      "id": "base_salary_b5_under_eight_hours",
+      "institute": "base_salary",
+      "variant": "b5_under_eight_hours",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 122, comma 2"
+      },
+      "discriminant": "b5_under_eight_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_portieri_short_schedule.py::test_six_weekly_hours_raise_the_b5_conglobato_by_15_percent"
+      ],
+      "remediation": "Recheck the linked test against Art. 122, comma 2 when the text changes"
+    },
+    {
+      "id": "base_salary_c1_c2",
+      "institute": "base_salary",
+      "variant": "c1_c2",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella C"
+      },
+      "discriminant": "c1_c2",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_portieri_c_managers.py::test_printed_monthly_stipendio[C1-values0]"
+      ],
+      "remediation": "Recheck the linked test against Tabella C when the text changes"
+    },
+    {
+      "id": "base_salary_c3_c4",
+      "institute": "base_salary",
+      "variant": "c3_c4",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella C"
+      },
+      "discriminant": "c3_c4",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect specific C3/C4 salary scenarios."
+    },
+    {
+      "id": "base_salary_c4_first_employment",
+      "institute": "base_salary",
+      "variant": "c4_first_employment",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella C, nota"
+      },
+      "discriminant": "c4_first_employment",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_portieri_c4_first_employment.py::test_first_employment_and_regular_c4_monthly_minimum[C4_PRIMO_IMPIEGO-expected0]"
+      ],
+      "remediation": "Recheck the linked test against Tabella C, nota when the text changes"
+    },
+    {
+      "id": "base_salary_d1_d4",
+      "institute": "base_salary",
+      "variant": "d1_d4",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella D"
+      },
+      "discriminant": "d1_d4",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect D1–D4 monthly and hourly tests."
+    },
+    {
+      "id": "base_salary_hourly_divisors_by_profile",
+      "institute": "base_salary",
+      "variant": "hourly_divisors_by_profile",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 117"
+      },
+      "discriminant": "hourly_divisors_by_profile",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].hourly_divisor; #parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/hourly/test_level_divisor.py::test_a_profile_hourly_base_uses_printed_coefficient[A2-208]",
+        "tests/mutation/ccnl_engine/working_time/hourly/test_level_divisor.py::test_a_profile_hourly_base_uses_printed_coefficient[A1-195]",
+        "tests/mutation/ccnl_engine/working_time/hourly/test_level_divisor.py::test_b_profile_keeps_contract_divisor_with_its_sourced_base"
+      ],
+      "remediation": "Recheck the collected A and B divisor tests against Art. 117 if the agreement changes."
+    },
+    {
+      "id": "base_salary_third_element_legacy",
+      "institute": "base_salary",
+      "variant": "third_element_legacy",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 116"
+      },
+      "discriminant": "third_element_legacy",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement surviving individual third element less €5.16."
+    },
+    {
+      "id": "board_lodging_autonomous_heat_reimbursement",
+      "institute": "board_lodging",
+      "variant": "autonomous_heat_reimbursement",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 119, comma 3"
+      },
+      "discriminant": "autonomous_heat_reimbursement",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#coverage.notes; #work_rules.time_supplements.hourly_base_excluded",
+      "calculation": "board_lodging",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Engine employment/lodging/chain.py pays the input autonomous_heating_refund; the existing test pays €40 but does not check the documented expense, accommodation volume or local heating season. Add an exact CCNL scenario covering those conditions and source the rule as a structured bundle field."
+    },
+    {
+      "id": "board_lodging_free_housing_electricity",
+      "institute": "board_lodging",
+      "variant": "free_housing_electricity",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 119"
+      },
+      "discriminant": "free_housing_electricity",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model free lodging, 40 kWh monthly electricity, 120 cubic metres annual water and heating."
+    },
+    {
+      "id": "board_lodging_substitute_housing_heat",
+      "institute": "board_lodging",
+      "variant": "substitute_housing_heat",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella A, indennità sostitutive"
+      },
+      "discriminant": "substitute_housing_heat",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine: board_lodging",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/employment/lodging/test_lodging_rules.py::test_lodging_taken_mid_month_pays_the_housing_substitute_before",
+        "tests/mutation/ccnl_engine/employment/lodging/test_lodging_rules.py::test_non_resident_substitute_is_paid_by_room_energy_and_heating",
+        "tests/mutation/ccnl_engine/employment/lodging/test_lodging_rules.py::test_heating_substitute_is_paid_in_the_heating_months"
+      ],
+      "remediation": "Recheck the collected lodging and heating tests against Table A when its values change."
+    },
+    {
+      "id": "contractual_assistance_contribution_a_c_d_vs_b",
+      "institute": "contractual_assistance_contribution",
+      "variant": "a_c_d_vs_b",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 6"
+      },
+      "discriminant": "a_c_d_vs_b",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:contractual_assistance_contribution",
+      "calculation": "contractual_assistance_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker 0.40%, employer 1.70% for A/C/D or 0.40% B on applicable 13-month gross basis."
+    },
+    {
+      "id": "death_benefit_housing_release",
+      "institute": "death_benefit",
+      "variant": "housing_release",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 142"
+      },
+      "discriminant": "housing_release",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:death_benefit",
+      "calculation": "death_benefit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €1,600 for cohabiting survivors releasing service housing within four months."
+    },
+    {
+      "id": "fixed_allowances_a1_a2_a5_extra_stairs",
+      "institute": "fixed_allowances",
+      "variant": "a1_a2_a5_extra_stairs",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella A-bis"
+      },
+      "discriminant": "a1_a2_a5_extra_stairs",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €2.94 extra stairs for A1/A2/A5."
+    },
+    {
+      "id": "fixed_allowances_a1_a2_a5_intercom",
+      "institute": "fixed_allowances",
+      "variant": "a1_a2_a5_intercom",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella A-bis"
+      },
+      "discriminant": "a1_a2_a5_intercom",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €1.99 per intercom for A1/A2/A5."
+    },
+    {
+      "id": "fixed_allowances_a1_a2_a5_lifts",
+      "institute": "fixed_allowances",
+      "variant": "a1_a2_a5_lifts",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella A-bis"
+      },
+      "discriminant": "a1_a2_a5_lifts",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €2.31 per lift for A1/A2/A5."
+    },
+    {
+      "id": "fixed_allowances_a1_a2_a5_rooms",
+      "institute": "fixed_allowances",
+      "variant": "a1_a2_a5_rooms",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella A-bis"
+      },
+      "discriminant": "a1_a2_a5_rooms",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €0.88 room rate for A1/A2/A5."
+    },
+    {
+      "id": "fixed_allowances_a1_a2_a5_second_entrance",
+      "institute": "fixed_allowances",
+      "variant": "a1_a2_a5_second_entrance",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella A-bis"
+      },
+      "discriminant": "a1_a2_a5_second_entrance",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €48.19 second entrance and €24.09 each further entrance for A1/A2/A5."
+    },
+    {
+      "id": "fixed_allowances_a3_a4_extra_stairs",
+      "institute": "fixed_allowances",
+      "variant": "a3_a4_extra_stairs",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella A"
+      },
+      "discriminant": "a3_a4_extra_stairs",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €3.24 extra stairs for A3/A4 and A8/A9."
+    },
+    {
+      "id": "fixed_allowances_a3_a4_intercom",
+      "institute": "fixed_allowances",
+      "variant": "a3_a4_intercom",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella A"
+      },
+      "discriminant": "a3_a4_intercom",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €2.19 per intercom for A3/A4 and A8/A9."
+    },
+    {
+      "id": "fixed_allowances_a3_a4_lifts",
+      "institute": "fixed_allowances",
+      "variant": "a3_a4_lifts",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella A"
+      },
+      "discriminant": "a3_a4_lifts",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €2.54 each lift for A3/A4 and A8/A9; profile-specific rate for other A."
+    },
+    {
+      "id": "fixed_allowances_a3_a4_rooms",
+      "institute": "fixed_allowances",
+      "variant": "a3_a4_rooms",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella A"
+      },
+      "discriminant": "a3_a4_rooms",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €0.97 per ten rooms/fraction beyond 50 for A3/A4."
+    },
+    {
+      "id": "fixed_allowances_a3_a4_second_entrance",
+      "institute": "fixed_allowances",
+      "variant": "a3_a4_second_entrance",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella A"
+      },
+      "discriminant": "a3_a4_second_entrance",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €53.53 second entrance and €26.76 further entrance for A3/A4."
+    },
+    {
+      "id": "fixed_allowances_a6_a7_extra_stairs",
+      "institute": "fixed_allowances",
+      "variant": "a6_a7_extra_stairs",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella A-ter"
+      },
+      "discriminant": "a6_a7_extra_stairs",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €3.10 extra stairs for A6/A7."
+    },
+    {
+      "id": "fixed_allowances_a6_a7_intercom",
+      "institute": "fixed_allowances",
+      "variant": "a6_a7_intercom",
+      "source": {
+        "document_id": "cnel-238224-portieri-2025",
+        "section": "Tabella A-ter"
+      },
+      "discriminant": "a6_a7_intercom",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €2.10 per intercom for A6/A7; CE-MU OCR wrongly read €2.40, but the inspected scan and CNEL agree on €2.10."
+    },
+    {
+      "id": "fixed_allowances_a6_a7_lifts",
+      "institute": "fixed_allowances",
+      "variant": "a6_a7_lifts",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella A-ter"
+      },
+      "discriminant": "a6_a7_lifts",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €2.43 per lift for A6/A7."
+    },
+    {
+      "id": "fixed_allowances_a6_a7_rooms",
+      "institute": "fixed_allowances",
+      "variant": "a6_a7_rooms",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella A-ter"
+      },
+      "discriminant": "a6_a7_rooms",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €0.93 room rate for A6/A7."
+    },
+    {
+      "id": "fixed_allowances_a6_a7_second_entrance",
+      "institute": "fixed_allowances",
+      "variant": "a6_a7_second_entrance",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella A-ter"
+      },
+      "discriminant": "a6_a7_second_entrance",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €51.04 second entrance and €25.52 further entrance for A6/A7."
+    },
+    {
+      "id": "fixed_allowances_a8_a9_heating_boiler_coal",
+      "institute": "fixed_allowances",
+      "variant": "a8_a9_heating_boiler_coal",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella A-quater"
+      },
+      "discriminant": "a8_a9_heating_boiler_coal",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement distinct €48.29 for A8/A9 coal boiler."
+    },
+    {
+      "id": "fixed_allowances_a8_a9_rooms",
+      "institute": "fixed_allowances",
+      "variant": "a8_a9_rooms",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella A-quater"
+      },
+      "discriminant": "a8_a9_rooms",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €0.96 room rate for A8/A9."
+    },
+    {
+      "id": "fixed_allowances_a8_a9_second_entrance",
+      "institute": "fixed_allowances",
+      "variant": "a8_a9_second_entrance",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella A-quater"
+      },
+      "discriminant": "a8_a9_second_entrance",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €53.90 second entrance and €26.95 each further entrance for A8/A9."
+    },
+    {
+      "id": "fixed_allowances_d1_commercial",
+      "institute": "fixed_allowances",
+      "variant": "d1_commercial",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella D"
+      },
+      "discriminant": "d1_commercial",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement monthly €58.64 allowance for D1 at commercial buildings."
+    },
+    {
+      "id": "fixed_allowances_d3_mail_and_keys",
+      "institute": "fixed_allowances",
+      "variant": "d3_mail_and_keys",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella D"
+      },
+      "discriminant": "d3_mail_and_keys",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement D3 mail and key service pay by unit."
+    },
+    {
+      "id": "fixed_allowances_heating_boiler_coal",
+      "institute": "fixed_allowances",
+      "variant": "heating_boiler_coal",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella A"
+      },
+      "discriminant": "heating_boiler_coal",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €48.34 during heating operation for coal boiler, eligible porter profiles."
+    },
+    {
+      "id": "fixed_allowances_keys_each_apartment",
+      "institute": "fixed_allowances",
+      "variant": "keys_each_apartment",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella D"
+      },
+      "discriminant": "keys_each_apartment",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €15 monthly for each serviced rental apartment, A and D3."
+    },
+    {
+      "id": "fixed_allowances_opening_closing_on_call",
+      "institute": "fixed_allowances",
+      "variant": "opening_closing_on_call",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 43, comma 7; Art. 46, comma 8"
+      },
+      "discriminant": "opening_closing_on_call",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €6.26 per opening/closing and €12.52 on-call monthly for housed porters."
+    },
+    {
+      "id": "fixed_allowances_porter_building_tasks",
+      "institute": "fixed_allowances",
+      "variant": "porter_building_tasks",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabelle A–A-quater"
+      },
+      "discriminant": "porter_building_tasks",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement building-based per-room, lift, stairs, intercom, cleaning, boiler, collection, mail, key and entrance allowances per A profile."
+    },
+    {
+      "id": "flexible_clause_allowance_part_time_five_percent",
+      "institute": "flexible_clause_allowance",
+      "variant": "part_time_five_percent",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 58, comma 5"
+      },
+      "discriminant": "part_time_five_percent",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:flexible_clause_allowance",
+      "calculation": "flexible_clause_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 5% monthly pay while elastic clause active."
+    },
+    {
+      "id": "function_allowance_c1_quadri",
+      "institute": "function_allowance",
+      "variant": "c1_quadri",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 30"
+      },
+      "discriminant": "c1_quadri",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine: function_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_portieri_c_managers.py::test_c1_pays_the_function_allowance"
+      ],
+      "remediation": "Recheck the linked test against Art. 30 when the text changes"
+    },
+    {
+      "id": "health_fund_employer_2027_increase",
+      "institute": "health_fund",
+      "variant": "employer_2027_increase",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 113"
+      },
+      "discriminant": "employer_2027_increase",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employer €6 monthly, adding €6 from February 2027."
+    },
+    {
+      "id": "marriage_leave_fifteen_days",
+      "institute": "marriage_leave",
+      "variant": "fifteen_days",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 87"
+      },
+      "discriminant": "fifteen_days",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fifteen paid calendar days."
+    },
+    {
+      "id": "maternity_prenatal_visits",
+      "institute": "maternity",
+      "variant": "prenatal_visits",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 92"
+      },
+      "discriminant": "prenatal_visits",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid prenatal appointments under Art. 92."
+    },
+    {
+      "id": "night_work_ordinary_22_06",
+      "institute": "night_work",
+      "variant": "ordinary_22_06",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 53, comma 4"
+      },
+      "discriminant": "ordinary_22_06",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect ordinary night work test showing 30%, distinct from overtime."
+    },
+    {
+      "id": "night_work_overtime_22_06",
+      "institute": "night_work",
+      "variant": "overtime_22_06",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 53, comma 4"
+      },
+      "discriminant": "overtime_22_06",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_overtime_rates_by_text.py::test_portieri_night_overtime_at_forty[A1]"
+      ],
+      "remediation": "Recheck the linked test against Art. 53, comma 4 when the text changes"
+    },
+    {
+      "id": "night_work_rotating_shift",
+      "institute": "night_work",
+      "variant": "rotating_shift",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 44, comma 9"
+      },
+      "discriminant": "rotating_shift",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_portieri_rotating_shifts.py::test_a_month_of_rotation_takes_27_percent_of_the_salario[day]"
+      ],
+      "remediation": "Recheck the linked test against Art. 44, comma 9 when the text changes"
+    },
+    {
+      "id": "one_off_contract_vacancy_june_2026_2027",
+      "institute": "one_off_contract_vacancy",
+      "variant": "june_2026_2027",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 147; Tabella E"
+      },
+      "discriminant": "june_2026_2027",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:one_off_contract_vacancy",
+      "calculation": "one_off_contract_vacancy",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement June 2026 and June 2027 installments per profile, 2023–2025 service and hours prorating and termination payout."
+    },
+    {
+      "id": "one_off_contract_vacancy_termination_accelerated",
+      "institute": "one_off_contract_vacancy",
+      "variant": "termination_accelerated",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 147, comma 5"
+      },
+      "discriminant": "termination_accelerated",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:one_off_contract_vacancy",
+      "calculation": "one_off_contract_vacancy",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay unpaid 2026/27 installments at dismissal where work in 2023–2025 qualifies."
+    },
+    {
+      "id": "overtime_a_with_housing_daytime",
+      "institute": "overtime",
+      "variant": "a_with_housing_daytime",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 48"
+      },
+      "discriminant": "a_with_housing_daytime",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Art. 48 does not state a housed porter overtime rate; bundle borrows Art. 53 rate; verify interpretation by negotiated clarification."
+    },
+    {
+      "id": "overtime_a_without_housing_daytime",
+      "institute": "overtime",
+      "variant": "a_without_housing_daytime",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 53, comma 2"
+      },
+      "discriminant": "a_without_housing_daytime",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_overtime_rates_by_text.py::test_portieri_engine_pays_the_profile_rate[A1-1.15-OT_DIURNO]"
+      ],
+      "remediation": "Recheck the linked test against Art. 53, comma 2 when the text changes"
+    },
+    {
+      "id": "overtime_b_c_daytime",
+      "institute": "overtime",
+      "variant": "b_c_daytime",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Artt. 61 e 63"
+      },
+      "discriminant": "b_c_daytime",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_overtime_rates_by_text.py::test_portieri_engine_pays_the_profile_rate[B1-1.20-OT_DIURNO_PROFILI_B_C]"
+      ],
+      "remediation": "Recheck the linked test against Artt. 61 e 63 when the text changes"
+    },
+    {
+      "id": "overtime_d_daytime",
+      "institute": "overtime",
+      "variant": "d_daytime",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 72, comma 2"
+      },
+      "discriminant": "d_daytime",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_overtime_rates_by_text.py::test_portieri_daytime_overtime_by_profile[D1-1.15-OT_DIURNO-tiers2]"
+      ],
+      "remediation": "Recheck the linked test against Art. 72, comma 2 when the text changes"
+    },
+    {
+      "id": "overtime_part_time_supplementary",
+      "institute": "overtime",
+      "variant": "part_time_supplementary",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 57, comma 5"
+      },
+      "discriminant": "part_time_supplementary",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement +27% supplementary hours and deferred-payment exclusions."
+    },
+    {
+      "id": "paid_holidays_former_four_days",
+      "institute": "paid_holidays",
+      "variant": "former_four_days",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 79, nota"
+      },
+      "discriminant": "former_four_days",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:paid_holidays",
+      "calculation": "paid_holidays",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement regular daily pay or compensatory rest for these former holidays, except Rome patron."
+    },
+    {
+      "id": "paid_leave_a_60_b_20_c_d_28_hours",
+      "institute": "paid_leave",
+      "variant": "a_60_b_20_c_d_28_hours",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 84, comma 2"
+      },
+      "discriminant": "a_60_b_20_c_d_28_hours",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement category-specific 60/20/28 annual paid leave hours, part-time prorating and unused-hour payout."
+    },
+    {
+      "id": "paid_leave_bereavement",
+      "institute": "paid_leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 85"
+      },
+      "discriminant": "bereavement",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement three paid calendar days for qualifying family death."
+    },
+    {
+      "id": "paid_leave_medical_prevention_2026",
+      "institute": "paid_leave",
+      "variant": "medical_prevention_2026",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 84, comma 8"
+      },
+      "discriminant": "medical_prevention_2026",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid medical prevention day per calendar year."
+    },
+    {
+      "id": "parental_leave_hourly",
+      "institute": "parental_leave",
+      "variant": "hourly",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 100"
+      },
+      "discriminant": "hourly",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.parental_hourly",
+      "calculation": "src/ccnl_engine: parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect paid parental hourly leave scenario."
+    },
+    {
+      "id": "seniority_a_post_2004",
+      "institute": "seniority",
+      "variant": "a_post_2004",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 125"
+      },
+      "discriminant": "a_post_2004",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_portieri_a_profiles.py::test_a_profile_post_2004_seniority_increment[A1]"
+      ],
+      "remediation": "Recheck the linked test against Art. 125 when the text changes"
+    },
+    {
+      "id": "seniority_b_c_d_cohorts",
+      "institute": "seniority",
+      "variant": "b_c_d_cohorts",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Artt. 126–129"
+      },
+      "discriminant": "b_c_d_cohorts",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare and test all B/C/D historical frozen steps, entry dates and exclusions."
+    },
+    {
+      "id": "seniority_c1_c2_post_2004",
+      "institute": "seniority",
+      "variant": "c1_c2_post_2004",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 127"
+      },
+      "discriminant": "c1_c2_post_2004",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_portieri_c_managers.py::test_post_2004_seniority_step[C1-23.33]"
+      ],
+      "remediation": "Recheck the linked test against Art. 127 when the text changes"
+    },
+    {
+      "id": "sickness_a_c_d_daily_rates",
+      "institute": "sickness",
+      "variant": "a_c_d_daily_rates",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 106"
+      },
+      "discriminant": "a_c_d_daily_rates",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Existing engine sickness path reads 0.6, not the signed 65% through day 20 (minimum €28) and 75% thereafter (minimum €31). Correct bundle and engine tiers, then add an exact A/C/D CCNL sickness-pay test including minima and part-time scaling."
+    },
+    {
+      "id": "sickness_b_inps",
+      "institute": "sickness",
+      "variant": "b_inps",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 108"
+      },
+      "discriminant": "b_inps",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement B-profile statutory INPS sickness separately from A/C/D employer pay."
+    },
+    {
+      "id": "sickness_new_hire_three_month_wait",
+      "institute": "sickness",
+      "variant": "new_hire_three_month_wait",
+      "source": {
+        "document_id": "cnel-238224-portieri-2025",
+        "section": "Art. 106, comma 5"
+      },
+      "discriminant": "new_hire_three_month_wait",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement entitlement only after three months of service."
+    },
+    {
+      "id": "sickness_waiting_period_post_2022",
+      "institute": "sickness",
+      "variant": "waiting_period_post_2022",
+      "source": {
+        "document_id": "cnel-238224-portieri-2025",
+        "section": "Art. 106, comma 1"
+      },
+      "discriminant": "waiting_period_post_2022",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.sickness_rules.carenza_integration_rate",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Current engine uses a flat zero carenza rate, without the post-2022 >8-day threshold or day-one payment. Add the duration-dependent bundle rule and an exact CCNL test of both a short and a >8-day spell."
+    },
+    {
+      "id": "sunday_holiday_holiday_on_rest_day",
+      "institute": "sunday_holiday",
+      "variant": "holiday_on_rest_day",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 79, comma 4"
+      },
+      "discriminant": "holiday_on_rest_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect payment 1/26 monthly or 1/6 weekly when holiday falls on weekly rest."
+    },
+    {
+      "id": "sunday_holiday_hourly_paid_holiday",
+      "institute": "sunday_holiday",
+      "variant": "hourly_paid_holiday",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 79, comma 3"
+      },
+      "discriminant": "hourly_paid_holiday",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 1/6 weekly holiday compensation for B, D2, D4 hourly workers."
+    },
+    {
+      "id": "sunday_holiday_worked_40pct",
+      "institute": "sunday_holiday",
+      "variant": "worked_40pct",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 48, comma 1"
+      },
+      "discriminant": "worked_40pct",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a specific holiday work payroll test."
+    },
+    {
+      "id": "supplementary_pension_fonte_opt_in",
+      "institute": "supplementary_pension",
+      "variant": "fonte_opt_in",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 111"
+      },
+      "discriminant": "fonte_opt_in",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement voluntary €15.50 registration, 0.55% employee and 2.05% employer, 50% or 100% TFR transfer."
+    },
+    {
+      "id": "termination_notice_b5",
+      "institute": "termination_notice",
+      "variant": "b5",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 135"
+      },
+      "discriminant": "b5",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_portieri.py::test_the_band_by_profile[B5-resignation-30-None-expected3]"
+      ],
+      "remediation": "Recheck the linked test against Art. 135 when the text changes"
+    },
+    {
+      "id": "termination_notice_c_seniority",
+      "institute": "termination_notice",
+      "variant": "c_seniority",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 137"
+      },
+      "discriminant": "c_seniority",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_portieri.py::test_the_band_by_profile[C1-dismissal-30-None-expected4]"
+      ],
+      "remediation": "Recheck the linked test against Art. 137 when the text changes"
+    },
+    {
+      "id": "termination_notice_d",
+      "institute": "termination_notice",
+      "variant": "d",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 139"
+      },
+      "discriminant": "d",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_portieri.py::test_the_band_by_profile[D3-resignation-80-None-expected6]"
+      ],
+      "remediation": "Recheck the linked test against Art. 139 when the text changes"
+    },
+    {
+      "id": "termination_notice_porter_housing",
+      "institute": "termination_notice",
+      "variant": "porter_housing",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 132"
+      },
+      "discriminant": "porter_housing",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_portieri.py::test_the_band_by_profile[A2-resignation-30-None-expected0]"
+      ],
+      "remediation": "Recheck the linked test against Art. 132 when the text changes"
+    },
+    {
+      "id": "termination_notice_porter_without_housing",
+      "institute": "termination_notice",
+      "variant": "porter_without_housing",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 132"
+      },
+      "discriminant": "porter_without_housing",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_portieri.py::test_the_band_by_profile[A1-dismissal-30-None-expected1]"
+      ],
+      "remediation": "Recheck the linked test against Art. 132 when the text changes"
+    },
+    {
+      "id": "termination_notice_property_transfer_doubled",
+      "institute": "termination_notice",
+      "variant": "property_transfer_doubled",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 143"
+      },
+      "discriminant": "property_transfer_doubled",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement doubled notice when terminated within one year of property transfer, preserving longer service-closure notice."
+    },
+    {
+      "id": "termination_notice_service_abolished",
+      "institute": "termination_notice",
+      "variant": "service_abolished",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 133"
+      },
+      "discriminant": "service_abolished",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_portieri.py::test_the_band_by_profile[A1-dismissal-30-closure-expected2]"
+      ],
+      "remediation": "Recheck the linked test against Art. 133 when the text changes"
+    },
+    {
+      "id": "termination_tfr_advance_50pct",
+      "institute": "termination_tfr",
+      "variant": "advance_50pct",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 134, comma 6"
+      },
+      "discriminant": "advance_50pct",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement once-yearly 50% advance of post-2013 TFR net of pension transfers."
+    },
+    {
+      "id": "termination_tfr_porter_in_kind",
+      "institute": "termination_tfr",
+      "variant": "porter_in_kind",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 134, comma 3"
+      },
+      "discriminant": "porter_in_kind",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/employment/lodging/test_lodging_rules.py::test_tfr_base_adds_the_conventional_values[lodging1-added1]",
+        "tests/mutation/ccnl_engine/employment/lodging/test_lodging_rules.py::test_heating_substitute_is_paid_in_the_heating_months"
+      ],
+      "remediation": "Recheck the collected €19.34/€1.72/€1.72 conventional TFR and €33.96 heating tests when Table A changes."
+    },
+    {
+      "id": "thirteenth_month_pro_rata_december",
+      "institute": "thirteenth_month",
+      "variant": "pro_rata_december",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 130"
+      },
+      "discriminant": "pro_rata_december",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test December 23 deadline and partial-year accrual including >=15 day rounding."
+    },
+    {
+      "id": "violence_leave_inps_advance",
+      "institute": "violence_leave",
+      "variant": "inps_advance",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 91, comma 5"
+      },
+      "discriminant": "inps_advance",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:violence_leave",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employer advance of last fixed/continuous pay and INPS offset."
+    },
+    {
+      "id": "waste_allowance_a_b_d3_four_services",
+      "institute": "waste_allowance",
+      "variant": "a_b_d3_four_services",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 118"
+      },
+      "discriminant": "a_b_d3_four_services",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:waste_allowance",
+      "calculation": "waste_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €0.50 bag, €0.50 bin wash, €1.00 near or €1.50 island per eligible property unit."
+    },
+    {
+      "id": "workplace_injury_inail_advance_2026",
+      "institute": "workplace_injury",
+      "variant": "inail_advance_2026",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 112, comma 2"
+      },
+      "discriminant": "inail_advance_2026",
+      "rule": "ccnl/portieri-fabbricati-confedilizia:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employer advance of INAIL temporary-disability pay for accidents from 2026-01-01."
+    }
+  ]
 }
