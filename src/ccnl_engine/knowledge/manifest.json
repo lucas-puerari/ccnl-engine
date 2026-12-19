@@ -439,7 +439,7 @@
       "valid_to": "2028-12-31",
       "ruleset_id": "ccnl/chimica-affini-pmi-unionchimica",
       "ruleset_version": "2026.2",
-      "source_hash": "991ef3f79f969452f2e594e736033da593bda0f9e3bee22a6bc4f8849b24cb29",
+      "source_hash": "915e053b00f1b85e699269418ce7da93dd3ed487f3318c6f1c33c70e1bfcfdfa",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/chimica-affini-pmi-unionchimica.json.gz"
@@ -2901,7 +2901,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "4f0175e57ef6fbf563e209fde6d4256a2ec2144acf5a9f6fbf69f9f0605d5c65",
+      "source_hash": "1af596356ff6e418f10c2c90bd45cd1c823dcfd6d8ac6507a127a141df815ef9",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/chimica-affini-pmi-unionchimica.json.gz",

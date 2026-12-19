@@ -116,11 +116,14 @@
         "section": "Art. 24"
       },
       "discriminant": "divisors_175_25",
-      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#parameters.hourly_divisor.periods; work_rules.travel_allowance.daily_share.divisor; work_rules.absence_rules.daily_divisor_method",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.absence_rules",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Hourly 175 and travel daily 25 are encoded, but absence daily divisor is by_26; reconcile Art. 24 and test both hourly and daily pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_daily_divisor_text.py::test_the_daily_pay_is_a_twenty_fifth",
+        "tests/knowledge/ccnl_engine/absence/test_unionchimica_daily_divisor_text.py::test_the_hourly_pay_is_a_hundred_and_seventy_fifth"
+      ],
+      "remediation": "Recheck art. 24 at the next renewal."
     },
     {
       "id": "base_salary_january_february_2026_arrears",
