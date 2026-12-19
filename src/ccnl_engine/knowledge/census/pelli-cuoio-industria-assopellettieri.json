@@ -2197,11 +2197,14 @@
         "section": "Art. 31, 6"
       },
       "discriminant": "fixed_term_early_resignation",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.fixed_term_resignation",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_a_fixed_term_resigned_early_owes_the_notice[operaio]",
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_a_fixed_term_resigned_early_owes_the_notice[impiegato]"
+      ],
+      "remediation": "Art. 31: the operai one week, the others the resignation terms of arts. 89 and 98; recheck at the next renewal whether art. 31 still confirms the week."
     },
     {
       "id": "termination_notice_fixed_term_early_resignation_2023",
@@ -2212,11 +2215,14 @@
         "section": "Art. 31"
       },
       "discriminant": "fixed_term_early_resignation_2023",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.fixed_term_resignation",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_a_fixed_term_resigned_early_owes_the_notice[operaio]",
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_a_fixed_term_resigned_early_owes_the_notice[impiegato]"
+      ],
+      "remediation": "Art. 31: the operai one week, the others the resignation terms of arts. 89 and 98; recheck at the next renewal whether art. 31 still confirms the week."
     },
     {
       "id": "termination_notice_impiegati_2023",
