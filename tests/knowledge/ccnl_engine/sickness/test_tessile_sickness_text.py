@@ -1,0 +1,136 @@
+"""Tessile-abbigliamento-moda art. 62 B and D (renewal of 11 November 2024).
+
+From 1 January 2025, PDF pp. 18-20: "dal 1° al 3° giorno di malattia: 100%
+[...] per tutti gli eventi di malattia con prognosi superiore a 5 giorni";
+for the short ones "100% [...] per il primo evento nell'anno [...] 66% [...]
+per il secondo ed il terzo evento nell'anno [...] 50% [...] dal quarto
+evento nell'anno".  "operai: 100% della retribuzione netta normale fino al
+180° giorno di malattia [...] una indennità pari al 50% [...] per i periodi
+di malattia eccedenti il 6° mese compiuto e fino al termine del periodo di
+conservazione del posto"; "Intermedi e impiegati: corresponsione
+dell'intera retribuzione per i primi 4 mesi di ogni malattia e [...] di
+metà retribuzione per i successivi mesi"; comporto "di 13 mesi è pari a 394
+giorni di calendario", 456 for a certified disability, over 909 days.
+"""
+
+from __future__ import annotations
+
+from datetime import date, timedelta
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+import pytest
+
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.sickness.day.models import SickPayRules
+from ccnl_engine.sickness.history import SicknessHistory
+from ccnl_engine.sickness.indemnity.loaders import load_sick_pay_rates
+from ccnl_engine.sickness.models import SicknessEpisode
+
+if TYPE_CHECKING:
+    from ccnl_engine.sickness.integration.models import SicknessRules
+
+pytestmark = pytest.mark.census("tessile-smi")
+
+_START = date(2026, 1, 1)
+_HALF = Decimal("0.50")
+
+
+def _rules(category: WorkerCategory | None = None) -> SicknessRules:
+    work = load_ccnl("tessile-smi").work_rules
+    assert work is not None
+    rules = (
+        work.sickness_rules
+        if category is None
+        else work.sickness_rules_by_category[category]
+    )
+    assert rules is not None
+    return rules
+
+
+def _on(n: int) -> date:
+    return _START + timedelta(days=n - 1)
+
+
+def _day(
+    rules: SicknessRules,
+    number: int,
+    episode: SicknessEpisode,
+    earlier: tuple[SicknessEpisode, ...] = (),
+) -> tuple[Decimal, Decimal, bool]:
+    pay = SickPayRules(load_sick_pay_rates(), True, rules)
+    day = pay.treatment(episode, SicknessHistory((*earlier, episode)))(
+        number, episode.started_on + timedelta(days=number - 1)
+    )
+    return day.carenza_rate, day.rate, day.beyond_comporto
+
+
+def _short(rank: int) -> SicknessEpisode:
+    first = 1 + 20 * rank
+    return SicknessEpisode(
+        f"s{rank}", _on(first), _on(first + 2), short_absence_exempt=False
+    )
+
+
+@pytest.mark.parametrize(
+    ("rank", "rate"),
+    [(0, Decimal(1)), (1, Decimal("0.66")), (2, Decimal("0.66")), (3, _HALF)],
+    ids=["first", "second", "third", "fourth"],
+)
+def test_the_carenza_of_short_events_by_rank(rank: int, rate: Decimal) -> None:
+    """Three-day events of 2026: 100%, 66%, 66%, then 50%."""
+    earlier = tuple(_short(n) for n in range(rank))
+
+    assert _day(_rules(), 1, _short(rank), earlier)[0] == rate
+
+
+def test_an_illness_of_more_than_five_days_pays_the_carenza_in_full() -> None:
+    """Four short events, then ten days: the carenza at 100%."""
+    earlier = tuple(_short(n) for n in range(4))
+    longer = SicknessEpisode("long", _on(101), _on(110))
+
+    assert _day(_rules(), 1, longer, earlier)[0] == Decimal(1)
+
+
+@pytest.mark.parametrize(
+    ("number", "expected"),
+    [
+        (180, (Decimal(1), False)),
+        (181, (_HALF, False)),
+        (394, (_HALF, False)),
+        (395, (_HALF, True)),
+    ],
+    ids=["day-180", "day-181", "day-394", "day-395"],
+)
+def test_operai_net_pay_to_day_180_then_half(
+    number: int, expected: tuple[Decimal, bool]
+) -> None:
+    """The net pay to day 180, 50% to the comporto of 394 days."""
+    rules = _rules()
+    assert rules.net_basis
+    assert _day(rules, number, SicknessEpisode("a", _START, _on(500)))[1:] == expected
+
+
+@pytest.mark.parametrize(
+    ("number", "rate"),
+    [(122, Decimal(1)), (123, _HALF)],
+    ids=["day-122", "day-123"],
+)
+def test_impiegati_four_months_of_each_illness(number: int, rate: Decimal) -> None:
+    """Four months in full (122 days), then half."""
+    rules = _rules(WorkerCategory.IMPIEGATO)
+    assert _day(rules, number, SicknessEpisode("a", _START, _on(500)))[1] == rate
+
+
+def test_the_comporto_over_909_days_and_with_a_disability() -> None:
+    """394 days in 909; 456 for a disability certified under L. 68/1999."""
+    rules = _rules()
+    assert (rules.comporto_windows[0].window_days, rules.disabled_comporto_days) == (
+        909,
+        456,
+    )
+    earlier = SicknessEpisode("a", _START, _on(300))
+    later = SicknessEpisode("b", _on(401), _on(600))
+    assert not _day(rules, 94, later, (earlier,))[2]
+    assert _day(rules, 95, later, (earlier,))[2]
