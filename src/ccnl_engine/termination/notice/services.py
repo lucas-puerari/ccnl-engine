@@ -12,7 +12,7 @@ from ccnl_engine.employer.option.rules import option_choice
 from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.fixed_term.inputs import FixedTerm
 from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.employment.period.causes import NaspiCase
+from ccnl_engine.employment.period.causes import NaspiCase, TerminationCause
 from ccnl_engine.termination.notice.absences import notice_absences
 from ccnl_engine.termination.notice.deferral.rules import deferral_absences
 
@@ -22,11 +22,7 @@ if TYPE_CHECKING:
 
     from ccnl_engine.calendar.holiday.models import NationalHolidays
     from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.employment.period.inputs import (
-        DismissalGround,
-        EmploymentPeriod,
-        TerminationCause,
-    )
+    from ccnl_engine.employment.period.inputs import DismissalGround, EmploymentPeriod
     from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.provenance.source.models import SourceLocation
     from ccnl_engine.seniority.inputs import SeniorityFact
@@ -145,6 +141,29 @@ def _seasonal(ctx: RunContext, rules: NoticeRules | None) -> NoticeRules | None:
     return rules.model_copy(update={"bands": rules.seasonal_bands})
 
 
+def _fixed_term_resigned(
+    ctx: RunContext, rules: NoticeRules | None
+) -> NoticeRules | None:
+    """Return the notice of a fixed-term worker who resigns, if the CCNL sets one.
+
+    Returns:
+        ``rules`` with the bands of its ``fixed_term_resignation`` before
+        its own, for a fixed term ended by the worker's resignation;
+        ``None`` for any other run or without the clause.
+    """
+    clause = None if rules is None else rules.fixed_term_resignation
+    period = ctx.request.employment_period
+    if (
+        rules is None
+        or clause is None
+        or not isinstance(ctx.request.contract_type, FixedTerm)
+        or period is None
+        or period.ended_by is not TerminationCause.RESIGNATION
+    ):
+        return None
+    return rules.model_copy(update={"bands": (*clause.bands, *rules.bands)})
+
+
 def _training_end(ctx: RunContext) -> date | None:
     """Return the last day of training of an apprentice, now or before the run.
 
@@ -208,6 +227,7 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
     ccnl, request = ctx.contract.ccnl, ctx.request
     work = ccnl.work_rules
     rules = _seasonal(ctx, None if work is None else work.notice)
+    resigned = _fixed_term_resigned(ctx, rules)
     chain = ctx.regular_chain
     period = request.employment_period
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
@@ -215,10 +235,11 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
     hours = request.weekly_hours
     return NoticeTerms(
         **_period_terms(period),
-        rules=rules,
+        rules=rules if resigned is None else resigned,
         level=request.level_code,
         seniority=request.seniority,
         permanent=isinstance(request.contract_type, Permanent)
+        or resigned is not None
         or (
             isinstance(request.contract_type, Apprentice)
             and not request.contract_type.fixed_term
