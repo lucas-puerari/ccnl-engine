@@ -6,9 +6,11 @@ and the EDR of art. 60 c. 8 for the workers in service on 26 January 2011.
 
 The printed Totale is not always the sum of its parts: F2 reads 1.909,20 and
 1.948,15 for 1.879,14 + 30,00 and 1.918,09 + 30,00, and the 1.1.2027 staff
-table adds the minimi of 1.6.2027.  The bundle keeps the sum of the minimo
-and the EPA of the tranche, which is what the test checks; level 6°J leaves
-the table from 2026: only its 2025 tranche is checked here.
+table adds the minimi of 1.6.2027.  The bundle keeps the minimo of the
+tranche as the base pay and its EPA as the allowance EPA, apart: art. 57
+c. 8 applies the apprentice percentage to the minimo alone (maintainer
+decision of 2026-12-19); level 6°J leaves the table from 2026: only its
+2025 tranche is checked here.
 """
 
 from __future__ import annotations
@@ -235,11 +237,19 @@ def _allowances(ccnl: str, code: str) -> dict[str, Decimal]:
 def test_the_minimo_and_epa_of_each_tranche(
     ccnl: str, level: str, tranches: tuple[tuple[str, str], ...]
 ) -> None:
-    """The base pay of a level is its minimo plus its EPA, tranche by tranche."""
-    series = next(lv for lv in load_ccnl(ccnl).levels if lv.code == level).base_salary
-    got = [series.value_at(day) for day in _DAYS[: len(tranches)]]
+    """The base pay of a level is its minimo, the allowance EPA its EPA."""
+    found = next(lv for lv in load_ccnl(ccnl).levels if lv.code == level)
+    epa = {a.code: a for a in found.fixed_allowances}.get("EPA")
+    days = _DAYS[: len(tranches)]
+    got = [
+        (
+            found.base_salary.value_at(day),
+            Decimal(0) if epa is None else epa.monthly.value_at(day),
+        )
+        for day in days
+    ]
 
-    assert got == [Decimal(m) + Decimal(e) for m, e in tranches]
+    assert got == [(Decimal(m), Decimal(e)) for m, e in tranches]
 
 
 @pytest.mark.parametrize("ccnl", [_STAFF, _TRAVEL], ids=[_STAFF, _TRAVEL])

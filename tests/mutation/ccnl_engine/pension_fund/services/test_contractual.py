@@ -79,6 +79,7 @@ def _decision_inputs(result: PeriodResult) -> dict[str, object]:
     return {"reason": decision.reason_code, **decision.inputs}
 
 
+@pytest.mark.census("materiali-costruzione-lapidei-confapi")
 def test_owed_without_enrolment() -> None:
     """A worker not enrolled is owed 6.80, with 0.68 of solidarity."""
     result = _january(NoPensionFund())
@@ -91,6 +92,7 @@ def test_owed_without_enrolment() -> None:
     }
 
 
+@pytest.mark.census("materiali-costruzione-lapidei-confapi")
 def test_added_to_the_ordinary_contributions() -> None:
     """Enrolled at 1.40%: 48.60 + 6.80 = 55.40 employer, 28.35 employee."""
     result = _january(

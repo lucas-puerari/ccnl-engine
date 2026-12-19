@@ -325,6 +325,7 @@ def test_ced_pays_ex_festivita_and_rol_at_the_deadline(
     assert _paid(result) == {"ex": Decimal(32), "rol": rol}
 
 
+@pytest.mark.census("fiori-recisi-ancef")
 @pytest.mark.parametrize(
     ("period", "paid"),
     [(PeriodId(2026, 12), {}), (PeriodId(2027, 3), {"ex": Decimal(32)})],

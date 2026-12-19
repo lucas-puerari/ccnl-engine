@@ -28,6 +28,7 @@ def _track(name: str) -> DualTrack:
     return next(t for t in ccnl.dual_apprenticeship if t.name == name)
 
 
+@pytest.mark.census("formazione-professionale")
 @pytest.mark.parametrize(
     ("prior", "rate"),
     [

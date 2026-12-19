@@ -34,9 +34,9 @@ from tests.knowledge.ccnl_engine.seniority.builders import new_hire
         (
             "logistica-trasporto-confetra",
             "4",
-            Decimal("504.61"),
+            Decimal("504.60"),
             Decimal("336.37"),
-            Decimal("138.85"),
+            Decimal("138.84"),
         ),
         (
             "logistica-trasporto-confetra-viaggiante",

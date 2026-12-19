@@ -47,7 +47,7 @@
   "outputs": [
     {
       "output": "base_salary",
-      "value": "2000.37",
+      "value": "1970.37",
       "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -61,7 +61,7 @@
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "match",
-      "explanation": "Single daily line 91.74409 x 22 = 2018.37: minimum 1970.37 and EPA 30.00 (our total minimum 2000.37), EDR 2021 10.00 and EAR 8.00 entered by hand."
+      "explanation": "Single daily line 91.74409 x 22 = 2018.37: minimum 1970.37 (our base salary) and EPA 30.00 (our allowance EPA), EDR 2021 10.00 and EAR 8.00 entered by hand."
     },
     {
       "output": "employee_contributions",

@@ -22,6 +22,7 @@ from ccnl_engine.compensation.element.rules import _level_chain
 _POLICE = load_ccnl("forze-polizia-ordinamento-civile")
 
 
+@pytest.mark.census("forze-polizia-ordinamento-civile")
 @pytest.mark.parametrize(
     ("day", "monthly"),
     [
@@ -76,6 +77,7 @@ def test_rank_takes_the_row_of_its_ruolo(code: str, months: int, amount: str) ->
     assert _allowance(code, months)[0] == Decimal(amount)
 
 
+@pytest.mark.census("forze-polizia-ordinamento-civile")
 @pytest.mark.parametrize(
     ("started", "amount"),
     [(None, "245.82"), (date(2022, 6, 2), "245.82"), (date(2022, 6, 1), "246.82")],

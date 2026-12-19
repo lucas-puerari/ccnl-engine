@@ -1,5 +1,991 @@
 {
   "schema_version": 1,
   "ccnl_id": "forze-polizia-ordinamento-civile",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_general_2022",
+      "institute": "annual_leave",
+      "variant": "general_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 28"
+      },
+      "discriminant": "general_2022",
+      "rule": "No operative bundle value/reader for annual_leave_general_2022 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 28 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "base_salary_rank_2019_2022",
+      "institute": "base_salary",
+      "variant": "rank_2019_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 2(1)"
+      },
+      "discriminant": "rank_2019_2022",
+      "rule": "Superseded: Art. 2(1)",
+      "calculation": "base_salary",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The 2019 salary increment is historical; DPR 226/2026 art. 2 replaces the stipend in 2026–27."
+    },
+    {
+      "id": "base_salary_rank_2021_2022",
+      "institute": "base_salary",
+      "variant": "rank_2021_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 2(3)"
+      },
+      "discriminant": "rank_2021_2022",
+      "rule": "Superseded: Art. 2(3)",
+      "calculation": "base_salary",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The 2021 salary increment is historical; DPR 226/2026 art. 2 replaces the stipend in 2026–27."
+    },
+    {
+      "id": "base_salary_rank_2024",
+      "institute": "base_salary",
+      "variant": "rank_2024",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 2(3)"
+      },
+      "discriminant": "rank_2024",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json:levels[*].base_salary.periods (engine: catalog/loaders → compensation/element/rules)",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/element/test_police_ranks_2025.py::test_agent_stipend_by_year[day0-1714.70]"
+      ],
+      "remediation": "Exact collected CCNL-specific case: AGENTE 2024: €1714.70/month. Other ranks/conditions require separate coverage."
+    },
+    {
+      "id": "base_salary_rank_2025",
+      "institute": "base_salary",
+      "variant": "rank_2025",
+      "source": {
+        "document_id": "gu-2026-12-04-283-so-44-dpr-226-2026",
+        "section": "Art. 2(1)"
+      },
+      "discriminant": "rank_2025",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json:levels[*].base_salary.periods (engine: catalog/loaders → compensation/element/rules)",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/element/test_police_ranks_2025.py::test_agent_stipend_by_year[day1-1762.06]"
+      ],
+      "remediation": "Exact collected CCNL-specific case: AGENTE 2025: €1762.06/month. Other ranks/conditions require separate coverage."
+    },
+    {
+      "id": "base_salary_rank_2026",
+      "institute": "base_salary",
+      "variant": "rank_2026",
+      "source": {
+        "document_id": "gu-2026-12-04-283-so-44-dpr-226-2026",
+        "section": "Art. 2(2)"
+      },
+      "discriminant": "rank_2026",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json:levels[*].base_salary.periods (engine: catalog/loaders → compensation/element/rules)",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/element/test_police_ranks_2025.py::test_agent_stipend_by_year[day2-1801.53]"
+      ],
+      "remediation": "Exact collected CCNL-specific case: AGENTE 2026: €1801.53/month. Other ranks/conditions require separate coverage."
+    },
+    {
+      "id": "base_salary_rank_2027",
+      "institute": "base_salary",
+      "variant": "rank_2027",
+      "source": {
+        "document_id": "gu-2026-12-04-283-so-44-dpr-226-2026",
+        "section": "Art. 2(3)"
+      },
+      "discriminant": "rank_2027",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json:levels[*].base_salary.periods (engine: catalog/loaders → compensation/element/rules)",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/element/test_police_ranks_2025.py::test_agent_stipend_by_year[day3-1820.04]"
+      ],
+      "remediation": "Exact collected CCNL-specific case: AGENTE 2027: €1820.04/month. Other ranks/conditions require separate coverage."
+    },
+    {
+      "id": "bilingualism_bolzano_valle_daosta_2009",
+      "institute": "bilingualism",
+      "variant": "bolzano_valle_daosta_2009",
+      "source": {
+        "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+        "section": "Art. 12"
+      },
+      "discriminant": "bolzano_valle_daosta_2009",
+      "rule": "No operative bundle value/reader for bilingualism_bolzano_valle_daosta_2009 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "bilingualism",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 12 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "bomb_disposal_allowance_specialist_2022",
+      "institute": "bomb_disposal_allowance",
+      "variant": "specialist_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 20"
+      },
+      "discriminant": "specialist_2022",
+      "rule": "No operative bundle value/reader for bomb_disposal_allowance_specialist_2022 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "bomb_disposal_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 20 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "childcare_reimbursement_general_2009",
+      "institute": "childcare_reimbursement",
+      "variant": "general_2009",
+      "source": {
+        "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+        "section": "Art. 20"
+      },
+      "discriminant": "general_2009",
+      "rule": "No operative bundle value/reader for childcare_reimbursement_general_2009 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "childcare_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 20 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "command_allowance_commissariat",
+      "institute": "command_allowance",
+      "variant": "commissariat",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 14"
+      },
+      "discriminant": "commissariat",
+      "rule": "No operative bundle value/reader for command_allowance_commissariat in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "command_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 14 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "command_allowance_prison",
+      "institute": "command_allowance",
+      "variant": "prison",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 15"
+      },
+      "discriminant": "prison",
+      "rule": "No operative bundle value/reader for command_allowance_prison in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "command_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 15 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "cyber_allowance_specialist_2022",
+      "institute": "cyber_allowance",
+      "variant": "specialist_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 17"
+      },
+      "discriminant": "specialist_2022",
+      "rule": "No operative bundle value/reader for cyber_allowance_specialist_2022 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "cyber_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 17 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "fixed_police_supplement_superintendent_2009",
+      "institute": "fixed_police_supplement",
+      "variant": "superintendent_2009",
+      "source": {
+        "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+        "section": "Art. 11(4)"
+      },
+      "discriminant": "superintendent_2009",
+      "rule": "No operative bundle value/reader for fixed_police_supplement_superintendent_2009 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "fixed_police_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 11(4) rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "meal_voucher_general_2009",
+      "institute": "meal_voucher",
+      "variant": "general_2009",
+      "source": {
+        "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+        "section": "Art. 7"
+      },
+      "discriminant": "general_2009",
+      "rule": "No operative bundle value/reader for meal_voucher_general_2009 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "meal_voucher",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 7 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "mission_allowance_meal_2022",
+      "institute": "mission_allowance",
+      "variant": "meal_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 9"
+      },
+      "discriminant": "meal_2022",
+      "rule": "No operative bundle value/reader for mission_allowance_meal_2022 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "mission_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 9 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "mission_allowance_travel_2009",
+      "institute": "mission_allowance",
+      "variant": "travel_2009",
+      "source": {
+        "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+        "section": "Art. 13"
+      },
+      "discriminant": "travel_2009",
+      "rule": "No operative bundle value/reader for mission_allowance_travel_2009 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "mission_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 13 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "mission_allowance_travel_2022",
+      "institute": "mission_allowance",
+      "variant": "travel_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 9"
+      },
+      "discriminant": "travel_2022",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json:work_rules.travel_allowance.bands[0].italy.periods (engine: catalog/loaders → variable_pay/travel/rules)",
+      "calculation": "mission_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains a related value; collect a CCNL-specific pytest node for mission_allowance_travel_2022 matching Art. 9 and verify all quoted amounts, eligibility, timing and interactions. "
+    },
+    {
+      "id": "mountain_rescue_allowance_specialist_2022",
+      "institute": "mountain_rescue_allowance",
+      "variant": "specialist_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 21"
+      },
+      "discriminant": "specialist_2022",
+      "rule": "No operative bundle value/reader for mountain_rescue_allowance_specialist_2022 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "mountain_rescue_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 21 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "night_work_shift_2022",
+      "institute": "night_work",
+      "variant": "shift_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 14"
+      },
+      "discriminant": "shift_2022",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json:work_rules.time_supplements.supplement_bands[0..1].rate.periods (engine: catalog/loaders → working_time/supplement/bands)",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains a related value; collect a CCNL-specific pytest node for night_work_shift_2022 matching Art. 14 and verify all quoted amounts, eligibility, timing and interactions. "
+    },
+    {
+      "id": "operational_allowance_aviation_marine_2009",
+      "institute": "operational_allowance",
+      "variant": "aviation_marine_2009",
+      "source": {
+        "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+        "section": "Art. 11"
+      },
+      "discriminant": "aviation_marine_2009",
+      "rule": "No operative bundle value/reader for operational_allowance_aviation_marine_2009 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "operational_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 11 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "operational_allowance_aviation_marine_march",
+      "institute": "operational_allowance",
+      "variant": "aviation_marine_march",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 8"
+      },
+      "discriminant": "aviation_marine_march",
+      "rule": "No operative bundle value/reader for operational_allowance_aviation_marine_march in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "operational_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 8 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "organ_donor_leave_general",
+      "institute": "organ_donor_leave",
+      "variant": "general",
+      "source": {
+        "document_id": "gu-2026-12-04-283-so-44-dpr-226-2026",
+        "section": "Art. 11"
+      },
+      "discriminant": "general",
+      "rule": "No operative bundle value/reader for organ_donor_leave_general in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "organ_donor_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 11 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "overtime_rank_2021",
+      "institute": "overtime",
+      "variant": "rank_2021",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 8"
+      },
+      "discriminant": "rank_2021",
+      "rule": "Superseded: Art. 8",
+      "calculation": "overtime",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "DPR 57/2022 art. 8 overtime rates for 2021 are replaced for 2026–27 by DPR 226/2026 art. 6."
+    },
+    {
+      "id": "overtime_rank_2024",
+      "institute": "overtime",
+      "variant": "rank_2024",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 6"
+      },
+      "discriminant": "rank_2024",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json:work_rules.time_supplements.overtime_bands[*].rate.periods (engine: catalog/loaders → working_time/overtime/policies)",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/overtime/test_police_overtime.py::test_the_amount_of_the_qualifica_is_paid_per_hour[AGENTE-day0-weekday-12.03]"
+      ],
+      "remediation": "Exact collected CCNL-specific case: AGENTE 2024 feriale €12.03/hour. Other ranks/conditions require separate coverage."
+    },
+    {
+      "id": "overtime_rank_2025",
+      "institute": "overtime",
+      "variant": "rank_2025",
+      "source": {
+        "document_id": "gu-2026-12-04-283-so-44-dpr-226-2026",
+        "section": "Art. 6(1)"
+      },
+      "discriminant": "rank_2025",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json:work_rules.time_supplements.overtime_bands[*].rate.periods (engine: catalog/loaders → working_time/overtime/policies)",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/overtime/test_police_overtime.py::test_the_amount_of_the_qualifica_is_paid_per_hour[AGENTE-day1-night-13.99]"
+      ],
+      "remediation": "Exact collected CCNL-specific case: AGENTE 2025 notturno €13.99/hour. Other ranks/conditions require separate coverage."
+    },
+    {
+      "id": "overtime_rank_2026",
+      "institute": "overtime",
+      "variant": "rank_2026",
+      "source": {
+        "document_id": "gu-2026-12-04-283-so-44-dpr-226-2026",
+        "section": "Art. 6(2)"
+      },
+      "discriminant": "rank_2026",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json:work_rules.time_supplements.overtime_bands[*].rate.periods (engine: catalog/loaders → working_time/overtime/policies)",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/overtime/test_police_overtime.py::test_the_amount_of_the_qualifica_is_paid_per_hour[AGENTE-day2-holiday-14.30]"
+      ],
+      "remediation": "Exact collected CCNL-specific case: AGENTE 2026 festivo €14.30/hour. Other ranks/conditions require separate coverage."
+    },
+    {
+      "id": "overtime_rank_2027",
+      "institute": "overtime",
+      "variant": "rank_2027",
+      "source": {
+        "document_id": "gu-2026-12-04-283-so-44-dpr-226-2026",
+        "section": "Art. 6(3)"
+      },
+      "discriminant": "rank_2027",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json:work_rules.time_supplements.overtime_bands[*].rate.periods (engine: catalog/loaders → working_time/overtime/policies)",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/overtime/test_police_overtime.py::test_the_amount_of_the_qualifica_is_paid_per_hour[AGENTE-day4-night_holiday-16.67]"
+      ],
+      "remediation": "Exact collected CCNL-specific case: AGENTE 2027 notturno festivo €16.67/hour. Other ranks/conditions require separate coverage."
+    },
+    {
+      "id": "parachute_allowance_instructor_2022",
+      "institute": "parachute_allowance",
+      "variant": "instructor_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 15"
+      },
+      "discriminant": "instructor_2022",
+      "rule": "No operative bundle value/reader for parachute_allowance_instructor_2022 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "parachute_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 15 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "parental_leave_accrual_2022",
+      "institute": "parental_leave",
+      "variant": "accrual_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 26"
+      },
+      "discriminant": "accrual_2022",
+      "rule": "No operative bundle value/reader for parental_leave_accrual_2022 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 26 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "parental_leave_child_3_14",
+      "institute": "parental_leave",
+      "variant": "child_3_14",
+      "source": {
+        "document_id": "gu-2026-12-04-283-so-44-dpr-226-2026",
+        "section": "Art. 8"
+      },
+      "discriminant": "child_3_14",
+      "rule": "No operative bundle value/reader for parental_leave_child_3_14 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 8 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "parental_leave_general",
+      "institute": "parental_leave",
+      "variant": "general",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 19"
+      },
+      "discriminant": "general",
+      "rule": "No operative bundle value/reader for parental_leave_general in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 19 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "parental_leave_paternity",
+      "institute": "parental_leave",
+      "variant": "paternity",
+      "source": {
+        "document_id": "gu-2026-12-04-283-so-44-dpr-226-2026",
+        "section": "Art. 7"
+      },
+      "discriminant": "paternity",
+      "rule": "No operative bundle value/reader for parental_leave_paternity in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 7 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "penitentiary_allowance_general",
+      "institute": "penitentiary_allowance",
+      "variant": "general",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 10"
+      },
+      "discriminant": "general",
+      "rule": "No operative bundle value/reader for penitentiary_allowance_general in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "penitentiary_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 10 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "pensionable_allowance_rank_2021",
+      "institute": "pensionable_allowance",
+      "variant": "rank_2021",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 4"
+      },
+      "discriminant": "rank_2021",
+      "rule": "Superseded: Art. 4",
+      "calculation": "pensionable_allowance",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The 2021 pensionable allowance table is superseded for 2026–27 by DPR 226/2026 art. 4."
+    },
+    {
+      "id": "pensionable_allowance_rank_2024",
+      "institute": "pensionable_allowance",
+      "variant": "rank_2024",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 4"
+      },
+      "discriminant": "rank_2024",
+      "rule": "No operative bundle value/reader for pensionable_allowance_rank_2024 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "pensionable_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 4 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "pensionable_allowance_rank_2026",
+      "institute": "pensionable_allowance",
+      "variant": "rank_2026",
+      "source": {
+        "document_id": "gu-2026-12-04-283-so-44-dpr-226-2026",
+        "section": "Art. 4(1)"
+      },
+      "discriminant": "rank_2026",
+      "rule": "No operative bundle value/reader for pensionable_allowance_rank_2026 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "pensionable_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 4(1) rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "pensionable_allowance_rank_2027",
+      "institute": "pensionable_allowance",
+      "variant": "rank_2027",
+      "source": {
+        "document_id": "gu-2026-12-04-283-so-44-dpr-226-2026",
+        "section": "Art. 4(2)"
+      },
+      "discriminant": "rank_2027",
+      "rule": "No operative bundle value/reader for pensionable_allowance_rank_2027 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "pensionable_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 4(2) rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "prison_allowance_41bis_2022",
+      "institute": "prison_allowance",
+      "variant": "y41bis_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 19"
+      },
+      "discriminant": "41bis_2022",
+      "rule": "No operative bundle value/reader for prison_allowance_41bis_2022 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "prison_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 19 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "prison_allowance_detention_2022",
+      "institute": "prison_allowance",
+      "variant": "detention_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 18"
+      },
+      "discriminant": "detention_2022",
+      "rule": "No operative bundle value/reader for prison_allowance_detention_2022 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "prison_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 18 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "professional_leave_scientific_2022",
+      "institute": "professional_leave",
+      "variant": "scientific_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 27"
+      },
+      "discriminant": "scientific_2022",
+      "rule": "No operative bundle value/reader for professional_leave_scientific_2022 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "professional_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 27 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "relocation_allowance_housing_2009",
+      "institute": "relocation_allowance",
+      "variant": "housing_2009",
+      "source": {
+        "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+        "section": "Art. 14"
+      },
+      "discriminant": "housing_2009",
+      "rule": "No operative bundle value/reader for relocation_allowance_housing_2009 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "relocation_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 14 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "relocation_allowance_housing_2022",
+      "institute": "relocation_allowance",
+      "variant": "housing_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 23"
+      },
+      "discriminant": "housing_2022",
+      "rule": "No operative bundle value/reader for relocation_allowance_housing_2022 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "relocation_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 23 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "risk_allowance_diver",
+      "institute": "risk_allowance",
+      "variant": "diver",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 7"
+      },
+      "discriminant": "diver",
+      "rule": "No operative bundle value/reader for risk_allowance_diver in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "risk_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 7 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "risk_allowance_diver_2009",
+      "institute": "risk_allowance",
+      "variant": "diver_2009",
+      "source": {
+        "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+        "section": "Art. 10"
+      },
+      "discriminant": "diver_2009",
+      "rule": "No operative bundle value/reader for risk_allowance_diver_2009 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "risk_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 10 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "risk_allowance_diver_2022",
+      "institute": "risk_allowance",
+      "variant": "diver_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 11"
+      },
+      "discriminant": "diver_2022",
+      "rule": "No operative bundle value/reader for risk_allowance_diver_2022 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "risk_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 11 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "seniority_allowance_coordinator_2022",
+      "institute": "seniority_allowance",
+      "variant": "coordinator_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 5"
+      },
+      "discriminant": "coordinator_2022",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json:levels[*].fixed_allowances[*].monthly.periods (engine: catalog/loaders → compensation/element/rules)",
+      "calculation": "seniority_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/element/test_police_ranks_2025.py::test_coordinator_increment_after_four_years[started2-246.82]"
+      ],
+      "remediation": "Exact collected CCNL-specific case: coordinatore, four-year threshold: €12/year = €1/month. Other ranks/conditions require separate coverage."
+    },
+    {
+      "id": "seniority_allowance_years_17_27_32_2009",
+      "institute": "seniority_allowance",
+      "variant": "years_17_27_32_2009",
+      "source": {
+        "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+        "section": "Art. 8"
+      },
+      "discriminant": "years_17_27_32_2009",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json:levels[*].fixed_allowances[*].monthly.periods (engine: catalog/loaders → compensation/element/rules)",
+      "calculation": "seniority_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/element/test_police_functional_allowance.py::test_agent_functional_allowance_bands[204-allowance1-monthly_total1]",
+        "tests/mutation/ccnl_engine/compensation/element/test_police_functional_allowance.py::test_agent_functional_allowance_bands[324-allowance2-monthly_total2]",
+        "tests/mutation/ccnl_engine/compensation/element/test_police_functional_allowance.py::test_agent_functional_allowance_bands[384-allowance3-monthly_total3]"
+      ],
+      "remediation": "Exact collected CCNL-specific case: 17-year AGENTE allowance (€121.53/month). Other ranks/conditions require separate coverage."
+    },
+    {
+      "id": "short_leave_deduction",
+      "institute": "short_leave",
+      "variant": "deduction",
+      "source": {
+        "document_id": "gu-2026-12-04-283-so-44-dpr-226-2026",
+        "section": "Art. 10"
+      },
+      "discriminant": "deduction",
+      "rule": "No operative bundle value/reader for short_leave_deduction in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "short_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 10 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "sickness_life_saving_2009",
+      "institute": "sickness",
+      "variant": "life_saving_2009",
+      "source": {
+        "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+        "section": "Art. 17"
+      },
+      "discriminant": "life_saving_2009",
+      "rule": "No operative bundle value/reader for sickness_life_saving_2009 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 17 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "sickness_service_injury_2009",
+      "institute": "sickness",
+      "variant": "service_injury_2009",
+      "source": {
+        "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+        "section": "Art. 16"
+      },
+      "discriminant": "service_injury_2009",
+      "rule": "No operative bundle value/reader for sickness_service_injury_2009 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 16 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "sickness_service_injury_2022",
+      "institute": "sickness",
+      "variant": "service_injury_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 29"
+      },
+      "discriminant": "service_injury_2022",
+      "rule": "No operative bundle value/reader for sickness_service_injury_2022 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 29 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "special_operations_allowance_nocs_2009",
+      "institute": "special_operations_allowance",
+      "variant": "nocs_2009",
+      "source": {
+        "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+        "section": "Art. 9"
+      },
+      "discriminant": "nocs_2009",
+      "rule": "No operative bundle value/reader for special_operations_allowance_nocs_2009 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "special_operations_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 9 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "special_operations_allowance_nocs_2022",
+      "institute": "special_operations_allowance",
+      "variant": "nocs_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 13"
+      },
+      "discriminant": "nocs_2022",
+      "rule": "No operative bundle value/reader for special_operations_allowance_nocs_2022 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "special_operations_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 13 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "specialisation_allowance_canine",
+      "institute": "specialisation_allowance",
+      "variant": "canine",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 12"
+      },
+      "discriminant": "canine",
+      "rule": "No operative bundle value/reader for specialisation_allowance_canine in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "specialisation_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 12 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "specialisation_allowance_cyber",
+      "institute": "specialisation_allowance",
+      "variant": "cyber",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 16"
+      },
+      "discriminant": "cyber",
+      "rule": "No operative bundle value/reader for specialisation_allowance_cyber in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "specialisation_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 16 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "specialisation_allowance_negotiator",
+      "institute": "specialisation_allowance",
+      "variant": "negotiator",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 13"
+      },
+      "discriminant": "negotiator",
+      "rule": "No operative bundle value/reader for specialisation_allowance_negotiator in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "specialisation_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 13 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "specialisation_allowance_uopi",
+      "institute": "specialisation_allowance",
+      "variant": "uopi",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 11"
+      },
+      "discriminant": "uopi",
+      "rule": "No operative bundle value/reader for specialisation_allowance_uopi in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "specialisation_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 11 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "sunday_holiday_festive_shift_2022",
+      "institute": "sunday_holiday",
+      "variant": "festive_shift_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 14"
+      },
+      "discriminant": "festive_shift_2022",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json:work_rules.time_supplements.supplement_bands[0..1].rate.periods (engine: catalog/loaders → working_time/supplement/bands)",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains a related value; collect a CCNL-specific pytest node for sunday_holiday_festive_shift_2022 matching Art. 14 and verify all quoted amounts, eligibility, timing and interactions. "
+    },
+    {
+      "id": "sunday_holiday_recalled_2009",
+      "institute": "sunday_holiday",
+      "variant": "recalled_2009",
+      "source": {
+        "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+        "section": "Art. 15"
+      },
+      "discriminant": "recalled_2009",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json:work_rules.time_supplements.supplement_bands[2].rate.periods (engine: catalog/loaders → working_time/supplement/bands)",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains a related value; collect a CCNL-specific pytest node for sunday_holiday_recalled_2009 matching Art. 15 and verify all quoted amounts, eligibility, timing and interactions. Check that the bundle’s €12 rest-day amount actually matches the 2009 clause and its current amendments."
+    },
+    {
+      "id": "territory_allowance_patrol",
+      "institute": "territory_allowance",
+      "variant": "patrol",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 9"
+      },
+      "discriminant": "patrol",
+      "rule": "No operative bundle value/reader for territory_allowance_patrol in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "territory_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 9 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    },
+    {
+      "id": "territory_control_allowance_shift_2022",
+      "institute": "territory_control_allowance",
+      "variant": "shift_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 16"
+      },
+      "discriminant": "shift_2022",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json:work_rules.time_supplements.supplement_bands[3..4].rate.periods (engine: catalog/loaders → working_time/supplement/bands)",
+      "calculation": "territory_control_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_police_shift.py::test_the_allowance_of_the_territory_control_shifts[roles0-night-4-40.00]",
+        "tests/mutation/ccnl_engine/working_time/test_police_shift.py::test_the_allowance_of_the_territory_control_shifts[roles1-day-3-15.00]"
+      ],
+      "remediation": "Exact collected CCNL-specific case: 4 territory-control night shifts at €10 each. Other ranks/conditions require separate coverage."
+    },
+    {
+      "id": "thirteenth_month_general",
+      "institute": "thirteenth_month",
+      "variant": "general",
+      "source": {
+        "document_id": "gu-2025-04-18-91-so-12-dpr-53-2025",
+        "section": "Art. 3(1)"
+      },
+      "discriminant": "general",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json:parameters.additional_months.periods (engine: catalog/loaders → compensation/element/rules)",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains a related value; collect a CCNL-specific pytest node for thirteenth_month_general matching Art. 3(1) and verify all quoted amounts, eligibility, timing and interactions. "
+    },
+    {
+      "id": "violence_leave_general_2022",
+      "institute": "violence_leave",
+      "variant": "general_2022",
+      "source": {
+        "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+        "section": "Art. 25"
+      },
+      "discriminant": "general_2022",
+      "rule": "No operative bundle value/reader for violence_leave_general_2022 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the specific Art. 25 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+    }
+  ]
 }

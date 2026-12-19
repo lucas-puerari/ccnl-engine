@@ -19,6 +19,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine import Employment
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.events import OvertimeEvent
@@ -63,12 +65,14 @@ def _items() -> dict[str, Decimal]:
     }
 
 
+@pytest.mark.census("materiali-costruzione-lapidei-confapi")
 def test_overtime_and_the_sixth_day() -> None:
     """30% on a weekday, 40% on the sixth day."""
     items = _items()
     assert (items["evt0"], items["evt1"]) == (Decimal("60.21"), Decimal("32.42"))
 
 
+@pytest.mark.census("materiali-costruzione-lapidei-confapi")
 def test_a_mission_past_24_hours_pays_the_diaria_and_the_travel_hours() -> None:
     """20% of the daily pay over 25 a day, travel hours at 100%."""
     assert _items()["evt2"] == Decimal("78.72")

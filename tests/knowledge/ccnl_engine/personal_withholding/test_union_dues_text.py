@@ -26,9 +26,9 @@ July 2026, a delegation from January:
 - Turismo level 4: 1% of 1660.69 on 1 January = 16.61, the same;
 - Sanità privata level C: 1% of 1803.61 = 18.04, none on the tredicesima;
 - Gas acqua level 3: 1% of 2191.09 = 21.91, none on the tredicesima;
-- Logistica level 5: 1% of 1761.64 = 17.62, also on the quattordicesima;
-  the EDR of 2021 is no minimo conglobato;
-- Logistica viaggiante L119: 1% of 1779.65 = 17.80, also on the
+- Logistica level 5: 1% of the minimo 1738.31 = 17.38, also on the
+  quattordicesima; the EPA and the EDR of 2021 are no minimo conglobato;
+- Logistica viaggiante L119: 1% of the minimo 1762.98 = 17.63, also on the
   tredicesima;
 - Tessile SMI operaio level 3: 1% of 1853.17 = 18.53, also on the
   tredicesima;
@@ -108,14 +108,14 @@ _IMP = WorkerCategory.IMPIEGATO
         ("turismo-federalberghi", "4", _IMP, "fourteenth", "16.61", "16.61"),
         ("sanita-privata-aiop-aris", "C", _IMP, "thirteenth", "18.04", "0"),
         ("gas-acqua-utilitalia", "3", _IMP, "thirteenth", "21.91", "0"),
-        ("logistica-trasporto-confetra", "5", _IMP, "fourteenth", "17.62", "17.62"),
+        ("logistica-trasporto-confetra", "5", _IMP, "fourteenth", "17.38", "17.38"),
         (
             "logistica-trasporto-confetra-viaggiante",
             "L119",
             _OP,
             "thirteenth",
-            "17.80",
-            "17.80",
+            "17.63",
+            "17.63",
         ),
         ("tessile-smi", "3", _OP, "thirteenth", "18.53", "18.53"),
         ("multiservizi-anip", "3", _OP, "fourteenth", "13.59", "13.59"),
