@@ -999,9 +999,12 @@
       "discriminant": "priamo_non_fasc",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.employer_funds",
       "calculation": "src/ccnl_engine: pension_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Art. 50 lists the elements of the monthly base; the engine uses the TFR base of the twelve monthly payments (tests/knowledge/ccnl_engine/pension_fund/test_logistica_priamo_text.py), which also holds the EDRs of 2011 and 2021. Implement when a fund base of listed monthly elements exists."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_logistica_priamo_text.py::test_the_monthly_pay_pays_one_percent_a_side",
+        "tests/knowledge/ccnl_engine/pension_fund/test_logistica_priamo_text.py::test_a_superminimo_enters_the_base"
+      ],
+      "remediation": "Recheck the listed elements of art. 50 c. 2 when the text changes. Not modelled: the terzo elemento of the workers with seniority up to 30.9.1981 and the indennità di mensa, which the engine has no input for."
     },
     {
       "id": "relocation_allowance_worker_family_rent",
