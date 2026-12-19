@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 53 verified / 67 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 54 verified / 66 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -66,6 +66,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Whether and how apprentices accrue seniority increments. | corrected | Art. 9 - Apprendistato (PDF p. 25): il periodo di apprendistato, per il lavoratore confermato a tempo indeterminato, verrà computato nell’anzianità di servizio, oltre che ai fini previsti dalla legge, ai fini di tutti gli istituti disciplinati dal contratto collettivo nazionale di lavoro.<br>The apprentice_seniority limitation is replaced by the rule the text gives. |
 | 2026-11-29 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[1:night], bands[2:night_early], bands[4:holiday], bands[5:holiday], bands[6:rest_day], bands[7:rest_day], bands[8:sunday], bands[9:sunday], bands[10:night_holiday], bands[11:night_holiday], bands[12:night_shift], bands[13:night_shift], bands[14:day_shift], bands[15:day_shift].<br>Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[3:night]: more night bands the engine cannot tell apart; travel: kind share applied by hand. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Pension fund ARCO and health fund ALTEA, art. 55 (2020) and its renewal of 31 October 2025. | corrected | The bundle had no ARCO and no ALTEA. Art. 55 sets ARCO at 1.80% employer and 1.50% worker, 1.90% employer from July 2026 and 2% from January 2028; ALTEA 3 euro worker and 6 employer, 7 from January 2025 and 12 from January 2026. |
+| 2026-12-19 | claude-opus-5-5 (ai) | Annual leave, arts. 81 and 88. | corrected | The bundle gave 20 days to every worker; art. 88 gives the impiegati 21 days beyond 10 years and 25 beyond 16. |
+| 2026-12-19 | claude-opus-5-5 (ai) | Sickness pay and comporto, arts. 77 and 93. | corrected | The bundle paid 180 days in full per episode with no half-pay band; arts. 77 and 93 pay 6 months in full and 6 at half, the episodes summed over 30 months, the operai on the net pay. |
 
 ## Salary table
 

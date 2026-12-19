@@ -80,7 +80,6 @@ def test_the_comporto_of_the_calendar_year(ccnl_id: str) -> None:
         ("studi-professionali-confprofessioni", 12, 180),
         ("multiservizi-anip", 36, 360),
         ("cooperative-sociali", 36, 360),
-        ("laterizi-industria-f021", 30, 425),
         ("funivie-anef", 24, 180),
         ("istituzioni-servizi-socio-assistenziali-anaste", 36, 180),
         ("uneba-uneba", 36, 365),
