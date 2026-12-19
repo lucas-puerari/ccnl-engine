@@ -1,0 +1,565 @@
+{
+  "ccnl_id": "dirigenza-istruzione-ricerca-aran",
+  "texts": [
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL-area-IR-2022-2024.pdf",
+      "sha256": "44c27ea302da97ca8f833aa0e94ec037034ec208ab1579f8d7d110562f9f8d5d",
+      "version": "CCNL 2022-2024",
+      "signed_on": "2026-08-06"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/08/2024_08_07_AREA-IR_2019-2021.pdf",
+      "sha256": "2135b83f4ab2230ccacf14b657733ae67c3d0c2429b033cba605a7272e460a95",
+      "version": "CCNL 2019-2021",
+      "signed_on": "2024-08-07"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/CCNL-area-istruzione-e-ricerca-2016_2018-testo-firma-definitiva.pdf",
+      "sha256": "5d9a09340c79873bbfe8117ec337188f8fa452b0a073b5fbf3e00ae1e60062a5",
+      "version": "CCNL 2016-2018",
+      "signed_on": "2019-07-08"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "five_day",
+      "clause": "Art. 3 c. 2",
+      "text": 0,
+      "page": 7,
+      "quote": "In caso di distribuzione dell'orario settimanale di lavoro su cinque giorni, la durata\ndelle ferie è di 28 giorni lavorativi,",
+      "requirement_ids": [
+        "annual_leave_five_day"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "six_day",
+      "clause": "Art. 3 c. 3",
+      "text": 0,
+      "page": 7,
+      "quote": "In caso di distribuzione dell'orario settimanale di lavoro su sei giorni, la durata del\nperiodo di ferie è di 32 giorni,",
+      "requirement_ids": [
+        "annual_leave_six_day"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "first_hire_five_day",
+      "clause": "Art. 3 c. 4",
+      "text": 0,
+      "page": 7,
+      "quote": "la durata delle ferie è\nrispettivamente di 26 e di 30 giorni lavorativi,",
+      "requirement_ids": [
+        "annual_leave_first_hire_five_day"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "first_hire_six_day",
+      "clause": "Art. 3 c. 4",
+      "text": 0,
+      "page": 7,
+      "quote": "rispettivamente di 26 e di 30 giorni lavorativi,",
+      "requirement_ids": [
+        "annual_leave_first_hire_six_day"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "prorata",
+      "clause": "Art. 3 c. 7",
+      "text": 0,
+      "page": 7,
+      "quote": "La frazione di mese\nsuperiore a quindici giorni è considerata a tutti gli effetti come mese intero.",
+      "requirement_ids": [
+        "annual_leave_prorata"
+      ]
+    },
+    {
+      "id": "paid_rest_days",
+      "variant": "all",
+      "clause": "Art. 3 c. 6",
+      "text": 0,
+      "page": 7,
+      "quote": "A tutti i dipendenti sono altresì attribuite quattro giornate di riposo da fruire nell'anno\nsolare",
+      "requirement_ids": [
+        "paid_rest_days_all"
+      ]
+    },
+    {
+      "id": "unused_leave_pay",
+      "variant": "unavoidable_termination",
+      "clause": "Dichiarazione congiunta n. 1",
+      "text": 0,
+      "page": 8,
+      "quote": "all’atto della cessazione del servizio le ferie non fruite sono monetizzabili solo nei casi\nin cui l’impossibilità di fruire delle ferie non è imputabile o riconducibile al dirigente",
+      "requirement_ids": [
+        "unused_leave_pay_unavoidable_termination"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "exams",
+      "clause": "Art. 4 c. 1 lett. a, c. 4",
+      "text": 0,
+      "page": 9,
+      "quote": "entro il limite\n     complessivo di giorni otto per ciascun anno solare",
+      "requirement_ids": [
+        "paid_leave_exams"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "bereavement",
+      "clause": "Art. 4 c. 1 lett. b",
+      "text": 0,
+      "page": 9,
+      "quote": "giorni tre per evento, anche non consecutivi, da fruire\n     entro 15 giorni lavorativi dal decesso del congiunto;",
+      "requirement_ids": [
+        "paid_leave_bereavement"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "personal",
+      "clause": "Art. 4 c. 1 lett. c",
+      "text": 0,
+      "page": 9,
+      "quote": "particolari motivi personali e familiari, entro il limite complessivo di 3 giorni",
+      "requirement_ids": [
+        "paid_leave_personal"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "marriage",
+      "clause": "Art. 4 c. 2",
+      "text": 0,
+      "page": 9,
+      "quote": "Il dirigente ha altresì diritto ad assentarsi per 15 giorni consecutivi in occasione del\nmatrimonio.",
+      "requirement_ids": [
+        "paid_leave_marriage"
+      ]
+    },
+    {
+      "id": "contractual_advance",
+      "variant": "renewal_2025_2027",
+      "clause": "Art. 2 c. 6",
+      "text": 0,
+      "page": 5,
+      "quote": "nelle more della definizione del CCNL relativo al triennio 2025-2027, continua ad\nessere corrisposta nelle misure e con le modalità previste dall’art. 1, comma 128 della\nlegge 30 dicembre 2024, n. 207",
+      "requirement_ids": [
+        "contractual_advance_renewal_2025_2027"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "first_fascia",
+      "clause": "Art. 7 cc. 1, 3",
+      "text": 0,
+      "page": 12,
+      "quote": "euro 63.807,87.",
+      "requirement_ids": [
+        "base_salary_first_fascia"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "schools_afam",
+      "clause": "Art. 11 cc. 1, 3",
+      "text": 0,
+      "page": 14,
+      "quote": "rideterminato in euro 50.005,73.",
+      "requirement_ids": [
+        "base_salary_schools_afam"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "university_research_second_fascia",
+      "clause": "Art. 15 cc. 1, 3",
+      "text": 0,
+      "page": 17,
+      "quote": "rideterminato in euro 50.005,73.",
+      "requirement_ids": [
+        "base_salary_university_research_second_fascia"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "second_fascia_general_assignment",
+      "clause": "Art. 37 c. 1",
+      "text": 1,
+      "page": 35,
+      "quote": "Ai dirigenti di seconda fascia degli enti di ricerca incaricati di funzioni dirigenziali\n   generali compete, limitatamente alla durata dell’incarico, la retribuzione stabilita\n   per i dirigenti di prima fascia",
+      "requirement_ids": [
+        "base_salary_second_fascia_general_assignment"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "all",
+      "clause": "Artt. 7, 11, 15 c. 1",
+      "text": 0,
+      "page": 16,
+      "quote": "Lo stipendio tabellare annuo lordo, comprensivo del rateo di tredicesima mensilità,",
+      "requirement_ids": [
+        "thirteenth_month_all"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "first_fascia_fixed",
+      "clause": "Art. 7 cc. 5-6",
+      "text": 0,
+      "page": 12,
+      "quote": "dei dirigenti di prima fascia è\nrideterminato in euro 42.598,20.",
+      "requirement_ids": [
+        "position_pay_first_fascia_fixed"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "schools_afam_fixed",
+      "clause": "Art. 11 cc. 4-5",
+      "text": 0,
+      "page": 14,
+      "quote": "posizione parte fissa dei dirigenti scolastici ed AFAM è rideterminato in euro\n     14.515,11;",
+      "requirement_ids": [
+        "position_pay_schools_afam_fixed"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "university_research_fixed",
+      "clause": "Art. 15 cc. 5-6",
+      "text": 0,
+      "page": 17,
+      "quote": "posizione parte fissa è rideterminato in euro 14.515,11;",
+      "requirement_ids": [
+        "position_pay_university_research_fixed"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "schools_afam_variable",
+      "clause": "Art. 11 c. 5; art. 31 CCNL 7/8/2024",
+      "text": 0,
+      "page": 14,
+      "quote": "48.084,81 annui lordi per 13 mensilità.",
+      "requirement_ids": [
+        "position_pay_schools_afam_variable"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "university_research_variable",
+      "clause": "Art. 15 c. 6",
+      "text": 0,
+      "page": 17,
+      "quote": "48.084,81 annui lordi per 13 mensilità.",
+      "requirement_ids": [
+        "position_pay_university_research_variable"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "individual_retained",
+      "clause": "Art. 7 c. 4",
+      "text": 0,
+      "page": 12,
+      "quote": "Restano confermati la retribuzione individuale di anzianità nonché gli eventuali\nassegni ad personam, ove acquisiti o spettanti, nella misura in godimento di ciascun\ndirigente.",
+      "requirement_ids": [
+        "seniority_individual_retained"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "position_component",
+      "clause": "Art. 8 c. 3",
+      "text": 0,
+      "page": 12,
+      "quote": "si considerano solo gli scaglionamenti\nmaturati alla data di cessazione dal servizio nonché la retribuzione di posizione\npercepita fissa e variabile",
+      "requirement_ids": [
+        "termination_tfr_position_component"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "full_first_nine_months",
+      "clause": "Art. 21 c. 10 lett. a CCNL 8/7/2019",
+      "text": 2,
+      "page": 25,
+      "quote": "intera retribuzione mensile, fatte salve le vigenti disposizioni di legge in materia,\n      per i primi 9 mesi di assenza;",
+      "requirement_ids": [
+        "sickness_full_first_nine_months"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "ninety_percent_months_ten_twelve",
+      "clause": "Art. 21 c. 10 lett. b CCNL 8/7/2019",
+      "text": 2,
+      "page": 25,
+      "quote": "90% della retribuzione di cui alla lettera \"a\" per i successivi 3 mesi di assenza;",
+      "requirement_ids": [
+        "sickness_ninety_percent_months_ten_twelve"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "half_months_thirteen_eighteen",
+      "clause": "Art. 21 c. 10 lett. c CCNL 8/7/2019",
+      "text": 2,
+      "page": 25,
+      "quote": "50% della retribuzione di cui alla lettera \"a\" per gli ulteriori 6 mesi",
+      "requirement_ids": [
+        "sickness_half_months_thirteen_eighteen"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "comporto_window",
+      "clause": "Art. 21 c. 1 CCNL 8/7/2019",
+      "text": 2,
+      "page": 24,
+      "quote": "Ai fini della maturazione del predetto periodo, si\nsommano tutte le assenze per malattia intervenute nei tre anni precedenti l'ultimo\nepisodio morboso in corso.",
+      "requirement_ids": [
+        "sickness_comporto_window"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "lifesaving_therapy",
+      "clause": "Art. 13 CCNL 7/8/2024",
+      "text": 1,
+      "page": 19,
+      "quote": "In tali giornate il dirigente ha diritto all’intero trattamento economico previsto\n   dall’art. 21, comma 10, lett. a) del CCNL 8/07/2019.",
+      "requirement_ids": [
+        "sickness_lifesaving_therapy"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "all",
+      "clause": "Art. 23 cc. 1-2 CCNL 8/7/2019",
+      "text": 2,
+      "page": 27,
+      "quote": "In tale periodo al dirigente spetta l’intera retribuzione di cui all’art. 21 comma 10\nlett. a) (Assenze per malattia).",
+      "requirement_ids": [
+        "workplace_injury_all"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "all",
+      "clause": "Art. 14 c. 2 CCNL 7/8/2024",
+      "text": 1,
+      "page": 20,
+      "quote": "alla lavoratrice o al lavoratore spettano l’intera retribuzione fissa mensile, inclusa la retribuzione di posizione,",
+      "requirement_ids": [
+        "maternity_leave_all"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "first_thirty_days",
+      "clause": "Art. 14 c. 3 CCNL 7/8/2024",
+      "text": 1,
+      "page": 20,
+      "quote": "i primi trenta giorni di assenza, computati complessivamente per entrambi i\n   genitori e fruibili anche frazionatamente, non riducono le ferie, sono valutati ai fini\n   dell’anzianità di servizio e sono retribuiti per intero",
+      "requirement_ids": [
+        "parental_leave_first_thirty_days"
+      ]
+    },
+    {
+      "id": "child_sickness",
+      "variant": "under_three",
+      "clause": "Art. 14 c. 4 CCNL 7/8/2024",
+      "text": 1,
+      "page": 20,
+      "quote": "trenta giorni per ciascun anno, computati complessivamente per entrambi i genitori,\n   di assenza retribuita",
+      "requirement_ids": [
+        "child_sickness_under_three"
+      ]
+    },
+    {
+      "id": "domestic_violence_leave",
+      "variant": "all",
+      "clause": "Art. 15 c. 3 CCNL 7/8/2024",
+      "text": 1,
+      "page": 21,
+      "quote": "Il trattamento economico spettante alla lavoratrice è quello previsto per il congedo\n   di maternità, secondo la disciplina di riferimento.",
+      "requirement_ids": [
+        "domestic_violence_leave_all"
+      ]
+    },
+    {
+      "id": "result_pay",
+      "variant": "top_rated",
+      "clause": "Art. 21 c. 3 CCNL 7/8/2024",
+      "text": 1,
+      "page": 26,
+      "quote": "è attribuita una retribuzione di risultato con importo più\n   elevato di almeno il 30%, rispetto al valore medio pro-capite",
+      "requirement_ids": [
+        "result_pay_top_rated"
+      ]
+    },
+    {
+      "id": "result_pay",
+      "variant": "school_regency",
+      "clause": "Art. 43 c. 1 CCNL 8/7/2019",
+      "text": 2,
+      "page": 47,
+      "quote": "al dirigente cui è\naffidata la reggenza di altra istituzione può essere riconosciuto, a titolo di retribuzione\ndi risultato, un compenso",
+      "requirement_ids": [
+        "result_pay_school_regency"
+      ]
+    },
+    {
+      "id": "subsistence_allowance",
+      "variant": "penal_suspension",
+      "clause": "Art. 30 c. 7 CCNL 8/7/2019",
+      "text": 2,
+      "page": 38,
+      "quote": "un’indennità alimentare pari al 50% dello stipendio tabellare, nonché la retribuzione\nindividuale di anzianità e gli assegni familiari, qualora ne abbia titolo.",
+      "requirement_ids": [
+        "subsistence_allowance_penal_suspension"
+      ]
+    },
+    {
+      "id": "unlawful_dismissal_supplement",
+      "variant": "age_adjusted",
+      "clause": "Art. 33 cc. 1-3 CCNL 8/7/2019",
+      "text": 2,
+      "page": 41,
+      "quote": "L'indennità supplementare di cui al comma 1 è automaticamente aumentata, ove l'età\ndel dirigente sia compresa fra i 46 e i 56 anni, nelle seguenti misure:",
+      "requirement_ids": [
+        "unlawful_dismissal_supplement_age_adjusted"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "inability_indemnity",
+      "clause": "Art. 21 c. 5 CCNL 8/7/2019",
+      "text": 2,
+      "page": 25,
+      "quote": "corrispondendo, se dovuta, l’indennità di preavviso.",
+      "requirement_ids": [
+        "termination_notice_inability_indemnity"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "delegated",
+      "clause": "Art. 11 cc. 1-4 CCNL 8/7/2019",
+      "text": 2,
+      "page": 16,
+      "quote": "Le trattenute devono essere operate dalle singole amministrazioni sulle retribuzioni\nin base alle deleghe ricevute",
+      "requirement_ids": [
+        "union_dues_delegated"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "scope",
+      "clause": "Art. 1 cc. 2-11",
+      "text": 0,
+      "page": 4,
+      "quote": "Con la locuzione “dirigenti scolastici” si intendono i dirigenti delle istituzioni di cui\nal comma 2.",
+      "reason": "Definitions and scope, not a payroll entitlement."
+    },
+    {
+      "institute": "industrial_relations",
+      "clause": "Artt. 3-10 CCNL 7/8/2024",
+      "text": 1,
+      "page": 9,
+      "quote": "L’informazione è il presupposto per il corretto esercizio delle relazioni sindacali",
+      "reason": "Union consultation and negotiation procedure; no individually calculable amount."
+    },
+    {
+      "institute": "fund_increments",
+      "clause": "Art. 9 cc. 1-3",
+      "text": 0,
+      "page": 13,
+      "quote": "il Fondo per il finanziamento della retribuzione di\nposizione e di risultato dei dirigenti di prima fascia",
+      "reason": "Employer aggregate funding, not a sum due to an individual; position and result pay inventoried separately."
+    },
+    {
+      "institute": "fund_increments",
+      "clause": "Art. 13 cc. 1-3",
+      "text": 0,
+      "page": 15,
+      "quote": "è stabilmente incrementato di 11 milioni di euro annui",
+      "reason": "Collective fund appropriation, not an individual pay formula."
+    },
+    {
+      "institute": "fund_increments",
+      "clause": "Art. 17 cc. 1-3; Tabella A",
+      "text": 0,
+      "page": 18,
+      "quote": "è stabilmente\nincrementato dei valori percentuali di cui all’allegata Tabella A",
+      "reason": "Fund percentages (2.78% university/AOU; 3.22% research/ASI) are on 2021 total payroll, not an individual bonus."
+    },
+    {
+      "institute": "mobility",
+      "clause": "Art. 19 c. 1",
+      "text": 0,
+      "page": 19,
+      "quote": "si procede\n   alla mobilità interregionale",
+      "reason": "Mobility policy, not remuneration."
+    },
+    {
+      "institute": "renewal_intent",
+      "clause": "Dichiarazione congiunta n. 2",
+      "text": 0,
+      "page": 21,
+      "quote": "un rapido avvio delle trattative per il rinnovo del CCNL 2025-2027.",
+      "reason": "Intention to negotiate, not a new salary payable in 2026-2027."
+    },
+    {
+      "institute": "smart_work_agreement",
+      "clause": "Art. 12 CCNL 7/8/2024",
+      "text": 1,
+      "page": 18,
+      "quote": "L’accordo individuale è stipulato per iscritto ai fini della regolarità amministrativa",
+      "reason": "Agreement mechanics; thirty-day withdrawal is from smart-work agreement, not employment notice."
+    },
+    {
+      "institute": "training_fund",
+      "clause": "Art. 20 c. 10 CCNL 7/8/2024",
+      "text": 1,
+      "page": 25,
+      "quote": "Al finanziamento delle attività di formazione si provvede con una quota annua non\n    inferiore all’1% del monte salari",
+      "reason": "Training budget, not salary to each worker."
+    },
+    {
+      "institute": "disciplinary_code",
+      "clause": "Artt. 25-28 CCNL 8/7/2019",
+      "text": 2,
+      "page": 33,
+      "quote": "La sanzione pecuniaria da un minimo di € 200 ad un massimo € 500 si applica,",
+      "reason": "Discretionary disciplinary sanction rather than an ordinary institute owed to a worker; suspension pay separately inventoried."
+    },
+    {
+      "institute": "collective_absence_target",
+      "clause": "Art. 51 CCNL 8/7/2019",
+      "text": 2,
+      "page": 52,
+      "quote": "l’ammontare complessivo delle risorse variabili di\nalimentazione dei fondi destinati alla retribuzione di posizione e di risultato non può\nessere incrementato",
+      "reason": "Cap on employer fund, not a per-person absence deduction."
+    },
+    {
+      "institute": "transferred_other_area",
+      "clause": "Dichiarazione congiunta n. 6 CCNL 8/7/2019",
+      "text": 2,
+      "page": 55,
+      "quote": "si\napplicherà la nuova disciplina che sarà definita nel CCNL dell’Area Funzioni Centrali",
+      "reason": "Former ISPESL/ISFOL transfers are governed by a different bargaining area, outside this ccnl_id."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "The three signed editions (2019, 2024, 2026) are read; the earlier Area V and VII CCNLs (2006, 2008, 2010) and ASI agreements they keep in force are not yet read."
+}

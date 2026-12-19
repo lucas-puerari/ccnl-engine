@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 54 verified / 66 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 62 verified / 62 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -68,6 +68,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | Pension fund ARCO and health fund ALTEA, art. 55 (2020) and its renewal of 31 October 2025. | corrected | The bundle had no ARCO and no ALTEA. Art. 55 sets ARCO at 1.80% employer and 1.50% worker, 1.90% employer from July 2026 and 2% from January 2028; ALTEA 3 euro worker and 6 employer, 7 from January 2025 and 12 from January 2026. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Annual leave, arts. 81 and 88. | corrected | The bundle gave 20 days to every worker; art. 88 gives the impiegati 21 days beyond 10 years and 25 beyond 16. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Sickness pay and comporto, arts. 77 and 93. | corrected | The bundle paid 180 days in full per episode with no half-pay band; arts. 77 and 93 pay 6 months in full and 6 at half, the episodes summed over 30 months, the operai on the net pay. |
+| 2026-12-19 | claude-opus-5-5 (ai) | The overtime premiums of arts. 67 (operai) and 87 (impiegati and quadri) of the CCNL of 12 February 2020, unchanged by the renewals of 2022 and 2025. | corrected | The bundle paid every overtime hour 30% weekday, 50% night, 60% holiday and 80% night holiday for all categories, on an unverified derived source; the text pays 27% up to 48 weekly hours and 30% beyond, with night, holiday and night-holiday rates that differ between operai (37/50, 47/50, 57/60) and impiegati (47/50, 52/55, 72/75). |
 
 ## Salary table
 

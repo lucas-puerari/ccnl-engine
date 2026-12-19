@@ -329,6 +329,7 @@ def test_a_notice_from_the_day_the_act_is_received(ccnl_id: str) -> None:
     assert _notice(ccnl_id).starts.value == "same_day"
 
 
+@pytest.mark.census("esercizi-cinematografici-anec")
 def test_the_cinema_operai_levels_and_their_notice() -> None:
     """Esercizi cinematografici: levels 1 and A are operai (artt. 2-3), 15 days.
 

@@ -351,11 +351,11 @@ _COMPLETE_CCNLS = [
 
 
 def test_the_complete_ccnls() -> None:
-    """109 CCNLs have a survey; every census is still open: none is complete."""
+    """117 CCNLs have a survey; every census is still open: none is complete."""
     built = report.build_report()
 
     assert not built.complete
-    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 27
+    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 19
     assert [row.ccnl_id for row in built.rows if "survey missing" not in row.gaps] == [
         "acconciatura-estetica-confartigianato",
         "afam-aran",
@@ -390,19 +390,27 @@ def test_the_complete_ccnls() -> None:
         "consorzi-agrari-assocap",
         "consorzi-di-bonifica-snebi",
         "contoterzismo-caiagromec",
+        "cooperative-consorzi-agricoli",
         "cooperative-sociali",
         "dirigenza-funzioni-centrali-aran",
         "dirigenza-funzioni-locali-aran",
+        "dirigenza-istruzione-ricerca-aran",
+        "dirigenza-sanitaria-area-sanita-aran",
+        "dirigenza-sanitaria-medico-veterinaria-aran",
         "distribuzione-cooperativa-ancc",
         "dmo-federdistribuzione",
         "edilizia-ance",
         "edilizia-ance-impiegati",
         "edilizia-artigianato-cna",
         "edilizia-cooperative-ancpl",
+        "edilizia-pmi-confapi-aniem",
         "elettrico-elettricita-futura",
         "energia-petrolio-confindustria",
         "enti-ricerca-aran",
+        "esercizi-cinematografici-anec",
+        "farmacie-municipalizzate-assofarm",
         "farmacie-private-h121",
+        "farmacie-rurali-sussidiate-h121",
         "federcasa",
         "funivie-anef",
         "funzioni-centrali-aran",

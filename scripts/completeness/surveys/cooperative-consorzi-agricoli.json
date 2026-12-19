@@ -1,0 +1,1579 @@
+{
+  "ccnl_id": "cooperative-consorzi-agricoli",
+  "texts": [
+    {
+      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Cooperative-e-consorzi-agricoli-2024-2027.pdf",
+      "sha256": "67f866fda39e80945ddd67ba6a59c1489f419fce02f0ba2c771a237ade68a616",
+      "version": "Verbale di accordo 19 luglio 2024",
+      "signed_on": "2024-07-19"
+    },
+    {
+      "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/03_08_2022-STESURA-CCNL-COOPERATIVE-AGRICOLE-2019-2023.pdf",
+      "sha256": "586ec86c279b9cf2484217d15e0e663985d32c3ed31a4e649e1574a1f594004b",
+      "version": "Stesura CCNL 3 agosto 2022",
+      "signed_on": "2022-08-03"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "apprenticeship",
+      "variant": "permanent_impiegati",
+      "clause": "Art. 24",
+      "text": 1,
+      "page": 40,
+      "quote": "Per gli apprendisti con qualifica di impiegato non si terrà conto del 5° livello",
+      "requirement_ids": [
+        "apprenticeship_permanent_impiegati"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "seasonal_operai",
+      "clause": "Art. 24",
+      "text": 1,
+      "page": 42,
+      "quote": "Gli apprendisti assunti per cicli stagionali saranno inquadrati a un livello",
+      "requirement_ids": [
+        "apprenticeship_seasonal_operai"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "eight_levels_2026_2027",
+      "clause": "All. n. 1",
+      "text": 0,
+      "page": 19,
+      "quote": "TABELLA MINIMI RETRIBUTIVI NAZIONALI CONGLOBATI MENSILI",
+      "requirement_ids": [
+        "base_salary_eight_levels_2026_2027"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "filcoop_oti",
+      "clause": "Art. 12",
+      "text": 0,
+      "page": 5,
+      "quote": "la contribuzione annua complessiva è pari ad euro 100,00 di cui euro 74,00 a carico",
+      "requirement_ids": [
+        "bilateral_funds_filcoop_oti"
+      ]
+    },
+    {
+      "id": "cash_allowance",
+      "variant": "cashier",
+      "clause": "Art. 20bis",
+      "text": 0,
+      "page": 6,
+      "quote": "A decorrere dal 01 agosto 2024 l'importo dell'indennità è elevato a 35,00 euro.",
+      "requirement_ids": [
+        "cash_allowance_cashier"
+      ]
+    },
+    {
+      "id": "function_allowance",
+      "variant": "quadri_level_1",
+      "clause": "Art. 45",
+      "text": 0,
+      "page": 10,
+      "quote": "è elevato a euro 230,00 mensili per i quadri inquadrati al 1° livello",
+      "requirement_ids": [
+        "function_allowance_quadri_level_1"
+      ]
+    },
+    {
+      "id": "function_allowance",
+      "variant": "quadri_level_2",
+      "clause": "Art. 45",
+      "text": 0,
+      "page": 10,
+      "quote": "e a euro 160,00",
+      "requirement_ids": [
+        "function_allowance_quadri_level_2"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "impiegati",
+      "clause": "Art. 49",
+      "text": 1,
+      "page": 67,
+      "quote": "L'impiegato per l'anzianità di servizio prestato presso la stessa azienda ha",
+      "requirement_ids": [
+        "seniority_impiegati"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "operai",
+      "clause": "Art. 61",
+      "text": 1,
+      "page": 81,
+      "quote": "Tali aumenti periodici sono fissati nel numero massimo di 5",
+      "requirement_ids": [
+        "seniority_operai"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "levels_1_2_impiegati",
+      "clause": "Art. 39",
+      "text": 1,
+      "page": 59,
+      "quote": "6 mesi in caso di licenziamento e tre mesi in caso di dimissioni per gli impiegati",
+      "requirement_ids": [
+        "termination_notice_levels_1_2_impiegati"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "otd",
+      "clause": "Art. 66",
+      "text": 1,
+      "page": 85,
+      "quote": "Per gli operai a tempo determinato il trattamento di fine rapporto è pari",
+      "requirement_ids": [
+        "termination_tfr_otd"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "filcoop_otd_2025",
+      "clause": "Art. 12",
+      "text": 0,
+      "page": 5,
+      "quote": ") ontribuzione annua complessiva è pari a 70,00 euro di cui euro 52,00 a carico\n\n1 Ai fini dell'anzianità si considerano i tre anni civili preceden",
+      "requirement_ids": [
+        "bilateral_funds_filcoop_otd_2025"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "family_and_nursery_2024_2025",
+      "clause": "Art. 30",
+      "text": 0,
+      "page": 6,
+      "quote": "Permesso per nascita del figlio e di inserimento all’asilo nido\n\nIn occasione della nascita, dell'adozione internazionale o dell'affidamento preadottivo di un",
+      "requirement_ids": [
+        "paid_leave_family_and_nursery_2024_2025"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "family_hospitalisation_2025",
+      "clause": "Art. 30",
+      "text": 0,
+      "page": 6,
+      "quote": "retribuito all'anno, frazionabili, per l'assistenza del coniuge, figli ed affini di primo\ngrado nell’ipotesi di ricovero e/o dimissioni da strutture socio-sanitarie",
+      "requirement_ids": [
+        "paid_leave_family_hospitalisation_2025"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "advance_70_percent",
+      "clause": "Art. 36",
+      "text": 0,
+      "page": 7,
+      "quote": "lavoro, una anticipazione non superiore al 70% sul trattamento cui avrebbe diritto nel caso g\n\no\n\ndi cessazione del rapporto di lavoro alla data della richie",
+      "requirement_ids": [
+        "termination_tfr_advance_70_percent"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "advance_disbursement_40_30_30",
+      "clause": "Art. 36",
+      "text": 0,
+      "page": 8,
+      "quote": "1) il 40% da liquidare entro il mese successivo alla presentazione della domanda e dei\ndocumenti e da impiegare entro",
+      "requirement_ids": [
+        "termination_tfr_advance_disbursement_40_30_30"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "advance_calamity_50_percent",
+      "clause": "Art. 36",
+      "text": 0,
+      "page": 8,
+      "quote": "D richieste superiori al 50% del trattamento cui avrebbe diritto nel caso di cessazione\ndel rapporto di lavoro alla data de",
+      "requirement_ids": [
+        "termination_tfr_advance_calamity_50_percent"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "impiegati_comporto_12_in_18",
+      "clause": "Art. 50",
+      "text": 0,
+      "page": 10,
+      "quote": "conservazione del posto per un periodo massimo di 12 mesi, anche per più eventi, \\\nnell'arco degli ultimi 18 mesi. Qualora trattasi di infortunio occors",
+      "requirement_ids": [
+        "sickness_impiegati_comporto_12_in_18"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "impiegati_comporto_24_in_36",
+      "clause": "Art. 50",
+      "text": 0,
+      "page": 10,
+      "quote": "fino a 24 mesi nell'arco di 36 mesi.\n\nTrascorso il periodo di cui sopra, il datore di lavoro ha facoltà di pr",
+      "requirement_ids": [
+        "workplace_injury_impiegati_comporto_24_in_36"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "operai_weekday_25",
+      "clause": "Art. 58",
+      "text": 0,
+      "page": 12,
+      "quote": "IS ‘a) lavoro straordinario 25% 74\n\\ SY [b) [Lavoro festivo 40% $\n(c) lavoro notturno 50% (S (24\n9\n\nLe maggiorazioni di cui so",
+      "requirement_ids": [
+        "overtime_operai_weekday_25"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "operai_holiday_40_from_august_2024",
+      "clause": "Art. 58",
+      "text": 0,
+      "page": 12,
+      "quote": "\\ SY [b) [Lavoro festivo 40% $\n(c) lavoro notturno 50% (S (24\n9\n\nLe maggiorazioni di cui sopra opereranno sulla retribuzion",
+      "requirement_ids": [
+        "sunday_holiday_operai_holiday_40_from_august_2024"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "operai_night_50",
+      "clause": "Art. 58",
+      "text": 0,
+      "page": 12,
+      "quote": "(c) lavoro notturno 50% (S (24\n9\n\nLe maggiorazioni di cui sopra opereranno sulla retribuzione (minimo contrattuale\nnaz",
+      "requirement_ids": [
+        "night_work_operai_night_50"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "operai_holiday_50",
+      "clause": "Art. 58",
+      "text": 0,
+      "page": 12,
+      "quote": "d) lavoro straordinario festivo | 50%\ne) lavoro festivo notturno 65%\nI) lavoro supplementare 10%\nPer gli operai agricoli fino al 1°a",
+      "requirement_ids": [
+        "overtime_operai_holiday_50"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "operai_night_holiday_65",
+      "clause": "Art. 58",
+      "text": 0,
+      "page": 12,
+      "quote": "e) lavoro festivo notturno 65%\nI) lavoro supplementare 10%\nPer gli operai agricoli fino al 1°agosto 2024 la maggiorazione per",
+      "requirement_ids": [
+        "sunday_holiday_operai_night_holiday_65"
+      ]
+    },
+    {
+      "id": "supplementary_work",
+      "variant": "operai_part_time_10",
+      "clause": "Art. 58",
+      "text": 0,
+      "page": 12,
+      "quote": "I) lavoro supplementare 10%\nPer gli operai agricoli fino al 1°agosto 2024 la maggiorazione per lavoro\nfestivo (punto b) ri",
+      "requirement_ids": [
+        "supplementary_work_operai_part_time_10"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "agricultural_regular_shift_10",
+      "clause": "Art. 58",
+      "text": 0,
+      "page": 12,
+      "quote": "lavoratore, si farà luogo soltanto ad una maggiorazione del 10%. ;\n\nPer gli operai florovivaisti, quando il lavoro notturno cada in regolari turni\n\nperiodici",
+      "requirement_ids": [
+        "night_work_agricultural_regular_shift_10"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "florovivaisti_regular_shift_15",
+      "clause": "Art. 58",
+      "text": 0,
+      "page": 12,
+      "quote": "anche di notte, si farà luogo ad una maggiorazione del 15%.\n\nPer speciali lavori da eseguirsi di notte e per i quali i contratti integrativi abbiano\nstab",
+      "requirement_ids": [
+        "night_work_florovivaisti_regular_shift_15"
+      ]
+    },
+    {
+      "id": "shift_allowance",
+      "variant": "agricultural_2x6_2x7_3x6_3x7_one_euro",
+      "clause": "Art. 58",
+      "text": 0,
+      "page": 12,
+      "quote": "civile (1-1-/31-12) è riconosciuta una indennità di turno di 1 euro per ogni turno\n\nprestato nello stesso anno civile. Tale indennità integra e non sostituisce quelle N\\\n\npresen",
+      "requirement_ids": [
+        "shift_allowance_agricultural_2x6_2x7_3x6_3x7_one_euro"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "daily_26_hourly_169_operai",
+      "clause": "Art. 60",
+      "text": 0,
+      "page": 14,
+      "quote": "mensile per 169.\n\na\n\nPer gli operai agricoli e florovivaisti con rapporto di lavoro a tempo determinato,\ngli e",
+      "requirement_ids": [
+        "base_salary_daily_26_hourly_169_operai"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "agricultural_oti_housing_value",
+      "clause": "Art. 60",
+      "text": 0,
+      "page": 14,
+      "quote": "Tale valore deve essere computato ai fini del calcolo della tredicesima e\nquattordicesima mensilità e del trattamento di fine rapporto.\n\nAgli effetti del computo dei",
+      "requirement_ids": [
+        "board_lodging_agricultural_oti_housing_value"
+      ]
+    },
+    {
+      "id": "fixed_term_pay",
+      "variant": "terzo_elemento_agricoli_30_44",
+      "clause": "Art. 60",
+      "text": 0,
+      "page": 14,
+      "quote": "Totale 30,44%\n|\nTale misura del 3° elemento, espressa in percentuale, ed in vigore dal 1.5.1991, |\nè calcola",
+      "requirement_ids": [
+        "fixed_term_pay_terzo_elemento_agricoli_30_44"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "otd_terzo_elemento_advance",
+      "clause": "Art. 60",
+      "text": 0,
+      "page": 15,
+      "quote": "impedimento all'effettivo godimento delle ferie maturate nel corso della durata del\nrapporto che rimane un diritto irrinunciabile. Tale ricono",
+      "requirement_ids": [
+        "annual_leave_otd_terzo_elemento_advance"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "second_level_terzo_elemento",
+      "clause": "Art. 60",
+      "text": 0,
+      "page": 15,
+      "quote": "Salario integrativo fissato in sede di contratto di Il livello. Sul salario integrativo si\napplica il terzo elemento, nella stessa misura prevista al punto precedente per il salario\nnaz",
+      "requirement_ids": [
+        "base_salary_second_level_terzo_elemento"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "florovivaisti_superminimo_levels_3_4_6",
+      "clause": "Art. 60",
+      "text": 0,
+      "page": 16,
+      "quote": "livello sarà riconosciuto un superminimo collettivo non riassorbibile: dn)\n\n° livello € 14,56 . n\n° livello € 13,67 YI VA fa\n° livello € 12,22\n\nTa",
+      "requirement_ids": [
+        "base_salary_florovivaisti_superminimo_levels_3_4_6"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "agricultural_oti_180_in_12",
+      "clause": "Art. 62",
+      "text": 0,
+      "page": 17,
+      "quote": "sul lavoro, ha diritto alla conservazione del posto per un periodo di 180 giorni, anche per\npiù eventi, nell'arco degli ultimi 12 mesi. In caso di grave e documentata malattia",
+      "requirement_ids": [
+        "sickness_agricultural_oti_180_in_12"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "agricultural_oti_oncological_12_in_18",
+      "clause": "Art. 62",
+      "text": 0,
+      "page": 17,
+      "quote": "oncologica il periodo massimo sarà di 12 mesi nell’arco di 18 mesi.\n\nOve trattasi di infortunio sul lavoro, riconosciuto dal",
+      "requirement_ids": [
+        "sickness_agricultural_oti_oncological_12_in_18"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "agricultural_oti_until_clinical_recovery",
+      "clause": "Art. 62",
+      "text": 0,
+      "page": 17,
+      "quote": "posto all'operaio dovrà essere mantenuta sino a guarigione clinica.\n\nTrascorso tale periodo e perdurando l'infermità è reciproco il diritto di risolvere il\n\nrapp",
+      "requirement_ids": [
+        "workplace_injury_agricultural_oti_until_clinical_recovery"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "florovivaisti_oti_oncological_12_in_18",
+      "clause": "Art. 62",
+      "text": 0,
+      "page": 17,
+      "quote": "oncologica il periodo massimo sarà di 12 mesi nell’arco di 18 mesi.\n\nOve trattasi di infortunio sul lavoro, riconosciuto dal",
+      "requirement_ids": [
+        "sickness_florovivaisti_oti_oncological_12_in_18"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "florovivaisti_oti_25_percent_90_days",
+      "clause": "Art. 62",
+      "text": 0,
+      "page": 18,
+      "quote": "di una indennità giornaliera, nella misura del 25% della somma dei salari giornalieri\ntabellari, nazionale ed integrativo, relativi alla qualific",
+      "requirement_ids": [
+        "sickness_florovivaisti_oti_25_percent_90_days"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "florovivaisti_oti_top_up_180_days",
+      "clause": "Art. 62",
+      "text": 0,
+      "page": 18,
+      "quote": "l'infortunio e sino ad un massimo di 180 giornate, avrà diritto alla erogazione, da parte\ndel datore di lavoro, di una indennità giornaliera par",
+      "requirement_ids": [
+        "workplace_injury_florovivaisti_oti_top_up_180_days"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "florovivaisti_otd_after_30_days_45_days",
+      "clause": "Art. 62",
+      "text": 0,
+      "page": 18,
+      "quote": "assunzione e per la durata di 45 giornate in un anno, alla medesima indennità\ngiornaliera, rispettivamente prevista al 5° e 7° comma pre",
+      "requirement_ids": [
+        "sickness_florovivaisti_otd_after_30_days_45_days"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "florovivaisti_otd_after_30_days_45_days",
+      "clause": "Art. 62",
+      "text": 0,
+      "page": 18,
+      "quote": "assunzione e per la durata di 45 giornate in un anno, alla medesima indennità\ngiornaliera, rispettivamente prevista al 5° e 7° comma pre",
+      "requirement_ids": [
+        "workplace_injury_florovivaisti_otd_after_30_days_45_days"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "eight_levels_2024_2025",
+      "clause": "All. n. 1",
+      "text": 0,
+      "page": 19,
+      "quote": "par 31/12/23 |1/4/24 1/4/24 1/5/25  |1/5/25 1/5/26 1/5/26 1/02/27 1/2/27 totale\nLivello 1 151,70) 2.071,08 | 129,84 2.200,92 |34,",
+      "requirement_ids": [
+        "base_salary_eight_levels_2024_2025"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "retroactive_2024_arrears_extra_months_tfr",
+      "clause": "All. n. 1",
+      "text": 0,
+      "page": 19,
+      "quote": "indiretta, eccetto che per 13esima, 14esima e TFR.",
+      "requirement_ids": [
+        "base_salary_retroactive_2024_arrears_extra_months_tfr"
+      ]
+    },
+    {
+      "id": "transport_allowance",
+      "variant": "territorial",
+      "clause": "Art. 3",
+      "text": 1,
+      "page": 10,
+      "quote": "ai lavoratori una indennità di trasporto per il raggiungimento del posto\n      di lavoro e fissazione delle relative misure e modalità",
+      "requirement_ids": [
+        "transport_allowance_territorial"
+      ]
+    },
+    {
+      "id": "travel_expenses",
+      "variant": "territorial",
+      "clause": "Art. 3",
+      "text": 1,
+      "page": 10,
+      "quote": "lavoro durante la trasferta (art. 15);\n9)    verifica a livello territoriale o aziendale di possibilità, modalità e",
+      "requirement_ids": [
+        "travel_expenses_territorial"
+      ]
+    },
+    {
+      "id": "harmful_work",
+      "variant": "territorial",
+      "clause": "Art. 3",
+      "text": 1,
+      "page": 10,
+      "quote": "nell'inquadramento contrattuale (orario lavori pesanti o nocivi e relative\n      maggiorazioni salariali - maggiorazione per incarico di capo);\n11)   individ",
+      "requirement_ids": [
+        "harmful_work_territorial"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "safety_training",
+      "clause": "Art. 7",
+      "text": 1,
+      "page": 21,
+      "quote": "•   stabiliranno le modalità per l'effettuazione di corsi di formazione sui problemi della\n    tutela della salute e del risanamento ecologico, con particolare riguar",
+      "requirement_ids": [
+        "paid_leave_safety_training"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_representative",
+      "clause": "Art. 8",
+      "text": 1,
+      "page": 22,
+      "quote": "corrisposti permessi retribuiti per l'espletamento delle attività inerenti le loro funzioni.\n         Tali permessi saranno ri",
+      "requirement_ids": [
+        "paid_leave_union_representative"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "contractual_assistance_014_021",
+      "clause": "Art. 11",
+      "text": 1,
+      "page": 24,
+      "quote": "e conglobato, di cui lo 0,21% a carico dei datori di lavoro e lo 0,14% a carico\ndel lavoratore.",
+      "requirement_ids": [
+        "bilateral_funds_contractual_assistance_014_021"
+      ]
+    },
+    {
+      "id": "supplementary_pension",
+      "variant": "filcoop_pension",
+      "clause": "Art. 12",
+      "text": 1,
+      "page": 26,
+      "quote": "PREVIDENZA COMPLEMENTARE E FONDI INTEGRATIVI\n\n             a) Previdenza complementare\n             E' istituita una fo",
+      "requirement_ids": [
+        "supplementary_pension_filcoop_pension"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "health_impiegati",
+      "clause": "Art. 12",
+      "text": 1,
+      "page": 27,
+      "quote": "1) Sanitario degli impiegati agricoli\n            Le parti decidono di costituire un Fondo integrativo sanitario per gli im",
+      "requirement_ids": [
+        "bilateral_funds_health_impiegati"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "fund_assembly",
+      "clause": "Art. 12",
+      "text": 1,
+      "page": 27,
+      "quote": "della Assemblea del Fondo è riconosciuto complessivamente un giorno di permesso\n    per la partecipazione alle",
+      "requirement_ids": [
+        "paid_leave_fund_assembly"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "extra_legem_coverage",
+      "clause": "Art. 12",
+      "text": 1,
+      "page": 28,
+      "quote": "62 e 63, in assenza di adesione a casse extra legem saranno corrisposte a decorrere\ndal 1° gennaio 2014.\n         Sono fatti salvi tutti gli accor",
+      "requirement_ids": [
+        "sickness_extra_legem_coverage"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "rehabilitation_no_seniority",
+      "clause": "Art. 13",
+      "text": 1,
+      "page": 28,
+      "quote": "come anzianità utile agli effetti del TFR e degli scatti di anzianità.\n          I lavoratori a tempo indeter",
+      "requirement_ids": [
+        "unpaid_leave_rehabilitation_no_seniority"
+      ]
+    },
+    {
+      "id": "travel_expenses",
+      "variant": "reimbursement",
+      "clause": "Art. 15",
+      "text": 1,
+      "page": 29,
+      "quote": "lavoratore, questi ha diritto, a titolo di rimborso spese, ad un compenso che dovrà\nessere determinato dai contratti integrativi.\n        I contra",
+      "requirement_ids": [
+        "travel_expenses_reimbursement"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "canteen",
+      "clause": "Art. 18",
+      "text": 1,
+      "page": 30,
+      "quote": "possibilità, modalità, e condizioni di istituzione del servizio mensa\novviamente nelle realtà produttive e territoriali che lo giustifichino.\n        In tale ipotes",
+      "requirement_ids": [
+        "board_lodging_canteen"
+      ]
+    },
+    {
+      "id": "professional_allowance",
+      "variant": "special_skills",
+      "clause": "Art. 20",
+      "text": 1,
+      "page": 36,
+      "quote": "in tali sedi una indennità di professionalità da corrispondere, per tutte le mensilità\npreviste contrattualmente e da con",
+      "requirement_ids": [
+        "professional_allowance_special_skills"
+      ]
+    },
+    {
+      "id": "higher_duties",
+      "variant": "temporary_higher_level",
+      "clause": "Art. 21",
+      "text": 1,
+      "page": 37,
+      "quote": "legale e del livello di inquadramento e della relativa retribuzione sono stabilite dalla\nlegge.\n         Qualora il lavoratore sia adibito, invece, a mansioni di",
+      "requirement_ids": [
+        "higher_duties_temporary_higher_level"
+      ]
+    },
+    {
+      "id": "supplementary_work",
+      "variant": "part_time",
+      "clause": "Art. 23",
+      "text": 1,
+      "page": 39,
+      "quote": "E' consentita la prestazione di lavoro supplementare ove sia giustificata da\neccezionali esigenze organizzative aziendali, dandone comunicazione al",
+      "requirement_ids": [
+        "supplementary_work_part_time"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "permanent_operai_and_level_6",
+      "clause": "Art. 24",
+      "text": 1,
+      "page": 40,
+      "quote": "a) 24 mesi per i lavoratori che devono svolgere le mansioni del 6° livello\nb) 36 mesi per gli altri livelli\n\n          L’inquadramento e il relativo trattamento economic",
+      "requirement_ids": [
+        "apprenticeship_permanent_operai_and_level_6"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "seasonal_impiegati",
+      "clause": "Art. 24",
+      "text": 1,
+      "page": 42,
+      "quote": "per gli impiegati per i livelli dal 1° al 4°.\n          La prestazione di ciascuno dei rapporti a tempo determin",
+      "requirement_ids": [
+        "apprenticeship_seasonal_impiegati"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "oti_holiday_pay_and_worked",
+      "clause": "Art. 28",
+      "text": 1,
+      "page": 44,
+      "quote": "a), una seconda retribuzione per le ore di lavoro effettivamente\n                     prestato, maggiorata dalla percentual",
+      "requirement_ids": [
+        "sunday_holiday_oti_holiday_pay_and_worked"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "otd_terzo_elemento_holiday",
+      "clause": "Art. 28",
+      "text": 1,
+      "page": 45,
+      "quote": "festività è compreso nella percentuale relativa al 3° elemento prevista dall'art. 60\nquando non vi sia prestazione di lavoro. In caso",
+      "requirement_ids": [
+        "sunday_holiday_otd_terzo_elemento_holiday"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "abolished_holidays_oti",
+      "clause": "Art. 28",
+      "text": 1,
+      "page": 45,
+      "quote": "retribuzione normalmente dovuta, una giornata di paga ordinaria, eccezione\n         fatta per i casi ove non vi sia effettiva prestazione lavorativa.\n\n      L",
+      "requirement_ids": [
+        "sunday_holiday_abolished_holidays_oti"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "marriage_oti_and_impiegati_15_days",
+      "clause": "Art. 30",
+      "text": 1,
+      "page": 47,
+      "quote": "matrimonio ha diritto ad un permesso straordinario di 15 giorni con retribuzione normale.\nNel caso di OTD il permesso straordinario di cui al primo comma sarà di:\n    • 15 gg.",
+      "requirement_ids": [
+        "paid_leave_marriage_oti_and_impiegati_15_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "marriage_otd_5_10_15_days",
+      "clause": "Art. 30",
+      "text": 1,
+      "page": 47,
+      "quote": "• 15 gg. per lavoratori con contratto per più di 150 giornate lavorative;\n    • 10 gg. per lavoratori con contratto da",
+      "requirement_ids": [
+        "paid_leave_marriage_otd_5_10_15_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "impiegati_5_days",
+      "clause": "Art. 30",
+      "text": 1,
+      "page": 47,
+      "quote": "L'impiegato ha, altresì, diritto a permessi retribuiti fino a 5 giorni nell'anno e, nel caso di\nassunzione, licenziamento o dimissioni nel corso dell'anno, nonché ne",
+      "requirement_ids": [
+        "paid_leave_impiegati_5_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "bereavement_and_serious_illness",
+      "clause": "Art. 30",
+      "text": 1,
+      "page": 47,
+      "quote": "permesso retribuito di tre giorni lavorativi all'anno in caso di decesso o di grave e\ndocumentata infermità del coniuge o di un parente ent",
+      "requirement_ids": [
+        "paid_leave_bereavement_and_serious_illness"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "sick_child_8_days",
+      "clause": "Art. 30",
+      "text": 1,
+      "page": 47,
+      "quote": "elevato da 5 a 8 giorni lavorativi all'anno.",
+      "requirement_ids": [
+        "unpaid_leave_sick_child_8_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "parent_75_hospital_8_hours",
+      "clause": "Art. 30",
+      "text": 1,
+      "page": 48,
+      "quote": "Il lavoratore può usufruire di 8 ore annue di permesso retribuito all’anno, frazionabili, per\nassistenza ai genitori anziani di età pari",
+      "requirement_ids": [
+        "paid_leave_parent_75_hospital_8_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "birth_adoption_father_one_day",
+      "clause": "Art. 30",
+      "text": 1,
+      "page": 48,
+      "quote": "un minore è riconosciuto al padre un giorno di permesso retribuito.\n\nPermessi per malattia\nEntro 7 giorni dal superamento dei limiti di conservazione del posto d",
+      "requirement_ids": [
+        "paid_leave_birth_adoption_father_one_day"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "post_comporto_six_months",
+      "clause": "Art. 30",
+      "text": 1,
+      "page": 48,
+      "quote": "periodo di aspettativa per un periodo massimo di 6 mesi, durante il quale non gli spetterà\nla retribuzione e non decorrerà l'anzianità ad alcun fine d",
+      "requirement_ids": [
+        "unpaid_leave_post_comporto_six_months"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "gender_violence_two_months",
+      "clause": "Art. 30",
+      "text": 1,
+      "page": 48,
+      "quote": "usufruire di un periodo di congedo retribuito di due mesi, ulteriore a quello di legge, a\ncarico della cooperativa. Per le modalità di utilizzo del cong",
+      "requirement_ids": [
+        "paid_leave_gender_violence_two_months"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "oti_operai_and_impiegate_100_percent_net_5_months",
+      "clause": "Art. 30bis",
+      "text": 1,
+      "page": 49,
+      "quote": "mesi, in modo da raggiungere il 100% dell’ultima retribuzione ordinaria netta\n  percepita dalla lavoratrice stessa in costanza di rapporto di lavoro.\n\n  2.",
+      "requirement_ids": [
+        "maternity_oti_operai_and_impiegate_100_percent_net_5_months"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "otd_level_daily_topups_130_days",
+      "clause": "Art. 30bis",
+      "text": 1,
+      "page": 49,
+      "quote": "di 5 mesi pari a 130 giornate massime. L’integrazione giornaliera lorda sarà la\n  seguente:",
+      "requirement_ids": [
+        "maternity_otd_level_daily_topups_130_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "professional_training",
+      "clause": "Art. 31",
+      "text": 1,
+      "page": 50,
+      "quote": "è concesso un permesso retribuito per il periodo di tempo strettamente necessario\nalla partecipazione al corso.\n          Per q",
+      "requirement_ids": [
+        "paid_leave_professional_training"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "school_recovery",
+      "clause": "Art. 32",
+      "text": 1,
+      "page": 51,
+      "quote": "di recupero scolastico è concesso un permesso retribuito di 150 ore nell'arco di un\ntriennio con facoltà di utilizzarle anche in un solo anno. Tale mo",
+      "requirement_ids": [
+        "paid_leave_school_recovery"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "oti_impiegati_december",
+      "clause": "Art. 34",
+      "text": 1,
+      "page": 52,
+      "quote": "essere corrisposta entro il 15 dicembre, mentre la 14ma mensilità entro il 10 agosto:\ndette mensilità aggiuntive sono frazionabili in",
+      "requirement_ids": [
+        "thirteenth_month_oti_impiegati_december"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "oti_impiegati_august",
+      "clause": "Art. 34",
+      "text": 1,
+      "page": 52,
+      "quote": "risposta entro il 15 dicembre, mentre la 14ma mensilità entro il 10 agosto:\ndette mensilità aggiuntive sono frazionabili in dodicesimi nell'ipotesi di inizio o di\ncessaz",
+      "requirement_ids": [
+        "fourteenth_month_oti_impiegati_august"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "levels_3_4_impiegati_operai",
+      "clause": "Art. 39",
+      "text": 1,
+      "page": 59,
+      "quote": "•     4 mesi in caso di licenziamento e 2 mesi in caso di dimissioni per gli impiegati\n      e gli operai di 3° e 4",
+      "requirement_ids": [
+        "termination_notice_levels_3_4_impiegati_operai"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "levels_5_6_7_np",
+      "clause": "Art. 39",
+      "text": 1,
+      "page": 59,
+      "quote": "•     4 mesi in caso di licenziamento e 2 mesi in caso di dimissioni per gli impiegati\n      e gli operai di 3° e 4° livello;\n•     2 mesi in caso di",
+      "requirement_ids": [
+        "termination_notice_levels_5_6_7_np"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "substitute_indemnity",
+      "clause": "Art. 39",
+      "text": 1,
+      "page": 59,
+      "quote": "dall'una all'altra parte una indennità sostitutiva equivalente all'importo della\nretribuzione che sarebbe spettata per il periodo di preavviso.",
+      "requirement_ids": [
+        "termination_notice_substitute_indemnity"
+      ]
+    },
+    {
+      "id": "probation_pay",
+      "variant": "impiegati",
+      "clause": "Art. 44",
+      "text": 1,
+      "page": 62,
+      "quote": "di impiego, la qualifica, l'eventuale periodo di prova e la retribuzione nei suoi vari\nelementi costitutivi secondo quanto previsto dal presente CCNL e dai contratti\ni",
+      "requirement_ids": [
+        "probation_pay_impiegati"
+      ]
+    },
+    {
+      "id": "probation_pay",
+      "variant": "operai",
+      "clause": "Art. 55",
+      "text": 1,
+      "page": 72,
+      "quote": "retribuzione per il periodo di lavoro prestato.\n         Superato il periodo di prova l'assunzione diviene",
+      "requirement_ids": [
+        "probation_pay_operai"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "impiegati_weekday_30",
+      "clause": "Art. 46",
+      "text": 1,
+      "page": 65,
+      "quote": "a) lavoro straordinario           30%\nb) lavoro notturno                50%\nc) lavoro festivo                 50%\nd) lavoro straordi",
+      "requirement_ids": [
+        "overtime_impiegati_weekday_30"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "impiegati_night_50",
+      "clause": "Art. 46",
+      "text": 1,
+      "page": 65,
+      "quote": "b) lavoro notturno                50%\nc) lavoro festivo                 50%\nd) lavoro straordinario festivo   60%\ne) lavoro festivo",
+      "requirement_ids": [
+        "night_work_impiegati_night_50"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "impiegati_holiday_50",
+      "clause": "Art. 46",
+      "text": 1,
+      "page": 65,
+      "quote": "c) lavoro festivo                 50%\nd) lavoro straordinario festivo   60%\ne) lavoro festivo notturno        65%\nf) lavoro suppleme",
+      "requirement_ids": [
+        "sunday_holiday_impiegati_holiday_50"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "impiegati_holiday_60",
+      "clause": "Art. 46",
+      "text": 1,
+      "page": 65,
+      "quote": "d) lavoro straordinario festivo   60%\ne) lavoro festivo notturno        65%\nf) lavoro supplementare           10%\n\n        Fermo res",
+      "requirement_ids": [
+        "overtime_impiegati_holiday_60"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "impiegati_night_holiday_65",
+      "clause": "Art. 46",
+      "text": 1,
+      "page": 65,
+      "quote": "e) lavoro festivo notturno        65%\nf) lavoro supplementare           10%\n\n        Fermo restando quanto disposto dai commi preced",
+      "requirement_ids": [
+        "sunday_holiday_impiegati_night_holiday_65"
+      ]
+    },
+    {
+      "id": "supplementary_work",
+      "variant": "impiegati_part_time_10",
+      "clause": "Art. 46",
+      "text": 1,
+      "page": 65,
+      "quote": "f) lavoro supplementare           10%\n\n        Fermo restando quanto disposto dai commi precedenti, considerato tuttavia\nche per tal",
+      "requirement_ids": [
+        "supplementary_work_impiegati_part_time_10"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "impiegati_salary_components",
+      "clause": "Art. 48",
+      "text": 1,
+      "page": 66,
+      "quote": "minimo di trenta giorni ad un massimo di 6 mesi.\n         Durante tale periodo non è dovuta retribuzi",
+      "requirement_ids": [
+        "base_salary_impiegati_salary_components"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "impiegati_level_change_revaluation",
+      "clause": "Art. 49",
+      "text": 1,
+      "page": 68,
+      "quote": "o degli aumenti periodici già maturati ed avrà diritto alla loro rivalutazione.\n         Tale rivalutazione per gli aumenti periodici maturati sino alla data del\n31.12.1986",
+      "requirement_ids": [
+        "seniority_impiegati_level_change_revaluation"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "impiegati_paid_bands_3_5_6_months",
+      "clause": "Art. 50",
+      "text": 1,
+      "page": 69,
+      "quote": "l'azienda                     stipendio mensile fino a    mezzo stipendio mensile\n                                 mesi                        fino a mesi\na) inferiore",
+      "requirement_ids": [
+        "sickness_impiegati_paid_bands_3_5_6_months"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "impiegati_enpaia_3_90_and_later",
+      "clause": "Art. 50",
+      "text": 1,
+      "page": 69,
+      "quote": "per l'80% a carico del Fondo ENPAIA e per il restante 20% a carico\n                   del datore di lavoro;",
+      "requirement_ids": [
+        "workplace_injury_impiegati_enpaia_3_90_and_later"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "impiegati_enpaia",
+      "clause": "Art. 53",
+      "text": 1,
+      "page": 71,
+      "quote": "Alla corresponsione del trattamento di fine rapporto provvede l'ENPAIA con\nle modalità ed i limiti stabiliti dal \"Regolamento del Fondo per il trattamento di fine\nra",
+      "requirement_ids": [
+        "termination_tfr_impiegati_enpaia"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "otd_hours_vs_oti_monthly",
+      "clause": "Art. 56",
+      "text": 1,
+      "page": 73,
+      "quote": "operai a tempo indeterminato e operai a tempo determinato.\n          Sono operai a tempo indeterminato i lavoratori assunti con rapporto di lavoro\nsenza",
+      "requirement_ids": [
+        "base_salary_otd_hours_vs_oti_monthly"
+      ]
+    },
+    {
+      "id": "interruption_pay",
+      "variant": "otd_force_majeure_standby",
+      "clause": "Art. 59",
+      "text": 1,
+      "page": 76,
+      "quote": "che l'operaio rimanga nell'azienda a sua disposizione.\n         Per l'operaio a tempo indeterminato i contratti integrativi potranno disciplinare\nil",
+      "requirement_ids": [
+        "interruption_pay_otd_force_majeure_standby"
+      ]
+    },
+    {
+      "id": "fixed_term_pay",
+      "variant": "florovivaisti_terzo_elemento_30_44",
+      "clause": "Art. 60",
+      "text": 1,
+      "page": 80,
+      "quote": "percentualizzazione dello stesso all’interno del terzo elemento, non costituisce\n impedimento all’effettivo godimento delle ferie maturate nel corso della dur",
+      "requirement_ids": [
+        "fixed_term_pay_florovivaisti_terzo_elemento_30_44"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "operai_five_biennia",
+      "clause": "Art. 61",
+      "text": 1,
+      "page": 81,
+      "quote": "Tali aumenti periodici sono fissati nel numero massimo di 5 e maturano dal\n primo giorno del mese successivo a quello in cui il lavoratore compie il bienn",
+      "requirement_ids": [
+        "seniority_operai_five_biennia"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "operai_level_change",
+      "clause": "Art. 61",
+      "text": 1,
+      "page": 82,
+      "quote": "l'importo previsto per la nuova qualifica. In tal caso lo stesso operaio avrà, altresì,\ndiritto agli ulteriori aumenti periodici di anzi",
+      "requirement_ids": [
+        "seniority_operai_level_change"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "florovivaisti_otd_30_days_45_paid",
+      "clause": "Art. 62",
+      "text": 1,
+      "page": 83,
+      "quote": "giorno dalla data di assunzione e per la durata di 45 giornate in un anno, alla\nmedesima indennità giornaliera, rispettivamente prevista al 5° e 7° comma\npre",
+      "requirement_ids": [
+        "sickness_florovivaisti_otd_30_days_45_paid"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "florovivaisti_otd_30_days_45_paid",
+      "clause": "Art. 62",
+      "text": 1,
+      "page": 83,
+      "quote": "giorno dalla data di assunzione e per la durata di 45 giornate in un anno, alla\nmedesima indennità giornaliera, rispettivamente prevista al 5° e 7° comma\npre",
+      "requirement_ids": [
+        "workplace_injury_florovivaisti_otd_30_days_45_paid"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "agricultural_oti_extra_legem_80_percent",
+      "clause": "Art. 63",
+      "text": 1,
+      "page": 83,
+      "quote": "dell'80% della somma dei salari giornalieri tabellari, nazionale ed integrativo, relativi\nalla qualific",
+      "requirement_ids": [
+        "sickness_agricultural_oti_extra_legem_80_percent"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "agricultural_otd_extra_legem_80_percent",
+      "clause": "Art. 63",
+      "text": 1,
+      "page": 84,
+      "quote": "nnità di legge (nazionale e regionale) ed integrazione, pari all'80%\ndel salario medio convenzionale previsto dai decreti ministeriali.\n\n         Infortuni sul lav",
+      "requirement_ids": [
+        "sickness_agricultural_otd_extra_legem_80_percent"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "agricultural_oti_extra_legem_80_percent",
+      "clause": "Art. 63",
+      "text": 1,
+      "page": 84,
+      "quote": "nnità di legge (nazionale e regionale) ed integrazione, pari all'80%\ndel salario medio convenzionale previsto dai decreti ministeriali.\n\n         Infortuni sul lav",
+      "requirement_ids": [
+        "workplace_injury_agricultural_oti_extra_legem_80_percent"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "agricultural_otd_extra_legem_80_percent",
+      "clause": "Art. 63",
+      "text": 1,
+      "page": 84,
+      "quote": "nnità di legge (nazionale e regionale) ed integrazione, pari all'80%\ndel salario medio convenzionale previsto dai decreti ministeriali.\n\n         Infortuni sul lav",
+      "requirement_ids": [
+        "workplace_injury_agricultural_otd_extra_legem_80_percent"
+      ]
+    },
+    {
+      "id": "wage_support",
+      "variant": "cisoa_employer_10_percent",
+      "clause": "Art. 64",
+      "text": 1,
+      "page": 84,
+      "quote": "indennità di legge, nella misura del 10% della somma dei salari giornalieri tabellari,\nnazionale ed integrativo, relativi alla qualifica di apparte",
+      "requirement_ids": [
+        "wage_support_cisoa_employer_10_percent"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "oti_yearly_base_divided_13_5",
+      "clause": "Art. 66",
+      "text": 1,
+      "page": 85,
+      "quote": "della retribuzione dovuta per l'anno stesso divisa per 13,5. La quota                      è\nproporzionalmente ridotta per le frazioni di anno, computando",
+      "requirement_ids": [
+        "termination_tfr_oti_yearly_base_divided_13_5"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "otd_continuous_overtime",
+      "clause": "Art. 66",
+      "text": 1,
+      "page": 86,
+      "quote": "carattere di costanza e continuità.\n\n          Dichiarazione a verbale\n          Le parti si danno atto che lo scorporo del TFR d",
+      "requirement_ids": [
+        "termination_tfr_otd_continuous_overtime"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "contractual_assistance_employee_014",
+      "clause": "All. 5",
+      "text": 1,
+      "page": 130,
+      "quote": "nza contrattuale calcolato nella percentuale di cui all’art. 11 (0,14%) su minimo\nretributivo nazionale ed indennità di contingenza lordi.\n     Tale importo va evide",
+      "requirement_ids": [
+        "bilateral_funds_contractual_assistance_employee_014"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "contractual_assistance_employer_021",
+      "clause": "All. 5",
+      "text": 1,
+      "page": 130,
+      "quote": "indennità di contingenza) alla percentuale dello 0,21%, quale quota di servizio\ncontrattuale a loro carico a favore delle Associazioni nazionali coop",
+      "requirement_ids": [
+        "bilateral_funds_contractual_assistance_employer_021"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "safety_representative",
+      "clause": "All. 6",
+      "text": 1,
+      "page": 138,
+      "quote": "5. PERMESSI PER AGIBILITA'\n\n5.1. Il rappresentante dei lavoratori per la sicurezza ha diritto alle seguent",
+      "requirement_ids": [
+        "paid_leave_safety_representative"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "pre_1982_seniority_legacy",
+      "clause": "All. 8",
+      "text": 1,
+      "page": 144,
+      "quote": "Patti collettivi           N. giornate                 Decorrenza\n PCNL 31. 7. 1951                     5                       Dall’",
+      "requirement_ids": [
+        "termination_tfr_pre_1982_seniority_legacy"
+      ]
+    },
+    {
+      "id": "interruption_pay",
+      "variant": "force_majeure_interpretation",
+      "clause": "All. 9",
+      "text": 1,
+      "page": 146,
+      "quote": "a causa di forza maggiore, le ore di lavoro non prestate saranno retribuite solo ed\n in quanto il datore di lavoro abbia",
+      "requirement_ids": [
+        "interruption_pay_force_majeure_interpretation"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "worker_member_employment",
+      "clause": "Preambolo",
+      "text": 1,
+      "page": 5,
+      "quote": "erazioni Sindacali dei lavoratori agricoli convengono che per il trattamento\neconomico minimo complessivo della prestazione d'opera del socio lavoratore della\ncooperativa si prenda a rifer",
+      "requirement_ids": [
+        "base_salary_worker_member_employment"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "territorial",
+      "clause": "Art. 3",
+      "text": 1,
+      "page": 8,
+      "quote": "lavoratori un elemento sostitutivo territoriale del seguente importo.\n         Analogamente tale elemento sostitutivo sarà erogato nei casi in",
+      "requirement_ids": [
+        "equalisation_element_territorial"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "company",
+      "clause": "Art. 3",
+      "text": 1,
+      "page": 8,
+      "quote": "La erogazione di retribuzione derivante da accordi a livello di settore\nmerceologico o aziendale o consortile è esclusivamente e strettamente cor",
+      "requirement_ids": [
+        "bonus_pdr_company"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "assembly",
+      "clause": "Art. 8",
+      "text": 1,
+      "page": 23,
+      "quote": "l'orario di lavoro vengono regolarmente retribuite, fino ad un massimo di 15 ore annue.\n          Le riunioni sono indette o congiuntamente dalle organizzazioni sindacali\naziendali",
+      "requirement_ids": [
+        "paid_leave_assembly"
+      ]
+    },
+    {
+      "id": "relocation_allowance",
+      "variant": "moving_costs",
+      "clause": "Art. 15",
+      "text": 1,
+      "page": 30,
+      "quote": "sua famiglia e del mobilio, maggiorato del 15%.\n          Il lavoratore che non accetti il trasferimento e risolva il rapporto di lavoro ha\nd",
+      "requirement_ids": [
+        "relocation_allowance_moving_costs"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "annual_12_hours",
+      "clause": "Art. 22",
+      "text": 1,
+      "page": 38,
+      "quote": "8 ore annue.\n            Le modalità di godimento di tali permessi saranno concordate tra le parti in\n  se",
+      "requirement_ids": [
+        "paid_leave_annual_12_hours"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "pro_rata_pay",
+      "clause": "Art. 23",
+      "text": 1,
+      "page": 39,
+      "quote": "i istituti economici e normativi previsti dal presente CCNL sono rapportati\nalla prestazione lavorativa ridotta rispetto a quella a tempo pieno.\n          In caso di lavoro a tempo parzia",
+      "requirement_ids": [
+        "part_time_pro_rata_pay"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "oti_26_days_or_22_short_week",
+      "clause": "Art. 29",
+      "text": 1,
+      "page": 45,
+      "quote": "presso la stessa azienda, un periodo di ferie retribuito pari a 26\ngiornate lavorative (22 nel caso di settimana corta, sabato escluso).\n        Nel caso di assunzione, licenziament",
+      "requirement_ids": [
+        "annual_leave_oti_26_days_or_22_short_week"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "impiegati_fixed_term_pro_rata",
+      "clause": "Art. 29",
+      "text": 1,
+      "page": 45,
+      "quote": "dodicesimi delle ferie per quanti sono i mesi di servizio prestati presso l'azienda.\n        La frazione di mese supe",
+      "requirement_ids": [
+        "annual_leave_impiegati_fixed_term_pro_rata"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "solidarity_transfer_10_days",
+      "clause": "Art. 29",
+      "text": 1,
+      "page": 46,
+      "quote": "La cessione potrà essere al massimo di giorni 10 complessivi per ciascun\nanno, eccedenti comunque il periodo minimo di quattro settimane di ferie annuali,",
+      "requirement_ids": [
+        "annual_leave_solidarity_transfer_10_days"
+      ]
+    },
+    {
+      "id": "termination_compensation",
+      "variant": "otd_early_termination",
+      "clause": "Art. 37",
+      "text": 1,
+      "page": 56,
+      "quote": "organici degli OTD compete una indennità pari alla retribuzione di sei giornate di\nlavoro.\n          Gli eventuali licenziamenti di lavoratori a tempo indeterminato nei casi",
+      "requirement_ids": [
+        "termination_compensation_otd_early_termination"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "impiegati_twelve_biennia",
+      "clause": "Art. 49",
+      "text": 1,
+      "page": 67,
+      "quote": "Gli aumenti periodici per anzianità sono stabiliti nel numero massimo di 12 e\ndecorreranno dal primo giorno del mese successivo a quello in cui si compie il biennio\ndi an",
+      "requirement_ids": [
+        "seniority_impiegati_twelve_biennia"
+      ]
+    },
+    {
+      "id": "interruption_pay",
+      "variant": "florovivaisti",
+      "clause": "Art. 59",
+      "text": 1,
+      "page": 77,
+      "quote": "Le interruzioni dovute a causa di forza maggiore saranno considerate ai fini\ndel recupero e della retribuzione solo n",
+      "requirement_ids": [
+        "interruption_pay_florovivaisti"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "regional_safety_mutualisation",
+      "clause": "All. 6",
+      "text": 1,
+      "page": 141,
+      "quote": "comparto o interaziendale, per la sicurezza, saranno mutualizzati tra le cooperative\ninteressate sotto forma di quantità retributive orarie per il numero dei dipendenti,\nanche in",
+      "requirement_ids": [
+        "bilateral_funds_regional_safety_mutualisation"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "carryover_30_months",
+      "clause": "All. 7",
+      "text": 1,
+      "page": 143,
+      "quote": "ermine entro il quale ferie devono essere fruite è stabilito nel trentesimo mese\nsuccessivo al termine dell'anno di maturazione delle stesse;\n- le ferie maturate nel corso del",
+      "requirement_ids": [
+        "annual_leave_carryover_30_months"
+      ]
+    },
+    {
+      "id": "fixed_term_pay",
+      "variant": "actual_hours_interpretation",
+      "clause": "All. 9",
+      "text": 1,
+      "page": 147,
+      "quote": "le ore di lavoro effettivamente prestate nella giornata, sulla base delle retribuzioni\norarie definite dal contratto nazionale e di sec",
+      "requirement_ids": [
+        "fixed_term_pay_actual_hours_interpretation"
+      ]
+    },
+    {
+      "id": "supplementary_pension",
+      "variant": "previdenza_cooperativa_employer_1_5_percent",
+      "clause": "Art. 12",
+      "text": 1,
+      "page": 26,
+      "quote": "• con decorrenza dal 1° gennaio 2014, l'1,5% a carico del datore di lavoro\n           commisurato alla retribuzione utile per il calcolo del TFR nel periodo di",
+      "requirement_ids": [
+        "pension_previdenza_cooperativa_employer_1_5_percent"
+      ]
+    },
+    {
+      "id": "supplementary_pension",
+      "variant": "previdenza_cooperativa_employee_1_percent",
+      "clause": "Art. 12",
+      "text": 1,
+      "page": 26,
+      "quote": "• l'1% a carico del lavoratore commisurato alla retribuzione utile per il calcolo del\n           TFR nel periodo di riferimen",
+      "requirement_ids": [
+        "supplementary_pension_previdenza_cooperativa_employee_1_percent"
+      ]
+    },
+    {
+      "id": "supplementary_pension",
+      "variant": "previdenza_cooperativa_tfr_2_or_100_percent",
+      "clause": "Art. 12",
+      "text": 1,
+      "page": 26,
+      "quote": "• una quota di TFR pari al 2% della retribuzione utile per il calcolo del TFR nel\n           periodo di riferimento per i la",
+      "requirement_ids": [
+        "pension_previdenza_cooperativa_tfr_2_or_100_percent"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "death_or_just_cause_indemnity",
+      "clause": "Art. 39",
+      "text": 1,
+      "page": 60,
+      "quote": "Nel caso di dimissioni in tronco per giusta causa, al lavoratore è dovuta\nl'indennità di mancato preavviso.",
+      "requirement_ids": [
+        "termination_notice_death_or_just_cause_indemnity"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "impiegati_daily_26_hourly_169",
+      "clause": "Art. 48",
+      "text": 1,
+      "page": 66,
+      "quote": "retribuzione oraria si ottiene dividendo l'importo mensile per 169. L'articolazione delle\nvoci riguardanti i minimi di stipendio di cui al 3° comma dovrà essere",
+      "requirement_ids": [
+        "base_salary_impiegati_daily_26_hourly_169"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "impiegati_enpaia_daily_base_26_and_13th_14th",
+      "clause": "Art. 50",
+      "text": 1,
+      "page": 70,
+      "quote": "dell'indennità giornaliera si determina in ragione di un 26esimo della retribuzione del\nmese in cui si è verificato l'evento, con l'esclusione degli eventuali emolumenti\ncorrispo",
+      "requirement_ids": [
+        "workplace_injury_impiegati_enpaia_daily_base_26_and_13th_14th"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "impiegati_enpaia_employer_advance",
+      "clause": "Art. 50",
+      "text": 1,
+      "page": 70,
+      "quote": "all'impiegato per la parte dovuta dal Fondo ENPAIA è anticipato dal datore di lavoro.\n         L'impiegato non appena ottenuta l'indennità dal Fondo ENPAIA, è obbligato\na restitui",
+      "requirement_ids": [
+        "workplace_injury_impiegati_enpaia_employer_advance"
+      ]
+    },
+    {
+      "id": "fixed_term_pay",
+      "variant": "oti_full_month_excluding_sickness",
+      "clause": "Art. 56",
+      "text": 1,
+      "page": 73,
+      "quote": "Detti operai sono retribuiti con paga erogata mensilmente per tutta la durata\ndel rapporto con esclusione delle sole giornate non lavorate per assenze v",
+      "requirement_ids": [
+        "fixed_term_pay_oti_full_month_excluding_sickness"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "enpaia_payment",
+      "clause": "Art. 53",
+      "text": 1,
+      "page": 71,
+      "quote": "Alla corresponsione del trattamento di fine rapporto provvede l'ENPAIA con\nle modalità ed i limiti stabiliti dal \"Regolamento del Fondo per il trattamento di fine\nra",
+      "requirement_ids": [
+        "termination_tfr_enpaia_payment"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "base_salary",
+      "clause": "All. n. 1, pp. 87-90",
+      "text": 1,
+      "page": 87,
+      "quote": "01/12/20",
+      "reason": "2020-2023 historical rates superseded by signed 2024-2027 increases."
+    },
+    {
+      "institute": "worker_category",
+      "clause": "Art. 4bis",
+      "text": 0,
+      "page": 3,
+      "quote": "Art. 4bis - Appalti",
+      "reason": "Subcontracting oversight is normative, not a payroll calculation."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "The two signed texts are read; the renewal of 18 December 2020 and the CCNLs of 1979-1998 they keep in force are not yet read."
+}

@@ -1,5 +1,1089 @@
 {
   "schema_version": 1,
   "ccnl_id": "esercizi-cinematografici-anec",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_full_time",
+      "institute": "annual_leave",
+      "variant": "full_time",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 19"
+      },
+      "discriminant": "full_time: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 19 (full_time) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.leave_rules; reconcile any source/bundle mismatch before marking implemented."
+    },
+    {
+      "id": "annual_leave_termination_fraction",
+      "institute": "annual_leave",
+      "variant": "termination_fraction",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 19"
+      },
+      "discriminant": "termination_fraction: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.accrual_rule",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 19 (termination_fraction) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.accrual_rule; reconcile any source/bundle mismatch before marking implemented."
+    },
+    {
+      "id": "annual_leave_vertical_part_time",
+      "institute": "annual_leave",
+      "variant": "vertical_part_time",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 15"
+      },
+      "discriminant": "vertical_part_time: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:annual_leave",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Art. 15; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC vertical_part_time test."
+    },
+    {
+      "id": "apprenticeship_first_year",
+      "institute": "apprenticeship",
+      "variant": "first_year",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 16"
+      },
+      "discriminant": "first_year: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#apprenticeship",
+      "calculation": "src/ccnl_engine: apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 16 (first_year) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#apprenticeship; reconcile any source/bundle mismatch before marking implemented."
+    },
+    {
+      "id": "apprenticeship_second_year",
+      "institute": "apprenticeship",
+      "variant": "second_year",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 16"
+      },
+      "discriminant": "second_year: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#apprenticeship",
+      "calculation": "src/ccnl_engine: apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 16 (second_year) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#apprenticeship; reconcile any source/bundle mismatch before marking implemented."
+    },
+    {
+      "id": "apprenticeship_third_year",
+      "institute": "apprenticeship",
+      "variant": "third_year",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 16"
+      },
+      "discriminant": "third_year: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#apprenticeship",
+      "calculation": "src/ccnl_engine: apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 16 (third_year) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#apprenticeship; reconcile any source/bundle mismatch before marking implemented."
+    },
+    {
+      "id": "backpay_february_2026_cohort",
+      "institute": "backpay",
+      "variant": "february_2026_cohort",
+      "source": {
+        "document_id": "anec-verbale-ipca-2026-02-12",
+        "section": "Verbale punti 3-4"
+      },
+      "discriminant": "february_2026_cohort: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:backpay",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Verbale punti 3-4; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC february_2026_cohort test."
+    },
+    {
+      "id": "base_salary_agency_equal_pay",
+      "institute": "base_salary",
+      "variant": "agency_equal_pay",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 14"
+      },
+      "discriminant": "agency_equal_pay: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:base_salary",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Art. 14; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC agency_equal_pay test."
+    },
+    {
+      "id": "base_salary_company_configuration",
+      "institute": "base_salary",
+      "variant": "company_configuration",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Nota di chiarimento applicativo"
+      },
+      "discriminant": "company_configuration: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:base_salary",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Nota di chiarimento applicativo; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC company_configuration test."
+    },
+    {
+      "id": "base_salary_hourly_daily_divisors",
+      "institute": "base_salary",
+      "variant": "hourly_daily_divisors",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 63 dichiarazione a verbale"
+      },
+      "discriminant": "hourly_daily_divisors: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.hourly_divisor;work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 63 dichiarazione a verbale (hourly_daily_divisors) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.hourly_divisor;work_rules.absence_rules; reconcile any source/bundle mismatch before marking implemented."
+    },
+    {
+      "id": "base_salary_monosala_2026",
+      "institute": "base_salary",
+      "variant": "monosala_2026",
+      "source": {
+        "document_id": "anec-verbale-ipca-2026-02-12",
+        "section": "IPCA tabella monosale"
+      },
+      "discriminant": "monosala_2026: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#levels[].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for IPCA tabella monosale (monosala_2026) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#levels[].base_salary; reconcile any source/bundle mismatch before marking implemented."
+    },
+    {
+      "id": "base_salary_monosala_profiles",
+      "institute": "base_salary",
+      "variant": "monosala_profiles",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 2"
+      },
+      "discriminant": "monosala_profiles: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#levels[]",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 2 (monosala_profiles) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#levels[]; reconcile any source/bundle mismatch before marking implemented."
+    },
+    {
+      "id": "base_salary_multiplex_2026",
+      "institute": "base_salary",
+      "variant": "multiplex_2026",
+      "source": {
+        "document_id": "anec-verbale-ipca-2026-02-12",
+        "section": "IPCA tabella multiplex"
+      },
+      "discriminant": "multiplex_2026: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#levels[].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for IPCA tabella multiplex (multiplex_2026) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#levels[].base_salary; reconcile any source/bundle mismatch before marking implemented."
+    },
+    {
+      "id": "base_salary_multiplex_profiles",
+      "institute": "base_salary",
+      "variant": "multiplex_profiles",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 3"
+      },
+      "discriminant": "multiplex_profiles: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#levels[]",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 3 (multiplex_profiles) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#levels[]; reconcile any source/bundle mismatch before marking implemented."
+    },
+    {
+      "id": "base_salary_part_time",
+      "institute": "base_salary",
+      "variant": "part_time",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 15"
+      },
+      "discriminant": "part_time: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 15 (part_time) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.absence_rules; reconcile any source/bundle mismatch before marking implemented."
+    },
+    {
+      "id": "base_salary_short_hours_208",
+      "institute": "base_salary",
+      "variant": "short_hours_208",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 63 dichiarazione a verbale"
+      },
+      "discriminant": "short_hours_208: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:base_salary",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Art. 63 dichiarazione a verbale; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC short_hours_208 test."
+    },
+    {
+      "id": "bereavement_leave_family_three_days",
+      "institute": "bereavement_leave",
+      "variant": "family_three_days",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 27"
+      },
+      "discriminant": "family_three_days: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:bereavement_leave",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Art. 27; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC family_three_days test."
+    },
+    {
+      "id": "bonus_pdr_company_territorial",
+      "institute": "bonus_pdr",
+      "variant": "company_territorial",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 38"
+      },
+      "discriminant": "company_territorial: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:bonus_pdr",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Art. 38; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC company_territorial test."
+    },
+    {
+      "id": "cash_allowance_cash_responsibility",
+      "institute": "cash_allowance",
+      "variant": "cash_responsibility",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 62"
+      },
+      "discriminant": "cash_responsibility: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:cash_allowance",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Art. 62; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC cash_responsibility test."
+    },
+    {
+      "id": "death_indemnity_survivors",
+      "institute": "death_indemnity",
+      "variant": "survivors",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 50"
+      },
+      "discriminant": "survivors: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:death_indemnity",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Art. 50; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC survivors test."
+    },
+    {
+      "id": "fourteenth_month_annual",
+      "institute": "fourteenth_month",
+      "variant": "annual",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 21"
+      },
+      "discriminant": "annual: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 21 (annual) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.additional_months; reconcile any source/bundle mismatch before marking implemented."
+    },
+    {
+      "id": "healthcare_fund_salute_sempre",
+      "institute": "healthcare_fund",
+      "variant": "salute_sempre",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 44"
+      },
+      "discriminant": "salute_sempre: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:healthcare_fund",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Art. 44; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC salute_sempre test."
+    },
+    {
+      "id": "intermittent_work_availability",
+      "institute": "intermittent_work",
+      "variant": "availability",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 12 c. 3"
+      },
+      "discriminant": "availability: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:intermittent_work",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Art. 12 c. 3; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC availability test."
+    },
+    {
+      "id": "late_payment_interest",
+      "institute": "late_payment",
+      "variant": "interest",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 63"
+      },
+      "discriminant": "interest: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:late_payment",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Art. 63; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC interest test."
+    },
+    {
+      "id": "marriage_leave_paid_fifteen_days",
+      "institute": "marriage_leave",
+      "variant": "paid_fifteen_days",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 23"
+      },
+      "discriminant": "paid_fifteen_days: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:marriage_leave",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Art. 23; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC paid_fifteen_days test."
+    },
+    {
+      "id": "maternity_compulsory_top_up",
+      "institute": "maternity",
+      "variant": "compulsory_top_up",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 65"
+      },
+      "discriminant": "compulsory_top_up: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.insured_absence.maternity",
+      "calculation": "src/ccnl_engine: maternity",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 65 (compulsory_top_up) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.insured_absence.maternity; reconcile any source/bundle mismatch before marking implemented."
+    },
+    {
+      "id": "meal_voucher_smart_work",
+      "institute": "meal_voucher",
+      "variant": "smart_work",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 13 lett. b"
+      },
+      "discriminant": "smart_work: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:meal_voucher",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Art. 13 lett. b; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC smart_work test."
+    },
+    {
+      "id": "night_work_beyond_eight_hours",
+      "institute": "night_work",
+      "variant": "beyond_eight_hours",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 60 lett. d"
+      },
+      "discriminant": "beyond_eight_hours: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_anec_beyond_eight.py::test_night_hours_beyond_the_eighth[beyond_8-U_NIGHT_BEYOND_8-6.50]"
+      ],
+      "remediation": "Recheck linked scenario on agreement renewal."
+    },
+    {
+      "id": "night_work_first_eight_hours",
+      "institute": "night_work",
+      "variant": "first_eight_hours",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 60 lett. c"
+      },
+      "discriminant": "first_eight_hours: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 60 lett. c (first_eight_hours) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements; reconcile any source/bundle mismatch before marking implemented."
+    },
+    {
+      "id": "overtime_discontinuous_hours",
+      "institute": "overtime",
+      "variant": "discontinuous_hours",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 55"
+      },
+      "discriminant": "discontinuous_hours: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:overtime",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Art. 55; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC discontinuous_hours test."
+    },
+    {
+      "id": "overtime_ordinary",
+      "institute": "overtime",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 60 lett. a"
+      },
+      "discriminant": "ordinary: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements.overtime_bands[OT_DIURNO] (engine: src/ccnl_engine/leave/flexibility/services.py)",
+      "calculation": "not computed",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Correct the bundle's 35% OT_DIURNO to Art. 60(a)'s 30%, verify the overtime engine path, and add an exact collected ANEC ordinary-overtime test. The frozen calculation field describes the earlier survey, not the current bundle."
+    },
+    {
+      "id": "part_time_elastic_hours",
+      "institute": "part_time",
+      "variant": "elastic_hours",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 15"
+      },
+      "discriminant": "elastic_hours: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:part_time",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Art. 15; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC elastic_hours test."
+    },
+    {
+      "id": "pension_fund_byblos_member",
+      "institute": "pension_fund",
+      "variant": "byblos_member",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 43"
+      },
+      "discriminant": "byblos_member: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/pension_fund/services/test_byblos_cinema.py::test_monthly_payment_on_the_minimum_and_the_scatti"
+      ],
+      "remediation": "Recheck linked scenario on agreement renewal."
+    },
+    {
+      "id": "relocation_transfer_family",
+      "institute": "relocation",
+      "variant": "transfer_family",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 67"
+      },
+      "discriminant": "transfer_family: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:relocation",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Art. 67; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC transfer_family test."
+    },
+    {
+      "id": "rol_forty_four_hours",
+      "institute": "rol",
+      "variant": "forty_four_hours",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 55 dichiarazione a verbale"
+      },
+      "discriminant": "forty_four_hours: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:rol",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Art. 55 dichiarazione a verbale; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC forty_four_hours test."
+    },
+    {
+      "id": "seasonal_closure_first_twenty_five",
+      "institute": "seasonal_closure",
+      "variant": "first_twenty_five",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 59"
+      },
+      "discriminant": "first_twenty_five: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:seasonal_closure",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Art. 59; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC first_twenty_five test."
+    },
+    {
+      "id": "seasonal_closure_next_twenty_five",
+      "institute": "seasonal_closure",
+      "variant": "next_twenty_five",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 59"
+      },
+      "discriminant": "next_twenty_five: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:seasonal_closure",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Art. 59; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC next_twenty_five test."
+    },
+    {
+      "id": "seniority_apprentice_start",
+      "institute": "seniority",
+      "variant": "apprentice_start",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 16"
+      },
+      "discriminant": "apprentice_start: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 16 (apprentice_start) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.seniority_increments; reconcile any source/bundle mismatch before marking implemented."
+    },
+    {
+      "id": "seniority_monosala",
+      "institute": "seniority",
+      "variant": "monosala",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 22 e Tabella A"
+      },
+      "discriminant": "monosala: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 22 e Tabella A (monosala) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.seniority_increments; reconcile any source/bundle mismatch before marking implemented."
+    },
+    {
+      "id": "seniority_multiplex",
+      "institute": "seniority",
+      "variant": "multiplex",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 22 e Tabella A"
+      },
+      "discriminant": "multiplex: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 22 e Tabella A (multiplex) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.seniority_increments; reconcile any source/bundle mismatch before marking implemented."
+    },
+    {
+      "id": "sickness_days_181_to_360",
+      "institute": "sickness",
+      "variant": "days_181_to_360",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 64"
+      },
+      "discriminant": "days_181_to_360: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/sickness/test_anec_half_integration.py::test_half_of_the_gap_to_the_full_pay"
+      ],
+      "remediation": "Recheck linked scenario on agreement renewal."
+    },
+    {
+      "id": "sickness_days_1_to_180",
+      "institute": "sickness",
+      "variant": "days_1_to_180",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 64"
+      },
+      "discriminant": "days_1_to_180: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 64 (days_1_to_180) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.sickness_rules; reconcile any source/bundle mismatch before marking implemented."
+    },
+    {
+      "id": "sickness_hospital_exclusions",
+      "institute": "sickness",
+      "variant": "hospital_exclusions",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 64"
+      },
+      "discriminant": "hospital_exclusions: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_anec_hospital_counts.py::test_stated_hospital_days_do_not_exhaust_full_pay"
+      ],
+      "remediation": "Recheck linked scenario on agreement renewal."
+    },
+    {
+      "id": "study_leave_examinations",
+      "institute": "study_leave",
+      "variant": "examinations",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 42"
+      },
+      "discriminant": "examinations: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:study_leave",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Art. 42; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC examinations test."
+    },
+    {
+      "id": "sunday_holiday_easter_sunday",
+      "institute": "sunday_holiday",
+      "variant": "easter_sunday",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 61"
+      },
+      "discriminant": "easter_sunday: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_services.py::test_anec_pays_easter_sunday"
+      ],
+      "remediation": "Recheck linked scenario on agreement renewal."
+    },
+    {
+      "id": "sunday_holiday_holiday_beyond_eight",
+      "institute": "sunday_holiday",
+      "variant": "holiday_beyond_eight",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 60 lett. h"
+      },
+      "discriminant": "holiday_beyond_eight: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_anec_beyond_eight.py::test_festive_hours_beyond_the_eighth[holiday-U_HOLIDAY_BEYOND_8]"
+      ],
+      "remediation": "Recheck linked scenario on agreement renewal."
+    },
+    {
+      "id": "sunday_holiday_holiday_first_eight",
+      "institute": "sunday_holiday",
+      "variant": "holiday_first_eight",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 60 lett. g"
+      },
+      "discriminant": "holiday_first_eight: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 60 lett. g (holiday_first_eight) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements; reconcile any source/bundle mismatch before marking implemented."
+    },
+    {
+      "id": "sunday_holiday_insured_absence",
+      "institute": "sunday_holiday",
+      "variant": "insured_absence",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 61"
+      },
+      "discriminant": "insured_absence: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.sickness_rules.holiday",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/sickness/holiday/test_patron_day.py::test_each_clause_covers_the_stated_patron_for_both_absences[esercizi-cinematografici-anec]"
+      ],
+      "remediation": "Recheck linked scenario on agreement renewal."
+    },
+    {
+      "id": "sunday_holiday_rest_day_beyond_eight",
+      "institute": "sunday_holiday",
+      "variant": "rest_day_beyond_eight",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 60 lett. f"
+      },
+      "discriminant": "rest_day_beyond_eight: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_anec_beyond_eight.py::test_festive_hours_beyond_the_eighth[rest_day-U_REST_DAY_BEYOND_8]"
+      ],
+      "remediation": "Recheck linked scenario on agreement renewal."
+    },
+    {
+      "id": "sunday_holiday_rest_day_eight_hours",
+      "institute": "sunday_holiday",
+      "variant": "rest_day_eight_hours",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 60 lett. e"
+      },
+      "discriminant": "rest_day_eight_hours: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 60 lett. e (rest_day_eight_hours) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements; reconcile any source/bundle mismatch before marking implemented."
+    },
+    {
+      "id": "sunday_holiday_sunday_ordinary",
+      "institute": "sunday_holiday",
+      "variant": "sunday_ordinary",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 18"
+      },
+      "discriminant": "sunday_ordinary: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 18 (sunday_ordinary) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements; reconcile any source/bundle mismatch before marking implemented."
+    },
+    {
+      "id": "supplemental_work_over_fifty_percent",
+      "institute": "supplemental_work",
+      "variant": "over_fifty_percent",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 15"
+      },
+      "discriminant": "over_fifty_percent: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: supplemental_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 15 (over_fifty_percent) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements; reconcile any source/bundle mismatch before marking implemented."
+    },
+    {
+      "id": "supplemental_work_within_fifty_percent",
+      "institute": "supplemental_work",
+      "variant": "within_fifty_percent",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 15"
+      },
+      "discriminant": "within_fifty_percent: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: supplemental_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 15 (within_fifty_percent) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements; reconcile any source/bundle mismatch before marking implemented."
+    },
+    {
+      "id": "suspension_pay_show_not_started",
+      "institute": "suspension_pay",
+      "variant": "show_not_started",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 56"
+      },
+      "discriminant": "show_not_started: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:suspension_pay",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Art. 56; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC show_not_started test."
+    },
+    {
+      "id": "suspension_pay_show_started",
+      "institute": "suspension_pay",
+      "variant": "show_started",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 56"
+      },
+      "discriminant": "show_started: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:suspension_pay",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Art. 56; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC show_started test."
+    },
+    {
+      "id": "termination_notice_impiegati_levels_tenure",
+      "institute": "termination_notice",
+      "variant": "impiegati_levels_tenure",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 48"
+      },
+      "discriminant": "impiegati_levels_tenure: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 48 (impiegati_levels_tenure) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.notice; reconcile any source/bundle mismatch before marking implemented."
+    },
+    {
+      "id": "termination_notice_operai",
+      "institute": "termination_notice",
+      "variant": "operai",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 48"
+      },
+      "discriminant": "operai: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_cinema_operai_levels_and_their_notice"
+      ],
+      "remediation": "Recheck linked scenario on agreement renewal; add coverage for level 1 alongside tested level A."
+    },
+    {
+      "id": "termination_tfr_ordinary",
+      "institute": "termination_tfr",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 49"
+      },
+      "discriminant": "ordinary: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.additional_months;levels[].base_salary (engine: src/ccnl_engine/severance/settlement)",
+      "calculation": "src/ccnl_engine/severance/settlement: termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 49 (ordinary) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.additional_months;levels[].base_salary; reconcile any source/bundle mismatch before marking implemented."
+    },
+    {
+      "id": "thirteenth_month_annual",
+      "institute": "thirteenth_month",
+      "variant": "annual",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 20"
+      },
+      "discriminant": "annual: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 20 (annual) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#parameters.additional_months; reconcile any source/bundle mismatch before marking implemented."
+    },
+    {
+      "id": "travel_allowance_temporary_mission",
+      "institute": "travel_allowance",
+      "variant": "temporary_mission",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 26"
+      },
+      "discriminant": "temporary_mission: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:travel_allowance",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Art. 26; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC temporary_mission test."
+    },
+    {
+      "id": "union_dues_one_percent",
+      "institute": "union_dues",
+      "variant": "one_percent",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 34"
+      },
+      "discriminant": "one_percent: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:union_dues",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Art. 34; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC one_percent test."
+    },
+    {
+      "id": "union_leave_assembly",
+      "institute": "union_leave",
+      "variant": "assembly",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 34"
+      },
+      "discriminant": "assembly: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:union_leave",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Art. 34; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC assembly test."
+    },
+    {
+      "id": "union_leave_officers",
+      "institute": "union_leave",
+      "variant": "officers",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 34"
+      },
+      "discriminant": "officers: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:union_leave",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Art. 34; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC officers test."
+    },
+    {
+      "id": "unpaid_absence_unjustified",
+      "institute": "unpaid_absence",
+      "variant": "unjustified",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 29 c. 3"
+      },
+      "discriminant": "unjustified: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: unpaid_absence",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 29 c. 3 (unjustified) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.absence_rules; reconcile any source/bundle mismatch before marking implemented."
+    },
+    {
+      "id": "unpaid_training_leave_long_term",
+      "institute": "unpaid_training_leave",
+      "variant": "long_term",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 41"
+      },
+      "discriminant": "long_term: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:unpaid_training_leave",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Art. 41; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC long_term test."
+    },
+    {
+      "id": "welfare_absence_accrual",
+      "institute": "welfare",
+      "variant": "absence_accrual",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Allegato art. 4"
+      },
+      "discriminant": "absence_accrual: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:welfare",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Allegato art. 4; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC absence_accrual test."
+    },
+    {
+      "id": "welfare_carry_over",
+      "institute": "welfare",
+      "variant": "carry_over",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Allegato art. 8"
+      },
+      "discriminant": "carry_over: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:welfare",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Allegato art. 8; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC carry_over test."
+    },
+    {
+      "id": "welfare_intermittent_hourly",
+      "institute": "welfare",
+      "variant": "intermittent_hourly",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Tabella B"
+      },
+      "discriminant": "intermittent_hourly: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:welfare",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Tabella B; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC intermittent_hourly test."
+    },
+    {
+      "id": "welfare_levels_part_time",
+      "institute": "welfare",
+      "variant": "levels_part_time",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Tabella B"
+      },
+      "discriminant": "levels_part_time: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:welfare",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Tabella B; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC levels_part_time test."
+    },
+    {
+      "id": "welfare_termination_voucher",
+      "institute": "welfare",
+      "variant": "termination_voucher",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Allegato art. 7"
+      },
+      "discriminant": "termination_voucher: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "ccnl/esercizi-cinematografici-anec:welfare",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No bundle value and clause-specific engine rule found for Allegato art. 7; add the clause's inputs, values and computation to the bundle/engine, then collect an exact ANEC termination_voucher test."
+    },
+    {
+      "id": "workplace_injury_days_1_to_270",
+      "institute": "workplace_injury",
+      "variant": "days_1_to_270",
+      "source": {
+        "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+        "section": "Art. 66"
+      },
+      "discriminant": "days_1_to_270: worker contract, category, level, service, date and/or event as applicable",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test selecting esercizi-cinematografici-anec for Art. 66 (days_1_to_270) and asserting the quoted value and result from src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.insured_absence.injury; reconcile any source/bundle mismatch before marking implemented."
+    }
+  ]
 }
