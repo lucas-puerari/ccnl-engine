@@ -340,6 +340,28 @@
           "The holiday on a Sunday paid the whole monthly pay over 26 for every holiday; the nota a verbale of art. 19 includes it in the minimum for Chimica-Concia since 1 May 1994, so only the statutory holidays of L. 260/1949 stay paid, at 1/25 of art. 25 A points 1-3.",
           "The rest-day and coincident-holiday pay of art. 19 stays for every listed holiday: only the holidays on a Sunday are in the minimum (sunday_paid)."
         ]
+      },
+      {
+        "id": "2026-12-19-ai-chimica-pmi-enfea",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Punto 11 of the renewal of 8 March 2019 (PDF pp. 8-9): ENFEA and ENFEA Salute contributions and the element of a firm outside them; the renewals of 2023 and 2026 checked for changes.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/190308_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo%202019-2022.pdf",
+            "sha256": "2d064b0ab92fcd6355d89431edbff4299ddc48bfc383f46bb42dbd9f3d84dc13"
+          }
+        ],
+        "findings": [
+          "The bundle had no contractual funds: ENFEA (72 EUR a year, 60 with an RLS) and ENFEA Salute (120 EUR a year) added, with the 25 EUR x 13 element owed by a firm outside either.",
+          "ENFEA Salute: the written renunciation and the end of cover are left to the fund's regulation, not modelled."
+        ]
       }
     ]
   },
@@ -626,7 +648,186 @@
           "review_id": "2026-11-16-ai-accrual-rule"
         }
       }
-    }
+    },
+    "health_funds": [
+      {
+        "code": "enfea",
+        "description": "ENFEA, Ente bilaterale Confapi (Fondo Sicurezza, Fondo Sviluppo Bilateralità, Fondo Sostegno al Reddito, Osservatorio), punto 11 of the 2019 renewal (firm without an RLS)",
+        "group": "enfea",
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-03-08",
+                "valid_until": null,
+                "value": "6.00"
+              }
+            ]
+          }
+        },
+        "reduced_employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-03-08",
+                "valid_until": null,
+                "value": "5.75"
+              }
+            ]
+          }
+        },
+        "reduced_up_to_weekly_hours": "20",
+        "alternative": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-03-08",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          }
+        },
+        "alternative_extra_months": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "unionchimica-accordo-rinnovo-2019",
+              "title": "Accordo di rinnovo del CCNL Unionchimica Confapi, 8 marzo 2019 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/190308_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo%202019-2022.pdf",
+              "sha256": "2d064b0ab92fcd6355d89431edbff4299ddc48bfc383f46bb42dbd9f3d84dc13"
+            },
+            "page": "8-9",
+            "section": "11. Diritto alle prestazioni della bilateralità (ENFEA/ENFEA Salute), punti 3 and 5",
+            "quote": "a) 'Fondo Sicurezza PMI CONFAPI' 18,00 euro annui (1,50 euro mensili per 12 mensilità) per ciascun lavoratore dovuto dalle aziende prive del Rappresentante dei Lavoratori per la Sicurezza Territoriale; 6,00 euro annui (0,50 euro mensili per 12 mensilità) per ciascun lavoratore dovuto dalle aziende con il RLS; b) 'Fondo Sviluppo Bilateralità PMI CONFAPI' 6,00 euro annui (0,50 euro mensili per 12 mensilità) per ciascun lavoratore a tempo pieno per lo sviluppo dell'apprendistato; c) 3,00 euro annui (0,25 euro mensili per 12 mensilità) per ciascun lavoratore part-time fino a 20 ore; 'Fondo Sostegno al Reddito' 28,00 euro annui (2,33 euro mensili per 12 mensilità) per ciascun lavoratore; d) 'Osservatorio della contrattazione e del lavoro' 8,00 euro annui (0,66 euro mensili per 12 mensilità) [...] 12,00 euro annui (1,00 euro mensile per 12 mensilità) per ciascun lavoratore per ulteriori attività correlate (assistenza contrattuale) [...] le imprese non aderenti al sistema della bilateralità (ENFEA/ENFEA SALUTE) dovranno corrispondere a ciascun lavoratore in busta paga un elemento retributivo aggiuntivo pari ad euro 25,00 lordi, mensili per tredici mensilità. Tale elemento aggiuntivo è comunque dovuto anche in caso di mancata adesione anche ad uno solo degli Enti bilaterali (ENFEA /ENFEA SALUTE). [...] incide su tutti gli istituti retributivi di legge e contrattuali, compresi quelli indiretti o differiti, escluso il TFR [...] In caso di lavoratori assunti con contratto part-time, tale importo è corrisposto proporzionalmente all'orario di lavoro"
+          },
+          "transformation": "The annual amounts add to 72 EUR, 6.00 a month (the monthly figures of the text are rounded); a part-timer up to 20 hours pays 3 instead of 6 to the Fondo Sviluppo, 5.75. The employer names 'enfea' or 'enfea_rls'. A firm outside ENFEA or ENFEA Salute owes 25 EUR a month on 13 months, proportional to the hours, out of the TFR base, once for both bodies.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T16:00:00Z",
+            "effective_from": "2019-03-08",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T16:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-chimica-pmi-enfea"
+          }
+        }
+      },
+      {
+        "code": "enfea_rls",
+        "description": "ENFEA, Ente bilaterale Confapi (Fondo Sicurezza, Fondo Sviluppo Bilateralità, Fondo Sostegno al Reddito, Osservatorio), punto 11 of the 2019 renewal (firm with an RLS)",
+        "group": "enfea",
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-03-08",
+                "valid_until": null,
+                "value": "5.00"
+              }
+            ]
+          }
+        },
+        "reduced_employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-03-08",
+                "valid_until": null,
+                "value": "4.75"
+              }
+            ]
+          }
+        },
+        "reduced_up_to_weekly_hours": "20",
+        "alternative": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-03-08",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          }
+        },
+        "alternative_extra_months": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "unionchimica-accordo-rinnovo-2019",
+              "title": "Accordo di rinnovo del CCNL Unionchimica Confapi, 8 marzo 2019 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/190308_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo%202019-2022.pdf",
+              "sha256": "2d064b0ab92fcd6355d89431edbff4299ddc48bfc383f46bb42dbd9f3d84dc13"
+            },
+            "page": "8-9",
+            "section": "11. Diritto alle prestazioni della bilateralità (ENFEA/ENFEA Salute), punti 3 and 5",
+            "quote": "a) 'Fondo Sicurezza PMI CONFAPI' 18,00 euro annui (1,50 euro mensili per 12 mensilità) per ciascun lavoratore dovuto dalle aziende prive del Rappresentante dei Lavoratori per la Sicurezza Territoriale; 6,00 euro annui (0,50 euro mensili per 12 mensilità) per ciascun lavoratore dovuto dalle aziende con il RLS; b) 'Fondo Sviluppo Bilateralità PMI CONFAPI' 6,00 euro annui (0,50 euro mensili per 12 mensilità) per ciascun lavoratore a tempo pieno per lo sviluppo dell'apprendistato; c) 3,00 euro annui (0,25 euro mensili per 12 mensilità) per ciascun lavoratore part-time fino a 20 ore; 'Fondo Sostegno al Reddito' 28,00 euro annui (2,33 euro mensili per 12 mensilità) per ciascun lavoratore; d) 'Osservatorio della contrattazione e del lavoro' 8,00 euro annui (0,66 euro mensili per 12 mensilità) [...] 12,00 euro annui (1,00 euro mensile per 12 mensilità) per ciascun lavoratore per ulteriori attività correlate (assistenza contrattuale) [...] le imprese non aderenti al sistema della bilateralità (ENFEA/ENFEA SALUTE) dovranno corrispondere a ciascun lavoratore in busta paga un elemento retributivo aggiuntivo pari ad euro 25,00 lordi, mensili per tredici mensilità. Tale elemento aggiuntivo è comunque dovuto anche in caso di mancata adesione anche ad uno solo degli Enti bilaterali (ENFEA /ENFEA SALUTE). [...] incide su tutti gli istituti retributivi di legge e contrattuali, compresi quelli indiretti o differiti, escluso il TFR [...] In caso di lavoratori assunti con contratto part-time, tale importo è corrisposto proporzionalmente all'orario di lavoro"
+          },
+          "transformation": "The annual amounts add to 60 EUR, 5.00 a month (the monthly figures of the text are rounded); a part-timer up to 20 hours pays 3 instead of 6 to the Fondo Sviluppo, 4.75. The employer names 'enfea' or 'enfea_rls'. A firm outside ENFEA or ENFEA Salute owes 25 EUR a month on 13 months, proportional to the hours, out of the TFR base, once for both bodies.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T16:00:00Z",
+            "effective_from": "2019-03-08",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T16:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-chimica-pmi-enfea"
+          }
+        }
+      },
+      {
+        "code": "enfea_salute",
+        "description": "ENFEA Salute, fondo sanitario Confapi, accordo di recepimento 25 ottobre 2018",
+        "minimum_fixed_term_months": 6,
+        "excludes_probation": true,
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-01-01",
+                "valid_until": null,
+                "value": "10.00"
+              }
+            ]
+          }
+        },
+        "solidarity_rate": "0.1",
+        "alternative_in": "enfea",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "unionchimica-accordo-rinnovo-2019",
+              "title": "Accordo di rinnovo del CCNL Unionchimica Confapi, 8 marzo 2019 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/190308_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo%202019-2022.pdf",
+              "sha256": "2d064b0ab92fcd6355d89431edbff4299ddc48bfc383f46bb42dbd9f3d84dc13"
+            },
+            "page": "9",
+            "section": "Sanità integrativa (ENFEA Salute), punti 1-3",
+            "quote": "1. La contribuzione annua dovuta ad Enfea Salute è fissata in euro 120 ( euro 10 mese) per ciascun lavoratore a carico dell'azienda. 2. Tale contribuzione è dovuta a decorrere dal 1 gennaio 2019 [...] 3. Sono iscritti ad Enfea i lavoratori dipendenti, superato il periodo di prova, rientranti nelle seguenti tipologie contrattuali: contratti a tempo indeterminato comprensivi anche dei lavoratori in part time o a domicilio; contratti a tempo determinato di durata non inferiore a 6 mesi a decorrere dalla data di assunzione; apprendistato."
+          },
+          "transformation": "10 EUR a month of the employer, a health fund (10% INPS solidarity, L. 166/1991 art. 9-bis). Permanent workers, part-timers in full, apprentices and fixed terms of at least six months, out of probation. Its element is the 25 EUR of ENFEA. The renewals of 6 December 2023 and 23 February 2026 leave the amount untouched (they change only Fondapi).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T16:00:00Z",
+            "effective_from": "2019-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T16:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-chimica-pmi-enfea"
+          }
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -2322,7 +2523,7 @@
     "effective_until": "2028-12-31",
     "source": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "4309bc6225703a56ce75a594db2cf6c60b6143212dceddbdd8b833df3e59adb8",
+    "source_hash": "8de63e9524144e75a336300439c5411d774c08c12fd9b0f44267880723c8a057",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

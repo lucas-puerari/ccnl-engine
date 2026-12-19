@@ -181,11 +181,16 @@
         "section": "Diritto alle prestazioni della bilateralità"
       },
       "discriminant": "nonmember_25_per_month_thirteen",
-      "rule": "ccnl/chimica-affini-pmi-unionchimica:bilateral_welfare",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#parameters.health_funds",
       "calculation": "bilateral_welfare",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle value and engine calculation found for Diritto alle prestazioni della bilateralità (nonmember_25_per_month_thirteen; cited: un elemento retributivo aggiuntivo pari ad euro 25,00 lordi, mensili per tredici mensilità.). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/health/test_services_unionchimica.py::test_a_firm_outside_either_body_owes_one_element[neither]",
+        "tests/mutation/ccnl_engine/fund/health/test_services_unionchimica.py::test_a_firm_outside_either_body_owes_one_element[salute-only]",
+        "tests/mutation/ccnl_engine/fund/health/test_services_unionchimica.py::test_a_firm_outside_either_body_owes_one_element[enfea-only]",
+        "tests/mutation/ccnl_engine/fund/health/test_services_unionchimica.py::test_the_element_on_the_thirteenth_and_by_the_hours"
+      ],
+      "remediation": "Recheck punto 11 and ENFEA Salute at the next renewal; the written renunciation of ENFEA Salute is not modelled."
     },
     {
       "id": "board_lodging_company_meal",
