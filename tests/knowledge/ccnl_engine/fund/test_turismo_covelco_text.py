@@ -8,7 +8,9 @@ Federalberghi copy of the 2010 text (sha256 efa7c43d517c), PDF pp. 191-192:
   e lo 0,10 per cento a carico del datore di lavoro"; c. 2: the firm pays as
   much as its workers do;
 - art. 249 c. 2: withheld from every worker "ad eccezione di quelli che
-  manifestino la loro contraria volontà" in writing.
+  manifestino la loro contraria volontà" in writing;
+- art. 248: the provincial associations have the "facoltà" to add rates of
+  their own: the caller states what such an agreement sets.
 
 Artt. 284-287 (pp. 206-207) say the same of the campeggi.
 
@@ -31,8 +33,10 @@ from ccnl_engine import (
     Headcount,
     PayrollEngine,
     PayrollRun,
+    PeriodFacts,
     PeriodInput,
 )
+from ccnl_engine.events import BilateralFundEvent
 from ccnl_engine.fund.health.default import ON_STATEMENT
 from ccnl_engine.inputs import (
     EmploymentPeriod,
@@ -54,6 +58,7 @@ def _run(
     funds: frozenset[str] | None,
     run: PayrollRun = _JUNE,
     ccnl_id: str = "turismo-federalberghi",
+    events: tuple[BilateralFundEvent, ...] = (),
 ) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -69,6 +74,7 @@ def _run(
                 tfr_treasury_fund=False,
             ),
             employer=EmployerProfile(headcount=Headcount(20), contractual_funds=funds),
+            facts=PeriodFacts(events=events),
         )
     )
 
@@ -125,3 +131,15 @@ def test_unnamed_it_is_a_notice() -> None:
         "of the worker): nothing is posted; name it in "
         "EmployerProfile.contractual_funds if the employer pays it"
     )
+
+
+@pytest.mark.census("turismo-federalberghi")
+def test_a_local_levy_is_what_the_caller_states() -> None:
+    """Art. 248: 0.85 each, 0.05% of 1695.69, beside the national 1.70."""
+    funds = _USUAL | {"covelco"}
+    local = BilateralFundEvent(date(2026, 6, 30), Decimal("0.85"), Decimal("0.85"))
+    national, both = _run(funds), _run(funds, events=(local,))
+
+    assert _shares(both) == _shares(national)
+    assert national.period_net - both.period_net == Decimal("0.85")
+    assert both.period_gross == national.period_gross

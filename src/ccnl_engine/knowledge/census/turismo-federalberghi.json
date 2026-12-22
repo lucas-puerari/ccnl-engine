@@ -391,9 +391,9 @@
       "discriminant": "qualifying crisis territory and signed territorial/national agreement",
       "rule": "ccnl/turismo-federalberghi:contract_increase_modulation",
       "calculation": "contract_increase_modulation",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 15 owes no amount: it lets a territorial agreement, signed by the national organisations too, stagger the increases of the CCNL in an area in crisis they have ascertained. Missing: such an agreement in force (none in the sources at hand). With one, model its own dates of the increases of art. 152 for the firms it covers."
+      "remediation": "Art. 15 (Federalberghi copy, PDF p. 61) owes no amount: in a territory in crisis 'sarà possibile, previa intesa territoriale [...] prevedere modulazioni differenti degli aumenti contrattuali', an agreement the national organisations sign too. The national text pays the increases of art. 152 at their dates, and no such agreement is in the bundle. A firm under one is outside the rows of this census: no input lowers or delays a minimo of the table"
     },
     {
       "id": "daily_hourly_divisors_forty_hour_week",
@@ -944,9 +944,9 @@
       "discriminant": "provincial agreement providing supplementary hotel commission levy and no worker opt-out",
       "rule": "ccnl/turismo-federalberghi:joint_commission_contribution",
       "calculation": "joint_commission_contribution",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 248 owes no rate: 'è data facoltà' to the provincial associations to add, by local agreements, rates of their own to the 0.10% of art. 247. Missing: a provincial agreement with its rates (none in the sources at hand). With one, add a fund on_statement of that province beside covelco."
+      "remediation": "Art. 248 c. 1 (Federalberghi copy, PDF p. 192) sets no rate: 'è data facoltà alle Associazioni Provinciali' to add 'aliquote aggiuntive al contributo nazionale di cui all'articolo 247' by local agreements, and none is in the bundle. Where one is in force the caller states its two amounts of the month as a BilateralFundEvent, beside the national levy (row joint_commission_contribution_historical_hotel)"
     },
     {
       "id": "leave_accrual_hotel_partial_month",
@@ -1134,9 +1134,9 @@
       "discriminant": "territorial agreement enabling monthly settlement of deferred pay and other items, excluding TFR",
       "rule": "ccnl/turismo-federalberghi:monthly_all_inclusive_pay",
       "calculation": "monthly_all_inclusive_pay",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 16 owes no amount: territorial bargaining 'può regolamentare, in via sperimentale' a monthly payment of the deferred pay, the TFR left out. Missing: a territorial agreement that does so (none in the sources at hand); it says which items it spreads."
+      "remediation": "Art. 16 c. 1 (Federalberghi copy, PDF p. 61) sets no pay: 'la contrattazione integrativa territoriale [...] può regolamentare, in via sperimentale, sistemi di retribuzione che prevedano la corresponsione con cadenza mensile degli elementi salariali differiti e/o il conglobamento di ulteriori elementi', the TFR left out. The national text pays the 13th and the 14th at their dates; only a territorial agreement may pay their ratei monthly, and none is in the bundle. A firm under such an agreement is outside the rows of this census: the engine has no monthly payment of the ratei, and an element stated by the caller would be paid on top of the extra months"
     },
     {
       "id": "night_work_hotel_ordinary",
@@ -1582,9 +1582,12 @@
       "discriminant": "integrative_performance",
       "rule": "ccnl/turismo-federalberghi:result_bonus",
       "calculation": "result_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 11 (2024 pp. 8-9, read on the page images) owes no amount: the prize comes from company or territorial bargaining, its amounts are 'variabili e non predeterminabili' (c. 4), and seasonal firms are left out unless local agreements say otherwise (c. 8). Missing: the second-level agreement of the employer."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_turismo_result_bonus_text.py::test_the_premio_counts_for_no_other_institute",
+        "tests/knowledge/ccnl_engine/variable_pay/test_turismo_result_bonus_text.py::test_the_premio_takes_the_substitute_tax"
+      ],
+      "remediation": "Recheck the linked tests against art. 11 (renewal of 2024, PDF pp. 8-9) at the next renewal: c. 1 leaves the amount to the second-level agreement, stated by the caller as a BonusEvent of kind productivity_bonus; c. 4 keeps it out of every institute; c. 8 gives a seasonal business the supplement of art. 209 in its place, unless local or company agreements say otherwise. The amounts of art. 13 are the rows of the equalisation element"
     },
     {
       "id": "seasonal_hotel_travel_ticket",
@@ -1653,7 +1656,7 @@
       "calculation": "seasonal_supplement",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 209 cc. 1-3 (p. 179) leaves the rates of the seasonal supplement, by season length, for shorter engagements and for annually open seaside or climatic businesses, to the territorial integrative agreements: no national rate exists. Collect the applicable provincial agreement and model its rates as a territorial element of the seasonal fixed-term pay."
+      "remediation": "Art. 209 cc. 1-3 (Federalberghi copy, PDF p. 180) owes the supplement and leaves its rates, by length of the season, for shorter engagements and for the businesses open all year in seaside or climatic places, to the territorial agreements: no national rate exists. Today the caller can state only the monthly amount, an EmployerProfile.second_level_elements, and a seasonal worker without it gets no issue. Missing: an input for the territorial rate, applied to the pay as parameters.seasonal_supplement does for Pubblici esercizi art. 95, the option seasonal_business on this CCNL, and an issue when a seasonal worker has no rate stated; or the provincial agreements in force with their rates"
     },
     {
       "id": "seniority_increments_ordinary_levels",
