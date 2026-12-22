@@ -13,15 +13,19 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:absence",
       "calculation": "absence",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_commercio_absence_deduction_text.py::test_a_late_arrival_deducts_the_hourly_quota",
         "tests/knowledge/ccnl_engine/absence/test_commercio_absence_deduction_text.py::test_an_unjustified_absence_deducts_daily_quotas[1-68.61]",
         "tests/knowledge/ccnl_engine/absence/test_commercio_absence_deduction_text.py::test_an_unjustified_absence_deducts_daily_quotas[10-686.06]",
         "tests/mutation/ccnl_engine/personal_withholding/fine/test_fine.py::test_the_fine_comes_off_the_net_only",
-        "tests/mutation/ccnl_engine/personal_withholding/fine/test_fine.py::test_four_hours_of_pay_cap_the_fine[a_cent_above]"
+        "tests/mutation/ccnl_engine/personal_withholding/fine/test_fine.py::test_four_hours_of_pay_cap_the_fine[a_cent_above]",
+        "tests/mutation/ccnl_engine/absence/insured/recall/test_recall.py::test_an_impiegato_recall_is_an_unpaid_absence_that_keeps_the_tfr",
+        "tests/mutation/ccnl_engine/absence/insured/recall/test_recall.py::test_a_whole_month_of_recall_still_accrues_the_tfr",
+        "tests/mutation/ccnl_engine/absence/insured/recall/test_recall.py::test_an_operaio_is_advanced_the_whole_pay_with_the_extra_months",
+        "tests/mutation/ccnl_engine/absence/insured/recall/test_recall.py::test_after_two_months_the_indemnity_tops_up_the_military_pay"
       ],
-      "remediation": "Arts. 239, 240 and 242 point 4 are tested (daily quota 1/26, hourly quota 1/168). Art. 181 and 206 post nothing (compulsory service suspended since 2005; an employer suspension keeps the full pay), art. 232 is an AbsenceEvent with no_pay_due and suspends_accrual. The fine of art. 242 point 3 is a DisciplinaryFineEvent withheld from the net pay, taxable income and INPS base unchanged (maintainer decision of 22 December 2026), up to four hours of pay (art. 7 c. 4 L. 300/1970, the cap art. 242 repeats on the pay of art. 210). Open: the military recall of art. 182 (pay imputed to the TFR base)"
+      "remediation": "Arts. 239, 240 and 242 point 4 are tested (daily quota 1/26, hourly quota 1/168). Art. 181 and 206 post nothing (compulsory service suspended since 2005; an employer suspension keeps the full pay), art. 232 is an AbsenceEvent with no_pay_due and suspends_accrual. The fine of art. 242 point 3 is a DisciplinaryFineEvent withheld from the net pay, taxable income and INPS base unchanged (maintainer decision of 22 December 2026), up to four hours of pay (art. 7 c. 4 L. 300/1970, the cap art. 242 repeats on the pay of art. 210). The military recall of art. 182 is a MilitaryRecallEvent (maintainer decision of 22 December 2026): the days are deducted and kept in the TFR base, the ferie and the extra months stop, INPS pays the impiegati and the quadri directly and the employer advances the L. 653/1940 indemnity to the operai (two months at the pay with 1/12 of the extra months, then the part above the military treatment), out of the INPS base (art. 12 c. 4 lett. d L. 153/1969)."
     },
     {
       "id": "absence_operatori_vendita",
@@ -51,12 +55,17 @@
         "document_id": "confcommercio-tds-2026",
         "section": "Art. 259 (PDF p. 250)"
       },
-      "discriminant": "",
+      "discriminant": "EmployerProfile.contractual_funds",
       "rule": "ccnl/commercio-confcommercio:assistance_contribution",
       "calculation": "assistance_contribution",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 259: employers and workers pay contributi di assistenza contrattuale collected through an INPS-type institute (L. 311/1973); the annual measures are left to separate agreements and regulations, not in the sources. The engine computes nothing: obtain the agreement fixing the rates and model it as a contractual fund"
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/health/test_on_statement.py::test_the_named_contribution_takes_both_shares",
+        "tests/mutation/ccnl_engine/fund/health/test_on_statement.py::test_the_contribution_on_the_thirteenth",
+        "tests/mutation/ccnl_engine/fund/health/test_on_statement.py::test_the_shares_of_bolzano",
+        "tests/mutation/ccnl_engine/fund/health/test_on_statement.py::test_unnamed_it_is_a_notice[milano]"
+      ],
+      "remediation": "Art. 259 leaves the measure to separate agreements. The funds ascom_covelco (employer 1.20% and worker 0.10% of the gross pay, documents of the Confcommercio associations of 2012 and June 2026) and ascom_covelco_bolzano (0.40% each of paga base and contingenza) are posted only when the employer names them in EmployerProfile.contractual_funds, with a notice otherwise (maintainer decision of 22 December 2026). Recheck the worker's share when a document of the unions or of INPS gives it."
     },
     {
       "id": "assistance_contribution_apprentice",
@@ -362,9 +371,9 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:contract_renewal_arrears",
       "calculation": "contract_renewal_arrears",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 4: without a renewal, six months after the expiry (31 March 2027) or after the platform, an indennità di vacanza contrattuale for fourteen months: 30% of the forecast IPCA net of imported energy on the minimi and the ex contingenza, renewed year by year, absorbable only by advances on future increases. The engine has no vacancy element; it cannot arise before 1 October 2027"
+      "remediation": "Art. 4 owes the indennità di vacanza contrattuale only from 1 October 2027 (six months after the expiry of 31 March 2027) and only without a renewal: no run before that day owes it. The limitation vacancy_allowance_2027 blocks the runs from 1 October 2027 until the renewal, or the ISTAT forecast the 30% is taken on, is known; past 30 September 2027 it is open work again and the census takes a row for it."
     },
     {
       "id": "contractual_funds_all",

@@ -25,6 +25,7 @@ from ccnl_engine.events import (
     InpsSicknessBase,
     LeaveHours,
     MaternityLeaveEvent,
+    MilitaryRecallEvent,
     NoticeIndemnityEvent,
     OvertimeEvent,
     ParentalLeaveEvent,
@@ -810,6 +811,19 @@ def _violence(base: InpsSicknessBase | None) -> PeriodInput:
     return replace(run, employment=employment, facts=PeriodFacts(events=(leave,)))
 
 
+def _recall(military_pay: Decimal | None) -> PeriodInput:
+    """Return March, the third month of a Commercio operaio's recall.
+
+    Returns:
+        The March run; past the two months at the whole pay the advanced
+        indemnity needs the military treatment.
+    """
+    recall = MilitaryRecallEvent(date(2026, 1, 2), date(2026, 3, 31), military_pay)
+    run = _march(PeriodState.zero())
+    employment = replace(_EMPLOYMENT, ccnl_id="commercio-confcommercio", level_code="4")
+    return replace(run, employment=employment, facts=PeriodFacts(events=(recall,)))
+
+
 _FEBRUARY_PAY = InpsSicknessBase(Decimal("2158.26"), Decimal(0))
 _MATERNITY_END = date(2023, 1, 1)
 
@@ -1222,6 +1236,9 @@ def sickness_cases[C](
                 _violence(None),
                 "violence_base_pay",
             ),
+        ),
+        "MilitaryRecallEvent.military_pay": (
+            case(_recall(Decimal(1000)), _recall(None), "military_pay"),
         ),
         "ParentalLeaveEvent.parental_base_pay": (
             case(

@@ -1,7 +1,8 @@
-"""Defaults of the paternity and gender-violence leave and of two permits.
+"""Defaults of the paternity and gender-violence leave, a recall and two permits.
 
 The fields of :class:`~ccnl_engine.events.PaternityLeaveEvent`,
 :class:`~ccnl_engine.events.GenderViolenceLeaveEvent`,
+:class:`~ccnl_engine.events.MilitaryRecallEvent`,
 :class:`~ccnl_engine.events.PollingDutyEvent` and
 :class:`~ccnl_engine.events.StudyPermitEvent`.
 """
@@ -39,6 +40,16 @@ LEAVE_DEFAULTS: Mapping[str, FieldDefault] = {
     "GenderViolenceLeaveEvent.hours": absence_is_fact("no day taken by the hour"),
     "GenderViolenceLeaveEvent.days_taken_before": absence_is_fact(
         "no day of the same leave taken before within the three years"
+    ),
+    "MilitaryRecallEvent.military_pay": requires_fact(
+        "military_recall",
+        "event.military_pay",
+        FactEnforcement.REPORTED,
+        "unknown military treatment: the days past the months at the whole pay "
+        "are not paid, with a missing_fact military_pay blocker",
+    ),
+    "MilitaryRecallEvent.full_pay_months_used": absence_is_fact(
+        "no month at the whole pay of an earlier recall in the year"
     ),
     "PollingDutyEvent.compensatory_rest": requires_fact(
         "polling_duty",
