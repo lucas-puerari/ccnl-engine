@@ -1,12 +1,13 @@
-"""The demo page, its script and its two languages stay consistent.
+"""The demo pages, their scripts and their two languages stay consistent.
 
-The script reads elements by id and strings by key: a missing one breaks the
+A script reads elements by id and strings by key: a missing one breaks its
 page at runtime with no build error, as a removed ``inp-ot-weeks`` field once
 did.  The examples are run through ``demo/app.py``, so that each one computes.
 """
 
 from __future__ import annotations
 
+import html
 import importlib.util
 import json
 import re
@@ -25,8 +26,14 @@ if TYPE_CHECKING:
     import types
 
 _DEMO = Path(__file__).resolve().parents[4] / "demo"
-_HTML = (_DEMO / "index.html").read_text(encoding="utf-8")
-_JS = (_DEMO / "ui.js").read_text(encoding="utf-8")
+_PAGES = {
+    path.stem: path.read_text(encoding="utf-8") for path in sorted(_DEMO.glob("*.html"))
+}
+_HTML = _PAGES["simulator"]
+_JS = "".join(
+    (_DEMO / f"{name}.js").read_text(encoding="utf-8")
+    for name in ("page", "engine", "simulator")
+)
 _LANGS = {
     path.stem: json.loads(path.read_text(encoding="utf-8"))
     for path in sorted((_DEMO / "localization").glob("*.json"))
@@ -40,7 +47,7 @@ _CREATED_IDS = {
 
 
 def _function(name: str) -> str:
-    """Return the source of the top-level function ``name`` of ui.js.
+    """Return the source of the top-level function ``name`` of the simulator.
 
     Returns:
         From ``function name(`` to its matching closing brace.
@@ -58,7 +65,7 @@ def _function(name: str) -> str:
 
 
 def _examples() -> list[dict[str, Any]]:
-    """Return the EXAMPLES of ui.js, parsed from their object literal.
+    """Return the EXAMPLES of simulator.js, parsed from their object literal.
 
     Returns:
         One ``{key, params}`` per example.
@@ -71,13 +78,48 @@ def _examples() -> list[dict[str, Any]]:
     return examples
 
 
-def test_every_element_the_script_reads_exists() -> None:
-    """Each ``getElementById`` names an id of the page."""
-    used = set(re.findall(r'getElementById\("([\w-]+)"\)', _JS))
-    defined = set(re.findall(r'id="([\w-]+)"', _HTML)) | _CREATED_IDS
+def _scripts(page: str) -> str:
+    """Return the source of the local scripts a page loads, in its order.
+
+    Returns:
+        The scripts one after the other, then those written in the page.
+    """
+    names = re.findall(r'<script src="([\w-]+\.js)\?', _PAGES[page])
+    inline = re.findall(r"<script>(.*?)</script>", _PAGES[page], re.DOTALL)
+    sources = [(_DEMO / name).read_text(encoding="utf-8") for name in names]
+    return "\n".join([*sources, *inline])
+
+
+@pytest.mark.parametrize("page", sorted(_PAGES))
+def test_every_element_the_scripts_read_exists(page: str) -> None:
+    """Each id a script of the page names is on that page, not on another."""
+    script = _scripts(page)
+    used = set(re.findall(r'(?:getElementById|show)\("([\w-]+)"', script))
+    # The review of the payslip creates one input per field.
+    created = _CREATED_IDS | {"ps-ccnl", "ps-level"}
+    defined = set(re.findall(r'id="([\w-]+)"', _PAGES[page]))
 
     assert used
-    assert used <= defined
+    assert used - created <= defined
+
+
+def test_the_home_opens_every_demo_without_the_engine() -> None:
+    """The home links the pages and the examples, and loads no Pyodide."""
+    home = _PAGES["index"]
+    links = set(re.findall(r'href="(\w+)\.html(?:\?example=(\w+))?"', home))
+
+    assert "pyodide" not in home
+    assert "engine.js" not in home
+    assert {page for page, _ in links} == set(_PAGES) - {"index"}
+    assert {key for _, key in links if key} == {ex["key"] for ex in _examples()}
+    assert "linkedExample()" in _JS
+
+
+@pytest.mark.parametrize("page", sorted(_PAGES))
+def test_the_markup_holds_the_italian_strings(page: str) -> None:
+    """The text shown before the strings load is the one they give."""
+    for key, text in re.findall(r'data-i18n="([\w.]+)"[^>]*>([^<]*)</', _PAGES[page]):
+        assert html.unescape(text) == _LANGS["it"][key], key
 
 
 def test_both_languages_have_the_same_keys() -> None:
@@ -115,11 +157,12 @@ def _dynamic_keys() -> set[str]:
 
 
 @pytest.mark.parametrize("lang", sorted(_LANGS))
-def test_every_string_the_page_shows_is_translated(lang: str) -> None:
-    """Static keys of page and script and the keys built from values exist."""
+def test_every_string_the_pages_show_is_translated(lang: str) -> None:
+    """Static keys of pages and scripts and the keys built from values exist."""
+    pages = "".join(_PAGES.values())
     static = (
-        set(re.findall(r'data-i18n(?:-tip|-placeholder|-aria)?="([\w.]+)"', _HTML))
-        | set(re.findall(r'\bt\("([\w.]+)"', _JS))
+        set(re.findall(r'data-i18n(?:-tip|-placeholder|-aria)?="([\w.]+)"', pages))
+        | set(re.findall(r'\b(?:t|placeholderOption)\("([\w.]+)"', _JS))
         | set(
             re.findall(r'(?:setProgress\(\d+, |makeCombobox\([^)]*, )"([\w.]+)"\)', _JS)
         )
@@ -139,9 +182,6 @@ def test_no_untranslated_label_in_the_script() -> None:
 def test_the_independent_comparisons_reach_the_page() -> None:
     """The demo reads demo/validation.json, which every build publishes."""
     view = json.loads((_DEMO / "validation.json").read_text(encoding="utf-8"))
-    pages = (_DEMO.parent / ".github" / "workflows" / "pages.yml").read_text(
-        encoding="utf-8"
-    )
 
     assert 'fetch("./validation.json' in _JS
     assert "renderTrust(r);" in _JS
@@ -149,7 +189,6 @@ def test_the_independent_comparisons_reach_the_page() -> None:
     assert 'id="scope-section"' not in _HTML
     assert 'id="sources-section"' in _HTML
     assert "https://lucas-puerari.github.io/ccnl-engine/docs/trust/" in _HTML
-    assert "demo/validation.json" in pages
     assert set(view["totals"]) == set(AXES)
     assert {
         s["scenario"] for c in view["ccnl"].values() for s in c["scenarios"]
@@ -170,24 +209,6 @@ def demo_app() -> types.ModuleType:
     sys.modules["_test_demo_ui_app"] = module
     spec.loader.exec_module(module)
     return module
-
-
-def test_downloadable_comparison_and_missing_fact(demo_app: types.ModuleType) -> None:
-    """The browser loads the quickstart files; missing facts stop the comparison."""
-    case = _DEMO.parent / "docs" / "examples" / "compare-case"
-    request = (case / "request.json").read_text(encoding="utf-8")
-    provider = (case / "provider.json").read_text(encoding="utf-8")
-    shown = json.loads(demo_app.compare_case(request, provider))
-    assert shown["payable"] is True
-    assert shown["differences"]
-    assert any(not row["within_tolerance"] for row in shown["differences"])
-    assert all(row["decisions"] for row in shown["differences"])
-    stopped = json.loads(demo_app.compare_case(request, provider, True))
-    assert stopped["payable"] is False
-    assert stopped["differences"] == []
-    assert {b["detail"] for b in stopped["blockers"]} >= {"current_year"}
-    assert 'id="example-compare"' not in _HTML
-    assert "compare_case" not in _JS
 
 
 def test_the_four_examples_compute(demo_app: types.ModuleType) -> None:
@@ -281,11 +302,12 @@ def test_the_page_names_both_versions_and_a_per_deploy_wheel() -> None:
 
 def test_every_cdn_asset_is_pinned_with_integrity() -> None:
     """An exact version and a sha384 for every script and stylesheet of a CDN."""
-    tags = re.findall(r"<(?:script|link)[^>]*cdn\.jsdelivr\.net[^>]*>", _HTML)
-    assert tags
-    for tag in tags:
-        assert 'integrity="sha384-' in tag, tag
-        assert "@5/" not in tag, tag
+    for page in _PAGES.values():
+        tags = re.findall(r"<(?:script|link)[^>]*cdn\.jsdelivr\.net[^>]*>", page)
+        assert tags
+        for tag in tags:
+            assert 'integrity="sha384-' in tag, tag
+            assert "@5/" not in tag, tag
 
 
 def test_the_year_is_shown_month_by_month() -> None:

@@ -72,6 +72,30 @@ def test_a_new_file_withdraws_the_consent(flow: dict[str, Any]) -> None:
     assert flow["new_file"] == {"consent": False, "button_disabled": True, "posts": 0}
 
 
+def test_the_example_payslip_is_never_sent(flow: dict[str, Any]) -> None:
+    """It is compared like any other; no case is shown and none leaves."""
+    assert flow["sample"] == {
+        "compare_shown": True,
+        "note_shown": True,
+        "send_shown": False,
+        "button_disabled": True,
+        "case_shown": False,
+        "posts": 0,
+    }
+
+
+def test_another_language_keeps_the_corrections_and_the_consent(
+    flow: dict[str, Any],
+) -> None:
+    """Only the texts are redrawn."""
+    assert flow["language"] == {
+        "fields_kept": True,
+        "case_kept": True,
+        "consent": True,
+        "button_enabled": True,
+    }
+
+
 def test_the_download_is_the_case_on_the_page(flow: dict[str, Any]) -> None:
     """The file saved is the text shown, not a case built again."""
     assert flow["download"]
