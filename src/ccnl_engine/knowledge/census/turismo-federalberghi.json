@@ -909,9 +909,9 @@
       "discriminant": "multiple employees sharing one obligation; actual time contributed by each",
       "rule": "ccnl/turismo-federalberghi:job_sharing_pay",
       "calculation": "job_sharing_pay",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model individual share based on hours actually worked in a historical job-sharing contract; verify later legal validity."
+      "remediation": "The job-sharing contract of art. 96 (2010, p. 107) has no statute since 25 June 2015: art. 55 c. 1 lett. d) D.Lgs. 81/2015 repeals artt. 'da 33 a 45' of D.Lgs. 276/2003, artt. 41-45 being the 'lavoro ripartito'. No such contract can be entered into under it; a share of the hours is a part-time contract, which the engine pays. Reopen if a contract signed before the repeal is still running."
     },
     {
       "id": "joint_commission_contribution_historical_hotel",

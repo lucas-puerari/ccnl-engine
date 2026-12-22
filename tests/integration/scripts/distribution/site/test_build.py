@@ -6,11 +6,15 @@ pass every check of a pull request and break the published demo.
 
 from __future__ import annotations
 
+import json
 import re
+from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 
 import pytest
 
+from ccnl_engine.catalog import supported_tax_years
+from ccnl_engine.catalog.loaders import list_contracts
 from scripts.distribution.site.build import DEMO, SiteError, assemble, main
 
 if TYPE_CHECKING:
@@ -54,11 +58,29 @@ def test_every_local_asset_a_page_names_is_served(
         else:
             named |= set(re.findall(r'"(\./[\w./-]+(?:\?build=\w+)?)"', text))
     named = {re.sub(r"\?.*", "", name) for name in named}
-    assert {"style.css", "./app.py", "./sample-payslip.pdf"} <= named
+    assert {"style.css", "./app.py", "./lists.json", "./sample-payslip.pdf"} <= named
     assert f"./wheels/abc123/{_WHEEL}" in named
     for name in named - {"./"}:
         assert (out / name).is_file(), name
     assert {p.name for p in (out / "i18n").iterdir()} == {"it.json", "en.json"}
+
+
+def test_the_lists_of_the_forms_are_those_of_the_bundle(
+    inputs: tuple[Path, Path], tmp_path: Path
+) -> None:
+    """The page offers every CCNL without reading the bundle in the browser."""
+    out = tmp_path / "site"
+    assemble(*inputs, "abc123", out)
+
+    lists = json.loads((out / "lists.json").read_text(encoding="utf-8"))
+    today = datetime.now(UTC).year
+    assert lists["year"] == max(y for y in supported_tax_years() if y <= today)
+    assert {(c["id"], c["name"], c["readiness"]) for c in lists["ccnls"]} == {
+        (c.ccnl_id, c.name, str(c.readiness)) for c in list_contracts()
+    }
+    assert lists["regioni"]
+    assert lists["comuni"]
+    assert lists["provinces"]
 
 
 def test_an_earlier_site_is_replaced(inputs: tuple[Path, Path], tmp_path: Path) -> None:

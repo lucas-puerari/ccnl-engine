@@ -5,6 +5,8 @@
 // <fieldset class="tool" disabled>, enabled once the engine answers.
 
 let _pyodide = null;
+// The lists of the forms, as app.py::lists() returns them.
+let _lists = null;
 
 function py(call, ...args) {
   const encoded = args.map(a => JSON.stringify(a)).join(", ");
@@ -34,6 +36,20 @@ async function loadEngine() {
   _pyodide = pyodide;
 }
 
+// The build writes the lists in lists.json: listing the CCNLs in the browser
+// reads the whole bundle and takes seconds.  Python makes them when the file
+// is missing, or older than the year the engine now computes.
+async function loadLists() {
+  let served = null;
+  try {
+    const resp = await fetch("./lists.json?build=WHEEL_BUILD");
+    if (resp.ok) served = await resp.json();
+  } catch (e) {
+    console.warn("lists.json load failed:", e);
+  }
+  _lists = served?.year === py("default_year") ? served : py("lists");
+}
+
 // Let the browser paint before a long synchronous run.
 function painted() {
   return new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
@@ -47,6 +63,7 @@ async function startTool({ prepare = () => {}, ready, onLanguage }) {
   document.getElementById("engine-retry").addEventListener("click", () => location.reload());
   try {
     await loadEngine();
+    await loadLists();
     await ready();
     for (const el of document.querySelectorAll("fieldset.tool")) el.disabled = false;
     show("engine-status", false);
