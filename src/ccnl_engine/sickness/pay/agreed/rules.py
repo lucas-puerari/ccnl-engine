@@ -4,7 +4,9 @@ Commercio, protocollo operatori di vendita art. 12: the treatment is of the
 "retribuzione di fatto", full and then half, and art. 11 makes half of the
 diaria fissa part of it for the istituti riflessi.  INPS pays nothing for
 that half, so the CCNL rate is applied to the whole pay and INPS is set
-against the result.
+against the result.  An illness INPS does not recognise leaves the employer its
+own part of the other pay (:mod:`ccnl_engine.sickness.day.recognition`), but the
+whole CCNL rate of that half: INPS never pays any of it.
 """
 
 from __future__ import annotations
@@ -35,14 +37,16 @@ def ccnl_rate(
     """Return the CCNL rate of the days of ``segment``, before the INPS floor.
 
     The rate of a segment is at least the INPS one: a half pay below the
-    INPS indemnity reads as the latter.  The CCNL rate is then the one of the
-    treatment of the first day, zero in a probation the CCNL pays after.
+    INPS indemnity reads as the latter; that of an illness INPS denies is
+    less the INPS rate.  The CCNL rate is then the one of the treatment of the
+    first day, zero in a probation the CCNL pays after.
 
     Returns:
         The rate the CCNL pays the retribuzione at.
     """
-    floored = segment.worker_rate == segment.inps_rate
-    if segment.kind is not SickDayKind.INDEMNIFIED or not floored:
+    denied = episode.inps_recognized is False
+    netted = denied or segment.worker_rate == segment.inps_rate
+    if segment.kind is not SickDayKind.INDEMNIFIED or not netted:
         return segment.worker_rate
     day = rules.treatment(episode, terms.history)(segment.first_index, segment.first)
     on_probation, _ = day_conditions(rules, day, segment.first, hospital=False)
@@ -69,9 +73,12 @@ def treatment_pay(
 
     Returns:
         The CCNL rate of ``base`` and of the agreed share of the days,
-        unrounded; zero without an agreed share.
+        unrounded, ``base`` at the employer's own rate when INPS denies the
+        illness; zero without an agreed share.
     """
     if not terms.agreed_share:
         return _ZERO
-    whole = base + terms.agreed_share * month_share
-    return whole * ccnl_rate(segment, episode, rules, terms)
+    rate = ccnl_rate(segment, episode, rules, terms)
+    denied = episode.inps_recognized is False
+    own = base * (segment.worker_rate if denied else rate)
+    return own + terms.agreed_share * month_share * rate

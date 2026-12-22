@@ -117,7 +117,14 @@ def test_a_household_withholds_no_tax_on_the_indemnity() -> None:
     assert "notice_indemnity_tax_rate_unknown" not in {i.code for i in result.issues}
 
 
-@pytest.mark.parametrize("ccnl", [_NON, "lavoro-domestico-convivente"])
+@pytest.mark.parametrize(
+    "ccnl",
+    [
+        _NON,
+        "lavoro-domestico-convivente",
+        "lavoro-domestico-convivente-orario-ridotto",
+    ],
+)
 def test_the_resignation_is_halved_from_25_hours(ccnl: str) -> None:
     """Fifteen days halved are 7.5, rounded down: the worker owes 7."""
     result = _run(30, _R, ccnl=ccnl)

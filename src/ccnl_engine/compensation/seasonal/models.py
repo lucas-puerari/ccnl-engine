@@ -6,6 +6,11 @@ provinciali, il personale dei Pubblici Esercizi avrà diritto alla
 retribuzione maggiorata del: 20 per cento per ingaggio fino ad un mese; 15
 per cento per ingaggio fino a due mesi; 8 per cento per ingaggio oltre i due
 mesi fino alla fine della stagione."
+
+CCNL Turismo (Federalberghi), arts. 209 and 260 c. 1: "i contratti
+integrativi territoriali determinano le quote di maggiorazione della
+retribuzione per i lavoratori stagionali".  The CCNL prints no rate: the
+employer states the one of its territorial agreement.
 """
 
 from __future__ import annotations
@@ -39,22 +44,28 @@ class SeasonalBand(BaseModel):
 class SeasonalSupplement(BaseModel):
     """The supplement a fixed-term worker of a seasonal business is paid.
 
-    It applies to a ``FixedTerm`` contract when the employer chooses
-    ``seasonal`` for the option ``seasonal_business``; the band is the one of
-    the engagement from the hire to ``FixedTerm.term_ends_on``.
+    With bands, it applies to a ``FixedTerm`` contract when the employer
+    chooses ``seasonal`` for the option ``seasonal_business``; the band is
+    the one of the engagement from the hire to ``FixedTerm.term_ends_on``.
+    Without bands, a seasonal worker is paid
+    ``EmployerProfile.seasonal_rate``.
 
     Attributes:
-        bands: The bands, by growing ``up_to_months``, the last open-ended.
+        bands: The bands, by growing ``up_to_months``, the last open-ended;
+            empty when the CCNL leaves the rates to the territorial
+            agreements.
         provenance: Source of the clause.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    bands: tuple[SeasonalBand, ...] = Field(min_length=1)
+    bands: tuple[SeasonalBand, ...] = ()
     provenance: RuleProvenance
 
     @model_validator(mode="after")
     def _ordered(self) -> Self:
+        if not self.bands:
+            return self
         *bounded, last = (b.up_to_months for b in self.bands)
         ceilings = [c for c in bounded if c is not None]
         if (
