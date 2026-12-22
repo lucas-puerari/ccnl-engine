@@ -91,3 +91,12 @@ def test_training_adds_a_month_from_the_renewal(
     band = _band("E", WorkerCategory.IMPIEGATO, _R, hours, day)
 
     assert (band.months, band.days) == (months, 15)
+
+
+def test_the_end_of_an_apprenticeship_gives_one_month() -> None:
+    """Art. 62, p. 261: before the conversion "il termine [...] è di un mese"."""
+    rules = load_ccnl("chimica-affini-pmi-unionchimica").work_rules
+    assert rules is not None
+    assert rules.notice is not None
+
+    assert rules.notice.apprentice_end_days == 30

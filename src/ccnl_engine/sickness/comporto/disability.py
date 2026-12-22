@@ -7,7 +7,8 @@ Unionmeccanica-Confapi art. 55 point 3 (ipotesi of 4 June 2026, PDF pp.
 all'anzianità di servizio maturata", by one month up to 3 years, one and a
 half up to 6, two over 6; "Per tali periodi sarà riconosciuta una
 integrazione a carico dell'azienda fino al raggiungimento del 50% della
-normale retribuzione".
+normale retribuzione".  Unionchimica-Confapi art. 45 (ipotesi of 23 February
+2026, PDF p. 11): 90 more days, without pay.
 
 The worker's disability is ``SicknessWorker.disabled`` (the role
 ``certified_disability`` of ``Employment.roles``).
@@ -31,7 +32,9 @@ class DisabilityBand(BaseModel):
     Attributes:
         seniority_months_from: Completed months of seniority from which the
             band applies.
-        extra_days: Calendar days added to the comporto reached.
+        extra_days: Days added to the comporto reached, counted as the
+            comporto is: calendar days, or working days with
+            ``SicknessCumulation.working_days``.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)

@@ -84,6 +84,11 @@
       {
         "kind": "info",
         "text": "HOURLY RATE: Art. 50 bis defines the official quota oraria as minimo_tabellare/173 (base only). work_rules.time_supplements.hourly_base_method is minimo_tabellare, so a derived hourly base leaves PREMIO_PROD out; while the hourly base provenance is not verified the engine derives none and overtime and absences take the caller's hourly rate. Monthly and annual figures are unaffected. (review of 2026-10-30)"
+      },
+      {
+        "kind": "info",
+        "capability": "termination_notice",
+        "text": "TERMINATION NOTICE: art. 54 goes by category. The levels IIIA to VI are manual by default (levels[*].category) and give 15 days: an impiegato of these levels states Employment.category and gets 30."
       }
     ]
   },
@@ -258,6 +263,49 @@
         ],
         "findings": [
           "Art. 54 sets calendar days, with distinct clerical and other personnel durations; no service threshold or special start is stated."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-panificazione-production-premium",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The start of the seven national production premiums, art. 50 bis (PDF pp. 64-65).",
+        "independence": "same_process",
+        "checked": [
+          "levels.*.fixed_allowances"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf",
+            "sha256": "8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf"
+          }
+        ],
+        "findings": [
+          "The seven amounts were a gap from 1 January 2023 to 31 January 2024; the table dates them from 1 August 1995 in lire and 28 February 2002 in euro: 35.20, 32.54, 30.09, 28.04, 23.55, 20.79 and 17.60 a month apply from the first day of the file."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-panificazione-notice-category",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The notice of art. 54 (PDF p. 66) against the job examples of art. 23 (PDF pp. 38-39).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf",
+            "sha256": "8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf"
+          }
+        ],
+        "findings": [
+          "The 30 days were kept to levels I and II: an impiegato of IIIA to VI had no notice band. The clause goes by category at every level: 30 calendar days for the impiegati, 15 for the others.",
+          "No clause sets the day the notice starts from: day_after stays, as a general rule on terms."
         ]
       }
     ]
@@ -584,11 +632,6 @@
             "periods": [
               {
                 "valid_from": "2023-01-01",
-                "valid_until": "2024-02-01",
-                "gap_kind": "missing"
-              },
-              {
-                "valid_from": "2024-02-01",
                 "valid_until": null,
                 "value": "17.60",
                 "provenance": {
@@ -607,14 +650,15 @@
                   },
                   "extraction": {
                     "method": "ai",
-                    "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2024-02-01",
-                    "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T21:40:00Z",
+                    "effective_from": "2023-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T21:40:00Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-panificazione-assipan-tables"
-                  }
+                    "review_id": "2026-12-22-ai-panificazione-production-premium"
+                  },
+                  "transformation": "The premium is 'determinato in cifra [...] a far data dal 1.8.1995' (p. 64), in euro 'Dal 28.2.2002' (p. 65): one amount without an end, in force before the file's first day, 1 January 2023."
                 }
               }
             ]
@@ -826,11 +870,6 @@
             "periods": [
               {
                 "valid_from": "2023-01-01",
-                "valid_until": "2024-02-01",
-                "gap_kind": "missing"
-              },
-              {
-                "valid_from": "2024-02-01",
                 "valid_until": null,
                 "value": "20.79",
                 "provenance": {
@@ -849,14 +888,15 @@
                   },
                   "extraction": {
                     "method": "ai",
-                    "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2024-02-01",
-                    "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T21:40:00Z",
+                    "effective_from": "2023-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T21:40:00Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-panificazione-assipan-tables"
-                  }
+                    "review_id": "2026-12-22-ai-panificazione-production-premium"
+                  },
+                  "transformation": "The premium is 'determinato in cifra [...] a far data dal 1.8.1995' (p. 64), in euro 'Dal 28.2.2002' (p. 65): one amount without an end, in force before the file's first day, 1 January 2023."
                 }
               }
             ]
@@ -1068,11 +1108,6 @@
             "periods": [
               {
                 "valid_from": "2023-01-01",
-                "valid_until": "2024-02-01",
-                "gap_kind": "missing"
-              },
-              {
-                "valid_from": "2024-02-01",
                 "valid_until": null,
                 "value": "23.55",
                 "provenance": {
@@ -1091,14 +1126,15 @@
                   },
                   "extraction": {
                     "method": "ai",
-                    "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2024-02-01",
-                    "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T21:40:00Z",
+                    "effective_from": "2023-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T21:40:00Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-panificazione-assipan-tables"
-                  }
+                    "review_id": "2026-12-22-ai-panificazione-production-premium"
+                  },
+                  "transformation": "The premium is 'determinato in cifra [...] a far data dal 1.8.1995' (p. 64), in euro 'Dal 28.2.2002' (p. 65): one amount without an end, in force before the file's first day, 1 January 2023."
                 }
               }
             ]
@@ -1310,11 +1346,6 @@
             "periods": [
               {
                 "valid_from": "2023-01-01",
-                "valid_until": "2024-02-01",
-                "gap_kind": "missing"
-              },
-              {
-                "valid_from": "2024-02-01",
                 "valid_until": null,
                 "value": "28.04",
                 "provenance": {
@@ -1333,14 +1364,15 @@
                   },
                   "extraction": {
                     "method": "ai",
-                    "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2024-02-01",
-                    "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T21:40:00Z",
+                    "effective_from": "2023-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T21:40:00Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-panificazione-assipan-tables"
-                  }
+                    "review_id": "2026-12-22-ai-panificazione-production-premium"
+                  },
+                  "transformation": "The premium is 'determinato in cifra [...] a far data dal 1.8.1995' (p. 64), in euro 'Dal 28.2.2002' (p. 65): one amount without an end, in force before the file's first day, 1 January 2023."
                 }
               }
             ]
@@ -1552,11 +1584,6 @@
             "periods": [
               {
                 "valid_from": "2023-01-01",
-                "valid_until": "2024-02-01",
-                "gap_kind": "missing"
-              },
-              {
-                "valid_from": "2024-02-01",
                 "valid_until": null,
                 "value": "30.09",
                 "provenance": {
@@ -1575,14 +1602,15 @@
                   },
                   "extraction": {
                     "method": "ai",
-                    "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2024-02-01",
-                    "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T21:40:00Z",
+                    "effective_from": "2023-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T21:40:00Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-panificazione-assipan-tables"
-                  }
+                    "review_id": "2026-12-22-ai-panificazione-production-premium"
+                  },
+                  "transformation": "The premium is 'determinato in cifra [...] a far data dal 1.8.1995' (p. 64), in euro 'Dal 28.2.2002' (p. 65): one amount without an end, in force before the file's first day, 1 January 2023."
                 }
               }
             ]
@@ -1794,11 +1822,6 @@
             "periods": [
               {
                 "valid_from": "2023-01-01",
-                "valid_until": "2024-02-01",
-                "gap_kind": "missing"
-              },
-              {
-                "valid_from": "2024-02-01",
                 "valid_until": null,
                 "value": "32.54",
                 "provenance": {
@@ -1817,14 +1840,15 @@
                   },
                   "extraction": {
                     "method": "ai",
-                    "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2024-02-01",
-                    "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T21:40:00Z",
+                    "effective_from": "2023-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T21:40:00Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-panificazione-assipan-tables"
-                  }
+                    "review_id": "2026-12-22-ai-panificazione-production-premium"
+                  },
+                  "transformation": "The premium is 'determinato in cifra [...] a far data dal 1.8.1995' (p. 64), in euro 'Dal 28.2.2002' (p. 65): one amount without an end, in force before the file's first day, 1 January 2023."
                 }
               }
             ]
@@ -2029,11 +2053,6 @@
             "periods": [
               {
                 "valid_from": "2023-01-01",
-                "valid_until": "2024-02-01",
-                "gap_kind": "missing"
-              },
-              {
-                "valid_from": "2024-02-01",
                 "valid_until": null,
                 "value": "35.20",
                 "provenance": {
@@ -2052,14 +2071,15 @@
                   },
                   "extraction": {
                     "method": "ai",
-                    "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2024-02-01",
-                    "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T21:40:00Z",
+                    "effective_from": "2023-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T21:40:00Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-panificazione-assipan-tables"
-                  }
+                    "review_id": "2026-12-22-ai-panificazione-production-premium"
+                  },
+                  "transformation": "The premium is 'determinato in cifra [...] a far data dal 1.8.1995' (p. 64), in euro 'Dal 28.2.2002' (p. 65): one amount without an end, in force before the file's first day, 1 January 2023."
                 }
               }
             ]
@@ -2162,7 +2182,7 @@
     "effective_until": "2026-12-31",
     "source": "https://www.assipan.it/contratto-collettivo-nazionale-lavoro/",
     "verification_status": "unverified",
-    "source_hash": "58345dc11239856764310bead6fc3994a5582a7fdbd8869e4fcfd2cfec843444",
+    "source_hash": "6889624f552608469343c5d7367e3405238ea374c2fe337b377598641b7d0a69",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2172,7 +2192,12 @@
         {
           "levels": [
             "I",
-            "II"
+            "II",
+            "IIIA",
+            "IIIB",
+            "IV",
+            "V",
+            "VI"
           ],
           "causes": [
             "dismissal",
@@ -2185,6 +2210,8 @@
         },
         {
           "levels": [
+            "I",
+            "II",
             "IIIA",
             "IIIB",
             "IV",
@@ -2216,15 +2243,15 @@
           "section": "Art. 54 - Preavviso di risoluzione del rapporto di lavoro",
           "quote": "il licenziamento o le dimissioni del lavoratore che abbia superato il periodo di prova, devono essere comunicate per iscritto con lettera raccomandata ovvero raccomandata a mano e preceduti da un periodo di preavviso, fatto salvo il caso di cui all’ultimo comma del successivo art. 61, di 30 giorni di calendario per il personale impiegatizio e di 15 giorni di calendario per il restante personale. In caso di mancato preavviso, la parte inosservante deve all’altra una indennità sostitutiva pari all’importo della retribuzione corrispondente."
         },
-        "transformation": "I and II are the agreement's clerical levels (30 calendar days); IIIA, IIIB, IV, V and VI are its other, manual-worker levels (15 calendar days). Both durations apply to dismissal and resignation at every service length. The article does not specify a deferred start or include the indemnity in the TFR base.",
+        "transformation": "Art. 54 sets the notice by the worker's category, not by level: 30 calendar days for the personale impiegatizio, 15 for 'il restante personale', at every level and service length, for a dismissal and a resignation. Art. 23 (pp. 38-39) puts clerical jobs at the levels below II too (IIIB 'aiuto contabile, fatturista', IV 'attività amministrativa d'ufficio', V 'dattilografo, centralinista') and leaves the division of clerical from manual jobs to the law. The article sets no day the notice starts from: the day after the act is received (day_after) is the general count of a term, in which the first day is left out, not a clause. It says nothing on the TFR base.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-11T20:55:48Z",
-          "verified_at": "2026-12-11T20:55:48Z",
-          "verified_by": "claude-opus-5-5",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-22T21:40:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T21:40:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-11-ai-panificazione-notice"
+          "review_id": "2026-12-22-ai-panificazione-notice-category"
         }
       }
     },

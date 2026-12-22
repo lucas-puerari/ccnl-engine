@@ -88,14 +88,32 @@
         "text": "APPRENTICE SENIORITY (Art. 1 Disciplina dell'apprendistato, p. 4 of the renewal of 26 July 2016): the apprenticeship does not count for the institutes tied to seniority; no increment during it (seniority_increments.apprentice_amount 0.00)."
       },
       {
-        "kind": "info",
+        "kind": "simplification",
         "capability": "sickness",
-        "text": "SICKNESS 2026 (ipotesi of 23 February 2026, art. 45 Chimica - Concia, PDF p. 11, https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf, sha256 25943682585c00199c06bfdc8e6310e32d2d2742e5e61aa766176deca9f5a2c1): 'Per i lavoratori con disabilità certificata ai sensi della Legge n. 68/99 [...] il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni, Durante tale ulteriore periodo di conservazione del posto di lavoro non decorrerà la retribuzione': the further 90 days keep the job and pay nothing, as the days past the comporto, which the engine pays with the INPS share alone. The aspettativa for grave cases (6, from 2026 10 months) is unpaid."
+        "text": "SICKNESS 2026 (ipotesi of 23 February 2026, art. 45 Chimica - Concia, PDF p. 11, https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf, sha256 25943682585c00199c06bfdc8e6310e32d2d2742e5e61aa766176deca9f5a2c1): 'Per i lavoratori con disabilità certificata ai sensi della Legge n. 68/99 [...] il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni. Durante tale ulteriore periodo [...] non decorrerà la retribuzione e l'anzianità in riferimento ad ogni istituto'. The 90 days are working days as the comporto they lengthen, at rate 0, for a worker with the role certified_disability (cumulation.disability). The engine does not stop the seniority of those days: ratei, TFR and increments go on as on the other sick days. The aspettativa for grave cases (6, from 2026 10 months) is unpaid.",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "disability_days_seniority",
+          "applies_when": {
+            "trigger": "outside_input"
+          },
+          "remediation": "Stop the accrual of every institute on the days of cumulation.disability of this CCNL; meanwhile adjust the ratei of those months by hand.",
+          "status": "open"
+        }
       },
       {
-        "kind": "info",
-        "text": "TERMINATION NOTICE: art. 62 (Chimica - Concia), operai of levels A to D 6 or 15 working days; impiegati and qualifica speciale by area and service; quadri 4 months; the indemnity in the TFR base. Levels B, C and D hold operai and impiegati: the level's category is the default, an impiegato of B or C, or an operaio of D, states Employment.category. From 23 February 2026 a resignation after certified training paid by the company adds one month (EmploymentPeriod.training_hours above 0; 0 for none or when the company waives it). The apprentice's one month and the other sectors of the unified CCNL (plastica e gomma, abrasivi, vetro, ceramica) are not distinguished.",
-        "capability": "termination_notice"
+        "kind": "simplification",
+        "text": "TERMINATION NOTICE: art. 62 (Chimica - Concia), operai of levels A to D 6 or 15 working days; impiegati and qualifica speciale by area and service; quadri 4 months; the indemnity in the TFR base. Levels B, C and D hold operai and impiegati: the level's category is the default, an impiegato of B or C, or an operaio of D, states Employment.category. From 23 February 2026 a resignation after certified training paid by the company adds one month (EmploymentPeriod.training_hours above 0; 0 for none or when the company waives it). A withdrawal at the end of the apprenticeship gives one month (apprentice_end_days); a withdrawal during it, one month too in the text, still takes the band of the level. The other sectors of the unified CCNL (plastica e gomma, abrasivi, vetro, ceramica) are not distinguished.",
+        "capability": "termination_notice",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "apprentice_notice_during_training",
+          "applies_when": {
+            "trigger": "outside_input"
+          },
+          "remediation": "Give the notice rules a term for an apprentice who leaves before the end of the training (one month, art. 62); meanwhile state the notice given in the event.",
+          "status": "open"
+        }
       }
     ]
   },
@@ -406,6 +424,39 @@
         "findings": [
           "All 40 values match the minimo of 31/12/2025 plus the tranches of 01/01/2026, 01/04/2027, 01/12/2027, 01/06/2028 and 01/12/2028.",
           "The 'aumento a regime' column is off by a cent on A, B, F and H against the sum of the tranches: a rounding of the text; the tranches govern."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-chimica-pmi-recheck",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Artt. 17, 21 and 62 of the text of 2010 (PDF pp. 146, 149, 261) and art. 45 of the ipotesi of 23 February 2026 (PDF p. 11), read on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.hire_cohorts",
+          "work_rules.leave_rules",
+          "levels.H.premium_hourly_divisor",
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+            "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/260223_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2026-2028.pdf",
+            "sha256": "eb9c8320d146545d05513d858d6d0afd724e1038aa597e6a6317c313ae313f2b"
+          }
+        ],
+        "findings": [
+          "Art. 45, from 1 January 2026: 90 more days of comporto for a certified disability, without pay; they were past the comporto.",
+          "Art. 17, note: the maggiorazioni of the quadri are a share of the monthly pay over 165; they were on 175.",
+          "Art. 21 C: 27 days of ferie for impiegati and quadri hired by 31 July 1990; they had 25.",
+          "Art. 62: one month of notice at the end of an apprenticeship; the band of the level applied. The month of a withdrawal during the training stays open.",
+          "Not modelled: the seniority the 90 days of art. 45 stop for every institute."
         ]
       }
     ]
@@ -2504,6 +2555,41 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
+      },
+      "premium_hourly_divisor": {
+        "periods": [
+          {
+            "valid_from": "2009-12-17",
+            "valid_until": null,
+            "value": "165",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "unionchimica-ccnl-testo-completo-2010",
+                  "title": "CCNL Unionchimica Confapi, testo completo 2010 (scansione firmata)",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+                  "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+                },
+                "page": "146",
+                "section": "Art. 17 - Maggiorazioni, Chimica - Concia e Settori accorpati, nota",
+                "quote": "Per la categoria dei lavoratori di cui al gruppo 1) la retribuzione oraria, ai soli effetti del calcolo delle maggiorazioni di cui all'art. 17, viene ottenuta dividendo per 165 la retribuzione mensile composta dagli elementi di cui all'art. 24."
+              },
+              "transformation": "Group 1) of art. 11 are the quadri, level H (PDF p. 56). 165 divides the pay for the maggiorazioni alone; the hour itself stays a 175th (art. 24, p. 160).",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-22T21:40:00Z",
+                "effective_from": "2009-12-17",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-22T21:40:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-22-ai-chimica-pmi-recheck"
+              }
+            }
+          }
+        ]
       }
     }
   ],
@@ -2568,7 +2654,7 @@
     "effective_until": "2028-12-31",
     "source": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "262c371bd78cc47157910bed2e93757aeaee62aaf91373820025802a5651b1dc",
+    "source_hash": "538d017bcc80e1ce1134a37a4ab846b28a925fe7b09dd7ed562c28305a42923c",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3378,16 +3464,16 @@
           "section": "Art. 21 - Ferie, Chimica - Concia e settori accorpati",
           "quote": "A. fino a 10 anni: 4 settimane. B. da oltre 10 a 18 anni: - lavoratori di cui al gruppo 4) dell'art. 11: 4 settimane + 3 giorni dal 1.1.1997. - lavoratori di cui gruppi 1), 2) e 3) dell'art. 11; 5 settimane; C. oltre i 18 anni: - lavoratori di cui al gruppo 4) dell'art. 11: 5 settimane dal 1.1.1996. - lavoratori di cui ai gruppi 1), 2) e 3) dell'art. 11 assunti fino al 31.7.1990: 5 settimane + 2 giorni. - lavoratori di cui ai gruppi 1), 2) e 3) dell'art. 11 assunti dal 01.8.1990: 5 settimane."
         },
-        "transformation": "Groups 1), 2) and 3) of art. 11 (impiegati, quadri and intermedi; the TFR table of the 1982 law sets group 4 apart as the operai): 4 weeks up to ten years, 5 beyond; a week is five working days (p. 150: 'cinque giorni lavorativi fruiti come ferie equivalgono ad una settimana'), so 20 and 25 days, from 120 months of service. The 5 weeks + 2 days (27 days) of the workers hired up to 31 July 1990 with more than 18 years are not modelled: a tier by hire date does not exist, and those workers have 36 years of service in 2026. The bundle has no intermedio category: a worker of group 3 takes these rules, not those of the operai.",
+        "transformation": "Groups 1), 2) and 3) of art. 11 (impiegati, quadri and intermedi; the TFR table of the 1982 law sets group 4 apart as the operai): 4 weeks up to ten years, 5 beyond; a week is five working days (p. 150: 'cinque giorni lavorativi fruiti come ferie equivalgono ad una settimana'), so 20 and 25 days, from 120 months of service. The 5 weeks + 2 days (27 days) of the workers hired up to 31 July 1990 are a hire cohort (work_rules.hire_cohorts). The bundle has no intermedio category: a worker of group 3 takes these rules, not those of the operai.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-19T15:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-22T21:40:00Z",
           "effective_from": "1997-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-19T15:00:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T21:40:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-19-ai-chimica-pmi-ferie"
+          "review_id": "2026-12-22-ai-chimica-pmi-recheck"
         }
       }
     },
@@ -3475,7 +3561,17 @@
           "more_than_days": 0,
           "max_days": 65
         },
-        "working_days": true
+        "working_days": true,
+        "disability": {
+          "valid_from": "2026-01-01",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "extra_days": 90
+            }
+          ],
+          "rate": "0"
+        }
       },
       "provenance": {
         "status": "verified",
@@ -3493,15 +3589,15 @@
         },
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-07T12:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-22T21:40:00Z",
           "effective_from": "2009-12-17",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-07T12:00:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T21:40:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-07-ai-unionchimica-completeness"
+          "review_id": "2026-12-22-ai-chimica-pmi-recheck"
         },
-        "transformation": "Art. 45 A (PDF p. 208): the job is kept up to 215 working days up to 6 years of seniority, 260 above, summed over the last 1,095 days (bands of window_days 1095, counts in working days). B (p. 209): 'all'intera retribuzione per i primi 65 giorni lavorativi, 2/3 di essa per i successivi 65 giorni lavorativi ed alla metà di essa per ulteriori 85 giorni lavorativi per anzianità fino a 6 anni; [...] per i primi 85 giorni lavorativi, 2/3 di essa per i successivi 65 giorni lavorativi ed alla metà di essa per ulteriori 110 giorni lavorativi per anzianità oltre 6 anni', counted over the same window (2/3 as 0.6667, the precision of the other CCNL files, rounded up). 'Non daranno corso al raggiungimento del periodo di comporto [...] le degenze ospedaliere debitamente certificate, per un periodo massimo complessivo di giorni 65 lavorativi', and past the comporto by those stays 'il trattamento economico per il periodo eccedente fino ad un massimo di giorni 65 lavorativi è pari al 50%': the stays leave the comporto count up to 65 working days, the pay count keeps them at the reduced 50%. A working day is a day of the worker's full-time week (Employment.full_time_week_days) that is no national holiday; an unstated week counts Mondays to Fridays (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). 'Oltre 6 anni' from 72 completed months (worker-favourable reading of the same date). Renewal of 5 December 2023 (art. 45, PDF p. 11, https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/231206_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2023-2025.pdf, sha256 f889d135befa4d3c5e13952cf57f3a77116a4b58e40e608be5a1ae8fb4d84e2c): 'vengono escluse dal computo del periodo di comporto le assenze per malattia effettuate per sottoporsi a terapie salvavita' (SicknessEpisode.excluded_comporto_days). The renewals of 2016, 2019, 2023 and the ipotesi of 23 February 2026 keep these limits."
+        "transformation": "Art. 45 A (PDF p. 208): the job is kept up to 215 working days up to 6 years of seniority, 260 above, summed over the last 1,095 days (bands of window_days 1095, counts in working days). B (p. 209): 'all'intera retribuzione per i primi 65 giorni lavorativi, 2/3 di essa per i successivi 65 giorni lavorativi ed alla metà di essa per ulteriori 85 giorni lavorativi per anzianità fino a 6 anni; [...] per i primi 85 giorni lavorativi, 2/3 di essa per i successivi 65 giorni lavorativi ed alla metà di essa per ulteriori 110 giorni lavorativi per anzianità oltre 6 anni', counted over the same window (2/3 as 0.6667, the precision of the other CCNL files, rounded up). 'Non daranno corso al raggiungimento del periodo di comporto [...] le degenze ospedaliere debitamente certificate, per un periodo massimo complessivo di giorni 65 lavorativi', and past the comporto by those stays 'il trattamento economico per il periodo eccedente fino ad un massimo di giorni 65 lavorativi è pari al 50%': the stays leave the comporto count up to 65 working days, the pay count keeps them at the reduced 50%. A working day is a day of the worker's full-time week (Employment.full_time_week_days) that is no national holiday; an unstated week counts Mondays to Fridays (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). 'Oltre 6 anni' from 72 completed months (worker-favourable reading of the same date). Renewal of 5 December 2023 (art. 45, PDF p. 11, https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/231206_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2023-2025.pdf, sha256 f889d135befa4d3c5e13952cf57f3a77116a4b58e40e608be5a1ae8fb4d84e2c): 'vengono escluse dal computo del periodo di comporto le assenze per malattia effettuate per sottoporsi a terapie salvavita' (SicknessEpisode.excluded_comporto_days). The renewals of 2016, 2019 and 2023 keep these limits; the ipotesi of 23 February 2026 (art. 45, PDF p. 11, https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/260223_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2026-2028.pdf, sha256 eb9c8320d146545d05513d858d6d0afd724e1038aa597e6a6317c313ae313f2b), in force from 1 January 2026 (art. 77, p. 17), lengthens them: 'Per i lavoratori con disabilità certificata ai sensi della Legge n. 68/99 [...] il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni. Durante tale ulteriore periodo [...] non decorrerà la retribuzione e l'anzianità in riferimento ad ogni istituto' (cumulation.disability, rate 0, Employment.roles certified_disability). The clause says 'giorni' beside limits in 'giorni lavorativi': the 90 are read as working days, the worker-favourable reading."
       }
     },
     "sunday_holidays": {
@@ -3968,17 +4064,54 @@
           "section": "Art. 62 - Preavviso, Chimica - Concia e settori accorpati",
           "quote": "La parte che risolve il rapporto senza l'osservanza dei termini di preavviso di cui alle seguenti lettere A), B), C), D) deve corrispondere all'altra una indennità pari all'importo della retribuzione per il periodo di mancato preavviso."
         },
-        "transformation": "Art. 62 (PDF p. 261, printed 259), the same terms for either cause; groups of art. 11 (p. 56): A) group 4, operai of A, B, C and D: 6 working days up to one year of uninterrupted service, 15 beyond, on any day; B) group 3, qualifica speciale of D (III area) and C (II area), and C) group 2, impiegati, by service up to 5 years, up to 10 and beyond: V area (F, G) 2, 3, 4 months; IV area (E) 1 1/2, 2, 3; III area (D) 1, 1 1/2, 2; II and I area (C, B) 1/2, 1, 1 1/2; D) group 1, quadri (H): 4 months. The qualifica speciale has the terms of the impiegati of its area, so it takes the impiegato ladder. Renewal of 23 February 2026 (p. 15): a resignation after certified training paid by the company in the 36 months before it adds one month, unless the company waives it.",
+        "transformation": "Art. 62 (PDF p. 261, printed 259), the same terms for either cause; groups of art. 11 (p. 56): A) group 4, operai of A, B, C and D: 6 working days up to one year of uninterrupted service, 15 beyond, on any day; B) group 3, qualifica speciale of D (III area) and C (II area), and C) group 2, impiegati, by service up to 5 years, up to 10 and beyond: V area (F, G) 2, 3, 4 months; IV area (E) 1 1/2, 2, 3; III area (D) 1, 1 1/2, 2; II and I area (C, B) 1/2, 1, 1 1/2; D) group 1, quadri (H): 4 months. The qualifica speciale has the terms of the impiegati of its area, so it takes the impiegato ladder. Renewal of 23 February 2026 (p. 15): a resignation after certified training paid by the company in the 36 months before it adds one month, unless the company waives it. Same page: 'Per i lavoratori assunti con contratti di apprendistato, per i quali il rapporto di lavoro si risolva prima dell'eventuale trasformazione a tempo indeterminato, il termine di preavviso è di un mese': apprentice_end_days 30 for a withdrawal at the end of the training. A withdrawal during the training still takes the bands (coverage note).",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-16T21:30:00Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-16T21:30:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-22T21:40:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T21:40:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-16-ai-chimica-pmi-notice"
+          "review_id": "2026-12-22-ai-chimica-pmi-recheck"
+        }
+      },
+      "apprentice_end_days": 30
+    },
+    "hire_cohorts": [
+      {
+        "hired_until": "1990-07-31",
+        "categories": [
+          "impiegato",
+          "quadro"
+        ],
+        "annual_leave_days": "27",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "unionchimica-ccnl-testo-completo-2010",
+              "title": "CCNL Unionchimica Confapi, testo completo 2010 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+              "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+            },
+            "page": "149-150",
+            "section": "Art. 21 - Ferie, Chimica - Concia e settori accorpati",
+            "quote": "A. fino a 10 anni: 4 settimane. B. da oltre 10 a 18 anni: - lavoratori di cui al gruppo 4) dell'art. 11: 4 settimane + 3 giorni dal 1.1.1997. - lavoratori di cui gruppi 1), 2) e 3) dell'art. 11; 5 settimane; C. oltre i 18 anni: - lavoratori di cui al gruppo 4) dell'art. 11: 5 settimane dal 1.1.1996. - lavoratori di cui ai gruppi 1), 2) e 3) dell'art. 11 assunti fino al 31.7.1990: 5 settimane + 2 giorni. - lavoratori di cui ai gruppi 1), 2) e 3) dell'art. 11 assunti dal 01.8.1990: 5 settimane."
+          },
+          "transformation": "Art. 21 C: five weeks of five working days plus two days, 27 days, for the groups 1), 2) and 3) of art. 11 hired by 31 July 1990. The text asks for more than 18 years of service: every worker hired by that day passed them by August 2008, before the first day of this file, so the days are flat. The operai (group 4) keep 25. A worker of group 3 (qualifica speciale) states Employment.category impiegato.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-22T21:40:00Z",
+            "effective_from": "1996-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-22T21:40:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-22-ai-chimica-pmi-recheck"
+          }
         }
       }
-    }
+    ]
   }
 }
