@@ -4744,7 +4744,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "6ef9efc96c01e8bdbfb38d87566235205426506bbd64e01c9118fbaf3d9d9829",
+    "source_hash": "7603d60a10de872d01a3d98b4123158f059e41db59c831e8d691f3025cab393d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8001,6 +8001,7 @@
               "minutes": "70"
             }
           ],
+          "by_programme": true,
           "payout_months_after": 6,
           "premium_band": "OT_DIURNO_FIMAA",
           "provenance": {
@@ -8017,16 +8018,16 @@
               "section": "Protocollo aggiuntivo 4 - Agenti immobiliari FIMAA - Art. 5 - Flessibilità dell'orario",
               "quote": "Ai lavoratori cui si applicherà il criterio previsto al punto 1) verrà riconosciuto un incremento del monte ore annuo dei permessi retribuiti di cui all’art.161 del CCNL Terziario pari a 45 (quarantacinque) minuti per ciascuna settimana di superamento dell’orario settimanale contrattuale."
             },
-            "transformation": "For the employers of the agenti immobiliari FIMAA (EmployerProfile.subsector agenti_immobiliari): a week of the programme of flexibility (FlexibilityWeekEvent) over the 40 hours of art. 2 earns 45 minutes of paid permit up to 44 hours (point 1) and 70 minutes up to 48 (point 2: 'pari a 70 (settanta) minuti per ciascuna settimana'); the week is paid as the normal one ('percepiranno la retribuzione relativa all'orario settimanale contrattuale'). The hours not taken are paid 'con la maggiorazione prevista per le ore di straordinario' (the 15% of art. 8, band OT_DIURNO_FIMAA) 'entro e non oltre il sesto mese successivo a quello corrispondente al termine del programma annuale di flessibilità' (payout_months_after 6), the programme year starting in EmployerProfile.flexibility_programme_month. A week over 48 hours is beyond the regime and earns nothing. Simplification: the clause sets the permit by the regime of the programme (point 1, up to 44 hours: 45 minutes for each week over the contractual hours; point 2, up to 48: 70 minutes), not by the hours of the week; no input states the regime, so the engine reads it from the hours worked, and a week of 41 to 44 hours under a programme of point 2 is credited 45 minutes where the clause owes 70.",
+            "transformation": "For the employers of the agenti immobiliari FIMAA (EmployerProfile.subsector agenti_immobiliari): a week of the programme of flexibility (FlexibilityWeekEvent) over the 40 hours of art. 2 earns 45 minutes of paid permit in a programme up to 44 hours (point 1) and 70 minutes in one up to 48 (point 2: 'pari a 70 (settanta) minuti per ciascuna settimana'); the week is paid as the normal one ('percepiranno la retribuzione relativa all'orario settimanale contrattuale'). The hours not taken are paid 'con la maggiorazione prevista per le ore di straordinario' (the 15% of art. 8, band OT_DIURNO_FIMAA) 'entro e non oltre il sesto mese successivo a quello corrispondente al termine del programma annuale di flessibilità' (payout_months_after 6), the programme year starting in EmployerProfile.flexibility_programme_month. A week over 48 hours is beyond the regime and earns nothing. The permit is the one of the programme agreed (by_programme), whatever the hours of the week: 42 hours in a programme of point 2 earn 70 minutes. The caller states the limit (FlexibilityWeekEvent.programme_hours); unstated, a week up to 44 hours is credited 45 minutes with a notice, and one over 44 can only be of point 2.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-19T09:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T19:46:00Z",
               "effective_from": "2026-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-19T09:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T19:46:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-19-ai-commercio-confcommercio-fimaa-flexibility"
+              "review_id": "2026-12-22-ai-commercio-fimaa-programme"
             }
           }
         }
@@ -10229,6 +10230,27 @@
         "findings": [
           "The study permits had no allowance, so the proportion of art. 95 had nothing to apply to: 40 hours a year for the exams and 150 in three years for the right to study, both reduced for a part-time worker by the hours of art. 88.",
           "The days at a polling station on a rest day or a holiday had no input: L. 69/1992 owes a daily quota on top of the monthly pay or a compensatory rest, one 26th by art. 214."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-commercio-fimaa-programme",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "FIMAA protocol art. 5 of the 2026 text (PDF pp. 528-529), the permit of a week of flexibility by the programme agreed.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.subsector_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "The permit was read from the hours of the week: a week of 41 to 44 hours in a programme up to 48 hours was credited 45 minutes where point 2 owes 70."
         ]
       }
     ],

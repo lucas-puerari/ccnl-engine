@@ -1,7 +1,8 @@
-"""Defaults of the paternity and gender-violence leave, a recall and two permits.
+"""Defaults of the leaves, a recall, a flexible week and two permits.
 
 The fields of :class:`~ccnl_engine.events.PaternityLeaveEvent`,
 :class:`~ccnl_engine.events.GenderViolenceLeaveEvent`,
+:class:`~ccnl_engine.events.FlexibilityWeekEvent`,
 :class:`~ccnl_engine.events.MilitaryRecallEvent`,
 :class:`~ccnl_engine.events.PollingDutyEvent` and
 :class:`~ccnl_engine.events.StudyPermitEvent`.
@@ -35,6 +36,10 @@ LEAVE_DEFAULTS: Mapping[str, FieldDefault] = {
         FactEnforcement.REPORTED,
         "unknown pay of the month before the leave: the indemnity is computed "
         "on the pay of the run, with a missing_fact violence_base_pay blocker",
+    ),
+    "FlexibilityWeekEvent.programme_hours": absence_is_fact(
+        "the permit of the band the hours of the week reach, with a notice where "
+        "the CCNL sets it by the programme and a longer one would earn more"
     ),
     "GenderViolenceLeaveEvent.days": absence_is_fact("no day taken whole"),
     "GenderViolenceLeaveEvent.hours": absence_is_fact("no day taken by the hour"),
