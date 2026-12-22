@@ -259,6 +259,28 @@
           "Art. 32 (p. 34): quadri 4 months, every other worker 2, halved on the resignation of an impiegato, from the 1st or the 16th; the renewal does not replace it.",
           "Corrected: level 1 named only impiegato; its profiles are fattorino, addetto alle pulizie and usciere, and the apprenticeship clause names operai of levels 5 to 1, so level 1 names no category."
         ]
+      },
+      {
+        "id": "2026-12-22-ai-autoscuole-unasca-seniority-threshold",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 23 A) c. 7 and D) c. 1 of the CCNL of 28 February 2023, page images 23 and 25: the seniority of the long comporto and pay.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "Corrected: 'non superiore a 5 anni' and 'superiore a 5 anni': 61 to 60 months.",
+          "The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N."
+        ]
       }
     ]
   },
@@ -1643,7 +1665,7 @@
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "442b7a28420e2ce4ca626f8cd28138169b7ee1647cc0ec8beb381186ce313c3f",
+    "source_hash": "66fe0d150f66b3e078189e901a4b89d2c21b1150b979c7d14523ed08d23cb442",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
@@ -1662,7 +1684,7 @@
             "window_months": 24
           },
           {
-            "seniority_months_from": 61,
+            "seniority_months_from": 60,
             "full_pay_days": 150,
             "comporto_days": 360,
             "window_months": 30
@@ -1683,15 +1705,15 @@
           "section": "Art. 23, clauses 7-8 and D.1-2",
           "quote": "per 8 mesi se aventi anzianità di servizio non superiore a 5 anni; 2) per 12 mesi se aventi anzianità di servizio superiore ai 5 anni. [...] si sommano tutti i periodi di assenza per malattia, ad esclusione di quelli per T.B.C., occorsi al lavoratore durante un arco temporale di 24 mesi per i lavoratori di cui al punto 1) del precedente comma e di 30 mesi per i lavoratori di cui al punto 2). [...] corresponsione dell'intera retribuzione globale mensile per 3 mesi e della metà di essa per altri 5 mesi [...] corresponsione dell'intera retribuzione globale mensile per 5 mesi e della metà di essa per altri 7 [...] Il trattamento sopra stabilito non si cumula con le indennità dovute dall'INPS e dall'INAIL ma le integra per differenza"
         },
-        "transformation": "Ordinary sickness is paid at full monthly remuneration for three months and half for five up to five years of seniority; above five years, full pay for five months and half for seven. The rolling windows are 24 and 30 months respectively. The engine converts each contractual month to 30 days: 90/240 or 150/360 days; the over-five-year band starts at month 61. INPS is part of the target, not additional. T.B.C. exclusion from the cumulative count and requested unpaid post-limit leave are not represented by this ordinary rule.",
+        "transformation": "Ordinary sickness is paid at full monthly remuneration for three months and half for five up to five years of seniority; above five years, full pay for five months and half for seven. The rolling windows are 24 and 30 months respectively. The engine converts each contractual month to 30 days: 90/240 or 150/360 days; the over-five-year band starts at 60 completed months. INPS is part of the target, not additional. T.B.C. exclusion from the cumulative count and requested unpaid post-limit leave are not represented by this ordinary rule. 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-12-11T19:32:56Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-11T19:32:56Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T20:00:12Z",
           "verification_status": "verified",
-          "review_id": "2026-12-11-ai-autoscuole-sickness"
+          "review_id": "2026-12-22-ai-autoscuole-unasca-seniority-threshold"
         }
       }
     },

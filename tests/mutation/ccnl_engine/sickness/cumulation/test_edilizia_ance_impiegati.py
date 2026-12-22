@@ -42,17 +42,17 @@ def _day(treatment: CumulativeTreatment, nth: int) -> tuple[bool, Decimal]:
 @pytest.mark.parametrize(
     ("seniority", "nth", "beyond", "rate"),
     [
+        (23, 180, False, "1"),
+        (23, 181, True, "0"),
         (24, 180, False, "1"),
-        (24, 181, True, "0"),
-        (25, 180, False, "1"),
-        (25, 181, False, "0.5"),
-        (25, 270, False, "0.5"),
-        (25, 271, True, "0"),
-        (73, 181, False, "0.75"),
-        (73, 270, False, "0.75"),
-        (73, 271, False, "0.5"),
-        (73, 360, False, "0.5"),
-        (73, 361, True, "0"),
+        (24, 181, False, "0.5"),
+        (24, 270, False, "0.5"),
+        (24, 271, True, "0"),
+        (72, 181, False, "0.75"),
+        (72, 270, False, "0.75"),
+        (72, 271, False, "0.5"),
+        (72, 360, False, "0.5"),
+        (72, 361, True, "0"),
     ],
 )
 def test_one_illness(seniority: int, nth: int, beyond: bool, rate: str) -> None:

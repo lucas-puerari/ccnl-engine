@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-04-15 |
-| **Last review** | 2026-12-16 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2027-03-01 |
 
 ## Review history
@@ -81,6 +81,7 @@ ritoriale di settore. E.V.R. e percentuale per i riposi annui spettante al lavor
 | 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | The impiegati comporto was called unmodelled under sickness_cumulation_window, resolved by this very bundle: sickness_rules_by_category.impiegato and quadro hold it.<br>The FONDAPI note named the resolved limitation contractual_fund_partial; Allegato Y rules are minimum_days_in_month, extra_months and part_time_proportional. |
 | 2026-12-10 | claude-opus-5-5 (ai) | The worker's share of the sums paid to the Cassa Edile in the INPS base (L. 153/1969 art. 12 c. 6, Normattiva HTML in force from 1 January 1998, sha256 checked, both sentences of c. 6 and c. 4 lett. f located verbatim), against the worked payslip of the Cassa Edile di Vicenza of March 2026 (PDF pp. 1-2, sha256 checked, text extracted with pdftotext). | corrected | The engine kept the worker's share of a Cassa Edile sum in the INPS base in full, already in the gross it is withheld from, and added 15% of it on top: 85% of it too much in the base. Art. 12 c. 6 subjects the sums 'a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo' at 15% only; the worker's share now leaves the base and enters at the share, on the provincial fund rates and on the BilateralFundEvent alike.<br>c. 6 is the special rule of the Casse edili: c. 4 lett. f keeps in the ordinary base the worker's quotas to the other casse, fondi and gestioni, and a sum out of the 15% (a line the provincial Cassa leaves out, the quote di adesione contrattuale) keeps the worker's share in the base in full.<br>The Cassa Edile di Vicenza example, p. 1: '( 2.598,58 - 7,89 + 19,84) 2.610,53', the 0.375% (7.89) deducted, the 15% of the 6.285% of Cassa rates (19.84) added, the quote di adesione contrattuale (4.63 and 13.05) not deducted; note (*): 'sommando alla retribuzione imponibile del mese l'importo derivante dalla moltiplicazione dei primi 4 elementi della paga per il coefficiente percentuale 0,56775%', which is 15% of 6.285% less 0.375%. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The notice of arts. 32 and 71 of the harmonised CCNL of 15 April 2025. | corrected | Arts. 32 and 71 (pp. 66, 99-100): the notice was not encoded; the days from the act to the middle or the end of the month add to the months of the impiegati. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Art. 66 of the harmonised text of 15 April 2025 (PDF pp. 96-97): the seniority of the three points. | corrected | Corrected: 'fino a 2 anni compiuti', 'da oltre 2 anni fino a 6 anni compiuti' and 'superiore a 6 anni compiuti': 25 and 73 to 24 and 72 months.<br>The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N. |
 
 ## Salary table
 

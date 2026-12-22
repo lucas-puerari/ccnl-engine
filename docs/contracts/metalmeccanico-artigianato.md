@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-11-19 |
-| **Last review** | 2026-12-11 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2026-11-01 |
 
 ## Review history
@@ -87,6 +87,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | The INPS rates of the artigianato employees against the INPS tables of 2007 and 2013 and circ. 70/2023. | corrected | The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). |
 | 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | The note named the engine limitation dual_apprenticeship_contributions, resolved: it now states the INPS contributions the engine applies to first- and third-level apprentices (INPS circ. 108/2018 par. 3.4). |
 | 2026-12-11 | coding-agent (ai) | Level 1Q and level 1 monthly allowances, checked against the EBNA 2021 and 2026 sector tables using pdftotext. | corrected | 2021 PDF p. 107 and 2026 PDF p. 149 both state EUR 70 monthly for 1Q and EUR 50 monthly only for level 1 with funzioni direttive; neither supplies an original start date or separate incidence rules. The 2022-01-01 start follows the earliest modelled table. The level-1 allowance is explicitly not scaled by apprenticeship percentage; apprentice entitlement remains a provisional reading. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Art. 73 (PDF p. 147): the seniority of the two treatments of the impiegati. | corrected | Corrected: 'fino a 5 anni compiuti' and 'oltre i 5 anni compiuti': 61 to 60 months.<br>The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N. |
 
 ## Salary table
 
