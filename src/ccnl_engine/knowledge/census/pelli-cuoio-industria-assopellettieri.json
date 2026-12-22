@@ -833,11 +833,14 @@
         "section": "Art. 76"
       },
       "discriminant": "discontinuous_shift_1_05",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_SQUADRE_DISCONTINUI_DAY]",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The bundle shift_work capability is delegated to second level (and cites unrelated 20098.pdf), NOT the 1.05% sellerie premium; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pelli_sellerie_squad_work_text.py::test_squad_hours_take_1_05_percent_of_the_retribuzione_di_fatto[discontinuous-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_pelli_sellerie_squad_work_text.py::test_squad_hours_take_1_05_percent_of_the_retribuzione_di_fatto[discontinuous-night]"
+      ],
+      "remediation": "Recheck art. 76 at the next renewal: Employment.roles discontinuo with the shift hours on rotating shifts over the 24 hours."
     },
     {
       "id": "overtime_festive_50",
@@ -1628,11 +1631,14 @@
         "section": "Art. 104"
       },
       "discriminant": "sellerie_1_05",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:shift_premium",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_SQUADRE_SELLERIE_DAY]",
       "calculation": "shift_premium",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The bundle shift_work capability is delegated to second level (and cites unrelated 20098.pdf), NOT the 1.05% sellerie premium; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pelli_sellerie_squad_work_text.py::test_squad_hours_take_1_05_percent_of_the_retribuzione_di_fatto[sellerie-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_pelli_sellerie_squad_work_text.py::test_squad_hours_take_1_05_percent_of_the_retribuzione_di_fatto[sellerie-night]"
+      ],
+      "remediation": "Recheck art. 104 at the next renewal. Not modelled: no premium on a schedule reduced to 11 hours a day for two squads or 13.5 for three (the caller does not declare those as squad hours)."
     },
     {
       "id": "shift_work_sellerie",
@@ -1643,11 +1649,14 @@
         "section": "Art. 104"
       },
       "discriminant": "sellerie",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:shift_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_SQUADRE_SELLERIE_DAY]",
       "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The bundle shift_work capability is delegated to second level (and cites unrelated 20098.pdf), NOT the 1.05% sellerie premium; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pelli_sellerie_squad_work_text.py::test_squad_hours_take_1_05_percent_of_the_retribuzione_di_fatto[sellerie-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_pelli_sellerie_squad_work_text.py::test_squad_hours_take_1_05_percent_of_the_retribuzione_di_fatto[sellerie-night]"
+      ],
+      "remediation": "Recheck art. 104 at the next renewal. Not modelled: no premium on a schedule reduced to 11 hours a day for two squads or 13.5 for three (the caller does not declare those as squad hours)."
     },
     {
       "id": "sickness_apprentice_2023",
@@ -2197,11 +2206,14 @@
         "section": "Art. 31, 6"
       },
       "discriminant": "fixed_term_early_resignation",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.fixed_term_resignation",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_a_fixed_term_resigned_early_owes_the_notice[operaio]",
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_a_fixed_term_resigned_early_owes_the_notice[impiegato]"
+      ],
+      "remediation": "Art. 31: the operai one week, the others the resignation terms of arts. 89 and 98; recheck at the next renewal whether art. 31 still confirms the week."
     },
     {
       "id": "termination_notice_fixed_term_early_resignation_2023",
@@ -2212,11 +2224,14 @@
         "section": "Art. 31"
       },
       "discriminant": "fixed_term_early_resignation_2023",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.fixed_term_resignation",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_a_fixed_term_resigned_early_owes_the_notice[operaio]",
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_a_fixed_term_resigned_early_owes_the_notice[impiegato]"
+      ],
+      "remediation": "Art. 31: the operai one week, the others the resignation terms of arts. 89 and 98; recheck at the next renewal whether art. 31 still confirms the week."
     },
     {
       "id": "termination_notice_impiegati_2023",
@@ -2368,11 +2383,14 @@
         "section": "Art. 51"
       },
       "discriminant": "refused_transfer",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_a_refused_transfer_is_a_dismissal[refused-transfer]",
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_a_refused_transfer_is_a_dismissal[reserved-at-hiring]"
+      ],
+      "remediation": "Art. 51: the caller states a refused transfer as a dismissal (EmploymentPeriod.ended_by), with just cause for an impiegato of level 6 or 5 whose hiring reserved the transfer and no force majeure; recheck at the next renewal."
     },
     {
       "id": "termination_tfr_advance_two_times_large_employer",
@@ -2518,11 +2536,15 @@
         "section": "Art. 50"
       },
       "discriminant": "excess_travel_hours",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:travel",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.travel_allowance",
       "calculation": "travel",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pelli_travel_hours_text.py::test_each_travel_hour_pays_the_hourly_minimo",
+        "tests/knowledge/ccnl_engine/working_time/test_pelli_travel_hours_text.py::test_one_hour",
+        "tests/knowledge/ccnl_engine/working_time/test_pelli_travel_hours_text.py::test_nothing_within_the_municipality"
+      ],
+      "remediation": "Recheck art. 50 at the next renewal; the workers not subject to the limit of the working hours are left to the caller."
     },
     {
       "id": "travel_reimbursed_expenses",
@@ -2535,9 +2557,9 @@
       "discriminant": "reimbursed_expenses",
       "rule": "ccnl/pelli-cuoio-industria-assopellettieri:travel",
       "calculation": "travel",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "remediation": "Travel, board and lodging are refunded on a documented note or an agreed amount: an expense refund outside the pay, which the caller books apart."
     },
     {
       "id": "travel_travel_time",
@@ -2548,11 +2570,15 @@
         "section": "Art. 50"
       },
       "discriminant": "travel_time",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:travel",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.travel_allowance",
       "calculation": "travel",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pelli_travel_hours_text.py::test_each_travel_hour_pays_the_hourly_minimo",
+        "tests/knowledge/ccnl_engine/working_time/test_pelli_travel_hours_text.py::test_one_hour",
+        "tests/knowledge/ccnl_engine/working_time/test_pelli_travel_hours_text.py::test_nothing_within_the_municipality"
+      ],
+      "remediation": "Recheck art. 50 at the next renewal; the workers not subject to the limit of the working hours are left to the caller."
     },
     {
       "id": "union_dues_authorised",

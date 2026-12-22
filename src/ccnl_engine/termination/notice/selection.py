@@ -20,8 +20,9 @@ from ccnl_engine.types import present
 if TYPE_CHECKING:
     from datetime import date
 
+    from ccnl_engine.termination.notice.band.models import NoticeBand
     from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
-    from ccnl_engine.termination.notice.models import NoticeBand, NoticeRules
+    from ccnl_engine.termination.notice.models import NoticeRules
     from ccnl_engine.termination.notice.rules import NoticePeriod
     from ccnl_engine.termination.notice.services import NoticeTerms
 
