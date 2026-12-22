@@ -1,6 +1,8 @@
 """Result of deriving a contractual hourly base from sourced pay elements."""
 
-from dataclasses import dataclass
+from __future__ import annotations
+
+from dataclasses import dataclass, replace
 from decimal import Decimal
 
 from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
@@ -22,6 +24,8 @@ class HourlyBase:
         direct: Whether the rate is printed as an hourly minimum, rather
             than derived from monthly pay. The monthly and divisor fields
             are placeholders in that case and are not reported as inputs.
+        hour_divisor: Divisor of the paid hour, when the rate is that of a
+            maggiorazione with a divisor of its own; ``None`` for the same.
     """
 
     rate: Decimal
@@ -31,6 +35,30 @@ class HourlyBase:
     components: tuple[tuple[str, Decimal], ...]
     individual: str = "none"
     direct: bool = False
+    hour_divisor: Decimal | None = None
+
+    @property
+    def hour_rate(self) -> Decimal:
+        """The rate the hour itself is paid at, apart from its maggiorazione."""
+        if self.hour_divisor is None:
+            return self.rate
+        return self.monthly / self.hour_divisor
+
+    def over(self, premium_divisor: Decimal | None) -> HourlyBase:
+        """Return the base of a maggiorazione with a divisor of its own.
+
+        Returns:
+            The same monthly pay over ``premium_divisor``, the hour keeping
+            its own divisor; the base unchanged without one.
+        """
+        if premium_divisor is None:
+            return self
+        return replace(
+            self,
+            rate=self.monthly / premium_divisor,
+            divisor=premium_divisor,
+            hour_divisor=self.divisor,
+        )
 
     def inputs(self) -> dict[str, Decimal | str]:
         """Return the decision inputs that show how the rate was built.

@@ -210,6 +210,10 @@ class Level(BaseModel):
         base_salary: Time-series of monthly base salaries for this level.
         hourly_divisor: Optional level-specific monthly hourly divisor; without
             it the contract-wide divisor applies.
+        premium_hourly_divisor: Divisor of the hour the maggiorazioni are a
+            share of, when it is not the one the hour is paid at
+            (Unionchimica art. 17, quadri: 165 "ai soli effetti del calcolo
+            delle maggiorazioni", 175 for the hour); ``None`` for the same.
         hourly_base_method: Optional level-specific hourly pay elements.
         hourly_base_provenance: Verified source for the level's ordinary hourly
             pay elements when they differ from the contract-wide policy.
@@ -244,6 +248,7 @@ class Level(BaseModel):
     description: str
     base_salary: TimeSeries
     hourly_divisor: TimeSeries | None = None
+    premium_hourly_divisor: TimeSeries | None = None
     hourly_base_method: HourlyBaseMethod | None = None
     hourly_base_provenance: RuleProvenance | None = None
     valid_until: date | None = None
