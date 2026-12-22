@@ -34,35 +34,16 @@ from ccnl_engine.event.facade import (
     AbsenceEvent,
     ArrearsEvent,
     BilateralFundEvent,
-    BoardLodgingEvent,
     BoardTakenEvent,
     BonusEvent,
-    DisabilityPermitEvent,
-    ExtraordinaryLeaveEvent,
-    FlexibilityWeekEvent,
-    GenderViolenceLeaveEvent,
-    HardshipWorkEvent,
     HolidayWorkEvent,
-    HourlyParentalLeaveEvent,
-    IntermittentAvailabilityEvent,
-    LeaveTakenEvent,
-    MaternityLeaveEvent,
-    MealIndennityEvent,
     NightShiftEvent,
-    NoticeIndemnityEvent,
-    NursingRestEvent,
     OvertimeEvent,
-    ParentalLeaveEvent,
-    PaternityLeaveEvent,
     ShiftWorkEvent,
     SickLeaveEvent,
-    SicknessEpisode,
-    StandbyEvent,
     TerminationTFREvent,
-    TrainingHoursEvent,
     TravelAllowanceEvent,
     WelfareEvent,
-    WorkInjuryEvent,
 )
 from ccnl_engine.event.standard.handlers import (
     _standard_event_gross,
@@ -200,32 +181,9 @@ def _amount(event: WorkEvent) -> Decimal | None:
         return money(sum(stated, event.live_in_value or Decimal(0)))
     if isinstance(event, _CASH_EVENTS):
         return _standard_event_gross(event)
-    if isinstance(
-        event,
-        (
-            SicknessEpisode,
-            StandbyEvent,
-            IntermittentAvailabilityEvent,
-            LeaveTakenEvent,
-            FlexibilityWeekEvent,
-            MaternityLeaveEvent,
-            PaternityLeaveEvent,
-            GenderViolenceLeaveEvent,
-            ParentalLeaveEvent,
-            DisabilityPermitEvent,
-            NursingRestEvent,
-            BoardLodgingEvent,
-            MealIndennityEvent,
-            HardshipWorkEvent,
-            TrainingHoursEvent,
-            HourlyParentalLeaveEvent,
-            NoticeIndemnityEvent,
-            ExtraordinaryLeaveEvent,
-            WorkInjuryEvent,
-        ),
-    ):  # pragma: no cover
-        return Decimal(0)  # no caller rule: never asked
-    return event.amount
+    if isinstance(event, WelfareEvent | ArrearsEvent | TerminationTFREvent):
+        return event.amount
+    return Decimal(0)  # pragma: no cover - an event without a caller rule
 
 
 def _value(value: object) -> Decimal | str:

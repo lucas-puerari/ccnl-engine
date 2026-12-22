@@ -1,8 +1,11 @@
-"""Defaults of the paternity and the gender-violence leave and of a flexible week.
+"""Defaults of the leaves, a recall, a flexible week and two permits.
 
 The fields of :class:`~ccnl_engine.events.PaternityLeaveEvent`,
-:class:`~ccnl_engine.events.GenderViolenceLeaveEvent` and
-:class:`~ccnl_engine.events.FlexibilityWeekEvent`.
+:class:`~ccnl_engine.events.GenderViolenceLeaveEvent`,
+:class:`~ccnl_engine.events.FlexibilityWeekEvent`,
+:class:`~ccnl_engine.events.MilitaryRecallEvent`,
+:class:`~ccnl_engine.events.PollingDutyEvent` and
+:class:`~ccnl_engine.events.StudyPermitEvent`.
 """
 
 from __future__ import annotations
@@ -18,7 +21,7 @@ if TYPE_CHECKING:
 
 __all__ = ["LEAVE_DEFAULTS"]
 
-#: Classification of each defaulted field of the two leaves.
+#: Classification of each defaulted field of these events.
 LEAVE_DEFAULTS: Mapping[str, FieldDefault] = {
     "PaternityLeaveEvent.paternity_base_pay": requires_fact(
         "paternity_leave",
@@ -42,5 +45,25 @@ LEAVE_DEFAULTS: Mapping[str, FieldDefault] = {
     "GenderViolenceLeaveEvent.hours": absence_is_fact("no day taken by the hour"),
     "GenderViolenceLeaveEvent.days_taken_before": absence_is_fact(
         "no day of the same leave taken before within the three years"
+    ),
+    "MilitaryRecallEvent.military_pay": requires_fact(
+        "military_recall",
+        "event.military_pay",
+        FactEnforcement.REPORTED,
+        "unknown military treatment: the days past the months at the whole pay "
+        "are not paid, with a missing_fact military_pay blocker",
+    ),
+    "MilitaryRecallEvent.full_pay_months_used": absence_is_fact(
+        "no month at the whole pay of an earlier recall in the year"
+    ),
+    "PollingDutyEvent.compensatory_rest": requires_fact(
+        "polling_duty",
+        "event.compensatory_rest",
+        FactEnforcement.REPORTED,
+        "unknown choice between the pay and the rest: the days are not paid, "
+        "with a missing_fact compensatory_rest blocker",
+    ),
+    "StudyPermitEvent.hours_taken_before": absence_is_fact(
+        "no hour of the same permit taken before in the period of the allowance"
     ),
 }

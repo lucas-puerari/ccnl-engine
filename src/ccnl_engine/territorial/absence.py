@@ -41,6 +41,7 @@ from ccnl_engine.absence.insured.parental.hourly.inputs import (
 )
 from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
 from ccnl_engine.absence.insured.permit.inputs import DisabilityPermitEvent
+from ccnl_engine.absence.insured.recall.inputs import MilitaryRecallEvent
 from ccnl_engine.absence.insured.rest.inputs import NursingRestEvent
 from ccnl_engine.absence.insured.violence.inputs import GenderViolenceLeaveEvent
 from ccnl_engine.agreement.validity.rules import TimeSeries
@@ -147,11 +148,18 @@ def _whole(event: object) -> Iterable[date]:
 
     Returns:
         The days of a sickness, a parental, extraordinary, paternity or
-        gender-violence leave taken whole, an unpaid absence of days and a
-        maternity leave after its first five months; none for another event.
+        gender-violence leave taken whole, a recall to arms, an unpaid
+        absence of days and a maternity leave after its first five months;
+        none for another event.
     """
     if isinstance(
-        event, (SicknessEpisode, ParentalLeaveEvent, ExtraordinaryLeaveEvent)
+        event,
+        (
+            SicknessEpisode,
+            ParentalLeaveEvent,
+            ExtraordinaryLeaveEvent,
+            MilitaryRecallEvent,
+        ),
     ):
         return _span(event.started_on, event.ended_on)
     if isinstance(event, MaternityLeaveEvent):

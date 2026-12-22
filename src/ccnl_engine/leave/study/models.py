@@ -1,0 +1,81 @@
+"""The hours of paid study permits a CCNL grants.
+
+Commercio art. 169 c. 2 (2026 text, PDF p. 191): to the students who sit
+exams "altri 5 giorni retribuiti, pari a 40 ore lavorative all'anno, per la
+relativa preparazione"; art. 174 (PDF p. 195): "permessi retribuiti per un
+massimo di 150 ore pro capite in un triennio".  Art. 95 (PDF p. 96) sizes
+both for a part-time worker by art. 88: the reduced over the full hours.
+"""
+
+from __future__ import annotations
+
+from decimal import Decimal  # noqa: TC003
+from enum import StrEnum
+
+from pydantic import BaseModel, ConfigDict, Field
+
+from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
+
+__all__ = ["StudyPermitAllowance", "StudyPermitKind", "StudyPermits"]
+
+
+class StudyPermitKind(StrEnum):
+    """What a paid study permit is for.
+
+    Attributes:
+        EXAM_PREPARATION: To prepare an exam, on top of the days of the
+            exams themselves (art. 10 L. 300/1970).
+        RIGHT_TO_STUDY: To attend a course of study.
+    """
+
+    EXAM_PREPARATION = "exam_preparation"
+    RIGHT_TO_STUDY = "right_to_study"
+
+
+class StudyPermitAllowance(BaseModel):
+    """The hours of one kind of study permit a full-time worker is granted.
+
+    Attributes:
+        hours: Hours of the whole period.
+        years: Years the hours are granted for.
+        part_time_proportional: Whether a part-time worker's hours are in
+            the proportion of the reduced to the full weekly hours.
+        provenance: Source of the hours and of the proportion.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    hours: Decimal = Field(gt=0)
+    years: int = Field(ge=1)
+    part_time_proportional: bool
+    provenance: RuleProvenance
+
+    def hours_for(self, part_time_ratio: Decimal | None) -> Decimal:
+        """Return the hours of a worker of ``part_time_ratio``.
+
+        Returns:
+            The hours, in proportion for a part-time worker when the CCNL
+            says so; ``None`` is a full-time worker.
+        """
+        if part_time_ratio is None or not self.part_time_proportional:
+            return self.hours
+        return self.hours * part_time_ratio
+
+
+class StudyPermits(BaseModel):
+    """The study permits of a CCNL, by :class:`StudyPermitKind`."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    exam_preparation: StudyPermitAllowance | None = None
+    right_to_study: StudyPermitAllowance | None = None
+
+    def of(self, kind: StudyPermitKind) -> StudyPermitAllowance | None:
+        """Return the allowance of ``kind``.
+
+        Returns:
+            The allowance, ``None`` when the CCNL grants none.
+        """
+        if kind is StudyPermitKind.EXAM_PREPARATION:
+            return self.exam_preparation
+        return self.right_to_study
