@@ -1581,7 +1581,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/occhiali-occhialeria-industria",
       "ruleset_version": "2026.2",
-      "source_hash": "d26ef38b3adbea9e8c668788a9d98465049869c76de062f2e6c892d74caad11c",
+      "source_hash": "ac55bc9ce28da641acb0d8222c4b7d2556f1b0aa9bf0cde53bb3b4997fb42d0c",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/occhiali-occhialeria-industria.json.gz"
@@ -4241,7 +4241,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "1e9a5c1a05e909531d609b89af79999b2704b396aa202c731654366c7c597222",
+      "source_hash": "5cb36cb3654e54978dc19622d6a806795ffedf54891256eb11a24a9b3628b550",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/occhiali-occhialeria-industria.json.gz",
