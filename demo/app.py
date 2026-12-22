@@ -183,6 +183,34 @@ def list_ccnls() -> str:
     return json.dumps(result)
 
 
+def default_year() -> str:
+    """Return the JSON number of the year the demo computes.
+
+    Returns:
+        The latest bundled tax year that is not in the future.
+    """
+    return json.dumps(_DEFAULT_YEAR)
+
+
+def lists() -> str:
+    """Return every list the forms offer before a CCNL is chosen.
+
+    Listing the CCNLs reads and verifies the whole bundle, seconds in a
+    browser: the site build writes this as ``lists.json``, and a page calls
+    it only when that file is missing or made for another year.
+
+    Returns:
+        JSON ``{year, ccnls, regioni, comuni, provinces}``.
+    """
+    return json.dumps({
+        "year": _DEFAULT_YEAR,
+        "ccnls": json.loads(list_ccnls()),
+        "regioni": json.loads(list_regioni()),
+        "comuni": json.loads(list_comuni()),
+        "provinces": json.loads(list_provinces()),
+    })
+
+
 def _months_in_force(ccnl_id: str, year: int) -> dict[str, list[int]]:
     """Return the months of ``year`` each level of the CCNL can be paid in.
 

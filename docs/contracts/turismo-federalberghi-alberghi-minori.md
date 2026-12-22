@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-05 |
-| **Last review** | 2026-12-18 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2027-11-01 |
 
 ## Review history
@@ -89,6 +89,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-18 | claude-opus-5-5 (ai) | The FAST enrolment fee of art. 163 c. 5, ipotesi 5 luglio 2024, p. 47. | corrected | Art. 163 c. 5: 'All'atto dell'iscrizione è dovuta al fondo una quota costitutiva una tantum [...] pari a euro 15,00 per ciascun lavoratore iscritto, a carico del datore di lavoro', from 1 July 2014; the bundle had no fee. |
 | 2026-12-18 | claude-opus-5-5 (ai) | Arts. 70 and 73-76 part-time supplementary, flexible and elastic hours | confirmed | Art. 70 c. 5 (PDF p. 97): flat 30% on the pay of supplementary hours; art. 74 c. 3 (p. 98): 1.5% alone on moved hours; art. 75 c. 2 (pp. 98-99): the hour plus 31.5% on added hours; art. 76 c. 1 keeps the premiums out of every other institute. The renewals of 2014 and 2024 read do not replace arts. 70-76. |
 | 2026-12-18 | claude-opus-5-5 (ai) | leave accrual of a partial month | confirmed | Art. 225 c. 1 (p. 183): the days worked of a partial month accrue in 26ths for ferie and permessi as for the 13th and 14th; the month credit was missing, so a partial month accrued nothing. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Art. 177 bis c. 7 of the renewal of 5 July 2024, PDF p. 50 read again by OCR for the minor hotels, and art. 199 c. 1, p. 57. | corrected | The extension had no data, so a day past the 90 statutory ones was refused: c. 7, in the general part, adds three months on request at the last pay, 90 days paid by the employer. |
 
 ## Salary table
 

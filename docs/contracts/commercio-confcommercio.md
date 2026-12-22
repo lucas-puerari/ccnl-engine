@@ -30,10 +30,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
+| **Core payroll path** | ⚠️ |
+| **Limits of this contract** | base_salary |
 
-5 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+6 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -119,6 +119,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | Fon.Te. enrolment fee: the operating instructions of 28 November 2025 (p. 11) against Allegato 10 point 4 of the 2026 text. | corrected | The enrolment fee of Fon.Te., 11.88 EUR of the employer and 3.62 of the worker for every member, explicit or tacit, was not modelled; the fund's current instructions confirm the split of the 1996 protocol in euro. |
 | 2026-12-22 | claude-opus-5-5 (ai) | Art. 17 of the 2026 text (PDF pp. 39-40), the gender-violence leave, against art. 24 D.Lgs. 80/2015 and INPS circ. 65/2016. | corrected | The leave had no event: art. 17 repeats the 90 statutory days, the indemnity INPS pays through the employer and the hourly half day, and adds 90 more days on request, paid by the employer at 100% of the current pay. |
 | 2026-12-22 | claude-opus-5-5 (ai) | Art. 233 of the 2026 text (PDF p. 237), the value of the board and lodging of a live-in worker, with the TFR exclusion of art. 253 (PDF p. 247). | corrected | The board of a live-in worker had no value: art. 233 sets half, a third, a quarter and a fifth of the retribuzione di fatto of art. 212 where no local rule applies; the series starts on 1 April 2024, the start the bundle gives the renewal the 2026 Testo Unico consolidates. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Art. 259 (PDF p. 250), the contributo di assistenza contrattuale, and art. 4 (PDF pp. 26-27), the indennità di vacanza contrattuale. | corrected | Art. 259 leaves the measure of the contribution to separate agreements. The documents of the Confcommercio associations give it: 1.20% of the gross pay at the employer's charge (W020) and 0.10% at the worker's (Covelco, W030); 0.40% each of paga base and contingenza in Bolzano.<br>Maintainer decision of 22 December 2026: posted only when the employer names it, with a notice otherwise.<br>Art. 4: the vacancy allowance cannot arise before 1 October 2027 and needs the 2027 forecast of the IPCA net of imported energy: limitation awaiting publication. |
 | 2026-12-22 | claude-opus-5-5 (ai) | Art. 182 of the 2026 text (PDF p. 202), the recall to arms, against L. 653/1940 artt. 1-7 and the INPS service page on the indemnity. | corrected | The recall had no event: art. 182 keeps the post, counts the period for the seniority steps and the notice alone, keeps the normal pay in the TFR base and refers to L. 653/1940, whose indemnity INPS pays the impiegati of the commerce directly and the employer advances to the others. |
 
 ## Salary table
@@ -211,6 +212,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
     **Remediation:** Resolved: PeriodFacts.commission_fixed_part and work_rules.commission_guarantee (review of 2026-11-28).
+
+!!! warning "commercio-confcommercio/vacancy_allowance_2027 · base_salary · impact yes · awaiting_publication"
+    INDENNITÀ DI VACANZA CONTRATTUALE (art. 4, PDF pp. 26-27): the CCNL expires on 31 March 2027. Without a renewal, 'dopo un periodo di sei mesi dalla data di scadenza', or from the platform when later, the worker is owed for fourteen months 'un elemento provvisorio della retribuzione', 30% of the forecast IPCA net of imported energy of the year on the minimi and the ex contingenza. The forecast of 2027 is not published and the renewal is not known: the runs from 1 October 2027 do not hold it.
+
+    **Applies when:** `base_salary` applies; from 2027-10-01.
+
+    **Remediation:** Renewed by 30 September 2027: resolve it on the new text. Otherwise add the element of art. 4 from 1 October 2027 at 30% of the 2027 forecast.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.

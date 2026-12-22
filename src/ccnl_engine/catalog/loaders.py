@@ -145,6 +145,16 @@ def contract_summary(ccnl: CCNL) -> ContractSummary:
 
 
 @cache
+def _bundled_summary(slug: str) -> ContractSummary:
+    """Load the summary of one bundled CCNL (result is cached).
+
+    Returns:
+        The :class:`ContractSummary` of the CCNL with this slug.
+    """
+    return contract_summary(load_ccnl(slug))
+
+
+@cache
 def _load_all() -> tuple[ContractSummary, ...]:
     """Load the summary of every bundled CCNL file (result is cached).
 
@@ -152,7 +162,7 @@ def _load_all() -> tuple[ContractSummary, ...]:
         Tuple of :class:`ContractSummary` sorted by ccnl_id.
     """
     items = (
-        contract_summary(load_ccnl(resource.name.removesuffix(".json")))
+        _bundled_summary(resource.name.removesuffix(".json"))
         for resource in resources(AGREEMENTS)
     )
     return tuple(sorted(items, key=lambda item: item.ccnl_id))
@@ -208,7 +218,8 @@ def resolve_contract(
 def get_ccnl(ccnl_id: str) -> ContractSummary:
     """Resolve a bundled CCNL by slug or CNEL code.
 
-    See :func:`resolve_contract`.
+    A slug loads its own file only; a CNEL code, or an unknown identifier,
+    is searched among every bundled CCNL.  See :func:`resolve_contract`.
 
     Args:
         ccnl_id: A slug (e.g. ``"metalmeccanico-federmeccanica"``) or CNEL
@@ -217,6 +228,9 @@ def get_ccnl(ccnl_id: str) -> ContractSummary:
     Returns:
         The matching :class:`ContractSummary`.
     """
+    require_str(ccnl_id, "ccnl_id", feature="catalog")
+    if any(r.name == f"{ccnl_id}.json" for r in resources(AGREEMENTS)):
+        return _bundled_summary(ccnl_id)
     return resolve_contract(_load_all(), ccnl_id)
 
 

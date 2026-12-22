@@ -4,7 +4,9 @@ A fund with an elemento distinto, or one way of a group, is a choice the
 employer states (``EmployerProfile.contractual_funds``): left unstated, it
 is a missing fact.  A fund ``default_paid`` is posted when the employer
 states no funds, with a notice that does not block the run, and only when
-named once the employer states them.  A fund of named provinces is
+named once the employer states them.  A fund ``on_statement``, whose
+measure the CCNL leaves to other agreements (Commercio art. 259), is posted
+only when named, with a notice when no funds are stated.  A fund of named provinces is
 posted only when the work province is one of them; an unstated province
 posts none, with a notice that does not block the run.
 """
@@ -28,11 +30,13 @@ __all__ = [
     "CAPABILITY",
     "FACT",
     "IDLE_SHARE",
+    "ON_STATEMENT",
     "PROVINCE_UNSTATED",
     "by_default",
     "default_notice",
     "fund_notices",
     "idle_notice",
+    "statement_notice",
     "unknown_issue",
 ]
 
@@ -42,6 +46,8 @@ CAPABILITY = "contractual_funds"
 FACT = "contractual_funds"
 #: Code of the notice of the funds paid by default.
 BY_DEFAULT = "contractual_funds_by_default"
+#: Code of the notice of the funds posted only when the employer names them.
+ON_STATEMENT = "contractual_funds_on_statement"
 #: Code of the notice of a worker's share not withheld in a month not worked.
 IDLE_SHARE = "contractual_fund_share_not_withheld"
 #: Code of the notice of a fund of named provinces, the work province unstated.
@@ -54,12 +60,44 @@ def by_default(funds: _Funds, stated: frozenset[str] | None) -> _Funds:
     """Return the funds the run pays, less those the employer leaves out.
 
     Returns:
-        ``funds`` when the employer states none; else without the funds
-        paid by default the employer does not name.
+        ``funds`` without those ``on_statement`` when the employer states
+        none; else without the funds of either kind it does not name.
     """
     if stated is None:
-        return funds
-    return tuple(f for f in funds if not f.default_paid or f.code in stated)
+        return tuple(f for f in funds if not f.on_statement)
+    return tuple(
+        f for f in funds if f.code in stated or not (f.default_paid or f.on_statement)
+    )
+
+
+def statement_notice(
+    funds: _Funds, stated: frozenset[str] | None
+) -> tuple[CalculationIssue, ...]:
+    """Return the notice of the funds the employer has to name.
+
+    Returns:
+        A provisional, non-blocking notice naming the funds ``on_statement``
+        when the employer states no funds; nothing otherwise.
+    """
+    named = [f.code for f in funds if f.on_statement]
+    if stated is not None or not named:
+        return ()
+    return (
+        CalculationIssue(
+            code=ON_STATEMENT,
+            message=(
+                f"the CCNL provides for {', '.join(named)} and leaves the "
+                "measure to other agreements, which differ by province: "
+                "nothing is posted; name it in "
+                "EmployerProfile.contractual_funds if the employer pays it"
+            ),
+            status=CalculationStatus.PROVISIONAL,
+            cause=IssueCause.RULE,
+            fact=FACT,
+            capability=CAPABILITY,
+            blocks=False,
+        ),
+    )
 
 
 def default_notice(
@@ -98,15 +136,20 @@ def fund_notices(
     """Return the notices of the funds of the run.
 
     Returns:
-        Those of :func:`default_notice`, :func:`idle_notice` and
-        :func:`province_notice`.
+        Those of :func:`default_notice`, :func:`statement_notice`,
+        :func:`idle_notice` and :func:`province_notice`, the funds of the
+        CCNL ``on_statement`` that cover the work province included.
     """
+    listed, province = (
+        ctx.contract.ccnl.parameters.health_funds,
+        ctx.request.work_province,
+    )
+    here = tuple(f for f in listed if f.provinces is None or province in f.provinces)
     return (
         *default_notice(funds, stated),
+        *statement_notice(here, stated),
         *idle_notice(funds, ctx.proration.idle),
-        *province_notice(
-            ctx.contract.ccnl.parameters.health_funds, ctx.request.work_province
-        ),
+        *province_notice(listed, province),
     )
 
 
@@ -122,7 +165,7 @@ def province_notice(
         A provisional, non-blocking notice naming the funds not posted when
         ``PeriodFacts.work_province`` is not stated; nothing otherwise.
     """
-    named = [f.code for f in funds if f.provinces is not None]
+    named = [f.code for f in funds if f.provinces and not f.on_statement]
     if province is not None or not named:
         return ()
     return (

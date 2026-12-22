@@ -4,19 +4,23 @@
 ``demo/`` reaches the published site with no list to keep in step.  Run
 with::
 
-    python scripts/distribution/site/build.py --wheels demo/release/packages \
-        --pdfjs demo/release/node_modules/pdfjs-dist/build --build local \
-        --out demo/release/site
+    uv run python scripts/distribution/site/build.py \
+        --wheels demo/release/packages \
+        --pdfjs demo/release/node_modules/pdfjs-dist/build \
+        --build local --out demo/release/site
 
 ``WHEEL_VERSION`` becomes the version of the wheel found and
 ``WHEEL_BUILD`` the name of the deploy, which keeps a cached script or
-wheel of an earlier deploy from being reused.
+wheel of an earlier deploy from being reused.  ``lists.json`` holds the
+lists of the forms, made here by ``app.py`` once and not by every visitor;
+it needs the engine installed, so run the script with ``uv run``.
 """
 
 from __future__ import annotations
 
 import argparse
 import re
+import runpy
 import shutil
 from pathlib import Path
 from typing import TYPE_CHECKING, Final
@@ -88,6 +92,8 @@ def assemble(wheels: Path, pdfjs: Path, build: str, out: Path) -> None:
         text = source.read_text(encoding="utf-8")
         text = text.replace("WHEEL_VERSION", version).replace("WHEEL_BUILD", build)
         (out / source.name).write_text(text, encoding="utf-8")
+    lists: str = runpy.run_path(str(DEMO / "app.py"))["lists"]()
+    (out / "lists.json").write_text(lists, encoding="utf-8")
     shutil.copytree(DEMO / "localization", out / "i18n")
     for source, target in (
         (wheel, out / "wheels" / build / wheel.name),
