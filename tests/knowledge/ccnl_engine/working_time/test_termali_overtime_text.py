@@ -16,6 +16,10 @@ Sunday 15 March, ten hours in all:
   11.0181 x (8 x 1.65 + 2 x 1.90) = 187.31;
 - eight of holiday work and two of overtime: 9.1235 x 2 x 1.65 = 30.11,
   11.0181 x 2 x 1.90 = 41.87.
+
+Art. 15, nota a verbale (PDF pp. 31-32): levels 3, 4 and 5 hold impiegati and
+operai.  The impiegato of level 4 has the column of the impiegati on the same
+quota: day 9.1235 x 2 x 1.40 = 25.55, holiday and night x 1.65 = 30.11.
 """
 
 from __future__ import annotations
@@ -35,12 +39,14 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
+from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
     SeniorityFact,
     SenioritySource,
+    WorkerCategory,
 )
 from ccnl_engine.working_time.inputs import (
     HolidayWorkEvent,
@@ -59,9 +65,13 @@ pytestmark = pytest.mark.census("aziende-termali-federterme")
 
 _HIRED = date(2025, 1, 1)
 _SUNDAY = date(2026, 3, 15)
+#: The category of the worker of the runs of each level.
+_BY_LEVEL = {"4": WorkerCategory.OPERAIO, "2": WorkerCategory.IMPIEGATO}
 
 
-def _run(level: str, *events: WorkEvent) -> PeriodResult:
+def _run(
+    level: str, *events: WorkEvent, category: WorkerCategory | None = None
+) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 3),
@@ -69,6 +79,7 @@ def _run(level: str, *events: WorkEvent) -> PeriodResult:
             employment=Employment(
                 ccnl_id="aziende-termali-federterme",
                 level_code=level,
+                category=category or _BY_LEVEL.get(level),
                 contract_type=Permanent(),
                 employment_period=EmploymentPeriod(_HIRED, None),
                 seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
@@ -86,6 +97,7 @@ def _paid(
     kind: OvertimeKind,
     *shifts: ShiftWorkEvent,
     turnista: bool | None = None,
+    category: WorkerCategory | None = None,
 ) -> Decimal:
     result = _run(
         level,
@@ -93,6 +105,7 @@ def _paid(
             date(2026, 3, 10), Decimal(2), kind=kind, in_periodic_shift=turnista
         ),
         *shifts,
+        category=category,
     )
     (amount,) = (i.amount for i in result.pay_items if i.item_id.endswith("_evt0"))
     return amount
@@ -124,6 +137,29 @@ def test_the_operai_column(kind: OvertimeKind, amount: str) -> None:
 def test_the_impiegati_column(kind: OvertimeKind, amount: str) -> None:
     """Level 2: 140%, 165% and 165% of 11.0181 for two hours."""
     assert _paid("2", kind) == Decimal(amount)
+
+
+@pytest.mark.parametrize(
+    ("kind", "amount"),
+    [
+        (OvertimeKind.WEEKDAY, "25.55"),
+        (OvertimeKind.HOLIDAY, "30.11"),
+        (OvertimeKind.NIGHT, "30.11"),
+    ],
+    ids=["day", "holiday", "night"],
+)
+def test_the_impiegato_of_an_operai_level(kind: OvertimeKind, amount: str) -> None:
+    """Level 4, impiegato: 140%, 165% and 165% of 9.1235 for two hours."""
+    paid = _paid("4", kind, category=WorkerCategory.IMPIEGATO)
+
+    assert paid == Decimal(amount)
+
+
+@pytest.mark.parametrize("level", ["3", "5"])
+def test_the_premium_is_not_guessed_without_the_category(level: str) -> None:
+    """The two columns differ at night: the run stops and asks for the rate."""
+    with pytest.raises(MissingRuleError, match="no overtime value"):
+        _paid(level, OvertimeKind.NIGHT)
 
 
 @pytest.mark.parametrize(
