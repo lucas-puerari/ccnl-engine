@@ -677,7 +677,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-sanitaria-area-sanita-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "c12af9ee4171f359c2028d986ee6d3da466c62df4a897a2a428ecd9a0bffcaa5",
+      "source_hash": "3ff6b369a5cf8a18e60856bf9d9e31be3c568ead1e9a7458603214910a9035d2",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-sanitaria-area-sanita-aran.json.gz"
@@ -694,7 +694,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-sanitaria-medico-veterinaria-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "41b3a357a292f97a99796185a939f4f72ac8f4bbd1b800fae53a6ec937627341",
+      "source_hash": "3c62f968c980d57fdaf5b3f32fa09cb19772cbdfb46de7c5d9f98f9ea5327ef6",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-sanitaria-medico-veterinaria-aran.json.gz"
@@ -935,7 +935,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/farmacie-private-h121",
       "ruleset_version": "2026.2",
-      "source_hash": "7e9589604c900cc6930a71c2c095f652a761ffe6d044d68daa37496916e618b5",
+      "source_hash": "acd505ac14c363f79e10dca29154ee95e8fa504f27ca4e99a1851d126a0745e3",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/farmacie-private-h121.json.gz"
@@ -952,7 +952,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/farmacie-rurali-sussidiate-h121",
       "ruleset_version": "2026.2",
-      "source_hash": "c0bb926938878b5da37ed0c779f176d5e5fcdc634483dc8f5329acc8ce35c6a0",
+      "source_hash": "6773331380772f9e3845179b1c262c1642fd077b927880dd0f23a1e7195ddc63",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/farmacie-rurali-sussidiate-h121.json.gz"
@@ -2142,7 +2142,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/trasporto-aereo-assaeroporti",
       "ruleset_version": "2026.2",
-      "source_hash": "4babd47976ef57ee6615c373991a9a89bc9341af1f01ebd8a9766d95ee8af01a",
+      "source_hash": "ae4ce5a4fd0d3b4757d81173ba7aae6a90c0f6ca905d4daf35f90e1b665fc4e6",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/trasporto-aereo-assaeroporti.json.gz"
@@ -2159,7 +2159,7 @@
       "valid_to": "2026-12-31",
       "ruleset_id": "ccnl/trasporto-ferroviario-agens",
       "ruleset_version": "2026.2",
-      "source_hash": "8afe0ae68dd9e093deded8bb462f5b396a4e802ad9f522e7896dfeed18f5c608",
+      "source_hash": "f80cd46bb1fb35acb22e53838ee5241de295c602689832a1a87745d9df966ed1",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/trasporto-ferroviario-agens.json.gz"
@@ -4901,7 +4901,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "b4047bff983747613d026ed2ef11ac99116c1f3d1760181bbeaf1bc1b1887e64",
+      "source_hash": "819e0ad8c7ecb7bd897cc4218de8d851e994a57b210cec74fb3072a262b91879",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/trasporto-aereo-assaeroporti.json.gz",

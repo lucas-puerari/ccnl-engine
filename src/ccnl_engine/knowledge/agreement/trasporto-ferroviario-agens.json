@@ -3171,7 +3171,7 @@
     "effective_until": "2026-12-31",
     "source": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "8afe0ae68dd9e093deded8bb462f5b396a4e802ad9f522e7896dfeed18f5c608",
+    "source_hash": "f80cd46bb1fb35acb22e53838ee5241de295c602689832a1a87745d9df966ed1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3741,7 +3741,7 @@
           "section": "Art. 54, tabella Livelli professionali / Durata",
           "quote": "Livelli professionali Durata \nQuadri - A 4 mesi \nB - C 3 mesi \nD-E-F 2 mesi"
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice. C. 2 pays 'la retribuzione di cui al punto 1.1 e alle lettere c) e d) del punto 1.2 dell'art. 68', and the 13th and the 14th are letters a) and b) of that point 1.2 (p. 116): the clause leaves them out. The run pays their ratei: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th and the 14th are such pay. The two do not agree and the amount follows the law, the reading that favours the worker (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)); by the clause alone the indemnity is twelve fourteenths of it. Art. 84 c. 2 (p. 135) lists the items of the TFR base, without the indemnity: tfr_base false read from that list.",
+        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice. C. 2 pays 'la retribuzione di cui al punto 1.1 e alle lettere c) e d) del punto 1.2 dell'art. 68', and the 13th and the 14th are letters a) and b) of that point 1.2 (p. 116): the clause leaves them out. The run pays their ratei: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th and the 14th are such pay. The clause and the law do not agree and no decision settles it: by the clause alone the indemnity is twelve fourteenths of the amount paid. Art. 84 c. 2 (p. 135) lists the items of the TFR base, without the indemnity: tfr_base false read from that list.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",

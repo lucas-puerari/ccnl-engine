@@ -115,14 +115,17 @@ def test_a_band_needs_a_length() -> None:
 @pytest.mark.parametrize(
     ("level", "category", "amount"),
     [
-        ("5", WorkerCategory.IMPIEGATO, "2092.43"),  # one month
-        ("1S", WorkerCategory.QUADRO, "6072.29"),  # two months
+        ("5", WorkerCategory.IMPIEGATO, "2045.84"),  # one month
+        ("1S", WorkerCategory.QUADRO, "5932.45"),  # two months
     ],
 )
 def test_the_minimum_of_fourteen_months_of_service(
     level: str, category: WorkerCategory, amount: str
 ) -> None:
-    """Fourteen months are 24 days, rounded up: the minimum, from 16 March."""
+    """Fourteen months are 24 days, rounded up: the minimum, from 16 March.
+
+    The EDR is not in the pay of the indemnity (art. G22).
+    """
     decisions, _ = _march(
         "trasporto-aereo-assaeroporti",
         level,

@@ -8,16 +8,17 @@
   quantificazione degli stessi";
 - Assaeroporti art. G37 ter (pp. 47-48): the contribution for the washing of
   the DPI "non inciderà in alcun modo sul calcolo di tutti gli istituti
-  indiretti e differiti, contrattuali e legali"; art. G28 divides the monthly
-  pay of art. G19 c. 1, stipendio and contingenza (pp. 35 and 42).
+  indiretti e differiti, contrattuali e legali"; the EDR, art. G22 (p. 39), is
+  paid "per 12 mensilità annue e senza effetti sugli altri istituti", the TFR
+  apart.
 
 Monthly pay without the element, by hand, in March 2026:
 
 - level 4 1746.87 + 525.02 + 10.33 = 2282.22 (EGR 26.46);
 - 3rd B of the panificazione 1476.40 + 522.81 + 28.04 = 2027.25 (premio
   19.84);
-- Assaeroporti 5 1233.18 + 520.40 + 39.93 = 1793.51 (contribution 10), from
-  July 2026 1289.77 + 520.40 + 39.93 = 1850.10.
+- Assaeroporti 5 1233.18 + 520.40 = 1753.58 (contribution 10, EDR 39.93),
+  from July 2026 1289.77 + 520.40 = 1810.17.
 """
 
 from __future__ import annotations
@@ -126,14 +127,14 @@ def _amounts(result: PeriodResult, part: str) -> list[Decimal]:
 
 @pytest.mark.parametrize(
     ("case", "amount"),
-    [(_EGR, "1331.30"), (_PREMIO, "1182.56"), (_DPI, "2092.43")],
+    [(_EGR, "1331.30"), (_PREMIO, "1182.56"), (_DPI, "2045.84")],
     ids=_IDS,
 )
 def test_the_notice_indemnity_does_not_hold_it(case: _Case, amount: str) -> None:
     """The month without the element x 14 / 12.
 
     2662.59 and 2365.125 for half a month (with the elements 1344.53 and
-    1192.48), 2092.43 for the whole month of Assaeroporti (2102.43).
+    1192.48), 2045.84 for the whole month of Assaeroporti (2102.43).
     """
     ended = date(2026, 3, 10)
     result = _run(case, 3, NoticeIndemnityEvent(ended), ended=ended)
@@ -145,14 +146,14 @@ def test_the_notice_indemnity_does_not_hold_it(case: _Case, amount: str) -> None
 
 @pytest.mark.parametrize(
     ("case", "paid", "quota"),
-    [(_EGR, "26.46", "438.90"), (_PREMIO, "19.84", "389.85"), (_DPI, "10", "344.91")],
+    [(_EGR, "26.46", "438.90"), (_PREMIO, "19.84", "389.85"), (_DPI, "10", "337.23")],
     ids=_IDS,
 )
 def test_a_sickness_pays_it_whole(case: _Case, paid: str, quota: str) -> None:
     """9 to 13 March, five days of 1 / 26 of the month without the element.
 
     Unionalimentari 87.78 x 5 and 77.97 x 5 (with the elements 88.80 and
-    78.73 a day), Assaeroporti 1793.51 x 5 / 26 (346.83 with the element).
+    78.73 a day), Assaeroporti 1753.58 x 5 / 26 (346.83 with the two).
     """
     sick = _run(case, 3, sickness_episode("s", date(2026, 3, 9), date(2026, 3, 13)))
 
@@ -162,14 +163,14 @@ def test_a_sickness_pays_it_whole(case: _Case, paid: str, quota: str) -> None:
 
 @pytest.mark.parametrize(
     ("case", "quota"),
-    [(_EGR, "175.56"), (_PREMIO, "155.94"), (_DPI, "71.16")],
+    [(_EGR, "175.56"), (_PREMIO, "155.94"), (_DPI, "69.62")],
     ids=_IDS,
 )
 def test_a_holiday_on_sunday_does_not_hold_it(case: _Case, quota: str) -> None:
     """1 November 2026: a 26th of the month without the element.
 
     Unionalimentari pays 4 November too on the first Sunday of the month
-    (art. 31): 87.78 x 2 and 77.97 x 2.  Assaeroporti 1850.10 / 26 = 71.16.
+    (art. 31): 87.78 x 2 and 77.97 x 2.  Assaeroporti 1810.17 / 26 = 69.62.
     """
     assert _amounts(_run(case, 11), "sunday_holiday") == [Decimal(quota)]
 
