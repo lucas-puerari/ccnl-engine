@@ -653,6 +653,28 @@
         "findings": [
           "The table, the calendar days and the 1st or 16th start match the text layer of PDF pp. 207-208; art. 202 c. 3 IV excludes the indemnity from the TFR base. The OCR of the 2024 renewal holds no replacement of arts. 197-202 (its new 30-day notice is the end of the apprenticeship)."
         ]
+      },
+      {
+        "id": "2026-12-19-ai-distribuzione-coop-carenza",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Artt. 162 and 164 of the CCNL (2011 text, PDF pp. 182-184; art. 162 in the renewal of 29 March 2024, CNEL p. 61): carenza and sick pay.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2018/12/CCNL_Cooperazione_2011.pdf",
+            "sha256": "8ecf93f628ae223f3fc7b3b0d39d89e58bf85fa8f067a698ccf93189a09329f0"
+          }
+        ],
+        "findings": [
+          "The carenza was paid at 50% (a note of a web summary, '50% gg 1-3, 75% gg 4-21'): art. 164 c. 5 keeps the normal pay for the first three days.",
+          "The 100% to 180 days in the calendar year is confirmed."
+        ]
       }
     ]
   },
@@ -3524,7 +3546,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
     "verification_status": "unverified",
-    "source_hash": "fe75f460593c9b58e0e1e8ac2db4b3d30373db64bcf0c26d384f31a85739d2da",
+    "source_hash": "fe555eeb42637b6a492d5afcade17b65d81f09db7f8582f24736fd67889a5df2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4492,7 +4514,7 @@
       }
     },
     "sickness_rules": {
-      "carenza_integration_rate": "0.50",
+      "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
       "max_duration_days": 180,
       "comporto_calendar_year": true,
@@ -4500,19 +4522,25 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "distribuzione-cooperativa-ancc",
-            "title": "CCNL Terziario-Distribuzione Cooperativa (ANCC-Legacoop/Confcooperative)",
-            "kind": "tabella_retributiva",
-            "url": "https://ilccnl.it/contratto/ccnl/distribuzione-cooperativa"
+            "document_id": "uiltucs-ccnl-cooperazione-2011",
+            "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo 2011 (UILTuCS)",
+            "kind": "associazione",
+            "url": "https://uiltucs.it/wp-content/uploads/2018/12/CCNL_Cooperazione_2011.pdf",
+            "sha256": "8ecf93f628ae223f3fc7b3b0d39d89e58bf85fa8f067a698ccf93189a09329f0"
           },
-          "section": "Malattia — 50% gg 1-3 (carenza), 75% gg 4-21, 100% gg 22-180"
+          "page": "182-184",
+          "section": "Artt. 162 c. 1 and 164 cc. 3-5 (malattia)",
+          "quote": "il periodo eccedente i 180 giorni, per anno solare, sia considerato di aspettativa senza retribuzione. [...] una integrazione di quanto il lavoratore percepisce dall'INPS [...] fino al raggiungimento del normale trattamento economico complessivo [...] Ferma restando la corresponsione della normale retribuzione per i primi tre giorni di malattia (periodo di carenza), l'integrazione a carico della cooperativa non è dovuta per i giorni in cui l'INPS non corrisponda, per qualsiasi motivo, l'indennità di malattia da esso dovuta."
         },
+        "transformation": "The three days of carenza at the normal pay (carenza 1, it was 0.50), the INPS days topped up to the whole pay (full 1), 180 days in the calendar year (max_duration_days with comporto_calendar_year), the days past them unpaid leave. Art. 162 c. 1 is confirmed by the renewal of 29 March 2024 (CNEL 183889, p. 61), which leaves art. 164 unchanged.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
           "verification_status": "unverified",
-          "effective_from": "2024-04-01"
-        }
+          "effective_from": "2024-03-29"
+        },
+        "note": "Derived: the 2011 text is the union's compilation, not the signed deposit. Not modelled: no top-up on a day INPS does not pay or pays reduced (art. 164 cc. 4-5); the extra month of an oncological worker past the comporto (art. 162 c. 3, 2024)."
       }
     },
     "sunday_holidays": {
