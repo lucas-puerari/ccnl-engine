@@ -2353,7 +2353,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
     "verification_status": "unverified",
-    "source_hash": "00015cb1fb6c2bf3723704c727f536dee0f825622c5a484388a839835428ddc3",
+    "source_hash": "41b3a357a292f97a99796185a939f4f72ac8f4bbd1b800fae53a6ec937627341",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3092,7 +3092,7 @@
           "section": "Art. 20(1)–(4), Termini di preavviso (replacement of art. 83 confirmed on PDF p. 28, art. 20(10))",
           "quote": "a) 8 mesi per dirigenti con anzianità di servizio fino a 2 anni;\nb) ulteriori 15 giorni per ogni successivo anno di anzianità fino a un massimo di\naltri 4 mesi di preavviso. A tal fine viene trascurata la frazione di anno inferiore\nal semestre e viene considerata come “anno compiuto” la frazione di anno\nuguale o superiore al semestre.\n\n2. In caso di dimissioni del dirigente il termine di cui al comma 1 è di tre mesi.\n\n3. I termini di preavviso decorrono dal primo o dal sedicesimo giorno di ciascun mese."
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice; the ratei of the extra months and the TFR treatment are set only where the text states them. Each further 15 days of notice is half a monthly pay of indemnity, so the indemnity grows from 8 to 12 monthly pays with the notice.",
+        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice. Art. 20 c. 9 (p. 28) computes the indemnity on 'la retribuzione di cui all'art. 59, comma 2, lett. c) del CCNL 23.1.2024', a list of monthly items without the 13th. The run adds its rateo: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th is such pay, and art. 2 c. 2 D.Lgs. 165/2001 applies that chapter of the civil code to public employment, save the special rules of the decree. The opposite reading is that the reference is closed, the more so as art. 41 c. 2 of that CCNL names the ratei of the 13th next to the same letter c). The first is kept (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). Letter c) also holds the retribuzione di risultato, which the run does not know and leaves out. The TFR treatment is not stated: out of the base. Each further 15 days of notice is half a monthly pay of indemnity, so the indemnity grows from 8 to 12 monthly pays with the notice.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -3517,6 +3517,27 @@
         "independence": "separate_model",
         "checked": [
           "levels.DIRIGENTE.fixed_allowances.GARANZIA_POSIZIONE_*"
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-dirigenza-sanitaria-medico-veterinaria-aran-notice-ratei",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 20 cc. 4 and 9 (PDF pp. 27-28), with arts. 41 and 59 of the CCNL of 23 January 2024: the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+            "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+          }
+        ],
+        "findings": [
+          "The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause reaches the pay by reference to a list without the 13th: the rateo rests on the civil code, and the opposite reading is written next to it. The amount does not change."
         ]
       }
     ]

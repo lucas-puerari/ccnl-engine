@@ -345,6 +345,31 @@
         "findings": [
           "Art. G38 (p. 48): \"giorni 20 per ogni anno di anzianità, con un minimo di 2 mesi ed un massimo di 8 mesi per i livelli 1S, 1, 2A e 2B\" and \"un minimo di 1 mese ed un massimo di 7 mesi per gli altri livelli\"; the part year in twelfths, a part month of 15 days a whole month; resignation halved; terms from the middle or the end of the month."
         ]
+      },
+      {
+        "id": "2026-12-22-ai-trasporto-aereo-assaeroporti-dpi-institutes",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. G37 ter (PDF pp. 47-48): which institutes count the contribution for the washing of the DPI.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances",
+          "work_rules.sunday_holidays",
+          "work_rules.time_supplements"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+            "sha256": "a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de"
+          }
+        ],
+        "findings": [
+          "The contribution was in the notice indemnity, in the pay of the leave left and in the daily quota of an absence or a sickness: it 'non inciderà in alcun modo sul calcolo di tutti gli istituti indiretti e differiti, contrattuali e legali'. It is now out of all of them.",
+          "The daily quota of a holiday on a Sunday held it too: now left out.",
+          "The hourly base held it: art. G28 divides the monthly pay of art. G19 c. 1, stipendio and contingenza. Now left out."
+        ]
       }
     ]
   },
@@ -1125,7 +1150,7 @@
               "section": "Art. G37 ter - Dispositivi di protezione individuale",
               "quote": "Salvo che nelle Aziende in cui sia reso disponibile il servizio di lavaggio, a decorrere dal 1° luglio 2025 sarà riconosciuto un contributo di importo mensile pari ad euro 10 lordi, [...] che non inciderà in alcun modo sul calcolo di tutti gli istituti indiretti e differiti, contrattuali e legali."
             },
-            "transformation": "10 EUR a month from 1 July 2025 to the worker who washes the DPI himself because the firm offers no washing service: the role lavaggio_dpi of Employment.roles. Out of every indirect and deferred institution: no TFR, no extra months.",
+            "transformation": "10 EUR a month from 1 July 2025 to the worker who washes the DPI himself because the firm offers no washing service: the role lavaggio_dpi of Employment.roles. Out of every indirect and deferred institution: no TFR, no extra months. For the same words (p. 48) it is out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -1134,7 +1159,9 @@
               "effective_from": "2025-07-01"
             }
           },
-          "apprenticeship_pct_relevant": false
+          "apprenticeship_pct_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -1493,7 +1520,7 @@
               "section": "Art. G37 ter - Dispositivi di protezione individuale",
               "quote": "Salvo che nelle Aziende in cui sia reso disponibile il servizio di lavaggio, a decorrere dal 1° luglio 2025 sarà riconosciuto un contributo di importo mensile pari ad euro 10 lordi, [...] che non inciderà in alcun modo sul calcolo di tutti gli istituti indiretti e differiti, contrattuali e legali."
             },
-            "transformation": "10 EUR a month from 1 July 2025 to the worker who washes the DPI himself because the firm offers no washing service: the role lavaggio_dpi of Employment.roles. Out of every indirect and deferred institution: no TFR, no extra months.",
+            "transformation": "10 EUR a month from 1 July 2025 to the worker who washes the DPI himself because the firm offers no washing service: the role lavaggio_dpi of Employment.roles. Out of every indirect and deferred institution: no TFR, no extra months. For the same words (p. 48) it is out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -1502,7 +1529,9 @@
               "effective_from": "2025-07-01"
             }
           },
-          "apprenticeship_pct_relevant": false
+          "apprenticeship_pct_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -1861,7 +1890,7 @@
               "section": "Art. G37 ter - Dispositivi di protezione individuale",
               "quote": "Salvo che nelle Aziende in cui sia reso disponibile il servizio di lavaggio, a decorrere dal 1° luglio 2025 sarà riconosciuto un contributo di importo mensile pari ad euro 10 lordi, [...] che non inciderà in alcun modo sul calcolo di tutti gli istituti indiretti e differiti, contrattuali e legali."
             },
-            "transformation": "10 EUR a month from 1 July 2025 to the worker who washes the DPI himself because the firm offers no washing service: the role lavaggio_dpi of Employment.roles. Out of every indirect and deferred institution: no TFR, no extra months.",
+            "transformation": "10 EUR a month from 1 July 2025 to the worker who washes the DPI himself because the firm offers no washing service: the role lavaggio_dpi of Employment.roles. Out of every indirect and deferred institution: no TFR, no extra months. For the same words (p. 48) it is out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -1870,7 +1899,9 @@
               "effective_from": "2025-07-01"
             }
           },
-          "apprenticeship_pct_relevant": false
+          "apprenticeship_pct_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -2229,7 +2260,7 @@
               "section": "Art. G37 ter - Dispositivi di protezione individuale",
               "quote": "Salvo che nelle Aziende in cui sia reso disponibile il servizio di lavaggio, a decorrere dal 1° luglio 2025 sarà riconosciuto un contributo di importo mensile pari ad euro 10 lordi, [...] che non inciderà in alcun modo sul calcolo di tutti gli istituti indiretti e differiti, contrattuali e legali."
             },
-            "transformation": "10 EUR a month from 1 July 2025 to the worker who washes the DPI himself because the firm offers no washing service: the role lavaggio_dpi of Employment.roles. Out of every indirect and deferred institution: no TFR, no extra months.",
+            "transformation": "10 EUR a month from 1 July 2025 to the worker who washes the DPI himself because the firm offers no washing service: the role lavaggio_dpi of Employment.roles. Out of every indirect and deferred institution: no TFR, no extra months. For the same words (p. 48) it is out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -2238,7 +2269,9 @@
               "effective_from": "2025-07-01"
             }
           },
-          "apprenticeship_pct_relevant": false
+          "apprenticeship_pct_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -2597,7 +2630,7 @@
               "section": "Art. G37 ter - Dispositivi di protezione individuale",
               "quote": "Salvo che nelle Aziende in cui sia reso disponibile il servizio di lavaggio, a decorrere dal 1° luglio 2025 sarà riconosciuto un contributo di importo mensile pari ad euro 10 lordi, [...] che non inciderà in alcun modo sul calcolo di tutti gli istituti indiretti e differiti, contrattuali e legali."
             },
-            "transformation": "10 EUR a month from 1 July 2025 to the worker who washes the DPI himself because the firm offers no washing service: the role lavaggio_dpi of Employment.roles. Out of every indirect and deferred institution: no TFR, no extra months.",
+            "transformation": "10 EUR a month from 1 July 2025 to the worker who washes the DPI himself because the firm offers no washing service: the role lavaggio_dpi of Employment.roles. Out of every indirect and deferred institution: no TFR, no extra months. For the same words (p. 48) it is out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -2606,7 +2639,9 @@
               "effective_from": "2025-07-01"
             }
           },
-          "apprenticeship_pct_relevant": false
+          "apprenticeship_pct_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -2965,7 +3000,7 @@
               "section": "Art. G37 ter - Dispositivi di protezione individuale",
               "quote": "Salvo che nelle Aziende in cui sia reso disponibile il servizio di lavaggio, a decorrere dal 1° luglio 2025 sarà riconosciuto un contributo di importo mensile pari ad euro 10 lordi, [...] che non inciderà in alcun modo sul calcolo di tutti gli istituti indiretti e differiti, contrattuali e legali."
             },
-            "transformation": "10 EUR a month from 1 July 2025 to the worker who washes the DPI himself because the firm offers no washing service: the role lavaggio_dpi of Employment.roles. Out of every indirect and deferred institution: no TFR, no extra months.",
+            "transformation": "10 EUR a month from 1 July 2025 to the worker who washes the DPI himself because the firm offers no washing service: the role lavaggio_dpi of Employment.roles. Out of every indirect and deferred institution: no TFR, no extra months. For the same words (p. 48) it is out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -2974,7 +3009,9 @@
               "effective_from": "2025-07-01"
             }
           },
-          "apprenticeship_pct_relevant": false
+          "apprenticeship_pct_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -3333,7 +3370,7 @@
               "section": "Art. G37 ter - Dispositivi di protezione individuale",
               "quote": "Salvo che nelle Aziende in cui sia reso disponibile il servizio di lavaggio, a decorrere dal 1° luglio 2025 sarà riconosciuto un contributo di importo mensile pari ad euro 10 lordi, [...] che non inciderà in alcun modo sul calcolo di tutti gli istituti indiretti e differiti, contrattuali e legali."
             },
-            "transformation": "10 EUR a month from 1 July 2025 to the worker who washes the DPI himself because the firm offers no washing service: the role lavaggio_dpi of Employment.roles. Out of every indirect and deferred institution: no TFR, no extra months.",
+            "transformation": "10 EUR a month from 1 July 2025 to the worker who washes the DPI himself because the firm offers no washing service: the role lavaggio_dpi of Employment.roles. Out of every indirect and deferred institution: no TFR, no extra months. For the same words (p. 48) it is out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -3342,7 +3379,9 @@
               "effective_from": "2025-07-01"
             }
           },
-          "apprenticeship_pct_relevant": false
+          "apprenticeship_pct_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -3701,7 +3740,7 @@
               "section": "Art. G37 ter - Dispositivi di protezione individuale",
               "quote": "Salvo che nelle Aziende in cui sia reso disponibile il servizio di lavaggio, a decorrere dal 1° luglio 2025 sarà riconosciuto un contributo di importo mensile pari ad euro 10 lordi, [...] che non inciderà in alcun modo sul calcolo di tutti gli istituti indiretti e differiti, contrattuali e legali."
             },
-            "transformation": "10 EUR a month from 1 July 2025 to the worker who washes the DPI himself because the firm offers no washing service: the role lavaggio_dpi of Employment.roles. Out of every indirect and deferred institution: no TFR, no extra months.",
+            "transformation": "10 EUR a month from 1 July 2025 to the worker who washes the DPI himself because the firm offers no washing service: the role lavaggio_dpi of Employment.roles. Out of every indirect and deferred institution: no TFR, no extra months. For the same words (p. 48) it is out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -3710,7 +3749,9 @@
               "effective_from": "2025-07-01"
             }
           },
-          "apprenticeship_pct_relevant": false
+          "apprenticeship_pct_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -4069,7 +4110,7 @@
               "section": "Art. G37 ter - Dispositivi di protezione individuale",
               "quote": "Salvo che nelle Aziende in cui sia reso disponibile il servizio di lavaggio, a decorrere dal 1° luglio 2025 sarà riconosciuto un contributo di importo mensile pari ad euro 10 lordi, [...] che non inciderà in alcun modo sul calcolo di tutti gli istituti indiretti e differiti, contrattuali e legali."
             },
-            "transformation": "10 EUR a month from 1 July 2025 to the worker who washes the DPI himself because the firm offers no washing service: the role lavaggio_dpi of Employment.roles. Out of every indirect and deferred institution: no TFR, no extra months.",
+            "transformation": "10 EUR a month from 1 July 2025 to the worker who washes the DPI himself because the firm offers no washing service: the role lavaggio_dpi of Employment.roles. Out of every indirect and deferred institution: no TFR, no extra months. For the same words (p. 48) it is out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -4078,7 +4119,9 @@
               "effective_from": "2025-07-01"
             }
           },
-          "apprenticeship_pct_relevant": false
+          "apprenticeship_pct_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -4437,7 +4480,7 @@
               "section": "Art. G37 ter - Dispositivi di protezione individuale",
               "quote": "Salvo che nelle Aziende in cui sia reso disponibile il servizio di lavaggio, a decorrere dal 1° luglio 2025 sarà riconosciuto un contributo di importo mensile pari ad euro 10 lordi, [...] che non inciderà in alcun modo sul calcolo di tutti gli istituti indiretti e differiti, contrattuali e legali."
             },
-            "transformation": "10 EUR a month from 1 July 2025 to the worker who washes the DPI himself because the firm offers no washing service: the role lavaggio_dpi of Employment.roles. Out of every indirect and deferred institution: no TFR, no extra months.",
+            "transformation": "10 EUR a month from 1 July 2025 to the worker who washes the DPI himself because the firm offers no washing service: the role lavaggio_dpi of Employment.roles. Out of every indirect and deferred institution: no TFR, no extra months. For the same words (p. 48) it is out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -4446,7 +4489,9 @@
               "effective_from": "2025-07-01"
             }
           },
-          "apprenticeship_pct_relevant": false
+          "apprenticeship_pct_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -4805,7 +4850,7 @@
               "section": "Art. G37 ter - Dispositivi di protezione individuale",
               "quote": "Salvo che nelle Aziende in cui sia reso disponibile il servizio di lavaggio, a decorrere dal 1° luglio 2025 sarà riconosciuto un contributo di importo mensile pari ad euro 10 lordi, [...] che non inciderà in alcun modo sul calcolo di tutti gli istituti indiretti e differiti, contrattuali e legali."
             },
-            "transformation": "10 EUR a month from 1 July 2025 to the worker who washes the DPI himself because the firm offers no washing service: the role lavaggio_dpi of Employment.roles. Out of every indirect and deferred institution: no TFR, no extra months.",
+            "transformation": "10 EUR a month from 1 July 2025 to the worker who washes the DPI himself because the firm offers no washing service: the role lavaggio_dpi of Employment.roles. Out of every indirect and deferred institution: no TFR, no extra months. For the same words (p. 48) it is out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -4814,7 +4859,9 @@
               "effective_from": "2025-07-01"
             }
           },
-          "apprenticeship_pct_relevant": false
+          "apprenticeship_pct_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -4960,7 +5007,7 @@
     "effective_until": "2027-12-31",
     "source": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
     "verification_status": "unverified",
-    "source_hash": "446eb938b41e608bdc94631b82e44e8e760af8397bbecde8d109511ad45dd46e",
+    "source_hash": "4babd47976ef57ee6615c373991a9a89bc9341af1f01ebd8a9766d95ee8af01a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5091,7 +5138,7 @@
           "section": "Art. G28 cc. 1–2; rinvio all'art. G19 c. 1",
           "quote": "1. Per calcolare la quota giornaliera della retribuzione, la retribuzione mensile di cui al punto 1) dell'art. G19 viene divisa per 26. 2. La quota oraria si ottiene dividendo la predetta retribuzione mensile per 173."
         },
-        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL. The CONTRIBUTO_DPI is left out: it is not in the monthly pay of art. G19 c. 1, and art. G37 ter keeps it out of every institute.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -5392,6 +5439,9 @@
           },
           "per_shift": true
         }
+      ],
+      "hourly_base_excluded": [
+        "CONTRIBUTO_DPI"
       ]
     },
     "absence_rules": {
@@ -5529,7 +5579,7 @@
           "section": "art. G17, commi 1–2",
           "quote": "1. Agli effetti del presente Contratto, sono considerati giorni festivi:\n\na) tutte le domeniche o, in sostituzione, il giorno di riposo compensativo per le Lavoratrici /\n   Lavoratori turnisti;\nb) le festività previste dalle vigenti norme di legge;\nc) per tutto il territorio nazionale la festività dei SS. Pietro e Paolo (29 giugno) sostituirà il giorno\n   della Santa Patrona dell’Aeronautica (10 dicembre). Restano salve eventuali pattuizioni a livello\n   aziendale che, in alternativa, individuano una diversa giornata per il Santo Patrono."
         },
-        "transformation": "L'art. G17, c. 2, riconosce una quota giornaliera aggiuntiva quando le festività del c. 1 cadono di domenica o, per i turnisti, nel giorno di riposo settimanale: si includono le festività nazionali di legge e il 29 giugno, salvo diversa festa patronale pattuita in azienda. L'art. G28, c. 1, divide la retribuzione mensile per 26. Per il 4 novembre, ricompreso nel trattamento delle ex festività della L. 54/1977, il c. 3 sostituisce i precedenti trattamenti con quattro giornate di R.O.L., senza prevedere una quota aggiuntiva per la ricorrenza domenicale né una quota fissa in un altro mese. Citazione verbatim: art. G17, c. 3, PDF p. 36 (stampata 34), sha256 a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de: «trattamento delle ex festività soppresse di cui alla Legge n. 54/1977 e ss.mm.ii. e della Santa Patrona\ndell’Aeronautica (10 dicembre) e di conseguire effettivi recuperi di produttività, si conviene che i\npregressi e diversificati trattamenti nelle singole Aziende (giornate di ferie aggiuntive, giornate od\nore di riduzione orario di lavoro nelle quantità aziendalmente definite, eventuali diversi trattamenti\nretributivi delle stesse) vengono integralmente sostituiti dalla compensazione con 4 giornate di R.O.L\nda fruirsi anche ad ore.» Nessuna previsione espressa per il sabato o la coincidenza fra festività.",
+        "transformation": "L'art. G17, c. 2, riconosce una quota giornaliera aggiuntiva quando le festività del c. 1 cadono di domenica o, per i turnisti, nel giorno di riposo settimanale: si includono le festività nazionali di legge e il 29 giugno, salvo diversa festa patronale pattuita in azienda. L'art. G28, c. 1, divide la retribuzione mensile per 26. Per il 4 novembre, ricompreso nel trattamento delle ex festività della L. 54/1977, il c. 3 sostituisce i precedenti trattamenti con quattro giornate di R.O.L., senza prevedere una quota aggiuntiva per la ricorrenza domenicale né una quota fissa in un altro mese. Citazione verbatim: art. G17, c. 3, PDF p. 36 (stampata 34), sha256 a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de: «trattamento delle ex festività soppresse di cui alla Legge n. 54/1977 e ss.mm.ii. e della Santa Patrona\ndell’Aeronautica (10 dicembre) e di conseguire effettivi recuperi di produttività, si conviene che i\npregressi e diversificati trattamenti nelle singole Aziende (giornate di ferie aggiuntive, giornate od\nore di riduzione orario di lavoro nelle quantità aziendalmente definite, eventuali diversi trattamenti\nretributivi delle stesse) vengono integralmente sostituiti dalla compensazione con 4 giornate di R.O.L\nda fruirsi anche ad ore.» Nessuna previsione espressa per il sabato o la coincidenza fra festività. The CONTRIBUTO_DPI is out of the quota: it 'non inciderà in alcun modo sul calcolo di tutti gli istituti indiretti e differiti' (art. G37 ter).",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -5537,7 +5587,10 @@
           "effective_from": "2025-01-01",
           "verification_status": "unverified"
         }
-      }
+      },
+      "excluded": [
+        "CONTRIBUTO_DPI"
+      ]
     },
     "parental_hourly": {
       "regulated": true,

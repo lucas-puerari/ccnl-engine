@@ -379,6 +379,28 @@
           "work_rules.travel_allowance",
           "parameters.additional_months"
         ]
+      },
+      {
+        "id": "2026-12-22-ai-trasporto-ferroviario-agens-notice-ratei",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 54 c. 2 (PDF p. 107), art. 68 (p. 116) and art. 84 (p. 135): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          }
+        ],
+        "findings": [
+          "The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause leaves the 13th and the 14th out by its references: the ratei the run pays rest on the civil code against the clause. The amount does not change.",
+          "tfr_base was unset, as if the text were silent: the CCNL lists the TFR pay without the indemnity. It stays out of the base."
+        ]
       }
     ]
   },
@@ -3149,7 +3171,7 @@
     "effective_until": "2026-12-31",
     "source": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "9af5d70b9ff86e17e654674ee19dc0c05e264d478cb7832f2fa7cc3e6da67981",
+    "source_hash": "8afe0ae68dd9e093deded8bb462f5b396a4e802ad9f522e7896dfeed18f5c608",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3703,7 +3725,7 @@
         }
       ],
       "starts": "day_after",
-      "tfr_base": null,
+      "tfr_base": false,
       "provenance": {
         "status": "verified",
         "location": {
@@ -3719,7 +3741,7 @@
           "section": "Art. 54, tabella Livelli professionali / Durata",
           "quote": "Livelli professionali Durata \nQuadri - A 4 mesi \nB - C 3 mesi \nD-E-F 2 mesi"
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice; the ratei of the extra months and the TFR treatment are set only where the text states them.",
+        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice. C. 2 pays 'la retribuzione di cui al punto 1.1 e alle lettere c) e d) del punto 1.2 dell'art. 68', and the 13th and the 14th are letters a) and b) of that point 1.2 (p. 116): the clause leaves them out. The run pays their ratei: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th and the 14th are such pay. The two do not agree and the amount follows the law, the reading that favours the worker (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)); by the clause alone the indemnity is twelve fourteenths of it. Art. 84 c. 2 (p. 135) lists the items of the TFR base, without the indemnity: tfr_base false read from that list.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",

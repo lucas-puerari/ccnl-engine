@@ -4950,7 +4950,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "7af6f0ae92dd3b9a56cd18c6bc8ea153a8727fe3cb92df993f676d531f944fea",
+    "source_hash": "9e4af93970a16ab873cfee4aa5dda10322466bc0a043529894426aaf8442e070",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6910,7 +6910,7 @@
           "section": "Art. 36, lett. a–d; artt. 18–19",
           "quote": "Per gli impiegati che, avendo superato il periodo di prova, non hanno superato i cinque anni di servizio: mesi due e quindici giorni per i quadri e gli impiegati del 1° livello; mesi uno e quindici giorni per gli impiegati del 2° livello; mesi uno per gli impiegati degli altri livelli. Per gli impiegati che hanno superato i cinque anni di servizio e non dieci: mesi tre e quindici giorni per i quadri e gli impiegati del 1° livello; mesi due per gli impiegati del 2° livello; mesi uno e quindici giorni per gli impiegati degli altri livelli. Per gli impiegati che hanno superato i dieci anni di servizio: mesi quattro e quindici giorni per i quadri e gli impiegati del 1° livello; mesi due e quindici giorni per gli impiegati del 2° livello; mesi due per gli impiegati degli altri livelli. Il periodo di preavviso decorre dal giorno 1 o dal giorno 16 di ciascun mese. Nel caso di dimissioni da parte dell’impiegato i termini di preavviso sono ridotti della metà. La tredicesima mensilità va computata agli effetti del T.F.R. e della indennità sostitutiva di preavviso. La quattordicesima mensilità viene computata ai soli effetti del T.F.R. e dell’indennità sostitutiva del preavviso."
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. A start day the text does not set is read as the day after the notice; the ratei of the extra months and the TFR treatment are set only where the text states them. Levels 4J and 6 hold operai only (art. 6, pp. 23-25): they are left out of the impiegato bands. Art. 36 c. 1: the resignation of an impiegato is half the dismissal term, a half day rounded down (worker-favourable reading, general criterion of 2026-12-06): half of 2 months and 15 days is 1 month and 7 days. Operai (c. 1 d): six working days from any day of the week, for dismissal and resignation. Art. 36 c. 4 counts the notice, even when paid in lieu, for the TFR: the indemnity is in the TFR base.",
+        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. A start day the text does not set is read as the day after the notice. Arts. 18 c. 3 and 19 c. 3 (p. 42) count the 13th and the 14th for the 'indennità sostitutiva del preavviso': the run pays the ratei of both. Levels 4J and 6 hold operai only (art. 6, pp. 23-25): they are left out of the impiegato bands. Art. 36 c. 1: the resignation of an impiegato is half the dismissal term, a half day rounded down (worker-favourable reading, general criterion of 2026-12-06): half of 2 months and 15 days is 1 month and 7 days. Operai (c. 1 d): six working days from any day of the week, for dismissal and resignation. Art. 36 c. 4 counts the notice, even when paid in lieu, for the TFR: the indemnity is in the TFR base.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -8539,6 +8539,27 @@
           "The study permits of art. 22 (30 hours a year, 200 in three years) and the two months art. 48 c. 5 adds to the 90 statutory days of the gender-violence leave had no data.",
           "A cooperative was offered Priamo alone: art. 50 c. 2 gives it Previdenza Cooperativa, 1% a side on the same base.",
           "An artisan firm was charged the Sanilog and the Ebilog: the artisan section gives it EBNA (11.65 a month, or 30 on 13 payments) and SAN.ARTI. (10.42 a month, or 25 on 14)."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-logistica-trasporto-confetra-notice-ratei",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 18 c. 3, 19 c. 3 (PDF p. 42) and 36 cc. 2 and 4 (pp. 53-54): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause is completed by arts. 18 and 19, which name both extra months. The amount does not change."
         ]
       }
     ],
