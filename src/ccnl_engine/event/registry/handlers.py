@@ -31,6 +31,7 @@ from ccnl_engine.compensation.board.handlers import _handle_board_lodging
 from ccnl_engine.compensation.board.price.handlers import _handle_board_taken
 from ccnl_engine.compensation.hardship.handlers import _handle_hardship_work
 from ccnl_engine.compensation.meal.handlers import _handle_meal_indennity
+from ccnl_engine.compensation.polling_duty.handlers import _handle_polling_duty
 from ccnl_engine.event.facade import (
     AbsenceEvent,
     ArrearsEvent,
@@ -58,10 +59,12 @@ from ccnl_engine.event.facade import (
     OvertimeEvent,
     ParentalLeaveEvent,
     PaternityLeaveEvent,
+    PollingDutyEvent,
     ShiftWorkEvent,
     SickLeaveEvent,
     SicknessEpisode,
     StandbyEvent,
+    StudyPermitEvent,
     TerminationTFREvent,
     TrainingHoursEvent,
     TravelAllowanceEvent,
@@ -74,6 +77,7 @@ from ccnl_engine.event.handlers import (
 )
 from ccnl_engine.leave.flexibility.handlers import _handle_flexibility_week
 from ccnl_engine.leave.handlers import _handle_leave_taken
+from ccnl_engine.leave.study.handlers import _handle_study_permit
 from ccnl_engine.personal_withholding.fine.handlers import _handle_disciplinary_fine
 from ccnl_engine.sickness.handlers import (
     _handle_sickness_episode,
@@ -134,4 +138,6 @@ _HANDLER_REGISTRY: dict[type, _EventHandlerFn] = {
     MealIndennityEvent: _handle_meal_indennity,
     HardshipWorkEvent: _handle_hardship_work,
     TrainingHoursEvent: _handle_training_hours,
+    PollingDutyEvent: _handle_polling_duty,
+    StudyPermitEvent: _handle_study_permit,
 }

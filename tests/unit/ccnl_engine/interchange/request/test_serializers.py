@@ -40,6 +40,7 @@ from ccnl_engine.compensation.board.price.inputs import BoardTakenEvent
 from ccnl_engine.compensation.hardship.inputs import HardshipWorkEvent
 from ccnl_engine.compensation.individual.inputs import IndividualElement
 from ccnl_engine.compensation.meal.inputs import MealIndennityEvent
+from ccnl_engine.compensation.polling_duty.inputs import PollingDutyEvent
 from ccnl_engine.compensation.second_level.inputs import (
     SecondLevelAgreement,
     SecondLevelElement,
@@ -104,6 +105,8 @@ from ccnl_engine.irpef.other_income.inputs import (
 from ccnl_engine.irpef.prior.inputs import PriorEmployerIncome
 from ccnl_engine.leave.flexibility.inputs import FlexibilityWeekEvent
 from ccnl_engine.leave.inputs import LeaveTakenEvent
+from ccnl_engine.leave.study.inputs import StudyPermitEvent
+from ccnl_engine.leave.study.models import StudyPermitKind
 from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.pension_fund.inputs import NoPensionFund, PensionFundEnrolment
 from ccnl_engine.period.facts.holiday import PaidHolidayDays
@@ -218,6 +221,8 @@ _EVENTS: dict[type, WorkEvent] = {
             _DAY, Decimal(8), ("galleria_fronte",), {"galleria_fronte": Decimal("0.4")}
         ),
         TrainingHoursEvent(_DAY, Decimal(6)),
+        PollingDutyEvent((date(2026, 3, 8),), compensatory_rest=False),
+        StudyPermitEvent(_DAY, StudyPermitKind.RIGHT_TO_STUDY, Decimal(6), Decimal(10)),
         HourlyParentalLeaveEvent(
             (LeaveHours(_DAY, Decimal(4)), LeaveHours(date(2026, 3, 11), Decimal(4))),
             date(2025, 6, 1),
