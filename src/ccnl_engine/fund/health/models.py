@@ -93,9 +93,8 @@ class ContractualFund(BaseModel):
             "a tempo indeterminato" (Cooperative sociali art. 28).
         fixed_term_opt_in: Fixed terms a ``permanent_only`` fund enrols on
             request (``Employment.fund_opt_ins``); ``None`` for none.
-        fixed_term_only: Whether only fixed-term workers are covered, when
-            the CCNL sets them a rate of their own (Operai agricoli art. 7:
-            EBAN 0.60% for the operai a tempo determinato).
+        fixed_term_only: Whether only fixed-term workers are covered, at a
+            rate of their own (Operai agricoli art. 7: EBAN 0.60%).
         minimum_fixed_term_months: Months a stated fixed term must reach to
             be covered (FASDA: "almeno pari a 12 mesi").
         fixed_term_months_in_year: Whether ``minimum_fixed_term_months``
@@ -138,6 +137,8 @@ class ContractualFund(BaseModel):
             funds, with a notice that does not block the run, and only when
             named once the employer states them (Sanedil: posted at its
             national rate unless the employer's Cassa Edile collects it).
+        on_statement: Whether the fund is posted only when the employer names
+            it, with a notice when it states no funds (Commercio art. 259).
         minimum_hours: Hours a month a rate is read on at least, for a
             worker paid by the hour: the full-time hourly base of the named
             elements times the paid hours or this floor (Sanedil: "da
@@ -158,9 +159,8 @@ class ContractualFund(BaseModel):
         alternative_scaled: Whether the element follows the minimo of the
             run (part time, partial month) like the pay it belongs to;
             false when the CCNL owes it in full ("non riproporzionato").
-        charged_in_month: Month of the year the yearly amounts are charged
-            whole, by year (a value 1-12 from each ``valid_from``); ``None``
-            charges them a twelfth a month.
+        charged_in_month: Month (1-12, by year) the yearly amounts are charged
+            whole; ``None`` charges them a twelfth a month.
         charged_in_months: Months the yearly amounts are charged in equal
             instalments (FIA, impiegati agricoli art. 42: January and June);
             empty charges them as ``charged_in_month`` says.
@@ -211,6 +211,7 @@ class ContractualFund(BaseModel):
     inps_base_share: Decimal = Field(default=Decimal(0), ge=0, le=1)
     solidarity_rate: Decimal = Field(default=Decimal(0), ge=0, lt=1)
     default_paid: bool = False
+    on_statement: bool = False
     minimum_hours: Decimal | None = Field(default=None, gt=0)
     alternative: FundAmount | None = None
     alternative_in: str | None = None
@@ -228,9 +229,8 @@ class ContractualFund(BaseModel):
 
     @model_validator(mode="after")
     def _check_instalments(self) -> Self:
-        if self.default_paid and (
-            self.alternative or self.alternative_in or self.group
-        ):
+        choice = self.alternative or self.alternative_in or self.group
+        if (self.default_paid or self.on_statement) and choice:
             msg = f"{self.code}: a fund paid by default has no alternative or group"
             raise ValueError(msg)
         if self.charged_in_months and self.charged_in_month is not None:
