@@ -30,6 +30,7 @@ from ccnl_engine.events import (
     ParentalLeaveEvent,
     ParentalLeaveTaken,
     PaternityLeaveEvent,
+    PollingDutyEvent,
     SicknessEpisode,
 )
 from ccnl_engine.inputs import (
@@ -939,6 +940,18 @@ def _live_in(charged: bool | None) -> PeriodInput:
     return replace(run, employment=employment, facts=PeriodFacts(events=(board,)))
 
 
+def _polling_duty(rest: bool | None) -> PeriodInput:
+    """Return the March run of a Commercio level 4 at a polling station.
+
+    Returns:
+        The March run with a Sunday of electoral duty, paid, rested or
+        neither stated.
+    """
+    run = _live_in(None)
+    duty = PollingDutyEvent((date(2026, 3, 22),), compensatory_rest=rest)
+    return replace(run, facts=PeriodFacts(events=(duty,)))
+
+
 def _bank_dismissal(ground: DismissalGround | None) -> PeriodInput:
     """Return the March run of an ABI 3A1 dismissed on 31 March.
 
@@ -1276,6 +1289,10 @@ def sickness_cases[C](
         "BoardTakenEvent.live_in_charged": tuple(
             case(_live_in(charged), _live_in(None), "live_in_charged")
             for charged in (False, True)
+        ),
+        "PollingDutyEvent.compensatory_rest": tuple(
+            case(_polling_duty(rest), _polling_duty(None), "compensatory_rest")
+            for rest in (False, True)
         ),
         "EmploymentPeriod.just_cause": (
             case(

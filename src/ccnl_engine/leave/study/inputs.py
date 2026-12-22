@@ -1,0 +1,60 @@
+"""Hours of a paid study permit, as the caller states them."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from ccnl_engine.leave.study.models import StudyPermitKind
+from ccnl_engine.validators import parse_enum, require_date, require_decimal
+
+if TYPE_CHECKING:
+    from datetime import date
+
+__all__ = ["StudyPermitEvent"]
+
+_FEATURE = "leave"
+_OWNER = "StudyPermitEvent"
+
+
+@dataclass(frozen=True, slots=True)
+class StudyPermitEvent:
+    """Hours of a paid study permit taken in the month.
+
+    The monthly pay already holds the hours, so the event adds no pay and
+    deducts none: it checks them against the hours the CCNL grants, in
+    proportion for a part-time worker when the CCNL says so.  The caller
+    answers for the other conditions (the certificates, the end of the
+    probation, the pool of hours of the workplace).
+
+    Attributes:
+        event_date: First day of the permit, within the period.
+        kind: What the permit is for.
+        hours: Hours of permit taken in the month, above 0.
+        hours_taken_before: Hours of the same kind taken earlier in the
+            period the CCNL grants them for: the calendar year for the exams,
+            the three years for the right to study (Commercio).
+
+    Raises:
+        InvalidInputError: When a field is not of its type or out of range.
+    """
+
+    event_date: date
+    kind: StudyPermitKind
+    hours: Decimal
+    hours_taken_before: Decimal = Decimal(0)
+
+    def __post_init__(self) -> None:  # noqa: D105
+        require_date(self.event_date, f"{_OWNER}.event_date", feature=_FEATURE)
+        kind = parse_enum(
+            self.kind, StudyPermitKind, f"{_OWNER}.kind", feature=_FEATURE
+        )
+        object.__setattr__(self, "kind", kind)
+        require_decimal(self.hours, f"{_OWNER}.hours", feature=_FEATURE, positive=True)
+        require_decimal(
+            self.hours_taken_before,
+            f"{_OWNER}.hours_taken_before",
+            feature=_FEATURE,
+            minimum=Decimal(0),
+        )

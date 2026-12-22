@@ -233,6 +233,17 @@
       "description": "Ore di formazione fuori dal turno retribuite e non computate nell'orario di lavoro (apprendistato Turismo e Pubblici esercizi)"
     },
     {
+      "feature": "polling_duty",
+      "layer": "work_rules",
+      "implementation": "native",
+      "applies_when": "event",
+      "handler": "event",
+      "evidence": "derived",
+      "variants": [],
+      "required_facts": [],
+      "description": "Giorni festivi o non lavorativi al seggio elettorale (art. 119 D.P.R. 361/1957, art. 1 L. 69/1992): una quota giornaliera ciascuno in aggiunta alla retribuzione mensile, o riposo compensativo"
+    },
+    {
       "feature": "termination_notice",
       "layer": "work_rules",
       "implementation": "native",
@@ -683,7 +694,7 @@
       "evidence": "derived",
       "variants": [],
       "required_facts": [],
-      "description": "Ferie, ROL ed ex festività godute: retribuite nella paga del mese, scalano il saldo maturato"
+      "description": "Ferie, ROL ed ex festività godute e permessi di studio: retribuiti nella paga del mese; le prime scalano il saldo maturato, i secondi si verificano sul monte ore del CCNL"
     },
     {
       "feature": "sickness",

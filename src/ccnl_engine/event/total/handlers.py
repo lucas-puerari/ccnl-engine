@@ -31,10 +31,12 @@ from ccnl_engine.event.facade import (
     OvertimeEvent,
     ParentalLeaveEvent,
     PaternityLeaveEvent,
+    PollingDutyEvent,
     ShiftWorkEvent,
     SickLeaveEvent,
     SicknessEpisode,
     StandbyEvent,
+    StudyPermitEvent,
     TerminationTFREvent,
     TrainingHoursEvent,
     TravelAllowanceEvent,
@@ -95,6 +97,8 @@ EVENT_FEATURES: dict[type, str] = {
     MealIndennityEvent: "meal_indennity",
     HardshipWorkEvent: "hardship_allowance",
     TrainingHoursEvent: "paid_training",
+    PollingDutyEvent: "polling_duty",
+    StudyPermitEvent: "leave",
 }
 
 

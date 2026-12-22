@@ -72,7 +72,7 @@ KIND_CAPABILITIES: dict[str, frozenset[str]] = {
     "extra_month_earning": frozenset({"base_salary"}),
     "raccordo_element_earning": frozenset({"base_salary"}),
     "hourly_percentage_earning": frozenset({"base_salary"}),
-    "one_off_earning": frozenset({"paid_training"}),
+    "one_off_earning": frozenset({"paid_training", "polling_duty"}),
     "public_tfr_reduction": frozenset({"base_salary"}),
     "seniority_earning": frozenset({"seniority"}),
     "overtime_earning": frozenset({"overtime"}),

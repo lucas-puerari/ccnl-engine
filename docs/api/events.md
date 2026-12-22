@@ -45,6 +45,12 @@ gross, net and employer cost according to its treatment; see
 
 ::: ccnl_engine.events.TrainingHoursEvent
 
+::: ccnl_engine.events.PollingDutyEvent
+
+::: ccnl_engine.events.StudyPermitEvent
+
+::: ccnl_engine.events.StudyPermitKind
+
 ::: ccnl_engine.events.MealIndennityEvent
 
 ::: ccnl_engine.events.NightShiftEvent

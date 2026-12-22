@@ -16,7 +16,10 @@ from ccnl_engine.absence.insured.inputs import PaternityLeaveEvent
 from ccnl_engine.absence.insured.violence.inputs import GenderViolenceLeaveEvent
 from ccnl_engine.compensation.board.price.inputs import BoardTakenEvent
 from ccnl_engine.compensation.hardship.inputs import HardshipWorkEvent
+from ccnl_engine.compensation.polling_duty.validators import polling_duty_errors
 from ccnl_engine.leave.inputs import LeaveTakenEvent
+from ccnl_engine.leave.study.inputs import StudyPermitEvent
+from ccnl_engine.leave.study.validators import study_permit_errors
 from ccnl_engine.termination.inputs import TerminationTFREvent
 from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
 from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
@@ -57,6 +60,7 @@ WORK_DAY_EVENTS = (
     OvertimeEvent,
     ShiftWorkEvent,
     StandbyEvent,
+    StudyPermitEvent,
     TravelAllowanceEvent,
 )
 
@@ -290,4 +294,6 @@ def event_errors(
         *paternity_errors(events),
         *violence_errors(events),
         *live_in_errors(events),
+        *polling_duty_errors(events, employment),
+        *study_permit_errors(events),
     )
