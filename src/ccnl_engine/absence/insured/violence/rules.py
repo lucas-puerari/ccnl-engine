@@ -6,6 +6,10 @@ statutory ones INPS pays (art. 24 D.Lgs. 80/2015; circ. 65/2016 par. 1);
 the days a CCNL adds (:class:`GenderViolenceRules`) follow them, paid by
 the employer.  A whole day that crosses the end of the statutory days is
 half of each.  A day past both is refused: no one pays it.
+
+The pay share of an agreed diaria (Commercio, operatori di vendita art. 11) is
+the employer's on every day: whether INPS refunds it on its own is not clear
+from art. 24 c. 4, which pays the "voci fisse e continuative".
 """
 
 from __future__ import annotations
@@ -20,10 +24,12 @@ from ccnl_engine.errors import InvalidInputError
 if TYPE_CHECKING:
     from datetime import date
 
+    from ccnl_engine.absence.insured.hours.inputs import LeaveHours
+    from ccnl_engine.absence.insured.rules import MonthPay
     from ccnl_engine.absence.insured.violence.inputs import GenderViolenceLeaveEvent
     from ccnl_engine.absence.insured.violence.models import GenderViolenceRules
 
-__all__ = ["DayShare", "split_leave"]
+__all__ = ["DayShare", "agreed_pay", "split_leave"]
 
 _ZERO = Decimal(0)
 _HALF = Decimal("0.5")
@@ -86,3 +92,36 @@ def split_leave(
         shares.append(DayShare(day, day in hourly, inps, employer))
         count += size
     return tuple(shares)
+
+
+def agreed_pay(
+    shares: tuple[DayShare, ...],
+    hours: tuple[LeaveHours, ...],
+    pay: MonthPay,
+    monthly_hours: Decimal,
+    employer_rate: Decimal,
+) -> Decimal:
+    """Return the pay share of an agreed diaria of the days of the leave.
+
+    Args:
+        shares: The days of leave of the month.
+        hours: The hours of the days taken by the hour.
+        pay: The pay of the month, with the monthly agreed share.
+        monthly_hours: Hours the monthly pay of the worker is of.
+        employer_rate: Rate of the pay of the days a CCNL adds.
+
+    Returns:
+        The monthly share over the CCNL divisor for each whole day and over
+        ``monthly_hours`` for each hour, never more than the month: whole on
+        the days INPS pays, at ``employer_rate`` on the others; unrounded.
+    """
+    taken = {item.day: item.hours for item in hours}
+    month = _ZERO
+    for share in shares:
+        part = (
+            taken[share.day] / monthly_hours
+            if share.hourly
+            else pay.deducted(share.day, share.day)[0] / pay.quota.divisor
+        )
+        month += part * (share.inps + share.employer * employer_rate) / share.leave
+    return pay.agreed_share * min(month, Decimal(1))

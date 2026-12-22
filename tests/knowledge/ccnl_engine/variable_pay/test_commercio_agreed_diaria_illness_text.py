@@ -57,6 +57,7 @@ from ccnl_engine.inputs import (
 
 if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
+    from ccnl_engine.event.types import WorkEvent
 
 pytestmark = pytest.mark.census("commercio-confcommercio")
 
@@ -68,7 +69,7 @@ _NOTICE = "agreed_diaria_average_unknown"
 
 
 def _run(
-    month: int, event: SicknessEpisode | WorkInjuryEvent, average: Decimal | None
+    month: int, event: WorkEvent, average: Decimal | None, *others: WorkEvent
 ) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -85,7 +86,7 @@ def _run(
                 tfr_treasury_fund=False,
             ),
             employer=EmployerProfile(headcount=Headcount(20)),
-            facts=PeriodFacts(events=(event,), agreed_diaria_average=average),
+            facts=PeriodFacts(events=(event, *others), agreed_diaria_average=average),
         )
     )
 

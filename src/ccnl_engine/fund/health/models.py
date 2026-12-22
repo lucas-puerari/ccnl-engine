@@ -21,6 +21,7 @@ from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.inputs import FixedTerm, Permanent
 from ccnl_engine.fund.health.enrolment.models import EnrolmentFee
 from ccnl_engine.fund.health.fixed_term.models import FixedTermOptIn
+from ccnl_engine.fund.health.subsector.models import EmployerSubsectors
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = [
@@ -79,7 +80,7 @@ class FundAmount(BaseModel):
         return self
 
 
-class ContractualFund(BaseModel):
+class ContractualFund(EmployerSubsectors):
     """A fund the CCNL owes for every worker it covers.
 
     Attributes:
@@ -104,8 +105,8 @@ class ContractualFund(BaseModel):
             covered (FASDA: 50% of the 38-hour week).
         excludes_probation: Whether a month that starts within the periodo
             di prova (``EmploymentPeriod.probation_until``) is not covered.
-        provinces: Work provinces the fund covers alone, ISO 3166-2:IT codes
-            (Commercio, Sanimpresa: Lazio); ``None`` for every province.
+        provinces: ISO 3166-2:IT work provinces the fund covers alone
+            (Commercio, Sanimpresa: Lazio), ``None`` for all.
         group: Funds that are alternative ways to meet one obligation (the
             EBM contribution of a firm with or without an internal RLS): the
             employer names the one it pays; none owes the first's element.
@@ -114,8 +115,7 @@ class ContractualFund(BaseModel):
             table lists it apart from the paga base (Commercio Art. 23,
             "paga base e contingenza").
         rate_base: ``minimum`` reads the rate on the base salary and the
-            ``rate_allowances``; ``monthly_pay`` on the whole pay of the run
-            (Agenti immobiliari: the EBNAIP QSC on the "retribuzione").
+            ``rate_allowances``, ``monthly_pay`` on the whole pay of the run.
         employer: Employer share a month.
         reduced_employer: Employer share of a part-timer working at most
             ``reduced_up_to_weekly_hours`` a week, when the fund sets one.

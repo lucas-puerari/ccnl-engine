@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-2 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-02-18 |
-| **Last review** | 2026-12-11 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -70,6 +70,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-07 | claude-opus-5-5 (ai) | Art. 50 seniority of every sub-sector, art. 40 overtime, art. 11 quadri, art. 13 tredicesima, Fondapi, arts. 12 bis and 12 ter, the parental leave by the hour and the penne table of the verbale of 21 February 2025, read on the cited PDFs by sha256. | corrected | The overtime bands were coded TEX_OT_*: the engine reads only OT_* codes, so no overtime event was priced. Renamed OT_TEX_*.<br>The weekly overtime tier read 5 hours and a 10% delta: the threshold counts the hours of the week, 45, and the tier pays 45% in place of 35%.<br>Seniority re-sourced on art. 50 (tessile at four decimals) with its own tables for calzature, pelli e cuoio, occhiali, penne and giocattoli, level 4S included; matured amounts kept on promotion.<br>Added the penne, spazzole e pennarelli table of the verbale of 21 February 2025.<br>Quadri allowance, tredicesima and Fondapi rates re-sourced on the signed texts; EGR settled at a termination before June; parental leave by the hour regulated by the 2020 accordo.<br>Absences deducted at the monthly pay over the working hours of the month (art. 48); trasferta: no daily allowance (art. 52). |
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 58 of the 2025 renewal, PDF p. 7. | confirmed | Read with pdftotext: one more day of compulsory paternity leave paid by the employer from 1 March 2025. |
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 64 and art. 14 Parte Operai (2013 coordinated text, CNEL 101877) and art. 63 of the 2025 renewal, OCR. | confirmed | Operai pay 50/100/50 by day; comporto 13 months over 30 by sector, 15 for documented serious illness; hospital stays out of the count in footwear, pens, eyewear and toys. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Arts. 16 (operai), 8 (intermedi), 12 (impiegati and quadri), 30 (fixed term) and the sickness article of the renewal of 18 February 2025 (PDF pp. 5, 9, 15-17, 19-20, page images), with arts. 16-17 (p. 119) and 50 (pp. 75-83) of the CCNL of 7 October 2013 on the page images and art. 57 (p. 85) by OCR. | corrected | The earlier note found no clause in the documents of the bundle: the renewal of 2025 is a scan without a text layer and prints the three articles again.<br>The renewal adds one month to a resignation after a certified training paid by the company, for the operai of levels 3 to 5 only and for all the intermedi, impiegati and quadri.<br>Levels 2 to 3 bis were closed to the impiegati and levels 4 and 5 to the operai: art. 50 of the text of 2013 (p. 75, page image) puts 'impiegati, operai' at 2 and 3 and 'impiegati, intermedi, operai' at 4 and 5. The level no longer fixes the category there; the caller states it. |
 
 ## Salary table
 
@@ -300,6 +301,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     Art. 12 bis: the elemento di garanzia retributiva (EUR 240) is owed to the worker in service on 1 January, in twelfths of the year before, and paid with the June pay; a worker who leaves between January and June is paid it with the final settlement (settled_on_termination): maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), the text setting no condition of service in June for it, unlike art. 12 ter.
     
     Art. 12 ter: the EUR 110 June element from 2020 is paid to the workers in service in June, in twelfths of the payment year and proportional to part-time hours, in a firm without a company agreement implementing art. 12 C (EmployerProfile.second_level_premium false; the employer states true only for an agreement implementing art. 12 C). A company agreement of art. 12 C paying less than EUR 110 owes 'l'integrazione sino a concorrenza dei 110 euro lorde': a rare case of at most EUR 110 a year, the employer states the difference as a BonusEvent of June.
+    
+    TERMINATION NOTICE, special cases not read: the ferie and the marriage leave a notice may not overlap (pp. 16, 17, 20); the dismissal for age limits during a sickness (p. 9), which the sickness does not suspend. Levels 4, 4s, 5 and 6 also hold intermedi: Employment.roles, with intermedio or empty, selects the table; level 6 holds them in calzature and penne only and the role is asked in every sector.
     
 
 ## Raw data

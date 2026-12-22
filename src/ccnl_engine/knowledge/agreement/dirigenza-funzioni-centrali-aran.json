@@ -565,8 +565,8 @@
       },
       {
         "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: art. 37 calculates an additional 15 days per completed service year after two years, with half-year rounding; formula/partial-year seniority cannot be faithfully represented by the notice bands. The underlying text is from 2006 in a 2017 collection; 2025 renewal was searched, not a basis for a verified replacement.",
-        "capability": "termination_notice"
+        "capability": "termination_notice",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. The CCNL of 28 October 2025, 16 November 2023 and 9 March 2020 print no term. Art. 37 of the signed CCNL of Area VI of 1 August 2006 (agencies and public bodies, https://www.aranagenzia.it/wp-content/uploads/2024/09/AreaVI_060700_Firma.CCNL-quadriennio_01_08_2006.pdf, PDF p. 42) sets 8 months up to two years and 15 days more for each further year, half a year or more counting as one, up to 12 months; a resignation a quarter; from the 1st or the 16th. For the ministries (Area I) the same article is known only from the ARAN collection of January 2017 (PDF p. 62), not from the signed CCNL of 21 April 2006, and the levels do not tell the two areas apart."
       }
     ]
   },
@@ -577,7 +577,7 @@
     "effective_until": "2024-12-31",
     "source": "https://trasparenza.lavoro.gov.it/archiviofile/minlavoro/2025_10_28_CCNL_A_FC_2022-2024_Pubblicazione-1%20vigente.pdf",
     "verification_status": "unverified",
-    "source_hash": "1d12dd8ce4b74d3db3a04bea4c27d499fd76bc27b76252c97b42b3e23547d7b8",
+    "source_hash": "23eeb8ede6dfbf56ee670e71a267670c83f02cc52a0743e1757a131d2a341a03",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 31 verified / 7 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 33 verified / 7 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-01-01 |
-| **Last review** | 2026-12-16 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2026-01-01 |
 
 ## Review history
@@ -73,6 +73,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | The residual part_time_scaling, settled by the maintainer decision of 2026-12-05. | corrected | Fewer agreed weekly hours than 54 proportion Tabella A linearly on the hours, as a part time against the 54-hour full time (maintainer decision of 2026-12-05). |
 | 2026-12-13 | gpt-6-sol (ai) | Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked. | corrected | - R1 — **MATCH**: 26 days, monthly twelfths, >=15 days, 1/26 daily valuation; termination valuation derived from linked clauses. - R2 — **MATCH**: 2026 H/I/L €138.54/€119.66/€30.27, gates and absorption flags; other fixed allowances also agree. - R3 — **MISMATCH**: `coverage.notes` incorrectly denies automatic offset and asks for already-net individual pay; engine now offsets supplied elements automatically; allowances match. - R4 — **MISMATCH**: recorded DOMINA HTML SHA differs (`0df958…` vs downloaded `5ef688…`); live 2026 band rates and all four quarter examples MATCH. - R5 — **UNVERIFIABLE** against Cas.Sa.Colf PDF (HTTP 526, zero bytes); Assindatcolf corroborates positive clauses but does not conclusively establish negative shift claim or an express travel-TFR rule.<br>Corrected: the note on the allowances of art. 34 now says the engine offsets them against the individual elements the caller states; the DOMINA page hash refreshed (its 2026 examples unchanged). Where the Cas.Sa.Colf PDF was unreachable (HTTP 526), the Assindatcolf edition of the same CCNL confirmed the rates, holidays and allowances. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The notice of art. 40 c. 1 by weekly hours and service, its halving on resignation, and the suspension by sickness (art. 27 c. 10) and work injury (art. 29 c. 8), against the signed CCNL of 28 October 2025. | confirmed | Art. 40 c. 1 (PDF pp. 45-46): 15/30 days from 25 weekly hours, halved on resignation; 8/15 days below 25 hours.<br>Art. 27 c. 10: 'La malattia in periodo di prova o di preavviso sospende la decorrenza degli stessi'; art. 29 c. 8: 'L'infortunio e la malattia professionale in periodo di prova o di preavviso sospendono la decorrenza degli stessi'.<br>Chiarimento a verbale 4 (PDF p. 56): a part month of 15 calendar days or more counts as a whole month in the service that selects the band. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Weekly rest and Sunday work (art. 13), the first three days of a work injury (art. 29), the ferie left at the end of the employment (art. 17) and the board and lodging in the termination indemnities, against the signed CCNL of 28 October 2025. | corrected | Art. 13 c. 4 (PDF p. 23): Sunday work at 60% with an equal unpaid rest the next day; no band held it before.<br>Art. 13 c. 2 (PDF p. 23): work in the 12 hours of non-Sunday rest at 40%. A rest_day OvertimeEvent took the 60% of the holiday band until now.<br>Art. 29 c. 6 (PDF p. 40): the first three days of an injury in full; the bundle held no injury rule and paid 60%.<br>Art. 17 c. 6 with chiarimento a verbale 5 (PDF pp. 29, 56) and art. 2121 c. 3 c.c.: the ferie left and the notice indemnity left out the EUR 199.80 of board and lodging; the engine now counts a benefit in kind of the retribuzione globale di fatto.<br>The coverage note on the notice cited art. 24 c. 5 for the resignation in the protected period: the clause is art. 25 c. 5. |
 
 ## Salary table
 
@@ -352,7 +353,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     NIGHT WORK (Art. 14 c. 6): ordinary work between 22.00 and 6.00 is paid with a 20% supplement of the hourly retribuzione globale di fatto; the engine takes its amount as a NightShiftEvent stated by the caller. The overtime bands are those of Art. 15 c. 3 (25% by day, 50% by night, 60% on a holiday or Sunday); night overtime on a holiday has no band of its own and a run that states it is rejected.
     
-    TERMINATION NOTICE: art. 40 c. 1 by weekly hours (25 and more, or fewer) and service. Not modelled: the doubled terms of a dismissal before the 31st day after the maternity leave (c. 2), the 30/60 days of a worker housed with the family in a dwelling of the employer (c. 3), and the resignation without notice in the protected period (art. 24 c. 5). The service counts a fraction of a month of 15 days or more as a whole month and drops a shorter one (chiarimento a verbale 4): 60 months and 10 days is 5 years, 60 months and 20 days is beyond.
+    TERMINATION NOTICE: art. 40 c. 1 by weekly hours (25 and more, or fewer) and service. Not modelled: the doubled terms of a dismissal before the 31st day after the maternity leave (c. 2), the 30/60 days of a worker housed with the family in a dwelling of the employer (c. 3), and the resignation without notice in the protected period (art. 25 c. 5). The service counts a fraction of a month of 15 days or more as a whole month and drops a shorter one (chiarimento a verbale 4): 60 months and 10 days is 5 years, 60 months and 20 days is beyond.
+    
+    WORK INJURY (Art. 29 c. 6): the employer pays the injury day and the three days after it in full; INAIL pays the worker from the fourth day, nothing being advanced on the payslip.
+    
+    WEEKLY REST (Art. 13): work in the 12 hours of rest that do not fall on Sunday is an OvertimeEvent of kind rest_day, the hour plus 40% (c. 2); ordinary Sunday work with as many unpaid hours of rest the next day is a HolidayWorkEvent of kind sunday, 60% (c. 4); Sunday or holiday overtime is an OvertimeEvent of kind holiday, the hour plus 60% (Art. 15 c. 3).
+    
+    TERMINATION INDEMNITIES: the notice indemnity (Art. 40 c. 4) and the ferie left (Art. 17 c. 6) are measured on the monthly pay with the conventional value of board and lodging (chiarimento a verbale 5; art. 2121 c. 3 c.c.: 'Fa parte della retribuzione anche l'equivalente del vitto e dell'alloggio dovuto al prestatore di lavoro').
     
     REDUCED HOURS UNDER ART. 14 C. 1: a convivente may agree fewer than 54 weekly hours (art. 14 c. 1: 'La durata normale dell'orario di lavoro è quella concordata fra le parti e comunque [...] con un massimo di [...] 54 ore settimanali'). The CCNL gives Tabella A as monthly values and no rule to proportion them to the agreed hours, and since the agreed hours are the normal ones, art. 7 c. 2 D.Lgs. 81/2015 does not settle whether such a convivente is part time against a 54-hour comparator. The engine scales the pay linearly on the full time the employment states. The art. 14 c. 2 regime (levels C, B, B super up to 30 hours, Tabella B) is the separate file lavoro-domestico-convivente-orario-ridotto. Fewer agreed weekly hours than 54 proportion Tabella A linearly on the hours, as a part time against the 54-hour full time (maintainer decision of 2026-12-05).
     

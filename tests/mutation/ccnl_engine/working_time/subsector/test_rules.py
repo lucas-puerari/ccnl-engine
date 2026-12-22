@@ -37,8 +37,29 @@ def test_the_subsectors_of_the_levels_are_accepted() -> None:
         "lavorazioni_a_mano",
         "occhialeria",
         "pulitintolavanderie",
+        "tessile_abbigliamento",
         "vetro",
     }
+
+
+def test_the_subsectors_of_the_funds_are_accepted() -> None:
+    """The funds of one sub-sector and those that leave it out both name it."""
+    logistica = load_ccnl("logistica-trasporto-confetra")
+    funds = logistica.parameters.health_funds
+    named = {f.code for f in funds if f.subsectors}
+    left_out = {f.code for f in funds if f.excluded_subsectors}
+
+    assert (named, left_out) == ({"ebna", "sanarti"}, {"sanilog", "ebilog"})
+    assert subsectors_of(logistica) == {"artigianato"}
+    for kept in (named, left_out):
+        only = logistica.model_copy(
+            update={
+                "parameters": logistica.parameters.model_copy(
+                    update={"health_funds": [f for f in funds if f.code in kept]}
+                )
+            }
+        )
+        assert subsectors_of(only) == {"artigianato"}
 
 
 @pytest.mark.parametrize(

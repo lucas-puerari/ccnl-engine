@@ -30,7 +30,10 @@ _FASA = next(
 def _ctx(started: date, ended: date, competence: date) -> RunContext:
     period = SimpleNamespace(started_on=started, ended_on=ended, probation_until=None)
     request = SimpleNamespace(
-        contract_type=FixedTerm(), weekly_hours=None, employment_period=period
+        employer=SimpleNamespace(subsector=None),
+        contract_type=FixedTerm(),
+        weekly_hours=None,
+        employment_period=period,
     )
     contract = SimpleNamespace(tctx=SimpleNamespace(competence=competence))
     return SimpleNamespace(request=request, contract=contract)  # type: ignore[return-value]

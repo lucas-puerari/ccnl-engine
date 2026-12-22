@@ -6,7 +6,8 @@ on a five-day week, Monday to Saturday otherwise (the "giorni lavorativi"
 of the law, every day but Sunday), national holidays excluded.  The
 indemnity of a notice not given is the pay of the period it covers: a band
 in working days pays its working days over the working days of a month, 26
-on a six-day week and 22 on a five-day one (maintainer decision of 12
+on a six-day week and 22 on a five-day one, 26 for a band that counts the
+Saturday on any week (``NoticeBand.saturday_counts``) (maintainer decision of 12
 December 2026: the same act pays the same amount whatever the weekday it
 arrives on); any other band its months and days, a day a thirtieth.
 """
@@ -62,7 +63,7 @@ def period_of(
     if not band.working_days:
         return suspended(notice_period(band, received_on, starts), absences)
     first = first_day(starts, received_on)
-    weekdays = 5 if week_days == 5 else 6
+    weekdays = 5 if week_days == 5 and not band.saturday_counts else 6
     target = Decimal(band.days)
     if band.six_day_week and weekdays == 5:
         target /= _SIX_DAY_RATIO
@@ -85,13 +86,14 @@ def band_months(band: NoticeBand, week_days: int | None) -> Decimal:
     Returns:
         ``indemnity_months`` when the band states it; for a band in working
         days, its days over the working days of a month of the week (22 on
-        a five-day week, else 26; 26 for a six-day band on any week); the
+        a five-day week, else 26; 26 on any week for a band in days of a
+        six-day week or that counts the Saturday); the
         months and days of the band, a day a thirtieth, otherwise.
     """
     if band.indemnity_months is not None:
         return band.indemnity_months
     if band.working_days:
-        six = band.six_day_week or week_days != 5
+        six = band.six_day_week or band.saturday_counts or week_days != 5
         month = _MONTH_WORKING_DAYS[6 if six else 5]
         return Decimal(band.days) / month
     return Decimal(band.months) + Decimal(band.days) / _MONTH_DAYS
