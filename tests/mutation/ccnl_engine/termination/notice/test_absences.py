@@ -35,7 +35,7 @@ from ccnl_engine.inputs import (
     SenioritySource,
 )
 from ccnl_engine.termination.notice.absences import suspended
-from ccnl_engine.termination.notice.models import NoticeBand
+from ccnl_engine.termination.notice.band.models import NoticeBand
 from ccnl_engine.termination.notice.types import NoticeStart
 from ccnl_engine.termination.notice.workdays import period_of
 

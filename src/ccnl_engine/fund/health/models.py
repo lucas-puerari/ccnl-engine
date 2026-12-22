@@ -144,9 +144,10 @@ class ContractualFund(BaseModel):
             versare su un minimo di 120 ore"); ``None`` for no floor.
         alternative: Elemento distinto the worker is owed when the employer
             does not pay the fund, ``None`` when the CCNL grants none.
-        alternative_in: Code of the fund whose element also stands for this
-            one, when the CCNL owes a single element for several funds
-            (Studi professionali Art. 13: 43 EUR for CADIPROF and EBIPRO).
+        alternative_in: Code of the fund, or name of the group, whose element
+            also stands for this one, when the CCNL owes a single element for
+            several funds (Studi professionali Art. 13: 43 EUR for CADIPROF
+            and EBIPRO); owed once when either is not paid.
         alternative_extra_months: Whether the element is paid on the extra
             months too (e.g. "per 14 mensilità").
         alternative_extra_payments: Payments a year the element is owed on

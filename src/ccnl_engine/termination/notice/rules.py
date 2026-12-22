@@ -11,7 +11,7 @@ from ccnl_engine.termination.notice.types import NoticeStart
 
 if TYPE_CHECKING:
     from ccnl_engine.calendar.holiday.models import NationalHolidays
-    from ccnl_engine.termination.notice.models import NoticeBand
+    from ccnl_engine.termination.notice.band.models import NoticeBand
 
 __all__ = [
     "NoticePeriod",
