@@ -410,7 +410,9 @@ class TestLoadCeramicaSanitariaStoviglieriaConfindustria:
         """Minimo and ipo of each column; F has no ipo."""
         ccnl = load_ccnl("ceramica-sanitaria-stoviglieria-confindustria")
         level = next(lv for lv in ccnl.levels if lv.code == code)
-        found = [a.monthly.value_at(day) for a in level.fixed_allowances]
+        found = [
+            a.monthly.value_at(day) for a in level.fixed_allowances if a.code == "IPO"
+        ]
         assert level.base_salary.value_at(day) == Decimal(minimum)
         assert found == ([] if ipo is None else [Decimal(ipo)])
 

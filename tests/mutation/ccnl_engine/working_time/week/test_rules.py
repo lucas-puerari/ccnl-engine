@@ -145,14 +145,22 @@ def _level(ccnl: CCNL, code: str) -> tuple[Decimal, dict[str, Decimal]]:
 
 
 def test_a_pay_share_scales_the_hourly_base_of_every_level() -> None:
-    """Laterizi at 50 hours: minimo and contingenza x 1.25, EDR kept."""
+    """Laterizi at 50 hours: minimo and contingenza x 1.25, EDR kept.
+
+    The cycle maggiorazione of art. 68 is a percentage allowance, zero as
+    an amount.
+    """
     ccnl = load_ccnl("laterizi-industria-f021")
     longer = with_week_divisor(ccnl, WeeklyHours(Decimal(50)))
 
     assert longer.parameters.hourly_divisor.value_at(_DAY) == Decimal("217.5")
     assert _level(longer, "D") == (
         Decimal("1723.90"),
-        {"CONTINGENZA": Decimal("644.99"), "EDR": Decimal("10.33")},
+        {
+            "CONTINGENZA": Decimal("644.99"),
+            "EDR": Decimal("10.33"),
+            "LONG_WEEK_RATE": Decimal(0),
+        },
     )
     assert _level(longer, "A")[0] == Decimal("2525.48")
     assert _level(ccnl, "D")[0] == Decimal("1379.12")
