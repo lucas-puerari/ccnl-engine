@@ -45,15 +45,15 @@ def test_weekday_event_crosses_weekly_tiers(
     rate = resolve_overtime_rate(event, CCNLOvertimeBands(bands))
     assert Decimal(hours) * Decimal(10) * rate.multiplier == Decimal(expected)
     assert not overtime_issues(event, rate)
-    assert [slice_[0].code for slice_ in rate.weekly_slices] == (
+    assert [slice_[0].code for slice_ in rate.slices] == (
         ["OT_DIURNO", "OT_DIURNO_EXTRA", "OT_DIURNO_EXTRA_2"]
         if hours_before == "47"
         else ["OT_DIURNO_EXTRA", "OT_DIURNO_EXTRA_2"]
     )
 
 
-def test_night_daily_tier_stays_unresolved_with_weekly_position() -> None:
-    """Weekly position cannot disambiguate the second night hour at 76%."""
+def test_night_hours_split_at_the_daily_tier_with_a_weekly_position() -> None:
+    """Art. 35 row 8: the first night hour 61%, the second 76%: 16.10 + 17.60."""
     rules = load_ccnl("concia-unic").work_rules
     assert rules is not None
     assert rules.time_supplements is not None
@@ -67,7 +67,9 @@ def test_night_daily_tier_stays_unresolved_with_weekly_position() -> None:
     rate = resolve_overtime_rate(
         event, CCNLOvertimeBands(rules.time_supplements.overtime_bands)
     )
-    assert rate.multiplier == Decimal("1.61")
-    assert {issue.code for issue in overtime_issues(event, rate)} == {
-        "overtime_tier_not_applied"
-    }
+    assert Decimal(20) * rate.multiplier == Decimal("33.70")
+    assert [slice_[0].code for slice_ in rate.slices] == [
+        "OT_NOTTURNO",
+        "OT_NOTTURNO_EXTRA",
+    ]
+    assert not overtime_issues(event, rate)

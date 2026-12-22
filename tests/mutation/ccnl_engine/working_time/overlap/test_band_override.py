@@ -17,6 +17,7 @@ from ccnl_engine.working_time.models import (
     WorkKind,
 )
 from ccnl_engine.working_time.overlap import rules as overlap
+from ccnl_engine.working_time.overtime.day.rules import DailyCount
 from ccnl_engine.working_time.supplement.models import SupplementBand, SupplementWork
 from tests.unit.ccnl_engine.builders import _series
 
@@ -182,6 +183,7 @@ class TestTerms:
             kind=TimeSupplementKind.PERCENTAGE,
             rate=TimeSeries.model_validate(_series("0.60")),
             hour_threshold_per_day=8,
+            daily_count=DailyCount.WORKED,
             hour_threshold_per_week=Decimal(40),
             applies_to_kinds=(WorkKind.NIGHT, WorkKind.HOLIDAY),
             required_context_kinds=(WorkKind.WEEKDAY,),
@@ -194,6 +196,7 @@ class TestTerms:
         assert overlap.overtime_terms(band) == (
             frozenset({WorkKind.NIGHT, WorkKind.HOLIDAY}),
             8,
+            DailyCount.WORKED,
             Decimal(40),
             frozenset({WorkKind.WEEKDAY}),
             "driver",

@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-01-08 |
-| **Last review** | 2026-12-11 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -76,6 +76,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-06 | claude-opus-5-5 (ai) | FPLS fixed terms: IDIS 1%, 1.10% additional NASpI and the sickness and maternity ceiling of 120 euro a day. | corrected | Every fixed term owes the IDIS 1% and the 1.10% additional NASpI (maintainer decision of 2026-12-06 on circ. 56/2024 p. 8): modelled through parameters.fpls_discontinuity; permanent workers unchanged.<br>The 120 euro daily ceiling of the fixed-term sickness and maternity contributions (circ. 6/2026 p. 11) is modelled as the net of the R808/R809 recovery by maintainer decision of 2026-12-06. |
 | 2026-12-10 | claude-opus-5-5 (ai) | The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text. | corrected | Art. 44 (p. 31): 'Le prestazioni straordinarie oltre le 48 ore settimanali saranno compensate con le seguenti maggiorazioni. 34% in orario diurno; 44% in orario notturno; 54% in orario festivo; 74% in orario festivo notturno.' The *_OLTRE_48 bands had threshold 8 (overtime hours) where the engine reads total weekly hours: now 48. |
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 51 sickness, CCNL text of 2026, PDF pp. 78-79. | confirmed | 15 months of comporto in 36; full net pay six months, half net pay six months only where INPS does not pay. |
+| 2026-12-22 | claude-opus-5-6 (ai) | The daily hour threshold of the overtime bands: which hours of the day it counts. | confirmed | Art. 44 (2023 text, p. 31; art. 42 of the 2026 text, PDF p. 71, read on the page): the occasional overtime takes the second rates 'dopo la 1ª ora giornaliera' of work past the normal schedule, whatever its kind. The engine now places the first hour from the events of the day. |
 
 ## Salary table
 

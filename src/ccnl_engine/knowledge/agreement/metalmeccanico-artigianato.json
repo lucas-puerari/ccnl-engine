@@ -3070,7 +3070,7 @@
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "feceb96043c3d5f4fae02f282a5d95305ae261617ebf84f0e5034728278ff40b",
+    "source_hash": "68be9c91eba296feaf97a5fbea7c2937e7f8ee7aef059ddc900987160df7a028",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3327,11 +3327,12 @@
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-11-08T09:00:00Z",
               "effective_from": "2022-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-08T09:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T19:50:05Z",
               "verification_status": "verified",
-              "review_id": "2026-11-08-ai-metalmeccanico-artigianato-saturday-overtime"
-            }
+              "review_id": "2026-12-22-ai-metalmeccanico-artigianato-daily-overtime"
+            },
+            "transformation": "The three hours are those of one Saturday. The hours before an event are the overtime hours of the earlier events of its day, of every kind (day, night, Saturday, holiday)."
           },
           "hour_threshold_per_day": 3
         }
@@ -4554,6 +4555,27 @@
           "levels.1Q.fixed_allowances",
           "levels.1.fixed_allowances",
           "coverage.notes.0.text"
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-metalmeccanico-artigianato-daily-overtime",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The daily hour threshold of the overtime bands: which hours of the day it counts.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands[OT_SABATO_OLTRE_3_ORE]"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.ebat.tn.it/wp-content/uploads/2024/02/EBNA-Contratto-CCNL-Area-Meccanica_web_LR_compressed-1.pdf",
+            "sha256": "f8cd3c42582324aa4484bb2bb9465a5a0a442467aae64e3ea3a1c57e089f3151"
+          }
+        ],
+        "findings": [
+          "Art. 22 (p. 84, Settore Metalmeccanica and Settore Orafi; p. 85, Odontotecnica): Saturday overtime 25% 'per le prime 3 ore', 50% for 'tutte le ore successive'. The count is that of the Saturday worked; the engine now places the hours from the events of the day."
         ]
       }
     ],

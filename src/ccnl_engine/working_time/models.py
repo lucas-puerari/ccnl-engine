@@ -11,6 +11,7 @@ from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.working_time.overlap import rules as overlap
+from ccnl_engine.working_time.overtime.day.rules import DailyCount
 from ccnl_engine.working_time.overtime.elastic.models import ElasticAllowance
 from ccnl_engine.working_time.overtime.limit.models import AnnualLimits
 from ccnl_engine.working_time.overtime.multiweek import MultiweekExcess
@@ -72,7 +73,8 @@ class OvertimeBand(BaseModel):
     * ``indennita_per_shift``: supplement = rate * shift count (fixed EUR/shift).
 
     ``applies_to_kinds`` lists its work kinds; ``hour_threshold_per_day`` /
-    ``_week`` / ``_year`` (overtime of the year) keep it to the hours beyond.
+    ``_week`` / ``_year`` (overtime of the year) keep it to the hours beyond;
+    ``daily_count`` says which hours of the day (:class:`DailyCount`) count.
     ``required_context_kinds``, when non-empty, makes this a conditional band:
     it is only applied when ALL listed kinds also have non-zero declared hours.
     ``levels``, when non-empty, restricts the band to those level codes (a
@@ -101,6 +103,7 @@ class OvertimeBand(BaseModel):
     kind: TimeSupplementKind
     rate: TimeSeries
     hour_threshold_per_day: int | None = None
+    daily_count: DailyCount = DailyCount.OVERTIME
     hour_threshold_per_week: Decimal | None = None
     hour_threshold_per_year: Decimal | None = None
     applies_to_kinds: tuple[WorkKind, ...]
@@ -240,18 +243,15 @@ class TimeSupplements(BaseModel):
     ) -> tuple[OvertimeBand, ...]:
         """Reject overlapping bands with no threshold or context predicate.
 
-        Two or more bands for the same WorkKind are only allowed when they are
-        disambiguated by ``hour_threshold_per_week``, ``hour_threshold_per_day``,
-        or ``required_context_kinds``, or by the shift column
-        (``shift_workers``). Bands that overlap without any such
-        predicate are ambiguous and cannot be applied deterministically.
+        Two or more bands for the same WorkKind are only allowed when an hour
+        threshold, ``required_context_kinds`` or the shift column
+        (``shift_workers``) tells them apart.
 
         Returns:
             The validated bands tuple unchanged.
 
         Raises:
-            ValueError: If two or more unconditional bands share a WorkKind
-                with no threshold to distinguish them.
+            ValueError: If two or more unconditional bands share a WorkKind.
         """
         unconditional: dict[str, list[OvertimeBand]] = {}
         for band in bands:

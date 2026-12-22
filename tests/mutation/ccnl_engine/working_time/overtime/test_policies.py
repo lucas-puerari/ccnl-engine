@@ -155,13 +155,16 @@ def test_no_multiplier_takes_the_ccnl_band() -> None:
     assert result.issues == ()
 
 
-def test_weekday_first_tier_is_applied_with_the_higher_tier_reported() -> None:
-    """Weekday: 10 h x 15.00 x (1 + 0.25) = 187.50; the 30% tier is flagged."""
+def test_weekday_hours_split_at_the_daily_tier() -> None:
+    """Weekday: 2 h x 15.00 x 1.25 + 8 h x 15.00 x 1.30 = 193.50."""
     result = _run(_overtime())
-    assert _overtime_paid(result) == Decimal("187.50")
-    (issue,) = (i for i in result.issues if i.code == TIER_NOT_APPLIED)
-    assert "OT_DIURNO_EXTRA (1.30)" in issue.message
-    assert result.assurance.calculation is CalculationStatus.PROVISIONAL
+    assert _overtime_paid(result) == Decimal("193.50")
+    assert result.issues == ()
+    (band,) = (d for d in result.decisions if d.reason_code == CCNL_BAND_APPLIED)
+    assert band.status is CalculationStatus.FINAL
+    assert band.inputs["hour_tiers"] == (
+        "OT_DIURNO: 2h at 1.25, OT_DIURNO_EXTRA: 8h at 1.30"
+    )
 
 
 def test_explicit_multiplier_equal_to_the_band_raises_no_issue() -> None:

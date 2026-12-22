@@ -234,16 +234,18 @@ def _value(value: object) -> Decimal | str:
 
 def _decision(
     index: int,
-    event: WorkEvent,
+    events: tuple[WorkEvent, ...],
     rule: _CallerRule,
     ccnl: CCNL,
     level_code: str | None,
     hourly: HourlyTerms,
 ) -> CalculationDecision:
+    event = events[index]
     fields = tuple(name for name in rule.fields if getattr(event, name) is not None)
     paid = event
     if isinstance(event, _WORK_EVENTS):
         bands = CCNLOvertimeBands.of(ccnl, event.event_date.year, level_code)
+        bands = bands.placing(events)
         paid = resolve_work_event(event, bands, hourly).event
     return CalculationDecision(
         capability=rule.capability,
@@ -281,7 +283,7 @@ def caller_supplied_decisions(
     """
     terms = hourly or HourlyTerms()
     return tuple(
-        _decision(index, event, rule, ccnl, level_code, terms)
+        _decision(index, events, rule, ccnl, level_code, terms)
         for index, event in enumerate(events)
         if (rule := _RULES.get(type(event))) is not None and _supplied(event, rule)
     )
