@@ -7,12 +7,19 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
+import pytest
+
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.leave.flexibility.handlers import _handle_flexibility_week
+from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.leave.flexibility.handlers import (
+    PROGRAMME_UNSTATED,
+    _handle_flexibility_week,
+)
 from ccnl_engine.leave.flexibility.inputs import FlexibilityWeekEvent
 from ccnl_engine.leave.handlers import LeaveTerms
 from ccnl_engine.leave.models import LeaveRules
+from ccnl_engine.working_time.subsector.rules import with_subsector
 
 if TYPE_CHECKING:
     from ccnl_engine.event.handlers import _EventHandlerCtx
@@ -52,3 +59,92 @@ def test_a_ccnl_without_flexibility_is_incomplete() -> None:
             "flexibility_not_modelled",
         )
         assert decision.inputs["permit_hours"] == Decimal(0)
+
+
+def _fimaa() -> LeaveTerms:
+    ccnl, _ = with_subsector(
+        load_ccnl("commercio-confcommercio"), "agenti_immobiliari", None, level_code="4"
+    )
+    work = ccnl.work_rules
+    assert work is not None
+    assert work.leave_rules is not None
+    return LeaveTerms(work.leave_rules, "ccnl/c", "1")
+
+
+def _week(worked: str, programme: str | None) -> FlexibilityWeekEvent:
+    limit = None if programme is None else Decimal(programme)
+    return FlexibilityWeekEvent(date(2026, 3, 9), Decimal(worked), limit)
+
+
+@pytest.mark.parametrize(
+    ("worked", "programme", "minutes", "notice"),
+    [
+        ("42", "48", 70, False),
+        ("44", "48", 70, False),
+        ("48", "48", 70, False),
+        ("42", "44", 45, False),
+        ("44", "44", 45, False),
+        ("40", "48", 0, False),
+        ("40", None, 0, False),
+        ("40.5", None, 45, True),
+        ("44", None, 45, True),
+        ("44.5", None, 70, False),
+        ("49", None, 0, False),
+    ],
+)
+def test_the_programme_sets_the_permit_of_a_fimaa_week(
+    worked: str, programme: str | None, minutes: int, *, notice: bool
+) -> None:
+    """FIMAA art. 5: 45 minutes under point 1, 70 under point 2, whatever the week."""
+    effect = _handle_flexibility_week(_week(worked, programme), _ctx(_fimaa()))
+
+    assert effect.decisions[0].inputs["permit_hours"] == Decimal(minutes) / 60
+    assert [i.code for i in effect.issues] == [PROGRAMME_UNSTATED] * notice
+    for issue in effect.issues:
+        assert (issue.capability, issue.status, issue.blocks) == (
+            "leave",
+            CalculationStatus.PROVISIONAL,
+            False,
+        )
+        assert issue.message == (
+            "the week of 2026-03-09 is credited the permit of a programme up to 44 "
+            "hours; a programme of a higher limit owes more: state "
+            "FlexibilityWeekEvent.programme_hours"
+        )
+
+
+@pytest.mark.parametrize(
+    ("worked", "programme", "reason"),
+    [
+        ("42", "46", "the programmes of the CCNL reach 44, 48 hours"),
+        ("45", "44", "the week has 45 hours, over its programme"),
+    ],
+)
+def test_a_programme_the_ccnl_does_not_have_is_refused(
+    worked: str, programme: str, reason: str
+) -> None:
+    """The limit is one of the two programmes, and the week is within it."""
+    with pytest.raises(InvalidInputError) as raised:
+        _handle_flexibility_week(_week(worked, programme), _ctx(_fimaa()))
+
+    assert str(raised.value) == (
+        f"FlexibilityWeekEvent.programme_hours {programme}: {reason}"
+    )
+    assert raised.value.field == "FlexibilityWeekEvent.programme_hours"
+    assert raised.value.feature == "leave"
+
+
+def test_a_programme_is_refused_where_the_hours_of_the_week_decide() -> None:
+    """Studi art. 92 reads the hours of the week; no rule reads none."""
+    work = load_ccnl("studi-professionali-confprofessioni").work_rules
+    assert work is not None
+    assert work.leave_rules is not None
+    for terms in (LeaveTerms(work.leave_rules, "ccnl/s", "3"), None):
+        with pytest.raises(InvalidInputError, match="sets no permit by the programme"):
+            _handle_flexibility_week(_week("42", "48"), _ctx(terms))
+
+
+def test_a_programme_of_no_hours_is_refused() -> None:
+    """The limit is above 0."""
+    with pytest.raises(InvalidInputError, match="programme_hours"):
+        _week("42", "0")

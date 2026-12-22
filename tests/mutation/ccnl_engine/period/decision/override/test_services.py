@@ -52,12 +52,15 @@ from ccnl_engine.events import (
     LeaveTakenEvent,
     MaternityLeaveEvent,
     MealIndennityEvent,
+    MilitaryRecallEvent,
     NoticeIndemnityEvent,
     NursingRestEvent,
     ParentalLeaveEvent,
     PaternityLeaveEvent,
+    PollingDutyEvent,
     SicknessEpisode,
     StandbyEvent,
+    StudyPermitEvent,
     TrainingHoursEvent,
     WorkInjuryEvent,
 )
@@ -343,6 +346,7 @@ _FACTS_ONLY = frozenset({
     MaternityLeaveEvent,
     PaternityLeaveEvent,
     GenderViolenceLeaveEvent,
+    MilitaryRecallEvent,
     ParentalLeaveEvent,
     DisabilityPermitEvent,
     NursingRestEvent,
@@ -357,6 +361,8 @@ _FACTS_ONLY = frozenset({
     MealIndennityEvent,
     HardshipWorkEvent,
     TrainingHoursEvent,
+    PollingDutyEvent,
+    StudyPermitEvent,
     DisciplinaryFineEvent,
 })
 

@@ -28,6 +28,10 @@ from ccnl_engine.absence.insured.maternity_rules import MaternityRules
 from ccnl_engine.absence.insured.parental.models import ParentalRates
 from ccnl_engine.absence.insured.parental.top_up import ParentalTopUp
 from ccnl_engine.absence.insured.paternity.models import PaternityRules
+from ccnl_engine.absence.insured.recall.models import (
+    MilitaryRecallRates,
+    MilitaryRecallRules,
+)
 from ccnl_engine.absence.insured.violence.models import (
     GenderViolenceRates,
     GenderViolenceRules,
@@ -173,6 +177,7 @@ class InsuredAbsenceRates(BaseModel):
         maternity: The INPS maternity indemnity.
         paternity: The INPS indemnity of the compulsory paternity leave.
         gender_violence: The INPS indemnity of the gender-violence leave.
+        military_recall: The indemnity of a recall to arms.
         parental: The INPS indemnity of the parental leave.
         disability_permit: The INPS indemnity of the L. 104/1992 permits.
         nursing_rest: The INPS indemnity of the daily rests of the first
@@ -187,6 +192,7 @@ class InsuredAbsenceRates(BaseModel):
     maternity: MaternityRates
     paternity: PaternityRates
     gender_violence: GenderViolenceRates
+    military_recall: MilitaryRecallRates
     parental: ParentalRates
     disability_permit: RestPermitRates
     nursing_rest: RestPermitRates
@@ -206,7 +212,8 @@ class InsuredAbsenceRules(BaseModel):
     tutto il periodo di congedo [...] parentale"), so that the statutory
     amounts are the whole treatment; ``None`` when the bundle records none.
     ``gender_violence`` the days the CCNL adds to the leave of art. 24
-    D.Lgs. 80/2015, paid by the employer.  ``legacy_section_injury``
+    D.Lgs. 80/2015, paid by the employer; ``military_recall`` what a recall
+    to arms does to the employment.  ``legacy_section_injury``
     replaces ``injury`` for an employer of the legacy section
     (``EmployerProfile.legacy_section_applicable``; Logistica viaggianti:
     art. 77 of section two, art. 63 B 5 bis for the others).
@@ -221,3 +228,4 @@ class InsuredAbsenceRules(BaseModel):
     parental_none: RuleProvenance | None = None
     paternity: PaternityRules | None = None
     gender_violence: GenderViolenceRules | None = None
+    military_recall: MilitaryRecallRules | None = None

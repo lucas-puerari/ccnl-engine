@@ -19,6 +19,7 @@ from ccnl_engine.compensation.hourly.inclusive import inclusive_tfr_excluded
 from ccnl_engine.compensation.hourly.supplementary.rules import supplementary_tfr
 from ccnl_engine.compensation.meal.services import meal_benefit
 from ccnl_engine.compensation.meal.site.rules import site_meal_exempt
+from ccnl_engine.compensation.polling_duty.rules import polling_duty_terms
 from ccnl_engine.contribution.additional_ivs.services import (
     additional_ivs_position,
 )
@@ -114,6 +115,7 @@ def variable_events(
         ccnl_travel=travel_terms(ctx),
         leave=leave_terms(ctx),
         notice=notice_terms(ctx),
+        polling_duty=polling_duty_terms(ctx),
         cassa_edile_share=event_cassa_share(ctx),
     )
 
