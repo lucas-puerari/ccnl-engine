@@ -86,6 +86,7 @@ def _run(
     *,
     contract: FixedTerm | Permanent | None = None,
     options: dict[str, str] | None = None,
+    subsector: str | None = None,
 ) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -105,6 +106,7 @@ def _run(
             ),
             employer=EmployerProfile(
                 headcount=Headcount(20),
+                subsector=subsector,
                 options={"seasonal_business": "seasonal"}
                 if options is None
                 else options,
@@ -201,3 +203,22 @@ def test_a_seasonal_worker_of_a_seasonal_business(
     ccnl = load_ccnl("pubblici-esercizi-fipe-angem")
     chosen = {"seasonal_business": options}
     assert seasonal_worker(ccnl, contract, chosen) is expected
+
+
+@pytest.mark.parametrize(
+    ("subsector", "paid"),
+    [
+        (None, True),
+        ("alberghi_diurni", True),
+        ("stabilimenti_balneari", False),
+        ("stabilimenti_balneari_terza_quarta_categoria", False),
+    ],
+)
+def test_the_supplement_leaves_out_the_excluded_subsectors(
+    subsector: str | None, *, paid: bool
+) -> None:
+    """Art. 240 c. 3 leaves art. 95 out for the balneari alone."""
+    result = _run(date(2026, 7, 31), subsector=subsector)
+
+    codes = {getattr(i, "allowance_code", None) for i in result.pay_items}
+    assert (SEASONAL_SUPPLEMENT in codes) is paid

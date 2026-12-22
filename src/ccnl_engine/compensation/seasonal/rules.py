@@ -8,7 +8,9 @@ allowances) and joins the chain as one more element: a raised pay, it is
 paid with the extra months and counts in the INPS and TFR bases and in the
 monthly pay of the indemnities.  The length is the one agreed, from the hire
 to ``FixedTerm.term_ends_on``: a month is a calendar month, so a contract of
-one month and some days is in the band up to two months.
+one month and some days is in the band up to two months.  The sub-sectors
+whose special part leaves art. 95 out (art. 240 c. 3: the stabilimenti
+balneari) are not paid it.
 """
 
 from __future__ import annotations
@@ -101,7 +103,8 @@ def with_seasonal_supplement(
     Returns:
         ``chain`` with one more element, the rate of the engagement on its
         base, seniority and allowances, for a fixed-term worker of a
-        seasonal business of a CCNL with the supplement; ``chain`` otherwise.
+        seasonal business of a CCNL with the supplement, outside the
+        sub-sectors it excludes; ``chain`` otherwise.
 
     Raises:
         MissingRequiredFactError: When the supplement is owed and the hire
@@ -109,7 +112,11 @@ def with_seasonal_supplement(
     """
     rule = ccnl.parameters.seasonal_supplement
     contract = request.contract_type
-    if rule is None or not isinstance(contract, FixedTerm):
+    if (
+        rule is None
+        or not isinstance(contract, FixedTerm)
+        or request.employer.subsector in rule.excluded_subsectors
+    ):
         return chain
     declared = ccnl.parameters.employer_options
     if option_choice(declared, request.employer.options, SEASONAL) != SEASONAL_SEASONAL:

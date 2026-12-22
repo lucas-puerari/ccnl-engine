@@ -28,6 +28,7 @@ from ccnl_engine.compensation.entry.step.rules import chain_entry, hired_within_
 from ccnl_engine.compensation.equalisation.issues import equalisation_issues
 from ccnl_engine.compensation.option_element.issues import option_element_issues
 from ccnl_engine.compensation.presence.issues import presence_issues
+from ccnl_engine.compensation.seasonal.validators import seasonal_business_issue
 from ccnl_engine.compensation.sunday_holiday.issues import patron_option_issue
 from ccnl_engine.decision.models import (
     CalculationIssue,
@@ -265,8 +266,8 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
     Returns:
         The full time, no-pay, roles, provincial element, company premium,
         option element, INPS sector, CIGO activity, sub-sector, agreed diaria,
-        provincial table, patron option, service lodging and hire cohort
-        issues, each ``None`` when not raised.
+        provincial table, patron option, seasonal business, service lodging
+        and hire cohort issues, each ``None`` when not raised.
     """
     return (
         benefit_hire_issue(ctx),
@@ -286,6 +287,7 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         diaria_issue(ctx),
         *province_issues(ctx),
         patron_option_issue(ctx),
+        seasonal_business_issue(ctx),
         *lodging_issues(ctx),
         cohort_issue(ctx),
     )

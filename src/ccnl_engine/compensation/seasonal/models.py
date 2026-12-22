@@ -45,12 +45,15 @@ class SeasonalSupplement(BaseModel):
 
     Attributes:
         bands: The bands, by growing ``up_to_months``, the last open-ended.
+        excluded_subsectors: Sub-sectors the clause does not reach (Pubblici
+            esercizi art. 240 c. 3: the stabilimenti balneari).
         provenance: Source of the clause.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     bands: tuple[SeasonalBand, ...] = Field(min_length=1)
+    excluded_subsectors: tuple[str, ...] = ()
     provenance: RuleProvenance
 
     @model_validator(mode="after")

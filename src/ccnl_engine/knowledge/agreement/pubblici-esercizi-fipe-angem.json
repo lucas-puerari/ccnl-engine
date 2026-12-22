@@ -69,7 +69,7 @@
       },
       {
         "kind": "source",
-        "text": "SMALLER COMPANIES (Art. 162; accordo integrativo of 26 June 2024, PDF p. 4, sha256 0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922): the aziende minori dei pubblici esercizi and the stabilimenti balneari of the third and fourth category pay a reduced paga base, from 2.58 EUR less at level 7 to 5.68 EUR less at Qa, modelled as the base_salary_by_subsector aziende_minori (EmployerProfile.subsector). The lower contingenza of art. 163 c. 2 of the 2018 text (PDF p. 120, up to 0.51 EUR) is not applied: the 2024 table of the aziende minori prints the general contingenza ('Livello Contingenza Paga Base Paga base ridotta [...] Qa 542,70 € 1.788,71 € 1.783,03 €') and reduces only the paga base. The 2024 table of the aziende minori keeps the general contingenza (review of 2026-12-04)."
+        "text": "SMALLER COMPANIES (Art. 162; accordo integrativo of 26 June 2024, PDF p. 4, sha256 0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922): the aziende minori dei pubblici esercizi and the stabilimenti balneari of the third and fourth category pay a reduced paga base, from 2.58 EUR less at level 7 to 5.68 EUR less at Qa, modelled as the base_salary_by_subsector aziende_minori (EmployerProfile.subsector). The lower contingenza of art. 163 c. 2 of the 2018 text (PDF p. 120, up to 0.51 EUR) is not applied: the 2024 table of the aziende minori prints the general contingenza ('Livello Contingenza Paga Base Paga base ridotta [...] Qa 542,70 € 1.788,71 € 1.783,03 €') and reduces only the paga base. The 2024 table of the aziende minori keeps the general contingenza (review of 2026-12-04). The stabilimenti balneari of the third and fourth category take the same table with the rules of the balneari through the sub-sector stabilimenti_balneari_terza_quarta_categoria (art. 249, PDF p. 167: 'Resta confermata l'applicazione della riduzione [...] ai dipendenti dagli stabilimenti balneari addetti ai servizi di bar, ristoranti e similari')."
       },
       {
         "kind": "simplification",
@@ -87,7 +87,7 @@
       },
       {
         "kind": "info",
-        "text": "HOURLY DIVISOR: 172 for a 40-hour week (Art. 160 of the CCNL of 8 February 2018, PDF p. 116; 190 for a 44-hour week, not modelled)."
+        "text": "HOURLY DIVISOR: 172 for a 40-hour week (Art. 160 of the CCNL of 8 February 2018, PDF p. 116; 190 for a 44-hour week, through week_divisors and the balneari sub-sectors)."
       },
       {
         "kind": "info",
@@ -103,7 +103,7 @@
       },
       {
         "kind": "source",
-        "text": "BALNEARI AND ALBERGHI DIURNI (artt. 245, 250, 266 of the text of 8 February 2018): for an employer of the sub-sector stabilimenti_balneari or alberghi_diurni (EmployerProfile.subsector) the sickness pays the whole pay for the three days of carenza and 28% of the pay from the employer over the INPS indemnity (work_rules.subsector_rules); the non impiegati of the balneari have the hourly divisor 190 of the 44-hour week, which reaches the engine through the divisor alone: the caller states the overtime hours (OvertimeEvent). 'L'integrazione prevista sub b) non è dovuta se l'INPS non riconosce per qualsiasi motivo l'indennità a suo carico' (art. 250 c. 3, art. 266 c. 3): the 28% is paid for an illness INPS recognizes (SicknessEpisode.inps_recognized); an unknown recognition pays no share and has a provisional sickness_recognition_unknown issue; the carenza is not conditioned. The 28% is a fixed share of the pay, not a top-up to a target, so the part of an indemnity INPS reduces is never made up ('il datore di lavoro non è tenuto ad integrare la parte di indennità non corrisposta'). Within a recognised illness the 28% is due on every day the engine computes an INPS indemnity, a day INPS reduces or withholds included: the text conditions it on the recognition of the illness alone (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). An indemnity INPS reduces (a sanction) is a rare case the caller states through SicknessEpisode.inps_base, the daily base of the INPS share, scaled by the share INPS pays; a reduction of some days only is stated by splitting the episode at those days (relapse_of), each part with its base. The 28% is computed on the pay alone and never makes up the difference."
+        "text": "BALNEARI AND ALBERGHI DIURNI (artt. 245, 250, 266 of the text of 8 February 2018): for an employer of the sub-sector stabilimenti_balneari or alberghi_diurni (EmployerProfile.subsector) the sickness pays the whole pay for the three days of carenza and 28% of the pay from the employer over the INPS indemnity (work_rules.subsector_rules); the non impiegati of the balneari have the hourly divisor 190 of the 44-hour week, which reaches the engine through the divisor alone: the caller states the overtime hours (OvertimeEvent). 'L'integrazione prevista sub b) non è dovuta se l'INPS non riconosce per qualsiasi motivo l'indennità a suo carico' (art. 250 c. 3, art. 266 c. 3): the 28% is paid for an illness INPS recognizes (SicknessEpisode.inps_recognized); an unknown recognition pays no share and has a provisional sickness_recognition_unknown issue; the carenza is not conditioned. The 28% is a fixed share of the pay, not a top-up to a target, so the part of an indemnity INPS reduces is never made up ('il datore di lavoro non è tenuto ad integrare la parte di indennità non corrisposta'). Within a recognised illness the 28% is due on every day the engine computes an INPS indemnity, a day INPS reduces or withholds included: the text conditions it on the recognition of the illness alone (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). An indemnity INPS reduces (a sanction) is a rare case the caller states through SicknessEpisode.inps_base, the daily base of the INPS share, scaled by the share INPS pays; a reduction of some days only is stated by splitting the episode at those days (relapse_of), each part with its base. The 28% is computed on the pay alone and never makes up the difference. The balneari are not paid the seasonal supplement of art. 95 (art. 240 c. 3); arts. 246-247 and 261-264 repeat the rates of the general arts. 124, 126 and 132, so the bands of the CCNL price them. No clause of either special part leaves out the rest of art. 127."
       },
       {
         "kind": "source",
@@ -561,6 +561,37 @@
           "7"
         ],
         "permanent_only": true,
+        "fixed_term_opt_in": {
+          "initial_months_over": 3,
+          "idle_months_charged": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "pe2024",
+                "title": "CCNL Pubblici Esercizi FIPE, accordo di rinnovo 5 giugno 2024 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+                "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+              },
+              "page": "18",
+              "section": "Articolo 186 c. 8 - Assistenza sanitaria integrativa",
+              "quote": "(8) E' consentita l'iscrizione di lavoratori dipendenti assunti con contratto a tempo determinato di durata iniziale superiore a tre mesi, a condizione che il lavoratore ne faccia richiesta all'azienda per iscritto all'atto dell'assunzione, assumendo a proprio carico l'intero onere relativo ai periodi dell'anno non lavorati ed autorizzando la trattenuta del relativo importo dalle competenze di fine rapporto. L'ammontare dei contributi e della quota di iscrizione è determinato ai sensi di quanto previsto ai commi 4 e 5 per i lavoratori a tempo pieno e per i lavoratori a tempo parziale."
+            },
+            "transformation": "A fixed term whose initial term is longer than three months joins Fondo Est when the worker names it in Employment.fund_opt_ins (the written request at the hiring), with the contribution and the enrolment fee of a permanent worker; in the run of the end the worker is withheld the whole contribution of each month of the calendar year after the month of the end.",
+            "note": "'Periodi dell'anno non lavorati' read as the months of the calendar year left after the end (worker-favourable: the fund does not cover the months before the hiring), as in the same clause of Turismo art. 163 c. 3; the regulation of Fondo Est, not read for this, may set another year.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T21:31:31Z",
+              "effective_from": "2024-06-05",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T21:31:31Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-fondo-est-quadrifor"
+            }
+          }
+        },
         "employer": {
           "monthly": {
             "periods": [
@@ -700,6 +731,65 @@
                 "value": "340.00"
               }
             ]
+          }
+        }
+      },
+      {
+        "code": "quadrifor",
+        "description": "Quadrifor, formazione dei quadri, Art. 155",
+        "levels": [
+          "Qa",
+          "Qb"
+        ],
+        "employer": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2024-06-01",
+                "valid_until": null,
+                "value": "50.00"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2024-06-01",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          }
+        },
+        "on_statement": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "fipe-ccnl-2018-02-08",
+              "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+              "published_on": "2018-02-08",
+              "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+            },
+            "page": "114-115",
+            "section": "Articolo 155 - Formazione ed aggiornamento",
+            "quote": "(1) I Quadri del Settore saranno iscritti all'Istituto per lo sviluppo della formazione dei quadri - Quadrifor. (2) Il contributo annuo a favore di Quadrifor è pari a euro 75,00, di cui euro 50,00 a carico dell'azienda ed euro 25,00 a carico del Quadro. (3) La decorrenza della contribuzione di cui al comma precedente sarà stabilita dalle parti, previa definizione di apposita convenzione e relativa armonizzazione statutaria."
+          },
+          "transformation": "50 EUR a year from the firm and 25 from the quadro, a twelfth a month, posted only when the employer names the fund in EmployerProfile.contractual_funds (the criterion of Commercio art. 259). The start of the periods is the start of the validity of this file, not the date of c. 3.",
+          "note": "The convention of c. 3 and its date were not found (research of 2026: the Quadrifor regulation names the CCNL Terziario only) and the renewal of 5 June 2024 does not touch art. 155. A firm that does not pay it owes nothing here.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-22T21:31:31Z",
+            "effective_from": "2024-06-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-22T21:31:31Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-fondo-est-quadrifor"
           }
         }
       },
@@ -924,17 +1014,21 @@
           "section": "Titolo IV, Capo IV, Art. 95 c. 1 - Maggiorazione contratti a termine in aziende di stagione",
           "quote": "(1) Ferme restando le condizioni di miglior favore in atto per effetto degli Accordi Integrativi provinciali, il personale dei Pubblici Esercizi avrà diritto alla retribuzione maggiorata del: - 20 per cento per ingaggio fino ad un mese; - 15 per cento per ingaggio fino a due mesi; - 8 per cento per ingaggio oltre i due mesi fino alla fine della stagione."
         },
-        "transformation": "A fixed-term worker of a seasonal business (option seasonal_business 'seasonal', art. 89 c. 1) is paid the monthly pay raised by 20% for an engagement up to one month, 15% up to two months, 8% beyond: the engagement runs from the hire to the agreed term (FixedTerm.term_ends_on), in calendar months, a part of a month in the next band. The share is taken on base, seniority and allowances and joins the pay as one element: a raised retribuzione, it is paid with the 13th and 14th and counts in the INPS and TFR bases. The national rates are a floor: a more favourable provincial agreement is not modelled.",
+        "transformation": "A fixed-term worker of a seasonal business (option seasonal_business 'seasonal', art. 89 c. 1) is paid the monthly pay raised by 20% for an engagement up to one month, 15% up to two months, 8% beyond: the engagement runs from the hire to the agreed term (FixedTerm.term_ends_on), in calendar months, a part of a month in the next band. The share is taken on base, seniority and allowances and joins the pay as one element: a raised retribuzione, it is paid with the 13th and 14th and counts in the INPS and TFR bases. The national rates are a floor: a more favourable provincial agreement is not modelled. The stabilimenti balneari are not paid it (excluded_subsectors): art. 240 c. 3 (PDF p. 165) reads 'La disciplina di cui all'articolo 95, non si applica alla presente parte speciale'. The special part of the alberghi diurni (art. 254, p. 173) has no such clause, so the general art. 95 stays.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-12-19T10:00:00Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-19T10:00:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T21:31:31Z",
           "verification_status": "verified",
-          "review_id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-seasonal-supplement"
+          "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-seaside-day-hotels"
         }
-      }
+      },
+      "excluded_subsectors": [
+        "stabilimenti_balneari",
+        "stabilimenti_balneari_terza_quarta_categoria"
+      ]
     },
     "employer_options": {
       "guarantee_element": {
@@ -2227,6 +2321,155 @@
               }
             }
           ]
+        },
+        "stabilimenti_balneari_terza_quarta_categoria": {
+          "periods": [
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": "2025-06-01",
+              "value": "1327.90",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 7 [...] Riduzione 2,58 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 2.58 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2024-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-06-01",
+              "valid_until": "2026-06-01",
+              "value": "1357.76",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 7 [...] Riduzione 2,58 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 2.58 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2025-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": "2027-06-01",
+              "value": "1387.62",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 7 [...] Riduzione 2,58 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 2.58 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2026-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-06-01",
+              "valid_until": "2027-12-01",
+              "value": "1410.01",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 7 [...] Riduzione 2,58 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 2.58 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2027-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-12-01",
+              "valid_until": null,
+              "value": "1439.87",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 7 [...] Riduzione 2,58 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 2.58 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2027-12-01",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -2416,6 +2659,155 @@
       },
       "base_salary_by_subsector": {
         "aziende_minori": {
+          "periods": [
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": "2025-06-01",
+              "value": "1422.21",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 6 [...] Riduzione 2,84 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 2.84 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2024-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-06-01",
+              "valid_until": "2026-06-01",
+              "value": "1455.47",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 6 [...] Riduzione 2,84 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 2.84 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2025-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": "2027-06-01",
+              "value": "1488.73",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 6 [...] Riduzione 2,84 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 2.84 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2026-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-06-01",
+              "valid_until": "2027-12-01",
+              "value": "1513.68",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 6 [...] Riduzione 2,84 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 2.84 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2027-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-12-01",
+              "valid_until": null,
+              "value": "1546.94",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 6 [...] Riduzione 2,84 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 2.84 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2027-12-01",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ]
+        },
+        "stabilimenti_balneari_terza_quarta_categoria": {
           "periods": [
             {
               "valid_from": "2024-06-01",
@@ -2899,6 +3291,155 @@
               }
             }
           ]
+        },
+        "stabilimenti_balneari_terza_quarta_categoria": {
+          "periods": [
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": "2025-06-01",
+              "value": "1443.88",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 6s [...] Riduzione 2,84 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 2.84 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2024-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-06-01",
+              "valid_until": "2026-06-01",
+              "value": "1477.93",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 6s [...] Riduzione 2,84 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 2.84 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2025-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": "2027-06-01",
+              "value": "1511.99",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 6s [...] Riduzione 2,84 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 2.84 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2026-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-06-01",
+              "valid_until": "2027-12-01",
+              "value": "1537.53",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 6s [...] Riduzione 2,84 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 2.84 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2027-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-12-01",
+              "valid_until": null,
+              "value": "1571.58",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 6s [...] Riduzione 2,84 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 2.84 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2027-12-01",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -3088,6 +3629,155 @@
       },
       "base_salary_by_subsector": {
         "aziende_minori": {
+          "periods": [
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": "2025-06-01",
+              "value": "1504.53",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 5 [...] Riduzione 3,10 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 3.10 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2024-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-06-01",
+              "valid_until": "2026-06-01",
+              "value": "1540.76",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 5 [...] Riduzione 3,10 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 3.10 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2025-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": "2027-06-01",
+              "value": "1576.99",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 5 [...] Riduzione 3,10 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 3.10 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2026-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-06-01",
+              "valid_until": "2027-12-01",
+              "value": "1604.16",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 5 [...] Riduzione 3,10 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 3.10 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2027-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-12-01",
+              "valid_until": null,
+              "value": "1640.40",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 5 [...] Riduzione 3,10 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 3.10 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2027-12-01",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ]
+        },
+        "stabilimenti_balneari_terza_quarta_categoria": {
           "periods": [
             {
               "valid_from": "2024-06-01",
@@ -3571,6 +4261,155 @@
               }
             }
           ]
+        },
+        "stabilimenti_balneari_terza_quarta_categoria": {
+          "periods": [
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": "2025-06-01",
+              "value": "1609.33",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 4 [...] Riduzione 3,36 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 3.36 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2024-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-06-01",
+              "valid_until": "2026-06-01",
+              "value": "1649.33",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 4 [...] Riduzione 3,36 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 3.36 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2025-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": "2027-06-01",
+              "value": "1689.33",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 4 [...] Riduzione 3,36 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 3.36 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2026-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-06-01",
+              "valid_until": "2027-12-01",
+              "value": "1719.33",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 4 [...] Riduzione 3,36 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 3.36 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2027-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-12-01",
+              "valid_until": null,
+              "value": "1759.33",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 4 [...] Riduzione 3,36 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 3.36 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2027-12-01",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -3760,6 +4599,155 @@
       },
       "base_salary_by_subsector": {
         "aziende_minori": {
+          "periods": [
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": "2025-06-01",
+              "value": "1709.68",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 3 [...] Riduzione 3,87 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 3.87 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2024-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-06-01",
+              "valid_until": "2026-06-01",
+              "value": "1753.27",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 3 [...] Riduzione 3,87 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 3.87 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2025-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": "2027-06-01",
+              "value": "1796.86",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 3 [...] Riduzione 3,87 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 3.87 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2026-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-06-01",
+              "valid_until": "2027-12-01",
+              "value": "1829.55",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 3 [...] Riduzione 3,87 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 3.87 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2027-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-12-01",
+              "valid_until": null,
+              "value": "1873.13",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 3 [...] Riduzione 3,87 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 3.87 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2027-12-01",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ]
+        },
+        "stabilimenti_balneari_terza_quarta_categoria": {
           "periods": [
             {
               "valid_from": "2024-06-01",
@@ -4243,6 +5231,155 @@
               }
             }
           ]
+        },
+        "stabilimenti_balneari_terza_quarta_categoria": {
+          "periods": [
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": "2025-06-01",
+              "value": "1817.09",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 2 [...] Riduzione 4,39 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 4.39 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2024-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-06-01",
+              "valid_until": "2026-06-01",
+              "value": "1864.53",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 2 [...] Riduzione 4,39 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 4.39 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2025-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": "2027-06-01",
+              "value": "1911.96",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 2 [...] Riduzione 4,39 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 4.39 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2026-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-06-01",
+              "valid_until": "2027-12-01",
+              "value": "1947.53",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 2 [...] Riduzione 4,39 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 4.39 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2027-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-12-01",
+              "valid_until": null,
+              "value": "1994.97",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 2 [...] Riduzione 4,39 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 4.39 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2027-12-01",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -4432,6 +5569,155 @@
       },
       "base_salary_by_subsector": {
         "aziende_minori": {
+          "periods": [
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": "2025-06-01",
+              "value": "1994.89",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 1 [...] Riduzione 5,16 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 5.16 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2024-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-06-01",
+              "valid_until": "2026-06-01",
+              "value": "2048.71",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 1 [...] Riduzione 5,16 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 5.16 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2025-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": "2027-06-01",
+              "value": "2102.52",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 1 [...] Riduzione 5,16 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 5.16 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2026-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-06-01",
+              "valid_until": "2027-12-01",
+              "value": "2142.88",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 1 [...] Riduzione 5,16 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 5.16 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2027-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-12-01",
+              "valid_until": null,
+              "value": "2196.69",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] 1 [...] Riduzione 5,16 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 5.16 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2027-12-01",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ]
+        },
+        "stabilimenti_balneari_terza_quarta_categoria": {
           "periods": [
             {
               "valid_from": "2024-06-01",
@@ -4954,6 +6240,155 @@
               }
             }
           ]
+        },
+        "stabilimenti_balneari_terza_quarta_categoria": {
+          "periods": [
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": "2025-06-01",
+              "value": "2147.66",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] Qb [...] Riduzione 5,16 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 5.16 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2024-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-06-01",
+              "valid_until": "2026-06-01",
+              "value": "2207.06",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] Qb [...] Riduzione 5,16 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 5.16 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2025-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": "2027-06-01",
+              "value": "2266.45",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] Qb [...] Riduzione 5,16 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 5.16 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2026-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-06-01",
+              "valid_until": "2027-12-01",
+              "value": "2311.00",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] Qb [...] Riduzione 5,16 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 5.16 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2027-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-12-01",
+              "valid_until": null,
+              "value": "2370.40",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] Qb [...] Riduzione 5,16 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 5.16 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2027-12-01",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -5182,6 +6617,155 @@
       },
       "base_salary_by_subsector": {
         "aziende_minori": {
+          "periods": [
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": "2025-06-01",
+              "value": "2325.73",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] Qa [...] Riduzione 5,68 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 5.68 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2024-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-06-01",
+              "valid_until": "2026-06-01",
+              "value": "2391.51",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] Qa [...] Riduzione 5,68 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 5.68 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2025-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": "2027-06-01",
+              "value": "2457.28",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] Qa [...] Riduzione 5,68 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 5.68 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2026-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-06-01",
+              "valid_until": "2027-12-01",
+              "value": "2506.62",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] Qa [...] Riduzione 5,68 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 5.68 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2027-06-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-12-01",
+              "valid_until": null,
+              "value": "2572.39",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fipe-accordo-integrativo-2024-tabelle",
+                    "title": "Accordo integrativo 26 giugno 2024, tabelle retributive CCNL Pubblici esercizi, ristorazione collettiva e commerciale, turismo",
+                    "kind": "associazione",
+                    "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                    "published_on": "2024-06-26",
+                    "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                  },
+                  "page": "4-6",
+                  "section": "Art. 162 - paga base nazionale delle aziende minori",
+                  "quote": "La paga base nazionale delle aziende minori di cui all'art. 162 è stabilita come segue: [...] Qa [...] Riduzione 5,68 €"
+                },
+                "transformation": "The conglobated base of the level less the reduction of 5.68 EUR of the aziende minori, the same in each tranche.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "effective_from": "2027-12-01",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ]
+        },
+        "stabilimenti_balneari_terza_quarta_categoria": {
           "periods": [
             {
               "valid_from": "2024-06-01",
@@ -5706,7 +7290,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "20169d71aae2e3d750a61948294ca92cfe5520b98eeee16fc2dd49742efb4638",
+    "source_hash": "3d00cefbf46d2b6caf191a3315beea75d8125adddb288ae339b065ebccbb76b0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6487,7 +8071,8 @@
             {
               "hours": "76",
               "subsectors": [
-                "stabilimenti_balneari"
+                "stabilimenti_balneari",
+                "stabilimenti_balneari_terza_quarta_categoria"
               ]
             }
           ],
@@ -7121,6 +8706,80 @@
               "verification_status": "verified",
               "review_id": "2026-12-06-ai-pubblici-esercizi-fipe-angem-balneari-seasonal"
             }
+          }
+        }
+      },
+      "stabilimenti_balneari_terza_quarta_categoria": {
+        "sickness_rules": {
+          "carenza_integration_rate": "1",
+          "full_pay_integration_rate": "0",
+          "employer_share": "0.28",
+          "max_duration_days": 180,
+          "comporto_calendar_year": true,
+          "inps_regime": "pubblici_esercizi",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fipe-ccnl-2018-02-08",
+                "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                "published_on": "2018-02-08",
+                "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+              },
+              "page": "166 (PDF 168)",
+              "section": "Art. 250",
+              "quote": "b) ad una integrazione della indennità di malattia corrisposta dall'INPS pari al 28 per cento della retribuzione, da corrispondersi da parte del datore di lavoro; c) alla normale retribuzione per i primi tre giorni di malattia (periodo di carenza), da corrispondersi da parte del datore di lavoro, sempre che il dipendente abbia provveduto a denunciare la malattia al proprio datore di lavoro nel termine previsto dall'articolo 188. [...] (3) L'integrazione prevista sub b) non è dovuta se l'INPS non riconosce per qualsiasi motivo l'indennità a suo carico"
+            },
+            "transformation": "The whole pay for the three days of carenza, then the INPS indemnity (50% to day 20, two thirds after) plus 28% of the pay from the employer on the days INPS pays; the comporto of the general rule (art. 190 c. 5 excludes only the treatment). The 28% is due only for an illness INPS recognizes (art. 250 c. 3; SicknessEpisode.inps_recognized); as a fixed share of the pay it never makes up an indemnity INPS reduces.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T12:00:00Z",
+              "effective_from": "2018-02-08",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-pubblici-esercizi-fipe-angem-balneari-seasonal"
+            }
+          }
+        },
+        "hourly_divisor_by_category": {
+          "operaio": {
+            "periods": [
+              {
+                "valid_from": "2018-02-08",
+                "valid_until": null,
+                "value": "190",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-ccnl-2018-02-08",
+                      "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                      "kind": "associazione",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                      "published_on": "2018-02-08",
+                      "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+                    },
+                    "page": "164, 114 (PDF 166, 116)",
+                    "section": "Art. 245; Art. 160",
+                    "quote": "Art. 245: 44 ore settimanali per il personale non impiegatizio; Art. 160: divisore 190 per l'orario normale di 44 ore settimanali"
+                  },
+                  "transformation": "The non impiegati of the stabilimenti balneari work 44 hours a week: hourly divisor 190 (the impiegati keep 40 hours and 172).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-08T10:00:00Z",
+                    "verified_by": "gpt-6-sol",
+                    "verified_at": "2026-11-08T10:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-08-gpt-pubblici-esercizi-balneari-diurni"
+                  }
+                }
+              }
+            ]
           }
         }
       }
@@ -8300,6 +9959,58 @@
         ],
         "findings": [
           "Art. 127 is headed 'Riposi compensativi lavoratori stagionali in aziende di stagione' and its c. 1 reads 'per i lavoratori stagionali': the bank was open to every fixed-term worker, so 10 banked hours of a level 4 in an ordinary business paid nothing instead of the 127.94 of art. 126 (June 2026). It is now kept to the seasonal fixed term (art. 89 c. 2, DPR 1525/1963) of a seasonal business (art. 89 c. 1); the 26ths of c. 3 follow the same scope."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-seaside-day-hotels",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The special parts of the stabilimenti balneari (arts. 240-251) and of the alberghi diurni (arts. 254-267): CCNL of 8 February 2018, PDF pp. 165-176, pp. 165 and 167 on the page images, the others by OCR of the page images.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.seasonal_supplement.excluded_subsectors",
+          "levels.base_salary_by_subsector.stabilimenti_balneari_terza_quarta_categoria",
+          "work_rules.subsector_rules.stabilimenti_balneari_terza_quarta_categoria"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Art. 240 c. 3 leaves the balneari out of art. 95: the engine paid them the seasonal supplement, 338.54 EUR for a level 4 on a one-month term in June 2026. The alberghi diurni have no such clause (art. 254) and keep it.",
+          "Arts. 249 and 162: a stabilimento of the third or fourth category could state either the balneari rules or the reduced pay, not both; a sub-sector with both was added.",
+          "Arts. 246-247 and 261-264 repeat the rates of arts. 126, 132 and 124; art. 262 c. 2 counts as night the hours from 23 to 6 of the night workers, as art. 123 c. 2 does."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-fondo-est-quadrifor",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Fondo Est for the fixed terms, art. 186 c. 8 of the renewal of 5 June 2024 (p. 18, OCR of the page image), and Quadrifor, art. 155 of the CCNL of 8 February 2018 (PDF pp. 114-115, OCR of the page images).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds.fondo_est.fixed_term_opt_in",
+          "parameters.health_funds.quadrifor"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          },
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Art. 186 c. 8: a fixed term over three months joins Fondo Est on a written request and bears the months of the year not worked; the fund enrolled permanent workers only.",
+          "Art. 155: Quadrifor, 50 and 25 EUR a year for a quadro, had no data; its start is left to a convention that was not found, so it is posted only when the employer names it."
         ]
       }
     ],
