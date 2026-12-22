@@ -11,6 +11,7 @@ from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.working_time.overlap import rules as overlap
+from ccnl_engine.working_time.overtime.day.rules import DailyCount
 from ccnl_engine.working_time.overtime.elastic.models import ElasticAllowance
 from ccnl_engine.working_time.overtime.limit.models import AnnualLimits
 from ccnl_engine.working_time.overtime.multiweek import MultiweekExcess
@@ -72,7 +73,8 @@ class OvertimeBand(BaseModel):
     * ``indennita_per_shift``: supplement = rate * shift count (fixed EUR/shift).
 
     ``applies_to_kinds`` lists its work kinds; ``hour_threshold_per_day`` /
-    ``_week`` / ``_year`` (overtime of the year) keep it to the hours beyond.
+    ``_week`` / ``_year`` (overtime of the year) keep it to the hours beyond;
+    ``daily_count`` says which hours of the day (:class:`DailyCount`) count.
     ``required_context_kinds``, when non-empty, makes this a conditional band:
     it is only applied when ALL listed kinds also have non-zero declared hours.
     ``levels``, when non-empty, restricts the band to those level codes (a
@@ -82,16 +84,15 @@ class OvertimeBand(BaseModel):
     ``premium_base`` selects the monthly elements for the percentage premium
     when they differ from those used to pay the ordinary hour; ``hour_base``
     those of the hour itself in place of the CCNL method (Cooperative
-    agricole art. 48: the impiegati overtime on minimo, integrativo and
-    seniority).
+    agricole art. 48: the impiegati on minimo, integrativo and seniority).
     ``shift_workers`` keeps an overtime band to the turnisti
     (``OvertimeEvent.in_periodic_shift``) when ``True``, to the others when
     ``False`` (Federmeccanica art. 7: a column for each); ``None``, to all;
     ``role``, to an ``Employment.roles`` code, replacing the general band;
     ``occasional`` to occasional overtime (``OvertimeEvent.non_occasional``
     false) when ``True``, to the other when ``False``, to all when ``None``.
-    ``hour_paid`` false pays the premium alone, not the hour (Commercio art.
-    149 with art. 129: the quadri's overtime earns no special pay).
+    ``hour_paid`` false pays the premium alone (Commercio art. 149, quadri).
+    ``exception``: a case the clause leaves out and no event states (notice).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -101,6 +102,7 @@ class OvertimeBand(BaseModel):
     kind: TimeSupplementKind
     rate: TimeSeries
     hour_threshold_per_day: int | None = None
+    daily_count: DailyCount = DailyCount.OVERTIME
     hour_threshold_per_week: Decimal | None = None
     hour_threshold_per_year: Decimal | None = None
     applies_to_kinds: tuple[WorkKind, ...]
@@ -114,6 +116,7 @@ class OvertimeBand(BaseModel):
     shift_workers: bool | None = None
     occasional: bool | None = None
     hour_paid: bool = True
+    exception: str | None = None
     provenance: RuleProvenance | None = None
 
 
@@ -164,14 +167,13 @@ class TimeSupplements(BaseModel):
     not value the deferred base hours or track a rest balance. Its provenance
     identifies the bank clause, apart from the band; a share of 0 pays nothing
     (Turismo art. 114 bis c. 5).  With ``overtime_bank_fixed_term_only``
-    only a fixed-term worker banks; with ``rest_extension_26ths`` a fixed
-    term extended past its term by the rest counts ratei and ferie in 26ths
-    (Pubblici esercizi art. 127 c. 3); with ``rest_extension_ratei_only``
-    the extension counts for those ratei alone, not the permits nor the TFR.
+    only a fixed-term worker banks, with ``overtime_bank_seasonal_only`` only
+    a seasonal worker of a seasonal business, whose term extended by the rest
+    counts ratei and ferie in 26ths (``rest_extension_26ths``, FIPE art. 127);
+    ``rest_extension_ratei_only``: for those ratei alone.
     ``overtime_bands`` lists the :class:`OvertimeBand` entries, which all
-    accumulate; ``long_week_overtime_bands`` replace those sharing a kind
-    and a category for a worker of a week with a ``pay_share`` (Laterizi
-    art. 68: 27% from the 51st to the 60th hour, 30% beyond);
+    accumulate; ``long_week_overtime_bands`` replace those sharing a kind and
+    category for a week with a ``pay_share`` (Laterizi art. 68: 27%, 30%);
     ``supplement_bands`` are those of ordinary night, holiday, shift work.
     ``overtime_exempt_quota`` is the extra premium of the overtime past the
     yearly 'quote esenti' (:class:`OvertimeExemptQuota`);
@@ -200,6 +202,7 @@ class TimeSupplements(BaseModel):
     )
     overtime_bank_provenance: RuleProvenance | None = None
     overtime_bank_fixed_term_only: bool = False
+    overtime_bank_seasonal_only: bool = False
     rest_extension_26ths: RuleProvenance | None = None
     rest_extension_ratei_only: RuleProvenance | None = None
     supplement_bands: tuple[SupplementBand, ...] = Field(default=())
@@ -240,18 +243,15 @@ class TimeSupplements(BaseModel):
     ) -> tuple[OvertimeBand, ...]:
         """Reject overlapping bands with no threshold or context predicate.
 
-        Two or more bands for the same WorkKind are only allowed when they are
-        disambiguated by ``hour_threshold_per_week``, ``hour_threshold_per_day``,
-        or ``required_context_kinds``, or by the shift column
-        (``shift_workers``). Bands that overlap without any such
-        predicate are ambiguous and cannot be applied deterministically.
+        Two or more bands for the same WorkKind are only allowed when an hour
+        threshold, ``required_context_kinds`` or the shift column
+        (``shift_workers``) tells them apart.
 
         Returns:
             The validated bands tuple unchanged.
 
         Raises:
-            ValueError: If two or more unconditional bands share a WorkKind
-                with no threshold to distinguish them.
+            ValueError: If two or more unconditional bands share a WorkKind.
         """
         unconditional: dict[str, list[OvertimeBand]] = {}
         for band in bands:

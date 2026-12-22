@@ -45,7 +45,7 @@ def seasonal_rate_issue(ctx: RunContext) -> CalculationIssue | None:
         or not seasonal_engagement(ccnl, request)
     ):
         return None
-    owed = seasonal_business(ccnl, request)
+    owed = seasonal_business(ccnl, request.employer.options)
     who = "a seasonal business" if owed else "a seaside or climatic place"
     return CalculationIssue(
         code=SEASONAL_RATE_UNKNOWN,

@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-10-30 |
-| **Last review** | 2026-12-16 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -74,6 +74,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-10 | claude-opus-5-5 (ai) | The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text. | corrected | Art. 53 c. 2 (PDF p. 44, OCR): 15% 'fino alla nona ora giornaliera', 20% 'dalla decima ora giornaliera straordinaria compresa in poi'. Both bands were coded OT_DIURNO and the second had a weekly threshold of 5, which the engine read as 5 hours worked in the week (20% from the first overtime hour). The tier is daily: the second band is now OT_DIURNO_DALLA_10 with hour_threshold_per_day 9 and no weekly threshold. |
 | 2026-12-10 | claude-opus-5-5 (ai) | The overtime bands by professional profile against arts. 48, 53, 57, 61, 63 and 72 of the signed text. | corrected | Art. 53 c. 2 (Capo II, portieri senza alloggio, PDF p. 44) and art. 72 c. 2 (Capo VII, profili D, p. 52): 15% to the 9th hour of the day, 20% from the 10th. Art. 61 c. 1 (profili B) and art. 63 c. 1 (profili C), p. 48: a flat 20%. The two tiered bands named every level but C1 and C2, so profiles B and C were paid 15% for the first hours: the tiered bands now name A1-A9 and D1-D4, and OT_DIURNO_PROFILI_B_C (20%) names B1-B5, C3, C4 and C4_PRIMO_IMPIEGO. The profiles are the level codes of art. 18 (pp. 22-24), so the bands use levels, not roles or categories: no input beyond the level is needed.<br>Profiles A with accommodation (Capo I): art. 48 (p. 43) sets no overtime rate; art. 57 c. 6 (p. 46) sends the overtime of the part-time profiles A, with or without accommodation, to art. 53. A2, A4, A7 and A9 keep the art. 53 tier: maintainer decision of 2026-12-06 (general criterion: worker-favourable reading).<br>Night overtime: 40% in arts. 53 c. 4, 61 c. 3, 63 c. 3 and 72 c. 4; the bundle had no night overtime band, so such an event was blocked. Added OT_NOTTURNO 0.40 for the same levels.<br>Pages read by OCR of the page images of the signed hypothesis (sha256 4d08a1dd). |
 | 2026-12-16 | claude-opus-5-5 (ai) | The notice of arts. 132 to 139 of the renewal of 30 October 2025. | corrected | Arts. 132 to 139: the notice was not encoded; the start on the 1st or 16th is an option of the clause, so the notice runs from the next day. |
+| 2026-12-22 | claude-opus-5-6 (ai) | The daily hour threshold of the overtime bands: which hours of the day it counts. | corrected | Arts. 53 c. 2 and 72 c. 2 (pp. 44 and 52, read on the page): 15% 'fino alla nona ora giornaliera', 20% 'dalla decima ora giornaliera'. The count is of the hours worked in the day, not of the overtime ones: the band says it (daily_count) and stays unresolved. |
 
 ## Salary table
 

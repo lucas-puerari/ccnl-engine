@@ -43,7 +43,8 @@ class OvertimeEvent:
     """Overtime hours: INPS + IRPEF + TFR on computed gross.
 
     Attributes:
-        event_date: Calendar date the overtime was worked.
+        event_date: Calendar date the overtime was worked; the events of one
+            date fill in order the daily tiers of the CCNL.
         hours: Overtime hours, above 0 and at most 744 (a month of 31 days).
         hourly_rate: Base hourly rate in EUR, above 0; ``None`` derives it
             from the CCNL hourly base (the run is rejected without one).

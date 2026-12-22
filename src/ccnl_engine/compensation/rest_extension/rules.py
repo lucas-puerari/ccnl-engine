@@ -17,9 +17,11 @@ the CCNL sets for the other workers (cumulated fractions, arts. 135 and
 14th over their window, the ferie month by month (the balance keeps only the
 days summed).  The permits and the TFR keep their own rules (c. 4).
 
-The engine is not told why the contract ran past its term: any fixed term
-ended after ``term_ends_on`` is read as extended by the rest, which pays no
-less than the CCNL's own count.
+The clause is for the "lavoratori stagionali in aziende di stagione": the
+seasonal fixed term of a seasonal business (:func:`seasonal_worker`).  The
+engine is not told why such a contract ran past its term: ended after
+``term_ends_on`` it is read as extended by the rest, which pays no less than
+the CCNL's own count.
 """
 
 from __future__ import annotations
@@ -28,10 +30,13 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.accrual_comparison.models import AccrualComparison
 from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
+from ccnl_engine.compensation.seasonal.rules import seasonal_worker
 from ccnl_engine.employment.fixed_term.inputs import FixedTerm
 from ccnl_engine.leave.types import MonthCredit
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
 
@@ -52,20 +57,29 @@ def extended(contract: object, period: EmploymentPeriod | None) -> bool:
 
 
 def with_rest_extension(
-    ccnl: CCNL, contract: object, period: EmploymentPeriod | None
+    ccnl: CCNL,
+    contract: object,
+    period: EmploymentPeriod | None,
+    options: Mapping[str, str],
 ) -> CCNL:
     """Return ``ccnl`` with the ratei of a fixed term extended by its rest.
 
     Returns:
         ``ccnl`` unchanged unless its time supplements carry the clause of
-        the extension and the contract is extended; then a copy whose 13th
+        the extension and the contract, a seasonal one of a seasonal
+        business by the employer's ``options``, is extended; then a copy whose 13th
         and 14th and ferie count a fraction of a month by the higher of its
         twenty-sixths and of the days cumulated.
     """
     rules = ccnl.work_rules
     supplements = None if rules is None else rules.time_supplements
     source = None if supplements is None else supplements.rest_extension_26ths
-    if rules is None or source is None or not extended(contract, period):
+    if (
+        rules is None
+        or source is None
+        or not extended(contract, period)
+        or not seasonal_worker(ccnl, contract, options)
+    ):
         return ccnl
     accrual = ExtraMonthAccrualRule(
         comparison=AccrualComparison.WORKING_DAYS_26_OR_CUMULATED,

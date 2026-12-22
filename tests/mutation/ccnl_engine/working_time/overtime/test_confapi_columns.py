@@ -3,10 +3,8 @@
 Art. 29 table (CCNL 3 July 2017, p. 101), at EUR 10 an hour:
 
 - night overtime of a turnista: the first two hours of a day at 40%, the
-  later ones at 45%: three hours are 3 x 14.00 = 42.00 with the 45% band
-  named as not applied (the event carries no hours of the day before it,
-  the caller states the multiplier of the third hour); a worker not on
-  shifts 3 x 15.00 = 45.00;
+  later ones at 45%: three hours are 2 x 14.00 + 14.50 = 42.50; a worker not
+  on shifts 3 x 15.00 = 45.00;
 - night holiday overtime of a turnista 65%: two hours 2 x 16.50 = 33.00,
   the others 75%: 2 x 17.50 = 35.00.
 
@@ -41,7 +39,7 @@ _NIGHT_HOLIDAY = OvertimeEvent(
 @pytest.mark.parametrize(
     ("event", "shift", "expected"),
     [
-        (_NIGHT, True, "42.00"),
+        (_NIGHT, True, "42.50"),
         (_NIGHT, False, "45.00"),
         (_NIGHT, None, "45.00"),
         (_NIGHT_HOLIDAY, True, "33.00"),
@@ -54,9 +52,7 @@ def test_the_shift_column(
     """The column of the turnisti, the other one when the status is not stated."""
     result = _run(replace(event, in_periodic_shift=shift), _CONFAPI, "5")
     assert _overtime_paid(result) == Decimal(expected)
-    tiers = [i.message for i in result.issues if i.code == "overtime_tier_not_applied"]
-    assert bool(tiers) is (event is _NIGHT and shift is True)
-    assert all("OT_NOTTURNO_TURNI_EXTRA (1.45)" in m for m in tiers)
+    assert "overtime_tier_not_applied" not in {i.code for i in result.issues}
 
 
 @pytest.mark.parametrize(

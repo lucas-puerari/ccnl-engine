@@ -125,13 +125,14 @@ _PILOTS = (
         "0.35",
         "0.55",
     ),
-    # Art. 7 (25%, night after 22 30%, festivo 50%), art. 3 Tit. IV (173); C3.
+    # Art. 7 (25% for two hours and 30% after: 27.5% on four; night after 22
+    # 30%, festivo 50%), art. 3 Tit. IV (173); C3.
     Pilot(
         "metalmeccanico-federmeccanica",
         "C3",
         ("2158.26",),
         "173",
-        "0.25",
+        "0.275",
         "0.30",
         "0.50",
     ),

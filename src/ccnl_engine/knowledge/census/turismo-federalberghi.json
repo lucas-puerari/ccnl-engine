@@ -939,7 +939,7 @@
         "tests/knowledge/ccnl_engine/fund/test_turismo_covelco_text.py::test_a_worker_who_refused_leaves_out_both_shares",
         "tests/knowledge/ccnl_engine/fund/test_turismo_covelco_text.py::test_unnamed_it_is_a_notice"
       ],
-      "remediation": "Arts. 246-247 (campeggi 284-285): the fund covelco, 0.10% each of the pay of the run, is posted only when the employer names it in EmployerProfile.contractual_funds, with a notice otherwise: art. 249 c. 2 lets a worker refuse in writing, and art. 247 c. 2 then leaves out the firm's share too. INPS code W551 is in the UniEmens annex of 30 November 2026 with no end date; the convention of circular 105/2021 can last to 31 December 2026 at most: recheck the collection in 2027."
+      "remediation": "Arts. 246-247 (campeggi 284-285): the fund covelco, 0.10% each of the pay of the run, is posted only when the employer names it in EmployerProfile.contractual_funds, with a notice otherwise: art. 249 c. 2 lets a worker refuse in writing, and art. 247 c. 2 then leaves out the firm's share too. INPS code W551 is in the UniEmens annex of 30 November 2026 with no end date; the convention of circular 105/2021 can last to 31 December 2026 at most: recheck the collection in 2027 (issue #2782)."
     },
     {
       "id": "joint_commission_contribution_local_hotel_optional",

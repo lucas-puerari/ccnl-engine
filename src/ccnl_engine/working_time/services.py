@@ -55,6 +55,7 @@ from ccnl_engine.working_time.overtime.supplementary import (
     excess_rate,
     missing_fact,
 )
+from ccnl_engine.working_time.overtime.tier.policies import exception_notices
 from ccnl_engine.working_time.supplement.added import added_supplement
 from ccnl_engine.working_time.supplement.policies import (
     resolve_supplement,
@@ -112,7 +113,7 @@ def _overtime(
             msg,
             as_of=event.event_date,
             feature="overtime",
-            remediation="Use an agreement with a verified overtime bank rule.",
+            remediation="Use a verified overtime bank rule; state the facts it asks.",
         )
     paid, decisions = hourly_paid(event, rate, hourly)
     if event.banked:
@@ -140,7 +141,8 @@ def _overtime(
         decisions.extend(() if band is None else (band,))
         paid, missing = _with_yearly_rules(event, paid, bands, decisions)
     issues = overtime_issues(event, rate) + missing
-    notices = limit_notices(event, bands.annual_limits)
+    notices = exception_notices(event, rate)
+    notices += limit_notices(event, bands.annual_limits)
     return WorkResolution(paid, tuple(decisions), issues + notices)
 
 

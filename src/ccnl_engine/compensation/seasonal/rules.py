@@ -34,6 +34,7 @@ from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.termination.notice.rules import add_months
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
     from datetime import date
 
     from ccnl_engine.agreement.facade import CCNL
@@ -46,6 +47,7 @@ __all__ = [
     "engagement_rate",
     "seasonal_business",
     "seasonal_engagement",
+    "seasonal_worker",
     "with_seasonal_supplement",
 ]
 
@@ -57,7 +59,7 @@ _ZERO = Decimal(0)
 _NOT_SEASONAL = frozenset({NaspiExclusion.REPLACEMENT, NaspiExclusion.SHORT_SERVICE})
 
 
-def seasonal_business(ccnl: CCNL, request: PeriodCalculationRequest) -> bool:
+def seasonal_business(ccnl: CCNL, options: Mapping[str, str]) -> bool:
     """Return whether the employer is a seasonal business.
 
     Returns:
@@ -65,8 +67,7 @@ def seasonal_business(ccnl: CCNL, request: PeriodCalculationRequest) -> bool:
         CCNL default, is ``seasonal``.
     """
     declared = ccnl.parameters.employer_options
-    choice = option_choice(declared, request.employer.options, SEASONAL)
-    return choice == SEASONAL_SEASONAL
+    return option_choice(declared, options, SEASONAL) == SEASONAL_SEASONAL
 
 
 def seasonal_engagement(ccnl: CCNL, request: PeriodCalculationRequest) -> bool:
@@ -84,9 +85,27 @@ def seasonal_engagement(ccnl: CCNL, request: PeriodCalculationRequest) -> bool:
     if contract.naspi_exclusion is NaspiExclusion.SEASONAL or contract.peak_period:
         return True
     return (
-        seasonal_business(ccnl, request)
+        seasonal_business(ccnl, request.employer.options)
         and contract.naspi_exclusion not in _NOT_SEASONAL
     )
+
+
+def seasonal_worker(ccnl: CCNL, contract: object, options: Mapping[str, str]) -> bool:
+    """Return whether the worker is a seasonal one of a seasonal business.
+
+    Pubblici esercizi art. 89: the business closes to the public in the year
+    (c. 1, option ``seasonal_business``) and the term is for the activities
+    of DPR 1525/1963 (c. 2, ``FixedTerm.naspi_exclusion`` seasonal).
+
+    Returns:
+        ``True`` when both facts are stated.
+    """
+    if (
+        not isinstance(contract, FixedTerm)
+        or contract.naspi_exclusion is not NaspiExclusion.SEASONAL
+    ):
+        return False
+    return seasonal_business(ccnl, options)
 
 
 def engagement_rate(rule: SeasonalSupplement, hired_on: date, term: date) -> Decimal:
@@ -157,7 +176,9 @@ def _rate(
     if not rule.bands:
         return stated if seasonal_engagement(ccnl, request) else _ZERO
     contract = request.contract_type
-    if not isinstance(contract, FixedTerm) or not seasonal_business(ccnl, request):
+    if not isinstance(contract, FixedTerm) or not seasonal_business(
+        ccnl, request.employer.options
+    ):
         return _ZERO
     period = request.employment_period
     if period is None or contract.term_ends_on is None:
