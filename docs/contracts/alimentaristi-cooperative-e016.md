@@ -33,9 +33,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-0 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-05-14 |
-| **Last review** | 2026-12-02 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -66,6 +66,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Travel allowance: the clause located in the cited file by sha256. | corrected | Applied: travel delegated to second-level bargaining. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: bands[0:night], bands[1:holiday], bands[2:rest_day], bands[3:sunday], bands[4:night_shift], bands[5:night_holiday], bands[6:day_shift].<br>Left out: travel: kind delegated applied by hand.<br>Left out: the day-shift band of 5%, of the alimenti zootecnici only (seconda nota a verbale), which the bundle has no sub-sector for.<br>Left out: the day-shift band of 5%, of the alimenti zootecnici only (seconda nota a verbale), which the bundle has no sub-sector for. Hours paid apart: holiday, rest day and night holiday ('oltre alla normale retribuzione' for work outside the schedule); ordinary night, night shift and Sunday with compensatory rest pay the premium only.<br>Overtime corrected on the table of art. 29 (PDF p. 41): by day 45% (was 40%), on a holiday beyond 8 hours 60% (was 50%), at night 50%; hourly base verified (p. 40: retribuzione mensile di fatto / 173).<br>Art. 47 (PDF p. 52): a tredicesima at Christmas and a quattordicesima in June: additional_months 14 verified. |
 | 2026-12-02 | claude-opus-5-5 (ai) | Protocollo aggiuntivo V.P., art. 5 (14th) and art. 8 (diaria fissa), TU 2019-2023 PDF p. 63, located in the cited file by sha256. | corrected | Applied: the 14th of the V.P. on minimo, contingenza and scatti: the IAR is left out of it ('La 14ma mensilità del viaggiatore o piazzista sarà computata sul minimo tabellare, l'indennità di contingenza e sugli aumenti biennali di anzianità').<br> The diaria fissa is stated by the caller: half as pay ad ogni effetto, half as a travel allowance. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Art. 56 of the CCNL 2019-2023 (PDF p. 55) with the classification (pp. 30-31), arts. 24 and 57 (pp. 34, 55); the renewal of 14 May 2024 (PDF pp. 53-57, OCR and page image of p. 56). | corrected | The earlier note gave the notice of the operai in working hours: those are the terms of the sugar industry alone (p. 90); art. 56 sets calendar days by level for everyone.<br>The renewal of 2024 does not print art. 56 among the articles it changes. |
 
 ## Salary table
 
@@ -301,6 +302,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     APPRENTICE SENIORITY (Art. 24 - Apprendistato professionalizzante, p. 34): no increment during the apprenticeship; a third of it counts for the increments when the employment continues, which the caller states in Employment.seniority.
     
     QUADRI (art. 23, TU 2019-2023 p. 33): quadri are found within levels 1A and 1, not by the level alone; the indennità di funzione of at least EUR 120 (1A) and EUR 90 (1) is paid with the role 'quadro', on every monthly payment and in the TFR.
+    
+    TERMINATION NOTICE, special cases not read: the sugar industry (Disposizioni specifiche, point 24, p. 90: impiegati in months, operai 48, 88 or 120 working hours; discontinuous workers, p. 77) and the travelling salespeople (art. 14, pp. 66-67).
     
 
 ## Raw data

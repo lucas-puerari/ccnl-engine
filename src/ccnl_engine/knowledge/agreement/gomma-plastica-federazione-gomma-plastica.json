@@ -387,6 +387,35 @@
         "checked": [
           "work_rules.notice"
         ]
+      },
+      {
+        "id": "2026-12-22-ai-gomma-plastica-federazione-gomma-plastica-fondo-fund",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Fondo Gomma Plastica: Titolo III of the renewal 2026-2028 (p. 12, page image) and of the 2020 text (PDF pp. 12-13, OCR), with the fund's scheda 'I costi' in force from 18 December 2026 (p. 1).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.fondogommaplastica.it/downloads/nota-informativa-fondo-gomma-plastica-scheda-2-scheda-costi-fondo-gomma-plastica/?wpdmdl=7164",
+            "sha256": "1a5f3268f1525d1f1786e7b58141c8de462bedfdd9b7b4aaa15e418eca04d775"
+          }
+        ],
+        "findings": [
+          "The fund was not modelled: 1.56% each of the TFR pay, 1.78% of the employer from 2027, and the one-off fee of 3.62 EUR of the worker."
+        ]
       }
     ]
   },
@@ -605,7 +634,114 @@
         },
         "note": "Text read by OCR. The renewals of 2020, 2023 and 2025 (FILCTEM) do not amend the article."
       }
-    }
+    },
+    "employer_funds": [
+      {
+        "code": "FONDOGOMMAPLASTICA",
+        "description": "Fondo Gomma Plastica - Fondo pensione per i lavoratori dell'industria della gomma, cavi elettrici ed affini e delle materie plastiche",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2020-09-16",
+              "valid_until": "2027-01-01",
+              "value": "0.0156"
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": "2028-01-01",
+              "value": "0.0178"
+            },
+            {
+              "valid_from": "2028-01-01",
+              "valid_until": null,
+              "value": "0.02"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2020-09-16",
+              "valid_until": null,
+              "value": "0.0156"
+            }
+          ]
+        },
+        "contribution_base": "tfr_base",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "filctem-gomma-plastica-rinnovo-2026-2028",
+              "title": "Accordo di rinnovo del CCNL gomma, cavi elettrici e materie plastiche 2026-2028",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+              "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+            },
+            "page": "12",
+            "section": "Titolo III - Previdenza complementare, Contribuzioni",
+            "quote": "a carico del lavoratore/della lavoratrice, l’1,56% della retribuzione annua utile per il TFR; - a carico dell’azienda, l’1,56% della retribuzione annua utile per il TFR; [...] con decorrenza dal 1° gennaio 2027 al 1,78%; - con decorrenza dal 1° gennaio 2028 al 2,00%."
+          },
+          "transformation": "Employer 1.56%, 1.78% from 2027 and 2.00% from 2028, worker at least 1.56%, of the pay useful for the TFR; the TFR share is the choice of the worker in the enrolment.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-22T20:27:24Z",
+            "effective_from": "2020-09-16",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-22T20:27:24Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-22-ai-gomma-plastica-federazione-gomma-plastica-fondo-fund"
+          }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "3.62"
+              }
+            ]
+          },
+          "timing": "next_month",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "13",
+              "section": "Titolo III - Previdenza complementare, Contribuzioni c. 8",
+              "quote": "€ 3,62 a carico di ciascun lavoratore che aderisca al Fondo, da versare al momento dell’iscrizione."
+            },
+            "transformation": "Worker 3.62, once, in the month after the worker joined the fund (PensionFundEnrolment.enrolled_on), the first pay with contributions.",
+            "note": "The fund confirms the amount (scheda 'I costi' in force from 18 December 2026, p. 1, sha256 1a5f3268f1525d1f1786e7b58141c8de462bedfdd9b7b4aaa15e418eca04d775) and has it 'trattenuto dalla busta paga' (page 'Quanto costa', read on 22 December 2026). The contributions start 'dal primo giorno del mese successivo alla consegna della domanda' (c. 6): the fee is placed in the same pay, the clause saying only 'al momento dell'iscrizione'. The 3.62 EUR of the employer in the same comma were for the workers in force who had not been paid for, at the start of the fund, and are not modelled. A worker already a member of the fund owes none. valid_from is the first day of the bundled tax year.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-22T20:27:24Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T20:27:24Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-gomma-plastica-federazione-gomma-plastica-fondo-fund"
+            }
+          }
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -3311,7 +3447,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "3abb042b82fb495b75dffb6c9d464e896682eef9ebcd246e1bf910c0a3e0f434",
+    "source_hash": "133ef8bbaa94c7867b773901ef992d0773b6b9ffeb90f731847212959c3f7ce8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

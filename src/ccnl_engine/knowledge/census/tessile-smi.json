@@ -1053,11 +1053,14 @@
         "section": "Art. Previmoda"
       },
       "discriminant": "premorienza",
-      "rule": "ccnl/tessile-smi:pension_fund",
-      "calculation": "pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement additional 0.24 percent employer insurance and collect a variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_previmoda_text.py::test_tessile_in_the_month_of_joining",
+        "tests/knowledge/ccnl_engine/pension_fund/test_previmoda_text.py::test_tessile_from_july"
+      ],
+      "remediation": "Recheck at the next renewal. The employer rates of the bundle hold the 0.24%."
     },
     {
       "id": "pension_fund_previmoda_2026",
@@ -1068,11 +1071,13 @@
         "section": "Art. Previmoda"
       },
       "discriminant": "previmoda_2026",
-      "rule": "ccnl/tessile-smi:pension_fund",
-      "calculation": "pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Previmoda 2.30 percent employer and 1.50 percent employee and collect a variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_previmoda_text.py::test_tessile_from_july"
+      ],
+      "remediation": "Recheck the Previmoda article at the next renewal."
     },
     {
       "id": "piecework_final_settlement",
@@ -1973,11 +1978,11 @@
         "section": "Allegati F–L"
       },
       "discriminant": "life_insurance_point_two",
-      "rule": "ccnl/tessile-smi:supplementary_pension",
-      "calculation": "supplementary_pension",
-      "state": "absent",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Previmoda supplementary life/disability insurance employer 0.20% ERN; collect variant-specific test."
+      "remediation": "Superseded: the clause in force is the row pension_fund_premorienza (renewal of 11 November 2024, p. 26: 'Con decorrenza dal 1° aprile 2025 il suddetto contributo sarà elevato allo 0,24% dell’ERN.')"
     },
     {
       "id": "supplementary_pension_maternity_five_months",
@@ -2018,11 +2023,13 @@
         "section": "Allegati F–L"
       },
       "discriminant": "standard_2_percent_employer",
-      "rule": "ccnl/tessile-smi:supplementary_pension",
-      "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Previmoda employer 2% since October 2019, worker 1.5% and verify 2024 update; collect variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_previmoda_text.py::test_tessile_in_the_month_of_joining"
+      ],
+      "remediation": "In force until 30 June 2026: the row pension_fund_previmoda_2026 is the one after it."
     },
     {
       "id": "termination_notice_apprentice_end",
@@ -2033,11 +2040,13 @@
         "section": "Art. 31 B"
       },
       "discriminant": "apprentice_end",
-      "rule": "ccnl/tessile-smi:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 15 day apprenticeship completion notice and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_tessile_smi_notice_text.py::test_the_end_of_an_apprenticeship_takes_fifteen_days"
+      ],
+      "remediation": "Art. 31 B; recheck at the next renewal."
     },
     {
       "id": "termination_notice_category_transfer_seniority",
@@ -2052,7 +2061,7 @@
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement count prior category tenure for notice and collect a variant-specific test."
+      "remediation": "The notice counts the recognised service the caller states (Employment.seniority), the same fact the increments read. Still to model: the service as operaio or intermedio counted for the notice alone when the increments restart at the change of category."
     },
     {
       "id": "termination_notice_cotton_spinning_assistants_month",
@@ -2078,11 +2087,14 @@
         "section": "Art. 29"
       },
       "discriminant": "early resignation fixed-term",
-      "rule": "ccnl/tessile-smi:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement half ordinary notice for early fixed-term resignation and indemnity; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_tessile_smi_notice_text.py::test_the_half_table_of_the_fixed_terms",
+        "tests/knowledge/ccnl_engine/termination/test_tessile_smi_notice_text.py::test_an_early_resignation_of_a_fixed_term_owes_half"
+      ],
+      "remediation": "Art. 29; recheck at the next renewal."
     },
     {
       "id": "termination_notice_late_payment",
@@ -2093,26 +2105,32 @@
         "section": "Art. 47"
       },
       "discriminant": "late_payment",
-      "rule": "ccnl/tessile-smi:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement notice indemnity on 15+ day delayed pay and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_tessile_smi_notice_text.py::test_a_resignation_for_late_pay_is_paid_the_notice"
+      ],
+      "remediation": "Art. 47; recheck at the next renewal."
     },
     {
       "id": "termination_notice_operai",
       "institute": "termination_notice",
       "variant": "operai",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 96"
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Risoluzione del rapporto e preavviso (PDF pp. 34-35), in place of art. 96"
       },
       "discriminant": "operai",
-      "rule": "ccnl/tessile-smi:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement operai notice one or two weeks and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_tessile_smi_notice_text.py::test_one_table_for_every_worker[operaio-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_tessile_smi_notice_text.py::test_one_table_for_every_worker[operaio-resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_tessile_smi_notice_text.py::test_an_operaio_of_3s_is_paid_three_weeks"
+      ],
+      "remediation": "Risoluzione del rapporto e preavviso (PDF pp. 34-35), in place of art. 96; recheck at the next renewal."
     },
     {
       "id": "termination_notice_sales_reps_by_category_tenure",

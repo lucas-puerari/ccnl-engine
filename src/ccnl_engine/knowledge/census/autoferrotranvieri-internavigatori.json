@@ -1801,11 +1801,11 @@
         "section": "Priamo punto 12"
       },
       "discriminant": "employer_employee_1pct",
-      "rule": "ccnl/autoferrotranvieri-internavigatori:supplementary_pension",
-      "calculation": "supplementary_pension",
-      "state": "absent",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Verify supersession by 2000 agreement to 2% in 2026. Verify current signed source and collect pytest node."
+      "remediation": "Superseded: the clause in force is the row supplementary_pension_employer_employee_2pct (verbale 18 December 2000, PDF p. 61: 'a partire dalla retribuzione relativa al mese di luglio 2001 [...] la misura della contribuzione [...] sarà incrementata come segue: - 2% a carico azienda - 2% a carico del lavoratore')"
     },
     {
       "id": "supplementary_pension_employer_employee_2pct",

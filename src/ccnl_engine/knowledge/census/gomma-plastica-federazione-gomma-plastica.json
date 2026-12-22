@@ -827,11 +827,14 @@
         "section": "Titolo III Contribuzioni c. 4"
       },
       "discriminant": "pension membership and TFR base",
-      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
-      "calculation": "pension_contribution",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 1.56% employee and employer TFR-base contributions, selectable TFR transfer and one-time joining fee; collect specific tests."
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_fondo_gomma_plastica",
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_fondo_gomma_plastica_in_2027"
+      ],
+      "remediation": "Recheck Titolo III at the next renewal: 2.00% of the employer from January 2028. The TFR share of the first employed before 29 April 1993 is the one the enrolment states (tfr_share)."
     },
     {
       "id": "piecework_adjustment_90_percent",
