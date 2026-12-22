@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from types import SimpleNamespace
 
 import pytest
 
@@ -22,6 +23,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
+from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.fixed_term.inputs import NaspiExclusion
 from ccnl_engine.errors import MissingRuleError
@@ -34,6 +36,7 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
+from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
 
 _HIRED = date(2026, 6, 1)
 _FIPE = "pubblici-esercizi-fipe-angem"
@@ -106,3 +109,30 @@ def test_the_hours_of_any_other_worker_are_refused(
     """Outside the clause there is no rest in place of the pay."""
     with pytest.raises(MissingRuleError, match="bank rule"):
         _banked(ccnl, contract, business)
+
+
+@pytest.mark.parametrize("missing", ["work_rules", "time_supplements"])
+def test_a_ccnl_without_time_supplements_has_no_bank(missing: str) -> None:
+    """Without work rules or time supplements there are no bands and no bank."""
+    fipe = load_ccnl(_FIPE)
+    assert fipe.work_rules is not None
+    rules = fipe.work_rules.model_copy(update={"time_supplements": None})
+    bare = fipe.model_copy(
+        update={"work_rules": None if missing == "work_rules" else rules}
+    )
+    ctx = SimpleNamespace(
+        contract=SimpleNamespace(
+            ccnl=bare, tctx=SimpleNamespace(competence=SimpleNamespace(year=2026))
+        ),
+        request=SimpleNamespace(
+            level_code="4",
+            employer=EmployerProfile(headcount=Headcount(20)),
+            roles=None,
+            contract_type=_SEASONAL,
+        ),
+    )
+
+    bands = CCNLOvertimeBands.of_run(ctx)  # type: ignore[arg-type]
+
+    assert (bands.bands, bands.bank_share, bands.bank_source) == ((), None, None)
+    assert bands.ccnl_id == _FIPE
