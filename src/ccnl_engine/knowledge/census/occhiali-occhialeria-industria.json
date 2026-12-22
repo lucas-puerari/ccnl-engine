@@ -345,11 +345,13 @@
         "section": "Art. 47, punto 5"
       },
       "discriminant": "previdenza_024_percent",
-      "rule": "ccnl/occhiali-occhialeria-industria:insurance_disability",
-      "calculation": "insurance_disability",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Employer insurance premium 0.24% of ERN for enrolled workers from April 2025, subject to equivalent coverage exemption."
+      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_previmoda_text.py::test_occhiali_in_the_month_of_joining"
+      ],
+      "remediation": "Recheck art. 47 point 5 at the next renewal. The employer rate of the bundle, 2.24%, holds the 0.24%; the exemption of an employer with an insurance of its own is not modelled."
     },
     {
       "id": "long_term_care_sanimoda_2_eur",
@@ -736,11 +738,13 @@
         "section": "Art. 47"
       },
       "discriminant": "employer_2pct_2026",
-      "rule": "ccnl/occhiali-occhialeria-industria:supplementary_pension",
-      "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate Previmoda employee 1.7% and employer 2% of ERN x13 plus TFR cohort routing."
+      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_previmoda_text.py::test_occhiali_in_the_month_of_joining"
+      ],
+      "remediation": "Recheck art. 47 at the next renewal; the employer pays 2.20% from January 2028. The TFR share of the first employed before 29 April 1993 is the one the enrolment states (tfr_share)."
     },
     {
       "id": "termination_notice_impiegati_5_10_year_tiers",

@@ -1073,11 +1073,13 @@
         "section": "Art. 44"
       },
       "discriminant": "cometa_signup_fee",
-      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
-      "calculation": "src/ccnl_engine: supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement supplementary_pension/cometa_signup_fee clause-specific inputs and a collected test."
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_cometa_on_the_goldsmiths"
+      ],
+      "remediation": "Recheck art. 44 at the next renewal and the windows of the vademecum of Cometa."
     },
     {
       "id": "supplementary_pension_cometa_under_35",
@@ -1088,11 +1090,14 @@
         "section": "Art. 44"
       },
       "discriminant": "cometa_under_35",
-      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
-      "calculation": "src/ccnl_engine: supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add COMETA employer-fund enrollment including 2.2% for new joiners under 35 from December 2024, base including function allowance; no COMETA fund in parameters.employer_funds."
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_cometa_on_the_goldsmiths_under_35",
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_cometa_counts_the_function_allowance"
+      ],
+      "remediation": "Recheck art. 44 at the next renewal."
     },
     {
       "id": "termination_notice_apprentice_15_days",

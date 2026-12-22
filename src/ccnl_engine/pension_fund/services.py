@@ -90,6 +90,19 @@ ENROLLED_ON_UNKNOWN = CalculationIssue(
     status=CalculationStatus.INCOMPLETE,
     fact="enrolled_on",
 )
+#: A fund with a minimum service needs the day of the hiring.
+SERVICE_UNKNOWN = CalculationIssue(
+    code="pension_fund_service_unknown",
+    capability="pension_fund_contribution",
+    message=(
+        "the fund owes its contributions after months of service with the "
+        "employer (Farmacie private art. 81: six) and the request does not "
+        "state the hiring: the amounts shown take them as completed; state "
+        "Employment.employment_period"
+    ),
+    status=CalculationStatus.INCOMPLETE,
+    fact="employment_period",
+)
 #: A fund on a conventional base needs the enrolment to state it.
 CONVENTIONAL_BASE_UNKNOWN = CalculationIssue(
     code="pension_fund_conventional_base_unknown",

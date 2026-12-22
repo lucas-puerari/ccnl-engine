@@ -662,11 +662,13 @@
         "section": "Art. 81"
       },
       "discriminant": "fonte_after_six_months",
-      "rule": "no payable bundle rule",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pension_contributions/fonte_after_six_months with facts, calculation and collected scenario; text: Art. 81."
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_farmacie_private_fonte_text.py::test_the_rural_pharmacies_from_the_seventh_month"
+      ],
+      "remediation": "Recheck art. 81 at the next renewal."
     },
     {
       "id": "seniority_biennial_fifteen",

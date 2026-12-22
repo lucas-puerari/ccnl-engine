@@ -325,10 +325,24 @@ a worker who joined at the hiring has the issue
 | Fund | Employer | Worker | Month of the pay |
 |---|---|---|---|
 | Fon.Te. | 11.88 | 3.62 | the month of joining |
-| Previmoda (pelli) | 5.00 | 5.00 | the month of joining |
+| Fon.Te. (farmacie private) | 8.00 | 2.00 | the month of joining, not before the seventh month of service |
+| Previmoda (pelli, calzature, concia, tessile) | 5.00 | 5.00 | the month of joining |
+| Previmoda (occhialeria) | none | 2.58 | the month of joining |
+| Previmoda (lavanderie industriali) | none | 2.58 | the month after |
+| Priamo | 5.16 | 5.16 | the month of joining |
+| Previambiente (multiservizi) | 5.16 | 5.16 | the month after |
+| Fondo Gomma Plastica | none | 3.62 | the month after |
 | Arco | none | 10.33 | the month of joining; none for a worker who confers the TFR alone |
 | Fonchim | 12.00 | 4.00 | the month after |
 | Cometa | 5.16 | 5.16 | the month after for a worker who joins in the month of the hiring; else April, July, October or January, at least two months later |
+
+A fund can owe its contributions after months of continuous service with the
+employer (`EmployerFund.minimum_service_months`): Fon.Te. on the farmacie
+private after six (art. 81). Before them the run confers the TFR alone; the
+month in which they are completed is owed whole, with the fee of a worker who
+had already joined. The service starts at
+`EmploymentPeriod.uninterrupted_service_started_on`, else at the hiring; an
+employment that states neither has the issue `pension_fund_service_unknown`.
 
 A fund due on the twelve monthly payments alone has
 `EmployerFund.extra_months` false: an extra-month run of an enrolled worker

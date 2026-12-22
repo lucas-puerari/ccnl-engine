@@ -276,7 +276,114 @@
           "review_id": "2026-11-28-ai-tessile-smi"
         }
       }
-    }
+    },
+    "employer_funds": [
+      {
+        "code": "PREVIMODA",
+        "description": "Previmoda - Fondo pensione complementare per i lavoratori del settore moda",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2024-11-11",
+              "valid_until": "2025-04-01",
+              "value": "0.022"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-07-01",
+              "value": "0.0224"
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": null,
+              "value": "0.0254"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2024-11-11",
+              "valid_until": null,
+              "value": "0.015"
+            }
+          ]
+        },
+        "contribution_base": "contractual_minimum",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "tessile-smi-src-58c099d2",
+              "title": "tessile-smi: renewal-2024.pdf",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+              "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+            },
+            "page": "25-26",
+            "section": "Previmoda - Fondo di previdenza complementare; Assicurazione premorienza e invalidità permanente",
+            "quote": "Fermo restando il contributo a carico del lavoratore pari all’1,50% dell’E.R.N., il contributo a carico azienda è elevato come segue: [...] con decorrenza dal 1° ottobre 2019, al 2,00% dell’E.R.N.; con decorrenza dal 1° luglio 2026, al 2,30% dell’E.R.N. [...] Con decorrenza dal 1° aprile 2025 il suddetto contributo sarà elevato allo 0,24% dell’ERN."
+          },
+          "transformation": "Employer 2.00%, 2.30% from July 2026, plus the insurance for death and disability, 0.20% and 0.24% from April 2025, on the same base: 2.24% and 2.54%; worker at least 1.50%. The base is the ERN of the tables, without scatti and function allowance.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-22T20:27:24Z",
+            "effective_from": "2024-11-11",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-22T20:27:24Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-22-ai-tessile-smi-previmoda-fund"
+          }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "5.00"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "5.00"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "previmoda-nota-informativa-parte-1-2026-07",
+                "title": "Previmoda, Nota informativa, Parte I, in vigore dal 1 luglio 2026",
+                "kind": "associazione",
+                "url": "https://www.previmoda.it/wp-content/uploads/2023/08/Parte-I-Informazioni-chiave-per-laderente.pdf",
+                "published_on": "2026-07-01",
+                "sha256": "5af80222624d151ed3910fc6044f6ba65bdbae6baaea4d55a2a168f481690a0a"
+              },
+              "page": "8",
+              "section": "Scheda 'I costi', Spese di adesione",
+              "quote": "5€ a carico lavoratore e 5€ a carico azienda da versare in unica soluzione all’atto dell’adesione per i CCNL tessile abbigliamento, calzature, pelle cuoio, - spazzole pennelli e scope, articoli per scrittura e affini e settore della concia."
+            },
+            "transformation": "Employer 5.00 and worker 5.00, once, in the month the worker joins the fund (PensionFundEnrolment.enrolled_on).",
+            "note": "The fund's page for the employers (https://www.previmoda.it/aziende/, read on 22 December 2026) names the CCNL and has the fee paid 'con la prima contribuzione utile'. The renewal of 11 November 2024 (p. 25) names no fee and lets the first payment start \"con decorrenza dal mese in cui avviene l’iscrizione\". A worker already a member of the fund owes none. valid_from is the first day of the bundled tax year.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-22T20:27:24Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T20:27:24Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-tessile-smi-previmoda-fund"
+            }
+          }
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -1996,7 +2103,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "fe21982f197b2bb554f9b4cded1bbe94e4e55dc8718c80a6de5032526a9f138c",
+    "source_hash": "3d3a4b47e3f7ef76b7dca4f1f6dfd8682f1422b6d91cb7bcb5c5956253dad744",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3224,6 +3331,35 @@
           "The bundle paid 60% of the carenza and 75% of the INPS days to day 180: from 2025 the carenza is 100%, or 66%/50% for the second and later short events of the year, and the operai get the whole net pay to day 180 and 50% to the comporto.",
           "Impiegati had the operai rules: four months of each illness in full, then half.",
           "The 456 days of a worker with a disability added."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-tessile-smi-previmoda-fund",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Previmoda: the renewal of 11 November 2024 (pp. 25-26, page images) and Allegati H and L of the 2022 text (PDF pp. 218-221), with the enrolment fee of the fund's nota informativa in force from 1 July 2026 (p. 8).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.previmoda.it/wp-content/uploads/2023/08/Parte-I-Informazioni-chiave-per-laderente.pdf",
+            "sha256": "5af80222624d151ed3910fc6044f6ba65bdbae6baaea4d55a2a168f481690a0a"
+          }
+        ],
+        "findings": [
+          "The fund was not modelled: employer 2.24% and 2.54% from July 2026, insurance included, worker 1.50% of the ERN, and the one-off fee of 5 EUR each."
         ]
       }
     ]

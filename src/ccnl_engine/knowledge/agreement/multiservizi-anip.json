@@ -1343,7 +1343,55 @@
             ]
           }
         },
-        "extra_months": false
+        "extra_months": false,
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "5.16"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "5.16"
+              }
+            ]
+          },
+          "timing": "next_month",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "filcams-multiservizi-2021",
+                "title": "2021 compiled CCNL, reproducing the 19 July 2012 apprenticeship agreement",
+                "kind": "associazione",
+                "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=7bef7b20933046cdac04bba6babe5cc5&s=0",
+                "published_on": "2021-06-08",
+                "sha256": "ca01d1213d006e18f2955501a333393f548b4398fac85ff37837510ae664593f"
+              },
+              "page": "183",
+              "section": "Allegato 18, Accordo Previambiente / Fise-Anip, 8 giugno 2007, point 2",
+              "quote": "L’adesione esplicita al Fondo comporterà una contribuzione paritetica a carico dell’azienda e del lavoratore associato, [...] ivi inclusa la quota una-tantum paritetica al momento dell’iscrizione a carico sia del lavoratore che dell’azienda pari a € 5,16"
+            },
+            "transformation": "Employer 5.16 and worker 5.16, once, in the month after the worker joined the fund (PensionFundEnrolment.enrolled_on), with the first contribution.",
+            "note": "The fund's scheda 'I costi' (p. 1, sha256 1e41b1584e218015a2b9694c3c480a6663e67111f911850b8fb4470ec186f938) sets the same split. Point 3 of the same accordo starts the contributions 'dal mese successivo all’adesione, per i lavoratori assunti in seguito', and point 2 counts the fee among them: it falls in the first of them. The other two funds of art. 54 have fees of their own, not modelled here. A worker already a member of the fund owes none. valid_from is the first day of the bundled tax year.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-22T20:27:24Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T20:27:24Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-multiservizi-anip-previambiente-enrolment-fee"
+            }
+          }
+        }
       },
       {
         "code": "FONDAPI",
@@ -7778,7 +7826,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
     "verification_status": "unverified",
-    "source_hash": "a707665d0c406367459e158a6dff867f379a76961a724d060e7b8bc04f7a7b32",
+    "source_hash": "8de7dfc44d2219247b7363bcae3f946546344ce96373960546fb75f68f051f96",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -9867,6 +9915,31 @@
         ],
         "findings": [
           "The quote of art. 57 matches the signed text (sha256 recorded); the 2021 renewal refers to art. 57 without replacing it, and the 2025 renewal and the August integrative text are not signed by ANIP."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-multiservizi-anip-previambiente-enrolment-fee",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Previambiente enrolment fee: Allegato 18 of the 2021 text (PDF p. 183) and the fund's scheda 'I costi'.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=7bef7b20933046cdac04bba6babe5cc5&s=0",
+            "sha256": "ca01d1213d006e18f2955501a333393f548b4398fac85ff37837510ae664593f"
+          },
+          {
+            "url": "https://www.previambiente.it/wp-content/uploads/2026/04/Parte-I-Le-informazioni-chiave-per-l-aderente-Scheda-I-costi.pdf",
+            "sha256": "1e41b1584e218015a2b9694c3c480a6663e67111f911850b8fb4470ec186f938"
+          }
+        ],
+        "findings": [
+          "The enrolment fee of Previambiente, 5.16 EUR of the employer and 5.16 of the worker, was not modelled."
         ]
       }
     ]

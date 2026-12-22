@@ -168,7 +168,8 @@ class EmployerFund(BaseModel):
     ``fixed_base_by_level`` holds dated fixed monthly bases for funds whose
     contribution base is ``FIXED_BY_LEVEL``; each level has its own source.
     ``enrolment_fee`` is the fee the fund charges once at the enrolment
-    (``PensionFundEnrolment.enrolled_on``).
+    (``PensionFundEnrolment.enrolled_on``); ``minimum_service_months`` the
+    service with the employer before contributions and fee are due.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -195,6 +196,7 @@ class EmployerFund(BaseModel):
     minimum_individual: bool = False
     fixed_base_by_level: dict[str, TimeSeries] = Field(default_factory=dict)
     enrolment_fee: PensionEnrolmentFee | None = None
+    minimum_service_months: int | None = Field(default=None, ge=1)
 
     def rate_series(self) -> tuple[tuple[str, TimeSeries | None], ...]:
         """Return the series of the fund a run may read, by key.

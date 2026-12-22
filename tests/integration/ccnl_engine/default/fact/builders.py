@@ -96,7 +96,7 @@ def fixed_term_cases[C](
     }
 
 
-__all__ = ["pension_cases"]
+__all__ = ["pension_cases", "pharmacy_member"]
 
 
 def _cometa(young_member: bool | None) -> Employment:
@@ -121,6 +121,28 @@ def _fonte_commercio(enrolled_on: date | None) -> Employment:
         category=None,
         ccnl_id="commercio-confcommercio",
         level_code="4",
+        pension_fund=enrolment,
+    )
+
+
+def pharmacy_member(period: EmploymentPeriod | None) -> Employment:
+    """Return a member of Fon.Te., which waits for months of service.
+
+    Returns:
+        The employment, hired in ``period``.
+    """
+    enrolment = PensionFundEnrolment(
+        "FONTE",
+        Decimal("0.0055"),
+        tfr_to_fund=True,
+        enrolled_on=date(2025, 6, 1),
+    )
+    return replace(
+        CONCIA_D2,
+        category=None,
+        ccnl_id="farmacie-private-h121",
+        level_code="2",
+        employment_period=period,
         pension_fund=enrolment,
     )
 

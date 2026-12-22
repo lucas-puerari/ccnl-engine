@@ -54,7 +54,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2021-06-08 |
-| **Last review** | 2026-12-13 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2025-07-01 |
 
 ## Review history
@@ -83,6 +83,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-07 | claude-opus-5-5 (ai) | Arts. 22, 24, 33, 38, 51 and 54 and the apprenticeship annex, read on the cited PDFs by sha256, against the open limitations of the file. | corrected | Impiegati scatti priced at the month they matured and kept on promotion (art. 22 p. 41); the 50% ceiling cannot bind.<br>Apprenticeship tracks scale to a stated shorter term (Allegato 8 p. 120).<br>Added the collection allowance (5% of base pay) and the four hourly duty allowances (art. 24 pp. 43-44); EDAR is an individual element of a closed cohort.<br>Added the elastic-clause placement (10% global) and increase (28% + 1.5% base) bands (art. 33, CNEL 139292 p. 16); the 28% already holds the deferred incidence.<br>Impiegati sickness after the probation; 'intera retribuzione (stipendio e contingenza)' read as the whole pay (worker-favourable).<br>Continuous night premium stated as an individual element entering the institutes of art. 38 p. 57.<br>Hardship allowance (art. 24 p. 43) left open: the base of the day is not settled. |
 | 2026-12-07 | claude-opus-5-5 (ai) | Art. 24 hardship allowance and art. 19 daily divisor, CNEL 105782 pp. 40, 43. | corrected | Hardship allowance modelled as a daily presence allowance at 15% of the daily tabellare, per the maintainer decision on its base. |
 | 2026-12-13 | claude-opus-5-5 (ai) | The termination notice of art. 57, from a proposal by gpt-6-sol on the signed texts of the CNEL archive. | corrected | The quote of art. 57 matches the signed text (sha256 recorded); the 2021 renewal refers to art. 57 without replacing it, and the 2025 renewal and the August integrative text are not signed by ANIP. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Previambiente enrolment fee: Allegato 18 of the 2021 text (PDF p. 183) and the fund's scheda 'I costi'. | corrected | The enrolment fee of Previambiente, 5.16 EUR of the employer and 5.16 of the worker, was not modelled. |
 
 ## Salary table
 

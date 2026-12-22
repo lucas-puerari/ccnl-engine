@@ -493,11 +493,13 @@
         "section": "Allegato 18"
       },
       "discriminant": "anip_joining_fee_5_16",
-      "rule": "ccnl/multiservizi-anip:pension_fund",
-      "calculation": "pension_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-anip.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_previambiente_enrolment_fee"
+      ],
+      "remediation": "Recheck Allegato 18 and the scheda dei costi of Previambiente."
     },
     {
       "id": "pension_fund_anip_previambiente_contribution",
@@ -508,11 +510,13 @@
         "section": "Articolo 54"
       },
       "discriminant": "anip_previambiente_contribution",
-      "rule": "ccnl/multiservizi-anip:pension_fund",
-      "calculation": "pension_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-anip.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_previambiente_enrolment_fee"
+      ],
+      "remediation": "Recheck art. 54 at the next renewal."
     },
     {
       "id": "pension_fund_historical_level_bases",
@@ -523,11 +527,22 @@
         "section": "Appendice Articolo 54"
       },
       "discriminant": "historical_level_bases",
-      "rule": "ccnl/multiservizi-anip:pension_fund",
-      "calculation": "pension_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-anip.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_previambiente_on_the_bases_of_2001[Q]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_previambiente_on_the_bases_of_2001[7]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_previambiente_on_the_bases_of_2001[6]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_previambiente_on_the_bases_of_2001[5]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_previambiente_on_the_bases_of_2001[4par125]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_previambiente_on_the_bases_of_2001[4]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_previambiente_on_the_bases_of_2001[3]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_previambiente_on_the_bases_of_2001[2par115]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_previambiente_on_the_bases_of_2001[2]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_previambiente_on_the_bases_of_2001[1]"
+      ],
+      "remediation": "Recheck the appendix of art. 54 at the next renewal. For Q and 7 the table prints 12.28 beside 1222.75, whose 1% is 12.23: the rate of the article is applied."
     },
     {
       "id": "quadri_allowance_monthly",

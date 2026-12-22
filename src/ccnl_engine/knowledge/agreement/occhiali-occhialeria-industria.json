@@ -339,6 +339,35 @@
           "Impiegati: the whole pay for six months, then 70% (art. 93).",
           "The single illness reaches the comporto of 13 months, 18 for a serious one."
         ]
+      },
+      {
+        "id": "2026-12-22-ai-occhiali-occhialeria-industria-previmoda-fund",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Previmoda: art. 47 of the renewal of 30 January 2026 (p. 18, page image) and of the 2021 text (PDF pp. 64-66), with the enrolment fee of the fund's nota informativa in force from 1 July 2026 (p. 8).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/occhiali/260130_OCCHIALI_RINNOVO%20CCNL%202026_2028.pdf",
+            "sha256": "d89575d27ada28b26a5397b086ce9ca472aca6dfc66f28f70f2654e0fb82d79c"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/152279",
+            "sha256": "abb4d8a7c8d35e84ecc4208eaea781883c15f1bee2364067113ffcd1eb61c4ff"
+          },
+          {
+            "url": "https://www.previmoda.it/wp-content/uploads/2023/08/Parte-I-Informazioni-chiave-per-laderente.pdf",
+            "sha256": "5af80222624d151ed3910fc6044f6ba65bdbae6baaea4d55a2a168f481690a0a"
+          }
+        ],
+        "findings": [
+          "The fund was not modelled: employer 2.24% insurance included, worker 1.70% of the ERN, and the one-off fee of 2.58 EUR of the worker."
+        ]
       }
     ]
   },
@@ -521,7 +550,115 @@
           "review_id": "2026-11-16-ai-accrual-rule"
         }
       }
-    }
+    },
+    "employer_funds": [
+      {
+        "code": "PREVIMODA",
+        "description": "Previmoda - Fondo pensione complementare per i lavoratori del settore moda",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-04-01",
+              "value": "0.022"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2028-01-01",
+              "value": "0.0224"
+            },
+            {
+              "valid_from": "2028-01-01",
+              "valid_until": null,
+              "value": "0.0244"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2021-07-01",
+              "valid_until": null,
+              "value": "0.017"
+            }
+          ]
+        },
+        "contribution_base": "contractual_minimum",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "occhiali-occhialeria-industria-accrual",
+              "title": "https://www.filctemcgil.it/images/download/CONTRATTI/occhiali/260130_OCCHIALI_RINNOVO%20CCNL%202026_2028.pdf",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/occhiali/260130_OCCHIALI_RINNOVO%20CCNL%202026_2028.pdf",
+              "sha256": "d89575d27ada28b26a5397b086ce9ca472aca6dfc66f28f70f2654e0fb82d79c"
+            },
+            "page": "18",
+            "section": "Art. 47 - Previdenza Complementare - Assicurazione per decesso e invalidità permanente",
+            "quote": "A decorrere dal 1° luglio 2024 il contributo a carico dell’azienda, previsto dal comma precedente nella misura dell’1,70%, è elevato al 2%. A decorrere dal 1° gennaio 2028 il contributo a carico dell’azienda [...] è elevato al 2,2%. [...] Con decorrenza dal 1° aprile 2025 tale contributo è elevato al 0,24% dell’ERN."
+          },
+          "transformation": "Employer 2.00%, 2.20% from 2028, plus the insurance for death and disability, 0.20% and 0.24% from April 2025, on the same base: 2.24%; worker at least 1.70%. The base is the ERN of the tables for thirteen payments (art. 47 point 3).",
+          "note": "An employer with an equivalent insurance of its own is exempt from the insurance share (art. 47 point 5), which this rate does not model.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-22T20:27:24Z",
+            "effective_from": "2024-07-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-22T20:27:24Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-22-ai-occhiali-occhialeria-industria-previmoda-fund"
+          }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "2.58"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "previmoda-nota-informativa-parte-1-2026-07",
+                "title": "Previmoda, Nota informativa, Parte I, in vigore dal 1 luglio 2026",
+                "kind": "associazione",
+                "url": "https://www.previmoda.it/wp-content/uploads/2023/08/Parte-I-Informazioni-chiave-per-laderente.pdf",
+                "published_on": "2026-07-01",
+                "sha256": "5af80222624d151ed3910fc6044f6ba65bdbae6baaea4d55a2a168f481690a0a"
+              },
+              "page": "8",
+              "section": "Scheda 'I costi', Spese di adesione",
+              "quote": "2,58€ a carico lavoratore all’atto dell’adesione per i CCNL giocattoli, lavanderie industriali, occhialeria."
+            },
+            "transformation": "Worker 2.58, nothing of the employer, once, in the month the worker joins the fund (PensionFundEnrolment.enrolled_on).",
+            "note": "The fund's page for the employers (https://www.previmoda.it/aziende/, read on 22 December 2026) names the CCNL and has the fee paid 'con la prima contribuzione utile'. Art. 47 of the CCNL names no fee for the workers of the company; the 2.58 EUR of the company in art. 9 bis are for the home workers. A worker already a member of the fund owes none. valid_from is the first day of the bundled tax year.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-22T20:27:24Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T20:27:24Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-occhiali-occhialeria-industria-previmoda-fund"
+            }
+          }
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -3490,7 +3627,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/occhiali/260130_OCCHIALI_RINNOVO%20CCNL%202026_2028.pdf",
     "verification_status": "verified",
-    "source_hash": "ac55bc9ce28da641acb0d8222c4b7d2556f1b0aa9bf0cde53bb3b4997fb42d0c",
+    "source_hash": "4cfebde48dee70f573088c34db50fe3f5f83607d089f9d153c9482f50aec4442",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

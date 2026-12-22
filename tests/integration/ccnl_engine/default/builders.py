@@ -76,6 +76,7 @@ from tests.integration.ccnl_engine.default.fact.builders import (
     employer_cases,
     fixed_term_cases,
     pension_cases,
+    pharmacy_member,
     sickness_cases,
 )
 from tests.integration.ccnl_engine.family.builders import (
@@ -702,6 +703,11 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
                 competence_year(employment=replace(CONCIA_D2, employment_period=None)),
                 opening_state=fresh_tax_year(),
             ),
+        ),
+        _employment_pair(
+            pharmacy_member(EmploymentPeriod(date(2024, 5, 2))),
+            pharmacy_member(None),
+            "employment_period",
         ),
     ),
     "Employment.weekly_hours": (
