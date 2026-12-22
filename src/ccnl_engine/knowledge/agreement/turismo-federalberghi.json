@@ -1932,7 +1932,7 @@
           "quote": "Fermi restando i valori della paga base nazionale, i contratti integrativi territoriali determinano le quote di maggiorazione della retribuzione per i lavoratori stagionali, tenendo conto della durata della stagione convenuta a quel livello"
         },
         "transformation": "No national rate: the share is EmployerProfile.seasonal_rate, taken on the paga base, the scatti and the allowances of the month ('retribuzione'), an element of the pay that counts in the extra months, the INPS and the TFR bases. It covers a fixed term stated seasonal or for a peak of the year, and any other fixed term of a seasonal business but a replacement and a service of up to three days. C. 3 extends it to the staff hired in the season by a business open all year in a seaside or climatic place: the engine does not know the place, so an unstated rate is a blocker in a seasonal business and a notice elsewhere.",
-        "note": "An agreement whose share is taken on other elements, or covers other workers, is stated as a monthly amount (EmployerProfile.second_level_elements, Employment.individual_elements) with a rate of zero. Example: the provincial agreement of Bolzano of 2 August 2024, art. 15 (p. 8, read on the page image, https://www.federalberghi.it/contratti/bolzano-alberghi-e-pe--02-08-2024_01.aspx, sha256 bd57e05be17c), 8% on paga base, contingenza and elemento provinciale, for every fixed term but a replacement; in force from 1 January 2024 to 31 December 2027. It is not in the bundle: its elemento provinciale is not either.",
+        "note": "An agreement whose share is taken on other elements, or covers other workers, is stated as a monthly amount (EmployerProfile.second_level_elements) with a rate of zero. Example: the provincial agreement of Bolzano of 2 August 2024, art. 15 (p. 8, read on the page image, https://www.federalberghi.it/contratti/bolzano-alberghi-e-pe--02-08-2024_01.aspx, sha256 bd57e05be17c), 8% on paga base, contingenza and elemento provinciale, for every fixed term but a replacement; in force from 1 January 2024 to 31 December 2027. It is not in the bundle: its elemento provinciale is not either.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -5091,7 +5091,7 @@
       },
       {
         "kind": "info",
-        "text": "SEASONAL STAFF (Arts. 209 and 260, 2010 text, Federalberghi copy, PDF pp. 180 and 200): the territorial agreement sets a supplement on the pay of the staff hired for the season. State it as EmployerProfile.seasonal_rate, zero when no agreement sets one, and a business that closes to the public in the year with the option seasonal_business 'seasonal'. No provincial rate is in the bundle."
+        "text": "SEASONAL STAFF (Arts. 209 and 260, 2010 text, Federalberghi copy, PDF pp. 180 and 200): the territorial agreement sets a supplement on the pay of the staff hired for the season. State it as EmployerProfile.seasonal_rate, zero when no agreement sets one, and a business that closes to the public in the year with the option seasonal_business 'seasonal'. No provincial rate is in the bundle. An agreement that also counts its own provincial element, or covers every fixed term, as Bolzano does (2 August 2024, art. 15: 8% on paga base, contingenza and elemento provinciale), is not a seasonal_rate: state the provincial element and the amount of the supplement as SecondLevelElement entries (EmployerProfile.second_level_elements), with a seasonal_rate of zero."
       }
     ]
   },
@@ -5102,7 +5102,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "52185e20418dfddd7082ff1a8c27d63a859f16356034ecb9c466c601f3c65fa0",
+    "source_hash": "ce6ca44038701ff08b2a6489ef2674166cfe6d3fdf204026dfd771a06720c366",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

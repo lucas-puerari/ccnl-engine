@@ -123,7 +123,7 @@ def test_who_is_hired_for_the_season(
         f"the CCNL owes the staff hired for the season in {_WHO[blocks]} a "
         "supplement whose rate the territorial agreement sets: the amounts "
         "shown leave it out; state EmployerProfile.seasonal_rate, zero when "
-        "no agreement sets one"
+        "no agreement sets one or its amount is stated as a second-level element"
     )
 
 

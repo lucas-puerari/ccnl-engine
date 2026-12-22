@@ -160,15 +160,15 @@ class EmployerProfile:
             blocker on the employer cost only.
         second_level_rates: The supplements of the employer's agreement
             (:class:`SecondLevelRate`), in place of the CCNL bands of a work.
-        seasonal_rate: The share of the pay, from 0 to 1, the territorial
-            agreement adds for the staff hired for the season, on a CCNL
-            that leaves it to that agreement (Turismo art. 209:
-            ``Decimal("0.08")``).  ``Decimal(0)`` states that no agreement
-            sets one.  ``None`` means not known: a seasonal worker is paid
-            none, with a ``missing_fact`` blocker in a seasonal business
-            and a notice in one open all year.  Where the CCNL prints its
-            own bands (Pubblici esercizi art. 95) a higher rate replaces
-            them.
+        seasonal_rate: The share of the pay, from 0 to 1, the territorial agreement adds
+            for the staff hired for the season, on a CCNL that leaves it to that
+            agreement (Turismo art. 209: ``Decimal("0.08")``). ``Decimal(0)`` states
+            that no agreement sets one, or that its amount is a
+            :class:`SecondLevelElement`, as when it also counts a provincial element.
+            ``None`` means not known: a seasonal worker is paid none, with a
+            ``missing_fact`` blocker in a seasonal business and a notice in one open all
+            year. Where the CCNL prints its own bands (Pubblici esercizi art. 95) a
+            higher rate replaces them.
         options: The employer's choice of each option its CCNL offers
             (``parameters.employer_options``), by option code (Logistica
             art. 60 c. 7: ``{"patron_permits": "permits"}``).  An option

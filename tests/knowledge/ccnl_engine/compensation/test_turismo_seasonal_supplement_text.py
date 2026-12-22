@@ -11,6 +11,15 @@ p. 180 (campeggi: art. 260, p. 200):
 The CCNL prints no rate: the employer states the one of its agreement.  A
 level 4 hired on 1 June 2026, 1695.69 a month, with 8%: 1695.69 x 0.08 =
 135.6552, 135.66.  In the minor hotels 1688.98 x 0.08 = 135.1184, 135.12.
+
+Bolzano, provincial agreement of 2 August 2024: art. 27, elemento provinciale
+150.00 from December 2025; art. 15, 8% "calcolata su paga base, contingenza
+ed elemento provinciale", due on the extra months too: (1695.69 + 150.00) x
+0.08 = 147.6552, 147.66.  Its base is not that of the rate, so the employer
+states both as second-level elements, 297.66 a month, with a zero rate.  The
+worker's INPS rises by 9.7567% (9.49 and a third of the 0.80 of the FIS) of
+297 EUR, the base rounded to the euro, 28.98; the TFR
+by 297.66 / 13.5 less 0.50%, 22.05 - 1.49 = 20.56.
 """
 
 from __future__ import annotations
@@ -36,9 +45,12 @@ from ccnl_engine.inputs import (
     FixedTerm,
     NaspiExclusion,
     NoPensionFund,
+    SecondLevelAgreement,
+    SecondLevelElement,
     SeniorityFact,
     SenioritySource,
 )
+from ccnl_engine.results import AccountKind
 
 if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
@@ -54,11 +66,16 @@ def _june(
     options: dict[str, str],
     rate: str | None,
     ccnl_id: str = "turismo-federalberghi",
+    *,
+    elements: tuple[SecondLevelElement, ...] = (),
+    thirteenth: bool = False,
 ) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
-            run=PayrollRun.regular(2026, 6),
-            payment_date=date(2026, 6, 26),
+            run=PayrollRun.thirteenth(2026, 12)
+            if thirteenth
+            else PayrollRun.regular(2026, 6),
+            payment_date=date(2026, 12 if thirteenth else 6, 26),
             employment=Employment(
                 ccnl_id=ccnl_id,
                 level_code="4",
@@ -72,6 +89,7 @@ def _june(
                 headcount=Headcount(20),
                 options=options,
                 seasonal_rate=None if rate is None else Decimal(rate),
+                second_level_elements=elements,
             ),
         )
     )
@@ -130,3 +148,34 @@ def test_the_minor_hotels_owe_it_on_their_paga_base() -> None:
     result = _june(_SEASON, _CLOSES, "0.08", "turismo-federalberghi-alberghi-minori")
 
     assert _supplement(result) == [Decimal("135.12")]
+
+
+def _raised(plain: PeriodResult, paid: PeriodResult, account: AccountKind) -> Decimal:
+    return sum(
+        (e.amount for e in paid.ledger_entries if e.account is account), Decimal(0)
+    ) - sum(
+        (e.amount for e in plain.ledger_entries if e.account is account), Decimal(0)
+    )
+
+
+def test_bolzano_is_stated_as_second_level_elements() -> None:
+    """297.66 more in June, in the INPS and TFR bases, and in the thirteenth."""
+    since = date(2025, 12, 1)
+    stated = tuple(
+        SecondLevelElement(code, Decimal(due), SecondLevelAgreement.TERRITORIAL, since)
+        for code, due in (("elemento_provinciale", "150"), ("stagionale", "147.66"))
+    )
+    plain = _june(_SEASON, _CLOSES, "0")
+    paid = _june(_SEASON, _CLOSES, "0", elements=stated)
+    extra = _june(_SEASON, _CLOSES, "0", elements=stated, thirteenth=True)
+    extra_plain = _june(_SEASON, _CLOSES, "0", thirteenth=True)
+
+    assert paid.period_gross - plain.period_gross == Decimal("297.66")
+    worker = AccountKind.EMPLOYEE_CONTRIBUTIONS
+    assert _raised(plain, paid, worker) == Decimal("28.98")
+    accrued = _raised(plain, paid, AccountKind.TFR_ACCRUAL)
+    assert abs(accrued - Decimal("20.56")) <= Decimal("0.02")
+    ratei = Decimal(7) / 12
+    raised = extra.period_gross - extra_plain.period_gross
+    assert abs(raised - Decimal("297.66") * ratei) <= Decimal("0.02")
+    assert SEASONAL_RATE_UNKNOWN not in {i.code for i in paid.issues}

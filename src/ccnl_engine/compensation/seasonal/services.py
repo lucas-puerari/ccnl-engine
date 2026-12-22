@@ -54,7 +54,8 @@ def seasonal_rate_issue(ctx: RunContext) -> CalculationIssue | None:
             f"the CCNL owes the staff hired for the season in {who} a "
             "supplement whose rate the territorial agreement sets: the "
             "amounts shown leave it out; state EmployerProfile.seasonal_rate, "
-            "zero when no agreement sets one"
+            "zero when no agreement sets one or its amount is stated as a "
+            "second-level element"
         ),
         status=CalculationStatus.INCOMPLETE if owed else CalculationStatus.PROVISIONAL,
         fact=SEASONAL_RATE_FACT,

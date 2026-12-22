@@ -819,7 +819,7 @@
       "calculation": "hotel_injury",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 229 (Federalberghi copy, PDF p. 186): the clerical staff not insured by law 'beneficia della stessa tutela con facoltà del datore di lavoro di assumere in proprio il rischio conseguente o provvedere attraverso una forma di assicurazione', with 'un massimale di almeno 7.746,85 euro per l'invalidità permanente e 5.164,57 euro per la morte'. A cover of a risk, by a policy or by the firm itself, up to a ceiling and with no scale by degree: an insurance sum paid once on a permanent disability or a death, not pay of a period, and no run posts it"
+      "remediation": "Art. 229 (Federalberghi copy, PDF p. 186): the clerical staff not insured by law 'beneficia della stessa tutela con facoltà del datore di lavoro di assumere in proprio il rischio conseguente o provvedere attraverso una forma di assicurazione', with 'un massimale di almeno 7.746,85 euro per l'invalidità permanente e 5.164,57 euro per la morte'. A cover of a risk, by a policy or by the firm itself, up to a ceiling and with no scale by degree: an insurance sum paid once on a permanent disability or a death, not pay of a period, and no run posts it. C. 2 sets no indemnity for the days of absence. If 'la stessa tutela' is read to reach them too, they are those of arts. 170 and 172, which the injury rules pay to a worker of any category; only the refund, that the firm or its insurer then bears in place of INAIL, would differ"
     },
     {
       "id": "hourly_pay_extras_four_hour_minimum",
@@ -1671,7 +1671,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_turismo_seasonal_supplement_text.py::test_the_territorial_rate_raises_the_pay[peak]",
         "tests/knowledge/ccnl_engine/compensation/test_turismo_seasonal_supplement_text.py::test_the_territorial_rate_raises_the_pay[seasonal-business]"
       ],
-      "remediation": "Recheck the linked tests against arts. 209 and 260 (Federalberghi copy, PDF pp. 180 and 200) at the next renewal. No national rate exists: the employer states the one of its territorial agreement (EmployerProfile.seasonal_rate) for the staff hired for the season, by the length of the season or of a shorter engagement (cc. 1-2); unstated, it is a blocker in a seasonal business (option seasonal_business) and a notice in one open all year (c. 3). No provincial rate is in the bundle; Bolzano, agreement of 2 August 2024 art. 15, sets 8% also on its elemento provinciale"
+      "remediation": "Recheck the linked tests against arts. 209 and 260 (Federalberghi copy, PDF pp. 180 and 200) at the next renewal. No national rate exists: the employer states the one of its territorial agreement (EmployerProfile.seasonal_rate) for the staff hired for the season, by the length of the season or of a shorter engagement (cc. 1-2); unstated, it is a blocker in a seasonal business (option seasonal_business) and a notice in one open all year (c. 3). No provincial rate is in the bundle; Bolzano, agreement of 2 August 2024 art. 15, sets 8% also on its elemento provinciale: it is stated as second-level elements with a zero rate"
     },
     {
       "id": "seniority_increments_ordinary_levels",
