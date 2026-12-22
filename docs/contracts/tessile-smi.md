@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 53 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 54 verified / 4 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-11-11 |
-| **Last review** | 2026-12-10 |
+| **Last review** | 2026-12-19 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -66,6 +66,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Arts. 36, 38, 39, 44-45, 48, 93, 100 and 109 of the testo coordinato of 31 January 2022 (CNEL 187819) by sha256; the renewal of 11 November 2024 leaves them in force until its new chapters of 2028. | corrected | Replaced the unsourced overtime rates (25/50/50%) with art. 36 (35/45/56/61/66%); added the art. 38 and 39 supplements, the trasferta refund and the ratei rule. |
 | 2026-12-10 | claude-opus-5-5 (ai) | The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text. | corrected | Art. 36 (p. 56): 'prime 5 ore settimanali 35%, per ore successive 45%' on the 40-hour week of art. 30 ("L'orario di lavoro normalmente è di 40 ore settimanali"). OT_DIURNO_EXTRA had threshold 5 (overtime hours) where the engine reads total weekly hours: with weekly_hours_before stated it paid 45% from the first overtime hour. Now 45. |
 | 2026-12-10 | claude-opus-5-5 (ai) | Wording of the sickness records against the current model, with the comporto window and the pay-band wording checked on the texts. | confirmed | The finding of the review 2026-11-15-ai-tessile-smi-comporto-window says the pay bands across episodes 'stay under the engine limitation sickness_cumulation_window'. That limitation is resolved and no longer names this bundle: the comporto is summed over 909 days (sickness_rules.comporto_windows, 394 days; renewal of 11 November 2024, PDF p. 19, read by OCR: 'riferimento ai 909 giorni di calendario immediatamente precedenti. Il periodo di conservazione del posto di 13 mesi è pari a 394 giorni di calendario') and the pay bands count by illness as the text says ('corresponsione dell’intera retribuzione per i primi 4 mesi di ogni malattia', art. 101 of the testo definitivo 2022, PDF p. 102, sha256 77c269b3; coverage note COMPORTO OF SEVERAL ILLNESSES). The dated review is left as written; this record supersedes its wording. No value changed. |
+| 2026-12-19 | claude-opus-5-5 (ai) | Art. 62 B and D of the renewal of 11 November 2024 (PDF pp. 18-20), the sick pay from 1 January 2025. | corrected | The bundle paid 60% of the carenza and 75% of the INPS days to day 180: from 2025 the carenza is 100%, or 66%/50% for the second and later short events of the year, and the operai get the whole net pay to day 180 and 50% to the comporto.<br>Impiegati had the operai rules: four months of each illness in full, then half.<br>The 456 days of a worker with a disability added. |
 
 ## Salary table
 
