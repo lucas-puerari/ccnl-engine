@@ -83,6 +83,6 @@ demo:
 	rm -rf $(SITE) $(PACKAGES)
 	uv build --wheel --out-dir $(PACKAGES) --quiet
 	npm install --no-save --prefix demo/release pdfjs-dist@4.10.38
-	python3 scripts/distribution/site/build.py --wheels $(PACKAGES) \
+	uv run python scripts/distribution/site/build.py --wheels $(PACKAGES) \
 		--pdfjs demo/release/node_modules/pdfjs-dist/build --build local --out $(SITE)
 	python3 -m http.server 8080 --directory $(SITE) --bind 127.0.0.1

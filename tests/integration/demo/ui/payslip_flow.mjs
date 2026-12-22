@@ -51,6 +51,7 @@ function scenario() {
     t: (key, values = {}) => `${key}${values.id ? `:${values.id}` : ""}${values.detail ? `:${values.detail}` : ""}`,
     esc: text => String(text),
     fmt: number => String(number),
+    _lists: { ccnls: [], regioni: [] },
     // The fields of the review: the part-time share decides whether the
     // engine accepts the case.
     py: (call, ...args) => {
@@ -76,7 +77,6 @@ function scenario() {
       if (call === "load_ccnl_levels") {
         return { A: [{ code: "ALV" }], B: [{ code: "BLV" }] }[args[0]] ?? [];
       }
-      if (call === "list_ccnls" || call === "list_regioni") return [];
       throw new Error(`unexpected call ${call}`);
     },
     fetch: (url, options) => new Promise(resolve => {
