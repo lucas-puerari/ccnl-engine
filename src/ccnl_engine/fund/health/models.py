@@ -138,7 +138,7 @@ class ContractualFund(BaseModel):
             named once the employer states them (Sanedil: posted at its
             national rate unless the employer's Cassa Edile collects it).
         on_statement: Whether the fund is posted only when the employer names
-            it, with a notice when it states no funds (Commercio art. 259).
+            it, with a notice when it states none (Commercio art. 259).
         minimum_hours: Hours a month a rate is read on at least, for a
             worker paid by the hour: the full-time hourly base of the named
             elements times the paid hours or this floor (Sanedil: "da

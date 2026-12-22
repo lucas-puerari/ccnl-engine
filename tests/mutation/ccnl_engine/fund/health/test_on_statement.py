@@ -132,7 +132,12 @@ def test_unnamed_it_is_a_notice(province: str, listed: str) -> None:
     (notice,) = [i for i in result.issues if i.code == ON_STATEMENT]
     assert not notice.blocks
     assert notice.fact == "contractual_funds"
-    assert f"provides for {listed} and" in notice.message
+    assert notice.message == (
+        f"the CCNL provides for {listed} and the measure or the payment depends "
+        "on facts the run does not hold (a provincial agreement, the refusal of "
+        "the worker): nothing is posted; name it in "
+        "EmployerProfile.contractual_funds if the employer pays it"
+    )
 
 
 def test_funds_stated_without_it_leave_no_notice() -> None:

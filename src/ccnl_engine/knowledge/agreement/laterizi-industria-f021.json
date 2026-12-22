@@ -526,6 +526,35 @@
         ]
       },
       {
+        "id": "2026-12-22-ai-laterizi-industria-f021-arco-enrolment-fee",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arco enrolment fee: the fund's scheda 'I costi' in force from 2 November 2026 (p. 1) and its manual for the employers 02/2026 (pp. 4, 11, 21), against art. 55 of the CCNL (pp. 66-67).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondoarco.it/uploads/attachments/d3cim8vp9ap9di5nw6l6nuk3-parte-i-le-informazioni-chiave-per-l-aderente-scheda-i-costi.pdf",
+            "sha256": "d55147f04b4e2a04a91d059ccfdfa3586cf57883d7f46e2ab93d807be8a4dbf2"
+          },
+          {
+            "url": "https://www.fondoarco.it/uploads/attachments/fms3ravaongycvs6i729jqy6-arco-manualeaziende-02-2026-def.pdf",
+            "sha256": "de7b1360b14d14f37bea0166c1bc064b9950ff600c4ac785a22b4aa853d51f0b"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+            "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+          }
+        ],
+        "findings": [
+          "The enrolment fee of Arco, 10.33 EUR withheld from the worker who pays the ordinary contribution, was not modelled; the employer owes no share."
+        ]
+      },
+      {
         "id": "2026-12-22-ai-laterizi-notice",
         "date": "2026-12-22",
         "reviewer": "claude-opus-5-6",
@@ -801,6 +830,54 @@
             "verified_at": "2026-12-19T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-19-ai-laterizi-arco-altea"
+          }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "10.33"
+              }
+            ]
+          },
+          "contributors_only": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "arco-nota-informativa-costi-2026-11",
+                "title": "Arco, Nota informativa, Parte I, Scheda 'I costi', in vigore dal 2 novembre 2026",
+                "kind": "associazione",
+                "url": "https://www.fondoarco.it/uploads/attachments/d3cim8vp9ap9di5nw6l6nuk3-parte-i-le-informazioni-chiave-per-l-aderente-scheda-i-costi.pdf",
+                "published_on": "2026-11-02",
+                "sha256": "d55147f04b4e2a04a91d059ccfdfa3586cf57883d7f46e2ab93d807be8a4dbf2"
+              },
+              "page": "1",
+              "section": "Spese di adesione",
+              "quote": "€ 10,33 solo per gli Associati con contribuzione ordinaria nel corso dell’anno da versare in unica soluzione all’atto dell’adesione."
+            },
+            "transformation": "Worker 10.33, once, in the month the worker joins the fund (PensionFundEnrolment.enrolled_on), nothing of the employer; a worker who confers the TFR alone owes none (contributors_only).",
+            "note": "The fund's manual for the employers (version 02/2026, sha256 de7b1360b14d14f37bea0166c1bc064b9950ff600c4ac785a22b4aa853d51f0b, p. 4) has the fee 'prelevata, dal netto della busta paga' of a worker who joins for the first time; its examples (p. 11) put it in the quarter of the joining, a March joining included, and its record layout has the employer share 'Non prevista per Arco' (p. 21). The worker share is deducted from the taxable income as the worker's contributions are (p. 13: the contributions of the worker are deducted by the employer in the payslip); the manual does not say whether the fee is among them. Art. 55 of the CCNL (pp. 66-67) refers to the fund's rules and names no fee. valid_from is the first day of the bundled tax year.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-22T19:48:01Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T19:48:01Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-laterizi-industria-f021-arco-enrolment-fee"
+            }
           }
         }
       }
@@ -4472,7 +4549,7 @@
     "effective_until": null,
     "source": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
     "verification_status": "unverified",
-    "source_hash": "19e8d812666ca0faedbbd45708e5d042fb8c8df1a55bd7403ce0e613f2e79b35",
+    "source_hash": "8efbb7b812b206b2f8520686174bb55938dcb564e9f34a16df00d56c79d5d002",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7386,9 +7463,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-22T20:37:13Z",
+          "extraction_timestamp": "2026-12-22T20:48:58Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-22T20:37:13Z",
+          "verified_at": "2026-12-22T20:48:58Z",
           "verification_status": "verified",
           "review_id": "2026-12-22-ai-laterizi-notice"
         }

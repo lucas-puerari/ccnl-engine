@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-12-22 |
-| **Last review** | 2026-12-19 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2025-12-01 |
 
 ## Review history
@@ -76,6 +76,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 31 of the definitive text of 22/12/2023 (PDF p. 55): the notice of a fixed-term worker who resigns before the term. | corrected | The engine refused the notice on a fixed-term contract; art. 31 applies the notice of arts. 81, 89 and 98 to an early resignation, one working week for the operai.<br>Art. 31 still reads 'confermato il preavviso di una settimana lavorativa come previsto dall'art. 81' while the 2023 art. 81 has tiered weeks: the one week, shorter for the worker who owes it, is taken. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 50 of the definitive text of 22 December 2023 (PDF pp. 83-84), checked against the 2017 renewal (p. 47): the trasferta. | corrected | The bundle had no trasferta: the hours of travel beyond the working hours now pay 100% of the hourly minimo. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Parte Sellerie art. 104 and Parte generale art. 76 of the definitive text of 22/12/2023 (PDF pp. 117-118, 151-152): the premium of squad work. | corrected | The 1.05% of the retribuzione di fatto on the hours of squad work of the saddlery was not modelled; now two supplement bands of the subsector sellerie.<br>Art. 76 extends the 1.05% to the discontinuous workers of every sector on rotating shifts over the 24 hours: two bands of the role discontinuo.<br>The 2021 text (art. 104, p. 87) has the same 1.05%. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Previmoda enrolment fee: the fund's nota informativa in force from 1 July 2026 (p. 8) against art. 105 of the CCNL (PDF pp. 154-155, page images). | corrected | The enrolment fee of Previmoda, 5 EUR of the employer and 5 of the worker, was not modelled; art. 105 is silent on it. |
 
 ## Salary table
 
