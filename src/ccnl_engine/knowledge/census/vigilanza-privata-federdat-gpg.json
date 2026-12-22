@@ -1469,11 +1469,14 @@
         "section": "Art. 135"
       },
       "discriminant": "five_to_ten",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 135 five_to_ten and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_federdat_gpg_notice_text.py::test_the_table[five-to-ten-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_federdat_gpg_notice_text.py::test_the_table[five-to-ten-resignation]"
+      ],
+      "remediation": "Art. 135; recheck at the next renewal."
     },
     {
       "id": "termination_notice_over_ten_other_undefined",
@@ -1484,11 +1487,14 @@
         "section": "Art. 135"
       },
       "discriminant": "over_ten_other_undefined",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 135 over_ten_other_undefined and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_federdat_gpg_notice_text.py::test_the_table[over-ten-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_federdat_gpg_notice_text.py::test_the_table[over-ten-resignation]"
+      ],
+      "remediation": "Art. 135; recheck at the next renewal."
     },
     {
       "id": "termination_notice_over_ten_quadri_first",
@@ -1499,11 +1505,14 @@
         "section": "Art. 135"
       },
       "discriminant": "over_ten_quadri_first",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 135 over_ten_quadri_first and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_federdat_gpg_notice_text.py::test_the_table[over-ten-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_federdat_gpg_notice_text.py::test_the_table[over-ten-resignation]"
+      ],
+      "remediation": "Art. 135; recheck at the next renewal."
     },
     {
       "id": "termination_notice_up_to_five",
@@ -1514,11 +1523,17 @@
         "section": "Art. 135"
       },
       "discriminant": "up_to_five",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 135 up_to_five and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_federdat_gpg_notice_text.py::test_the_table[up-to-five-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_federdat_gpg_notice_text.py::test_the_table[up-to-five-resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_federdat_gpg_notice_text.py::test_the_indemnity_of_a_dismissal[Q-4826.03-2026-05-15]",
+        "tests/knowledge/ccnl_engine/termination/test_federdat_gpg_notice_text.py::test_the_indemnity_of_a_dismissal[II-1953.76-2026-04-15]",
+        "tests/knowledge/ccnl_engine/termination/test_federdat_gpg_notice_text.py::test_the_indemnity_of_a_dismissal[IV-781.00-2026-03-30]"
+      ],
+      "remediation": "Art. 135; recheck at the next renewal."
     },
     {
       "id": "termination_tfr_all",

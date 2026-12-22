@@ -136,3 +136,24 @@ def test_a_closure_keeps_the_notice() -> None:
 
     assert decision(result, "notice_indemnity_due").amount == Decimal("1495.88")
     assert tfr_quota(result) > 0
+
+
+@pytest.mark.census("metalmeccanico-artigianato")
+@pytest.mark.parametrize(
+    ("category", "quota"),
+    [(_OP, "-7.48"), (_IM, "123.99")],
+    ids=["operaio", "impiegato"],
+)
+def test_the_notice_of_the_impiegati_alone_counts_in_the_tfr(
+    category: WorkerCategory, quota: str
+) -> None:
+    """Art. 67, last sentence (PDF p. 202); art. 62 of the operai has none.
+
+    Impiegato 1795.06 / 13.5 = 132.97 less 0.50%, 8.98; operaio only the
+    0.50% of 1495.88, 7.48.
+    """
+    leaver = Leaver(_ID, "4", _HIRED, category)
+    paid = tfr_quota(terminate(leaver, _ACT))
+    worked = tfr_quota(terminate(leaver, _ACT, just_cause=True))
+
+    assert paid - worked == Decimal(quota)

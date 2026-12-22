@@ -104,6 +104,11 @@
         "kind": "info",
         "capability": "sunday_holiday",
         "text": "SUNDAY AND SATURDAY HOLIDAYS, art. 12 (PDF p. 13): 16 August (letter c) is paid like the other holidays (sunday_holidays.ccnl_days) and the semifestive days (Good Friday, 2 November, 24 and 31 December) owe half a daily quota on a Sunday, or a Saturday on the Monday-to-Friday week (cc. 4-5, sunday_holidays.half_days)."
+      },
+      {
+        "kind": "info",
+        "capability": "termination_notice",
+        "text": "TERMINATION NOTICE, the pay of the indemnity: art. 32 c. 5 (p. 27) lists it (minimo, superminimo, aumenti periodici, contributo mensa, provvigioni and premi of a continuous kind, indennità di funzione) and does not name the 13th and 14th; the run measures the indemnity on art. 2121 c.c., with the ratei of the extra months."
       }
     ]
   },
@@ -376,6 +381,28 @@
         ],
         "findings": [
           "Three inclusive service brackets apply to both causes; VIIQ is a 7th-level quadro. Article 32 starts at midmonth or month end and only states that notice counts toward TFR seniority."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-marittimi-notice-tfr",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 32 cc. 1-9 and art. 33 cc. 1-2 of section 15, personale di terra (PDF pp. 26-27, page images): the notice in the service for the TFR and the pay useful for the TFR.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
+            "sha256": "747f2eb3af9ec92581cd21f2dfe746554ef4336495cc1738d23579c284088cc3"
+          }
+        ],
+        "findings": [
+          "Art. 32 c. 7 is the sentence other CCNL are read with as the indemnity in the TFR base: the flag was unset and is now true.",
+          "Art. 33 c. 2 gives an exclusive list of the pay useful for the TFR without the indemnity; the list is the same as the pay of the indemnity in art. 32 c. 5. The reading is worker-favourable and open to the opposite one."
         ]
       }
     ]
@@ -2815,7 +2842,7 @@
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
     "verification_status": "verified",
-    "source_hash": "e9c3eae39d47fa5de53939b3b2a77409c5130dc907aa2bea1722ce475077743e",
+    "source_hash": "a5d0c9912723a02ff50f86620fff9da91f293b4208aecb50178ef8dc2de1e902",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2951,17 +2978,18 @@
           "section": "Art. 32 - Preavviso di licenziamento o di dimissioni",
           "quote": "a) per i lavoratori che, avendo compiuto il periodo di prova, non hanno superato i cinque anni di servizio: - mesi due per i lavoratori del 6° e 7° livello; - mesi uno e mezzo per i lavoratori del 4° e 5° livello; - mesi uno per i lavoratori degli altri livelli; b) per i lavoratori che hanno superato i cinque anni di servizio e non i dieci: - mesi tre per i lavoratori del 6° e 7° livello; - mesi due per i lavoratori del 4° e 5° livello; - mesi uno e mezzo per i lavoratori degli altri livelli: c) per i lavoratori che hanno superato i dieci anni di servizio: - mesi quattro per i lavoratori del 6° e 7° livello; - mesi tre per i lavoratori del 4° e 5° livello; - mesi due per i lavoratori degli altri livelli. [...] I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] Il periodo di preavviso, anche se sostituito dalla corrispondente indennità, sarà computato nell'anzianità agli effetti del trattamento di fine rapporto."
         },
-        "transformation": "The first two service ceilings include 60 and 120 months. VI and VII are 6th and 7th; VIIQ is the repository's 7th-level quadro code (the classification calls quadri 7th level). IV/V are 4th/5th and I/II/III the other levels. One and a half months means one month and 15 days. The same schedule applies to dismissal and resignation; the period counts towards TFR seniority, but the article does not explicitly include the indemnity in the TFR pay base.",
+        "transformation": "The first two service ceilings include 60 and 120 months. VI and VII are 6th and 7th; VIIQ is the repository's 7th-level quadro code (the classification calls quadri 7th level). IV/V are 4th/5th and I/II/III the other levels. One and a half months means one month and 15 days. The same schedule applies to dismissal and resignation; art. 32 c. 7 counts the notice, 'anche se sostituito dalla corrispondente indennità', 'nell'anzianità agli effetti del trattamento di fine rapporto': read as the indemnity in the TFR base, as for Federterme and Assaeroporti. Art. 33 c. 2 lists the pay useful for the TFR 'esclusivamente' and does not name the indemnity, but the list is, item by item, the pay the indemnity is made of by art. 32 c. 5: the worker-favourable reading of the two clauses together.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-11T20:55:48Z",
-          "verified_at": "2026-12-11T20:55:48Z",
-          "verified_by": "claude-opus-5-5",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-22T21:45:01Z",
+          "verified_at": "2026-12-22T21:45:01Z",
+          "verified_by": "claude-opus-5-6",
           "verification_status": "verified",
-          "review_id": "2026-12-11-ai-marittimi-notice"
+          "review_id": "2026-12-22-ai-marittimi-notice-tfr"
         }
-      }
+      },
+      "tfr_base": true
     },
     "time_supplements": {
       "hourly_base_method": "gross_incl_allowances",
