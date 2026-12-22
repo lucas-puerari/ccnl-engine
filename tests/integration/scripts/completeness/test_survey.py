@@ -187,3 +187,42 @@ def test_the_quote_check_runs_on_a_survey(
 
 def _json(value: dict[str, str]) -> str:
     return json.dumps(value)
+
+
+@pytest.mark.parametrize(
+    ("state", "gap"), [("not_applicable", False), ("absent", True)]
+)
+def test_a_not_applicable_row_needs_no_scenario(state: str, *, gap: bool) -> None:
+    """An excluded variant states its reason; an open row still needs a test."""
+    reviewed = survey.Survey.model_validate({
+        "ccnl_id": "fixture",
+        "texts": [_TEXT],
+        "institutes": [
+            {
+                "id": "extra_pay",
+                "variant": "all",
+                "clause": "Art. 8",
+                "requirement_ids": ["extra_pay_all"],
+            }
+        ],
+        "perimeter_verified": True,
+        "perimeter_reason": "All economic clauses in the signed text examined.",
+    })
+    census = Census.model_validate({
+        "schema_version": 1,
+        "ccnl_id": "fixture",
+        "requirements": [
+            {
+                "id": "extra_pay_all",
+                "institute": "extra_pay",
+                "variant": "all",
+                "source": {"document_id": "fixture", "section": "Art. 8"},
+                "state": state,
+                "remediation": "Art. 8 excludes the variant.",
+            }
+        ],
+    })
+
+    errors = survey.survey_gaps(reviewed, census)
+
+    assert ("survey extra_pay: no scenario extra_pay_all" in errors) is gap
