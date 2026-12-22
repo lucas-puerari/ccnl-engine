@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-06-18 |
-| **Last review** | 2026-12-16 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2027-06-01 |
 
 ## Review history
@@ -65,6 +65,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
 | 2026-11-28 | claude-opus-5-5 (ai) | The sickness pay and comporto of operai and impiegati, and the trasferta by distance. | corrected | Art. 27 (scanned, PDF pp. 27-28): the bundle integrated nothing; operai 90% for the carenza and 100% to the 180th day with a comporto of 180 days in the calendar year; impiegati full salary 3/5/6 months and half 3/5/6 months by seniority, comporto 6/10/12 months, periods summed over 12 months.<br>Art. 25 (scanned, PDF p. 26): a daily allowance by the kilometres of the trip, 16 / 28 / 38 / 44 euro. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The notice of art. 38 and the categories of levels 2 to 5 (art. 8) against the signed CCNL 2024-2027. | corrected | Art. 38 (p. 37): operai 2 months on dismissal and 1 on resignation; impiegati by level group and service, the same on resignation, from the day of receipt.<br>Corrected: levels 5, 4 and 3 named only operaio and level 2 only impiegato; art. 8 lists both categories in each, so those levels name no category. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Art. 27, conservation of the post and A2) of the impiegati, page images 27 and 28: the seniority of the third band. | corrected | Corrected: 'compresa fra 5 e 10 anni' and 'superiore a 10 anni', table 'oltre i 10 anni': 121 to 120 months; the band from 5 years was already at 60.<br>The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N. |
 
 ## Salary table
 

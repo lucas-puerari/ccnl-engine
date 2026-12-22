@@ -1831,7 +1831,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "aa2a2fff62fdb6938e6d6261efdc09a8914dc48e55b4ef6966abebe8d3bf8a51",
+    "source_hash": "532a9f61ae09baef497a2a447dac67c019b9b16bdc1e23f13ebfab8d0c7b4707",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2413,31 +2413,31 @@
           "oncological_comporto_days": 360
         },
         {
-          "seniority_months_from": 61,
+          "seniority_months_from": 60,
           "comporto_days": 240,
           "serious_comporto_days": 360,
           "oncological_comporto_days": 480
         },
         {
-          "seniority_months_from": 121,
+          "seniority_months_from": 120,
           "comporto_days": 360,
           "serious_comporto_days": 540,
           "oncological_comporto_days": 720
         },
         {
-          "seniority_months_from": 181,
+          "seniority_months_from": 180,
           "comporto_days": 450,
           "serious_comporto_days": 675,
           "oncological_comporto_days": 900
         },
         {
-          "seniority_months_from": 241,
+          "seniority_months_from": 240,
           "comporto_days": 540,
           "serious_comporto_days": 810,
           "oncological_comporto_days": 1080
         },
         {
-          "seniority_months_from": 301,
+          "seniority_months_from": 300,
           "comporto_days": 660,
           "serious_comporto_days": 900,
           "oncological_comporto_days": 1080
@@ -2454,35 +2454,35 @@
           "oncological_comporto_days": 480
         },
         {
-          "seniority_months_from": 61,
+          "seniority_months_from": 60,
           "window_months": 48,
           "comporto_days": 300,
           "serious_comporto_days": 450,
           "oncological_comporto_days": 600
         },
         {
-          "seniority_months_from": 121,
+          "seniority_months_from": 120,
           "window_months": 48,
           "comporto_days": 420,
           "serious_comporto_days": 630,
           "oncological_comporto_days": 840
         },
         {
-          "seniority_months_from": 181,
+          "seniority_months_from": 180,
           "window_months": 48,
           "comporto_days": 540,
           "serious_comporto_days": 810,
           "oncological_comporto_days": 1080
         },
         {
-          "seniority_months_from": 241,
+          "seniority_months_from": 240,
           "window_months": 48,
           "comporto_days": 660,
           "serious_comporto_days": 900,
           "oncological_comporto_days": 1080
         },
         {
-          "seniority_months_from": 301,
+          "seniority_months_from": 300,
           "window_months": 48,
           "comporto_days": 720,
           "serious_comporto_days": 900,
@@ -2502,19 +2502,19 @@
           },
           "page": "101 (printed 99)",
           "section": "Art. 66 cc. 1-6 (Malattie e infortuni)",
-          "quote": "In caso di malattia di carattere oncologico i periodi di conservazione del posto e dell’intero trattamento economico sono raddoppiati con un massimo di 36 mesi complessivi."
+          "quote": "1. [...] a) fino a 5 anni 6 b) da oltre 5 anni e fino a 10 anni 8 c) da oltre 10 anni e fino a 15 anni 12 d) da oltre 15 anni e fino a 20 anni 15 e) da oltre 20 anni e fino a 25 anni 18 f) oltre i 25 anni 22 [...] 2. [...] a) fino a 5 anni 8 b) da oltre 5 anni e fino a 10 anni 10 c) da oltre 10 anni e fino a 15 anni 14 d) da oltre 15 anni e fino a 20 anni 18 e) da oltre 20 anni e fino a 25 anni 22 f) oltre i 25 anni 24 [...] In caso di malattia di carattere oncologico i periodi di conservazione del posto e dell’intero trattamento economico sono raddoppiati con un massimo di 36 mesi complessivi."
         },
-        "transformation": "Art. 66: retain ordinary seniority bands 180/240/360/450/540/660 days and the optional 48-month alternative 240/300/420/540/660/720 days. When the episode states tuberculosis requiring sanatorium admission or verified care, AIDS, or disability recognized under L. 104/1992 art. 3 c. 3, apply min(900, max(360, ordinary days x 1.5)) to the selected band. For an oncological illness apply min(1080, ordinary days x 2). The selected period is also paid in full. Months are converted to 30 days, including the 22.5 months (675 days) at 15 years' band. Stated dates strictly necessary for dialysis do not count toward either limit; other absent days do. A missing diagnosis selects ordinary limits. Verified against the signed PDF p. 101 on 2026-11-08.With the 48-month counting, a day of the last illness past the comporto keeps the pay of R.D.L. 1825/1924 art. 6 (art. 66 c. 3 and Chiarimento a verbale): 30 days in full and 60 at half up to 10 years, 60 and 120 above (review of 2026-12-06).",
+        "transformation": "Art. 66: retain ordinary seniority bands 180/240/360/450/540/660 days and the optional 48-month alternative 240/300/420/540/660/720 days. When the episode states tuberculosis requiring sanatorium admission or verified care, AIDS, or disability recognized under L. 104/1992 art. 3 c. 3, apply min(900, max(360, ordinary days x 1.5)) to the selected band. For an oncological illness apply min(1080, ordinary days x 2). The selected period is also paid in full. Months are converted to 30 days, including the 22.5 months (675 days) at 15 years' band. Stated dates strictly necessary for dialysis do not count toward either limit; other absent days do. A missing diagnosis selects ordinary limits. Verified against the signed PDF p. 101 on 2026-11-08.With the 48-month counting, a day of the last illness past the comporto keeps the pay of R.D.L. 1825/1924 art. 6 (art. 66 c. 3 and Chiarimento a verbale): 30 days in full and 60 at half up to 10 years, 60 and 120 above (review of 2026-12-06). 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late).",
         "note": "Art. 66 c. 2: 'I periodi di assenza per malattia e infortunio possono essere calcolati dall'impresa con riferimento ai 48 mesi precedenti l'ultimo giorno di assenza considerato. In tal caso i periodi [...] sono i seguenti: 8, 10, 14, 18, 22, 24' months. The choice is the employer's: a bank that counts over the 48 months states it (EmployerProfile.sickness_window_counting) and the run applies these periods (sickness_rules.window_alternative). The diagnosis-specific periods of cc. 4-5 and dialysis exclusion of c. 6 require episode facts; not modelled: the end of the treatment for a worker over sixty with the old-age pension requirements (c. 8); the unpaid aspettativa (c. 12) and the minimum of R.D.L. 1825/1924 for its last period (c. 3).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-11-08T13:26:08Z",
           "effective_from": "2023-07-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-08T13:26:08Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T20:00:12Z",
           "verification_status": "verified",
-          "review_id": "2026-11-08-ai-abi-serious-illness"
+          "review_id": "2026-12-22-ai-bancari-abi-seniority-threshold"
         }
       },
       "last_period_minimum": {
@@ -3477,6 +3477,28 @@
         ],
         "findings": [
           "Allegato 6 point 3 gives the notice of a dismissal for justified reason by area and four service bands; points 1-2 depend on the supplementary pension treatment and are left out."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-bancari-abi-seniority-threshold",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 66 cc. 1 and 2 of the coordinated text (PDF p. 101): the seniority of the two tables of months.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fabi.it/wp-content/uploads/2025/07/ccnl-23-nov-2023_fabi.pdf",
+            "sha256": "4d92bc5226736682ddb1eedfaf7940df989fdc3cbbd99d0fa6347fd91979a933"
+          }
+        ],
+        "findings": [
+          "Corrected: 'da oltre 5 anni e fino a 10 anni' to 'oltre i 25 anni', in both tables: 61, 121, 181, 241 and 301 to 60, 120, 180, 240 and 300 months. The minimum of the last period already changed at 120.",
+          "The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N."
         ]
       }
     ]

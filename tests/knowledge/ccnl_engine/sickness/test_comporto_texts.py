@@ -113,7 +113,7 @@ def test_federcasa_leaves_the_hospital_stays_out_of_its_window() -> None:
 
 
 def test_alimentari_pmi_widens_the_window_after_five_years() -> None:
-    """Art. 36: 180 days in 17 months, 365 in 24 from the 61st month.
+    """Art. 36: 180 days in 17 months, 365 in 24 over five years.
 
     Summed over different illnesses; full net pay for 180 days, then half.
     """
@@ -124,7 +124,7 @@ def test_alimentari_pmi_widens_the_window_after_five_years() -> None:
     assert [
         (b.seniority_months_from, b.window_months, b.comporto_days, b.full_pay_days)
         for b in cumulation.bands
-    ] == [(0, 17, 180, 180), (61, 24, 365, 180)]
+    ] == [(0, 17, 180, 180), (60, 24, 365, 180)]
     assert cumulation.reduced_integration_rate == Decimal("0.5")
     assert rules.net_basis
 

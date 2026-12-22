@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-06-18 |
-| **Last review** | 2026-12-10 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2024-07-01 |
 
 ## Review history
@@ -75,6 +75,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: accrual_fraction_silent. | corrected | A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule). |
 | 2026-12-05 | claude-opus-5-5 (ai) | Readings the texts leave open, settled by the maintainer decisions of 2026-12-05: contractual_fund_partial, health_fund_partial_year. | corrected | A month employed in part owes the whole monthly contributo aggiuntivo, a fixed monthly amount (maintainer decision of 2026-12-05).<br>The instalments charged as they fall already cover the months served: nothing is recovered on a resignation, a mutual agreement or a death (maintainer decision of 2026-12-05). |
 | 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | The note named the engine limitation dual_apprenticeship_contributions, resolved: it now states the INPS contributions the engine applies to first- and third-level apprentices (INPS circ. 108/2018 par. 3.4). |
+| 2026-12-22 | claude-opus-5-6 (ai) | Art. 39 A) of the CCNL of 18 June 2024 (PDF pp. 39-40): the seniority of the third band. | corrected | Corrected: 'da 5 a 10 anni' and 'oltre i 10 anni': 121 to 120 months; the band from 5 years was already at 60.<br>The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N. |
 
 ## Salary table
 

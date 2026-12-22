@@ -622,6 +622,7 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_commercio_fimaa_flexibility_text.py::test_a_short_week_of_the_longer_programme_earns_seventy_minutes",
         "tests/knowledge/ccnl_engine/leave/test_commercio_fimaa_flexibility_text.py::test_another_employer_has_no_flexibility_permits",
         "tests/knowledge/ccnl_engine/leave/test_commercio_fimaa_flexibility_text.py::test_the_hours_left_are_paid_as_overtime_six_months_later",
         "tests/knowledge/ccnl_engine/leave/test_commercio_fimaa_flexibility_text.py::test_the_weeks_of_a_fimaa_agency"
