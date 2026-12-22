@@ -1,4 +1,4 @@
-"""Dated additions to annual permit hours by employer sector and worker shift."""
+"""Additions to the annual permit hours, and the pools a role raises."""
 
 from __future__ import annotations
 
@@ -9,7 +9,28 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
 
-__all__ = ["PermitExtraHours"]
+__all__ = ["PermitExtraHours", "PermitRaise"]
+
+
+class PermitRaise(BaseModel):
+    """A yearly pool of hours raised to a figure for the holders of a role.
+
+    Unlike :class:`PermitExtraHours`, the figure replaces a lower base
+    (Turismo art. 114 c. 5: "elevato a 116 ore"), and a worker whose roles
+    are not stated does not hold the role: it marks a programme the employer
+    has to start, not a fact of every worker.
+
+    Attributes:
+        role: The ``Employment.roles`` code of the workers it covers.
+        hours: Hours a year of a full-time worker.
+        provenance: Source of the clause.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    role: str
+    hours: Decimal = Field(gt=Decimal(0))
+    provenance: RuleProvenance
 
 
 class PermitExtraHours(BaseModel):

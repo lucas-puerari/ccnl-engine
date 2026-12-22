@@ -10,13 +10,14 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.leave.permit.absorption import WeekAbsorption
 from ccnl_engine.leave.permit.ramp import NewHireRamp, RampStep, check_steps
-from ccnl_engine.leave.permit.supplements import PermitExtraHours
+from ccnl_engine.leave.permit.supplements import PermitExtraHours, PermitRaise
 from ccnl_engine.leave.types import LeaveBucket, MonthCredit
 from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
 
 __all__ = [
     "PermitExtraHours",
     "PermitHours",
+    "PermitRaise",
     "PermitRules",
     "WeekAbsorption",
 ]
@@ -83,6 +84,8 @@ class PermitRules(BaseModel):
         week_absorption: Hours a shorter full-time week absorbs, by week.
         extra_hours: Dated, sector- or worker-shift-specific hours added to
             the base entitlement, never replacing it.
+        raises: Figures the base entitlement is raised to for the holders of
+            a role (Turismo art. 114 c. 5: 116 hours).
         patron_day: Whether the yearly hours accrue whole on the patron
             saint day of an employer that replaced that holiday with them
             (Logistica art. 60 c. 7: "matureranno al momento della
@@ -106,6 +109,7 @@ class PermitRules(BaseModel):
     day_hours: Decimal | None = Field(default=None, gt=_ZERO)
     week_absorption: tuple[WeekAbsorption, ...] = ()
     extra_hours: tuple[PermitExtraHours, ...] = ()
+    raises: tuple[PermitRaise, ...] = ()
     patron_day: bool = False
     excluded_roles: tuple[str, ...] = ()
     provenance: RuleProvenance | None = None
@@ -152,7 +156,8 @@ class PermitRules(BaseModel):
         Returns:
             Among the tiers of ``subsector`` (else those naming none), the
             hours of the largest size ``headcount`` exceeds, else those of
-            the tier without a size, less those the full-time ``week``
+            the tier without a size, raised to the figure of a role held
+            (:attr:`raises`), less those the full-time ``week``
             absorbs (the entries of the ``subsector`` when it has some),
             never below zero; none for a holder of :attr:`excluded_roles`.
         """
@@ -170,6 +175,8 @@ class PermitRules(BaseModel):
             hours = max(above, key=lambda h: h.headcount_above or 0).hours
         else:
             hours = next(h.hours for h in tiers if h.headcount_above is None)
+        raised = [r.hours for r in self.raises if roles and r.role in roles]
+        hours = max([hours, *raised])
         same_week = [a for a in self.week_absorption if a.weekly_hours == week]
         chosen = [a for a in same_week if subsector in a.subsectors] or [
             a for a in same_week if not a.subsectors

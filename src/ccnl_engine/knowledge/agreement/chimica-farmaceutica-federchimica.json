@@ -501,6 +501,53 @@
           },
           "transformation": "Employer 2.10% plus the 0.25% insurance contribution = 2.35%, worker minimum 1.20%, of the retribuzione utile al calcolo del TFR. The quota of TFR is the worker's choice in PensionFundEnrolment.tfr_to_fund.",
           "note": "Base and rates from the Fonchim opuscolo informativo 2026 (https://www.fonchim.it/cms/resource/open/4853/opuscoloinformativo-2026.pdf, sha256 847e1e0a0594f1db69cbe5e73694af81c0cdacf19d1954fd2c6f14ebfdef1d2b): 'Contributo aderente / Contributo azienda: % sulla retribuzione utile al calcolo del TFR'. The employer rate adds the 0.25% insurance contribution for premorienza e invalidita, which the employer pays to the fund for every member ('il contributo assicurativo (0,25% a carico dell'azienda)'). The rates match the Scheda 'I destinatari e i contributi' in force from 25/03/2026 (https://www.fonchim.it/cms/resource/open/16/parte-i-scheda-i-destinatari-e-i-contributi-250326.pdf, sha256 7fd3693ca3d0d41767ef5f7e144ec490663fdb457e059af5bc625fbd831241a0). valid_from is the first day of the bundled tax year, the rates being in force before it. From 1 January 2027 the 2025 renewal (p. 47) raises the employer rate to 2.3%: see the 2027 period. No human review recorded."
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "12.00"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "4.00"
+              }
+            ]
+          },
+          "timing": "next_month",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fonchim-manuale-operativo-aziende-2026",
+                "title": "Fonchim, Manuale operativo per le aziende 2026",
+                "kind": "associazione",
+                "url": "https://www.fonchim.it/cms/resource/open/4883/manualeoperativoaziende-2026.pdf",
+                "sha256": "943e20d70ddd5dea20fdf5d788e47622a8ed081b2df2891402c4167aed44d02e"
+              },
+              "page": "6",
+              "section": "Iscrivere i dipendenti",
+              "quote": "Il costo dell’iscrizione è di € 16, così ripartiti: 12 € azienda 4€ dipendente [...] Il versamento della quota di iscrizione viene effettuato unitamente alla prima contribuzione utile."
+            },
+            "transformation": "Employer 12.00 and worker 4.00, once, in the month after the worker joined the fund (PensionFundEnrolment.enrolled_on), when the contributions start.",
+            "note": "The same manual, p. 8: 'La contribuzione al Fondo ha cadenza mensile e decorre dal mese successivo a quello dell’iscrizione'; p. 7: a worker already a member of the fund with an earlier employer owes no fee. The scheda 'I costi' in force from 1 December 2026 (sha256 42f1af41a5b67c685589e4336281728b4d2ecc3557b26b82940fcde4949c6528) and the circular 3/2026 for the automatic enrolments give the same 4 and 12. The CCNL (2019 text, pp. 155-158) sets the rates and names no enrolment fee. valid_from is the first day of the bundled tax year.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-22T19:48:01Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T19:48:01Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-chimica-farmaceutica-federchimica-fonchim-enrolment-fee"
+            }
+          }
         }
       }
     ],
@@ -12911,7 +12958,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "ef4727155b47cbceaca643cf1187ea9f64d5270c4183d8714e15313848eab0a4",
+    "source_hash": "7b80d8e70e8e001fe596b2085d4eabf5a7d19391e5ae976527ea88d1e509211c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -16843,6 +16890,39 @@
         "findings": [
           "The tables match the text layer of the coordinated PDF (sha256 recorded), pp. 97-98 and 270-271; the 15 days of the operai apply to the resignation too, the halving only to the other groups.",
           "The proposal gave the operai one band for both causes; split by cause, and the indemnity of the Lubrificanti noted as larger than the monthly pay."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-chimica-farmaceutica-federchimica-fonchim-enrolment-fee",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Fonchim enrolment fee: the fund's manual for the employers 2026 (pp. 6-8), the scheda 'I costi' in force from 1 December 2026 (p. 1) and the circular 3/2026 (p. 1), against the pension clause of the CCNL (2019 text, pp. 155-158).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fonchim.it/cms/resource/open/4883/manualeoperativoaziende-2026.pdf",
+            "sha256": "943e20d70ddd5dea20fdf5d788e47622a8ed081b2df2891402c4167aed44d02e"
+          },
+          {
+            "url": "https://www.fonchim.it/cms/resource/open/47/parte-i-scheda-i-costi-251126.pdf",
+            "sha256": "42f1af41a5b67c685589e4336281728b4d2ecc3557b26b82940fcde4949c6528"
+          },
+          {
+            "url": "https://www.fonchim.it/cms/resource/open/5263/circolare-03-2026-adesioneautomatica-nuovotracciatodistinta.pdf",
+            "sha256": "ac5dc64b5fd1e5c1a12fe7dd4c53eb4d4b325713711145a38de59b7cc734be45"
+          },
+          {
+            "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+            "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519"
+          }
+        ],
+        "findings": [
+          "The enrolment fee of Fonchim, 12 EUR of the employer and 4 of the worker, was not modelled; the fund charges it with the first contribution, the month after the joining."
         ]
       }
     ],

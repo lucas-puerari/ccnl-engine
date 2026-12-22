@@ -354,6 +354,28 @@
         "findings": [
           "The quotes and the two tables match the decoded CNEL text (sha256 of the original recorded); the level mapping follows parte comune art. 12."
         ]
+      },
+      {
+        "id": "2026-12-22-ai-attivita-minerarie-assorisorse-seniority-threshold",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 40 c. 13 of the coordinated text of 6 July 2004 (CNEL 605): the seniority of the three treatments.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/605",
+            "sha256": "b532ac1e5e655c2024a1f27e717280e0670356c19d9274fdd143ea62b77afe25"
+          }
+        ],
+        "findings": [
+          "Corrected: 'fino a 3 anni', 'fino a 6 anni' and 'oltre 6 anni': 37 and 73 to 36 and 72 months.",
+          "The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N."
+        ]
       }
     ]
   },
@@ -1964,7 +1986,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/220713_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202022-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "27271289488506df5c400ee39c2ccf09fe9bb97858bc509c8067a859a34f884f",
+    "source_hash": "fa45e5b486b3d1159c9e48d403c6a61b2c2c8ed2238093130a6f72f262a4c2a6",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -2699,12 +2721,12 @@
             "comporto_days": 240
           },
           {
-            "seniority_months_from": 37,
+            "seniority_months_from": 36,
             "full_pay_days": 120,
             "comporto_days": 300
           },
           {
-            "seniority_months_from": 73,
+            "seniority_months_from": 72,
             "full_pay_days": 150,
             "comporto_days": 360
           }
@@ -2724,15 +2746,15 @@
           "section": "Art. 40 - Trattamento di malattia ed infortunio non sul lavoro, cc. 13-17",
           "quote": "13 [...] il lavoratore non in prova ha diritto al seguente trattamento: a) per il lavoratore con anzianità di servizio fino a 3 anni: conservazione del posto per 8 mesi e corresponsione di una indennità pari all'intera retribuzione globale netta di fatto, per i primi 3 mesi e della metà della stessa, per i successivi 5 mesi; b) per il lavoratore con anzianità di servizio fino a 6 anni: conservazione del posto per 10 mesi e corresponsione di una indennità pari all'intera retribuzione globale netta di fatto per i primi 4 mesi e della metà della stessa, per i successivi 6 mesi; c) [...] oltre 6 anni: conservazione del posto per 12 mesi [...] per i primi 5 mesi e della metà della stessa, per i successivi 7 mesi [...] 15 Il trattamento economico di cui sopra verrà corrisposto dall'Azienda con deduzione di tutte le somme che il lavoratore ha diritto di riscuotere da parte dell'istituto assicuratore ed è subordinato al riconoscimento della malattia da parte dell'istituto stesso. 16 Cesseranno per l'Azienda gli obblighi di cui ai precedenti commi qualora il lavoratore raggiunga in complesso, durante l'arco di 36 mesi, il limite previsto alla lettera a), alla lettera b) ed alla lettera c), anche in caso di diverse malattie. 17 Per quanto concerne il summenzionato trattamento economico spettante al lavoratore assente per malattia, esso ricomincia ex novo in caso di malattia intervenuta dopo un periodo di 5 mesi senza alcuna assenza per malattia, dal 21° giorno di ricovero ospedaliero e comunque per le assenze per malattia iniziate dopo 12 mesi dal giorno in cui è cessato il diritto al trattamento economico del 100%."
         },
-        "transformation": "Full net pay from the first day (no unpaid waiting days), the insurer's indemnity deducted, for 3, 4 or 5 months (90, 120, 150 days) by service up to 3 years, up to 6, beyond ('oltre' from the 37th and the 73rd completed month), then half to the comporto of 8, 10 or 12 months (240, 300, 360 days) summed over 36 months. The pay restarts after 5 months without sickness (150 days), from the 21st day of a hospital stay, and for sickness beginning 12 months after the full pay ended; the comporto does not restart. Months are 30 days. The renewals of 2008, 2010, 2013, 2017, 2019, 2022 and 2025 leave art. 40 unchanged for ordinary sickness (the 2017 renewal announces an oncology exclusion from the comporto, not modelled). Level 1S is a quadro (art. 12).",
+        "transformation": "Full net pay from the first day (no unpaid waiting days), the insurer's indemnity deducted, for 3, 4 or 5 months (90, 120, 150 days) by service up to 3 years, up to 6, beyond ('fino a 3', 'fino a 6', 'oltre 6 anni': from 36 and 72 completed months), then half to the comporto of 8, 10 or 12 months (240, 300, 360 days) summed over 36 months. The pay restarts after 5 months without sickness (150 days), from the 21st day of a hospital stay, and for sickness beginning 12 months after the full pay ended; the comporto does not restart. Months are 30 days. The renewals of 2008, 2010, 2013, 2017, 2019, 2022 and 2025 leave art. 40 unchanged for ordinary sickness (the 2017 renewal announces an oncology exclusion from the comporto, not modelled). Level 1S is a quadro (art. 12). 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-12-11T21:28:32Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-11T21:28:32Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T20:00:12Z",
           "verification_status": "verified",
-          "review_id": "2026-12-11-ai-minerarie-sickness"
+          "review_id": "2026-12-22-ai-attivita-minerarie-assorisorse-seniority-threshold"
         }
       }
     },

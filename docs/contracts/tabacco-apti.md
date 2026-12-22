@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-07-02 |
-| **Last review** | 2026-12-16 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -68,6 +68,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:rest_day], bands[3:sunday], bands[4:night_shift], none.shift_work.<br>Left out: travel: kind share applied by hand. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Readings the texts leave open, settled by the maintainer decisions of 2026-12-05: edr_unsourced. | corrected | The EDR is that of the Protocollo interconfederale of 31 July 1992 (lire 20,000, 10,33 euro), as the tables in use show it (maintainer decision of 2026-12-05). |
 | 2026-12-16 | claude-opus-5-5 (ai) | The notice of art. 39 and the categories of level 3B (art. 12) against the signed CCNL 2021-2024, and the renewal of 2 July 2025 for changes to art. 39. | corrected | Art. 39 (PDF p. 47): operai one week from any day; impiegati 2, 3, 4 months, the same on resignation, from the middle or the end of the month.<br>Corrected: level 3B named only impiegato; art. 12 profile B lists operai too, so the level names no category. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Art. 34, impiegati, of the CCNL 2021-2024 (PDF p. 45): the seniority of the third band. | corrected | Corrected: 'da 5 a 10 anni' and 'di oltre 10 anni': 121 to 120 months; the band from 5 years was already at 60.<br>The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N. |
 
 ## Salary table
 
