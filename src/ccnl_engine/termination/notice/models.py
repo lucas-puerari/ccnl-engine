@@ -40,12 +40,17 @@ class FixedTermResignation(BaseModel):
     Attributes:
         bands: Bands taken before those of the CCNL (the operai week);
             empty when the CCNL bands hold for every worker.
+        within_term: Whether the notice never runs past the term of the
+            contract (Alimentari PMI art. 58: the terms "comunque non
+            potranno superare il periodo intercorrente tra la data delle
+            dimissioni e la scadenza del contratto").
         provenance: Source of the clause.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     bands: tuple[NoticeBand, ...] = ()
+    within_term: bool = False
     provenance: RuleProvenance
 
 
@@ -71,7 +76,8 @@ class NoticeRules(BaseModel):
             starts after them instead (FIAVET art. 190 c. 4).
         tfr_base: Whether the indemnity is in the TFR base by the CCNL;
             ``None`` when the CCNL does not say, and then it is out of it
-            (Cass. 19 January 2023 n. 1581).
+            (Cass. 19 January 2023 n. 1581).  A band may say otherwise
+            (:attr:`.NoticeBand.tfr_base`).
         seasonal_bands: The bands of a seasonal business, in place of
             ``bands`` when the employer chooses ``seasonal`` for the option
             ``seasonal_business`` (Industria turistica art. 331: fifteen
@@ -86,6 +92,11 @@ class NoticeRules(BaseModel):
             level, the most hours first, then by service.
         apprentice_end_days: Calendar days of notice of a withdrawal at the
             end of an apprenticeship, from its term (FIPE art. 60 c. 4).
+        apprentice_end_by_level: Whether that notice is instead the one of
+            the level and the service, from the same term (Edilizia
+            industria, apprenticeship annex: "con preavviso decorrente dal
+            medesimo termine", its length by arts. 32 and 71 "con
+            riferimento al livello di inquadramento dell'apprendista").
         fixed_term_end: The indemnity of a fixed-term contract ended before
             its term (Turismo art. 211, Pubblici esercizi arts. 96-97);
             ``None`` when the CCNL sets none.
@@ -111,12 +122,16 @@ class NoticeRules(BaseModel):
     part_month_from_days: int | None = Field(default=None, ge=1, le=30)
     training_extensions: tuple[TrainingExtension, ...] = ()
     apprentice_end_days: int | None = Field(default=None, ge=1)
+    apprentice_end_by_level: bool = False
     fixed_term_end: FixedTermEnd | None = None
     fixed_term_resignation: FixedTermResignation | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")
     def _ordered(self) -> Self:
+        if self.apprentice_end_by_level and self.apprentice_end_days is not None:
+            msg = "the notice at the end of the training is in days or by level"
+            raise ValueError(msg)
         if self.seasonal_bands:
             type(self).model_validate({
                 **self.__dict__,
@@ -154,6 +169,16 @@ class NoticeRules(BaseModel):
         if self.starts_from is not None and received_on < self.starts_from:
             return NoticeStart.DAY_AFTER
         return band.starts or self.starts
+
+    def in_tfr_base(self, band: NoticeBand) -> bool:
+        """Return whether the indemnity of ``band`` is in the TFR base.
+
+        Returns:
+            What the band says, else what the CCNL does; ``False`` when
+            neither says.
+        """
+        said = self.tfr_base if band.tfr_base is None else band.tfr_base
+        return said is True
 
     @property
     def roles(self) -> frozenset[str]:
