@@ -63,7 +63,9 @@ def domestic_month(
         ``events``.
     """
     week = weekly_hours or _WEEK[ccnl_id]
-    hours = WeeklyHours(week) if job_hours is None else SharedWeeklyHours(week, job_hours)
+    hours = (
+        WeeklyHours(week) if job_hours is None else SharedWeeklyHours(week, job_hours)
+    )
     return _ENGINE.calculate_period(
         PeriodInput(
             run=run or PayrollRun.regular(year=year, month=month),

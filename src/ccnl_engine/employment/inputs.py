@@ -38,6 +38,7 @@ from ccnl_engine.employment.lodging.inputs import ServiceLodging
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.employment.rest_day.inputs import Weekday, check_rest_day
 from ccnl_engine.employment.rota.inputs import Rota, check_rota
+from ccnl_engine.employment.sharing.inputs import SharedWeeklyHours
 from ccnl_engine.employment.week_days.inputs import check_week_days
 from ccnl_engine.pension_fund.inputs import (
     NoPensionFund,
@@ -82,8 +83,7 @@ class Employment:
             surcharge and the art. 13 TUIR deduction minimum.
         category: Worker category, accepting string values. ``None`` uses the
             level's fixed category; incompatible or ambiguous categories raise.
-        employment_period: Start and optional end of the employment. ``None`` when not
-            tracked: a year then computes every run of the calendar with full ratei.
+        employment_period: Start and optional end; ``None`` gives a year full ratei.
         level_started_on: Entry date for time-limited levels (Confetra 6J).
         weekly_hours: Contracted weekly hours, required for domestic CCNLs (INPS
             bracket); below ``full_time_weekly_hours`` it scales the pay.
@@ -184,7 +184,7 @@ class Employment:
     category: WorkerCategory | None = None
     employment_period: EmploymentPeriod | None = None
     level_started_on: date | None = None
-    weekly_hours: WeeklyHours | None = None
+    weekly_hours: WeeklyHours | SharedWeeklyHours | None = None
     full_time_weekly_hours: WeeklyHours | None = None
     full_time_week_days: int | None = None
     rota: Rota | None = None

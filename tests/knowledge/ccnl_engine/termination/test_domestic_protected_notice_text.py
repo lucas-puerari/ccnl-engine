@@ -45,7 +45,11 @@ def _notice(
     lodging: ServiceLodging | None = None,
     case: NaspiCase | None = None,
 ) -> tuple[list[tuple[str, Decimal | None]], set[str]]:
-    """Return the notice decisions, reason and amount, and the issue codes."""
+    """Return what a run decides on the notice.
+
+    Returns:
+        The reason and amount of each decision, and the issue codes.
+    """
     result = domestic_month(
         ccnl_id,
         "BS",
@@ -114,23 +118,24 @@ def test_a_protected_resignation_for_just_cause_keeps_the_indemnity(
 @pytest.mark.parametrize(
     ("ccnl_id", "ended", "amount"),
     [
-        (_LIVE_IN, date(2026, 2, 8), "1357.62"),
-        (_REDUCED, date(2026, 2, 8), "1015.29"),
-        (_HOURLY, date(2026, 2, 8), "1398.94"),
-        (_LIVE_IN, date(2026, 2, 7), "678.81"),
-        (_REDUCED, date(2026, 2, 7), "507.64"),
-        (_HOURLY, date(2026, 2, 7), "699.47"),
+        (_LIVE_IN, "2026-02-08", "1357.62"),
+        (_REDUCED, "2026-02-08", "1015.29"),
+        (_HOURLY, "2026-02-08", "1398.94"),
+        (_LIVE_IN, "2026-02-07", "678.81"),
+        (_REDUCED, "2026-02-07", "507.64"),
+        (_HOURLY, "2026-02-07", "699.47"),
     ],
 )
 def test_a_dismissal_soon_after_the_maternity_doubles_the_notice(
-    ccnl_id: str, ended: date, amount: str
+    ccnl_id: str, ended: str, amount: str
 ) -> None:
     """Art. 40 c. 2: "prima del trentunesimo giorno successivo", 30 days for 15.
 
     Dismissed on 10 March: the 30th day after a leave ended on 8 February,
     the 31st after one ended on the 7th.
     """
-    assert _notice(ccnl_id, maternity_ended=ended)[0] == _due(amount)
+    leave_end = date.fromisoformat(ended)
+    assert _notice(ccnl_id, maternity_ended=leave_end)[0] == _due(amount)
 
 
 @pytest.mark.parametrize(
@@ -159,22 +164,23 @@ def test_a_worker_from_another_region_has_three_days_on_probation(
 @pytest.mark.parametrize(
     ("ccnl_id", "hired", "amount"),
     [
-        (_LIVE_IN, date(2025, 3, 11), "1357.62"),
-        (_HOURLY, date(2025, 3, 11), "1398.94"),
-        (_LIVE_IN, date(2025, 1, 1), "2715.25"),
-        (_HOURLY, date(2025, 1, 1), "2797.88"),
+        (_LIVE_IN, "2025-03-11", "1357.62"),
+        (_HOURLY, "2025-03-11", "1398.94"),
+        (_LIVE_IN, "2025-01-01", "2715.25"),
+        (_HOURLY, "2025-01-01", "2797.88"),
     ],
 )
 def test_a_worker_housed_apart_has_thirty_or_sixty_days(
-    ccnl_id: str, hired: date, amount: str
+    ccnl_id: str, hired: str, amount: str
 ) -> None:
     """Art. 40 c. 3: 30 days up to a year of service, 60 beyond it.
 
     1253.19 x 13 / 12 x 2 = 2715.25.  A leave just ended doubles the terms of
     c. 1 alone.
     """
-    assert _notice(ccnl_id, hired=hired, lodging=_DWELLING)[0] == _due(amount)
+    start = date.fromisoformat(hired)
+    assert _notice(ccnl_id, hired=start, lodging=_DWELLING)[0] == _due(amount)
     doubled = _notice(
-        ccnl_id, hired=hired, lodging=_DWELLING, maternity_ended=date(2026, 2, 8)
+        ccnl_id, hired=start, lodging=_DWELLING, maternity_ended=date(2026, 2, 8)
     )
     assert doubled[0] == _due(amount)

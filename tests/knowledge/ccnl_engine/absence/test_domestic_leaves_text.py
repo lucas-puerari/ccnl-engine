@@ -65,7 +65,11 @@ def _run(
 
 
 def _pay(result: PeriodResult) -> dict[str, Decimal]:
-    """Return the pay items of the run by kind, contributions apart."""
+    """Return the pay items of the run by kind.
+
+    Returns:
+        The amount of each kind, contributions apart.
+    """
     return {
         i.kind: i.amount
         for i in result.pay_items
@@ -214,17 +218,17 @@ def test_the_four_months_after_the_maternity_are_unpaid(
         (ccnl_id, months, injury_on, matured)
         for ccnl_id in (_LIVE_IN, _REDUCED, _HOURLY)
         for months, injury_on, matured in (
-            (5, date(2026, 3, 5), 2),
-            (5, date(2026, 3, 6), 3),
-            (6, date(2026, 3, 1), 3),
-            (6, date(2026, 1, 1), 1),
-            (23, date(2026, 1, 2), 2),
-            (24, date(2026, 1, 1), 3),
+            (5, "2026-03-05", 2),
+            (5, "2026-03-06", 3),
+            (6, "2026-03-01", 3),
+            (6, "2026-01-01", 1),
+            (23, "2026-01-02", 2),
+            (24, "2026-01-01", 3),
         )
     ],
 )
 def test_the_tredicesima_of_an_injury_stops_with_the_post(
-    ccnl_id: str, months: int, injury_on: date, matured: int
+    ccnl_id: str, months: int, injury_on: str, matured: int
 ) -> None:
     """Art. 39 c. 3 and art. 29 c. 1: 10, 45 and 180 days by seniority.
 
@@ -234,8 +238,8 @@ def test_the_tredicesima_of_an_injury_stops_with_the_post(
     6th they make 15.  From six months 45 days: from 1 January to 14 February,
     a day short of February; from the 2nd to the 15th.  From two years, 180.
     """
-    injury = WorkInjuryEvent(injury_on, _LAST)
-    result = _run(ccnl_id, injury, months=months, as_of=injury_on)
+    day = date.fromisoformat(injury_on)
+    result = _run(ccnl_id, WorkInjuryEvent(day, _LAST), months=months, as_of=day)
 
     assert _matured(result) == Decimal(matured)
 
