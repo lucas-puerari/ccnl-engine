@@ -91,15 +91,19 @@ the weighted multiplier (`hour_tiers` in the decision):
   a rest day or a holiday, banked or with a caller multiplier; supplementary,
   elastic and multi-week hours do not. State each day as its own event and
   the hours of one day in the order they were worked;
+- a daily threshold on the hours *worked*, the ordinary ones included
+  (`daily_count: worked`: portieri from the 10th hour of the day, terme past
+  8 hours on the rest day), from `daily_hours_before`, which also places the
+  later overtime of its date. On the weekly rest day it can be left out: the
+  holiday work and the earlier overtime of the date are the whole day;
 - with both, an hour takes the higher of the two tiers it reached; a single
   band with a daily and a weekly threshold needs both.
 
 A tier that cannot be placed leaves its hours at the lower one and the run is
 `provisional` with issue `overtime_tier_not_applied`: a weekly tier without
 `weekly_hours_before`; a daily tier on a date holding more than 24 overtime
-hours, a total and not a day; a daily tier on the hours *worked* in the day,
-the ordinary ones included (`daily_count: worked`: portieri from the 10th hour
-of the day, terme past 8 hours on the rest day). Pass an explicit multiplier
+hours, a total and not a day; a daily tier on the hours worked on an ordinary
+day without `daily_hours_before`. Pass an explicit multiplier
 for the hours beyond the threshold (a multiplier equal to a higher tier raises
 no difference issue). A tier paid although its clause leaves out a case no
 event states (metalmeccanico: 50% past two Saturday hours, repair and

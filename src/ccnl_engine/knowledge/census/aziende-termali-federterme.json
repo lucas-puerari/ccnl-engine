@@ -442,7 +442,9 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_impiegati_column[day]",
         "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_impiegati_column[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_impiegati_column[night]"
+        "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_impiegati_column[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_ten_hours_of_overtime_on_the_rest_day[impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_overtime_after_eight_hours_of_holiday_work[impiegato]"
       ],
       "remediation": "Recheck the overtime table of art. 24 when the text changes."
     },
@@ -479,7 +481,9 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_operai_column[day]",
         "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_operai_column[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_operai_column[night]"
+        "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_operai_column[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_ten_hours_of_overtime_on_the_rest_day[operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_overtime_after_eight_hours_of_holiday_work[operaio]"
       ],
       "remediation": "Recheck the overtime table of art. 24 when the text changes."
     },
