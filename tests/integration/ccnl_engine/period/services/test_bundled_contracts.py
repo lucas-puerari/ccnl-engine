@@ -32,6 +32,7 @@ from ccnl_engine import (
 )
 from ccnl_engine.agreement.facade import CCNL, TaxSector
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.compensation.models import Level
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.inputs import (
     AgriculturalZone,
@@ -245,6 +246,16 @@ def _employer(ccnl: CCNL, subsectors: tuple[str, ...]) -> EmployerProfile:
     )
 
 
+def _week(slug: str, level: Level) -> WeeklyHours | None:
+    """Return the weekly hours a domestic run states, those of a flat level.
+
+    Returns:
+        ``None`` outside domestic work.
+    """
+    ceiling = level.flat_pay_max_weekly_hours
+    return _DOMESTIC.get(slug) if ceiling is None else WeeklyHours(Decimal(ceiling))
+
+
 def _sane(result: PeriodResult) -> bool:
     """Whether the run computed positive gross and net and a covering cost.
 
@@ -280,8 +291,7 @@ def test_every_level_computes_sane_totals(slug: str) -> None:
         category = pricing_category(increments, level.code) or _table_category(
             ccnl, level.category
         )
-        ceiling = level.flat_pay_max_weekly_hours
-        week = _DOMESTIC.get(slug) if ceiling is None else WeeklyHours(Decimal(ceiling))
+        week = _week(slug, level)
         result = _ENGINE.calculate_period(
             PeriodInput(
                 run=PayrollRun.regular(year=run_day.year, month=run_day.month),
