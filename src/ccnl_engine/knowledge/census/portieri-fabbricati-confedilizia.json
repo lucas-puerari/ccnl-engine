@@ -883,7 +883,9 @@
       "calculation": "src/ccnl_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_overtime_rates_by_text.py::test_portieri_engine_pays_the_profile_rate[A1-1.15-OT_DIURNO]"
+        "tests/knowledge/ccnl_engine/working_time/test_portieri_overtime_text.py::test_the_tenth_hour_of_the_day_is_paid_at_twenty[8-35.50-A1]",
+        "tests/knowledge/ccnl_engine/working_time/test_portieri_overtime_text.py::test_the_tenth_hour_of_the_day_is_paid_at_twenty[9-36.00-A1]",
+        "tests/knowledge/ccnl_engine/working_time/test_portieri_overtime_text.py::test_the_tenth_hour_of_the_day_is_paid_at_twenty[6-34.50-A1]"
       ],
       "remediation": "Recheck the linked test against Art. 53, comma 2 when the text changes"
     },
@@ -917,7 +919,9 @@
       "calculation": "src/ccnl_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_overtime_rates_by_text.py::test_portieri_daytime_overtime_by_profile[D1-1.15-OT_DIURNO-tiers2]"
+        "tests/knowledge/ccnl_engine/working_time/test_portieri_overtime_text.py::test_the_tenth_hour_of_the_day_is_paid_at_twenty[8-35.50-D1]",
+        "tests/knowledge/ccnl_engine/working_time/test_portieri_overtime_text.py::test_the_tenth_hour_of_the_day_is_paid_at_twenty[9-36.00-D1]",
+        "tests/knowledge/ccnl_engine/working_time/test_portieri_overtime_text.py::test_the_tenth_hour_of_the_day_is_paid_at_twenty[6-34.50-D1]"
       ],
       "remediation": "Recheck the linked test against Art. 72, comma 2 when the text changes"
     },

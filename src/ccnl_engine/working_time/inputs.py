@@ -70,18 +70,17 @@ class OvertimeEvent:
         in_periodic_shift: Whether the worker is a turnista, which chooses
             the yearly exempt quota; ``None`` when not stated.
         supplementary_hours_before: Part-time supplementary hours worked
-            earlier in the calendar year, for a CCNL whose rate rises past a
-            share of the agreed annual hours.
-        agreed_annual_hours: Annual hours of the part-time contract that
-            share is taken of.
+            earlier in the year, where the rate rises past a yearly share.
+        agreed_annual_hours: Annual part-time hours, which set that share.
         multiweek_hours_before: Hours of the multi-week schedule worked
             earlier in its period (at most 12 months from its activation),
             for a CCNL whose premiums rise past a threshold of hours.
+        daily_hours_before: Hours already worked in the day before this event,
+            ordinary and overtime, for tiers on them (Portieri art. 53 c. 2).
         yearly_overtime_hours_before: Overtime hours of the event's kind
             worked earlier in the calendar year, for yearly tiers.
-        annual_overtime_hours_before: Overtime hours of every kind worked
-            earlier in the calendar year, for a CCNL yearly limit (ANCE
-            art. 19: 250 hours); ``None`` checks no limit.
+        annual_overtime_hours_before: The same of every kind, for a yearly
+            limit (ANCE art. 19: 250 hours); ``None`` checks no limit.
     """
 
     event_date: date
@@ -99,6 +98,7 @@ class OvertimeEvent:
     multiweek_hours_before: Decimal | None = None
     yearly_overtime_hours_before: Decimal | None = None
     annual_overtime_hours_before: Decimal | None = None
+    daily_hours_before: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "overtime"
@@ -110,16 +110,15 @@ class OvertimeEvent:
             positive=True,
             maximum=_HOURS_IN_A_MONTH,
         )
-        for name in ("hourly_rate", "multiplier"):
-            require_decimal(
-                getattr(self, name),
-                f"OvertimeEvent.{name}",
-                feature=feature,
-                minimum=Decimal(0),
-                positive=name == "hourly_rate",
-                optional=True,
-            )
+        require_decimal(
+            self.hourly_rate,
+            "OvertimeEvent.hourly_rate",
+            feature=feature,
+            positive=True,
+            optional=True,
+        )
         for name in (
+            "multiplier",
             "weekly_hours_before",
             "exempt_quota_hours_before",
             "supplementary_hours_before",
@@ -127,6 +126,7 @@ class OvertimeEvent:
             "multiweek_hours_before",
             "yearly_overtime_hours_before",
             "annual_overtime_hours_before",
+            "daily_hours_before",
         ):
             require_decimal(
                 getattr(self, name),

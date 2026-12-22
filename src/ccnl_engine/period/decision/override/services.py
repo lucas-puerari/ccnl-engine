@@ -30,6 +30,7 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
     DecisionOrigin,
 )
+from ccnl_engine.employment.rest_day.inputs import Weekday
 from ccnl_engine.event.facade import (
     AbsenceEvent,
     ArrearsEvent,
@@ -197,13 +198,14 @@ def _decision(
     ccnl: CCNL,
     level_code: str | None,
     hourly: HourlyTerms,
+    rest_day: Weekday,
 ) -> CalculationDecision:
     event = events[index]
     fields = tuple(name for name in rule.fields if getattr(event, name) is not None)
     paid = event
     if isinstance(event, _WORK_EVENTS):
         bands = CCNLOvertimeBands.of(ccnl, event.event_date.year, level_code)
-        bands = bands.placing(events)
+        bands = bands.placing(events, rest_day)
         paid = resolve_work_event(event, bands, hourly).event
     return CalculationDecision(
         capability=rule.capability,
@@ -226,6 +228,7 @@ def caller_supplied_decisions(
     ccnl: CCNL,
     level_code: str | None = None,
     hourly: HourlyTerms | None = None,
+    rest_day: Weekday = Weekday.SUNDAY,
 ) -> tuple[CalculationDecision, ...]:
     """Return one caller-supplied decision per event that carries one.
 
@@ -235,13 +238,14 @@ def caller_supplied_decisions(
         level_code: Level of the worker, selecting the bands of a level.
         hourly: Hourly terms of the run, which derive the values of an
             event the caller states in part (a multiplier without a rate).
+        rest_day: Day of the weekly rest, which places overtime in its day.
 
     Returns:
         The decisions in event order; a fringe benefit has none.
     """
     terms = hourly or HourlyTerms()
     return tuple(
-        _decision(index, events, rule, ccnl, level_code, terms)
+        _decision(index, events, rule, ccnl, level_code, terms, rest_day)
         for index, event in enumerate(events)
         if (rule := _RULES.get(type(event))) is not None and _supplied(event, rule)
     )
