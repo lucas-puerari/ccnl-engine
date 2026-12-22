@@ -63,7 +63,7 @@ def integration_target(
             if after is None
             else min(last, injury_on + timedelta(days=after.day_from - 1))
         )
-        target += band.rate * pay.deducted(start, end)[1]
+        target += band.rate * pay.owed(start, end)
     return target
 
 
@@ -106,7 +106,7 @@ def holiday_extra(
     for day in sorted(holidays):
         if not first <= day <= last or day == injury_on:
             continue
-        quota = pay.deducted(day, day)[1]
+        quota = pay.owed(day, day)
         if day <= waiting_end:
             rate = max(rules.carenza_rate or rates.carenza_rate, rates.carenza_rate)
             already = rate * quota

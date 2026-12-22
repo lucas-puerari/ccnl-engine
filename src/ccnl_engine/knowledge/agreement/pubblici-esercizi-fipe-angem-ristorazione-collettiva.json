@@ -376,6 +376,54 @@
             "verification_status": "verified",
             "review_id": "2026-10-13-ai-production"
           }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "11.88"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "3.62"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fonte-istruzioni-aziende-2025-11",
+                "title": "Fon.Te., Istruzioni operative per le aziende, 28 novembre 2025",
+                "kind": "associazione",
+                "url": "https://fondofonte.it/wp-content/uploads/2025/11/11_2025_ISTRUZIONI-OPERATIVE-PER-LE-AZIENDE_28.11.25.pdf",
+                "published_on": "2025-11-28",
+                "sha256": "96d5275f584b7f52ffdcd4dcb883370e51cb1886657789cb584564ac6c54916a"
+              },
+              "page": "11",
+              "section": "Le quote di iscrizione, point 1",
+              "quote": "Le spese di adesione da pagare una tantum, al momento dell’iscrizione per ciascun iscritto esplicito o tacito da inserire nella prima distinta di contribuzione utile, sono: 1. Per i lavoratori dipendenti 15,50 €, di cui € 11,88 a carico del datore di lavoro ed € 3,62 a carico del lavoratore"
+            },
+            "transformation": "Employer 11.88 and worker 3.62, once, in the month the worker joins the fund (PensionFundEnrolment.enrolled_on); the employer share is a fund contribution (10% solidarity, deduction cap), the worker share is withheld.",
+            "note": "The CCNL of 8 February 2018 sets the same fee, art. 185 c. 3 (PDF p. 129): 'una quota una tantum, non utile ai fini pensionistici, da versarsi all'atto dell'iscrizione, pari a euro 15,50 di cui euro 11,88 a carico dell'azienda e euro 3,62 a carico del lavoratore'. Art. 185 c. 1 names Fon.Te. as the fund of the workers of every sector of the CCNL, the ristorazione collettiva included. The renewal of 5 June 2024 does not touch art. 185. valid_from is the first day of the bundled tax year.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T19:45:25Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T19:45:25Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-fonte-enrolment-fee"
+            }
+          }
         }
       }
     ],
@@ -2739,7 +2787,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "3be4671c7359b3559b583689473230e8bd9db0964be3c05de9817a949c78e3c7",
+    "source_hash": "09a0adc51dbfa570eb459b4c4aeaa75d56d71a5d67bd91e40688b3f3e29f7e6e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4124,6 +4172,32 @@
         "findings": [
           "MATCH: art. 184 c. 1 (p. 126) takes the pay 'in atto al 30 giugno'; c. 2 pays the quattordicesima 'con la retribuzione del mese di luglio'; the renewal of 5 June 2024 replaces only c. 6 (p. 17).",
           "UNVERIFIABLE by the text: the competence month and the exact day; the engine keeps June as the competence and the base, and pays it on the day of the ordinary July payslip."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-fonte-enrolment-fee",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The Fon.Te. enrolment fee of the ristorazione collettiva: art. 185 of the CCNL of 8 February 2018 (PDF p. 129, page image) and its field of application, against the fund's operating instructions of 28 November 2025 (p. 11).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://fondofonte.it/wp-content/uploads/2025/11/11_2025_ISTRUZIONI-OPERATIVE-PER-LE-AZIENDE_28.11.25.pdf",
+            "sha256": "96d5275f584b7f52ffdcd4dcb883370e51cb1886657789cb584564ac6c54916a"
+          },
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "The enrolment fee of 15.50 EUR, 11.88 of the employer and 3.62 of the worker, was not modelled. Art. 185 is in the general part and its c. 1 covers 'aziende dei Settori regolamentati dal presente Contratto', among them the contract catering of art. 1 c. 1 par. II: no special rule for the mense.",
+          "The different splits of p. 11 of the instructions (cleaning firms, ANASTE, private pharmacies, small chemical industry) do not concern this CCNL."
         ]
       }
     ],

@@ -1,4 +1,4 @@
-"""Commercio, operatori di vendita: protocol art. 12 (2026 text, PDF pp. 496-497).
+"""Commercio, operatori di vendita: protocol art. 12 (2026 text, PDF pp. 498-499).
 
 "a) Fino a 6 anni 8 5 3 / b) Oltre 6 anni 12 8 4": months of comporto, of
 full and of half pay, reached "in complesso, durante 12 mesi consecutivi"
