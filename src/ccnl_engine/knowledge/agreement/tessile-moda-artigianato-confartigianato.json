@@ -9791,7 +9791,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
     "verification_status": "unverified",
-    "source_hash": "af58ce9e6a65e1da7b14efbfacbfd3fb410481988a9bd2aa8508b6dcec83ecc6",
+    "source_hash": "4cd3d807717bc813e193a3d11c10bbf733c52c27fc63d80341fd010af96d800a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12552,7 +12552,7 @@
           "section": "Art. 103 - Preavviso di licenziamento o dimissioni, Area Tessile/Moda",
           "quote": "Il licenziamento e le dimissioni del lavoratore non in prova e non determinate da giusta causa, potranno aver luogo in qualunque giorno del mese con preavviso di: 6° livello super Quadri 135 giorni di calendario; 6° livello Impiegati 120; 5° livello Impiegati 90, Intermedi 75; 4° livello 60; 3° livello 45; 2° livello 30; 1° livello Operai 10 [...] Il periodo di preavviso sarà computato agli effetti t.f.r."
         },
-        "transformation": "Read on the page images: calendar days by level, either party, any service, from the day after the act, for tessile, abbigliamento, calzaturiero and pulitintolavanderia; the lavorazioni a mano, which the article does not name, are read with the clothing they belong to. Level 5 holds impiegati (90) and intermedi (75, role intermedio); from 4 down the days are the same for impiegati and operai. The sick or injured worker 'non può essere considerato [...] in preavviso' (art. 97, p. 116): both suspend it. 'Il periodo di preavviso sarà computato agli effetti t.f.r.' (p. 122) does not say 'anche se sostituito dalla indennità', as other CCNLs do: the indemnity in the TFR base is the worker-favourable reading, since the worked notice is in the TFR by itself. At the end of an apprenticeship the notice runs 'dal termine del suddetto periodo' (p. 97), its days not named: those of the level.",
+        "transformation": "Read on the page images: calendar days by level, either party, any service, from the day after the act, for tessile, abbigliamento, calzaturiero and pulitintolavanderia; the lavorazioni a mano, which the article does not name, are read with the clothing they belong to. Level 5 holds impiegati (90) and intermedi (75, role intermedio); from 4 down the days are the same for impiegati and operai. The sick or injured worker 'non può essere considerato [...] in preavviso' (art. 97, p. 116): both suspend it. 'Il periodo di preavviso sarà computato agli effetti t.f.r.' (p. 122) does not say 'anche se sostituito dalla indennità', as other CCNLs do: the indemnity is read in the TFR base, since the worked notice is in it by itself and the sentence would add nothing. The opposite reading counts the worked period alone and leaves the indemnity out. The first is kept (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). At the end of an apprenticeship the notice runs 'dal termine del suddetto periodo' (p. 97), its days not named: those of the level.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",

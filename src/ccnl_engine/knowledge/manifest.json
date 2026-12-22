@@ -473,7 +473,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/cinema-audiovisivi-industria",
       "ruleset_version": "2025.1",
-      "source_hash": "1cb8f68cbc1d9be744b36bb35585393135f59213741d6111784ce588207abe60",
+      "source_hash": "2b7cffeec354e2e69c28faa847e1259596ea9b5dfccc2150b3e5842d0a5bd334",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/cinema-audiovisivi-industria.json.gz"
@@ -1428,7 +1428,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/marittimi-industria-armatoriale",
       "ruleset_version": "2026.2",
-      "source_hash": "348b9cc967943e56c4525977b323eee351a94ea580c8acf57551833b1a009ae3",
+      "source_hash": "c04289f453d9276b90078694cfad4bb25c54513a83a9a04abb756e30535bff1c",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/marittimi-industria-armatoriale.json.gz"
@@ -2091,7 +2091,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-moda-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "af58ce9e6a65e1da7b14efbfacbfd3fb410481988a9bd2aa8508b6dcec83ecc6",
+      "source_hash": "4cd3d807717bc813e193a3d11c10bbf733c52c27fc63d80341fd010af96d800a",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tessile-moda-artigianato-confartigianato.json.gz"
@@ -2108,7 +2108,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-pmi-uniontessile",
       "ruleset_version": "2026.2",
-      "source_hash": "4d0716162b8e76bb90eb1abb0263c8004cc1038fc168c2392b4ffd927ab78fdc",
+      "source_hash": "3b6985a3a94228467fa632410d85454ff016046512d6b17f80bf3e84994811bb",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tessile-pmi-uniontessile.json.gz"
@@ -2941,7 +2941,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "c6e9dfc2e53c6cd0d94ef995665eee4032ac14db0322f7af421f9f9fe9d1c387",
+      "source_hash": "8d09f5903f079cb01971416ff1380189e176fc0c5819de3445134ed3b25920bb",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/cinema-audiovisivi-industria.json.gz",
@@ -4861,7 +4861,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "8887cdc6763ed35497d7b6a35cd86293eb06cdb384ddea49e301e785ea05e159",
+      "source_hash": "947cdddb8058dbc7b5dd1d05ad27601c88dd897801c1c6633d9a87f7c740406c",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/tessile-pmi-uniontessile.json.gz",
