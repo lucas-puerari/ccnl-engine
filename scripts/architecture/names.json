@@ -175,7 +175,6 @@
   "src/ccnl_engine/working_time/overtime/multiweek.py",
   "src/ccnl_engine/working_time/overtime/quota.py",
   "src/ccnl_engine/working_time/overtime/supplementary.py",
-  "src/ccnl_engine/working_time/overtime/weekly.py",
   "src/ccnl_engine/working_time/subsector/bands.py",
   "src/ccnl_engine/working_time/supplement/added.py",
   "src/ccnl_engine/working_time/supplement/bands.py",

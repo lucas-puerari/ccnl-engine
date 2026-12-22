@@ -147,7 +147,10 @@ def _limited(result: PeriodResult) -> bool:
 
 
 def test_the_run_pays_the_premium_past_the_quota() -> None:
-    """D1, 10 weekday hours at 25%: 125.87; 6 past 48 add 4.83, 10 past 40 add 8.05."""
+    """D1, 10 hours at 10.0696: 2 x 1.25 + 8 x 1.30 = 129.90.
+
+    Six past the 48 add 4.83, ten past the 40 add 8.05.
+    """
     plain = _run(OvertimeEvent(_DAY, hours=Decimal(10)), 50)
     small = _run(
         OvertimeEvent(
@@ -163,9 +166,9 @@ def test_the_run_pays_the_premium_past_the_quota() -> None:
         300,
     )
     assert (_pay(plain), _pay(small), _pay(large)) == (
-        Decimal("125.87"),
-        Decimal("130.70"),
-        Decimal("133.92"),
+        Decimal("129.90"),
+        Decimal("134.73"),
+        Decimal("137.95"),
     )
     assert not _limited(plain)
     assert not _limited(small)
@@ -174,7 +177,7 @@ def test_the_run_pays_the_premium_past_the_quota() -> None:
         OvertimeEvent(_DAY, hours=Decimal(10), exempt_quota_hours_before=Decimal(44)),
         50,
     )
-    assert _pay(unknown) == Decimal("125.87")
+    assert _pay(unknown) == Decimal("129.90")
     (issue,) = (i for i in unknown.issues if i.code == "overtime_exempt_quota_unknown")
     assert issue.fact == "in_periodic_shift"
     (decision,) = (

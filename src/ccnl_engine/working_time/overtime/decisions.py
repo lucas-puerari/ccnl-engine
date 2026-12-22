@@ -22,7 +22,7 @@ def band_decision(
 
     Returns:
         An ``overtime`` decision citing the first applied band and listing
-        any resolved weekly slices, provisional when tiers were left out;
+        the slices of the hour tiers, provisional when tiers were left out;
         ``None`` for a caller multiplier.
     """
     band = rate.band
@@ -34,10 +34,10 @@ def band_decision(
         if rate.hourly_amount is not None
         else {"band_supplement": rate.supplement or Decimal(0)}
     )
-    if rate.weekly_slices:
-        paid["weekly_tiers"] = ", ".join(
+    if rate.slices:
+        paid["hour_tiers"] = ", ".join(
             f"{b.code}: {hours}h at {1 + supplement}"
-            for b, supplement, hours in rate.weekly_slices
+            for b, supplement, hours in rate.slices
         )
     return CalculationDecision(
         capability="overtime",
