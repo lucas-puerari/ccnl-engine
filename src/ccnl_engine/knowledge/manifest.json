@@ -286,7 +286,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/aziende-termali-federterme",
       "ruleset_version": "2024.1",
-      "source_hash": "24603b9901de14d3ca1988a0275134f863b863f0d72b54e073630382f319a3ac",
+      "source_hash": "0eeef20a1550f9627e80839337df63aaeaec28db17ab16b95b7ba60ac64d1afb",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/aziende-termali-federterme.json.gz"
@@ -1734,7 +1734,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/portieri-fabbricati-confedilizia",
       "ruleset_version": "2026.2",
-      "source_hash": "346f2e5c4234f2e8df45b81a2ee365702dfa8057b45ba0f34fb3c479a2407d72",
+      "source_hash": "3b593ef9340822c78fa651fad746e9bc1e764b3fe5318a89dacf84b88996a4a6",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/portieri-fabbricati-confedilizia.json.gz"

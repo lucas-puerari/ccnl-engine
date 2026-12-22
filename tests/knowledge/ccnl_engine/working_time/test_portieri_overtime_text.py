@@ -15,6 +15,7 @@ hour, three hours of overtime:
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -84,9 +85,13 @@ def test_the_second_event_of_the_date_follows_the_first(level: str) -> None:
     assert not _left_out(result)
 
 
-def test_without_the_hours_of_the_day_the_first_tier_is_paid() -> None:
-    """The contracted hours do not say the hours worked: 15% and the notice."""
-    paid, result = _run("A1", _event(3, None))
+@pytest.mark.parametrize("day", [_DAY, date(2026, 3, 15)], ids=["tuesday", "sunday"])
+def test_without_the_hours_of_the_day_the_first_tier_is_paid(day: date) -> None:
+    """The contracted hours do not say the hours worked: 15% and the notice.
+
+    Daytime overtime on a Sunday does not say it is all the work of the day.
+    """
+    paid, result = _run("A1", replace(_event(3, None), event_date=day))
 
     assert paid == [Decimal("34.50")]
     assert _left_out(result)

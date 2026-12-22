@@ -2917,7 +2917,7 @@
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "24603b9901de14d3ca1988a0275134f863b863f0d72b54e073630382f319a3ac",
+    "source_hash": "0eeef20a1550f9627e80839337df63aaeaec28db17ab16b95b7ba60ac64d1afb",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -3739,13 +3739,13 @@
             "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The overtime of the turnisti after a night shift (50%) is not modelled. The 8 hours are the hours worked on the rest day (row 2 of the table, 'Lavoro festivo'), not overtime hours (daily_count worked): on the weekly rest day they are the holiday work and the earlier overtime of the date, which place this tier. The Sunday of a worker who rests on another day is not lavoro festivo (c. X): its overtime is stated as WEEKDAY; stated as SUNDAY it takes row 2 and this tier is reported (overtime_tier_not_applied).",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T21:02:28Z",
               "effective_from": "2024-10-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-22T19:50:05Z",
+              "verified_at": "2026-12-22T21:02:28Z",
               "verification_status": "verified",
-              "review_id": "2026-12-22-ai-aziende-termali-federterme-daily-overtime"
+              "review_id": "2026-12-22-ai-aziende-termali-federterme-daily-hours-worked"
             }
           }
         },
@@ -3789,13 +3789,13 @@
             "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The overtime of the turnisti after a night shift (50%) is not modelled. The 8 hours are the hours worked on the rest day (row 2 of the table, 'Lavoro festivo'), not overtime hours (daily_count worked): on the weekly rest day they are the holiday work and the earlier overtime of the date, which place this tier. The Sunday of a worker who rests on another day is not lavoro festivo (c. X): its overtime is stated as WEEKDAY; stated as SUNDAY it takes row 2 and this tier is reported (overtime_tier_not_applied).",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T21:02:28Z",
               "effective_from": "2024-10-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-22T19:50:05Z",
+              "verified_at": "2026-12-22T21:02:28Z",
               "verification_status": "verified",
-              "review_id": "2026-12-22-ai-aziende-termali-federterme-daily-overtime"
+              "review_id": "2026-12-22-ai-aziende-termali-federterme-daily-hours-worked"
             }
           }
         },

@@ -137,8 +137,17 @@ def test_the_supplementary_hours_say_nothing_of_the_day() -> None:
         (OvertimeKind.SUNDAY, _SUNDAY, Weekday.MONDAY, [None, None]),
         (OvertimeKind.SUNDAY, _SUNDAY, None, [None, None]),
         (OvertimeKind.SUNDAY, _DAY, Weekday.SUNDAY, [None, None]),
+        (OvertimeKind.WEEKDAY, _SUNDAY, Weekday.SUNDAY, [None, None]),
     ],
-    ids=["sunday", "rest", "rest-unknown", "other-rest", "unknown", "weekday"],
+    ids=[
+        "sunday",
+        "rest",
+        "rest-unknown",
+        "other-rest",
+        "unknown",
+        "tuesday",
+        "stated-as-weekday",
+    ],
 )
 def test_the_overtime_of_a_rest_day_is_all_its_work(
     kind: OvertimeKind, day: date, rest_day: Weekday | None, expected: list[int | None]

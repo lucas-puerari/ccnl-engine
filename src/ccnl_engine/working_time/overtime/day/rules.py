@@ -18,10 +18,12 @@ ordinary hours too.  They are:
 
 - the hours the event states (``OvertimeEvent.daily_hours_before``), which
   also place the later events of its date;
-- on the weekly rest day, or for overtime of the kind ``REST_DAY``, the hours
-  of holiday work of the date: nothing else is worked before the overtime;
-- not known on another day, where the contracted hours do not say the hours
-  worked (a permit, another schedule): the tier has no position.
+- for overtime stated as rest-day work (the kind ``REST_DAY``, or ``SUNDAY``
+  on the weekly rest day), the hours of holiday work of the date: nothing
+  else is worked before the overtime, and an event of holiday work and one of
+  overtime are different hours, each paid with its own premium;
+- not known otherwise, since the contracted hours do not say the hours worked
+  (a permit, another schedule): the tier has no position.
 """
 
 from __future__ import annotations
@@ -139,12 +141,14 @@ def _rest_day_hours(event: OvertimeEvent, day: DayEvents) -> Decimal | None:
     """Return the hours of holiday work on a rest day.
 
     Returns:
-        Zero without holiday work; ``None`` on another day, and when an event
-        of holiday work does not state its hours or the date has two, which
-        may be the same hours at two rates.
+        Zero without holiday work; ``None`` for overtime not stated as work of
+        the rest day, and when an event of holiday work does not state its
+        hours or the date has two, which may be the same hours at two rates.
     """
     resting = event.kind is OvertimeKind.REST_DAY or (
-        day.rest_day is not None and day.rest_day.is_day_of(event.event_date)
+        event.kind is OvertimeKind.SUNDAY
+        and day.rest_day is not None
+        and day.rest_day.is_day_of(event.event_date)
     )
     if not resting:
         return None

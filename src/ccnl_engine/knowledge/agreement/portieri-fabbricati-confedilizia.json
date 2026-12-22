@@ -5131,7 +5131,7 @@
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
     "verification_status": "verified",
-    "source_hash": "346f2e5c4234f2e8df45b81a2ee365702dfa8057b45ba0f34fb3c479a2407d72",
+    "source_hash": "3b593ef9340822c78fa651fad746e9bc1e764b3fe5318a89dacf84b88996a4a6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5232,13 +5232,13 @@
             "transformation": "Daytime overtime from the 10th hour of the day: 20%, after 9 hours already worked in the day (hour_threshold_per_day 9). The nine hours are the hours worked in the day, the ordinary ones included (daily_count worked), unlike the overtime hours the other CCNLs count: the caller states them (OvertimeEvent.daily_hours_before), because the contracted hours do not say the hours worked; when not stated the engine pays the first tier and reports this one (overtime_tier_not_applied). Profiles A without accommodation (Capo II, art. 53 c. 2, PDF p. 44) and profiles D (Capo VII, art. 72 c. 2, PDF p. 52: the same words) take this tier. Profiles A with accommodation (A2, A4, A7, A9, Capo I) have no overtime rate in art. 48 (p. 43), which sets only holiday and night work; art. 57 c. 6 (p. 46) sends the overtime of every part-time profile A, with or without accommodation, to art. 53, so the full-time ones take it too: maintainer decision of 2026-12-06 (general criterion: worker-favourable reading; without it their overtime would have no rate). Profiles B and C take the flat 20% of OT_DIURNO_PROFILI_B_C; C1 and C2 have no hours limit (art. 62 c. 2) and no band. Page read by OCR (scanned text).",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-10T18:49:33Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T21:02:28Z",
               "effective_from": "2025-10-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-22T19:50:05Z",
+              "verified_at": "2026-12-22T21:02:28Z",
               "verification_status": "verified",
-              "review_id": "2026-12-22-ai-portieri-fabbricati-confedilizia-daily-overtime"
+              "review_id": "2026-12-22-ai-portieri-fabbricati-confedilizia-daily-hours-worked"
             }
           },
           "levels": [
