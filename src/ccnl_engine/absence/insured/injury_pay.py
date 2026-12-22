@@ -65,11 +65,12 @@ def injury_pay(
     after = max(first, injury_on + timedelta(days=1))
     units, deduction = pay.deducted(after, last)
     waiting_end = injury_on + timedelta(days=rates.carenza_days)
-    carenza_units, carenza_pay = pay.deducted(after, min(last, waiting_end))
+    carenza_units, _ = pay.deducted(after, min(last, waiting_end))
     carenza_rate = rates.carenza_rate
     if rules is not None and rules.carenza_rate is not None:
         carenza_rate = max(rules.carenza_rate, carenza_rate)
-    carenza = money(carenza_rate * carenza_pay)
+    owed_waiting = pay.owed(after, min(last, waiting_end))
+    carenza = money(carenza_rate * owed_waiting)
     indemnified_from = max(after, waiting_end + timedelta(days=1))
     daily = pay.monthly / hourly_divisor * weekly_hours / Decimal(rates.weekly_days)
     indemnity = covered = _ZERO
@@ -86,7 +87,12 @@ def injury_pay(
     integration = _ZERO
     if rules is not None and days:
         target = integration_target(
-            rules, pay, injury_on, indemnified_from, last, deduction - carenza_pay
+            rules,
+            pay,
+            injury_on,
+            indemnified_from,
+            last,
+            pay.owed(after, last) - owed_waiting,
         )
         if target is not None:
             insurer = pay.grossed(money(covered), net_basis=rules.net_basis)
