@@ -289,8 +289,20 @@
       },
       {
         "kind": "info",
-        "text": "TERMINATION NOTICE: art. 40 c. 1 by weekly hours (25 and more, or fewer) and service. Not modelled: the doubled terms of a dismissal before the 31st day after the maternity leave (c. 2), the 30/60 days of a worker housed with the family in a dwelling of the employer (c. 3), and the resignation without notice in the protected period (art. 24 c. 5). The service counts a fraction of a month of 15 days or more as a whole month and drops a shorter one (chiarimento a verbale 4): 60 months and 10 days is 5 years, 60 months and 20 days is beyond.",
+        "text": "TERMINATION NOTICE: art. 40 c. 1 by weekly hours (25 and more, or fewer) and service. Not modelled: the doubled terms of a dismissal before the 31st day after the maternity leave (c. 2), the 30/60 days of a worker housed with the family in a dwelling of the employer (c. 3), and the resignation without notice in the protected period (art. 25 c. 5). The service counts a fraction of a month of 15 days or more as a whole month and drops a shorter one (chiarimento a verbale 4): 60 months and 10 days is 5 years, 60 months and 20 days is beyond.",
         "capability": "termination_notice"
+      },
+      {
+        "kind": "info",
+        "text": "WORK INJURY (Art. 29 c. 6): the employer pays the injury day and the three days after it in full; INAIL pays the worker from the fourth day, nothing being advanced on the payslip."
+      },
+      {
+        "kind": "info",
+        "text": "WEEKLY REST (Art. 13): work in the 12 hours of rest that do not fall on Sunday is an OvertimeEvent of kind rest_day, the hour plus 40% (c. 2); ordinary Sunday work with as many unpaid hours of rest the next day is a HolidayWorkEvent of kind sunday, 60% (c. 4); Sunday or holiday overtime is an OvertimeEvent of kind holiday, the hour plus 60% (Art. 15 c. 3)."
+      },
+      {
+        "kind": "info",
+        "text": "TERMINATION INDEMNITIES: the notice indemnity (Art. 40 c. 4) and the ferie left (Art. 17 c. 6) are measured on the monthly pay with the conventional value of board and lodging (chiarimento a verbale 5; art. 2121 c. 3 c.c.: 'Fa parte della retribuzione anche l'equivalente del vitto e dell'alloggio dovuto al prestatore di lavoro')."
       }
     ]
   },
@@ -1906,7 +1918,7 @@
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "cb1845d1ba4b867da93bb3ce15ac3563e807912b75c21210466bbea46b680084",
+    "source_hash": "917dd35c580737f5652952d5d6600e4bad74701709981dace965c1d8b08d133c",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },
@@ -2042,6 +2054,50 @@
               "review_id": "2026-10-12-ai"
             }
           }
+        },
+        {
+          "code": "OT_RIPOSO",
+          "description": "Lavoro nelle 12 ore di riposo settimanale non domenicale, art. 13 c. 2",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-11-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "rest_day"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-lavoro-domestico-2025-10-28",
+                "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+                "kind": "associazione",
+                "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                "published_on": "2025-10-28",
+                "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+              },
+              "page": "23",
+              "section": "Art. 13 c. 2",
+              "quote": "Qualora vengano effettuate prestazioni nelle 12 ore di riposo non domenicale, esse saranno retribuite con la retribuzione globale di fatto maggiorata del 40%"
+            },
+            "transformation": "The hours worked in the 12 hours of weekly rest that do not fall on Sunday are paid whole, at the hourly pay plus 40%, unless the rest is taken on another day of the same week: the caller states them as OvertimeEvent of kind rest_day. Work on the Sunday rest is of kind holiday, at 60% (art. 15 c. 3).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T21:29:11Z",
+              "effective_from": "2025-11-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T21:29:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-domestic-rest-injury-leave"
+            }
+          }
         }
       ],
       "supplement_bands": [
@@ -2126,6 +2182,48 @@
               "verified_at": "2026-11-15T20:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-lavoro-domestico-supplements"
+            }
+          }
+        },
+        {
+          "code": "DOMENICA_LAVORATA",
+          "description": "Lavoro domenicale con riposo di pari ore il giorno seguente, art. 13 c. 4",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-11-01",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-lavoro-domestico-2025-10-28",
+                "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+                "kind": "associazione",
+                "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                "published_on": "2025-10-28",
+                "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+              },
+              "page": "23",
+              "section": "Art. 13 c. 4",
+              "quote": "sarà concesso un uguale numero di ore di riposo non retribuito nel corso della giornata immediatamente seguente e le ore così lavorate saranno retribuite con la maggiorazione del 60% della retribuzione globale di fatto"
+            },
+            "transformation": "The Sunday hours are paid at the hourly pay plus 60% and as many hours of rest the next day are unpaid: against the monthly pay the two hours offset and the 60% remains, so the band is the supplement alone. Sunday hours beyond the normal week, or without that rest, are overtime of kind holiday (art. 15 c. 3, the hour plus 60%).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T21:29:11Z",
+              "effective_from": "2025-11-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T21:29:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-domestic-rest-injury-leave"
             }
           }
         }
@@ -2609,6 +2707,39 @@
         }
       },
       "part_month_from_days": 15
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "advanced": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-lavoro-domestico-2025-10-28",
+              "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+              "kind": "associazione",
+              "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+              "published_on": "2025-10-28",
+              "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+            },
+            "page": "40",
+            "section": "Art. 29 cc. 4 and 6",
+            "quote": "Il datore di lavoro deve corrispondere la retribuzione globale di fatto per i primi tre giorni di assenza per infortunio o malattia professionale."
+          },
+          "transformation": "The three days after the injury day are paid in full, not at the 60% of art. 73 D.P.R. 1124/1965; the injury day is paid in full by that article. From the fourth day INAIL pays the worker (c. 4: 'Le prestazioni vengono erogate dall'INAIL'), the employer neither advances nor tops up the indemnity. The three days carry the cash pay; board and lodging are stated with BoardLodgingEvent (c. 7) for a live-in worker outside hospital and the employer's home.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-22T21:29:11Z",
+            "effective_from": "2025-11-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-22T21:29:11Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-22-ai-domestic-rest-injury-leave"
+          }
+        }
+      }
     }
   },
   "verification": {
@@ -2941,6 +3072,34 @@
         "checked": [
           "work_rules.notice",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-domestic-rest-injury-leave",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Weekly rest and Sunday work (art. 13), the first three days of a work injury (art. 29), the ferie left at the end of the employment (art. 17) and the board and lodging in the termination indemnities, against the signed CCNL of 28 October 2025.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          }
+        ],
+        "findings": [
+          "Art. 13 c. 4 (PDF p. 23): Sunday work at 60% with an equal unpaid rest the next day; no band held it before.",
+          "Art. 13 c. 2 (PDF p. 23): work in the 12 hours of non-Sunday rest at 40%. A rest_day OvertimeEvent took the 60% of the holiday band until now.",
+          "Art. 29 c. 6 (PDF p. 40): the first three days of an injury in full; the bundle held no injury rule and paid 60%.",
+          "Art. 17 c. 6 with chiarimento a verbale 5 (PDF pp. 29, 56) and art. 2121 c. 3 c.c.: the ferie left and the notice indemnity left out the EUR 199.80 of board and lodging; the engine now counts a benefit in kind of the retribuzione globale di fatto.",
+          "The coverage note on the notice cited art. 24 c. 5 for the resignation in the protected period: the clause is art. 25 c. 5."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.insured_absence",
+          "coverage.notes",
+          "work_rules.leave_rules"
         ]
       }
     ],

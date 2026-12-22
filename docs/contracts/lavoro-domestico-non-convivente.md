@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 26 verified / 0 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 29 verified / 0 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-10-28 |
-| **Last review** | 2026-12-16 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2026-01-01 |
 
 ## Review history
@@ -75,6 +75,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-10 | claude-opus-5-5 (ai) | The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text. | corrected | Art. 15 c. 4 (pp. 26-27): 'Le ore di lavoro prestate dai lavoratori non conviventi, eccedenti le ore 40 e fino alle ore 44 settimanali, purché eseguite nella fascia oraria compresa tra le ore 6.00 e le ore 22.00, sono compensate con la retribuzione globale di fatto oraria maggiorate del 10%.' OT_DIURNO_EXTRA (25%, c. 3) had threshold 4 where the engine reads total weekly hours: now 44. |
 | 2026-12-13 | gpt-6-sol (ai) | Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked. | corrected | - R1 — MATCH: 2026 role-gated €0.84/€0.70 hourly and €30.27 monthly; zero monthly placeholders are not CCNL amounts. - R2 — MATCH: INPS 2026 ≤24-hour wage bands and >24-hour flat band; CUAF-inclusive split totals agree. - R3 — MATCH: one unpaid qualifying meal = €2.33 per day. - R4 — MATCH for scoped supplements/holiday/temporary-trasferta/shift rules; **MISMATCH if** `none_in_ccnl` is intended to include art. 32's 20% permanent-transfer diaria. - R5 — MISMATCH: unconditional 10% daytime tier pays 10% instead of 25% for daily-limit overtime below weekly hour 40; boundary at 44 itself matches.<br>Corrected: daytime overtime past the daily limit below 40 weekly hours takes 25% (art. 15 cc. 2-3), the 10% of c. 4 only from the 41st to the 44th hour (OT_DIURNO_GIORNALIERO, OT_DIURNO from 40); the art. 32 transfer diaria is stated by the caller. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The notice of art. 40 c. 1 by weekly hours and service, its halving on resignation, and the suspension by sickness (art. 27 c. 10) and work injury (art. 29 c. 8), against the signed CCNL of 28 October 2025. | confirmed | Art. 40 c. 1 (PDF pp. 45-46): 15/30 days from 25 weekly hours, halved on resignation; 8/15 days below 25 hours.<br>Art. 27 c. 10: 'La malattia in periodo di prova o di preavviso sospende la decorrenza degli stessi'; art. 29 c. 8: 'L'infortunio e la malattia professionale in periodo di prova o di preavviso sospendono la decorrenza degli stessi'.<br>Chiarimento a verbale 4 (PDF p. 56): a part month of 15 calendar days or more counts as a whole month in the service that selects the band. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Weekly rest and Sunday work (art. 13), the first three days of a work injury (art. 29), the ferie left at the end of the employment (art. 17) and the board and lodging in the termination indemnities, against the signed CCNL of 28 October 2025. | corrected | Art. 13 c. 4 (PDF p. 23): Sunday work at 60% with an equal unpaid rest the next day; no band held it before.<br>Art. 29 c. 6 (PDF p. 40): the first three days of an injury in full; the bundle held no injury rule and paid 60%.<br>Art. 17 cc. 2, 6 and 9 (PDF pp. 28-30): the accrual by twelfths and the 1/26 basis were missing, so the ferie left at the end of the employment were not paid.<br>The coverage note on the notice cited art. 24 c. 5 for the resignation in the protected period: the clause is art. 25 c. 5. |
 
 ## Salary table
 
@@ -332,7 +333,11 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     Art. 34 cc. 3, 4 and 7: the caller states the baby-sitter-under-six, multiple non-self-sufficient persons and valid UNI 11766:2019 certification roles. Hourly allowances use paid hours stated by the caller; certification is EUR 30.27 monthly, without hourly conversion. Individual superminimi or other better treatment must be stated net of any absorption.
     
-    TERMINATION NOTICE: art. 40 c. 1 by weekly hours (25 and more, or fewer) and service. Not modelled: the doubled terms of a dismissal before the 31st day after the maternity leave (c. 2), the 30/60 days of a worker housed with the family in a dwelling of the employer (c. 3), and the resignation without notice in the protected period (art. 24 c. 5). The service counts a fraction of a month of 15 days or more as a whole month and drops a shorter one (chiarimento a verbale 4): 60 months and 10 days is 5 years, 60 months and 20 days is beyond.
+    TERMINATION NOTICE: art. 40 c. 1 by weekly hours (25 and more, or fewer) and service. Not modelled: the doubled terms of a dismissal before the 31st day after the maternity leave (c. 2), the 30/60 days of a worker housed with the family in a dwelling of the employer (c. 3), and the resignation without notice in the protected period (art. 25 c. 5). The service counts a fraction of a month of 15 days or more as a whole month and drops a shorter one (chiarimento a verbale 4): 60 months and 10 days is 5 years, 60 months and 20 days is beyond.
+    
+    WORK INJURY (Art. 29 c. 6): the employer pays the injury day and the three days after it in full; INAIL pays the worker from the fourth day, nothing being advanced on the payslip.
+    
+    WEEKLY REST (Art. 13): ordinary Sunday work with as many unpaid hours of rest the next day is a HolidayWorkEvent of kind sunday, 60% (c. 4); Sunday or holiday overtime is an OvertimeEvent of kind holiday, the hour plus 60% (Art. 15 c. 3).
     
 
 ## Raw data

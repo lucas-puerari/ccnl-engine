@@ -207,7 +207,10 @@ def test_an_option_needs_its_choices_and_back() -> None:
 
 
 def test_the_indemnities_leave_out_the_allowances_not_relevant() -> None:
-    """In-kind and not indemnity-relevant allowances are left out, rounded."""
+    """Not relevant and in kind are left out, but in kind in the global pay stays.
+
+    10.004 + 2.003 + 7.00 = 19.007, rounded to 19.01.
+    """
     chain = MonthlyPayChain(
         base=Decimal(1000),
         seniority=Decimal(20),
@@ -216,10 +219,17 @@ def test_the_indemnities_leave_out_the_allowances_not_relevant() -> None:
             (_allowance("B", indemnity_relevant=False), Decimal(40)),
             (_allowance("C", in_kind=True), Decimal(5)),
             (_allowance("D"), Decimal("2.003")),
+            (_allowance("E", in_kind=True, in_global_pay=True), Decimal(7)),
+            (
+                _allowance(
+                    "F", in_kind=True, in_global_pay=True, indemnity_relevant=False
+                ),
+                Decimal(3),
+            ),
         ),
     )
 
-    assert indemnity_allowances(chain) == Decimal("12.01")
+    assert indemnity_allowances(chain) == Decimal("19.01")
     assert chain.allowances_total == Decimal("52.01")
 
 
