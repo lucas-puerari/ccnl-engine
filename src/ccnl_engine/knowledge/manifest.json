@@ -1428,7 +1428,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/marittimi-industria-armatoriale",
       "ruleset_version": "2026.2",
-      "source_hash": "a5d0c9912723a02ff50f86620fff9da91f293b4208aecb50178ef8dc2de1e902",
+      "source_hash": "348b9cc967943e56c4525977b323eee351a94ea580c8acf57551833b1a009ae3",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/marittimi-industria-armatoriale.json.gz"
@@ -2091,7 +2091,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-moda-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "ddfb1da6c388ee7668923baad1b9ebce9fb8b7e020901dded5a0ce2160d216a8",
+      "source_hash": "af58ce9e6a65e1da7b14efbfacbfd3fb410481988a9bd2aa8508b6dcec83ecc6",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tessile-moda-artigianato-confartigianato.json.gz"
@@ -2295,7 +2295,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vigilanza-privata-assiv-sf",
       "ruleset_version": "2026.2",
-      "source_hash": "dd2336652f2f218fdae6145163c1184f94ad000a7da92461ef24efaf64289f68",
+      "source_hash": "69ef10f91d4cc3b0d376c39c1ef4a4d84f9a99c9739c30766a362caba7780743",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/vigilanza-privata-assiv-sf.json.gz"
@@ -2312,7 +2312,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vigilanza-privata-assiv",
       "ruleset_version": "2026.2",
-      "source_hash": "0c9ed60049639ee373d6267a69af57e67a72ae9bd78f82e9ffa5acd060b71b16",
+      "source_hash": "04ad4bbdf409dcb829aac95c1aa272406ad1296e8d8f4d7f0fa4840900582c8a",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/vigilanza-privata-assiv.json.gz"
@@ -2329,7 +2329,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vigilanza-privata-federdat-gpg",
       "ruleset_version": "2026.2",
-      "source_hash": "390ad9382eef65f95421b7e1f0759eebfcf93176bb31129acff3aca887fb12ad",
+      "source_hash": "8238ef0617f5a67f42c3230fd1123d7ddbd7d754fbb08b7efe31348d7a73f4cc",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/vigilanza-privata-federdat-gpg.json.gz"
