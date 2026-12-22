@@ -163,18 +163,21 @@ def _facts(slug: str, ccnl: CCNL) -> PeriodFacts:
     return replace(facts, work_province=_MILANO, presence_days=20)
 
 
-def _table_category(
+def _open_category(
     ccnl: CCNL, category: WorkerCategory | None
 ) -> WorkerCategory | None:
-    """Return the category a provincial table needs on a level that leaves it open.
+    """Return the category the pay needs on a level that leaves it open.
 
     Returns:
         ``impiegato`` for a level without a category of a CCNL with a
         territorial family (level 7 of the ANCE impiegati, quadri or
-        impiegati), whose table elements are restricted to categories;
+        impiegati), whose table elements are restricted to categories, and
+        of a CCNL whose extra months go by category (construction);
         ``None`` otherwise.
     """
-    if ccnl.meta.territorial_family is None or category is not None:
+    parameters = ccnl.parameters
+    by_category = bool(parameters.additional_months_by_category)
+    if category is not None or not (ccnl.meta.territorial_family or by_category):
         return None
     return WorkerCategory.IMPIEGATO
 
@@ -277,7 +280,7 @@ def test_every_level_computes_sane_totals(slug: str) -> None:
             continue  # abolished before the first tax year the bundle holds
         run_day = _run_day(level.valid_until)
         hired = _HIRED if run_day == _HIRED.started_on else EmploymentPeriod(run_day)
-        category = pricing_category(increments, level.code) or _table_category(
+        category = pricing_category(increments, level.code) or _open_category(
             ccnl, level.category
         )
         result = _ENGINE.calculate_period(
