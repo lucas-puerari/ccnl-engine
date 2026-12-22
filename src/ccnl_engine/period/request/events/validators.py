@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.absence.insured.inputs import PaternityLeaveEvent
+from ccnl_engine.absence.insured.violence.inputs import GenderViolenceLeaveEvent
 from ccnl_engine.compensation.hardship.inputs import HardshipWorkEvent
 from ccnl_engine.leave.inputs import LeaveTakenEvent
 from ccnl_engine.termination.inputs import TerminationTFREvent
@@ -40,6 +41,7 @@ __all__ = [
     "paternity_errors",
     "repeated_paternity_errors",
     "settled_errors",
+    "violence_errors",
 ]
 
 #: Events of work done or not done on a day: a day outside the employment
@@ -198,22 +200,54 @@ def settled_errors(
 
 
 def repeated_paternity_errors(events: Iterable[object]) -> tuple[str, ...]:
-    """Return why one run states the same paternity event more than once.
+    """Return why one run states the same paid leave more than once.
 
-    Every event of a run is paid, so two equal copies pay the days twice.
-    Across runs, the same event repeated in the months of one leave is
-    legitimate and checked by :func:`paternity_errors`.
+    Every event of a run is paid, so two equal copies of a paternity or a
+    gender-violence leave pay the days twice.  Across runs, the same event
+    repeated in the months of one leave is legitimate and checked by
+    :func:`paternity_errors` and :func:`violence_errors`.
 
     Returns:
         One reason per event stated more than once in the run.
     """
-    leaves = [e for e in events if isinstance(e, PaternityLeaveEvent)]
+    leaves = [
+        e
+        for e in events
+        if isinstance(e, PaternityLeaveEvent | GenderViolenceLeaveEvent)
+    ]
     repeated = [e for i, e in enumerate(leaves) if e in leaves[:i]]
     return tuple(
-        f"PaternityLeaveEvent of {e.event_date} is stated twice in one run: "
+        f"{type(e).__name__} of {e.event_date} is stated twice in one run: "
         "a day of leave is paid once"
         for e in dict.fromkeys(repeated)
     )
+
+
+def violence_errors(events: Iterable[object]) -> tuple[str, ...]:
+    """Return why two gender-violence leaves share a day.
+
+    The same event repeated in the runs of its months counts once; two
+    different events with a common day, whole or by the hour, pay it twice.
+
+    Returns:
+        One reason per event holding a day of an earlier one; empty otherwise.
+    """
+    leaves = sorted(
+        {e for e in events if isinstance(e, GenderViolenceLeaveEvent)},
+        key=lambda e: (e.started_on, e.days_taken_before),
+    )
+    errors: list[str] = []
+    seen: set[date] = set()
+    for event in leaves:
+        twice = sorted(seen.intersection(event.all_days))
+        if twice:
+            errors.append(
+                f"GenderViolenceLeaveEvent of {event.event_date}: {len(twice)} "
+                f"day(s) from {twice[0]} are in another such event; a day of "
+                "leave is paid once"
+            )
+        seen.update(event.all_days)
+    return tuple(errors)
 
 
 def event_errors(
@@ -233,4 +267,5 @@ def event_errors(
         *_work_day_errors(events, employment),
         *repeated_paternity_errors(events),
         *paternity_errors(events),
+        *violence_errors(events),
     )

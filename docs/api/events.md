@@ -59,6 +59,8 @@ gross, net and employer cost according to its treatment; see
 
 ::: ccnl_engine.events.PaternityLeaveEvent
 
+::: ccnl_engine.events.GenderViolenceLeaveEvent
+
 ::: ccnl_engine.events.PeriodId
 
 ::: ccnl_engine.events.LeaveHours

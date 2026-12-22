@@ -26,6 +26,7 @@ def load_insured_absence_rates() -> InsuredAbsenceRates:
     return InsuredAbsenceRates.model_validate({
         "maternity": raw["maternity"],
         "paternity": raw["paternity"],
+        "gender_violence": raw["gender_violence"],
         "parental": raw["parental"],
         "disability_permit": raw["disability_permit"],
         "nursing_rest": raw["nursing_rest"],

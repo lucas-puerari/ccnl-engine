@@ -90,6 +90,7 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "contractual_daily_wage_by_year": "SicknessEpisode.contractual_daily_wage_by_year",
     "maternity_base_pay": "MaternityLeaveEvent.maternity_base_pay",
     "paternity_base_pay": "PaternityLeaveEvent.paternity_base_pay",
+    "violence_base_pay": "GenderViolenceLeaveEvent.violence_base_pay",
     "parental_base_pay": "ParentalLeaveEvent.parental_base_pay",
     "topped_up_days_before": "ParentalLeaveEvent.topped_up_days_before",
     "protection_ended_on": "ParentalLeaveEvent.protection_ended_on",

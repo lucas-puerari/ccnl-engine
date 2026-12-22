@@ -28,6 +28,10 @@ from ccnl_engine.absence.insured.maternity_rules import MaternityRules
 from ccnl_engine.absence.insured.parental.models import ParentalRates
 from ccnl_engine.absence.insured.parental.top_up import ParentalTopUp
 from ccnl_engine.absence.insured.paternity.models import PaternityRules
+from ccnl_engine.absence.insured.violence.models import (
+    GenderViolenceRates,
+    GenderViolenceRules,
+)
 from ccnl_engine.provenance.ruleset.models import RulesetIdentity
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
@@ -168,6 +172,7 @@ class InsuredAbsenceRates(BaseModel):
     Attributes:
         maternity: The INPS maternity indemnity.
         paternity: The INPS indemnity of the compulsory paternity leave.
+        gender_violence: The INPS indemnity of the gender-violence leave.
         parental: The INPS indemnity of the parental leave.
         disability_permit: The INPS indemnity of the L. 104/1992 permits.
         nursing_rest: The INPS indemnity of the daily rests of the first
@@ -181,6 +186,7 @@ class InsuredAbsenceRates(BaseModel):
 
     maternity: MaternityRates
     paternity: PaternityRates
+    gender_violence: GenderViolenceRates
     parental: ParentalRates
     disability_permit: RestPermitRates
     nursing_rest: RestPermitRates
@@ -199,9 +205,11 @@ class InsuredAbsenceRules(BaseModel):
     art. 199 c. 12: "Nessuna indennità è dovuta dal datore di lavoro per
     tutto il periodo di congedo [...] parentale"), so that the statutory
     amounts are the whole treatment; ``None`` when the bundle records none.
-    ``legacy_section_injury`` replaces ``injury`` for an employer of the legacy
-    section (``EmployerProfile.legacy_section_applicable``; Logistica
-    viaggianti: art. 77 of section two, art. 63 B 5 bis for the others).
+    ``gender_violence`` the days the CCNL adds to the leave of art. 24
+    D.Lgs. 80/2015, paid by the employer.  ``legacy_section_injury``
+    replaces ``injury`` for an employer of the legacy section
+    (``EmployerProfile.legacy_section_applicable``; Logistica viaggianti:
+    art. 77 of section two, art. 63 B 5 bis for the others).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -212,3 +220,4 @@ class InsuredAbsenceRules(BaseModel):
     parental: ParentalTopUp | None = None
     parental_none: RuleProvenance | None = None
     paternity: PaternityRules | None = None
+    gender_violence: GenderViolenceRules | None = None

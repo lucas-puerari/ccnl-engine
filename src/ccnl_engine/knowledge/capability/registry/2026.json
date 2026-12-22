@@ -137,6 +137,19 @@
       "description": "Congedo di paternità obbligatorio: indennità INPS al 100% anticipata dal datore"
     },
     {
+      "feature": "gender_violence_leave",
+      "layer": "work_rules",
+      "implementation": "native",
+      "applies_when": "event",
+      "handler": "event",
+      "evidence": "derived",
+      "variants": [
+        "inps_indemnity"
+      ],
+      "required_facts": [],
+      "description": "Congedo delle donne vittime di violenza di genere (art. 24 D.Lgs. 80/2015): indennità INPS al 100% anticipata dal datore, giornaliera o oraria, e giorni aggiunti dal CCNL a carico del datore"
+    },
+    {
       "feature": "parental_leave",
       "layer": "work_rules",
       "implementation": "native",

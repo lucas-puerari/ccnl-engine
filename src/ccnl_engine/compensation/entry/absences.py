@@ -21,7 +21,8 @@ absence.  Effective service, by law or by the CCNL: sickness and work
 injury (art. 2110 c. 3 c.c.; sickness by maintainer decision of
 2026-12-06), maternity (art. 22 c. 3 D.Lgs. 151/2001; Portieri art. 95 c.
 2), paternity (art. 29 c. 1, which applies art. 22), parental leave (art.
-34 c. 5), the ferie, the permits and the rests.
+34 c. 5), the gender-violence leave (art. 24 c. 4 D.Lgs. 80/2015), the
+ferie, the permits and the rests.
 """
 
 from __future__ import annotations

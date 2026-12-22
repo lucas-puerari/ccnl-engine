@@ -24,6 +24,7 @@ from ccnl_engine.absence.insured.parental.hourly.handlers import (
     HOURLY_CCNL_LIMITATION,
 )
 from ccnl_engine.absence.insured.paternity.handlers import PATERNITY_BASE_LIMITATION
+from ccnl_engine.absence.insured.violence.handlers import VIOLENCE_BASE_LIMITATION
 from ccnl_engine.agreement.facade import NoteKind
 from ccnl_engine.apprenticeship.models import (
     ApprenticeshipPercentage,
@@ -138,6 +139,7 @@ def test_engine_limitations_are_raised_by_their_code() -> None:
         "tfr_compensation_apprentice_guarantee_fund",
         MATERNITY_BASE_LIMITATION,
         PATERNITY_BASE_LIMITATION,
+        VIOLENCE_BASE_LIMITATION,
         PARENTAL_BASE_LIMITATION,
         "disability_permit_tfr",
         "notice_indemnity_day_measure",

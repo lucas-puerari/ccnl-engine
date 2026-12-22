@@ -32,7 +32,7 @@ def test_every_dataset_with_provenance_is_scanned() -> None:
 
 
 def test_the_insured_absences_are_in_the_inventory() -> None:
-    """Maternity, paternity, parental leave, permits, extraordinary leave, injury."""
+    """Maternity, paternity, parental, permits, extraordinary, violence, injury."""
     paths = {
         rule.path for rule in inventory() if rule.file == "absence/insured/rates.json"
     }
@@ -40,6 +40,7 @@ def test_the_insured_absences_are_in_the_inventory() -> None:
     assert paths == {
         "maternity",
         "paternity",
+        "gender_violence",
         "parental",
         "disability_permit",
         "extraordinary_leave",

@@ -62,6 +62,9 @@ if TYPE_CHECKING:
     from ccnl_engine.absence.insured.permit.inputs import DisabilityPermitEvent
     from ccnl_engine.absence.insured.rest.inputs import NursingRestEvent
     from ccnl_engine.absence.insured.services import InsuredTerms
+    from ccnl_engine.absence.insured.violence.inputs import (
+        GenderViolenceLeaveEvent,
+    )
 
 __all__ = [
     "INJURY",
@@ -87,6 +90,7 @@ _INTEGRATION = "absence_integration_item"
 def _span(
     event: MaternityLeaveEvent
     | PaternityLeaveEvent
+    | GenderViolenceLeaveEvent
     | ParentalLeaveEvent
     | HourlyParentalLeaveEvent
     | DisabilityPermitEvent
