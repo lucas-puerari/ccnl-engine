@@ -227,6 +227,7 @@ scripts/
 │   └── coverage/  loaders.py
 ├── quality/       mutation/check.py  smoke/test.py
 └── distribution/  build.py                    the hatch build hook
+    └── site/      build.py                    assembles the demo site
 
 docs/examples/
 ├── period/  result/  fixed_term/  family/  seniority/
