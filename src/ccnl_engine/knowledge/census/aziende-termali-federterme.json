@@ -462,7 +462,9 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_turnista_after_the_night_shift[operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_turnista_after_the_night_shift[impiegato]"
+        "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_turnista_after_the_night_shift[impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_turnista_without_a_night_shift[operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_turnista_without_a_night_shift[impiegato]"
       ],
       "remediation": "Recheck the overtime table of art. 24 when the text changes."
     },

@@ -27,6 +27,7 @@ if TYPE_CHECKING:
 __all__ = [
     "disability_day",
     "disability_unknown",
+    "disability_unpaid",
     "full_pay_days",
     "pay_count",
     "pay_excluded",
@@ -96,8 +97,10 @@ def full_pay_days(treatment: CumulativeTreatment) -> int:
 def _extension(treatment: CumulativeTreatment, day: date) -> bool:
     """Whether ``day`` is past the comporto and within the disability days.
 
-    The comporto was passed on the first day counted past it, ``day`` less
-    the days counted past it since; the days added are those of that day.
+    The comporto was passed on the first day counted past it: ``day`` less
+    the days counted past it since, and less the days not counted in between
+    (those of rest of a count of working days).  The days added are those of
+    that day.
 
     Returns:
         ``True`` when the comporto count passes the comporto by at most the
@@ -110,6 +113,8 @@ def _extension(treatment: CumulativeTreatment, day: date) -> bool:
     if count <= limit:
         return False
     passed = day - timedelta(days=count - limit - 1)
+    while treatment.comporto_count(passed - timedelta(days=1)) > limit:
+        passed -= timedelta(days=1)
     extra = rule.extra_days(_months(treatment, passed), passed)
     return count <= limit + extra
 
@@ -134,6 +139,20 @@ def disability_day(
         rate=rule.rate,
         carenza_rate=min(ccnl_day.carenza_rate, rule.rate),
     )
+
+
+def disability_unpaid(treatment: CumulativeTreatment, span: tuple[date, date]) -> bool:
+    """Whether a day of ``span`` is kept by a disability without pay.
+
+    Returns:
+        ``True`` with a day of the extension of a disabled worker, when the
+        CCNL pays those days nothing (Unionchimica-Confapi art. 45).
+    """
+    rule = treatment.cumulation.disability
+    if rule is None or rule.rate or treatment.worker.disabled is not True:
+        return False
+    days = range((span[1] - span[0]).days + 1)
+    return any(_extension(treatment, span[0] + timedelta(days=n)) for n in days)
 
 
 def disability_unknown(treatment: CumulativeTreatment, day: date) -> bool:
