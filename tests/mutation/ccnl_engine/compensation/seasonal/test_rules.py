@@ -26,6 +26,7 @@ from ccnl_engine.compensation.seasonal.rules import (
     engagement_rate,
     seasonal_worker,
 )
+from ccnl_engine.compensation.seasonal.services import SEASONAL_RATE_UNKNOWN
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.fixed_term.inputs import NaspiExclusion
 from ccnl_engine.errors import MissingRequiredFactError
@@ -87,6 +88,7 @@ def _run(
     contract: FixedTerm | Permanent | None = None,
     options: dict[str, str] | None = None,
     subsector: str | None = None,
+    rate: str | None = None,
 ) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -110,6 +112,7 @@ def _run(
                 options={"seasonal_business": "seasonal"}
                 if options is None
                 else options,
+                seasonal_rate=None if rate is None else Decimal(rate),
             ),
             facts=PeriodFacts(),
         )
@@ -186,6 +189,24 @@ def test_no_supplement_outside_a_seasonal_fixed_term(
 
 
 @pytest.mark.parametrize(
+    ("rate", "amount"),
+    [("0.25", "423.17"), ("0.10", "338.54"), ("0", "338.54")],
+    ids=["better", "lower", "none"],
+)
+def test_a_better_territorial_rate_replaces_the_band(rate: str, amount: str) -> None:
+    """Art. 95 keeps the better provincial terms: 25% of 1,692.69 over 20%."""
+    result = _run(date(2026, 7, 31), rate=rate)
+
+    paid = [
+        i.amount
+        for i in result.pay_items
+        if getattr(i, "allowance_code", None) == SEASONAL_SUPPLEMENT
+    ]
+    assert paid == [Decimal(amount)]
+    assert SEASONAL_RATE_UNKNOWN not in {i.code for i in result.issues}
+
+
+@pytest.mark.parametrize(
     ("contract", "options", "expected"),
     [
         (FixedTerm(naspi_exclusion=NaspiExclusion.SEASONAL), "seasonal", True),
@@ -206,19 +227,20 @@ def test_a_seasonal_worker_of_a_seasonal_business(
 
 
 @pytest.mark.parametrize(
-    ("subsector", "paid"),
+    ("subsector", "rate", "paid"),
     [
-        (None, True),
-        ("alberghi_diurni", True),
-        ("stabilimenti_balneari", False),
-        ("stabilimenti_balneari_terza_quarta_categoria", False),
+        (None, None, True),
+        ("alberghi_diurni", None, True),
+        ("stabilimenti_balneari", None, False),
+        ("stabilimenti_balneari", "0.25", False),
+        ("stabilimenti_balneari_terza_quarta_categoria", None, False),
     ],
 )
 def test_the_supplement_leaves_out_the_excluded_subsectors(
-    subsector: str | None, *, paid: bool
+    subsector: str | None, rate: str | None, *, paid: bool
 ) -> None:
-    """Art. 240 c. 3 leaves art. 95 out for the balneari alone."""
-    result = _run(date(2026, 7, 31), subsector=subsector)
+    """Art. 240 c. 3 leaves art. 95 out for the balneari, a stated rate too."""
+    result = _run(date(2026, 7, 31), subsector=subsector, rate=rate)
 
     codes = {getattr(i, "allowance_code", None) for i in result.pay_items}
     assert (SEASONAL_SUPPLEMENT in codes) is paid

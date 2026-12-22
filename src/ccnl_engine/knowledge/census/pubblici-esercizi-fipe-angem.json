@@ -673,6 +673,7 @@
       "calculation": "fixed_term",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_seasonal_supplement_text.py::test_a_better_provincial_rate_takes_the_place_of_the_band",
         "tests/knowledge/ccnl_engine/compensation/test_fipe_seasonal_supplement_text.py::test_an_unstated_term_of_a_seasonal_worker_is_a_missing_fact",
         "tests/knowledge/ccnl_engine/compensation/test_fipe_seasonal_supplement_text.py::test_the_seasonal_fixed_term_pay_is_raised_by_the_engagement[one-month-20]",
         "tests/knowledge/ccnl_engine/compensation/test_fipe_seasonal_supplement_text.py::test_the_seasonal_fixed_term_pay_is_raised_by_the_engagement[ordinary-business]",
@@ -680,9 +681,10 @@
         "tests/knowledge/ccnl_engine/compensation/test_fipe_seasonal_supplement_text.py::test_the_seasonal_fixed_term_pay_is_raised_by_the_engagement[two-months-15]",
         "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_balneari_have_no_seasonal_supplement[day-hotel]",
         "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_balneari_have_no_seasonal_supplement[seaside-low-category]",
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_balneari_have_no_seasonal_supplement[seaside-stated-rate]",
         "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_balneari_have_no_seasonal_supplement[seaside]"
       ],
-      "remediation": "Recheck parameters.seasonal_supplement against art. 95 c. 1 (PDF p. 87) at the next renewal; the employer states the seasonal business (option seasonal_business, art. 89 c. 1) and the agreed term; a more favourable provincial agreement is not modelled."
+      "remediation": "Recheck parameters.seasonal_supplement against art. 95 c. 1 (PDF p. 87) at the next renewal; the employer states the seasonal business (option seasonal_business, art. 89 c. 1) and the agreed term; a more favourable provincial agreement is EmployerProfile.seasonal_rate, paid in place of a lower band."
     },
     {
       "id": "fixed_term_seasonal_caution_withholding",

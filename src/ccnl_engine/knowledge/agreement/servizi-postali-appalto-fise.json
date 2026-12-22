@@ -96,9 +96,9 @@
         "text": "APPRENTICE SENIORITY (Accordo apprendistato, Trattamento economico/normativo, punto 7, p. 133): no increment during the apprenticeship: 'La retribuzione degli apprendisti è composta da: retribuzione tabellare, indennità di contingenza ed EDR ex Accordo Interconfederale 31 luglio 1992.' seniority_increments.apprentice_amount 0. The apprentice pay lists no seniority element; the past service counts on confirmation for the last comma of art. 35 (the clerks' increments after 4 years)."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: full clause found in text-extractable signed CCNL; proposal from earlier pass (PDF pp. 57-58) differs from this PDF numbering: review before modeling. No extractable preavviso clause in checked documents. 57; OCR/text did not corroborate full quotation. OCR excerpt: CCNL PER IMPRESE ESERCENTI SERVIZI POSTALI IN APPALTO - 21 DICEMBRE 2023 gime di reperibilità; la mera conservazione delle chiavi del mezzo, necessaria per la ripresa dell’attività lavorativa, non costituisce di per sé richiesta di reperibilità. - Art. 42 - PREAVVISO DI LICENZIAMENTO E DI DIMISSIONI 1. 57; OCR/text did not corroborate full quotation. OCR excerpt: CCNL PER IMPRESE ESERCENTI SERVIZI POSTALI IN APPALTO - 21 DICEMBRE 2023 gime di reperibilità; la mera conservazione delle chiavi del mezzo, necessaria per la ripresa dell'attività lavorativa, non costituisce di per sé richiesta di reperibilità. - Art. 42 - PREAVVISO DI LICENZIAMENTO E DI DIMISSIONI 1. Il rapporto di lavoro a tempo indeterminato non può essere risolto da nessuna delle due parti senza un preavviso, i cui termini sono stabiliti come segue: OPERAI: Il licenziamento dell’operai;.",
-        "capability": "termination_notice"
+        "kind": "info",
+        "capability": "termination_notice",
+        "text": "TERMINATION NOTICE, special cases: the notice of an operaio at the end of the contract (cessazione dell'appalto) may start on any day (art. 42 c. 1, p. 57) and the run starts it from the next 1st or 16th; art. 42 sets no term for the impiegati of level 5, whose termination reports notice_band_missing."
       }
     ]
   },
@@ -272,6 +272,28 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-servizi-postali-notice",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 42 of the CCNL of 21 December 2023 (PDF pp. 57-58) with the classification of art. 5 (pp. 16-19).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+            "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
+          }
+        ],
+        "findings": [
+          "The clause is complete for the operai and for the impiegati of levels 1 to 4; the impiegati of level 5 have no term and are left without a band.",
+          "The start from the middle or the end of the month is a comma of its own after both categories, not a part of the impiegati paragraph."
         ]
       }
     ]
@@ -2239,7 +2261,7 @@
     "effective_until": null,
     "source": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
     "verification_status": "unverified",
-    "source_hash": "4daf0a068a65e4e8e6cc9b5d9371892e92dc4463ca7e5a0404eff5bcd85290d1",
+    "source_hash": "4ef7d8ba4fbb1bf7e63478ff774843a46053f587957d015b3178e5a210702246",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2905,6 +2927,183 @@
           "verification_status": "unverified"
         },
         "transformation": "Bands on the hours of effective work outside the comune of departure (hours_away), past 6 to 9, past 9 to 15, past 15; every worker on an extra-urban service, not only the travelling staff (c. 3); none abroad in the text: the event states daily_amount. The CCNL says nothing on the TFR: the event states tfr_base."
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "2",
+            "3S",
+            "3",
+            "4S",
+            "4",
+            "5"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 6,
+          "categories": [
+            "operaio"
+          ],
+          "working_days": true
+        },
+        {
+          "levels": [
+            "1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 2,
+          "days": 15
+        },
+        {
+          "levels": [
+            "1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 3,
+          "days": 15
+        },
+        {
+          "levels": [
+            "1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 4,
+          "days": 15
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 2,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "3",
+            "4S",
+            "4"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "3",
+            "4S",
+            "4"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "3",
+            "4S",
+            "4"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "categories": [
+            "impiegato"
+          ]
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "tfr_base": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "servizi-postali-appalto-fise-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro per imprese esercenti servizi postali in appalto 21 dicembre 2023",
+            "kind": "associazione",
+            "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+            "published_on": "2023-12-21",
+            "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
+          },
+          "page": "16-18, 57-58",
+          "section": "Art. 42 - Preavviso di licenziamento e di dimissioni",
+          "quote": "Il licenziamento dell’operaio non in prova [...] nonché le sue dimissioni dovranno avere luogo mediante comunicazione scritta con un preavviso di sei giorni lavorativi. Il preavviso può avere luogo in qualunque giorno nel caso di cessazione dell’appalto. [...] 2. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
+        },
+        "transformation": "Either party. Operai six working days at every level and service. Impiegati up to 5 years, over 5 and up to 10, over 10: level 1 2 1/2, 3 1/2, 4 1/2 months; level 2 1 1/2, 2, 2 1/2; levels 3 and 4 1, 1 1/2, 2 (a half month is 15 days). The 4 Super is read with the 4 (art. 5, p. 17, holds impiegati there); level 1 holds impiegati and quadri only (pp. 16, 19), so its band names no category. Comma 2 follows both the operai and the impiegati and the operai may start 'in qualunque giorno' only at the end of the contract: both start from the next 1st or 16th. The impiegati of level 5 (first twelve months, p. 18) are not named by the article: no band, the run says so. Comma 5 counts the notice, 'anche se sostituito dalla corrispondente indennità', in the service for the TFR: read as the indemnity in the TFR base, as for Federterme and Assaeroporti.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-22T20:32:44Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T20:32:44Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-22-ai-servizi-postali-notice"
+        }
       }
     }
   }

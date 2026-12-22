@@ -1014,7 +1014,7 @@
           "section": "Titolo IV, Capo IV, Art. 95 c. 1 - Maggiorazione contratti a termine in aziende di stagione",
           "quote": "(1) Ferme restando le condizioni di miglior favore in atto per effetto degli Accordi Integrativi provinciali, il personale dei Pubblici Esercizi avrà diritto alla retribuzione maggiorata del: - 20 per cento per ingaggio fino ad un mese; - 15 per cento per ingaggio fino a due mesi; - 8 per cento per ingaggio oltre i due mesi fino alla fine della stagione."
         },
-        "transformation": "A fixed-term worker of a seasonal business (option seasonal_business 'seasonal', art. 89 c. 1) is paid the monthly pay raised by 20% for an engagement up to one month, 15% up to two months, 8% beyond: the engagement runs from the hire to the agreed term (FixedTerm.term_ends_on), in calendar months, a part of a month in the next band. The share is taken on base, seniority and allowances and joins the pay as one element: a raised retribuzione, it is paid with the 13th and 14th and counts in the INPS and TFR bases. The national rates are a floor: a more favourable provincial agreement is not modelled. The stabilimenti balneari are not paid it (excluded_subsectors): art. 240 c. 3 (PDF p. 165) reads 'La disciplina di cui all'articolo 95, non si applica alla presente parte speciale'. The special part of the alberghi diurni (art. 254, p. 173) has no such clause, so the general art. 95 stays.",
+        "transformation": "A fixed-term worker of a seasonal business (option seasonal_business 'seasonal', art. 89 c. 1) is paid the monthly pay raised by 20% for an engagement up to one month, 15% up to two months, 8% beyond: the engagement runs from the hire to the agreed term (FixedTerm.term_ends_on), in calendar months, a part of a month in the next band. The share is taken on base, seniority and allowances and joins the pay as one element: a raised retribuzione, it is paid with the 13th and 14th and counts in the INPS and TFR bases. The national rates are a floor: a more favourable provincial rate (EmployerProfile.seasonal_rate) takes the place of a lower band. The stabilimenti balneari are not paid it (excluded_subsectors): art. 240 c. 3 (PDF p. 165) reads 'La disciplina di cui all'articolo 95, non si applica alla presente parte speciale'. The special part of the alberghi diurni (art. 254, p. 173) has no such clause, so the general art. 95 stays.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -7290,7 +7290,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "3d00cefbf46d2b6caf191a3315beea75d8125adddb288ae339b065ebccbb76b0",
+    "source_hash": "29f5684e0c37bd7399d1d2e81decee95b9d54b2fcdd642d9bc13546dd4879683",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

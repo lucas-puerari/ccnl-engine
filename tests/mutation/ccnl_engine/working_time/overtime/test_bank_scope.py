@@ -26,6 +26,7 @@ from ccnl_engine import (
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.fixed_term.inputs import NaspiExclusion
+from ccnl_engine.employment.rest_day.inputs import Weekday
 from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.events import OvertimeEvent
 from ccnl_engine.inputs import (
@@ -129,6 +130,7 @@ def test_a_ccnl_without_time_supplements_has_no_bank(missing: str) -> None:
             employer=EmployerProfile(headcount=Headcount(20)),
             roles=None,
             events=(),
+            weekly_rest_day=Weekday.SUNDAY,
             contract_type=_SEASONAL,
         ),
     )

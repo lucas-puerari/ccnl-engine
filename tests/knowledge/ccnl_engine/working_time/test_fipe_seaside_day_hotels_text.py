@@ -85,6 +85,7 @@ def _june(
     *events: WorkEvent,
     category: WorkerCategory = WorkerCategory.OPERAIO,
     contract: Permanent | FixedTerm | None = None,
+    rate: str | None = None,
 ) -> PeriodResult:
     hired = date(2025, 1, 1) if contract is None else date(2026, 6, 1)
     return PayrollEngine.bundled().calculate_period(
@@ -105,6 +106,7 @@ def _june(
                 headcount=Headcount(20),
                 subsector=subsector,
                 options={"seasonal_business": "seasonal"},
+                seasonal_rate=None if rate is None else Decimal(rate),
             ),
             facts=PeriodFacts(events=events),
         )
@@ -222,17 +224,22 @@ def test_the_low_categories_keep_the_rules_of_the_balneari() -> None:
 
 @pytest.mark.census("pubblici-esercizi-fipe-angem")
 @pytest.mark.parametrize(
-    ("subsector", "expected"),
-    [(_SEASIDE, []), (_LOW, []), (_DAY_HOTEL, ["338.54"])],
-    ids=["seaside", "seaside-low-category", "day-hotel"],
+    ("subsector", "rate", "expected"),
+    [
+        (_SEASIDE, None, []),
+        (_SEASIDE, "0.25", []),
+        (_LOW, None, []),
+        (_DAY_HOTEL, None, ["338.54"]),
+    ],
+    ids=["seaside", "seaside-stated-rate", "seaside-low-category", "day-hotel"],
 )
 def test_the_balneari_have_no_seasonal_supplement(
-    subsector: str, expected: list[str]
+    subsector: str, rate: str | None, expected: list[str]
 ) -> None:
-    """Art. 240 c. 3 leaves out art. 95; the alberghi diurni keep it."""
+    """Art. 240 c. 3 leaves out art. 95 whole; the alberghi diurni keep it."""
     paid = [
         i.amount
-        for i in _june(subsector, contract=_ONE_MONTH).pay_items
+        for i in _june(subsector, contract=_ONE_MONTH, rate=rate).pay_items
         if getattr(i, "allowance_code", None) == SEASONAL_SUPPLEMENT
     ]
 

@@ -113,9 +113,9 @@
         "text": "TAX SECTOR: industria. Brick and tile makers are classified in the industria, class 11 'Lavorazione dei minerali non metalliferi' (category 08 'Produzione di materiali da costruzione in laterizio'; ATECO 23.32.00 'Fabbricazione di mattoni, tegole ed altri prodotti per l'edilizia in terracotta' takes CSC 11108), and concrete products in category 11, not in the class 13 of the edilizia: INPS, Manuale di classificazione dei datori di lavoro ai fini previdenziali e assistenziali, maggio 2021 (https://www.inps.it/content/dam/inps-site/pdf/allegati/3212KEY-manuale_di_classificazione_dei_datori_di_lavoro_maggio_2021.pdf, sha256 ad8704fbb47ccf22b7f3728a2537351294a12b2aa031a7bb2cce88121d884678), pp. 29 and 96. Their CIGO is the 1.70% / 2.00% of the industrial firms (D.Lgs. 148/2015 art. 13 c. 1 (Normattiva, text in force on 2026-10-14, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-09-14;148~art13!vig=2026-10-14, snapshot sha256 3f7019a244e01d36ac8e7c9e25bcf058c777c8ed758418ba261d83867672c46a), lett. a-b), not the 4.70% of the 'operai delle imprese dell'industria e artigianato edile' (lett. c) the edilizia table carries."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the older article distinguishes A/AS, B1/C1 and D1/E1, whereas the agreement level codes are ASQ/AS/A/B/CS/C/D/E/F; a reliable mapping of every group through the later renewals was not established. Its five-year threshold is also exclusive in the first band.",
-        "capability": "termination_notice"
+        "kind": "info",
+        "capability": "termination_notice",
+        "text": "TERMINATION NOTICE: operai (art. 83, as amended on 31 May 2022) 6, 8, 10 working days up to 5, 10, over 10 years, the same for resignation, from any day; impiegati and quadri (art. 96) AS and A 2, 3, 4 months, B and C 1.5, 2, 2.5, D and E 1, 1.5, 2, from the next 1st or 16th. Levels B, C, D and E hold operai and impiegati: Employment.category selects the ladder. The notice may not overlap the ferie (arts. 82, 96), which the engine does not move. A worker who resigns past the comporto owes no notice (art. 33): the withholding is asked by the caller."
       }
     ]
   },
@@ -552,6 +552,32 @@
         ],
         "findings": [
           "The enrolment fee of Arco, 10.33 EUR withheld from the worker who pays the ordinary contribution, was not modelled; the employer owes no share."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-laterizi-notice",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 83 and 96 of the CCNL of 12 February 2020 (PDF pp. 76, 81-82) with arts. 6, 7, 9 and 54 (pp. 16-17, 25, 64-65); art. 83 as printed again by the renewal of 31 May 2022 (PDF p. 11, page image); the renewal of 2025, which does not touch either article.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+            "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+          },
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
+            "sha256": "dccfdf857610cec1aeabeddda4eaf60d8b0214a3f632c8fe87dd1464143a0bf6"
+          }
+        ],
+        "findings": [
+          "The bundle levels B, C, D and E hold impiegati (first declaratoria) and operai (second): the bands of those levels name the category.",
+          "The renewal of 2022 strikes out the halving of the resignation notice of the operai; the text of 2020 alone would give 3, 4 and 5 days."
         ]
       }
     ]
@@ -4523,7 +4549,7 @@
     "effective_until": null,
     "source": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
     "verification_status": "unverified",
-    "source_hash": "ff1d785f0dde4dea96677634c6638981b69490513a0d177cb098b386dcddf396",
+    "source_hash": "8efbb7b812b206b2f8520686174bb55938dcb564e9f34a16df00d56c79d5d002",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7177,6 +7203,271 @@
             "verification_status": "verified",
             "review_id": "2026-12-19-ai-laterizi-maternity-top-up"
           }
+        }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "CS",
+            "F"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 6,
+          "working_days": true,
+          "starts": "day_after"
+        },
+        {
+          "levels": [
+            "CS",
+            "F"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 8,
+          "working_days": true,
+          "starts": "day_after"
+        },
+        {
+          "levels": [
+            "CS",
+            "F"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 10,
+          "working_days": true,
+          "starts": "day_after"
+        },
+        {
+          "levels": [
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 6,
+          "working_days": true,
+          "starts": "day_after",
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "levels": [
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 8,
+          "working_days": true,
+          "starts": "day_after",
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "levels": [
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 10,
+          "working_days": true,
+          "starts": "day_after",
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "levels": [
+            "ASQ",
+            "AS",
+            "A"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 59,
+          "months": 2,
+          "completed_months": true
+        },
+        {
+          "levels": [
+            "ASQ",
+            "AS",
+            "A"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 119,
+          "months": 3,
+          "completed_months": true
+        },
+        {
+          "levels": [
+            "ASQ",
+            "AS",
+            "A"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 4
+        },
+        {
+          "levels": [
+            "B",
+            "C"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 59,
+          "months": 1,
+          "days": 15,
+          "completed_months": true,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "B",
+            "C"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 119,
+          "months": 2,
+          "completed_months": true,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "B",
+            "C"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "D",
+            "E"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 59,
+          "months": 1,
+          "completed_months": true,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "D",
+            "E"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 119,
+          "months": 1,
+          "days": 15,
+          "completed_months": true,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "D",
+            "E"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "categories": [
+            "impiegato"
+          ]
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "tfr_base": false,
+      "apprentice_end_days": 15,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "laterizi-industria-f021-ccnl-testo",
+            "title": "Contratto Collettivo Nazionale di lavoro 12 febbraio 2020 per i dipendenti delle Aziende produttrici di Laterizi e Manufatti Cementizi",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+            "published_on": "2020-02-12",
+            "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+          },
+          "page": "16-17, 25, 64-65, 76, 81-82",
+          "section": "Art. 83 (operai) e art. 96 (impiegati) - Preavviso di licenziamento e di dimissioni",
+          "quote": "Il preavviso [...] può avere inizio in qualunque giorno e deve essere della seguente durata: 6 giornate lavorative in caso di anzianità presso l’azienda fino a 5 anni; 8 giornate lavorative in caso di anzianità oltre i 5 e fino a 10 anni; 10 giornate lavorative in caso di anzianità oltre 10 anni. [...] per i lavoratori che, avendo superato il periodo di prova, non hanno raggiunto i 5 anni di servizio [...] che hanno raggiunto i 5 anni di servizio e non i 10"
+        },
+        "transformation": "Operai (art. 83, p. 76) 6, 8, 10 working days from any day, up to 5 years, over 5 and up to 10, over 10. The renewal of 31 May 2022 (p. 11, page image) prints the article again with 'In caso di dimissioni i periodi di cui sopra sono ridotti della metà' struck out: a resignation owes the same days. Impiegati (art. 96, pp. 81-82), either party, from the next 1st or 16th: A and AS 2, 3, 4 months, B1 and C1 1 1/2, 2, 2 1/2, D1 and E1 1, 1 1/2, 2, changing on the day the service reaches 5 and 10 years ('hanno raggiunto': 59 and 119 completed months). Art. 6 (p. 16): AS, A and the first declaratorie of B, C, D, E are impiegati; the second ones, CS and F are operai; the quadri follow the impiegati con funzioni direttive (art. 7, p. 17), AS. Art. 9 (p. 25): 15 days at the end of an apprenticeship. Art. 54 (p. 65) lists the TFR base 'esclusivamente' and not the indemnity: tfr_base false.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-22T20:48:58Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T20:48:58Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-22-ai-laterizi-notice"
         }
       }
     }

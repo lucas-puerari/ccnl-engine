@@ -198,6 +198,14 @@ def normalised_fields(profile: EmployerProfile) -> dict[str, object]:
         maximum=12,
         optional=True,
     )
+    require_decimal(
+        profile.seasonal_rate,
+        "EmployerProfile.seasonal_rate",
+        feature=_FEATURE,
+        minimum=Decimal(0),
+        maximum=Decimal(1),
+        optional=True,
+    )
     require_str(
         profile.subsector,
         "EmployerProfile.subsector",

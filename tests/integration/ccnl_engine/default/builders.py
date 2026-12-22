@@ -21,6 +21,7 @@ from ccnl_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
+    Headcount,
     PayrollEngine,
     PayrollRun,
     PeriodInput,
@@ -514,6 +515,34 @@ def _turismo_young(birth: date | None) -> PeriodInput:
     return replace(request, employment=employment)
 
 
+def _seasonal_hotel(rate: Decimal | None) -> PeriodInput:
+    """Return June 2026 of a Turismo level 4 hired for the season.
+
+    Args:
+        rate: Seasonal share of the territorial agreement, ``None`` when not
+            stated.
+
+    Returns:
+        The input.
+    """
+    hired = date(2026, 6, 1)
+    employment = Employment(
+        ccnl_id="turismo-federalberghi",
+        level_code="4",
+        contract_type=FixedTerm(renewals=0, naspi_exclusion=NaspiExclusion.SEASONAL),
+        employment_period=EmploymentPeriod(hired),
+        seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+        pension_fund=NoPensionFund(),
+        tfr_treasury_fund=False,
+    )
+    employer = EmployerProfile(
+        headcount=Headcount(20),
+        options={"seasonal_business": "seasonal"},
+        seasonal_rate=rate,
+    )
+    return replace(regular_run(6, employment=employment), employer=employer)
+
+
 def _pharmacist(career: int | None) -> PeriodInput:
     """Return a Farmacie Q3 run whose ISQ follows the career in Area Q.
 
@@ -685,6 +714,11 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
             _night_shift(EMPLOYER),
             _night_shift(replace(EMPLOYER, activity=None)),
             "activity",
+        ),
+    ),
+    "EmployerProfile.seasonal_rate": (
+        DefaultCase(
+            _seasonal_hotel(Decimal("0.08")), _seasonal_hotel(None), "seasonal_rate"
         ),
     ),
     "Employment.category": (_employment_pair(CONCIA_D2, _UNCATEGORISED, "category"),),

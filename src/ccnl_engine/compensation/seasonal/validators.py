@@ -30,8 +30,8 @@ def _left_out(ctx: RunContext) -> list[str]:
     """Return what the default takes from the worker of the run.
 
     Returns:
-        The supplement the CCNL pays in the employer's sub-sector and the
-        ratei of the extended term, those that apply.
+        The supplement the CCNL pays by the engagement in the employer's
+        sub-sector and the ratei of the extended term, those that apply.
     """
     request, ccnl = ctx.request, ctx.contract.ccnl
     supplement = ccnl.parameters.seasonal_supplement
@@ -40,6 +40,7 @@ def _left_out(ctx: RunContext) -> list[str]:
     left = []
     if (
         supplement is not None
+        and supplement.bands
         and request.employer.subsector not in supplement.excluded_subsectors
     ):
         left.append("the supplement of the seasonal pay")
