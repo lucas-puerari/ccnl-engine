@@ -22,6 +22,7 @@ from ccnl_engine.agreement.facade import TaxSector
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.fund.models import EmployerFund
 from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.pension_fund.enrolment.fee.rules import NO_FEE, EnrolmentFeeDue
 from ccnl_engine.pension_fund.enrolment.rules import (
     check_category,
     checked_minimum,
@@ -84,6 +85,8 @@ class PensionFundTerms:
         paid_share: Share of the pay of its month the run pays, which a fund
             due on the pay of the month (``paid_month_only``) applies to
             ``conventional_base`` and ``enrolled_monthly``; one otherwise.
+        fee: The enrolment fee the run charges, or whether it may fall in
+            the run with the day of joining unknown.
     """
 
     fund: EmployerFund
@@ -104,6 +107,7 @@ class PensionFundTerms:
     fixed_level_base: Decimal = _ZERO
     extra_deduction: Decimal | None = None
     paid_share: Decimal = Decimal(1)
+    fee: EnrolmentFeeDue = NO_FEE
 
 
 @dataclass(frozen=True)
@@ -213,6 +217,7 @@ def contribute(
     deducted_ytd: Decimal,
     contractual: Decimal = _ZERO,
     employee_base: Decimal | None = None,
+    employee_fixed: Decimal = _ZERO,
 ) -> PensionContribution:
     """Return the contributions of a run on the base ``base`` of the fund.
 
@@ -223,15 +228,15 @@ def contribute(
         contractual: Contractual contribution of the CCNL, added to the
             employer part.
         employee_base: Base of the employee rate when it is not ``base``.
+        employee_fixed: Fixed worker amount added to the employee part.
 
     Returns:
         Employer, employee and solidarity contributions and the part
         deducted within the cap left.
     """
     employer = money(base * terms.employer_rate) + contractual
-    employee = money(
-        (base if employee_base is None else employee_base) * terms.employee_rate
-    )
+    employee_base = base if employee_base is None else employee_base
+    employee = money(employee_base * terms.employee_rate) + employee_fixed
     return _contribution(
         terms, terms.rules, base, (employer, employee, contractual), deducted_ytd
     )

@@ -79,6 +79,14 @@ class PensionFundEnrolment:
             service (lett. A) bis c. 6): the increments matured by then stay
             in the pay, frozen, and only the later ones are converted;
             ``None`` for a new hire who opted at the hire (c. 1).
+        enrolled_on: Day the worker joined the fund, explicitly or tacitly,
+            read only by a fund with an ``enrolment_fee``: the fee falls in
+            the regular run of that month (Fon.Te.: "al momento
+            dell'iscrizione [...] nella prima distinta di contribuzione
+            utile"), and a day before the hiring states a member who joined
+            with an earlier employer, who owes none.  ``None`` when not
+            stated: the run of the month of hiring, when a new hire may join,
+            has a ``missing_fact`` blocker.
 
     Raises:
         InvalidInputError: When a field is not of its type, ``fund_code``
@@ -96,6 +104,7 @@ class PensionFundEnrolment:
     seniority_to_fund: bool = False
     seniority_converted_on: date | None = None
     extra_deduction: Decimal | None = None
+    enrolled_on: date | None = None
 
     @property
     def tfr_only(self) -> bool:
@@ -155,6 +164,10 @@ class PensionFundEnrolment:
             if not self.seniority_to_fund:
                 msg = f"{owner}.seniority_converted_on needs seniority_to_fund"
                 raise InvalidInputError(msg, feature=PENSION_FEATURE)
+        if self.enrolled_on is not None:
+            require_date(
+                self.enrolled_on, f"{owner}.enrolled_on", feature=PENSION_FEATURE
+            )
         require_decimal(
             self.conventional_base,
             f"{owner}.conventional_base",
