@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
 from ccnl_engine.event.standard.handlers import _standard_event_gross
+from ccnl_engine.working_time.hourly.components import premium_divisor
 from ccnl_engine.working_time.hourly.policies import BASE_PATH
 
 #: Reason of the decision of an overtime hourly rate derived from the CCNL.
@@ -17,6 +18,7 @@ if TYPE_CHECKING:
     from decimal import Decimal
 
     from ccnl_engine.event.facade import OvertimeEvent
+    from ccnl_engine.working_time.hourly.base import HourlyBase
     from ccnl_engine.working_time.hourly.policies import HourlyTerms
     from ccnl_engine.working_time.overtime.policies import OvertimeRate
 
@@ -27,7 +29,8 @@ def _restated(multiplier: Decimal, day: date, hourly: HourlyTerms) -> Decimal:
     Commercio art. 149 pays the hour at the retribuzione di fatto (the
     individual elements included) and the maggiorazione on the normale
     retribuzione (without them): ``hours x rate x restated`` is the hour
-    plus the maggiorazione on its own base.
+    plus the maggiorazione on its own base.  Unionchimica art. 17 divides
+    the pay of the quadri by 165 for the maggiorazione, 175 for the hour.
 
     Returns:
         ``1 + (multiplier - 1) x normale / fatto``, unrounded.
@@ -36,6 +39,18 @@ def _restated(multiplier: Decimal, day: date, hourly: HourlyTerms) -> Decimal:
     hour = hourly.base(day, field, "overtime", overtime=True)
     normale = hourly.base(day, field, "overtime", supplement=True)
     return 1 + (multiplier - 1) * normale.rate / hour.rate
+
+
+def _premium_apart(base: HourlyBase, day: date, hourly: HourlyTerms) -> bool:
+    """Return whether the maggiorazione is measured on another rate than the hour.
+
+    Returns:
+        ``True`` with a divisor of the maggiorazioni for the level, or with
+        individual elements the CCNL counts in the hour only.
+    """
+    if premium_divisor(hourly.level, day) is not None:
+        return True
+    return base.individual == "included" and hourly.hour_only
 
 
 def hourly_paid(
@@ -74,10 +89,9 @@ def hourly_paid(
             inputs["multiplier_on_hour"] = restated
             inputs["premium_monthly_base"] = premium.monthly
         elif (
-            base.individual == "included"
-            and hourly.hour_only
-            and multiplier
+            multiplier
             and not (band is not None and band.premium_on_actual_pay)
+            and _premium_apart(base, event.event_date, hourly)
         ):
             restated = _restated(multiplier, event.event_date, hourly)
             paid = replace(paid, multiplier=restated)

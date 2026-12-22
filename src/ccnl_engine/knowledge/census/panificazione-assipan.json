@@ -178,9 +178,14 @@
       "discriminant": "industrial_production_prize",
       "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#levels[*].fixed_allowances",
       "calculation": "fixed_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for fixed_allowance_industrial_production_prize using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#levels[*].fixed_allowances; check the rate against Art. 50 bis tabella premio."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_assipan_production_premium_text.py::test_the_premium_of_every_level[first-day]",
+        "tests/knowledge/ccnl_engine/compensation/test_assipan_production_premium_text.py::test_the_premium_of_every_level[last-of-the-old-gap]",
+        "tests/knowledge/ccnl_engine/compensation/test_assipan_production_premium_text.py::test_the_premium_of_every_level[february-2024]",
+        "tests/knowledge/ccnl_engine/compensation/test_assipan_production_premium_text.py::test_the_premium_of_every_level[2027]"
+      ],
+      "remediation": "Recheck the table of art. 50 bis at the next renewal."
     },
     {
       "id": "flexibility_industrial_weekday",
@@ -784,11 +789,14 @@
         "section": "Art. 54"
       },
       "discriminant": "impiegati_levels_iii_to_vi",
-      "rule": "No executable CCNL-specific bundle value or engine path for Art. 54",
+      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.notice.bands[0]",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for termination_notice_impiegati_levels_iii_to_vi using Art. 54 (PDF p. 66). Existing level-restricted bands exclude these impiegati: correct category/level eligibility and test it."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_assipan_notice_category_text.py::test_the_notice_goes_by_category_at_every_level[impiegati]",
+        "tests/knowledge/ccnl_engine/termination/test_assipan_notice_category_text.py::test_the_indemnity_of_a_level_iv_worker[impiegato]"
+      ],
+      "remediation": "Recheck art. 54 at the next renewal."
     },
     {
       "id": "termination_notice_operai",

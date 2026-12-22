@@ -12,6 +12,7 @@ import pytest
 from ccnl_engine.agreement.cohort.rules import cohort_issue, cohort_of, with_cohorts
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.decision.models import CalculationStatus
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.run.types import PeriodId
 from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
@@ -42,6 +43,7 @@ def _request(
     *,
     seniority: SeniorityFact | None = None,
     roles: frozenset[str] | None = frozenset(),
+    category: WorkerCategory | None = None,
 ) -> PeriodCalculationRequest:
     return cast(
         "PeriodCalculationRequest",
@@ -52,6 +54,7 @@ def _request(
             work_province=province,
             level_code=level_code,
             roles=roles,
+            category=category,
         ),
     )
 
@@ -267,3 +270,69 @@ def test_a_cohort_without_sickness_rules_keeps_the_ccnl_ones() -> None:
     assert work.sickness_rules == _SICKNESS
     assert work.leave_rules.default_annual_days == Decimal(30)
     assert ccnl.parameters.seniority_increments == _CCNL.parameters.seniority_increments
+
+
+@pytest.mark.parametrize(
+    ("update", "raised"),
+    [
+        ({"sickness_rules": None, "seniority_increments": None}, False),
+        ({"sickness_rules": None}, True),
+        ({"seniority_increments": None}, True),
+    ],
+    ids=["ferie-only", "with-increments", "with-sickness"],
+)
+@pytest.mark.parametrize("without", ["ferie_accrual", "leave_rules"])
+def test_a_cohort_of_ferie_no_ccnl_accrues_asks_for_nothing(
+    update: dict[str, object], raised: bool, without: str
+) -> None:
+    """No accrual of ferie: only the other rules of a cohort need the hire date."""
+    assert _WORK is not None
+    assert _LEAVE is not None
+    leave = (
+        _LEAVE.model_copy(update={"ferie_accrual": None})
+        if without == "ferie_accrual"
+        else None
+    )
+    cohorts = (_BETTING.model_copy(update=update),)
+    work = _WORK.model_copy(update={"leave_rules": leave, "hire_cohorts": cohorts})
+    ccnl = _CCNL.model_copy(update={"work_rules": work})
+
+    issue = cohort_issue(_ctx(ccnl, _request(None, "agenzie_scommesse")))
+
+    assert (issue is not None) is raised
+
+
+def test_a_cohort_of_ferie_the_ccnl_accrues_asks_for_the_hire_date() -> None:
+    """The days accrue by the month: the unstated hire date is reported."""
+    ferie = _BETTING.model_copy(
+        update={"sickness_rules": None, "seniority_increments": None}
+    )
+    context = _ctx(_with_cohorts(_CCNL, ferie), _request(None, "agenzie_scommesse"))
+
+    issue = cohort_issue(context)
+
+    assert issue is not None
+    assert issue.fact == "seniority"
+
+
+@pytest.mark.parametrize(
+    ("level", "category", "held"),
+    [
+        ("5", WorkerCategory.QUADRO, True),
+        ("5", WorkerCategory.OPERAIO, False),
+        ("5", None, False),
+        ("none", None, False),
+    ],
+)
+def test_a_cohort_of_categories(
+    level: str, category: WorkerCategory | None, held: bool
+) -> None:
+    """The stated category, else the one of the level; unknown is outside."""
+    cohort = _BETTING.model_copy(
+        update={"subsectors": (), "categories": (WorkerCategory.QUADRO,)}
+    )
+    request = _request(date(1999, 1, 1), level_code=level, category=category)
+
+    got = cohort_of(_with_cohorts(_CCNL, cohort), request)
+
+    assert (got is not None) is held

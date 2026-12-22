@@ -117,6 +117,7 @@ def overtime_terms(band: OvertimeBand) -> Hashable:
         frozenset(band.required_context_kinds),
         band.role,
         band.shift_workers,
+        band.after_night_shift,
         band.occasional,
     )
 
