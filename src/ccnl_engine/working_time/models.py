@@ -164,14 +164,13 @@ class TimeSupplements(BaseModel):
     not value the deferred base hours or track a rest balance. Its provenance
     identifies the bank clause, apart from the band; a share of 0 pays nothing
     (Turismo art. 114 bis c. 5).  With ``overtime_bank_fixed_term_only``
-    only a fixed-term worker banks; with ``rest_extension_26ths`` a fixed
-    term extended past its term by the rest counts ratei and ferie in 26ths
-    (Pubblici esercizi art. 127 c. 3); with ``rest_extension_ratei_only``
-    the extension counts for those ratei alone, not the permits nor the TFR.
+    only a fixed-term worker banks, with ``overtime_bank_seasonal_only`` only
+    a seasonal worker of a seasonal business, whose term extended by the rest
+    counts ratei and ferie in 26ths (``rest_extension_26ths``, FIPE art. 127);
+    ``rest_extension_ratei_only``: for those ratei alone.
     ``overtime_bands`` lists the :class:`OvertimeBand` entries, which all
-    accumulate; ``long_week_overtime_bands`` replace those sharing a kind
-    and a category for a worker of a week with a ``pay_share`` (Laterizi
-    art. 68: 27% from the 51st to the 60th hour, 30% beyond);
+    accumulate; ``long_week_overtime_bands`` replace those sharing a kind and
+    category for a week with a ``pay_share`` (Laterizi art. 68: 27%, 30%);
     ``supplement_bands`` are those of ordinary night, holiday, shift work.
     ``overtime_exempt_quota`` is the extra premium of the overtime past the
     yearly 'quote esenti' (:class:`OvertimeExemptQuota`);
@@ -200,6 +199,7 @@ class TimeSupplements(BaseModel):
     )
     overtime_bank_provenance: RuleProvenance | None = None
     overtime_bank_fixed_term_only: bool = False
+    overtime_bank_seasonal_only: bool = False
     rest_extension_26ths: RuleProvenance | None = None
     rest_extension_ratei_only: RuleProvenance | None = None
     supplement_bands: tuple[SupplementBand, ...] = Field(default=())

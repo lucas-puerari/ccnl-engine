@@ -15,38 +15,46 @@ overtime hours on 10 July:
 - rested (``OvertimeEvent.banked``): the month pays nothing for them, EUR 0;
 - the worker who opted out is paid by art. 126 (p. 99: "maggiorata del 30
   per cento se diurno") on the hour of 1/172 (p. 116: "172 per il personale
-  con orario normale di quaranta ore settimanali"): 1,692.69 / 172 x 1.30
-  x 10 = 127.937, EUR 127.94;
-- a worker not on a fixed term has no rest of art. 127: banked hours are
-  refused.
+  con orario normale di quaranta ore settimanali"): 1,828.11 / 172 x 1.30
+  x 10 = 138.171, EUR 138.17;
+- the heading of art. 127 is "Riposi compensativi lavoratori stagionali in
+  aziende di stagione": banked hours are refused for a permanent worker, for
+  a fixed term not seasonal (art. 89 c. 2, the activities of DPR 1525/1963)
+  and in a business not seasonal (art. 89 c. 1, "uno o più periodi di
+  chiusura al pubblico"); an ordinary business pays art. 126 without the
+  supplement below: 1,692.69 / 172 x 1.30 x 10 = 127.937, EUR 127.94.
+
+The pay of the seasonal worker has the supplement of art. 95 c. 1 (p. 87: "8
+per cento per ingaggio oltre i due mesi"): 1,692.69 x 8% = 135.42, in all
+1,828.11.
 
 Three days of rest move the last day from 30 September to Saturday 3 October.
 "(3) Conseguentemente il calcolo dei soli ratei di ferie e tredicesima e
-quattordicesima mensilità terrà conto dell'intera diversa durata del rapporto
-e la eventuale frazione di mese darà luogo alla liquidazione di tanti
+quattordicesima mensilità terrà conto dell'intera diversa durata del rapporto e
+la eventuale frazione di mese darà luogo alla liquidazione di tanti
 ventiseiesimi di un dodicesimo delle gratifiche e delle ferie suddette per
 quante sono le giornate risultanti": the October run pays 1,692.69 x 3 / 26 =
-195.310, EUR 195.31, the 13th on June-September and 3/26 of October,
-1,692.69 x (4 + 3/26) / 12 = 580.506, EUR 580.51, the 14th (from July)
-1,692.69 x (3 + 3/26) / 12 = 439.449, EUR 439.45, and the ferie of 3/26 of a
-twelfth, 1,692.69 x 3 / 26 / 12 = 16.276, EUR 16.28.  Without the clause
-FIPE cumulates the fractions of a month (arts. 135 c. 9, 183-184): 3 days
-alone accrue nothing, the 13th would be 1,692.69 x 4 / 12 = 564.23.  "(4) E'
-comunque escluso da tale criterio di computo il trattamento di fine rapporto":
-read for the worker, the TFR keeps its own rule and accrues on the pay of the
-extension: (195.31 + 580.51 + 439.45 + 16.28) / 13.5 = 1,231.55 / 13.5 =
-91.226, EUR 91.23.
+195.310, EUR 195.31, and 135.42 x 3 / 26 = 15.625, EUR 15.63, the 13th on
+June-September and 3/26 of October, 1,828.11 x (4 + 3/26) / 12 = 626.948, EUR
+626.95, the 14th (from July) 1,828.11 x (3 + 3/26) / 12 = 474.605, EUR 474.61,
+and the ferie of 3/26 of a twelfth, 1,828.11 x 3 / 26 / 12 = 17.578, EUR 17.58.
+Without the clause FIPE cumulates the fractions of a month (arts. 135 c. 9,
+183-184): 3 days alone accrue nothing, the 13th would be 1,828.11 x 4 / 12 =
+609.37. "(4) E' comunque escluso da tale criterio di computo il trattamento di
+fine rapporto": read for the worker, the TFR keeps its own rule and accrues on
+the pay of the extension: (210.94 + 626.95 + 474.61 + 17.58) / 13.5 = 1,330.08
+/ 13.5 = 98.524, EUR 98.52.
 
 Read for the worker, the clause never pays less than the cumulated count the
-CCNL sets for the other workers: each item takes the higher of the two.  A
-worker hired on Monday 15 June has 16 days in June (14 working days, Monday
-to Saturday) and 3 in October: for the 13th the 26ths give (14 + 3) / 26 =
-0.654 of a rateo, the cumulated days 16 + 3 = 19 one rateo (art. 183 c. 2:
-"per la eventuale frazione residua pari o superiore a quindici giorni"), so
-1,692.69 x (3 + 1) / 12 = 564.23, not 1,692.69 x (3 + 17/26) / 12 =
-515.40.  The 14th (from July) has only the 3 October days: 3/26 against
-nothing, 439.45.  The ferie of October take the 3/26, 16.28.  The TFR base is
-195.31 + 564.23 + 439.45 + 16.28 = 1,215.27, / 13.5 = 90.020, EUR 90.02.
+CCNL sets for the other workers: each item takes the higher of the two. A
+worker hired on Monday 15 June has 16 days in June (14 working days, Monday to
+Saturday) and 3 in October: for the 13th the 26ths give (14 + 3) / 26 = 0.654
+of a rateo, the cumulated days 16 + 3 = 19 one rateo (art. 183 c. 2: "per la
+eventuale frazione residua pari o superiore a quindici giorni"), so 1,828.11 x
+(3 + 1) / 12 = 609.37, not 1,828.11 x (3 + 17/26) / 12 = 556.64. The 14th (from
+July) has only the 3 October days: 3/26 against nothing, 474.61. The ferie of
+October take the 3/26, 17.58. The TFR base is 210.94 + 609.37 + 474.61 + 17.58
+= 1,312.50, / 13.5 = 97.222, EUR 97.22.
 """
 
 from __future__ import annotations
@@ -105,13 +113,21 @@ def _employment(
     )
 
 
-def _overtime_pay(contract: FixedTerm | Permanent, *, banked: bool) -> Decimal:
+def _employer(business: str) -> EmployerProfile:
+    return EmployerProfile(
+        headcount=Headcount(20), options={"seasonal_business": business}
+    )
+
+
+def _overtime_pay(
+    contract: FixedTerm | Permanent, *, banked: bool, business: str = "seasonal"
+) -> Decimal:
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 7),
             payment_date=date(2026, 7, 27),
             employment=_employment(contract, EmploymentPeriod(_HIRED)),
-            employer=EmployerProfile(headcount=Headcount(20)),
+            employer=_employer(business),
             facts=PeriodFacts(
                 events=(OvertimeEvent(date(2026, 7, 10), Decimal(10), banked=banked),)
             ),
@@ -123,7 +139,9 @@ def _overtime_pay(contract: FixedTerm | Permanent, *, banked: bool) -> Decimal:
     )
 
 
-def _october(term: date, hired: date = _HIRED) -> PeriodResult:
+def _october(
+    term: date, hired: date = _HIRED, business: str = "seasonal"
+) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 10),
@@ -134,7 +152,7 @@ def _october(term: date, hired: date = _HIRED) -> PeriodResult:
                     hired, date(2026, 10, 3), TerminationCause.MUTUAL_AGREEMENT
                 ),
             ),
-            employer=EmployerProfile(headcount=Headcount(20)),
+            employer=_employer(business),
             facts=PeriodFacts(),
         )
     )
@@ -147,7 +165,7 @@ def _paid(result: PeriodResult, kind: str) -> list[Decimal]:
 @pytest.mark.census("pubblici-esercizi-fipe-angem")
 @pytest.mark.parametrize(
     ("banked", "expected"),
-    [(True, "0"), (False, "127.94")],
+    [(True, "0"), (False, "138.17")],
     ids=["rested", "opted-out"],
 )
 def test_the_rested_overtime_of_a_seasonal_worker_is_not_paid(
@@ -166,20 +184,60 @@ def test_a_permanent_worker_has_no_seasonal_rest() -> None:
 
 
 @pytest.mark.census("pubblici-esercizi-fipe-angem")
+@pytest.mark.parametrize(
+    ("exclusion", "business"),
+    [
+        (NaspiExclusion.SEASONAL, "ordinary"),
+        (NaspiExclusion.REPLACEMENT, "seasonal"),
+        (None, "seasonal"),
+    ],
+    ids=["ordinary-business", "replacement", "reason-not-stated"],
+)
+def test_the_rest_is_for_a_seasonal_worker_of_a_seasonal_business(
+    exclusion: NaspiExclusion | None, business: str
+) -> None:
+    """Art. 127, heading: "lavoratori stagionali in aziende di stagione"."""
+    contract = FixedTerm(
+        renewals=0, naspi_exclusion=exclusion, term_ends_on=date(2026, 9, 30)
+    )
+    with pytest.raises(MissingRuleError, match="bank rule"):
+        _overtime_pay(contract, banked=True, business=business)
+
+
+@pytest.mark.census("pubblici-esercizi-fipe-angem")
+def test_the_overtime_in_an_ordinary_business_is_paid() -> None:
+    """Art. 126: 1,692.69 / 172 x 1.30 x 10 = 127.94, no supplement of art. 95."""
+    contract = _seasonal(date(2026, 9, 30))
+    paid = _overtime_pay(contract, banked=False, business="ordinary")
+    assert paid == Decimal("127.94")
+
+
+@pytest.mark.census("pubblici-esercizi-fipe-angem")
+def test_a_late_end_in_an_ordinary_business_cumulates_the_fractions() -> None:
+    """Arts. 183-184: 1,692.69 x 4 / 12 and x 3 / 12, the 3 days alone nothing."""
+    result = _october(date(2026, 9, 30), business="ordinary")
+
+    assert _paid(result, "extra_month_earning") == [
+        Decimal("564.23"),
+        Decimal("423.17"),
+    ]
+
+
+@pytest.mark.census("pubblici-esercizi-fipe-angem")
 def test_the_rest_extends_the_contract_and_its_ratei_by_26ths() -> None:
     """Art. 127 c. 3: the days of rest past the term accrue in 26ths."""
     result = _october(date(2026, 9, 30))
 
     assert _paid(result, "base_salary_earning") == [Decimal("195.31")]
     assert _paid(result, "extra_month_earning") == [
-        Decimal("580.51"),
-        Decimal("439.45"),
+        Decimal("626.95"),
+        Decimal("474.61"),
     ]
-    assert Decimal("16.28") in _paid(result, "leave_settlement_item")
+    assert Decimal("17.58") in _paid(result, "leave_settlement_item")
     (tfr,) = (d for d in result.decisions if d.reason_code == "accrued")
     assert (tfr.inputs["base"], tfr.inputs["quota"]) == (
-        Decimal("1231.55"),
-        Decimal("91.23"),
+        Decimal("1330.08"),
+        Decimal("98.52"),
     )
 
 
@@ -189,8 +247,8 @@ def test_a_contract_ended_at_its_term_cumulates_the_fractions() -> None:
     result = _october(date(2026, 10, 3))
 
     assert _paid(result, "extra_month_earning") == [
-        Decimal("564.23"),
-        Decimal("423.17"),
+        Decimal("609.37"),
+        Decimal("457.03"),
     ]
 
 
@@ -200,12 +258,12 @@ def test_the_extension_never_pays_less_than_the_cumulated_days() -> None:
     result = _october(date(2026, 9, 30), hired=date(2026, 6, 15))
 
     assert _paid(result, "extra_month_earning") == [
-        Decimal("564.23"),
-        Decimal("439.45"),
+        Decimal("609.37"),
+        Decimal("474.61"),
     ]
-    assert Decimal("16.28") in _paid(result, "leave_settlement_item")
+    assert Decimal("17.58") in _paid(result, "leave_settlement_item")
     (tfr,) = (d for d in result.decisions if d.reason_code == "accrued")
     assert (tfr.inputs["base"], tfr.inputs["quota"]) == (
-        Decimal("1215.27"),
-        Decimal("90.02"),
+        Decimal("1312.50"),
+        Decimal("97.22"),
     )

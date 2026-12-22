@@ -112,7 +112,10 @@ def _overtime(
             msg,
             as_of=event.event_date,
             feature="overtime",
-            remediation="Use an agreement with a verified overtime bank rule.",
+            remediation=(
+                "Use an agreement with a verified overtime bank rule and state "
+                "the contract and employer facts it asks."
+            ),
         )
     paid, decisions = hourly_paid(event, rate, hourly)
     if event.banked:
