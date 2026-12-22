@@ -56,7 +56,7 @@ def test_tabacco_impiegati_and_quadri_take_the_twelve_months() -> None:
         ] == [
             (0, 120, 365),
             (60, 150, 365),
-            (121, 180, 365),
+            (120, 180, 365),
         ]
         assert [b.step_rate(2 * b.full_pay_days) for b in cumulation.bands] == [
             Decimal("0.5")

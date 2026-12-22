@@ -46,6 +46,9 @@ class FlexibilityPermits(BaseModel):
             earns the permit of its band.
         bands: Bands by hours worked, in ascending order; a week over the
             last band earns nothing (beyond the regime).
+        by_programme: Whether the band is the one of the programme agreed
+            for the year (Commercio FIMAA protocol art. 5: point 1 up to 44
+            hours, point 2 up to 48) and not of the hours of the week.
         payout_months_after: Months after the last month of the programme
             year whose pay settles the hours not taken.
         premium_band: Code of the overtime band whose premium the hours
@@ -57,6 +60,7 @@ class FlexibilityPermits(BaseModel):
 
     normal_weekly_hours: Decimal = Field(gt=0)
     bands: tuple[FlexibilityBand, ...] = Field(min_length=1)
+    by_programme: bool = False
     payout_months_after: int = Field(ge=0, le=12)
     premium_band: str
     provenance: RuleProvenance
@@ -69,14 +73,35 @@ class FlexibilityPermits(BaseModel):
             raise ValueError(msg)
         return self
 
-    def hours_for(self, worked: Decimal) -> Decimal:
+    def hours_for(self, worked: Decimal, programme: Decimal | None = None) -> Decimal:
         """Return the permit hours a week of ``worked`` hours earns.
 
+        Args:
+            worked: Hours worked in the week.
+            programme: Weekly limit of the programme, for a CCNL that sets
+                the permit ``by_programme``; ``None`` when not stated.
+
         Returns:
-            The minutes of the first band reaching ``worked``, in hours; 0
-            up to the normal hours and beyond the last band.
+            The minutes of the band of ``programme``, or of the first band
+            reaching ``worked`` without one, in hours; 0 up to the normal
+            hours and beyond the last band.
         """
         if worked <= self.normal_weekly_hours:
             return _ZERO
-        band = next((b for b in self.bands if worked <= b.up_to_hours), None)
+        reached = worked if programme is None else programme
+        band = next((b for b in self.bands if reached <= b.up_to_hours), None)
         return _ZERO if band is None else band.minutes / _MINUTES
+
+    def needs_programme(self, worked: Decimal) -> bool:
+        """Return whether the programme changes what the week earns.
+
+        Returns:
+            ``True`` for a CCNL that sets the permit ``by_programme`` and a
+            week over the normal hours that a lower band than the last
+            reaches: a programme of a higher limit would earn more.
+        """
+        return (
+            self.by_programme
+            and len(self.bands) > 1
+            and self.normal_weekly_hours < worked <= self.bands[-2].up_to_hours
+        )

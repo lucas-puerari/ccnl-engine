@@ -1241,11 +1241,13 @@
         "section": "Art. 7"
       },
       "discriminant": "sabato_oltre_2_50",
-      "rule": "ccnl/metalmeccanica-cooperative:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.time_supplements.overtime_bands[OT_SABATO_OLTRE_2_ORE]",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Bundle value/rule exists, but no collected test proves this exact CCNL and clause with all quoted values and boundaries; collect a clause-specific scenario (and complete missing conditions if needed)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_daily_overtime_tiers_text.py::test_the_hours_of_a_day_take_their_tier[metalmeccanica-cooperative-saturday]"
+      ],
+      "remediation": "Recheck art. 7 at the next renewal. The extension for repair and maintenance needs (30%) is stated by the caller as a multiplier: the run gives a notice."
     },
     {
       "id": "overtime_siderurgia_extra_turno",
@@ -1286,11 +1288,13 @@
         "section": "Art. 7"
       },
       "discriminant": "successive_30",
-      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.time_supplements.overtime_bands[OT_DIURNO_EXTRA]",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The band OT_DIURNO_EXTRA (30% past the first 2 hours of the day, art. 7 p. 100) is in the bundle, but the engine does not split an event's hours at a daily threshold: three hours on a day are paid at 25% with the issue overtime_tier_not_applied. Remediation: the daily split of the overtime hours (engine gap shared by the 11 bundles with hour_threshold_per_day), then a 3-hour test (12.5617 x (2 x 1.25 + 1.30) = 47.73)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_daily_overtime_tiers_text.py::test_the_hours_of_a_day_take_their_tier[metalmeccanica-cooperative-weekday]"
+      ],
+      "remediation": "Recheck art. 7 at the next renewal."
     },
     {
       "id": "paid_break_turnisti_30",

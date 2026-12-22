@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-05-28 |
-| **Last review** | 2026-12-16 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -69,6 +69,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Arts. 48-49 (PDF p. 146) and the note of the panificazione table of art. 29 (PDF p. 119), read from the OCR of the pages of the cited file. | corrected | Sourced: 14 monthly pays.<br>Applied: the cumulation of the panificazione premiums marked *, each further one up to 55 points. |
 | 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | Six panificazione transformations called the cumulation of the premiums marked * unmodelled (limitation bakery_premium_cumulation, removed on 2026-11-16); they now name the combined bands that apply it. |
 | 2026-12-16 | claude-opus-5-5 (ai) | Art. 58 of the signed CCNL of 18 March 2026: notice of quadri, impiegati, intermedi and operai. | corrected | The notice was not modelled.<br>The coefficient 1.2 of a five-day week divides the days: the text keeps the hours fixed ('fermi restando i valori orari'), so 6 days of 40 hours are 5 days of 8 hours; the research report multiplied them. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Art. 36, points 1) and 2): text of 2020-2024 (PDF pp. 111-112) and page images 126-128 of the text of 2024-2028: the seniority of the 365 days. | corrected | Corrected: 'fino a 5 anni compiuti' and 'oltre 5 anni': 61 to 60 months. The provenance already named 60; the band said 61.<br>The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N. |
 
 ## Salary table
 

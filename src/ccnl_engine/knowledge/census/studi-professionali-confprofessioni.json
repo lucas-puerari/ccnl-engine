@@ -1616,11 +1616,13 @@
         "section": "Articolo 18"
       },
       "discriminant": "fonte",
-      "rule": "ccnl/studi-professionali-confprofessioni:supplementary_pension",
-      "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement FON.TE. employer 1.55% and employee minimum 0.55% of TFR base with eligibility and TFR allocation."
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#parameters.employer_funds",
+      "calculation": "pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_fonte_enrolment_fees_text.py::test_studi_art_18"
+      ],
+      "remediation": "Recheck art. 18 at the next renewal: 1.55% and at least 0.55% of the TFR base, apprentices included; the enrolment and the TFR share are the caller's PensionFundEnrolment. The enrolment fee, 11.88 EUR of the employer and 3.62 of the worker (Fon.Te. instructions of 28 November 2025, p. 11), falls in the month of PensionFundEnrolment.enrolled_on."
     },
     {
       "id": "termination_notice_dismissal_and_resignation",

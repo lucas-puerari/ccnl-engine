@@ -565,6 +565,54 @@
           },
           "transformation": "Employer 2% (2.2% for a young member) and worker minimum 1.2% of the minimi contrattuali, the base salary of the level, which in the bundle is the consolidated minimum with contingenza and EDR; a worker rate above 1.2% on the TFR base. The 40% TFR quota of a worker employed before 28.04.1993 is not modelled (PensionFundEnrolment.tfr_to_fund is all or nothing).",
           "note": "Art. 15 is not amended by the ipotesi of 22 November 2025 (sha256 37152685..., which changes art. 17 Welfare only). The Cometa nota informativa in force from 31/07/2026 (https://www.cometafondo.it/parte-i-scheda-iii-i-destinatari-e-i-contributi) gives the same rates and the bases: Lavoratori occupati dopo il 28.04.1993 100% 1,2% 2%; (1) Il contributo a carico datore di lavoro è calcolato percentualmente sul valore dei minimi contrattuali del livello di inquadramento del lavoratore aderente. [...] per i lavoratori di nuova adesione dopo il 5 febbraio 2021 e con età inferiore ai 35 anni compiuti, prevede che la contribuzione a carico del datore di lavoro, a decorrere dal 1° g Verified on 2026-10-14: art. 15 re-read in the CCNL of 5 February 2021 (sha256 ff182dd8..., physical pp. 182-183): 'A decorrere dal 1° giugno 2017 [...] un'aliquota pari al 2% dei minimi contrattuali', the worker 'almeno pari all'1,2% del minimo contrattuale', and 2,2% from 1 June 2022 for members joining after 5 February 2021 under 35."
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "5.16"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "5.16"
+              }
+            ]
+          },
+          "timing": "quarterly_window",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fiom-ccnl-2021",
+                "title": "CCNL 5 febbraio 2021 per l'industria metalmeccanica privata e della installazione di impianti (testo)",
+                "kind": "associazione",
+                "url": "https://www.fiom-cgil.it/images/CCNL/INDUSTRIA/2021_02_05-CCNL-federmeccanica.pdf",
+                "published_on": "2021-02-05",
+                "sha256": "ff182dd8aeb42b15b236c48775030a12720b9affabba460d38e426ec7be5c151"
+              },
+              "page": "183",
+              "section": "Sez. Quarta, Titolo IV, Art. 15 - Previdenza complementare",
+              "quote": "All’atto dell’iscrizione del singolo lavoratore a Cometa si procederà al versamento di un importo di 5,16 euro a carico azienda e di 5,16 euro a carico lavoratore a titolo di quota di iscrizione."
+            },
+            "transformation": "Employer 5.16 and worker 5.16, once, with the first contribution: the month after the joining for a worker who joins in the month of the hiring; for one already in service April, July, October or January, at least two months later.",
+            "note": "The month is the one of the fund's vademecum for the employers (October 2026, sha256 ed597a09cf72a65a446fca5961de830f31def2c9a6851b82771e0d919cfc9ebd): p. 10, 'Per tutte le forme di adesione è prevista una quota di iscrizione una tantum', paid 'contestualmente al primo versamento' and not due by a worker already a member; p. 12, a new hire contributes 'dal mese successivo al mese in cui ha compilato la domanda di adesione', a worker already in service who joins from December to February has the first contributions, 'comprensivi della quota di iscrizione di €. 5,16', computed 'sulle competenze di aprile', March to May July, June to August October, September to November January. A new hire is read as one who joins in the month of the hiring. The vademecum has the worker share deducted from the IRPEF base with the contributions and the employer share under the 10% solidarity contribution. valid_from is the first day of the bundled tax year.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-22T19:48:01Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T19:48:01Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-metalmeccanico-federmeccanica-cometa-enrolment-fee"
+            }
+          }
         }
       }
     ],
@@ -3383,7 +3431,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "0a6be44e0bc3b50e1cce3e9f91a2d8eaabde9a8bf12184c39e9552c3fb7bece4",
+    "source_hash": "a1a117d45be5d6e91b7a29aa13edf56d46da3fcb51e20eafbdef6cdd2786be9b",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -3531,10 +3579,11 @@
               "extraction_timestamp": "2026-10-10T00:00:00",
               "verification_status": "verified",
               "effective_from": "2021-06-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-11T19:00:57Z",
-              "review_id": "2026-10-11-ai"
-            }
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T19:50:05Z",
+              "review_id": "2026-12-22-ai-metalmeccanico-federmeccanica-daily-overtime"
+            },
+            "transformation": "The hours before an event are the overtime hours of the earlier events of its day, of every kind (day, night, Saturday, holiday)."
           }
         },
         {
@@ -3581,6 +3630,98 @@
             }
           },
           "shift_workers": false
+        },
+        {
+          "code": "OT_SABATO",
+          "description": "Straordinario del sabato, prime due ore",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "value": "0.25",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "saturday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-metalmeccanici-federmeccanica-2021-fiom",
+                "title": "CCNL 5 febbraio 2021 per l'industria metalmeccanica privata e della installazione di impianti (testo FIOM-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.fiom-cgil.it/images/CCNL/INDUSTRIA/2021_02_05-CCNL-federmeccanica.pdf",
+                "published_on": "2021-02-05",
+                "sha256": "ff182dd8aeb42b15b236c48775030a12720b9affabba460d38e426ec7be5c151"
+              },
+              "page": "162",
+              "section": "Sez. Quarta, Titolo III, Art. 7",
+              "quote": "Nell’ipotesi di distribuzione dell’orario settimanale in 5 giorni (dal lunedì al venerdì) sarà ammesso il prolungamento del lavoro straordinario, nella giornata del sabato, nei limiti della misura settimanale, oltre le 2 ore giornaliere, qualora ciò sia richiesto da esigenze di riparazione e manutenzione. Negli altri casi in cui fosse richiesto tale prolungamento di prestazioni straordinarie nella giornata di sabato, esso sarà concordato con la Rappresentanza sindacale unitaria e per esso sarà corrisposta una maggiorazione nella misura del 50 per cento quando le prestazioni straordinarie superino le 2 ore."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T19:50:05Z",
+              "verification_status": "verified",
+              "effective_from": "2021-06-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T19:50:05Z",
+              "review_id": "2026-12-22-ai-metalmeccanico-federmeccanica-daily-overtime"
+            },
+            "transformation": "The first two overtime hours of a Saturday take the rate of row a), 25%: the clause raises only the extension past them."
+          }
+        },
+        {
+          "code": "OT_SABATO_OLTRE_2_ORE",
+          "description": "Straordinario del sabato oltre le prime due ore",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "value": "0.50",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "saturday"
+          ],
+          "hour_threshold_per_day": 2,
+          "exception": "hours needed for repair and maintenance, or a week not laid out from Monday to Friday",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-metalmeccanici-federmeccanica-2021-fiom",
+                "title": "CCNL 5 febbraio 2021 per l'industria metalmeccanica privata e della installazione di impianti (testo FIOM-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.fiom-cgil.it/images/CCNL/INDUSTRIA/2021_02_05-CCNL-federmeccanica.pdf",
+                "published_on": "2021-02-05",
+                "sha256": "ff182dd8aeb42b15b236c48775030a12720b9affabba460d38e426ec7be5c151"
+              },
+              "page": "162",
+              "section": "Sez. Quarta, Titolo III, Art. 7",
+              "quote": "Nell’ipotesi di distribuzione dell’orario settimanale in 5 giorni (dal lunedì al venerdì) sarà ammesso il prolungamento del lavoro straordinario, nella giornata del sabato, nei limiti della misura settimanale, oltre le 2 ore giornaliere, qualora ciò sia richiesto da esigenze di riparazione e manutenzione. Negli altri casi in cui fosse richiesto tale prolungamento di prestazioni straordinarie nella giornata di sabato, esso sarà concordato con la Rappresentanza sindacale unitaria e per esso sarà corrisposta una maggiorazione nella misura del 50 per cento quando le prestazioni straordinarie superino le 2 ore."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T19:50:05Z",
+              "verification_status": "verified",
+              "effective_from": "2021-06-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T19:50:05Z",
+              "review_id": "2026-12-22-ai-metalmeccanico-federmeccanica-daily-overtime"
+            },
+            "transformation": "Saturday overtime past the first two hours of the day, with a Monday-Friday week: 50%, in place of the 30% of row a). 'Per esso' is the extension past the two daily hours, so those two stay at 25%, as the artisan metalworkers' text prints. The extension for repair and maintenance needs is outside the clause and takes 30%: the events do not say it, so the 50% is paid (worker-favourable) with the notice overtime_tier_exception_not_checked and the caller states the multiplier of that case. The hours before an event are the overtime hours of the earlier events of its day, of every kind (day, night, Saturday, holiday)."
+          }
         },
         {
           "code": "OT_FESTIVO",
@@ -3753,11 +3894,11 @@
               "extraction_timestamp": "2026-10-10T00:00:00",
               "verification_status": "verified",
               "effective_from": "2021-06-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-11T19:00:57Z",
-              "review_id": "2026-10-11-ai"
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T19:50:05Z",
+              "review_id": "2026-12-22-ai-metalmeccanico-federmeccanica-daily-overtime"
             },
-            "transformation": "Turnisti (OvertimeEvent.in_periodic_shift): night overtime 40% for the first two hours and 45% after, night holiday overtime 65%."
+            "transformation": "Turnisti (OvertimeEvent.in_periodic_shift): night overtime 40% for the first two hours and 45% after, night holiday overtime 65%. The hours before an event are the overtime hours of the earlier events of its day, of every kind (day, night, Saturday, holiday). The row does not say whether the daytime overtime of the day counts: it does, the worker-favourable reading, so a night hour after two daytime ones takes the higher rate."
           },
           "shift_workers": true,
           "hour_threshold_per_day": 2
@@ -7714,6 +7855,61 @@
         "findings": [
           "The sickness note listed the full pay of hospital stays over 10 days as unmodelled; cumulation.hospital_stay holds it. The disability days and the fixed-term scaling stay unmodelled.",
           "A separate session checked the reworded texts against the bundle data and the engine code on the same day: all true; its two precisions (the small-firm first-level rates, the note the net-basis decision points to) applied."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-metalmeccanico-federmeccanica-cometa-enrolment-fee",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Cometa enrolment fee: art. 15 of the CCNL of 5 February 2021 (PDF p. 183) and the month of the fund's vademecum for the employers, October 2026 (pp. 10-12).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fiom-cgil.it/images/CCNL/INDUSTRIA/2021_02_05-CCNL-federmeccanica.pdf",
+            "sha256": "ff182dd8aeb42b15b236c48775030a12720b9affabba460d38e426ec7be5c151"
+          },
+          {
+            "url": "https://www.cometafondo.it/wp-content/uploads/2026/10/Vademecum-Aziende.pdf",
+            "sha256": "ed597a09cf72a65a446fca5961de830f31def2c9a6851b82771e0d919cfc9ebd"
+          }
+        ],
+        "findings": [
+          "The enrolment fee of art. 15, 5.16 EUR of the employer and 5.16 of the worker, was not modelled; the fund charges it with the first contribution, in the month its vademecum sets."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-metalmeccanico-federmeccanica-daily-overtime",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The daily hour threshold of the overtime bands: which hours of the day it counts.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands[OT_DIURNO_EXTRA]",
+          "work_rules.time_supplements.overtime_bands[OT_NOTTURNO_TURNI_EXTRA]",
+          "work_rules.time_supplements.overtime_bands[OT_SABATO]",
+          "work_rules.time_supplements.overtime_bands[OT_SABATO_OLTRE_2_ORE]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fiom-cgil.it/images/CCNL/INDUSTRIA/2021_02_05-CCNL-federmeccanica.pdf",
+            "sha256": "ff182dd8aeb42b15b236c48775030a12720b9affabba460d38e426ec7be5c151"
+          },
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
+            "sha256": "37152685c30627ee755fa5593faee689db76fa42a70b87f30661e9561f40f4ec"
+          }
+        ],
+        "findings": [
+          "Art. 7 (p. 161): overtime is the work 'eseguito dopo l'orario giornaliero', so the 'prime due ore' (25%, turnisti at night 40%) and the 'ore successive' (30%, 45%) are those of a day; the engine now places them from the events of the day.",
+          "Saturday overtime (p. 162) had no band and took the weekday one: past two hours the clause pays 50%, not 30%. OT_SABATO and OT_SABATO_OLTRE_2_ORE added.",
+          "The renewal of 22 November 2025 rewrites in art. 7 only the hours of the quote esenti: the table and the Saturday clause stay as in 2021."
         ]
       }
     ],

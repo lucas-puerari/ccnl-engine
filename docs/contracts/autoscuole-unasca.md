@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-02-28 |
-| **Last review** | 2026-12-16 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2022-02-01 |
 
 ## Review history
@@ -65,6 +65,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Arts. 13 c. 3, 15 and 16 (PDF pp. 16-18) read from the OCR of the scanned CCNL of 28 February 2023 (sha256 e8bf8811…). | corrected | Applied: the daily divisor by week, the night bands with the instructor's, the overtime table and no shift premium. |
 | 2026-12-11 | claude-opus-5-5 (ai) | Ordinary sickness under art. 23, PDF pp. 23 and 25. | confirmed | Checked the source scan through its searchable OCR PDF with pdftotext: seniority bands, 24/30-month rolling windows and full/half-pay blocks; month-to-day conversion uses the engine's 30-day convention. T.B.C. exclusion and requested unpaid leave remain outside the ordinary rule. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The notice of art. 32 of the signed CCNL 2023 and the classification of the renewal of 18 November 2026 for level 1. | corrected | Art. 32 (p. 34): quadri 4 months, every other worker 2, halved on the resignation of an impiegato, from the 1st or the 16th; the renewal does not replace it.<br>Corrected: level 1 named only impiegato; its profiles are fattorino, addetto alle pulizie and usciere, and the apprenticeship clause names operai of levels 5 to 1, so level 1 names no category. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Art. 23 A) c. 7 and D) c. 1 of the CCNL of 28 February 2023, page images 23 and 25: the seniority of the long comporto and pay. | corrected | Corrected: 'non superiore a 5 anni' and 'superiore a 5 anni': 61 to 60 months.<br>The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N. |
 
 ## Salary table
 

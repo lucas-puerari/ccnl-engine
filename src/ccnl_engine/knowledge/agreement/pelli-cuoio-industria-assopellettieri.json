@@ -350,6 +350,53 @@
             "verification_status": "verified",
             "review_id": "2026-12-19-ai-pelli-previmoda-sanimoda"
           }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "5.00"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "5.00"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "previmoda-nota-informativa-parte-1-2026-07",
+                "title": "Previmoda, Nota informativa, Parte I, in vigore dal 1 luglio 2026",
+                "kind": "associazione",
+                "url": "https://www.previmoda.it/wp-content/uploads/2023/08/Parte-I-Informazioni-chiave-per-laderente.pdf",
+                "published_on": "2026-07-01",
+                "sha256": "5af80222624d151ed3910fc6044f6ba65bdbae6baaea4d55a2a168f481690a0a"
+              },
+              "page": "8",
+              "section": "Scheda 'I costi', Spese di adesione",
+              "quote": "5€ a carico lavoratore e 5€ a carico azienda da versare in unica soluzione all’atto dell’adesione per i CCNL tessile abbigliamento, calzature, pelle cuoio, - spazzole pennelli e scope, articoli per scrittura e affini e settore della concia."
+            },
+            "transformation": "Employer 5.00 and worker 5.00, once, in the month the worker joins the fund (PensionFundEnrolment.enrolled_on).",
+            "note": "The fund's page for the employers (https://www.previmoda.it/aziende/, read on 22 December 2026) names the CCNL ('pelle cuoio e ombrelli, ombrelloni') and has the employer pay the fee 'con la prima contribuzione utile'; the contributions start 'dalla data di associazione al Fondo', and art. 105 of the CCNL (PDF p. 154) sets the first payment 'con decorrenza dal mese in cui avviene l'iscrizione' and names no fee. A worker already a member owes none. valid_from is the first day of the bundled tax year.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-22T19:48:01Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T19:48:01Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-pelli-cuoio-industria-assopellettieri-previmoda-enrolment-fee"
+            }
+          }
         }
       }
     ],
@@ -2375,7 +2422,7 @@
     "effective_until": null,
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
     "verification_status": "unverified",
-    "source_hash": "22581e0c3b5ce9f12b30eb6a67803c5be17d49b658134216119fa9ec6e535e13",
+    "source_hash": "79748780746abd4747eb64f0cd4c0d9e4890ae2e3d35860fd56b3c8ae55fbaf3",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -4335,6 +4382,31 @@
           "The 1.05% of the retribuzione di fatto on the hours of squad work of the saddlery was not modelled; now two supplement bands of the subsector sellerie.",
           "Art. 76 extends the 1.05% to the discontinuous workers of every sector on rotating shifts over the 24 hours: two bands of the role discontinuo.",
           "The 2021 text (art. 104, p. 87) has the same 1.05%."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-pelli-cuoio-industria-assopellettieri-previmoda-enrolment-fee",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Previmoda enrolment fee: the fund's nota informativa in force from 1 July 2026 (p. 8) against art. 105 of the CCNL (PDF pp. 154-155, page images).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.previmoda.it/wp-content/uploads/2023/08/Parte-I-Informazioni-chiave-per-laderente.pdf",
+            "sha256": "5af80222624d151ed3910fc6044f6ba65bdbae6baaea4d55a2a168f481690a0a"
+          },
+          {
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+          }
+        ],
+        "findings": [
+          "The enrolment fee of Previmoda, 5 EUR of the employer and 5 of the worker, was not modelled; art. 105 is silent on it."
         ]
       }
     ]

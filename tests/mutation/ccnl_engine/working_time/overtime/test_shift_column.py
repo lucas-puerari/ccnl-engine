@@ -31,22 +31,25 @@ def _bands() -> CCNLOvertimeBands:
 
 
 @pytest.mark.parametrize(
-    ("kind", "shift", "supplement", "tiers"),
+    ("kind", "shift", "supplement", "third"),
     [
-        (OvertimeKind.NIGHT, True, "0.40", ["0.45"]),
-        (OvertimeKind.NIGHT, False, "0.50", []),
-        (OvertimeKind.NIGHT, None, "0.50", []),
-        (OvertimeKind.NIGHT_HOLIDAY, True, "0.65", []),
-        (OvertimeKind.NIGHT_HOLIDAY, False, "0.75", []),
-        (OvertimeKind.WEEKDAY, True, "0.25", ["0.30"]),
+        (OvertimeKind.NIGHT, True, "0.40", "0.45"),
+        (OvertimeKind.NIGHT, False, "0.50", "0.50"),
+        (OvertimeKind.NIGHT, None, "0.50", "0.50"),
+        (OvertimeKind.NIGHT_HOLIDAY, True, "0.65", "0.65"),
+        (OvertimeKind.NIGHT_HOLIDAY, False, "0.75", "0.75"),
+        (OvertimeKind.WEEKDAY, True, "0.25", "0.30"),
     ],
 )
 def test_night_overtime_takes_the_column_of_the_worker(
-    kind: OvertimeKind, shift: bool | None, supplement: str, tiers: list[str]
+    kind: OvertimeKind, shift: bool | None, supplement: str, third: str
 ) -> None:
-    """A turnista takes the second column; an unknown status the first."""
+    """A turnista takes the second column; an unknown status the first.
+
+    Of three hours of a day the third takes the "ore successive" row.
+    """
     event = OvertimeEvent(_DAY, Decimal(3), kind=kind, in_periodic_shift=shift)
     rate = resolve_overtime_rate(event, _bands())
     assert rate.supplement == Decimal(supplement)
-    assert rate.multiplier == 1 + Decimal(supplement)
-    assert [str(r) for _, r in rate.tiers] == tiers
+    assert rate.multiplier == 1 + (2 * Decimal(supplement) + Decimal(third)) / 3
+    assert rate.tiers == ()

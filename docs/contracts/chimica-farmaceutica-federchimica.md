@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-04-15 |
-| **Last review** | 2026-12-16 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2028-06-01 |
 
 ## Review history
@@ -80,6 +80,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-13 | claude-opus-5-5 (ai) | The quattordicesima of the Lubrificanti e GPL sector (Capitolo XIV, art. 21 of the CNEL 579 text). | corrected | Capitolo XIV art. 21 grants a quattordicesima at the end of June for the period 1 July to 30 June; the sub-sector lubrificanti now pays fourteen months, the limitation lubrificanti_fourteenth_month resolved. |
 | 2026-12-13 | claude-opus-5-5 (ai) | The hourly divisor of the Abrasivi (art. 20 punto 4 of the CNEL 579 text). | corrected | Art. 20 punto 4, specificità settoriali Ceramica e Abrasivi: the hourly pay divides the monthly pay by 173; the Abrasivi now use 173 in place of 175. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The termination notice of art. 41 and of the Lubrificanti e GPL chapter XVII, from a proposal by gpt-6-sol on the coordinated signed text and the renewals of 2022 and 2025. | corrected | The tables match the text layer of the coordinated PDF (sha256 recorded), pp. 97-98 and 270-271; the 15 days of the operai apply to the resignation too, the halving only to the other groups.<br>The proposal gave the operai one band for both causes; split by cause, and the indemnity of the Lubrificanti noted as larger than the monthly pay. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Fonchim enrolment fee: the fund's manual for the employers 2026 (pp. 6-8), the scheda 'I costi' in force from 1 December 2026 (p. 1) and the circular 3/2026 (p. 1), against the pension clause of the CCNL (2019 text, pp. 155-158). | corrected | The enrolment fee of Fonchim, 12 EUR of the employer and 4 of the worker, was not modelled; the fund charges it with the first contribution, the month after the joining. |
 
 ## Salary table
 

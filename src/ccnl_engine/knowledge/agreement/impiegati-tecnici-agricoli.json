@@ -520,6 +520,28 @@
         "findings": [
           "The note named the engine limitation dual_apprenticeship_contributions, resolved: it now states the INPS contributions the engine applies to first- and third-level apprentices (INPS circ. 108/2018 par. 3.4)."
         ]
+      },
+      {
+        "id": "2026-12-22-ai-impiegati-tecnici-agricoli-seniority-threshold",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 39 A) of the CCNL of 18 June 2024 (PDF pp. 39-40): the seniority of the third band.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "findings": [
+          "Corrected: 'da 5 a 10 anni' and 'oltre i 10 anni': 121 to 120 months; the band from 5 years was already at 60.",
+          "The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N."
+        ]
       }
     ]
   },
@@ -1444,7 +1466,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "3468ac4f131727b9c6e7bdda9a088acf0e83af9301e759f4ef433dd72ef76865",
+    "source_hash": "47cf3d39e8b69f41d6195e4147bfaa47bcba7fe10a021a59878b4508e5eadfca",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -1813,18 +1835,18 @@
           },
           "page": "39-40",
           "section": "Art. 39 Malattia e infortunio, A) Malattia",
-          "quote": "Agli effetti del trattamento economico previsto dalla tabella precedente, i periodi di sospensione per malattia si sommano quando si verificano nell'arco di tempo di 12 mesi; mentre non si calcolano nella sommatoria i periodi di assenza per malattia verificatisi anteriormente ai 12 mesi considerati."
+          "quote": "a) inferiore a 5 anni 3 3 b) da 5 a 10 anni 5 5 c) oltre i 10 anni 6 [...] Agli effetti del trattamento economico previsto dalla tabella precedente, i periodi di sospensione per malattia si sommano quando si verificano nell'arco di tempo di 12 mesi; mentre non si calcolano nella sommatoria i periodi di assenza per malattia verificatisi anteriormente ai 12 mesi considerati."
         },
         "extraction": {
           "method": "manual",
           "extraction_timestamp": "2026-11-15T00:00:00",
           "verification_status": "verified",
           "effective_from": "2024-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-15T00:00:00Z",
-          "review_id": "2026-11-15-ai-impiegati-tecnici-agricoli-sickness-cumulation"
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T20:00:12Z",
+          "review_id": "2026-12-22-ai-impiegati-tecnici-agricoli-seniority-threshold"
         },
-        "transformation": "Full pay for 3, 5 or 6 months and half pay for as many (anzianita under 5 years, 5 to 10, over 10), months of 30 days, summed over the 12 months that end on the day; comporto 12 months (365 days)."
+        "transformation": "Full pay for 3, 5 or 6 months and half pay for as many (anzianita under 5 years, 5 to 10, over 10), months of 30 days, summed over the 12 months that end on the day; comporto 12 months (365 days). 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late)."
       },
       "cumulation": {
         "window_years": 1,
@@ -1855,7 +1877,7 @@
             ]
           },
           {
-            "seniority_months_from": 121,
+            "seniority_months_from": 120,
             "full_pay_days": 180,
             "comporto_days": 365,
             "steps": [

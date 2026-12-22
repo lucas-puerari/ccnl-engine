@@ -128,6 +128,7 @@ def test_a_ccnl_without_time_supplements_has_no_bank(missing: str) -> None:
             level_code="4",
             employer=EmployerProfile(headcount=Headcount(20)),
             roles=None,
+            events=(),
             contract_type=_SEASONAL,
         ),
     )

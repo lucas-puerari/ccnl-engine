@@ -1148,9 +1148,11 @@
       "discriminant": "apprentice",
       "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.employer_funds",
       "calculation": "pension_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test 1.05% employer Fon.Te. apprentice rate on TFR remuneration and EUR 22 membership."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_fonte_enrolment_fees_text.py::test_the_apprentice_rate[dmo-federdistribuzione]"
+      ],
+      "remediation": "Recheck art. 50 c. 2 at the next renewal: employer 1.05% of the TFR base for the whole apprenticeship, the 22 EUR of quota associativa included in it."
     },
     {
       "id": "pension_fund_standard",
@@ -1163,9 +1165,11 @@
       "discriminant": "standard",
       "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.employer_funds",
       "calculation": "pension_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a DMO-specific ordinary employer 1.55% and worker 0.55% test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_fonte_enrolment_fees_text.py::test_dmo_art_95"
+      ],
+      "remediation": "Recheck art. 95 at the next renewal: 1.55% and 0.55% of the TFR base. The enrolment fee, 11.88 EUR of the employer and 3.62 of the worker (Fon.Te. instructions of 28 November 2025, p. 11), falls in the month of PensionFundEnrolment.enrolled_on."
     },
     {
       "id": "pension_fund_support_contract",

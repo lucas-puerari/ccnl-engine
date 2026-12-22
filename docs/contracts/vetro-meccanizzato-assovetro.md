@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-04-09 |
-| **Last review** | 2026-12-17 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2028-07-01 |
 
 ## Review history
@@ -72,6 +72,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-06 | claude-opus-5-5 (ai) | The daily quota of an absence (art. 23, 28 and 40 of CNEL 135749, pp. 96, 100, 113, page images) and the fixed amount per night shift of art. 20 in the general sectors and in the lampade e display (CNEL 135749 pp. 93 and 191, CNEL 192160 pp. 88 and 189, renewal of 10 February 2023 p. 12, renewal of 9 April 2026). Art. 11 of chapter XVII (groups, pp. 161-162). | corrected | No absence rule: a daily quota of 1/26 by maintainer decision of 2026-12-06; the lampade e display quadri, impiegati and qualifiche speciali take the 1/25 of art. 28 (maintainer decision of 2026-12-06: the text is explicit, so the worker-favourable criterion does not apply), as absence_rules_by_category of the sub-sector.<br>The fixed amount per night shift of art. 20 was not modelled: added as a band on top of the night-shift percentage, 5,50 / 6,50 / 7,50 in the general sectors and 3,50 / 4,50 / 5,50 in the lampade e display.<br>The 25-day quota is derived on the Mondays to Saturdays, capped at the monthly pay, for a partial month and the sick days too; level LD_D, whose workers are impiegati or qualifiche speciali (both 1/25, the qualifiche speciali following the impiegati, pp. 161-162), is impiegato in the bundle. |
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 52 sickness, coordinated CCNL Vetro (CNEL 135749), PDF pp. 121-123 (OCR). | confirmed | Comporto 9/12/16 months over 36 by service; full pay, 70% and 50% bands; operai on net pay with paid waiting days, impiegati and intermedi on gross global pay. |
 | 2026-12-17 | claude-opus-5-5 (ai) | Art. 73 and art. 11 of the coordinated text deposited at CNEL (192160) by sha256, OCR of pp. 40-41 and 148-151, for work_rules.notice. | corrected | Art. 73 bands of the first-working tables encoded as derived; the 2026 renewal not checked for art. 73; the other sectors' tables left missing. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Fonchim enrolment fee: the fund's manual for the employers 2026 (pp. 6-8), the scheda 'I costi' in force from 1 December 2026 (p. 1) and the circular 3/2026 (p. 1), against Capitolo III of the CCNL (pp. 20-21, page images). | corrected | The enrolment fee of Fonchim, 12 EUR of the employer and 4 of the worker, was not modelled; the fund charges it with the first contribution, the month after the joining. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Art. 52 B) and C) of the coordinated text (CNEL 135749), page images 121-123: the seniority of the three treatments. | corrected | Corrected: 'fino a 3 anni compiuti', 'oltre 3 anni e fino a 6 anni compiuti' and 'oltre 6 anni': 37 and 73 to 36 and 72 months.<br>The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N. |
 
 ## Salary table
 

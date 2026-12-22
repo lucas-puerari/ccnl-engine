@@ -1,0 +1,80 @@
+"""Runs of a worker who joins a pension fund."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from ccnl_engine import Employment
+from ccnl_engine.inputs import (
+    Apprentice,
+    EmploymentPeriod,
+    PensionFundEnrolment,
+    Permanent,
+)
+from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.ccnl_engine.support import regular_period
+
+if TYPE_CHECKING:
+    from ccnl_engine import PeriodResult
+
+__all__ = ["HIRED", "member_run", "posted", "shares"]
+
+#: Hiring of the worker, unless the scenario states another.
+HIRED = date(2026, 1, 1)
+
+
+def member_run(
+    ccnl_id: str,
+    level_code: str,
+    fund: tuple[str, str],
+    month: int,
+    enrolled_on: date | None,
+    *,
+    apprentice: bool = False,
+    hired: date = HIRED,
+) -> PeriodResult:
+    """Return the regular run of ``month`` 2026 of a member of ``fund``.
+
+    ``fund`` is the code and the worker's rate; the TFR goes to the fund.
+
+    Returns:
+        The result of the run.
+    """
+    code, rate = fund
+    return regular_period(
+        month=month,
+        employment=Employment(
+            ccnl_id=ccnl_id,
+            level_code=level_code,
+            seniority=new_hire(),
+            contract_type=Apprentice(0) if apprentice else Permanent(),
+            employment_period=EmploymentPeriod(hired),
+            pension_fund=PensionFundEnrolment(
+                code, Decimal(rate), tfr_to_fund=True, enrolled_on=enrolled_on
+            ),
+        ),
+    )
+
+
+def posted(result: PeriodResult) -> tuple[Decimal, ...]:
+    """Return the contributions of the run.
+
+    Returns:
+        The employer share, the worker share and the solidarity, zero when
+        not posted.
+    """
+    run_id = result.run.run_id if result.run is not None else ""
+    items = {i.item_id: i.amount for i in result.pay_items}
+    names = ("pension_fund_employer", "pension_fund_employee", "pension_solidarity")
+    return tuple(items.get(f"{name}_{run_id}", Decimal(0)) for name in names)
+
+
+def shares(*amounts: str) -> tuple[Decimal, ...]:
+    """Return expected contributions.
+
+    Returns:
+        ``amounts`` as decimals, in the order of :func:`posted`.
+    """
+    return tuple(Decimal(a) for a in amounts)
