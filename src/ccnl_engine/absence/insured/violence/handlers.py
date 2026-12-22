@@ -12,6 +12,14 @@ TFR base, and the leave counts for the seniority, the ferie, the 13th and
 the TFR (art. 24 c. 4): the days do not suspend the accruals.  The days a
 CCNL adds after the statutory 90 are the employer's, paid back at its rate
 of the deduction (``absence_integration_item``: ordinary pay).
+
+The daily base holds the daily share of the extra months of the CCNL, as
+the maternity base of art. 23 c. 2 does, while the employer still pays the
+13th and the 14th of the leave months in full, as art. 22 c. 3 has it for
+maternity: circ. 65/2016 refers to art. 23 without leaving the share out,
+and the engine reads it the worker's way (maintainer criteria of 6
+December 2026).  A CCNL that limits the extra months of the leave would be
+a rule of its own, as ``MaternityRules.extra_month_share``.
 """
 
 from __future__ import annotations
@@ -62,28 +70,31 @@ def _employer_pay(
 ) -> Decimal:
     """Return what the employer pays of its days, at its rate of the pay.
 
+    The days the employer pays whole are deducted together, as the run
+    deducts them, so that at a rate of 1 the pay equals the deduction to the
+    cent; only the day split with INPS, at most one, is priced alone.
+
     Returns:
         The rate times the pay deducted for the employer's part of each
         day, rounded once; zero without such days.
     """
-    hours = {item.day: item for item in event.hours}
-    total = _ZERO
-    for share in shares:
-        if not share.employer:
-            continue
-        if share.hourly:
-            day_pay = hours_pay(
-                (hours[share.day],),
-                (share.day, share.day),
-                ctx.hourly,
-                FEATURE,
-                VIOLENCE_HOURS_UNDERIVED,
-            )
-            if isinstance(day_pay, CalculationIssue):
-                continue
-            total += day_pay * share.employer / share.leave
-        else:
+    own = [s for s in shares if s.employer]
+    whole = tuple(s.day for s in own if not s.hourly and s.employer == s.leave)
+    total = deducted_days(pay, whole)[1] if whole else _ZERO
+    for share in own:
+        if not share.hourly and share.employer != share.leave:
             total += deducted_days(pay, (share.day,))[1] * share.employer
+    hourly = tuple(item for item in event.hours if item.day in {s.day for s in own})
+    if hourly:
+        day_pay = hours_pay(
+            hourly,
+            (hourly[0].day, hourly[-1].day),
+            ctx.hourly,
+            FEATURE,
+            VIOLENCE_HOURS_UNDERIVED,
+        )
+        if not isinstance(day_pay, CalculationIssue):
+            total += day_pay
     return money(total * rate)
 
 

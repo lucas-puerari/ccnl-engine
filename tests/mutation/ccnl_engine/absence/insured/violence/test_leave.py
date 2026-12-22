@@ -63,12 +63,15 @@ _HOURLY = (LeaveHours(date(2026, 3, 9), Decimal(4)),)
 
 
 def _run(
-    *events: WorkEvent, category: WorkerCategory = WorkerCategory.IMPIEGATO
+    *events: WorkEvent,
+    category: WorkerCategory = WorkerCategory.IMPIEGATO,
+    month: int = 3,
+    engine: PayrollEngine | None = None,
 ) -> PeriodResult:
-    return PayrollEngine.bundled().calculate_period(
+    return (engine or PayrollEngine.bundled()).calculate_period(
         PeriodInput(
-            run=PayrollRun.regular(2026, 3),
-            payment_date=date(2026, 3, 27),
+            run=PayrollRun.regular(2026, month),
+            payment_date=date(2026, month, 27),
             employment=Employment(
                 ccnl_id="commercio-confcommercio",
                 level_code="4",

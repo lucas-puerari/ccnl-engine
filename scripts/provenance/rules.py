@@ -117,6 +117,7 @@ _NAMED_BLOCKS: Final[dict[str, _Blocks]] = {
     "absence/insured/rates": (
         ("maternity", ("maternity_leave",), False),
         ("paternity", ("paternity_leave",), False),
+        ("gender_violence", ("gender_violence_leave",), False),
         ("parental", ("parental_leave",), False),
         ("disability_permit", ("disability_permits",), False),
         ("extraordinary_leave", ("extraordinary_leave",), False),
