@@ -40,7 +40,7 @@ def _overtime_rules(ctx: RunContext) -> tuple[Rule, ...]:
     contract = ctx.contract
     bands = CCNLOvertimeBands.of(
         contract.ccnl, contract.tctx.competence.year, ctx.request.level_code
-    )
+    ).placing(ctx.request.events)
     hourly = hourly_terms(ctx)
     rules: dict[str, Rule] = {}
     events = ctx.request.events

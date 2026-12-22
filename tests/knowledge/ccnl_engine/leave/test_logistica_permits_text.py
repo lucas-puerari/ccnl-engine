@@ -54,7 +54,8 @@ from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
 from tests.knowledge.ccnl_engine.support import EMPLOYER, ENGINE
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult, PeriodState
+    from ccnl_engine import PeriodResult
+    from ccnl_engine.balance.models import PeriodState
     from ccnl_engine.events import WorkEvent
 
 _LOGISTICA = "logistica-trasporto-confetra"

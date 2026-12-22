@@ -7,21 +7,22 @@ sets no statutory rate, so the engine has no default multiplier:
   every CCNL percentage band of the event's kind, the run is provisional
   with issue ``caller_multiplier_differs_from_ccnl`` reporting both values;
 - without a multiplier, known ``weekly_hours_before`` splits the event
-  across the weekly bands of its kind and pays their weighted rate; otherwise
-  the unthresholded first-tier CCNL band gives ``1 + band``;
+  across the weekly bands of its kind, the overtime events of its day across
+  the daily ones, and pays their weighted rate
+  (:mod:`~ccnl_engine.working_time.overtime.tier.rules`); otherwise the
+  unthresholded first-tier CCNL band gives ``1 + band``;
 - without a multiplier and without such a band the run is rejected with
   :class:`~ccnl_engine.errors.MissingRuleError`.
 
 The band of a kind is the single percentage overtime band (code ``OT_*``)
 that applies to it with no hour threshold and no context condition: the
-first tier of overtime. Weekly thresholds can be applied when the event
-states its preceding weekly hours; otherwise higher tiers, and daily tiers
-without a daily hour position, remain unapplied and the run is provisional
-with issue ``overtime_tier_not_applied``.  A band paid per shift, or not in force on
-the event date, gives no multiplier.  A kind without a percentage band but
-with a band in EUR per hour (the PA tables of fixed hourly amounts) is paid
-that amount for each hour, in place of the hourly rate, with multiplier 1.
-A band that names levels applies only to them.
+first tier of overtime. A weekly tier of an event without its preceding
+weekly hours, and a daily tier without a daily position, remain unapplied
+and the run is provisional with issue ``overtime_tier_not_applied``.  A band
+paid per shift, or not in force on the event date, gives no multiplier.  A kind
+without a percentage band but with a band in EUR per hour (the PA tables of
+fixed hourly amounts) is paid that amount for each hour, in place of the hourly
+rate, with multiplier 1.  A band that names levels applies only to them.
 """
 
 from __future__ import annotations
@@ -40,11 +41,12 @@ from ccnl_engine.working_time.event_kinds import PREMIUM_ONLY
 from ccnl_engine.working_time.models import TimeSupplementKind, WorkKind
 from ccnl_engine.working_time.overtime.decisions import CCNL_BAND_APPLIED, band_decision
 from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
-from ccnl_engine.working_time.overtime.weekly import tier_position, weekly_rate
+from ccnl_engine.working_time.overtime.tier.rules import tier_position, tier_rate
 
 if TYPE_CHECKING:
     from ccnl_engine.event.facade import OvertimeEvent
     from ccnl_engine.working_time.models import OvertimeBand
+    from ccnl_engine.working_time.overtime.tier.rules import Slice
 
 __all__ = [
     "CALLER_MULTIPLIER_DIFFERS",
@@ -78,11 +80,12 @@ class OvertimeRate:
         band: The first-tier or first applied CCNL band of the event's kind,
             if any.
         supplement: Supplement of ``band`` on the event date (``0.25``).
-        tiers: Percentage bands of the kind that start beyond an hour
-            threshold, in force on the event date, with their supplement.
+        tiers: Percentage bands of the kind beyond an hour threshold the
+            multiplier leaves out, in force on the event date, with their
+            supplement.
         hourly_amount: Amount in EUR of each hour when ``band`` is paid per
             hour; it replaces the hourly rate of the event.
-        weekly_slices: Band, supplement and hours for each resolved weekly tier.
+        slices: Band, supplement and hours of each stretch at one tier.
     """
 
     multiplier: Decimal
@@ -91,7 +94,7 @@ class OvertimeRate:
     supplement: Decimal | None = None
     tiers: tuple[tuple[OvertimeBand, Decimal], ...] = ()
     hourly_amount: Decimal | None = None
-    weekly_slices: tuple[tuple[OvertimeBand, Decimal, Decimal], ...] = ()
+    slices: tuple[Slice, ...] = ()
 
     @property
     def derived_band(self) -> OvertimeBand | None:
@@ -201,8 +204,8 @@ def resolve_overtime_rate(
     """Return the multiplier ``event`` is paid with.
 
     Returns:
-        The caller's multiplier, a weighted weekly-tier multiplier when
-        preceding weekly hours are stated, or ``1 + band`` of the first tier;
+        The caller's multiplier, the weighted one of the tiers when the
+        event has a position among them, or ``1 + band`` of the first tier;
         the bands alone for hours already in the pay (moved under an elastic
         clause, or above the normal week of a multi-week schedule).
 
@@ -220,17 +223,16 @@ def resolve_overtime_rate(
     if event.multiplier is not None:
         return OvertimeRate(event.multiplier, False, band, supplement, tiers)
     paid = Decimal(event.kind not in PREMIUM_ONLY and (band is None or band.hour_paid))
-    position = tier_position(event, matching)
+    position = tier_position(event, matching, bands.events)
     if position is not None:
-        multiplier, slices = weekly_rate(event, matching, position)
-        daily = tuple((b, r) for b, r in tiers if b.hour_threshold_per_day is not None)
+        multiplier, slices = tier_rate(event, matching, position)
         return OvertimeRate(
             multiplier - 1 + paid,
             True,
             slices[0][0],
             slices[0][1],
-            daily,
-            weekly_slices=slices,
+            tuple((b, r) for b, r in tiers if not position.places(b)),
+            slices=slices,
         )
     hourly = _hourly_band(bands, event) if band is None else None
     if hourly is not None:

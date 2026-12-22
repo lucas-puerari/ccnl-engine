@@ -822,9 +822,9 @@
       "discriminant": "birth_and_marriage",
       "rule": "ccnl/logistica-trasporto-confetra:paid_leave",
       "calculation": "paid_leave",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 20 cc. 7-8 (p. 43): two paid days for a birth, a custody or an adoption 'al netto di quelli previsti per legge' and 15 calendar days for the marriage 'con decorrenza della retribuzione': paid leave of a monthly-paid worker, the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own (as FIPE arts. 138-142)"
+      "remediation": "Art. 20 cc. 7-8 (p. 43): two paid days for a birth beyond those of the law and 15 calendar days for the marriage, 'con decorrenza della retribuzione': the pay of the month runs on whole. Open: the assegno per congedo matrimoniale of INPS to the operai of the industry and craft employers, seven days of pay the employer advances and offsets (INPS message 2951 of 14 August 2023, UniEmens codes L051 and L052), which the engine does not split from the pay"
     },
     {
       "id": "paid_leave_gender_violence",
@@ -1374,7 +1374,7 @@
       "calculation": "termination_tfr",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 37, norme transitorie (p. 54): the indennità di anzianità matured 'fino al 31 maggio 1982'. L. 297/1982 art. 5 froze it on that day and made it the first share of the TFR, revalued since: it is part of the TFR fund at 31 December the caller states (Employment.tfr_fund), and no run computes it again (as Commercio)"
+      "remediation": "Art. 37, norme transitorie (pp. 54-55): the indennità di anzianità matured 'fino al 31 maggio 1982'. L. 297/1982 art. 5 c. 1 computes it on that day and cumulates it with the TFR, revalued with it: it is part of the TFR fund at 31 December the caller states (Employment.tfr_fund), and no run computes it again (as Commercio)"
     },
     {
       "id": "termination_tfr_warehouse_pre_1990",
@@ -1389,7 +1389,7 @@
       "calculation": "termination_tfr",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "'Precedente normativa sull'indennità di anzianità', magazzini generali and industria del freddo (pp. 129-131): thirtieths of the pay for each year of service, the indemnity that the TFR replaced. L. 297/1982 art. 5 froze it on 31 May 1982 and made it the first share of the TFR: it is part of the TFR fund the caller states (Employment.tfr_fund), and no run computes it again (as Commercio)"
+      "remediation": "'Precedente normativa sull'indennità di anzianità', magazzini generali and industria del freddo (pp. 129-131): thirtieths of the pay for each year of service. L. 297/1982 art. 5 c. 1 computes the indemnity on the day the law came into force and cumulates it with the TFR, and c. 5 let the reduced measures of the collective agreements scale the yearly quota until 31 December 1989: both are inside the TFR fund at 31 December the caller states (Employment.tfr_fund), and no run computes them again"
     },
     {
       "id": "thirteenth_month_november_and_prorated",

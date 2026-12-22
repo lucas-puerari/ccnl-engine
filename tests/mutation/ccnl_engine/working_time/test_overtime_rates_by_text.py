@@ -101,25 +101,31 @@ def test_orafi_night_overtime_adds_the_two_premiums(
 
 
 @pytest.mark.parametrize(
-    ("in_shift", "tier", "value"),
-    [(False, "OT_NOTTURNO_EXTRA", "0.60"), (True, "OT_NOTTURNO_TURNI_EXTRA", "0.50")],
+    ("in_shift", "tier", "pay"),
+    [
+        (False, "OT_NOTTURNO_EXTRA", "47.00"),
+        (True, "OT_NOTTURNO_TURNI_EXTRA", "44.00"),
+    ],
 )
 def test_orafi_night_tier_past_the_second_daily_hour(
-    in_shift: bool, tier: str, value: str
+    in_shift: bool, tier: str, pay: str
 ) -> None:
-    """Past two daily overtime hours 30% plus the night premium, reported."""
+    """Past two daily overtime hours 30% plus the night premium.
+
+    Three hours at EUR 10: 2 x 15.50 + 16.00 = 47.00; in rotating shifts
+    2 x 14.50 + 15.00 = 44.00.
+    """
     event = OvertimeEvent(
         _DAY,
-        Decimal(1),
+        Decimal(3),
         Decimal(10),
         kind=OvertimeKind.NIGHT,
         in_periodic_shift=in_shift,
     )
     rate = resolve_overtime_rate(event, _bands(_ORAFI[0], _ORAFI[1]))
-    assert [(b.code, str(r)) for b, r in rate.tiers] == [(tier, value)]
-    assert {i.code for i in overtime_issues(event, rate)} == {
-        "overtime_tier_not_applied"
-    }
+    assert round(Decimal(30) * rate.multiplier, 2) == Decimal(pay)
+    assert [(b.code, hours) for b, _, hours in rate.slices][-1] == (tier, Decimal(1))
+    assert not overtime_issues(event, rate)
 
 
 def test_orafi_night_holiday_overtime_has_no_band() -> None:
