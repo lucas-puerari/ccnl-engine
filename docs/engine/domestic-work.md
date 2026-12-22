@@ -57,9 +57,8 @@ weekly hours is €17.02 an hour, the third INPS bracket.
 
 A convivente under art. 14 c. 1 may agree fewer than 54 weekly hours, but
 Tabella A gives monthly values and the CCNL no rule to proportion them. The
-engine scales the pay on the stated full time (C super at 40 of 54 hours:
-€884.33) and reports the open limitation
-`lavoro-domestico-convivente/part_time_scaling`, so the run is not payable.
+engine scales the pay on the stated full time, as a part time (C super at 40
+of 54 hours: €884.33).
 
 ## Cas.Sa.Colf contribution
 

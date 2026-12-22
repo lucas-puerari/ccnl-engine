@@ -178,11 +178,11 @@
         "section": "Art. 8 c. 4"
       },
       "discriminant": "job_sharing",
-      "rule": "ccnl/lavoro-domestico-convivente-orario-ridotto:base_salary",
-      "calculation": "base_salary",
-      "state": "not_applicable",
+      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json",
+      "calculation": "base_salary (not computed)",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 8 c. 4 (PDF p. 16): the pay of each of the two workers follows the work each did. It is the pay of the hours each run states, with no rate or amount of its own"
+      "remediation": "Art. 8 c. 4 proportions the pay to the work each of the two workers did, but the reduced week pays Tabella B whole up to 30 hours (flat_pay_max_weekly_hours), so each worker would get a full pay: needs a job-sharing share of the flat pay"
     },
     {
       "id": "base_salary_level_b_dispute",
@@ -633,7 +633,7 @@
       "calculation": "paternity_leave (not computed)",
       "state": "absent",
       "scenarios": [],
-      "remediation": "INPS pays domestic workers directly (D.L. 663/1979 art. 1 c. 6), but the engine posts the indemnity as advanced by the employer: add a direct payment by INPS, then test the ten days of art. 25 c. 3"
+      "remediation": "INPS pays domestic workers directly (D.Lgs. 151/2001 art. 29 c. 1, art. 22 c. 2; D.L. 663/1979 art. 1 c. 6), but the engine posts the indemnity as advanced by the employer: add a direct payment by INPS, then test the ten days of art. 25 c. 3"
     },
     {
       "id": "pension_fund_proposed",
@@ -644,11 +644,11 @@
         "section": "Art. 52"
       },
       "discriminant": "proposed",
-      "rule": "ccnl/lavoro-domestico-convivente-orario-ridotto:pension_fund",
-      "calculation": "pension_fund",
-      "state": "not_applicable",
+      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json",
+      "calculation": "pension_fund (not computed)",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 52 (PDF p. 53): the parties 'concordano di istituire' a pension fund 'con modalità da concordare entro tre mesi'. Without those terms and a fund no contribution of 1% and 0.55% is due; a search on 22 December 2026 found neither"
+      "remediation": "Art. 52 leaves the fund to a later agreement, but a Pensplan sheet (domestic work, Confedilizia) lists Laborfonds with domestic workers since 1 August 2009 at 1% of the employer and 0.55% of the worker on the TFR base. Find the act that admits the workers of this CCNL to a fund, then post the contribution of a worker who joins"
     },
     {
       "id": "seniority_increments_biennial",
@@ -804,7 +804,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_the_notice_indemnity_from_25_weekly_hours[lavoro-domestico-convivente-orario-ridotto-2025-507.64]",
-        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_the_notice_indemnity_from_25_weekly_hours[lavoro-domestico-convivente-orario-ridotto-2020-1111.16]"
+        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_the_notice_indemnity_from_25_weekly_hours[lavoro-domestico-convivente-orario-ridotto-2020-1111.16]",
+        "tests/mutation/ccnl_engine/termination/notice/test_domestic.py::test_the_resignation_is_halved_from_25_hours[lavoro-domestico-convivente-orario-ridotto]"
       ],
       "remediation": "Recheck the linked tests against art. 40 c. 1 when the text changes"
     },
