@@ -371,7 +371,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/ced-assoced",
       "ruleset_version": "2026.2",
-      "source_hash": "ae1bcad08adb8194d96a25ac19aa34fb1b2c1f7e40c127eeed13493dcd77e56d",
+      "source_hash": "e2e78a4e2b90f41faa79eac573e9ab8df630c9d0e3d10e3334191424a1643515",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/ced-assoced.json.gz"
@@ -1717,7 +1717,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pelli-cuoio-industria-assopellettieri",
       "ruleset_version": "2026.2",
-      "source_hash": "79748780746abd4747eb64f0cd4c0d9e4890ae2e3d35860fd56b3c8ae55fbaf3",
+      "source_hash": "18d7029681ff94e9b45cf92ef800d6225020bfdfec56b7e785fb5ad367a6a2dd",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/pelli-cuoio-industria-assopellettieri.json.gz"

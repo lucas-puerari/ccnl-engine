@@ -39,8 +39,10 @@ def _ctx(started: date, ended: date, competence: date) -> RunContext:
 @pytest.mark.parametrize(
     ("started", "ended", "competence", "left_out"),
     [
-        (date(2026, 1, 1), date(2026, 10, 1), date(2026, 3, 1), False),
-        (date(2026, 1, 1), date(2026, 9, 30), date(2026, 3, 1), True),
+        (date(2026, 1, 1), date(2026, 9, 30), date(2026, 3, 1), False),
+        (date(2026, 1, 1), date(2026, 9, 29), date(2026, 3, 1), True),
+        (date(2026, 4, 1), date(2027, 3, 31), date(2026, 5, 1), False),
+        (date(2026, 4, 2), date(2027, 3, 31), date(2026, 5, 1), True),
         (date(2025, 6, 1), date(2026, 5, 31), date(2026, 3, 1), True),
         (date(2025, 6, 1), date(2026, 5, 31), date(2025, 7, 1), True),
         (date(2025, 3, 1), date(2026, 5, 31), date(2025, 7, 1), False),
@@ -48,6 +50,8 @@ def _ctx(started: date, ended: date, competence: date) -> RunContext:
     ids=[
         "nine_months_in_the_year",
         "a_day_short",
+        "april_to_december",
+        "a_day_after_the_first_of_april",
         "twelve_months_split_over_two_years",
         "seven_months_in_the_first_year",
         "ten_months_in_the_first_year",
@@ -58,7 +62,7 @@ def test_the_months_of_the_year_decide(
 ) -> None:
     """Only the part of the fixed term within the year of the run counts.
 
-    As for every ``minimum_fixed_term_months``, the end must come at least
-    the months after the start (``ends_within``).
+    As for every ``minimum_fixed_term_months``, the last day of work ends
+    the months (``falls_short``).
     """
     assert excluded(_FASA, _ctx(started, ended, competence)) is left_out
