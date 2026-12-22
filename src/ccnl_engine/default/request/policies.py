@@ -92,12 +92,12 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
     "Employment.employment_period": requires_fact(
         "base_salary",
         "employment.employment_period",
-        _REPORTED,
+        _PENDING,
         "an employment whose start is not stated: a full month and full "
         "ratei without a blocker, even for a hire or a termination within the "
         "month; a run after the first has a missing_fact opening_state blocker "
         "unless its opening state is stated, and one of a member of a pension "
-        "fund with a minimum service a missing_fact employment_period one",
+        "fund with a minimum service a pension_fund_service_unknown one",
     ),
     "Employment.weekly_hours": requires_fact(
         "base_salary",

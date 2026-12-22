@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
+    IssueCause,
 )
 from ccnl_engine.fund.models import FundContributionBase
 from ccnl_engine.pension_fund.rules import (
@@ -102,7 +103,7 @@ SERVICE_UNKNOWN = CalculationIssue(
         "Employment.employment_period"
     ),
     status=CalculationStatus.INCOMPLETE,
-    fact="employment_period",
+    cause=IssueCause.CONDITION,
 )
 #: A fund on a conventional base needs the enrolment to state it.
 CONVENTIONAL_BASE_UNKNOWN = CalculationIssue(

@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from ccnl_engine import Employment
-from ccnl_engine.decision.models import CalculationStatus
+from ccnl_engine.decision.models import CalculationStatus, IssueCause
 from ccnl_engine.inputs import EmploymentPeriod, PensionFundEnrolment, Permanent
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 from tests.knowledge.ccnl_engine.support import regular_period
@@ -76,11 +76,14 @@ def test_the_uninterrupted_service_counts_before_the_hiring() -> None:
     assert _worker(_run(3, period)) == Decimal("11.61")
 
 
-def test_no_service_is_a_missing_fact() -> None:
-    """The rates are charged and the run waits for the hiring."""
+def test_no_service_is_a_blocker() -> None:
+    """The rates are charged and the run waits for the hiring.
+
+    The period itself is among the facts the run assumed.
+    """
     result = _run(4, None)
     issues = [i for i in result.issues if i.code == _UNKNOWN]
-    assert [(i.fact, i.blocks) for i in issues] == [("employment_period", True)]
+    assert [(i.cause, i.blocks) for i in issues] == [(IssueCause.CONDITION, True)]
     (issue,) = issues
     assert issue.capability == "pension_fund_contribution"
     assert issue.status is CalculationStatus.INCOMPLETE
