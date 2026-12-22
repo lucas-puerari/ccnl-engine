@@ -124,6 +124,10 @@
       {
         "kind": "info",
         "text": "TRATTAMENTO INTEGRATIVO SPECIALE (L. 199/2025 art. 1 cc. 18-21): for the work of 1 January - 30 September 2026 of a worker who asked for it (PriorYearTaxFacts.special_supplement_requested) with 2025 employment income up to 40,000 EUR, in an employer of food service, tourism or thermal establishments (EmployerProfile.activity), the engine pays 15% of the gross pay of the night hours and of the holiday overtime (AdE circ. 26/E/2023 par. 2: 'calcolata sulla retribuzione lorda'), outside income, as a credit the employer recovers in F24 (capability special_supplement)."
+      },
+      {
+        "kind": "source",
+        "text": "EXTRA AND SURROGA (arts. 104 and 164 of the CCNL of 8 February 2018, https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf, sha256 32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85, PDF pp. 90 and 119-120, read on the page images; table replaced by the accordo integrativo of 26 June 2024, https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf, sha256 0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922, PDF p. 7): art. 104 c. 1 allows the direct hire 'per una durata non superiore a tre giorni' for special services; art. 164 c. 1 leaves the pay to the territorial agreements and c. 3 sets the national hourly rate 'in mancanza', saving better conditions. The caller states the role extra, the level (4 to 7) and the hours of each service (ContributableHours.services of PeriodFacts.ordinary_hours_worked): each service is paid at least four hours. The rate pays every institute, 'diretti ed indiretti': no extra month, no leave, no paid holiday, no TFR and no seasonal supplement of art. 95. A territorial or better rate is a fact of the employer: the caller states the hourly amount it adds as PeriodFacts.hourly_pay_elements; not stated, the run pays the national rate with a non-blocking notice. The share of the service percentage of c. 2 belongs to the percentage-paid staff, not modelled. The 20% of c. 4 for the extra staff of the stabilimenti balneari is not applied by itself: the caller states it as an hourly element. Example, June 2026, level 5 at 15.93: services of 2 and 5 hours pay (4 + 5) x 15.93 = 143.37."
       }
     ]
   },
@@ -404,6 +408,54 @@
             "verified_at": "2026-10-13T06:13:39Z",
             "verification_status": "verified",
             "review_id": "2026-10-13-ai-production"
+          }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "11.88"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "3.62"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fonte-istruzioni-aziende-2025-11",
+                "title": "Fon.Te., Istruzioni operative per le aziende, 28 novembre 2025",
+                "kind": "associazione",
+                "url": "https://fondofonte.it/wp-content/uploads/2025/11/11_2025_ISTRUZIONI-OPERATIVE-PER-LE-AZIENDE_28.11.25.pdf",
+                "published_on": "2025-11-28",
+                "sha256": "96d5275f584b7f52ffdcd4dcb883370e51cb1886657789cb584564ac6c54916a"
+              },
+              "page": "11",
+              "section": "Le quote di iscrizione, point 1",
+              "quote": "Le spese di adesione da pagare una tantum, al momento dell’iscrizione per ciascun iscritto esplicito o tacito da inserire nella prima distinta di contribuzione utile, sono: 1. Per i lavoratori dipendenti 15,50 €, di cui € 11,88 a carico del datore di lavoro ed € 3,62 a carico del lavoratore"
+            },
+            "transformation": "Employer 11.88 and worker 3.62, once, in the month the worker joins the fund (PensionFundEnrolment.enrolled_on); the employer share is a fund contribution (10% solidarity, deduction cap), the worker share is withheld.",
+            "note": "The CCNL of 8 February 2018 sets the same fee, art. 185 c. 3 (PDF p. 129): 'una quota una tantum, non utile ai fini pensionistici, da versarsi all'atto dell'iscrizione, pari a euro 15,50 di cui euro 11,88 a carico dell'azienda e euro 3,62 a carico del lavoratore'. Art. 185 c. 1 names Fon.Te. as the fund of the workers of every sector of the CCNL, the ristorazione collettiva included. The renewal of 5 June 2024 does not touch art. 185. valid_from is the first day of the bundled tax year.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T19:45:25Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T19:45:25Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-fonte-enrolment-fee"
+            }
           }
         }
       }
@@ -930,7 +982,7 @@
             "section": "Titolo IV, Capo IV, Art. 89 c. 1 - Stagionalità",
             "quote": "(1) Si considerano aziende di stagione quelle che osservano, nel corso dell'anno, uno o più periodi di chiusura al pubblico, nel rispetto delle vigenti disposizioni in materia."
           },
-          "transformation": "A business with one or more periods of closing to the public in the year is a seasonal business ('seasonal'): the half pay left of art. 96 c. 1 is owed only by it. The ordinary business is the default; the notice of art. 208 has no seasonal schedule, so the option changes nothing else.",
+          "transformation": "A business with one or more periods of closing to the public in the year is a seasonal business ('seasonal'): the half pay left of art. 96 c. 1 is owed only by it. The ordinary business is the default; the notice of art. 208 has no seasonal schedule, so the option does not change it. The option also selects the supplement of art. 95 and, for a seasonal fixed term, the rest of art. 127.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -940,6 +992,903 @@
             "verification_status": "verified",
             "review_id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-seasonal-business"
           }
+        }
+      }
+    },
+    "hourly_pay": {
+      "rates": [
+        {
+          "role": "extra",
+          "level": "4",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-01",
+                "valid_until": "2025-06-01",
+                "value": "15.60",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "4 14,88 € 15,60 € 16,17 € 16,74 € 17,17 € 17,75 €"
+                  },
+                  "transformation": "Column giu-24 of the row of level 4, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T19:45:25Z",
+                    "effective_from": "2024-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T19:45:25Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-06-01",
+                "valid_until": "2026-06-01",
+                "value": "16.17",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "4 14,88 € 15,60 € 16,17 € 16,74 € 17,17 € 17,75 €"
+                  },
+                  "transformation": "Column giu-25 of the row of level 4, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T19:45:25Z",
+                    "effective_from": "2025-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T19:45:25Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-06-01",
+                "valid_until": "2027-06-01",
+                "value": "16.74",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "4 14,88 € 15,60 € 16,17 € 16,74 € 17,17 € 17,75 €"
+                  },
+                  "transformation": "Column giu-26 of the row of level 4, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T19:45:25Z",
+                    "effective_from": "2026-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T19:45:25Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras"
+                  }
+                }
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": "2027-12-01",
+                "value": "17.17",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "4 14,88 € 15,60 € 16,17 € 16,74 € 17,17 € 17,75 €"
+                  },
+                  "transformation": "Column giu-27 of the row of level 4, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T19:45:25Z",
+                    "effective_from": "2027-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T19:45:25Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras"
+                  }
+                }
+              },
+              {
+                "valid_from": "2027-12-01",
+                "valid_until": null,
+                "value": "17.75",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "4 14,88 € 15,60 € 16,17 € 16,74 € 17,17 € 17,75 €"
+                  },
+                  "transformation": "Column dic-27 of the row of level 4, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T19:45:25Z",
+                    "effective_from": "2027-12-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T19:45:25Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "extra",
+          "level": "5",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-01",
+                "valid_until": "2025-06-01",
+                "value": "14.84",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "5 14,16 € 14,84 € 15,39 € 15,93 € 16,34 € 16,89 €"
+                  },
+                  "transformation": "Column giu-24 of the row of level 5, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T19:45:25Z",
+                    "effective_from": "2024-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T19:45:25Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-06-01",
+                "valid_until": "2026-06-01",
+                "value": "15.39",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "5 14,16 € 14,84 € 15,39 € 15,93 € 16,34 € 16,89 €"
+                  },
+                  "transformation": "Column giu-25 of the row of level 5, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T19:45:25Z",
+                    "effective_from": "2025-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T19:45:25Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-06-01",
+                "valid_until": "2027-06-01",
+                "value": "15.93",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "5 14,16 € 14,84 € 15,39 € 15,93 € 16,34 € 16,89 €"
+                  },
+                  "transformation": "Column giu-26 of the row of level 5, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T19:45:25Z",
+                    "effective_from": "2026-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T19:45:25Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras"
+                  }
+                }
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": "2027-12-01",
+                "value": "16.34",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "5 14,16 € 14,84 € 15,39 € 15,93 € 16,34 € 16,89 €"
+                  },
+                  "transformation": "Column giu-27 of the row of level 5, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T19:45:25Z",
+                    "effective_from": "2027-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T19:45:25Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras"
+                  }
+                }
+              },
+              {
+                "valid_from": "2027-12-01",
+                "valid_until": null,
+                "value": "16.89",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "5 14,16 € 14,84 € 15,39 € 15,93 € 16,34 € 16,89 €"
+                  },
+                  "transformation": "Column dic-27 of the row of level 5, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T19:45:25Z",
+                    "effective_from": "2027-12-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T19:45:25Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "extra",
+          "level": "6s",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-01",
+                "valid_until": "2025-06-01",
+                "value": "14.21",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "6s 13,56 € 14,21 € 14,74 € 15,26 € 15,65 € 16,17 €"
+                  },
+                  "transformation": "Column giu-24 of the row of level 6s, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T19:45:25Z",
+                    "effective_from": "2024-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T19:45:25Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-06-01",
+                "valid_until": "2026-06-01",
+                "value": "14.74",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "6s 13,56 € 14,21 € 14,74 € 15,26 € 15,65 € 16,17 €"
+                  },
+                  "transformation": "Column giu-25 of the row of level 6s, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T19:45:25Z",
+                    "effective_from": "2025-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T19:45:25Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-06-01",
+                "valid_until": "2027-06-01",
+                "value": "15.26",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "6s 13,56 € 14,21 € 14,74 € 15,26 € 15,65 € 16,17 €"
+                  },
+                  "transformation": "Column giu-26 of the row of level 6s, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T19:45:25Z",
+                    "effective_from": "2026-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T19:45:25Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras"
+                  }
+                }
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": "2027-12-01",
+                "value": "15.65",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "6s 13,56 € 14,21 € 14,74 € 15,26 € 15,65 € 16,17 €"
+                  },
+                  "transformation": "Column giu-27 of the row of level 6s, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T19:45:25Z",
+                    "effective_from": "2027-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T19:45:25Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras"
+                  }
+                }
+              },
+              {
+                "valid_from": "2027-12-01",
+                "valid_until": null,
+                "value": "16.17",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "6s 13,56 € 14,21 € 14,74 € 15,26 € 15,65 € 16,17 €"
+                  },
+                  "transformation": "Column dic-27 of the row of level 6s, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T19:45:25Z",
+                    "effective_from": "2027-12-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T19:45:25Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "extra",
+          "level": "6",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-01",
+                "valid_until": "2025-06-01",
+                "value": "14.04",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "6 13,39 € 14,04 € 14,55 € 15,07 € 15,45 € 15,97 €"
+                  },
+                  "transformation": "Column giu-24 of the row of level 6, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T19:45:25Z",
+                    "effective_from": "2024-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T19:45:25Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-06-01",
+                "valid_until": "2026-06-01",
+                "value": "14.55",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "6 13,39 € 14,04 € 14,55 € 15,07 € 15,45 € 15,97 €"
+                  },
+                  "transformation": "Column giu-25 of the row of level 6, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T19:45:25Z",
+                    "effective_from": "2025-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T19:45:25Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-06-01",
+                "valid_until": "2027-06-01",
+                "value": "15.07",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "6 13,39 € 14,04 € 14,55 € 15,07 € 15,45 € 15,97 €"
+                  },
+                  "transformation": "Column giu-26 of the row of level 6, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T19:45:25Z",
+                    "effective_from": "2026-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T19:45:25Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras"
+                  }
+                }
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": "2027-12-01",
+                "value": "15.45",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "6 13,39 € 14,04 € 14,55 € 15,07 € 15,45 € 15,97 €"
+                  },
+                  "transformation": "Column giu-27 of the row of level 6, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T19:45:25Z",
+                    "effective_from": "2027-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T19:45:25Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras"
+                  }
+                }
+              },
+              {
+                "valid_from": "2027-12-01",
+                "valid_until": null,
+                "value": "15.97",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "6 13,39 € 14,04 € 14,55 € 15,07 € 15,45 € 15,97 €"
+                  },
+                  "transformation": "Column dic-27 of the row of level 6, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T19:45:25Z",
+                    "effective_from": "2027-12-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T19:45:25Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "extra",
+          "level": "7",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-01",
+                "valid_until": "2025-06-01",
+                "value": "13.13",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "7 12,53 € 13,13 € 13,62 € 14,10 € 14,46 € 14,94 €"
+                  },
+                  "transformation": "Column giu-24 of the row of level 7, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T19:45:25Z",
+                    "effective_from": "2024-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T19:45:25Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-06-01",
+                "valid_until": "2026-06-01",
+                "value": "13.62",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "7 12,53 € 13,13 € 13,62 € 14,10 € 14,46 € 14,94 €"
+                  },
+                  "transformation": "Column giu-25 of the row of level 7, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T19:45:25Z",
+                    "effective_from": "2025-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T19:45:25Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-06-01",
+                "valid_until": "2027-06-01",
+                "value": "14.10",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "7 12,53 € 13,13 € 13,62 € 14,10 € 14,46 € 14,94 €"
+                  },
+                  "transformation": "Column giu-26 of the row of level 7, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T19:45:25Z",
+                    "effective_from": "2026-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T19:45:25Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras"
+                  }
+                }
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": "2027-12-01",
+                "value": "14.46",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "7 12,53 € 13,13 € 13,62 € 14,10 € 14,46 € 14,94 €"
+                  },
+                  "transformation": "Column giu-27 of the row of level 7, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T19:45:25Z",
+                    "effective_from": "2027-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T19:45:25Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras"
+                  }
+                }
+              },
+              {
+                "valid_from": "2027-12-01",
+                "valid_until": null,
+                "value": "14.94",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "7 12,53 € 13,13 € 13,62 € 14,10 € 14,46 € 14,94 €"
+                  },
+                  "transformation": "Column dic-27 of the row of level 7, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T19:45:25Z",
+                    "effective_from": "2027-12-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T19:45:25Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "minimum_service_hours": "4",
+      "minimum_service_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-ccnl-2018-02-08",
+            "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "published_on": "2018-02-08",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          "page": "119",
+          "section": "Art. 164 c. 3 - Retribuzione dei lavoratori extra e di surroga",
+          "quote": "In mancanza della disciplina di cui al comma 1, fatte salve le condizioni di miglior favore in vigore, il compenso orario omnicomprensivo lordo rapportato ad un servizio minimo di quattro ore è fissato nella seguente misura:"
+        },
+        "note": "Each separate service of an extra paid by the table is paid at least four hours, the reading the maintainer decision of 2026-12-07 takes for the same words of the CCNL Turismo, art. 155 c. 3 (worker-favourable reading of 'rapportato ad un servizio minimo di quattro ore').",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-22T19:45:25Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T19:45:25Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras"
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-accordo-integrativo-2024-06-26",
+            "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+            "kind": "tabella_retributiva",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+            "published_on": "2024-06-26",
+            "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+          },
+          "page": "7",
+          "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+          "quote": "La retribuzione dei lavoratori extra e di surroga di cui all’art. 164 e, in particolare, il compenso orario omnicomprensivo lordo rapportato ad un servizio minimo di quattro ore di cui al comma 3 dello stesso art., è fissato nella seguente misura."
+        },
+        "note": "The caller selects the role extra and the level. All-inclusive (art. 164 c. 3 of the 2018 text, PDF p. 120): 'comprensivo degli effetti derivanti da tutti gli istituti economici diretti ed indiretti, determinati per contratto nazionale e/o aziendale e/o territoriale, ivi compresi i ratei di tredicesima e quattordicesima mensilità, nonché di trattamento di fine rapporto'.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-22T19:45:25Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T19:45:25Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras"
         }
       }
     }
@@ -4757,7 +5706,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "c1bff10f0f76a6176dad7b9ca00ec85b848c71c5e672583911809b3c62a0fc44",
+    "source_hash": "20169d71aae2e3d750a61948294ca92cfe5520b98eeee16fc2dd49742efb4638",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5195,18 +6144,18 @@
           "section": "Titolo V, Capo III, Art. 127 cc. 1, 2 and 5 - Riposi compensativi lavoratori stagionali in aziende di stagione",
           "quote": "(1) Le prestazioni lavorative straordinarie eccedenti il normale orario di lavoro settimanale potranno dare luogo, per i lavoratori stagionali, anziché al trattamento economico di cui all'articolo 125, al godimento di riposi compensativi di pari durata alla scadenza del contratto a termine che in tal caso deve intendersi automaticamente prorogato. (2) I permessi non goduti di cui all'articolo 114 concorrono, insieme ai riposi compensativi del lavoro straordinario, alla proroga del contratto a termine. [...] (5) Il dipendente che non intenda avvalersi di quanto previsto dal presente articolo è tenuto a darne comunicazione scritta al datore di lavoro all'atto dell'assunzione."
         },
-        "transformation": "The overtime a seasonal (fixed-term) worker rests (OvertimeEvent.banked) pays nothing in the month: a rest of equal length replaces the whole economic treatment of art. 125, hour and premium (overtime_bank_share 0); only a fixed-term worker banks (overtime_bank_fixed_term_only). The rest, with the permits not taken (c. 2), is taken at the term, which is extended by it: the caller states the later last day (EmploymentPeriod.ended_on after FixedTerm.term_ends_on) and the run pays those days as ordinary pay. A worker who opts out in writing at hire (c. 5) is not banked: the caller states the hours unbanked and they are paid by arts. 125-126.",
+        "transformation": "The overtime a seasonal worker of a seasonal business rests (OvertimeEvent.banked) pays nothing in the month: a rest of equal length replaces the whole economic treatment of art. 125, hour and premium (overtime_bank_share 0); only such a worker banks (overtime_bank_seasonal_only): the heading reads 'lavoratori stagionali in aziende di stagione', that is a fixed term for the seasonal activities of DPR 1525/1963 (art. 89 c. 2, FixedTerm.naspi_exclusion seasonal) with an employer that closes to the public in the year (art. 89 c. 1, option seasonal_business 'seasonal'); any other worker is paid by art. 126 and his banked hours are refused. The rest, with the permits not taken (c. 2), is taken at the term, which is extended by it: the caller states the later last day (EmploymentPeriod.ended_on after FixedTerm.term_ends_on) and the run pays those days as ordinary pay. A worker who opts out in writing at hire (c. 5) is not banked: the caller states the hours unbanked and they are paid by arts. 125-126.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-12-19T10:00:00Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-19T10:00:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T19:58:22Z",
           "verification_status": "verified",
-          "review_id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-seasonal-compensatory-rest"
+          "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-seasonal-rest-scope"
         }
       },
-      "overtime_bank_fixed_term_only": true,
+      "overtime_bank_seasonal_only": true,
       "rest_extension_26ths": {
         "status": "verified",
         "location": {
@@ -5222,15 +6171,15 @@
           "section": "Titolo V, Capo III, Art. 127 cc. 3-4 - Riposi compensativi lavoratori stagionali in aziende di stagione",
           "quote": "(3) Conseguentemente il calcolo dei soli ratei di ferie e tredicesima e quattordicesima mensilità terrà conto dell'intera diversa durata del rapporto e la eventuale frazione di mese darà luogo alla liquidazione di tanti ventiseiesimi di un dodicesimo delle gratifiche e delle ferie suddette per quante sono le giornate risultanti. (4) E' comunque escluso da tale criterio di computo il trattamento di fine rapporto."
         },
-        "transformation": "A fixed term whose last day is past its agreed term (EmploymentPeriod.ended_on after FixedTerm.term_ends_on) is extended by the rest: its 13th, 14th and ferie count a fraction of a month in 26ths of a twelfth (working days, six a week). Read for the worker (general criterion of 2026-12-06), the clause never pays less than the cumulated fractions of arts. 135 c. 9 and 183-184 that apply to the other workers: the 13th and the 14th take the higher of the two counts over their window, the ferie the higher credit month by month (the balance keeps only the days summed); the permits keep their rule. The engine is not told why the contract ran past its term: any fixed term ended after term_ends_on is read as extended, which pays no less than the CCNL's own count. C. 4 keeps the TFR out of 'tale criterio di computo': the TFR follows its own rule (art. 2120 c.c.) and accrues on the pay of the extension (worker-favourable reading of an ambiguous clause, general criterion of 2026-12-06); the reading that would leave the extension out of the TFR base is not applied.",
+        "transformation": "The seasonal fixed term of a seasonal business (art. 89: FixedTerm.naspi_exclusion seasonal and option seasonal_business seasonal) whose last day is past its agreed term (EmploymentPeriod.ended_on after FixedTerm.term_ends_on) is extended by the rest: its 13th, 14th and ferie count a fraction of a month in 26ths of a twelfth (working days, six a week). Read for the worker (general criterion of 2026-12-06), the clause never pays less than the cumulated fractions of arts. 135 c. 9 and 183-184 that apply to the other workers: the 13th and the 14th take the higher of the two counts over their window, the ferie the higher credit month by month (the balance keeps only the days summed); the permits keep their rule. The engine is not told why the contract ran past its term: such a term ended after term_ends_on is read as extended, which pays no less than the CCNL's own count. C. 4 keeps the TFR out of 'tale criterio di computo': the TFR follows its own rule (art. 2120 c.c.) and accrues on the pay of the extension (worker-favourable reading of an ambiguous clause, general criterion of 2026-12-06); the reading that would leave the extension out of the TFR base is not applied.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-12-19T10:00:00Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-19T10:00:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T19:58:22Z",
           "verification_status": "verified",
-          "review_id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-seasonal-compensatory-rest"
+          "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-seasonal-rest-scope"
         }
       },
       "supplement_bands": [
@@ -7276,6 +8225,81 @@
         ],
         "findings": [
           "Art. 65 c. 3 (PDF p. 72): training held outside the shift is paid and does not count in the working time; no rate is set: the ordinary hourly pay of the apprentice, no premium."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-fonte-enrolment-fee",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The Fon.Te. enrolment fee: the fund's operating instructions of 28 November 2025 (p. 11) against art. 185 c. 3 of the CCNL of 8 February 2018 (PDF p. 129, page image).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://fondofonte.it/wp-content/uploads/2025/11/11_2025_ISTRUZIONI-OPERATIVE-PER-LE-AZIENDE_28.11.25.pdf",
+            "sha256": "96d5275f584b7f52ffdcd4dcb883370e51cb1886657789cb584564ac6c54916a"
+          },
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "The enrolment fee of 15.50 EUR, 11.88 of the employer and 3.62 of the worker, was not modelled: art. 185 c. 3 and the fund's current instructions give the same split.",
+          "Art. 185 c. 1 applies Fon.Te. to the workers 'dei Settori regolamentati dal presente Contratto'; the renewal of 5 June 2024 does not amend art. 185."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The hourly pay of the extra and surroga staff: art. 164 of the CCNL of 8 February 2018 (PDF pp. 119-120, page images) and the table of the accordo integrativo of 26 June 2024 (p. 7, text layer).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.hourly_pay"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+            "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+          },
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "The table of the five levels was not in the bundle: 25 hourly rates from June 2024 to December 2027 added, the printed totals kept where the rounded increments differ by a cent (e.g. level 5 in June 2026: 15.93, the increments give 15.94).",
+          "The rate is all-inclusive by art. 164 c. 3: the seasonal supplement of art. 95 is not added to it."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-seasonal-rest-scope",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whom the compensatory rest of art. 127 concerns: art. 127 (PDF p. 100, page image) and art. 89 (p. 85, OCR of the page image) of the CCNL of 8 February 2018.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bank_share",
+          "work_rules.time_supplements.overtime_bank_seasonal_only",
+          "work_rules.time_supplements.rest_extension_26ths"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Art. 127 is headed 'Riposi compensativi lavoratori stagionali in aziende di stagione' and its c. 1 reads 'per i lavoratori stagionali': the bank was open to every fixed-term worker, so 10 banked hours of a level 4 in an ordinary business paid nothing instead of the 127.94 of art. 126 (June 2026). It is now kept to the seasonal fixed term (art. 89 c. 2, DPR 1525/1963) of a seasonal business (art. 89 c. 1); the 26ths of c. 3 follow the same scope."
         ]
       }
     ],

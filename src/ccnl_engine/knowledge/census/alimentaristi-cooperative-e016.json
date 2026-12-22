@@ -1972,11 +1972,13 @@
         "section": "Art. 24"
       },
       "discriminant": "apprentice",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
-      "calculation": "src/ccnl_engine: termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for termination_notice/apprentice (Art. 24); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+      "rule": "src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_alimentaristi_cooperative_notice_text.py::test_the_end_of_an_apprenticeship_takes_fifteen_days"
+      ],
+      "remediation": "Art. 24; recheck at the next renewal."
     },
     {
       "id": "termination_notice_gross_misconduct",
@@ -1987,11 +1989,13 @@
         "section": "Art. 55 B"
       },
       "discriminant": "gross_misconduct",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
-      "calculation": "src/ccnl_engine: termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for termination_notice/gross_misconduct (Art. 55 B); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+      "rule": "src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_alimentaristi_cooperative_notice_text.py::test_a_dismissal_for_grave_faults_owes_none"
+      ],
+      "remediation": "Art. 55 B; recheck at the next renewal."
     },
     {
       "id": "termination_notice_level_and_seniority",
@@ -2002,11 +2006,19 @@
         "section": "Art. 56"
       },
       "discriminant": "level_and_seniority",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
-      "calculation": "src/ccnl_engine: termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for termination_notice/level_and_seniority (Art. 56); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+      "rule": "src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_alimentaristi_cooperative_notice_text.py::test_the_days_by_level_and_service[first]",
+        "tests/knowledge/ccnl_engine/termination/test_alimentaristi_cooperative_notice_text.py::test_the_days_by_level_and_service[second-impiegato]",
+        "tests/knowledge/ccnl_engine/termination/test_alimentaristi_cooperative_notice_text.py::test_the_days_by_level_and_service[second-other]",
+        "tests/knowledge/ccnl_engine/termination/test_alimentaristi_cooperative_notice_text.py::test_the_days_by_level_and_service[impiegati]",
+        "tests/knowledge/ccnl_engine/termination/test_alimentaristi_cooperative_notice_text.py::test_the_days_by_level_and_service[operai]",
+        "tests/knowledge/ccnl_engine/termination/test_alimentaristi_cooperative_notice_text.py::test_the_start_of_the_term[operaio]",
+        "tests/knowledge/ccnl_engine/termination/test_alimentaristi_cooperative_notice_text.py::test_the_start_of_the_term[impiegato]"
+      ],
+      "remediation": "Art. 56; recheck at the next renewal."
     },
     {
       "id": "termination_notice_probation",
@@ -2017,11 +2029,14 @@
         "section": "Art. 16"
       },
       "discriminant": "probation",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
-      "calculation": "src/ccnl_engine: termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for termination_notice/probation (Art. 16); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+      "rule": "src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_alimentaristi_cooperative_notice_text.py::test_the_probation_owes_none[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_alimentaristi_cooperative_notice_text.py::test_the_probation_owes_none[resignation]"
+      ],
+      "remediation": "Art. 16; recheck at the next renewal."
     },
     {
       "id": "termination_notice_sugar_categories",

@@ -12,6 +12,7 @@ from ccnl_engine.compensation.rest_extension.rules import (
     extended,
     with_rest_extension,
 )
+from ccnl_engine.employment.fixed_term.inputs import NaspiExclusion
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.inputs import FixedTerm, Permanent
 from ccnl_engine.leave.types import MonthCredit
@@ -19,10 +20,13 @@ from ccnl_engine.leave.types import MonthCredit
 _FIPE = load_ccnl("pubblici-esercizi-fipe-angem")
 _TERM = date(2026, 9, 30)
 _HIRED = date(2026, 6, 1)
+_SEASONAL = {"seasonal_business": "seasonal"}
 
 
 def _term(term: date | None = _TERM) -> FixedTerm:
-    return FixedTerm(renewals=0, term_ends_on=term)
+    return FixedTerm(
+        renewals=0, naspi_exclusion=NaspiExclusion.SEASONAL, term_ends_on=term
+    )
 
 
 @pytest.mark.parametrize(
@@ -47,7 +51,7 @@ def test_extended(
 def test_an_extended_term_accrues_in_26ths() -> None:
     """Art. 127 c. 3: ratei and ferie by 26ths, never below the cumulated days."""
     ccnl = with_rest_extension(
-        _FIPE, _term(), EmploymentPeriod(_HIRED, date(2026, 10, 3))
+        _FIPE, _term(), EmploymentPeriod(_HIRED, date(2026, 10, 3)), _SEASONAL
     )
 
     rule = ccnl.parameters.accrual_rule
@@ -65,14 +69,15 @@ def test_an_extended_term_accrues_in_26ths() -> None:
 
 def test_a_term_not_extended_keeps_the_ccnl() -> None:
     """A term ended on time keeps the rule of the CCNL."""
-    assert with_rest_extension(_FIPE, _term(), EmploymentPeriod(_HIRED, _TERM)) is _FIPE
+    period = EmploymentPeriod(_HIRED, _TERM)
+    assert with_rest_extension(_FIPE, _term(), period, _SEASONAL) is _FIPE
 
 
 def test_a_ccnl_without_the_clause_is_kept() -> None:
     """A CCNL without the clause keeps its own rule."""
     turismo = load_ccnl("turismo-federalberghi")
     period = EmploymentPeriod(_HIRED, date(2026, 10, 3))
-    assert with_rest_extension(turismo, _term(), period) is turismo
+    assert with_rest_extension(turismo, _term(), period, _SEASONAL) is turismo
 
 
 @pytest.mark.parametrize("level", ["work_rules", "time_supplements"])
@@ -88,7 +93,7 @@ def test_a_ccnl_without_the_rules_is_kept(level: str) -> None:
         }
     )
     period = EmploymentPeriod(_HIRED, date(2026, 10, 3))
-    assert with_rest_extension(bare, _term(), period) is bare
+    assert with_rest_extension(bare, _term(), period, _SEASONAL) is bare
 
 
 @pytest.mark.parametrize("ferie", [False, True], ids=["no-ferie-rule", "no-leave"])
@@ -105,7 +110,7 @@ def test_without_a_ferie_rule_only_the_ratei_change(*, ferie: bool) -> None:
     )
     period = EmploymentPeriod(_HIRED, date(2026, 10, 3))
 
-    ccnl = with_rest_extension(bare, _term(), period)
+    ccnl = with_rest_extension(bare, _term(), period, _SEASONAL)
 
     assert ccnl.work_rules == bare.work_rules
     assert ccnl.parameters.accrual_rule is not None
@@ -113,3 +118,20 @@ def test_without_a_ferie_rule_only_the_ratei_change(*, ferie: bool) -> None:
         ccnl.parameters.accrual_rule.comparison
         is AccrualComparison.WORKING_DAYS_26_OR_CUMULATED
     )
+
+
+@pytest.mark.parametrize(
+    ("contract", "options"),
+    [
+        (_term(), {}),
+        (_term(), {"seasonal_business": "ordinary"}),
+        (FixedTerm(renewals=0, term_ends_on=_TERM), _SEASONAL),
+    ],
+    ids=["default-business", "ordinary-business", "not-seasonal"],
+)
+def test_only_a_seasonal_worker_of_a_seasonal_business_is_extended(
+    contract: FixedTerm, options: dict[str, str]
+) -> None:
+    """Art. 127: "lavoratori stagionali in aziende di stagione"."""
+    period = EmploymentPeriod(_HIRED, date(2026, 10, 3))
+    assert with_rest_extension(_FIPE, contract, period, options) is _FIPE

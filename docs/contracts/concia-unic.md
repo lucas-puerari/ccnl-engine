@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🟢 Verified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 68 verified / 1 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 70 verified / 1 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -70,6 +70,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | The overtime tiers of art. 35 against the engine's handling of weekly and daily tiers. | corrected | The weekly and daily tiers are all in the overtime bands; the engine splits the weekly ones from weekly_hours_before and flags overtime_tier_not_applied when a tier cannot be placed, as for Federmeccanica. The CCNL limitation described that run-level behaviour, not a missing rule: turned into an info note. |
 | 2026-12-13 | gpt-6-sol (ai) | Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked: Art. 31 b) and Art. 35 weekly weekday overtime bands, CNEL B101 PDF physical pp. 56, 58. | confirmed | R1 (2026-11-10-ai-weekly-overtime) — **MATCH**: 15% weekly hours 41–48, 25% hour 49, 35% from hour 50; CNEL SHA-256 matches; 2024–2026 renewal does not modify these clauses. Night per-day interpretation in the same array is **UNVERIFIABLE** (outside R1's weekly scope). |
 | 2026-12-22 | claude-opus-5-6 (ai) | The daily hour threshold of the overtime bands: which hours of the day it counts. | confirmed | Art. 35 row 8 (p. 58) pays night overtime 61% '1a ora' and 76% 'ore successive' without saying over what the first hour is counted. The daily count of the review that added the band is kept and the engine now applies it; the possible weekly count is recorded in the provenance as the alternative. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Previmoda: art. 56 of the CCNL of 21 January 2021 (PDF pp. 72-73), which the renewal of 7 March 2024 does not touch (read by OCR), with the enrolment fee of the fund's nota informativa in force from 1 July 2026 (p. 8). | corrected | The fund was not modelled: employer 2.00% plus 0.20% of insurance, worker 1.50% of the minimi tabellari, and the one-off fee of 5 EUR each. |
 
 ## Salary table
 

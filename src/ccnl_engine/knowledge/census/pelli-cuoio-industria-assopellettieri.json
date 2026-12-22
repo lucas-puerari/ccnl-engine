@@ -2113,7 +2113,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_previmoda_on_the_ern[no-increments]",
-        "tests/knowledge/ccnl_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_previmoda_on_the_ern[with-increments]"
+        "tests/knowledge/ccnl_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_previmoda_on_the_ern[with-increments]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_enrolment_fees_text.py::test_previmoda_in_the_month_of_joining"
       ],
       "remediation": "Recheck arts. 105 and 106 at the next renewal."
     },

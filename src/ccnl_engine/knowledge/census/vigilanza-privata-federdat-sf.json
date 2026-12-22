@@ -1092,11 +1092,17 @@
         "section": "Art. 164"
       },
       "discriminant": "sf_a_40",
-      "rule": "ccnl/vigilanza-privata-federdat-sf:termination_notice",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement notice 40 calendar days for A and collect a specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-sf.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_federdat_sf_notice_text.py::test_the_days_of_every_level[1-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_federdat_sf_notice_text.py::test_the_days_of_every_level[1-resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_federdat_sf_notice_text.py::test_the_days_of_every_level[200-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_federdat_sf_notice_text.py::test_the_days_of_every_level[200-resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_federdat_sf_notice_text.py::test_the_indemnity_of_a_dismissal[A-2291.93-2026-04-24]"
+      ],
+      "remediation": "Art. 164; recheck at the next renewal."
     },
     {
       "id": "termination_notice_sf_b_30",
@@ -1107,11 +1113,17 @@
         "section": "Art. 164"
       },
       "discriminant": "sf_b_30",
-      "rule": "ccnl/vigilanza-privata-federdat-sf:termination_notice",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement notice 30 calendar days for B and collect a specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-sf.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_federdat_sf_notice_text.py::test_the_days_of_every_level[1-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_federdat_sf_notice_text.py::test_the_days_of_every_level[1-resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_federdat_sf_notice_text.py::test_the_days_of_every_level[200-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_federdat_sf_notice_text.py::test_the_days_of_every_level[200-resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_federdat_sf_notice_text.py::test_the_indemnity_of_a_dismissal[B-1563.08-2026-04-14]"
+      ],
+      "remediation": "Art. 164; recheck at the next renewal."
     },
     {
       "id": "termination_notice_sf_cde_15",
@@ -1122,11 +1134,16 @@
         "section": "Art. 164"
       },
       "discriminant": "sf_cde_15",
-      "rule": "ccnl/vigilanza-privata-federdat-sf:termination_notice",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement notice 15 calendar days for C D E from half or end month and collect a specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-sf.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_federdat_sf_notice_text.py::test_the_days_of_every_level[1-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_federdat_sf_notice_text.py::test_the_days_of_every_level[1-resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_federdat_sf_notice_text.py::test_the_days_of_every_level[200-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_federdat_sf_notice_text.py::test_the_days_of_every_level[200-resignation]"
+      ],
+      "remediation": "Art. 164; recheck at the next renewal."
     },
     {
       "id": "termination_notice_sf_indemnity",
@@ -1137,11 +1154,16 @@
         "section": "Art. 164"
       },
       "discriminant": "sf_indemnity",
-      "rule": "ccnl/vigilanza-privata-federdat-sf:termination_notice",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement indemnity replacing unpaid notice and start on half/end month and collect a specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-sf.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_federdat_sf_notice_text.py::test_the_indemnity_of_a_dismissal[A-2291.93-2026-04-24]",
+        "tests/knowledge/ccnl_engine/termination/test_federdat_sf_notice_text.py::test_the_indemnity_of_a_dismissal[B-1563.08-2026-04-14]",
+        "tests/knowledge/ccnl_engine/termination/test_federdat_sf_notice_text.py::test_the_indemnity_of_a_dismissal[F-468.91-2026-03-30]",
+        "tests/knowledge/ccnl_engine/termination/test_federdat_sf_notice_text.py::test_the_worker_who_resigns_owes_the_same"
+      ],
+      "remediation": "Art. 164; recheck at the next renewal."
     },
     {
       "id": "termination_tfr_all",

@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
+    IssueCause,
 )
 from ccnl_engine.fund.models import FundContributionBase
 from ccnl_engine.pension_fund.rules import (
@@ -43,7 +44,8 @@ YOUNG_MEMBER_UNKNOWN = CalculationIssue(
     capability="pension_fund_contribution",
     message=(
         "the fund has a higher employer rate for members enrolled young "
-        "(Cometa: after 5 February 2021, before turning 35) and the enrolment "
+        "(Cometa: before turning 35, after 5 February 2021, orafi after 31 "
+        "December 2021) and the enrolment "
         "does not state it: the amounts shown use the base rate; state "
         "PensionFundEnrolment.young_member"
     ),
@@ -89,6 +91,19 @@ ENROLLED_ON_UNKNOWN = CalculationIssue(
     ),
     status=CalculationStatus.INCOMPLETE,
     fact="enrolled_on",
+)
+#: A fund with a minimum service needs the day of the hiring.
+SERVICE_UNKNOWN = CalculationIssue(
+    code="pension_fund_service_unknown",
+    capability="pension_fund_contribution",
+    message=(
+        "the fund owes its contributions after months of service with the "
+        "employer (Farmacie private art. 81: six) and the request does not "
+        "state the hiring: the amounts shown take them as completed; state "
+        "Employment.employment_period"
+    ),
+    status=CalculationStatus.INCOMPLETE,
+    cause=IssueCause.CONDITION,
 )
 #: A fund on a conventional base needs the enrolment to state it.
 CONVENTIONAL_BASE_UNKNOWN = CalculationIssue(

@@ -8,7 +8,8 @@ Three scales place an hour among the tiers:
   (``OvertimeEvent.yearly_overtime_hours_before``, Igiene ambientale art. 19
   c. 3).  It takes the place of the week when the event states the yearly
   hours and a band of its kind has a yearly threshold;
-- the day: the overtime hours of the earlier events of its date
+- the day: the overtime hours of the earlier events of its date, or every
+  hour worked in it, as the band counts them
   (:mod:`~ccnl_engine.working_time.overtime.day.rules`).
 
 On the weekly or yearly scale an hour takes the last tier it reached, or the
@@ -19,13 +20,18 @@ both a daily and a weekly threshold needs both reached.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Decimal
 from operator import itemgetter
 from typing import TYPE_CHECKING
 
 from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.working_time.overtime.day.rules import DailyCount, daily_hours_before
+from ccnl_engine.working_time.overtime.day.rules import (
+    DailyCount,
+    DayEvents,
+    daily_hours_before,
+    daily_overtime_before,
+)
 
 if TYPE_CHECKING:
     from ccnl_engine.event.facade import OvertimeEvent
@@ -47,11 +53,22 @@ class TierPosition:
         yearly: Whether ``start`` is on the yearly scale.
         daily: Overtime hours of the day before the event; ``None`` when the
             day has no position.
+        worked: Every hour worked in the day before the event; ``None`` when
+            not known.
     """
 
     start: Decimal | None
     yearly: bool = False
     daily: Decimal | None = None
+    worked: Decimal | None = None
+
+    def in_day(self, band: OvertimeBand) -> Decimal | None:
+        """Return the hours of the day before the event, as ``band`` counts them.
+
+        Returns:
+            The overtime hours or every hour worked; ``None`` when not known.
+        """
+        return self.worked if band.daily_count is DailyCount.WORKED else self.daily
 
     def threshold(self, band: OvertimeBand) -> Decimal | None:
         """Return the threshold of ``band`` on the weekly or yearly scale.
@@ -81,10 +98,7 @@ class TierPosition:
         return (
             other is None
             and (self.threshold(band) is None or self.start is not None)
-            and (
-                band.hour_threshold_per_day is None
-                or (self.daily is not None and band.daily_count is DailyCount.OVERTIME)
-            )
+            and (band.hour_threshold_per_day is None or self.in_day(band) is not None)
         )
 
     def reached_after(self, band: OvertimeBand) -> Decimal:
@@ -98,20 +112,21 @@ class TierPosition:
         limit = self.threshold(band)
         if limit is not None and self.start is not None:
             after = max(after, limit - self.start)
-        if band.hour_threshold_per_day is not None and self.daily is not None:
-            after = max(after, band.hour_threshold_per_day - self.daily)
+        day = self.in_day(band)
+        if band.hour_threshold_per_day is not None and day is not None:
+            after = max(after, band.hour_threshold_per_day - day)
         return after
 
 
 def tier_position(
-    event: OvertimeEvent, matching: list[Tier], events: tuple[OvertimeEvent, ...]
+    event: OvertimeEvent, matching: list[Tier], day: DayEvents
 ) -> TierPosition | None:
     """Return the position of ``event`` among the tiers of its bands.
 
     Args:
         event: The event to place.
         matching: The bands of its kind with their supplement.
-        events: The overtime events of the run; empty for ``event`` alone.
+        day: The work of the run; without overtime for ``event`` alone.
 
     Returns:
         The weekly or yearly position when the event states it, with the
@@ -120,13 +135,15 @@ def tier_position(
     """
     if not matching:
         return None
-    daily = daily_hours_before(event, events or (event,))
+    placed_in = day if day.overtime else replace(day, overtime=(event,))
+    daily = daily_overtime_before(event, placed_in.overtime)
+    worked = daily_hours_before(event, placed_in)
     yearly = event.yearly_overtime_hours_before
     if yearly is not None and any(
         b.hour_threshold_per_year is not None for b, _ in matching
     ):
-        return TierPosition(yearly, yearly=True, daily=daily)
-    position = TierPosition(event.weekly_hours_before, daily=daily)
+        return TierPosition(yearly, yearly=True, daily=daily, worked=worked)
+    position = TierPosition(event.weekly_hours_before, daily=daily, worked=worked)
     if position.start is not None:
         return position
     placed = [b.hour_threshold_per_day for b, _ in matching if position.places(b)]

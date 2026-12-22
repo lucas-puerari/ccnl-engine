@@ -854,11 +854,14 @@
         "section": "Protocollo n. 2"
       },
       "discriminant": "contribution basis 13 months; contributo mensile verrà calcolato e trattenuto sul minimo contrattuale afferente i singoli periodi mensili, per 13 mensilità;",
-      "rule": "No executable bundle value for contribution_basis_13_months (contributo mensile verrà calcolato e trattenuto sul minimo contrattuale afferente i singoli periodi mensili, per 13 mensilità;)",
-      "calculation": "No clause-specific engine calculation is backed by bundle data",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Protocollo n. 2 contribution_basis_13_months in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_previmoda_text.py::test_calzature_in_the_month_of_joining",
+        "tests/knowledge/ccnl_engine/pension_fund/test_previmoda_text.py::test_calzature_on_the_thirteenth_payment"
+      ],
+      "remediation": "Recheck Protocollo n. 2 at the next renewal."
     },
     {
       "id": "pension_fund_home_worker_2_percent",
@@ -884,11 +887,13 @@
         "section": "Protocollo n. 2"
       },
       "discriminant": "ordinary employer 2 worker 1 5; il contributo a carico azienda sarà elevato al 2% del minimo contrattuale a far data dal 1 gennaio 2019.",
-      "rule": "No executable bundle value for ordinary_employer_2_worker_1_5 (il contributo a carico azienda sarà elevato al 2% del minimo contrattuale a far data dal 1 gennaio 2019.)",
-      "calculation": "No clause-specific engine calculation is backed by bundle data",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Protocollo n. 2 ordinary_employer_2_worker_1_5 in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_previmoda_text.py::test_calzature_in_the_month_of_joining"
+      ],
+      "remediation": "Recheck Protocollo n. 2 at the next renewal."
     },
     {
       "id": "pension_fund_registration_ten_eur",
@@ -899,11 +904,13 @@
         "section": "Protocollo n. 2"
       },
       "discriminant": "registration ten eur; All’atto dell’adesione di ogni lavoratore al Fondo è prevista una quota di iscrizione di euro",
-      "rule": "No executable bundle value for registration_ten_eur (All’atto dell’adesione di ogni lavoratore al Fondo è prevista una quota di iscrizione di euro)",
-      "calculation": "No clause-specific engine calculation is backed by bundle data",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Protocollo n. 2 registration_ten_eur in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_previmoda_text.py::test_calzature_in_the_month_of_joining"
+      ],
+      "remediation": "Recheck Protocollo n. 2 and the scheda dei costi of Previmoda."
     },
     {
       "id": "pension_fund_tfr_before_after_1993",
@@ -929,11 +936,13 @@
         "section": "Protocollo n. 2"
       },
       "discriminant": "additional 0 24 percent; contributo aggiuntivo a quello destinato alla previdenza complementare pari allo 0,24%",
-      "rule": "No executable bundle value for additional_0_24_percent (contributo aggiuntivo a quello destinato alla previdenza complementare pari allo 0,24%)",
-      "calculation": "No clause-specific engine calculation is backed by bundle data",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Protocollo n. 2 additional_0_24_percent in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_previmoda_text.py::test_calzature_in_the_month_of_joining"
+      ],
+      "remediation": "Recheck Protocollo n. 2 at the next renewal. The employer rate of the bundle, 2.24%, holds the 0.24%."
     },
     {
       "id": "piecework_adjustment_80_percent",

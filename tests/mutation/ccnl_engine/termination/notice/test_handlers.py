@@ -450,7 +450,7 @@ def test_the_cause_decides_who_owes(
             "fact",
         ),
         (
-            {"ccnl": "edilizia-ance-impiegati"},
+            {"ccnl": "calzaturiero-assocalzaturifici"},
             _notice(date(2026, 3, 10)),
             "notice_rule_missing",
             "rule",

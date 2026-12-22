@@ -2160,11 +2160,13 @@
         "section": "Art. 20 comma 8"
       },
       "discriminant": "apprentice_end",
-      "rule": "ccnl/telecomunicazioni-asstel:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 15 days at end of apprenticeship and in-lieu amount. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_tlc_notice_text.py::test_the_end_of_an_apprenticeship_takes_fifteen_days"
+      ],
+      "remediation": "Art. 20 comma 8; recheck at the next renewal."
     },
     {
       "id": "termination_notice_areas_a_b",
@@ -2175,11 +2177,16 @@
         "section": "Art. 50"
       },
       "discriminant": "areas_a_b",
-      "rule": "ccnl/telecomunicazioni-asstel:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_notice/areas_a_b per Art. 50 page 116; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_tlc_notice_text.py::test_areas_a_and_b_keep_their_terms[2026-06-30-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_tlc_notice_text.py::test_areas_a_and_b_keep_their_terms[2026-06-30-resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_tlc_notice_text.py::test_areas_a_and_b_keep_their_terms[2026-07-01-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_tlc_notice_text.py::test_areas_a_and_b_keep_their_terms[2026-07-01-resignation]"
+      ],
+      "remediation": "Art. 50; recheck at the next renewal."
     },
     {
       "id": "termination_notice_areas_c_d",
@@ -2190,11 +2197,14 @@
         "section": "Art. 50"
       },
       "discriminant": "areas_c_d",
-      "rule": "ccnl/telecomunicazioni-asstel:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_notice/areas_c_d per Art. 50 page 116; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_tlc_notice_text.py::test_areas_c_and_d_change_only_for_the_fifth_level[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_tlc_notice_text.py::test_areas_c_and_d_change_only_for_the_fifth_level[resignation]"
+      ],
+      "remediation": "Art. 50; recheck at the next renewal."
     },
     {
       "id": "termination_notice_crm_bpo_appalto_dismissal_15",
@@ -2235,11 +2245,13 @@
         "section": "Art. 48"
       },
       "discriminant": "dismissal_for_cause_exempt",
-      "rule": "ccnl/telecomunicazioni-asstel:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_notice/dismissal_for_cause_exempt per Art. 48 page 113; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_tlc_notice_text.py::test_a_dismissal_for_just_cause_owes_none"
+      ],
+      "remediation": "Art. 48; recheck at the next renewal."
     },
     {
       "id": "termination_notice_indemnity_in_lieu",
@@ -2250,11 +2262,15 @@
         "section": "Art. 50"
       },
       "discriminant": "indemnity_in_lieu",
-      "rule": "ccnl/telecomunicazioni-asstel:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_notice/indemnity_in_lieu per Art. 50 page 116; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_tlc_notice_text.py::test_the_indemnity_in_lieu[june]",
+        "tests/knowledge/ccnl_engine/termination/test_tlc_notice_text.py::test_the_indemnity_in_lieu[july]",
+        "tests/knowledge/ccnl_engine/termination/test_tlc_notice_text.py::test_the_worker_who_resigns_owes_the_same"
+      ],
+      "remediation": "Art. 50; recheck at the next renewal."
     },
     {
       "id": "termination_notice_military_call_exempt",
@@ -2280,11 +2296,14 @@
         "section": "Art. 15 comma 3"
       },
       "discriminant": "probation",
-      "rule": "ccnl/telecomunicazioni-asstel:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Exclude notice indemnity during probation; test this exception. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_tlc_notice_text.py::test_the_probation_owes_none[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_tlc_notice_text.py::test_the_probation_owes_none[resignation]"
+      ],
+      "remediation": "Art. 15 comma 3; recheck at the next renewal."
     },
     {
       "id": "termination_tfr_overtime_excluded",
