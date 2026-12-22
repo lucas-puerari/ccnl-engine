@@ -7,7 +7,6 @@ are invalid the same error is raised first on every call.
 from __future__ import annotations
 
 from dataclasses import replace
-from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.apprenticeship.completion import (
@@ -35,8 +34,7 @@ from ccnl_engine.extra_month.services import (
     run_accrual,
     run_fraction,
 )
-from ccnl_engine.leave.inputs import LeaveTakenEvent
-from ccnl_engine.leave.types import LeaveBucket
+from ccnl_engine.leave.inputs import ferie_days_taken
 from ccnl_engine.pay_item.facade import CompetencePeriod
 from ccnl_engine.pay_item.policies import PolicyContext
 from ccnl_engine.pay_item.services import (
@@ -51,6 +49,11 @@ from ccnl_engine.period.context.request.chain import (
 from ccnl_engine.period.context.request.month.services import month_chains
 from ccnl_engine.period.context.services import RunContext
 from ccnl_engine.period.payslip.services import resolve_payment
+from ccnl_engine.variable_pay.travel.agreed.services import (
+    ferie_pay,
+    month_pay,
+    run_month_pay,
+)
 from ccnl_engine.withholding.plan.services import (
     resolve_withholding_schedule,
     upcoming_recurring_gross,
@@ -163,8 +166,10 @@ def build_context(
     chain, full_time = month_chains(
         request, contract, worker_category, (change, kind), (chain, full_time)
     )
-    ratei = ratei_chain(
-        request, contract, worker_category, change, (chain, settlements)
+    ratei = month_pay(
+        ratei_chain(request, contract, worker_category, change, (chain, settlements)),
+        contract.ccnl,
+        request,
     )
     una_tantum, _ = una_tantum_events(request, contract.ccnl, payment.run_id.kind)
     if una_tantum:
@@ -198,7 +203,11 @@ def build_context(
             request.roles,
         )
     chain = proration.apply(
-        _apply_extra_month_policy(chain, payment.run_id.kind, run_fraction(accrual))
+        _apply_extra_month_policy(
+            run_month_pay(chain, contract.ccnl, request, kind),
+            kind,
+            run_fraction(accrual),
+        )
     )
     if payment.run_id.kind in {"regular", "termination"} and proration.posts_pay:
         paid = request.contributable_hours or request.ordinary_hours_worked
@@ -214,20 +223,13 @@ def build_context(
         )
     if payment.run_id.kind == "regular":
         chain = add_daily_presence(
-            chain,
+            ferie_pay(chain, contract.ccnl, request),
             contract.ccnl.parameters.daily_presence_allowances,
             competence,
             request.roles or frozenset(),
             request.presence_days,
             request.site_presence_days,
-            sum(
-                (
-                    e.quantity
-                    for e in request.events
-                    if isinstance(e, LeaveTakenEvent) and e.bucket is LeaveBucket.FERIE
-                ),
-                Decimal(0),
-            ),
+            ferie_days_taken(request.events),
             tabellare=full_time.base,
             week_days=request.full_time_week_days,
         )

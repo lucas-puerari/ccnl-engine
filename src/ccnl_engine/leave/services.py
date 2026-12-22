@@ -54,6 +54,7 @@ from ccnl_engine.leave.settlement.services import settle_leave
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.seniority.services import seniority_months_at
+from ccnl_engine.variable_pay.travel.agreed.services import run_pay_share
 from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
 
 if TYPE_CHECKING:
@@ -152,13 +153,13 @@ def _accrual_facts(ctx: RunContext) -> AccrualFacts:
 
 
 def _settlement_terms(ctx: RunContext, terms: LeaveTerms) -> SettlementTerms:
-    divisor = ctx.contract.ccnl.parameters.hourly_divisor.period_at(
-        ctx.contract.tctx.competence
-    )
+    ccnl, competence = ctx.contract.ccnl, ctx.contract.tctx.competence
+    divisor = ccnl.parameters.hourly_divisor.period_at(competence)
     chain = ctx.regular_chain
+    monthly = chain.base + chain.seniority + indemnity_allowances(chain)
     return SettlementTerms(
         leave=terms,
-        monthly_pay=money(chain.base + chain.seniority + indemnity_allowances(chain)),
+        monthly_pay=money(monthly + run_pay_share(ctx)),
         hourly_divisor=None if divisor is None else divisor.value,
         hourly_pay_elements=ctx.request.hourly_pay_elements,
         part_time_ratio=part_time_ratio(ctx),
@@ -167,12 +168,10 @@ def _settlement_terms(ctx: RunContext, terms: LeaveTerms) -> SettlementTerms:
         tag=ctx.run_id,
         resolver=ctx.resolver,
         context=ctx.policy_context,
-        premiums=flexibility_premiums(
-            ctx.contract.ccnl, terms.rules, ctx.contract.tctx.competence
-        ),
+        premiums=flexibility_premiums(ccnl, terms.rules, competence),
         ferie_day_extra=ferie_day_rate(
-            ctx.contract.ccnl.parameters.daily_presence_allowances,
-            ctx.contract.tctx.competence,
+            ccnl.parameters.daily_presence_allowances,
+            competence,
             ctx.request.roles or frozenset(),
         ),
     )

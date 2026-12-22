@@ -28,14 +28,15 @@ from ccnl_engine.sickness.day.rules import (
     classify_days,
     segment_units,
 )
+from ccnl_engine.sickness.pay.agreed.rules import treatment_pay
 from ccnl_engine.sickness.pay.daily_share import with_daily_share
 from ccnl_engine.sickness.pay.hourly import hourly_segment_pay
+from ccnl_engine.sickness.pay.month.rules import month_quota, within_month
 from ccnl_engine.sickness.pay.reduced import reduced_integration
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.sickness.day.models import SickPayRules
     from ccnl_engine.sickness.models import SicknessEpisode
     from ccnl_engine.sickness.term.rules import (
@@ -114,38 +115,6 @@ class EpisodePay:
         return sum((u for s, u in pairs if s.kind is kind), _ZERO)
 
 
-def _quota(chain: MonthlyPayChain, units: Decimal, divisor: Decimal) -> Decimal:
-    """Return the pay of ``units`` of the ``divisor`` units of ``chain``.
-
-    Returns:
-        The prorated base, seniority and allowances, each rounded once.
-    """
-    part = chain.prorated(units, divisor)
-    return part.base + part.seniority + part.absence_total
-
-
-def _within_month(
-    units: tuple[Decimal, ...], counted: Decimal, divisor: Decimal
-) -> tuple[Decimal, ...]:
-    """Clip the deducted units so the month never counts more than ``divisor``.
-
-    Episodes of the same month are counted from their own first day, so
-    their units can add up to more than a monthly pay (27 working days of a
-    ``by_26`` month).  The units past what is left of the month after the
-    ``counted`` units of earlier episodes are dropped.
-
-    Returns:
-        One unit count per segment, in segment order.
-    """
-    left = divisor - counted
-    clipped: list[Decimal] = []
-    for unit in units:
-        kept = min(unit, left)
-        left -= kept
-        clipped.append(kept)
-    return tuple(clipped)
-
-
 def _grossed(share: Decimal, rules: SickPayRules, terms: SicknessTerms) -> Decimal:
     """Return the INPS share as gross pay, for a CCNL of the net daily pay.
 
@@ -189,11 +158,15 @@ def _segment_pay(
     *,
     excluded: bool,
     inps_base: Decimal | None = None,
+    treatment: Decimal = _ZERO,
 ) -> tuple[Decimal, Decimal, Decimal]:
     """Return the INPS advance, integration and carenza pay of one segment.
 
     Past the fixed-term limit nothing is paid; past the comporto only INPS
     pays. Direct INPS payments are not advanced. Employer shares add to INPS.
+    ``treatment`` is the CCNL pay of the days with an agreed diaria
+    (:func:`~ccnl_engine.sickness.pay.agreed.rules.treatment_pay`): the worker
+    receives no less.
 
     Returns:
         ``(inps, integration, carenza)`` of the segment.
@@ -208,7 +181,7 @@ def _segment_pay(
     )
     if excluded or segment.kind is SickDayKind.BEYOND_COMPORTO:
         return advanced, _ZERO, _ZERO
-    worker = money(base * segment.worker_rate)
+    worker = money(max(base * segment.worker_rate, treatment))
     if segment.kind is SickDayKind.CARENZA:
         return advanced, _ZERO, worker
     holiday = rules[0].ccnl.holiday
@@ -254,7 +227,7 @@ def episode_pay(
     if rules is None or quota is None or chain is None:
         return None
     segments = classify_days(episode, span, terms.history, rules)
-    units = _within_month(
+    units = within_month(
         segment_units(segments, quota.method, quota.divisor, quota.daily_hours),
         terms.counted,
         quota.divisor,
@@ -263,7 +236,7 @@ def episode_pay(
     excluded = rules.ccnl.apprentices_excluded and terms.apprentice
     inps_base = episode_daily_base(episode, terms)
     counted = terms.counted
-    before = _quota(chain, counted, quota.divisor)
+    before = month_quota(chain, counted, quota.divisor)
     hourly_spec = (
         rules.ccnl.hourly_employer_integration if terms.paid_by_the_hour else None
     )
@@ -271,11 +244,18 @@ def episode_pay(
         paid = (_ZERO, _ZERO, _ZERO)
         if unit != _ZERO:
             counted += unit
-            reached = _quota(chain, counted, quota.divisor)
+            reached = month_quota(chain, counted, quota.divisor)
             base, before = reached - before, reached
             absence += _ZERO if terms.paid_by_the_hour else base
             paid = _segment_pay(
-                segment, base, (rules, terms), excluded=excluded, inps_base=inps_base
+                segment,
+                base,
+                (rules, terms),
+                excluded=excluded,
+                inps_base=inps_base,
+                treatment=treatment_pay(
+                    segment, episode, rules, terms, base, unit / quota.divisor
+                ),
             )
         paid = hourly_segment_pay(
             paid,

@@ -141,6 +141,7 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
             quota=sick.quota,
             extra_months=int(months) - _MONTHS,
             employee_rate=sick.employee_rate,
+            agreed_share=sick.agreed_share,
         )
     stated = ctx.request.full_time_weekly_hours
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id

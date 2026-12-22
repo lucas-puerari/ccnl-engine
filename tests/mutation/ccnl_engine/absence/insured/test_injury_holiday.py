@@ -1,5 +1,6 @@
 """The holiday target on a work injury nets amounts already paid that day."""
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -404,3 +405,52 @@ def test_ordinary_injury_month_crosses_waiting_and_integration_bands(
         integration,
     )
     assert paid.carenza_units == 3
+
+
+def test_the_agreed_share_enters_the_owed_pay_alone() -> None:
+    """3,000 and 300 a month over 30: a day is 100 deducted and 110 owed."""
+    pay = replace(_PAY, agreed_share=Decimal(300))
+    first, last = date(2026, 3, 9), date(2026, 3, 10)
+
+    assert pay.deducted(first, last) == (Decimal(2), Decimal("200.00"))
+    assert pay.owed(first, last) == Decimal(220)
+    assert pay.owed(last, first) == Decimal(0)
+    assert _PAY.owed(first, last) == Decimal(200)
+    assert pay.monthly == Decimal(3000)
+
+
+@pytest.mark.parametrize("bands", [False, True], ids=["rate", "bands"])
+def test_the_agreed_share_of_an_injury(*, bands: bool) -> None:
+    """9 March, 10 to 16: 3 waiting days in full, 4 days topped up in full.
+
+    The day owed is 110: 330.00 of waiting pay; 440 less the INAIL 60% of 100
+    for 4 days, 240: 200.00.  The deduction stays 7 x 100.
+    """
+    contract = load_ccnl("metalmeccanico-federmeccanica")
+    assert contract.work_rules is not None
+    assert contract.work_rules.insured_absence is not None
+    rules = contract.work_rules.insured_absence.injury
+    assert rules is not None
+    band = InjuryIntegrationBand(day_from=4, rate=Decimal(1))
+    rules = rules.for_worker(apprentice=False).model_copy(
+        update={
+            "carenza_rate": Decimal(1),
+            "integration_rate": None if bands else Decimal(1),
+            "integration_bands": (band,) if bands else (),
+            "net_basis": False,
+            "holiday": None,
+        }
+    )
+    paid = injury_pay(
+        date(2026, 3, 9),
+        date(2026, 3, 16),
+        date(2026, 3, 9),
+        replace(_PAY, agreed_share=Decimal(300)),
+        Decimal(200),
+        Decimal(40),
+        load_insured_absence_rates().injury,
+        rules,
+    )
+
+    assert (paid.deduction, paid.indemnity) == (Decimal(700), Decimal(240))
+    assert (paid.carenza, paid.integration) == (Decimal(330), Decimal(200))
