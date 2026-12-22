@@ -119,9 +119,11 @@ def test_a_ccnl_without_work_rules_holds_none(feature: str) -> None:
     assert not accepted(feature, ccnl)
 
 
-@pytest.mark.parametrize("feature", ["bilateral_funds", "contract_renewal_arrears"])
+@pytest.mark.parametrize(
+    "feature", ["bilateral_funds", "contract_renewal_arrears", "board_price"]
+)
 def test_an_employer_fact_is_accepted_by_design(feature: str) -> None:
-    """A territorial fund and earlier payslips are facts of the employer."""
+    """A territorial fund, earlier payslips, an agreed board price: employer facts."""
     assert accepted(feature, load_ccnl("commercio-confcommercio"))
 
 

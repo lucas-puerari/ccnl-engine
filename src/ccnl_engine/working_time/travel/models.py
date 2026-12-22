@@ -12,6 +12,7 @@ from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
 from ccnl_engine.working_time.travel.band.models import TravelAllowanceBand
+from ccnl_engine.working_time.travel.relocation.models import RelocationDays
 from ccnl_engine.working_time.travel.share.models import TravelDailyShare
 
 __all__ = [
@@ -203,6 +204,8 @@ class CcnlTravelAllowance(BaseModel):
             each dependent child moving with the worker, the other dependants
             paid it whole (Commercio art. 186 b) 4: "ridotta a tre quinti");
             ``None`` when the CCNL pays the worker's diaria alone.
+        relocation_days: Days of diaria a transfer pays to some levels,
+            whatever the event's ``days``; ``None`` for no such clause.
         provenance: Source and status of the amounts.
     """
 
@@ -248,6 +251,7 @@ class CcnlTravelAllowance(BaseModel):
     others_agreed: bool = False
     agreed_levels: tuple[str, ...] = ()
     relocation_child_share: Decimal | None = Field(default=None, gt=0, le=Decimal(1))
+    relocation_days: RelocationDays | None = None
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")

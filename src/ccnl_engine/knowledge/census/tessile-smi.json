@@ -1488,11 +1488,14 @@
         "section": "Art. 62 B"
       },
       "discriminant": "comporto_13_month",
-      "rule": "ccnl/tessile-smi:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 13 month ordinary job protection and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_tessile_sickness_text.py::test_operai_net_pay_to_day_180_then_half[day-394]",
+        "tests/knowledge/ccnl_engine/sickness/test_tessile_sickness_text.py::test_operai_net_pay_to_day_180_then_half[day-395]"
+      ],
+      "remediation": "Art. 62 (renewal of 11 November 2024, from 1 January 2025). Recheck at the next renewal."
     },
     {
       "id": "sickness_comporto_severe_15_month",
@@ -1503,11 +1506,13 @@
         "section": "Art. 62 B"
       },
       "discriminant": "comporto_severe_15_month",
-      "rule": "ccnl/tessile-smi:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 15 month severe pathology/disability protection and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_tessile_sickness_text.py::test_the_comporto_over_909_days_and_with_a_disability"
+      ],
+      "remediation": "The 15 months (456 days) apply to a disability certified under L. 68/1999 (disabled_comporto_days); the sentence on serious degenerative illnesses is struck out in the signed copy. Art. 62 (renewal of 11 November 2024, from 1 January 2025). Recheck at the next renewal."
     },
     {
       "id": "sickness_cotton_finishing_printers",
@@ -1608,11 +1613,14 @@
         "section": "Art. 62 D"
       },
       "discriminant": "impiegati_intermedi",
-      "rule": "ccnl/tessile-smi:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.sickness_rules_by_category.impiegato",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement full then half remuneration and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_tessile_sickness_text.py::test_impiegati_four_months_of_each_illness[day-122]",
+        "tests/knowledge/ccnl_engine/sickness/test_tessile_sickness_text.py::test_impiegati_four_months_of_each_illness[day-123]"
+      ],
+      "remediation": "Impiegati and quadri by category; an intermedio has no category of its own and takes these rules only when stated impiegato. Art. 62 (renewal of 11 November 2024, from 1 January 2025). Recheck at the next renewal."
     },
     {
       "id": "sickness_operai_long",
@@ -1625,9 +1633,13 @@
       "discriminant": "operai_long",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has 75% for days 4-180 instead of 100% net; correct and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_tessile_sickness_text.py::test_operai_net_pay_to_day_180_then_half[day-180]",
+        "tests/knowledge/ccnl_engine/sickness/test_tessile_sickness_text.py::test_operai_net_pay_to_day_180_then_half[day-181]",
+        "tests/knowledge/ccnl_engine/sickness/test_tessile_sickness_text.py::test_operai_net_pay_to_day_180_then_half[day-394]"
+      ],
+      "remediation": "Art. 62 (renewal of 11 November 2024, from 1 January 2025). Recheck at the next renewal."
     },
     {
       "id": "sickness_operai_short_events",
@@ -1640,9 +1652,15 @@
       "discriminant": "operai_short_events",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has carenza 60% instead of renewal 100/66/50%; replace with event-count/prognosis model and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_tessile_sickness_text.py::test_the_carenza_of_short_events_by_rank[first]",
+        "tests/knowledge/ccnl_engine/sickness/test_tessile_sickness_text.py::test_the_carenza_of_short_events_by_rank[second]",
+        "tests/knowledge/ccnl_engine/sickness/test_tessile_sickness_text.py::test_the_carenza_of_short_events_by_rank[third]",
+        "tests/knowledge/ccnl_engine/sickness/test_tessile_sickness_text.py::test_the_carenza_of_short_events_by_rank[fourth]",
+        "tests/knowledge/ccnl_engine/sickness/test_tessile_sickness_text.py::test_an_illness_of_more_than_five_days_pays_the_carenza_in_full"
+      ],
+      "remediation": "The rank counts the earlier events the caller states not exempt (SicknessEpisode.short_absence_exempt False); an unstated one keeps the higher rate with an issue, as Commercio art. 187. Art. 62 (renewal of 11 November 2024, from 1 January 2025). Recheck at the next renewal."
     },
     {
       "id": "sickness_part_time_vertical_comporto",
@@ -1683,11 +1701,13 @@
         "section": "Art. 62 B"
       },
       "discriminant": "rolling_comporto",
-      "rule": "ccnl/tessile-smi:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 394 or 456 days in 909 and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_tessile_sickness_text.py::test_the_comporto_over_909_days_and_with_a_disability"
+      ],
+      "remediation": "Art. 62 (renewal of 11 November 2024, from 1 January 2025). Recheck at the next renewal."
     },
     {
       "id": "sickness_silk_finishing_superspecialists",

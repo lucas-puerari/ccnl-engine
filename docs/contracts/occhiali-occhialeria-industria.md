@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🟢 Verified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 92 verified / 8 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 93 verified / 7 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-12-04 |
-| **Last review** | 2026-12-16 |
+| **Last review** | 2026-12-19 |
 | **Latest salary tranche** | 2028-11-01 |
 
 ## Review history
@@ -66,6 +66,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:sunday], bands[3:rest_day], bands[4:night_holiday], bands[5:night_holiday_compensatory_rest], bands[6:day_shift], bands[7:night_shift]. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Arts. 35, 38 and 96 of the testo definitivo of 10 June 2021 (CNEL 152279, text layer) by sha256; the renewal of 28 April 2023 does not amend them. | corrected | Replaced the unsourced overtime rates (night 50%, night holiday 65%) with art. 35 (45%, 70%) and added Saturday 35%; a Sunday with the rest on another day is not holiday work; added the impiegati trasferta and the holidays on a Sunday. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The termination notice of arts. 82, 89 and 99, from a proposal by gpt-6-sol on the 2023 definitive text and the 2026 renewal. | confirmed | The three tables and the starts match the page images of PDF pp. 94, 98-99 and 103; the 2026 renewal only refers to them for fixed-term contracts. |
+| 2026-12-19 | claude-opus-5-5 (ai) | Artt. 24, 52, 77, 84 and 93 of the definitive text of 10 June 2021 (CNEL 152279, PDF pp. 40, 70, 89, 93, 97), the same in the text of 2023, and art. 52 of the renewal of 28 April 2023 (p. 16): sick pay and comporto. | corrected | The bundle paid every worker in full for 180 days: the operai and apprentice carenza is 50%, days 4-180 the whole net pay, then 70% to the comporto (artt. 24 and 77).<br>Impiegati: the whole pay for six months, then 70% (art. 93).<br>The single illness reaches the comporto of 13 months, 18 for a serious one. |
 
 ## Salary table
 

@@ -76,6 +76,7 @@ fatte salve diverse intese fra le Parti contraenti. |
 | 2026-12-19 | claude-opus-5-5 (ai) | The elemento perequativo of Sez. Quarta Tit. IV art. 13. | corrected | The bundle paid no elemento perequativo. Art. 13 pays 485 EUR in June until 2025 and, from 1 January 2026, 500 EUR with a floor of 200 up to a differential of 650 and 850 less the differential between 650 and 850. |
 | 2026-12-19 | claude-opus-5-5 (ai) | The Previdenza Cooperativa contributions of Sez. Quarta Tit. IV art. 15. | corrected | The bundle had no pension fund. Art. 15 sets Previdenza Cooperativa at 2% of the minimum from the employer (2.2% for a member under 35 enrolled from June 2021, 2.3% for all from June 2025) and at least 1.2% from the worker. |
 | 2026-12-19 | claude-opus-5-5 (ai) | The Dircoop Open health fund of art. 16 and Allegati 6 and 6-bis. | corrected | The bundle had no health fund. Art. 16 and Allegato 6 set Dircoop Open at 156 EUR a year from October 2017, 180 from 2025, 215.4 from 2026, 243 from 2027 and 270.6 from 2028, all from the employer. |
+| 2026-12-19 | claude-opus-5-5 (ai) | Art. 7 of the CCNL of 22 July 2025 (PDF p. 101), the banca ore. | corrected | The bundle had no rule for the overtime hours the worker banks: art. 7 pays 'la maggiorazione onnicomprensiva pari al 50% di quella prevista', the hours going to the Conto ore. |
 
 ## Salary table
 

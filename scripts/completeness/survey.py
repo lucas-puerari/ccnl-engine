@@ -13,7 +13,7 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.agreement.census.models import Census, Requirement
+from ccnl_engine.agreement.census.models import Census, Requirement, RuleState
 
 DIRECTORY = Path(__file__).with_name("surveys")
 
@@ -120,6 +120,9 @@ def _institute_gaps(
 ) -> tuple[list[str], set[str]]:
     """Return missing mappings/scenarios and matched row ids for one institute.
 
+    A row needs a scenario unless it is ``not_applicable``: the contract
+    excludes the variant and the row states where, like an exclusion.
+
     Returns:
         The errors and the matching requirement ids.
     """
@@ -136,7 +139,8 @@ def _institute_gaps(
             gaps.append(f"survey {institute.id}: no matching requirement {row_id}")
             continue
         matched.add(row_id)
-        if not row.scenarios:
+        # A not_applicable row is an exclusion with its reason, nothing to run.
+        if not row.scenarios and row.state is not RuleState.NOT_APPLICABLE:
             gaps.append(f"survey {institute.id}: no scenario {row_id}")
     return gaps, matched
 

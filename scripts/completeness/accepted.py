@@ -12,7 +12,8 @@ value may replace.  Two kinds are not a gap of the model:
   and when what the hours are due is settled (``SupplementBand.paid_apart``):
   hours paid on top of the monthly pay are priced at that base;
 - a capability whose amount is a fact only the employer knows (a
-  second-level agreement, a territorial fund, the pay of earlier payslips):
+  second-level agreement, a territorial fund, the pay of earlier payslips,
+  the price of the board it provides):
   accepted by design, for every CCNL or, where a CCNL hands it to the
   integrative bargaining, for that CCNL (``work_rules.capability_basis``):
   the employer states the rate of its agreement once
@@ -54,6 +55,13 @@ BY_DESIGN: Mapping[str, str] = {
         "the arrears are the difference from what earlier payslips paid, a "
         "fact of the employer's payroll; the una tantum the CCNL sets is "
         "computed by una_tantum"
+    ),
+    "board_price": (
+        "the price of the meals and lodging the employer provides is agreed "
+        "with the worker, a fact of the employer (BoardTakenEvent prices); "
+        "where the CCNL sets it (work_rules.board_prices) the engine prices "
+        "the event from the CCNL, and a price the CCNL sets that the bundle "
+        "lacks stays an open census row"
     ),
 }
 

@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 43 verified / 54 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 44 verified / 53 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-05-19 |
-| **Last review** | 2026-12-11 |
+| **Last review** | 2026-12-19 |
 | **Latest salary tranche** | 2028-10-01 |
 
 ## Review history
@@ -67,6 +67,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-04 | claude-opus-5-5 (ai) | RCC tables of 2025 of the settore turismo (Tabella B, p. 146) and sanitario (Tabella 2/B, p. 149) of the CCNL 2023 (CNEL 245795). | corrected | The pay tables started on 1 May 2026; the window needs the 2025 tranches, different for the turismo (May and October 2025) and sanitario (April 2025) sectors. |
 | 2026-12-10 | claude-opus-5-5 (ai) | The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text. | corrected | Art. 67 (p. 90): 'Lavoro straordinario diurno (prime 8 ore sett. per i lavoratori a regime normale, prime 10 ore sett., per i discontinui) 30% successive 40%'; art. 62: 'L'orario contrattuale di lavoro è di 40 ore settimanali'. OT_DIURNO_OLTRE_8 had threshold 8 (overtime hours) where the engine reads total weekly hours: now 48. The discontinui and the 36-hour week of the turnisti stay unmodelled as before. |
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 114 and 124 notice, CCNL Lavanderie industriali 28 March 2023 (CNEL testo unico), PDF pp. 135, 141; 2026 renewal OCR checked. | confirmed | Operai and impiegati tables by area, modulo and service; operai from any day, impiegati from the 16th or the 1st; B1 operaio one month, B1 impiegato 1, 1.5 or 2 months. |
+| 2026-12-19 | claude-opus-5-5 (ai) | Artt. 45, 84, 112 and 122 of the CCNL of 28 March 2023 (CNEL text, PDF pp. 63, 115-116, 132-133, 139), unchanged by the renewal of 19 May 2026: sick pay and comporto. | corrected | The bundle paid every worker in full for 180 days: the operai carenza is 50% (art. 112), the days past 180 are paid at 50%, at 100% for a serious oncological illness.<br>Impiegati: four months of each illness in full, then half (art. 122).<br>Comporto 455 days for a serious oncological illness added. |
 
 ## Salary table
 

@@ -1996,7 +1996,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "358668af5cb1b27ce07a187fefc1a999a0dc0e9765836d94eb9d90e170474cb5",
+    "source_hash": "fe21982f197b2bb554f9b4cded1bbe94e4e55dc8718c80a6de5032526a9f138c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2617,27 +2617,21 @@
       }
     },
     "sickness_rules": {
-      "carenza_integration_rate": "0.6",
-      "full_pay_integration_rate": "0.75",
-      "max_duration_days": 180,
-      "provenance": {
-        "status": "derived",
-        "location": {
-          "source_document": {
-            "document_id": "ccnl-tessile-smi-industria",
-            "title": "CCNL Tessile-Abbigliamento-Moda Industria (SMI)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.sistemamodaitalia.com/"
-          },
-          "section": "Art. malattia — carenza 60% max 4 eventi, 75% gg4-45, 100% patologie gravi"
-        },
-        "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
-        }
+      "carenza_integration_rate": "1",
+      "full_pay_integration_rate": "1",
+      "full_from_first_day_over": 5,
+      "full_from_first_day_until": 3,
+      "carenza_by_event": {
+        "from_event": 2,
+        "rates": [
+          "0.66",
+          "0.66",
+          "0.50"
+        ],
+        "exemptions": true
       },
+      "max_duration_days": 394,
+      "disabled_comporto_days": 456,
       "comporto_windows": [
         {
           "seniority_months_from": 0,
@@ -2645,7 +2639,42 @@
           "window_days": 909,
           "comporto_days": 394
         }
-      ]
+      ],
+      "net_basis": true,
+      "day_bands": [
+        {
+          "day_from": 181,
+          "integration_rate": "0.50"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "filctem-tessile-rinnovo-2024-11-11",
+            "title": "Ipotesi di accordo di rinnovo del CCNL Tessile-Abbigliamento-Moda, 11 novembre 2024 (Filctem CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3",
+            "published_on": "2024-11-11"
+          },
+          "page": "18-20",
+          "section": "Art. 62 B and D (malattia), operai",
+          "quote": "dal 1° al 3° giorno di malattia: 100% della retribuzione normale per tutti gli eventi di malattia con prognosi superiore a 5 giorni. Per gli eventi con prognosi breve (inferiore o uguale a 5 giorni): - 100% della retribuzione normale per il primo evento nell'anno (1° gennaio - 31 dicembre); - 66% della retribuzione normale per il secondo ed il terzo evento nell'anno; - 50% della retribuzione normale dal quarto evento nell'anno. Non saranno considerate tra gli eventi di malattia breve (e quindi saranno retribuite al 100%) le seguenti patologie: - malattie oncologiche e/o degenerative che richiedono terapie salvavita debitamente certificate; - sindromi invalidanti attinenti al ciclo mestruale [...] Dal 4° giorno di malattia: - operai: 100% della retribuzione netta normale fino al 180° giorno di malattia. In aggiunta, al lavoratore ammalato l'azienda riconoscerà una indennità pari al 50% della retribuzione normale per i periodi di malattia eccedenti il 6° mese compiuto e fino al termine del periodo di conservazione del posto. [...] Il periodo di conservazione del posto di 13 mesi è pari a 394 giorni di calendario. Il periodo di conservazione del posto di 15 mesi è pari a 456 giorni di calendario."
+        },
+        "transformation": "Carenza: 100% for an illness of more than 5 days (full_from_first_day_over 5, up to day 3), else by the rank of the event in the calendar year, 100%, 66%, 66%, then 50% (carenza_by_event). Operai: the net pay to day 180 (net_basis), 50% from day 181 to the comporto (day_bands). Comporto 394 days in 909 (comporto_windows), 456 for a worker with a disability certified under L. 68/1999 (disabled_comporto_days).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-tessile-sick-pay",
+          "effective_from": "2025-01-01"
+        },
+        "note": "Not modelled: the treatment before 1 January 2025 (artt. 94, 101, 111 of the CCNL of 31 January 2022); the fixed-term comporto of a third of the contract (art. 29). The rank of a short event counts every earlier event of the year the caller does not state exempt (SicknessEpisode.short_absence_exempt: the oncological and degenerative illnesses and the certified menstrual syndromes)."
+      }
     },
     "insured_absence": {
       "maternity": {
@@ -2850,6 +2879,126 @@
       },
       "reference": "month",
       "payments": 13
+    },
+    "sickness_rules_by_category": {
+      "impiegato": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "full_from_first_day_over": 5,
+        "full_from_first_day_until": 3,
+        "carenza_by_event": {
+          "from_event": 2,
+          "rates": [
+            "0.66",
+            "0.66",
+            "0.50"
+          ],
+          "exemptions": true
+        },
+        "max_duration_days": 394,
+        "disabled_comporto_days": 456,
+        "comporto_windows": [
+          {
+            "seniority_months_from": 0,
+            "window_months": 30,
+            "window_days": 909,
+            "comporto_days": 394
+          }
+        ],
+        "day_bands": [
+          {
+            "day_from": 123,
+            "integration_rate": "0.50"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "filctem-tessile-rinnovo-2024-11-11",
+              "title": "Ipotesi di accordo di rinnovo del CCNL Tessile-Abbigliamento-Moda, 11 novembre 2024 (Filctem CGIL)",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+              "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3",
+              "published_on": "2024-11-11"
+            },
+            "page": "18-20",
+            "section": "Art. 62 B and D (malattia), intermedi e impiegati",
+            "quote": "dal 1° al 3° giorno di malattia: 100% della retribuzione normale per tutti gli eventi di malattia con prognosi superiore a 5 giorni. Per gli eventi con prognosi breve (inferiore o uguale a 5 giorni): - 100% della retribuzione normale per il primo evento nell'anno (1° gennaio - 31 dicembre); - 66% della retribuzione normale per il secondo ed il terzo evento nell'anno; - 50% della retribuzione normale dal quarto evento nell'anno. Non saranno considerate tra gli eventi di malattia breve (e quindi saranno retribuite al 100%) le seguenti patologie: - malattie oncologiche e/o degenerative che richiedono terapie salvavita debitamente certificate; - sindromi invalidanti attinenti al ciclo mestruale [...] Dal 4° giorno di malattia: [...] - Intermedi e impiegati: corresponsione dell'intera retribuzione per i primi 4 mesi di ogni malattia e corresponsione di metà retribuzione per i successivi mesi fino al termine del periodo di conservazione del posto."
+          },
+          "transformation": "Impiegati and quadri (the text names 'operaio, intermedio o impiegato'; a quadro takes the impiegati rules, the closest category): the whole pay for 122 days of each illness (four months at 365/12, rounded half up), half from day 123 to the comporto; carenza and comporto as the operai.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-tessile-sick-pay",
+            "effective_from": "2025-01-01"
+          },
+          "note": "Not modelled: the treatment before 1 January 2025 (artt. 94, 101, 111 of the CCNL of 31 January 2022); the fixed-term comporto of a third of the contract (art. 29). The rank of a short event counts every earlier event of the year the caller does not state exempt (SicknessEpisode.short_absence_exempt: the oncological and degenerative illnesses and the certified menstrual syndromes). Intermedi have no category in the engine: an intermedio stated as impiegato takes these rules."
+        }
+      },
+      "quadro": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "full_from_first_day_over": 5,
+        "full_from_first_day_until": 3,
+        "carenza_by_event": {
+          "from_event": 2,
+          "rates": [
+            "0.66",
+            "0.66",
+            "0.50"
+          ],
+          "exemptions": true
+        },
+        "max_duration_days": 394,
+        "disabled_comporto_days": 456,
+        "comporto_windows": [
+          {
+            "seniority_months_from": 0,
+            "window_months": 30,
+            "window_days": 909,
+            "comporto_days": 394
+          }
+        ],
+        "day_bands": [
+          {
+            "day_from": 123,
+            "integration_rate": "0.50"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "filctem-tessile-rinnovo-2024-11-11",
+              "title": "Ipotesi di accordo di rinnovo del CCNL Tessile-Abbigliamento-Moda, 11 novembre 2024 (Filctem CGIL)",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+              "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3",
+              "published_on": "2024-11-11"
+            },
+            "page": "18-20",
+            "section": "Art. 62 B and D (malattia), intermedi e impiegati",
+            "quote": "dal 1° al 3° giorno di malattia: 100% della retribuzione normale per tutti gli eventi di malattia con prognosi superiore a 5 giorni. Per gli eventi con prognosi breve (inferiore o uguale a 5 giorni): - 100% della retribuzione normale per il primo evento nell'anno (1° gennaio - 31 dicembre); - 66% della retribuzione normale per il secondo ed il terzo evento nell'anno; - 50% della retribuzione normale dal quarto evento nell'anno. Non saranno considerate tra gli eventi di malattia breve (e quindi saranno retribuite al 100%) le seguenti patologie: - malattie oncologiche e/o degenerative che richiedono terapie salvavita debitamente certificate; - sindromi invalidanti attinenti al ciclo mestruale [...] Dal 4° giorno di malattia: [...] - Intermedi e impiegati: corresponsione dell'intera retribuzione per i primi 4 mesi di ogni malattia e corresponsione di metà retribuzione per i successivi mesi fino al termine del periodo di conservazione del posto."
+          },
+          "transformation": "Impiegati and quadri (the text names 'operaio, intermedio o impiegato'; a quadro takes the impiegati rules, the closest category): the whole pay for 122 days of each illness (four months at 365/12, rounded half up), half from day 123 to the comporto; carenza and comporto as the operai.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-tessile-sick-pay",
+            "effective_from": "2025-01-01"
+          },
+          "note": "Not modelled: the treatment before 1 January 2025 (artt. 94, 101, 111 of the CCNL of 31 January 2022); the fixed-term comporto of a third of the contract (art. 29). The rank of a short event counts every earlier event of the year the caller does not state exempt (SicknessEpisode.short_absence_exempt: the oncological and degenerative illnesses and the certified menstrual syndromes). Intermedi have no category in the engine: an intermedio stated as impiegato takes these rules."
+        }
+      }
     }
   },
   "verification": {
@@ -3051,6 +3200,30 @@
         ],
         "checked": [
           "work_rules.sickness_rules"
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-tessile-sick-pay",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 62 B and D of the renewal of 11 November 2024 (PDF pp. 18-20), the sick pay from 1 January 2025.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "The bundle paid 60% of the carenza and 75% of the INPS days to day 180: from 2025 the carenza is 100%, or 66%/50% for the second and later short events of the year, and the operai get the whole net pay to day 180 and 50% to the comporto.",
+          "Impiegati had the operai rules: four months of each illness in full, then half.",
+          "The 456 days of a worker with a disability added."
         ]
       }
     ]

@@ -4627,7 +4627,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "2aca930e99a8ada99f8f933fe6d9566dc9cfb0706cbed26bfe3c4bc1eba78240",
+    "source_hash": "457ba08461d1d70fe388abcc6cd696c5b7cdc6c3980db34adcc0b2ebc72cd141",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7209,6 +7209,15 @@
         "OV2"
       ],
       "relocation_child_share": "0.6",
+      "relocation_days": {
+        "levels": [
+          "OV1",
+          "OV2"
+        ],
+        "alone": 10,
+        "family": 20,
+        "per_child": 1
+      },
       "provenance": {
         "status": "verified",
         "location": {
@@ -9666,6 +9675,27 @@
         ],
         "findings": [
           "The bundle paid no diaria for the dependants moving with the worker: art. 186 b) 4 pays one each, three fifths for a child. The transfer diaria is taxed as art. 51 c. 7 TUIR (half exempt up to 1,549.37 a year), not as a trasferta."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-commercio-ov-transfer-days",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Protocollo aggiuntivo operatori di vendita art. 10 of the 2026 testo unico (PDF p. 495), the diaria of a transfer.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.travel_allowance.relocation_days"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "A transfer of an operatore di vendita took the diaria of art. 186 for each member of the family. Art. 10 pays the worker's own diaria 'per giorni 10' without dependants living with them and 'per giorni 20 oltre un giorno per ogni figlio a carico' with a family, nothing per member: levels OV1 and OV2, the days replace those of the event."
         ]
       },
       {
