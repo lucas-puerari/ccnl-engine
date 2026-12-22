@@ -34,6 +34,7 @@ from ccnl_engine.absence.insured.maternity_holiday import holiday_top_up
 from ccnl_engine.absence.insured.maternity_variable import variable_target
 from ccnl_engine.compensation.proration.rules import payable_days
 from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.sickness.base.normal.rules import counted_share
 
 if TYPE_CHECKING:
     from ccnl_engine.absence.insured.inputs import MaternityVariablePay
@@ -42,12 +43,14 @@ if TYPE_CHECKING:
         MaternityRules,
     )
     from ccnl_engine.compensation.element.types import MonthlyPayChain
+    from ccnl_engine.sickness.base.inputs import InpsSicknessBase
     from ccnl_engine.sickness.term.rules import DailyQuota
 
 __all__ = [
     "InsuredPay",
     "MonthPay",
     "maternity_daily_base",
+    "maternity_offset",
     "maternity_pay",
 ]
 
@@ -153,6 +156,29 @@ def _days(first: date, last: date) -> int:
     return max((last - first).days + 1, 0)
 
 
+def maternity_offset(
+    insurer: Decimal,
+    rules: MaternityRules,
+    pay: MonthPay,
+    base_pay: InpsSicknessBase | None,
+    rmgg: Decimal | None,
+) -> Decimal:
+    """Return the INPS share of a leave as set against the top-up.
+
+    Without a stated base the run's daily base holds the ratei of the extra
+    months beside a thirtieth of the monthly pay: they are not counted.
+
+    Returns:
+        The share the CCNL counts, grossed up on a net basis.
+    """
+    counted = _ONE
+    if rules.normal_pay_indemnity:
+        counted = counted_share(pay.chain, base_pay, rmgg)
+        if rmgg is None:
+            counted = counted * _MONTHS / (_MONTHS + pay.extra_months)
+    return pay.grossed(insurer * counted, net_basis=rules.net_basis)
+
+
 def maternity_pay(
     first: date,
     last: date,
@@ -163,6 +189,7 @@ def maternity_pay(
     rmgg: Decimal | None = None,
     holidays: frozenset[date] = frozenset(),
     variable_pay: tuple[MaternityVariablePay, ...] = (),
+    base_pay: InpsSicknessBase | None = None,
 ) -> InsuredPay:
     """Return the deduction, the INPS indemnity and the top-up of the month.
 
@@ -177,6 +204,7 @@ def maternity_pay(
             151/2001); ``None`` takes the monthly pay of the run instead.
         holidays: National holidays of the leave month.
         variable_pay: Normally earned monthly variable amounts by kind.
+        base_pay: The stated pay of the month before ``rmgg`` is of.
 
     Returns:
         The amounts, each rounded to the cent.
@@ -205,7 +233,7 @@ def maternity_pay(
         if covered:
             share = Decimal(covered) / Decimal(days)
             target = rules.integration_rate * (deduction + variable) * share
-            insurer = pay.grossed(indemnity * share, net_basis=rules.net_basis)
+            insurer = maternity_offset(indemnity * share, rules, pay, base_pay, rmgg)
             integration = money(max(target - insurer, _ZERO))
         if (
             rules.next_integration_rate is not None
@@ -216,7 +244,9 @@ def maternity_pay(
             if next_days:
                 share = Decimal(next_days) / Decimal(days)
                 target = rules.next_integration_rate * (deduction + variable) * share
-                insurer = pay.grossed(indemnity * share, net_basis=rules.net_basis)
+                insurer = maternity_offset(
+                    indemnity * share, rules, pay, base_pay, rmgg
+                )
                 integration += money(max(target - insurer, _ZERO))
     if rules is not None and rules.holiday is not None and days:
         integration += holiday_top_up(

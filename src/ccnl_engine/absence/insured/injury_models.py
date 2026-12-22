@@ -71,6 +71,10 @@ class InjuryRules(BaseModel):
             injury day, in place of one set (Chimica art. 40 C: 3, 4 or 5
             months in full, then 5, 6 or 7 at half).
         net_basis: Whether the measures are of the net pay.
+        normal_pay_indemnity: Whether only the part of the INAIL share for
+            the normal pay is set against the top-up (Logistica art. 63 A c.
+            14 and B c. 5 bis;
+            :mod:`~ccnl_engine.sickness.base.normal.rules`).
         advanced: Whether the employer advances the INAIL indemnity on the
             payslip (and claims it back from INAIL).
         advanced_permanent_only: Whether it advances it to permanent
@@ -101,6 +105,7 @@ class InjuryRules(BaseModel):
     seniority_bands: tuple[InjurySeniorityBands, ...] = ()
     hourly_integration: HourlyInjuryIntegration | None = None
     net_basis: bool = False
+    normal_pay_indemnity: bool = False
     advanced: bool = False
     advanced_permanent_only: bool = False
     provenance: RuleProvenance

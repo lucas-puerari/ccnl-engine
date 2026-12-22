@@ -80,7 +80,9 @@ def test_the_first_three_months_are_topped_up_in_every_section(
 
 @pytest.mark.census("logistica-trasporto-confetra-viaggiante")
 def test_section_one_tops_up_to_the_gross_section_two_to_the_net() -> None:
-    """March, INAIL at 60%: the gross of art. 63 tops up more than the net of art. 77.
+    """March, INAIL at 60%: art. 63 tops up more than art. 77.
+
+    Art. 63 A c. 14 leaves the INAIL share of the EPA out, art. 77 none.
 
     Days 51-81; an unstated section pays section one.
     """

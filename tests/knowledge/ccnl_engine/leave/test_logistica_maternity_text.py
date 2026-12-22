@@ -7,11 +7,20 @@ di essa per il 6° mese".  The article is in the Sezione prima: it binds the
 travelling staff as the rest.  The month counts 30 days: 150 days in full,
 30 at half.
 
-A leave from 1 January 2026: in March INPS and the top-up make the whole
-monthly pay (minimo, EPA and scatti).  The top-up follows the criteria of art.
-63 A c. 14 ("unicamente la parte di indennità afferente la normale
-retribuzione globale mensile", grossed up): the engine subtracts the whole
-indemnity, so the census rows stay unverified.
+The top-up follows "gli stessi criteri previsti dal precedente art.63", A c.
+14: only the part of the indemnity for the minimum and the scatti (not the
+EPA, nor the ratei of the 13th and 14th in the INPS daily base) is set against
+it, "aumentata figurativamente dell'incidenza contributiva a carico del
+dipendente", 9.49%.  A leave from 1 January 2026, hired on 1 January 2024 with
+one scatto; March, 31 days at 80%:
+
+- staff, level 3: minimum 1916.84, scatto 24.27, EPA 30, monthly 1971.11.
+  INPS: 1971.11 / 30 * 14 / 12 * 31 * 80% = 1901.03.  Counted: 1941.11 / 30 *
+  31 * 80% = 1604.65, over 0.9051 = 1772.90.  Top-up 1971.11 - 1772.90 =
+  198.21 (70.08 before, on the whole indemnity).
+- travelling, level C3: minimum 1971.61, scatto 24.79, EPA 50, monthly
+  2046.40.  INPS 1973.64.  Counted 1650.36, over 0.9051 = 1823.40.  Top-up
+  223.00 (72.76 before).
 """
 
 from __future__ import annotations
@@ -42,9 +51,6 @@ from ccnl_engine.inputs import (
 
 _STAFF = "logistica-trasporto-confetra"
 _TRAVEL = "logistica-trasporto-confetra-viaggiante"
-_BOTH = pytest.mark.parametrize(
-    ("ccnl", "level"), [(_STAFF, "3"), (_TRAVEL, "C3")], ids=[_STAFF, _TRAVEL]
-)
 _HIRED = date(2024, 1, 1)
 
 
@@ -63,12 +69,11 @@ def test_five_months_in_full_and_half_the_sixth(ccnl: str) -> None:
         rules.next_integration_days,
         rules.parental_sixth_month,
         rules.net_basis,
-    ) == (Decimal(1), 150, Decimal("0.5"), 30, True, False)
+    ) == (Decimal(1), 150, Decimal("0.5"), 30, True, True)
+    assert rules.normal_pay_indemnity is True
 
 
-@_BOTH
-def test_inps_and_the_top_up_make_the_monthly_pay(ccnl: str, level: str) -> None:
-    """March 2026, days 59-89 of the leave: the whole retribuzione globale."""
+def _march(ccnl: str, level: str) -> dict[str, Decimal]:
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 3),
@@ -88,15 +93,20 @@ def test_inps_and_the_top_up_make_the_monthly_pay(ccnl: str, level: str) -> None
             ),
         )
     )
-    items = {i.item_id.rsplit("_", 1)[1]: i.amount for i in result.pay_items}
-    pay = sum(
-        (
-            i.amount
-            for i in result.pay_items
-            if i.item_id.startswith(("base_salary_", "seniority_", "allowance_EPA_"))
-        ),
-        Decimal(0),
-    )
+    return {i.item_id.rsplit("_", 1)[1]: i.amount for i in result.pay_items}
 
-    assert items["intg"] > 0
-    assert items["inps"] + items["intg"] == pay
+
+@pytest.mark.census("logistica-trasporto-confetra")
+def test_the_staff_top_up_counts_the_indemnity_of_the_normal_pay() -> None:
+    """March 2026, level 3: 1971.11 - 1604.65 / 0.9051 = 198.21."""
+    items = _march(_STAFF, "3")
+
+    assert (items["inps"], items["intg"]) == (Decimal("1901.03"), Decimal("198.21"))
+
+
+@pytest.mark.census("logistica-trasporto-confetra-viaggiante")
+def test_the_travelling_top_up_counts_the_indemnity_of_the_normal_pay() -> None:
+    """March 2026, level C3: 2046.40 - 1650.36 / 0.9051 = 223.00."""
+    items = _march(_TRAVEL, "C3")
+
+    assert (items["inps"], items["intg"]) == (Decimal("1973.64"), Decimal("223.00"))

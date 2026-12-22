@@ -37,6 +37,7 @@ __all__ = [
     "daily_base",
     "episode_daily_base",
     "indemnified_days",
+    "stated_base",
     "weekdays_only",
 ]
 
@@ -83,7 +84,7 @@ def daily_base(
     return base.theoretical_pay / days + share / _CALENDAR_DIVISOR
 
 
-def _stated(
+def stated_base(
     episode: SicknessEpisode, terms: SicknessTerms
 ) -> tuple[InpsSicknessBase | SpettacoloSicknessBase, date] | None:
     """Return the base an episode reads and the first day of its illness.
@@ -138,7 +139,7 @@ def episode_daily_base(
         The daily base; ``None`` without a stated base of the kind the
         regime reads, or when :func:`daily_base` cannot tell it.
     """
-    stated = _stated(episode, terms)
+    stated = stated_base(episode, terms)
     regime = terms.daily_base
     if stated is None:
         return None

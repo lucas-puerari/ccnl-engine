@@ -12,13 +12,37 @@ Read on the page images:
   l'Azienda riconoscerà al lavoratore il trattamento complessivo di cui
   comma 12 della precedente lettera A)".
 
-The month counts as 30 days.  A worker injured from 9 January 2026 is on
-days 51-81 in March and on days 113-143 in May: in March both seniorities
-get the full pay; in May the junior one gets half, below the 75% of INAIL,
-so no top-up, the senior one still the full pay.  A c. 14 subtracts only the part
-of the indemnity for the monthly pay, grossed up by the worker's contributions;
-the engine subtracts the whole indemnity: the census rows stay unverified.
-The pay compared is the minimum, the EPA and the scatti.
+A c. 14 sets against the top-up "unicamente la parte di indennità afferente la
+normale retribuzione globale mensile di cui all'art.61 del CCNL comma 1 punti
+1, 2, 3, 4 e 6 aumentata figurativamente dell'incidenza contributiva a carico
+del dipendente": the part for the minimum and the scatti, over 1 - 9.49%.  The
+EPA (point 10), the EDR of 2011 (point 9), the function allowance (point 8) and
+the ratei of the 13th and 14th in the INPS daily base are left out.
+
+The month counts as 30 days.  Sickness, an operaio ill from 2 March 2026 whose
+pay of February is stated with 24 days paid; April has 24 days INPS pays, June
+25, at 66.66%.  Staff, level 3, minimum 1916.84 and EPA 30:
+
+- April, RMGG 1946.84 / 24 + 1946.84 / 6 / 25 = 94.097267, INPS 1505.41;
+  counted 1916.84 / 24 * 24 * 66.66% = 1277.77, over 0.9051 = 1411.74;
+  top-up 1946.84 - 1411.74 = 535.10 (441.43 before, on the whole indemnity);
+- June, days 92-121, over five years (three scatti, 72.81): still in full,
+  1626.78 and 2019.65 - 1526.42 = 493.23; up to five years half the pay is
+  below INPS: no top-up; a serious disease, in full: 1568.13 and 476.28.
+
+Travelling, level C3, minimum 1971.61, EPA 50, February 2000: April 1546.51
+and 585.06; June over five years (74.37) 1610.95 and 598.22, serious disease
+1610.95 and 525.20.
+
+A worker injured from 9 January 2026 is on days 51-81 in March, on days
+113-143 in May.  Staff, level 3, in March: INAIL 1946.84 / 168 * 40 / 6 * 31 *
+60% = 1436.95, without ratei; counted 1436.95 * 1916.84 / 1946.84 = 1414.81,
+over 0.9051 = 1563.15; top-up 383.69 (509.89 before).  In May the junior one
+gets half, below the 75% of INAIL: no top-up.  A quadro of 2010 (scatti
+154.95, EPA 46.67, function allowance 51.65, EDR 12.89, monthly 2794.47) gets
+INAIL 2578.23, counted 2475.63, over 0.9051 = 2735.20: top-up 59.27.
+Travelling, level C3, in March: INAIL on 2021.61, 1492.14, not advanced on the
+payslip; counted 1455.24, over 0.9051 = 1607.82: top-up 413.79 (529.47 before).
 """
 
 from __future__ import annotations
@@ -38,13 +62,14 @@ from ccnl_engine import (
     PeriodInput,
 )
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import WorkInjuryEvent
+from ccnl_engine.events import InpsSicknessBase, SicknessEpisode, WorkInjuryEvent
 from ccnl_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
     SeniorityFact,
     SenioritySource,
+    WorkerCategory,
 )
 
 _STAFF = "logistica-trasporto-confetra"
@@ -52,15 +77,33 @@ _TRAVEL = "logistica-trasporto-confetra-viaggiante"
 _JUNIOR, _SENIOR = date(2025, 1, 1), date(2020, 1, 1)
 
 
-def _injury_pay(month: int, hired: date, *, injured: bool = True) -> Decimal:
-    events = (WorkInjuryEvent(date(2026, 1, 9), date(2026, 12, 31)),)
+type _Paid = tuple[Decimal, Decimal]
+
+
+def _paid(
+    ccnl: str,
+    level: str,
+    month: int,
+    hired: date,
+    event: SicknessEpisode | WorkInjuryEvent,
+) -> _Paid:
+    """Run ``month`` of 2026.
+
+    Returns:
+        The insurer share and the top-up.
+    """
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, month),
             payment_date=date(2026, month, 27),
             employment=Employment(
-                ccnl_id=_STAFF,
-                level_code="3",
+                ccnl_id=ccnl,
+                level_code=level,
+                category=(
+                    WorkerCategory.OPERAIO
+                    if isinstance(event, SicknessEpisode)
+                    else None
+                ),
                 contract_type=Permanent(),
                 employment_period=EmploymentPeriod(hired, None),
                 seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
@@ -70,39 +113,90 @@ def _injury_pay(month: int, hired: date, *, injured: bool = True) -> Decimal:
             employer=EmployerProfile(
                 headcount=Headcount(20), legacy_section_applicable=False
             ),
-            facts=PeriodFacts(events=events if injured else ()),
+            facts=PeriodFacts(events=(event,)),
         )
     )
-    kinds = (
-        ("_inail", "_intg")
-        if injured
-        else ("base_salary_", "seniority_", "allowance_EPA_")
+    items = {i.item_id.rsplit("_", 1)[1]: i.amount for i in result.pay_items}
+    zero = Decimal(0)
+    return items.get("inps", items.get("inail", zero)), items.get("intg", zero)
+
+
+def _ill(february: str, *, serious: bool = False) -> SicknessEpisode:
+    return SicknessEpisode(
+        "S1",
+        date(2026, 3, 2),
+        date(2026, 12, 31),
+        hospital_stays=(),
+        serious_illness=serious,
+        inps_base=InpsSicknessBase(Decimal(february), Decimal(0), paid_days=24),
     )
-    return sum(
-        (i.amount for i in result.pay_items if any(k in i.item_id for k in kinds)),
-        Decimal(0),
-    )
 
 
-def _top_up(month: int, hired: date) -> Decimal:
-    return _injury_pay(month, hired) - _injury_pay(month, hired, injured=False)
+_INJURY = WorkInjuryEvent(date(2026, 1, 9), date(2026, 12, 31))
 
 
-@pytest.mark.parametrize(
-    ("month", "hired", "full"),
-    [(3, _JUNIOR, True), (3, _SENIOR, True), (5, _SENIOR, True)],
-    ids=["march-junior", "march-senior", "may-senior"],
-)
-def test_the_staff_injury_pays_the_full_monthly_pay(
-    month: int, hired: date, *, full: bool
-) -> None:
-    """B c. 5 bis with A c. 12: INAIL and the top-up make the monthly pay."""
-    assert (_top_up(month, hired) == 0) is full
+def _amounts(insurer: str, top_up: str) -> _Paid:
+    return Decimal(insurer), Decimal(top_up)
 
 
-def test_the_junior_staff_injury_after_three_months_is_inail_alone() -> None:
-    """May, days 113-143: half the pay is below INAIL's 75%, no top-up."""
-    assert _top_up(5, _JUNIOR) < 0
+@pytest.mark.census("logistica-trasporto-confetra")
+def test_the_staff_sickness_by_seniority() -> None:
+    """A c. 12 and 14: April in full; June in full over five years, else half."""
+    pay, senior = _ill("1946.84"), _ill("2019.65")
+
+    assert _paid(_STAFF, "3", 4, _JUNIOR, pay) == _amounts("1505.41", "535.10")
+    assert _paid(_STAFF, "3", 6, _SENIOR, senior) == _amounts("1626.78", "493.23")
+    assert _paid(_STAFF, "3", 6, _JUNIOR, pay) == _amounts("1568.13", "0")
+    serious = _ill("1946.84", serious=True)
+    assert _paid(_STAFF, "3", 6, _JUNIOR, serious) == _amounts("1568.13", "476.28")
+
+
+@pytest.mark.census("logistica-trasporto-confetra-viaggiante")
+def test_the_travelling_sickness_up_to_five_years() -> None:
+    """A c. 12 n. 1: three months in full, then half, below INPS."""
+    pay = _ill("2000")
+
+    assert _paid(_TRAVEL, "C3", 4, _JUNIOR, pay) == _amounts("1546.51", "585.06")
+    assert _paid(_TRAVEL, "C3", 6, _JUNIOR, pay) == _amounts("1610.95", "0")
+
+
+@pytest.mark.census("logistica-trasporto-confetra-viaggiante")
+def test_the_travelling_sickness_over_five_years() -> None:
+    """A c. 12 n. 2: June, days 92-121, still in full."""
+    paid = _paid(_TRAVEL, "C3", 6, _SENIOR, _ill("2000"))
+
+    assert paid == _amounts("1610.95", "598.22")
+
+
+@pytest.mark.census("logistica-trasporto-confetra-viaggiante")
+def test_the_travelling_serious_disease() -> None:
+    """A c. 12: eighteen months in full, June included."""
+    paid = _paid(_TRAVEL, "C3", 6, _JUNIOR, _ill("2000", serious=True))
+
+    assert paid == _amounts("1610.95", "525.20")
+
+
+@pytest.mark.census("logistica-trasporto-confetra")
+def test_the_staff_injury_takes_the_treatment_of_the_sickness() -> None:
+    """B c. 5 bis: in full to day 90, then half up to five years of service."""
+    assert _paid(_STAFF, "3", 3, _JUNIOR, _INJURY) == _amounts("1436.95", "383.69")
+    assert _paid(_STAFF, "3", 5, _JUNIOR, _INJURY)[1] == 0
+
+
+@pytest.mark.census("logistica-trasporto-confetra-viaggiante")
+def test_the_travelling_injury_takes_the_treatment_of_the_sickness() -> None:
+    """B c. 5 bis, March: the top-up on the INAIL indemnity INAIL pays."""
+    top_up = _paid(_TRAVEL, "C3", 3, _JUNIOR, _INJURY)[1]
+
+    assert top_up == Decimal("413.79")
+
+
+@pytest.mark.census("logistica-trasporto-confetra")
+def test_the_elements_outside_the_normal_pay_are_not_set_against_it() -> None:
+    """A quadro of 2010 in May: EPA, function allowance and EDR left out."""
+    paid = _paid(_STAFF, "Q", 5, date(2010, 1, 1), _INJURY)
+
+    assert paid == _amounts("2578.23", "59.27")
 
 
 @pytest.mark.parametrize("ccnl", [_STAFF, _TRAVEL], ids=[_STAFF, _TRAVEL])
