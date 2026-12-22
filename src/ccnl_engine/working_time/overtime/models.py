@@ -9,7 +9,11 @@ from typing import TYPE_CHECKING
 from ccnl_engine.compensation.seasonal.rules import seasonal_worker
 from ccnl_engine.employment.fixed_term.inputs import FixedTerm
 from ccnl_engine.errors import MissingRequiredFactError
-from ccnl_engine.working_time.inputs import HolidayWorkEvent, OvertimeEvent
+from ccnl_engine.working_time.inputs import (
+    HolidayWorkEvent,
+    OvertimeEvent,
+    ShiftWorkEvent,
+)
 from ccnl_engine.working_time.overtime.day.rules import DayEvents
 
 if TYPE_CHECKING:
@@ -168,6 +172,7 @@ class CCNLOvertimeBands:
             tuple(e for e in events if isinstance(e, OvertimeEvent)),
             tuple(e for e in events if isinstance(e, HolidayWorkEvent)),
             rest_day,
+            tuple(e for e in events if isinstance(e, ShiftWorkEvent)),
         )
         return replace(self, day=day)
 
@@ -206,6 +211,7 @@ def _key(band: OvertimeBand) -> tuple[object, ...]:
         band.daily_count,
         band.hour_threshold_per_week,
         band.hour_threshold_per_year,
+        band.after_night_shift,
     )
 
 

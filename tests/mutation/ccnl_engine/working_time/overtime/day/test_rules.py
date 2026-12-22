@@ -5,17 +5,25 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 
 import pytest
 
 from ccnl_engine.employment.rest_day.inputs import Weekday
-from ccnl_engine.event.facade import HolidayWorkEvent, OvertimeEvent, OvertimeKind
+from ccnl_engine.event.facade import (
+    HolidayWorkEvent,
+    OvertimeEvent,
+    OvertimeKind,
+    ShiftWorkEvent,
+)
+from ccnl_engine.working_time.event_kinds import ShiftKind
 from ccnl_engine.working_time.overtime.day.rules import (
     DayEvents,
     daily_hours_before,
     daily_overtime_before,
+    follows_night_shift,
+    shift_known,
 )
 
 _DAY = date(2026, 3, 10)
@@ -192,3 +200,56 @@ def test_a_day_ends_at_24_hours_worked(before: str, expected: int | None) -> Non
 def test_a_total_of_the_month_on_one_date_places_nothing() -> None:
     """25 h of overtime are not a day, whatever the event states."""
     assert _worked(_event("25"), _event("1", before="8")) == [None, None]
+
+
+_NIGHT = ShiftKind.NIGHT
+
+
+@pytest.mark.parametrize(
+    ("shift_day", "hours", "kind", "follows"),
+    [
+        (_DAY, "8", _NIGHT, True),
+        (_DAY - timedelta(days=1), "8", _NIGHT, True),
+        (_DAY - timedelta(days=2), "8", _NIGHT, False),
+        (_DAY + timedelta(days=1), "8", _NIGHT, False),
+        (_DAY, "7", _NIGHT, False),
+        (_DAY, "80", _NIGHT, False),
+        (_DAY, "8", ShiftKind.DAY, False),
+        (_DAY, "8", None, False),
+    ],
+)
+def test_the_overtime_added_to_a_night_shift(
+    shift_day: date, hours: str, kind: ShiftKind | None, follows: bool
+) -> None:
+    """A night shift of 8 hours, of the date or of the evening before."""
+    shift = ShiftWorkEvent(shift_day, Decimal(0), Decimal(hours), kind)
+    day = DayEvents(shifts=(shift,))
+
+    assert follows_night_shift(_event("2"), day, Decimal(8)) is follows
+    assert follows_night_shift(_event("2"), day, None)
+
+
+def test_no_shift_stated_is_no_night_shift() -> None:
+    """Without the shift work of the run the overtime follows none."""
+    assert not follows_night_shift(_event("2"), DayEvents(), Decimal(8))
+
+
+@pytest.mark.parametrize(
+    ("shift_day", "hours", "kind", "known"),
+    [
+        (_DAY, "8", ShiftKind.DAY, True),
+        (_DAY - timedelta(days=1), "24", _NIGHT, True),
+        (_DAY, "80", _NIGHT, False),
+        (_DAY, "8", None, False),
+        (_DAY, None, _NIGHT, False),
+        (_DAY - timedelta(days=2), "8", _NIGHT, False),
+    ],
+)
+def test_the_shift_of_the_day_is_known(
+    shift_day: date, hours: str | None, kind: ShiftKind | None, known: bool
+) -> None:
+    """One shift with its kind and hours, not a total of the month."""
+    worked = None if hours is None else Decimal(hours)
+    shift = ShiftWorkEvent(shift_day, Decimal(0), worked, kind)
+
+    assert shift_known(_event("2"), DayEvents(shifts=(shift,))) is known

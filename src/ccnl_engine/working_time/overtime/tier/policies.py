@@ -1,8 +1,12 @@
-"""Notice of a tier paid although its clause leaves out a case.
+"""Notices of an overtime band paid on a case no event states.
 
 Metalmeccanico art. 7 pays 50% past two Saturday hours, except to those
 "richiest[e] da esigenze di riparazione e manutenzione".  No event states that
 case: the tier is paid, the worker-favourable reading, and the run says so.
+
+Terme art. 24 row 9 pays apart the overtime a turnista adds to a night shift
+of 8 hours: without the shift of the day the run pays the other row, and asks
+for the shift.
 """
 
 from __future__ import annotations
@@ -14,24 +18,32 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
+from ccnl_engine.working_time.models import WorkKind
+from ccnl_engine.working_time.overtime.day.rules import shift_known
 
 if TYPE_CHECKING:
+    from decimal import Decimal
+
     from ccnl_engine.event.facade import OvertimeEvent
+    from ccnl_engine.working_time.models import OvertimeBand
+    from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
     from ccnl_engine.working_time.overtime.policies import OvertimeRate
 
 TIER_EXCEPTION = "overtime_tier_exception_not_checked"
+NIGHT_SHIFT_UNKNOWN = "overtime_night_shift_unknown"
 
 
 def exception_notices(
-    event: OvertimeEvent, rate: OvertimeRate
+    event: OvertimeEvent, rate: OvertimeRate, bands: CCNLOvertimeBands
 ) -> tuple[CalculationIssue, ...]:
-    """Return a notice for each tier paid whose clause leaves out a case.
+    """Return a notice for each band paid on a case the run does not state.
 
     Returns:
         One final, non-blocking issue for each slice of ``rate`` at a band
-        with an ``exception``; none for a caller multiplier.
+        with an ``exception``, and :func:`_night_shift_notice`; none for a
+        caller multiplier.
     """
-    return tuple(
+    return _night_shift_notice(event, rate, bands) + tuple(
         CalculationIssue(
             TIER_EXCEPTION,
             f"overtime on {event.event_date.isoformat()}: {hours}h paid at "
@@ -45,4 +57,42 @@ def exception_notices(
         )
         for band, supplement, hours in rate.slices
         if band.exception is not None
+    )
+
+
+def _rate_on(band: OvertimeBand, event: OvertimeEvent) -> Decimal | None:
+    period = band.rate.period_at(event.event_date)
+    return None if period is None else period.value
+
+
+def _night_shift_notice(
+    event: OvertimeEvent, rate: OvertimeRate, bands: CCNLOvertimeBands
+) -> tuple[CalculationIssue, ...]:
+    """Return the notice of a turnista whose shift of the day is not stated.
+
+    Returns:
+        A provisional issue for each band of the kind in force that pays the
+        overtime added to a night shift; none when the run states a shift of
+        the day, for a worker not on shifts or a caller multiplier.
+    """
+    if not (rate.derived and event.in_periodic_shift) or shift_known(event, bands.day):
+        return ()
+    kind = WorkKind(event.kind.value)
+    return tuple(
+        CalculationIssue(
+            NIGHT_SHIFT_UNKNOWN,
+            f"overtime on {event.event_date.isoformat()} paid at "
+            f"{rate.multiplier}: the CCNL pays it {1 + supplement} "
+            f"({band.code}) when it follows a night shift of "
+            f"{band.after_night_shift} hours; state the shift of the day, or of "
+            "the evening before, with a ShiftWorkEvent of its hours and kind",
+            CalculationStatus.PROVISIONAL,
+            source=None if band.provenance is None else band.provenance.location,
+            capability="overtime",
+            cause=IssueCause.CONDITION,
+        )
+        for band in bands.bands
+        if band.after_night_shift is not None
+        and kind in band.applies_to_kinds
+        and (supplement := _rate_on(band, event)) is not None
     )
