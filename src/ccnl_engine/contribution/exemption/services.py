@@ -34,6 +34,7 @@ from ccnl_engine.decision.models import (
     IssueCause,
 )
 from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.employment.full_time.rules import part_time_ratio
 from ccnl_engine.employment.inputs import Apprentice, FixedTerm
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.fund.solidarity.services import (
@@ -42,7 +43,6 @@ from ccnl_engine.fund.solidarity.services import (
 from ccnl_engine.fund.solidarity.services import (
     FIXED_COMPONENT as SOLIDARITY_FIXED,
 )
-from ccnl_engine.leave.services import part_time_ratio
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.run.types import RunKind
 from ccnl_engine.sickness.window.rules import months_after
@@ -145,7 +145,7 @@ def exemption_run(ctx: RunContext) -> ExemptionRun | None:
     whole = start == first and end == last
     days = None if whole else (end - start).days + 1
     rule = measure_rule(exemption)
-    cap = month_cap(rule.cap, days, part_time_ratio(ctx))
+    cap = month_cap(rule.cap, days, part_time_ratio(ctx.request))
     monthly = ctx.run_kind in _MONTHLY
     return ExemptionRun(exemption.measure, exemption.share, cap, rule.code, monthly)
 

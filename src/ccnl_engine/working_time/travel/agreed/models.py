@@ -26,8 +26,9 @@ class AgreedDiaria(BaseModel):
         not_travelled_share: Share of the diaria paid for a day the worker
             was not sent travelling (``TravelAllowanceEvent.not_travelled``).
         pay_share: Share of the diaria that is pay for the istituti
-            riflessi: the TFR base, the extra months, the ferie, the
-            sickness and injury, the residual leave and the notice.
+            riflessi: the TFR base, the extra months, the ferie and the paid
+            permits, the sickness, injury, maternity and gender-violence
+            leave, the residual leave and the notice.
         provenance: The CCNL clause.
     """
 

@@ -11,12 +11,26 @@ import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.decision.models import CalculationStatus
+from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.fact.diaria.rules import DIARIA_FACT, diaria_issue
-from ccnl_engine.events import LeaveTakenEvent, SicknessEpisode, WorkInjuryEvent
+from ccnl_engine.events import (
+    GenderViolenceLeaveEvent,
+    LeaveTakenEvent,
+    MaternityLeaveEvent,
+    MilitaryRecallEvent,
+    PollingDutyEvent,
+    SicknessEpisode,
+    StudyPermitEvent,
+    WorkInjuryEvent,
+)
+from ccnl_engine.leave.study.models import StudyPermitKind
 from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.run.models import RunKind
+from ccnl_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
+    from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.leave.models import LeaveRules
     from ccnl_engine.period.context.services import RunContext
 
 pytestmark = pytest.mark.census("commercio-confcommercio")
@@ -25,6 +39,32 @@ _CCNL = load_ccnl("commercio-confcommercio")
 _FERIE = LeaveTakenEvent(date(2026, 3, 9), LeaveBucket.FERIE, Decimal("0.5"))
 _ILLNESS = SicknessEpisode("E1", date(2026, 3, 2), date(2026, 3, 6))
 _INJURY = WorkInjuryEvent(date(2026, 1, 9), date(2026, 12, 31))
+_DAY = date(2026, 3, 9)
+_LEAVES = (
+    MaternityLeaveEvent(date(2026, 2, 1), date(2026, 6, 30)),
+    GenderViolenceLeaveEvent(days=(_DAY,)),
+    LeaveTakenEvent(_DAY, LeaveBucket.ROL, Decimal(8)),
+    StudyPermitEvent(_DAY, StudyPermitKind.RIGHT_TO_STUDY, Decimal(8)),
+    PollingDutyEvent((date(2026, 3, 22),), compensatory_rest=False),
+)
+_RECALL = MilitaryRecallEvent(date(2026, 3, 2), date(2026, 3, 6))
+
+
+def _with_leave(leave: LeaveRules | None) -> CCNL:
+    work = _CCNL.work_rules
+    assert work is not None
+    changed = work.model_copy(update={"leave_rules": leave})
+    return _CCNL.model_copy(update={"work_rules": changed})
+
+
+def _without_deadline() -> CCNL:
+    work = _CCNL.work_rules
+    assert work is not None
+    assert work.leave_rules is not None
+    return _with_leave(work.leave_rules.model_copy(update={"permit_deadline": None}))
+
+
+_NO_LEAVE, _NO_DEADLINE = _with_leave(None), _without_deadline()
 
 
 def _ctx(
@@ -34,15 +74,24 @@ def _ctx(
     average: Decimal | None = None,
     closes: bool = False,
     events: tuple[object, ...] = (),
+    month: int = 3,
+    carryover: bool | None = None,
+    ccnl: CCNL = _CCNL,
 ) -> RunContext:
     return cast(
         "RunContext",
         SimpleNamespace(
             run_kind=kind,
             closes_employment=closes,
-            contract=SimpleNamespace(ccnl=_CCNL),
+            contract=SimpleNamespace(ccnl=ccnl),
             request=SimpleNamespace(
-                level_code=level, agreed_diaria_average=average, events=events
+                level_code=level,
+                agreed_diaria_average=average,
+                events=events,
+                period_id=PeriodId(2026, month),
+                employer=EmployerProfile(
+                    headcount=Headcount(20), permit_carryover=carryover
+                ),
             ),
         ),
     )
@@ -57,8 +106,25 @@ def _ctx(
         _ctx(events=(_FERIE,)),
         _ctx(events=(object(), _ILLNESS)),
         _ctx(events=(_INJURY,)),
+        *(_ctx(events=(event,)) for event in _LEAVES),
+        _ctx(month=12, carryover=False),
+        _ctx(month=6, carryover=True),
     ],
-    ids=["tredicesima", "quattordicesima", "closing", "ferie", "illness", "injury"],
+    ids=[
+        "tredicesima",
+        "quattordicesima",
+        "closing",
+        "ferie",
+        "illness",
+        "injury",
+        "maternity",
+        "violence",
+        "permit",
+        "study",
+        "polls",
+        "december",
+        "june",
+    ],
 )
 def test_a_run_that_pays_the_share_asks_the_average(ctx: RunContext) -> None:
     """A provisional notice that names the fact and blocks nothing."""
@@ -72,10 +138,12 @@ def test_a_run_that_pays_the_share_asks_the_average(ctx: RunContext) -> None:
     assert issue.status is CalculationStatus.PROVISIONAL
     assert issue.message == (
         "50% of a diaria fissa agreed with the worker is pay for the extra "
-        "months, the ferie, the sickness and injury and the indemnities of the "
-        "termination, and its monthly average is not stated: the run pays none; "
-        "state PeriodFacts.agreed_diaria_average, zero for a worker without a "
-        "diaria fissa"
+        "months, the ferie, the paid permits, the sickness, injury, maternity "
+        "and gender-violence leave (in the last at the employer's charge, not "
+        "refunded by INPS) and the indemnities of the termination, and its "
+        "monthly average is not stated: the run pays none; state "
+        "PeriodFacts.agreed_diaria_average, zero for a worker without a diaria "
+        "fissa"
     )
 
 
@@ -86,8 +154,25 @@ def test_a_run_that_pays_the_share_asks_the_average(ctx: RunContext) -> None:
         _ctx(events=(object(),)),
         _ctx(RunKind.THIRTEENTH, level="4"),
         _ctx(RunKind.THIRTEENTH, average=Decimal(0)),
+        _ctx(events=(_RECALL,)),
+        _ctx(month=12),
+        _ctx(month=6, carryover=False),
+        _ctx(RunKind.TERMINATION, month=12, carryover=False),
+        _ctx(month=12, carryover=False, ccnl=_NO_LEAVE),
+        _ctx(month=12, carryover=False, ccnl=_NO_DEADLINE),
     ],
-    ids=["regular", "other-event", "other-level", "stated"],
+    ids=[
+        "regular",
+        "other-event",
+        "other-level",
+        "stated",
+        "recall",
+        "carryover-unknown",
+        "june-not-carried",
+        "not-regular",
+        "no-leave-rules",
+        "no-deadline",
+    ],
 )
 def test_no_notice_when_nothing_is_missing(ctx: RunContext) -> None:
     """A month that pays none, a level without the clause, a stated zero."""

@@ -599,6 +599,21 @@
       "remediation": "Appendice 9 art. 7 (PDF p. 616): the agile worker is insured with INAIL \"ai sensi dell'art. 23, l. n. 81/2017\". The premium is that of the same work at the employer's premises (INAIL circ. 48/2017: the agile work follows the tariff item of the activity in the company), so the employer's INAIL rate (EmployerProfile.inail_rate) applies unchanged: no pay rule of its own"
     },
     {
+      "id": "injury_insurance_operatori_vendita",
+      "institute": "injury_insurance",
+      "variant": "operatori_vendita",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 1 – Operatori di vendita – Art. 12 (PDF p. 499)"
+      },
+      "discriminant": "the operatori vendita clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:injury_insurance",
+      "calculation": "injury_insurance",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Protocol 1 art. 12 (PDF p. 499): for the work injuries INAIL recognises the firms guarantee 'con polizze assicurative o forme equivalenti' a capital of 27,500 EUR for death and of 37,500 EUR for a permanent total disability, from 1 June 2011. A sum the insurer pays on the event, not pay of a month: no run posts it. The premium is a cost of the firm's policy, whose amount the CCNL does not state"
+    },
+    {
       "id": "inps_employer_trieste_gorizia",
       "institute": "inps_employer",
       "variant": "trieste_gorizia",
@@ -1780,6 +1795,22 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_an_absence_holds_half_of_the_average[maternity-half-month]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_an_absence_holds_half_of_the_average[maternity]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_an_absence_holds_half_of_the_average[permit]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_an_absence_holds_half_of_the_average[polls-paid]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_an_absence_holds_half_of_the_average[polls-rested]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_an_absence_holds_half_of_the_average[recall]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_an_absence_holds_half_of_the_average[sickness-denied-half-pay]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_an_absence_holds_half_of_the_average[sickness-denied]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_an_absence_holds_half_of_the_average[study]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_an_absence_holds_half_of_the_average[violence-extended]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_an_absence_holds_half_of_the_average[violence]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_an_hour_of_a_part_time_worker",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_an_unstated_average_is_noticed_but_not_for_the_recall",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_the_permits_past_their_deadline[0-224.85]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_the_permits_past_their_deadline[1000-290.33]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_the_run_of_the_deadline_asks_the_average",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_illness_text.py::test_a_sickness_at_full_pay[diaria]",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_illness_text.py::test_a_sickness_at_full_pay[no-diaria]",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_illness_text.py::test_a_sickness_at_half_pay[diaria]",
@@ -1804,7 +1835,7 @@
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_operatore_transferred_takes_days_of_diaria[family]",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_operatore_transferred_takes_days_of_diaria[one-child]"
       ],
-      "remediation": "Recheck the linked tests against protocol 1 arts. 10, 11 and 12 when the text changes. Protocol 1 art. 10 (PDF p. 496) is tested: a transfer (TravelAllowanceEvent.relocation) of levels OV1 and OV2 pays the agreed diaria fissa 'per giorni 10' without dependants living with the worker and 'per giorni 20 oltre un giorno per ogni figlio a carico' with a family (work_rules.travel_allowance.relocation_days), whatever the event's days, none of the art. 186 diarie for the family, taxed as art. 51 c. 7 TUIR. Art. 11 (PDF pp. 497-498, work_rules.travel_allowance.agreed_diaria) is tested: a day not travelled of the period agreed (TravelAllowanceEvent.not_travelled) pays 2/5 of the diaria, taxable in full; half of the diaria fissa, or its taxable part when larger (art. 253), enters the TFR base, and half of its monthly average (PeriodFacts.agreed_diaria_average; unstated, none and a notice) the extra months, the ferie taken, the residual leave and the notice; the tax and INPS bases of the diaria stay those of the law. The same half enters the sickness and injury pay of art. 12 (PDF pp. 498-499) at the full and at the half rate, for the days of absence, and not the INPS and INAIL indemnities, set against the whole. This is a reading: the norma di interpretazione autentica speaks of the 'istituti riflessi' without listing them, art. 12 pays 'la retribuzione di fatto', and that the illness is one of them is the reading more favourable to the worker"
+      "remediation": "Recheck the linked tests against protocol 1 arts. 10, 11 and 12 and arts. 17, 161, 169, 170, 174 and 201 when the text changes. Protocol 1 art. 10 (PDF p. 496) is tested: a transfer (TravelAllowanceEvent.relocation) of levels OV1 and OV2 pays the agreed diaria fissa 'per giorni 10' without dependants living with the worker and 'per giorni 20 oltre un giorno per ogni figlio a carico' with a family (work_rules.travel_allowance.relocation_days), whatever the event's days, none of the art. 186 diarie for the family, taxed as art. 51 c. 7 TUIR. Art. 11 (PDF pp. 497-498, work_rules.travel_allowance.agreed_diaria) is tested: a day not travelled of the period agreed (TravelAllowanceEvent.not_travelled) pays 2/5 of the diaria, taxable in full; half of the diaria fissa, or its taxable part when larger (art. 253), enters the TFR base, and half of its monthly average (PeriodFacts.agreed_diaria_average; unstated, none and a notice) the extra months, the ferie taken, the residual leave and the notice; the tax and INPS bases of the diaria stay those of the law. The same half enters the sickness and injury pay of art. 12 (PDF pp. 498-499) at the full and at the half rate, for the days of absence, and not the INPS and INAIL indemnities, set against the whole. This is a reading: the norma di interpretazione autentica speaks of the 'istituti riflessi' without listing them, art. 12 pays 'la retribuzione di fatto', and that the illness is one of them is the reading more favourable to the worker. The paid absences hold it too (PDF pp. 40, 187, 191, 195 and 216): the maternity top-up, the gender-violence leave (the employer's on the days of INPS as well, the law not saying that INPS refunds it), the permits taken or paid at their deadline, the study permits and the electoral duty on rest days, paid or given back as rest; not the recall to arms of art. 182, which has the treatment of L. 653/1940. The working days at a poll have no event and stay in the monthly pay, without the half. Protocol art. 10 also refunds the travel, the removal and up to 6 months of rent of a transfer, and art. 11 the board and lodging without a diaria: costs borne for the employer, which no run posts"
     },
     {
       "id": "travel_allowance_quadri",
