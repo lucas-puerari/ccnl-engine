@@ -1756,8 +1756,18 @@
       "discriminant": "the operatori vendita clauses of the text",
       "rule": "ccnl/commercio-confcommercio:travel_allowance",
       "calculation": "travel_allowance",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_illness_text.py::test_a_sickness_at_full_pay[diaria]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_illness_text.py::test_a_sickness_at_full_pay[no-diaria]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_illness_text.py::test_a_sickness_at_half_pay[diaria]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_illness_text.py::test_a_sickness_at_half_pay[no-diaria]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_illness_text.py::test_an_injury[1-0-crnz-132.08]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_illness_text.py::test_an_injury[1-1000-crnz-170.54]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_illness_text.py::test_an_injury[3-0-intg-449.70]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_illness_text.py::test_an_injury[3-1000-intg-949.70]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_illness_text.py::test_an_injury[7-1000-intg-None]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_illness_text.py::test_an_injury[7-3000-intg-24.35]",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_text.py::test_a_day_not_travelled_is_paid_two_fifths",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_text.py::test_a_day_of_ferie_holds_a_26th_of_the_half",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_text.py::test_a_larger_taxable_part_enters_the_tfr_base[meals-and-lodging]",
@@ -1772,7 +1782,7 @@
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_operatore_transferred_takes_days_of_diaria[family]",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_operatore_transferred_takes_days_of_diaria[one-child]"
       ],
-      "remediation": "Protocol 1 art. 10 (PDF p. 496) is tested: a transfer (TravelAllowanceEvent.relocation) of levels OV1 and OV2 pays the agreed diaria fissa 'per giorni 10' without dependants living with the worker and 'per giorni 20 oltre un giorno per ogni figlio a carico' with a family (work_rules.travel_allowance.relocation_days), whatever the event's days, none of the art. 186 diarie for the family, taxed as art. 51 c. 7 TUIR. Art. 11 (PDF pp. 497-498, work_rules.travel_allowance.agreed_diaria) is tested: a day not travelled of the period agreed (TravelAllowanceEvent.not_travelled) pays 2/5 of the diaria, taxable in full; half of the diaria fissa, or its taxable part when larger (art. 253), enters the TFR base, and half of its monthly average (PeriodFacts.agreed_diaria_average; unstated, none and a notice) the extra months, the ferie taken, the residual leave and the notice; the tax and INPS bases of the diaria stay those of the law. Open: whether that half also enters the sickness and injury pay of art. 12 (PDF pp. 498-499), paid on the 'retribuzione di fatto' on top of the INPS and INAIL benefits: the norma di interpretazione autentica speaks of the 'istituti riflessi' without listing them, and the engine leaves it out; the reading more favourable to the worker would put it in. Remediation: a source or a decision on whether the two are among them, then the average diaria in the pay the INPS and INAIL benefits are topped up to"
+      "remediation": "Recheck the linked tests against protocol 1 arts. 10, 11 and 12 when the text changes. Protocol 1 art. 10 (PDF p. 496) is tested: a transfer (TravelAllowanceEvent.relocation) of levels OV1 and OV2 pays the agreed diaria fissa 'per giorni 10' without dependants living with the worker and 'per giorni 20 oltre un giorno per ogni figlio a carico' with a family (work_rules.travel_allowance.relocation_days), whatever the event's days, none of the art. 186 diarie for the family, taxed as art. 51 c. 7 TUIR. Art. 11 (PDF pp. 497-498, work_rules.travel_allowance.agreed_diaria) is tested: a day not travelled of the period agreed (TravelAllowanceEvent.not_travelled) pays 2/5 of the diaria, taxable in full; half of the diaria fissa, or its taxable part when larger (art. 253), enters the TFR base, and half of its monthly average (PeriodFacts.agreed_diaria_average; unstated, none and a notice) the extra months, the ferie taken, the residual leave and the notice; the tax and INPS bases of the diaria stay those of the law. The same half enters the sickness and injury pay of art. 12 (PDF pp. 498-499) at the full and at the half rate, for the days of absence, and not the INPS and INAIL indemnities, set against the whole. This is a reading: the norma di interpretazione autentica speaks of the 'istituti riflessi' without listing them, art. 12 pays 'la retribuzione di fatto', and that the illness is one of them is the reading more favourable to the worker"
     },
     {
       "id": "travel_allowance_quadri",
@@ -2136,7 +2146,7 @@
         "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_top_up_of_the_inail[half_pay_below_inail]",
         "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_top_up_of_the_inail[over_six_years]"
       ],
-      "remediation": "Recheck the linked tests against protocol art. 12 (PDF pp. 497-498) when the text changes; the limits reached together with sicknesses over 12 or 18 months are not counted, the bands run per injury"
+      "remediation": "Recheck the linked tests against protocol art. 12 (PDF pp. 498-499) when the text changes; the limits reached together with sicknesses over 12 or 18 months are not counted, the bands run per injury"
     },
     {
       "id": "workplace_injury_part_time",

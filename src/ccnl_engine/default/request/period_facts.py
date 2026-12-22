@@ -51,8 +51,8 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         _PERIOD_REPORTED,
         "unknown average diaria fissa of a level whose agreed diaria is pay in "
         "part (Commercio, operatori di vendita): an extra month, a month with "
-        "ferie taken and the run that closes the employment pay none of it, "
-        "with a provisional agreed_diaria_average notice that does not block; "
+        "ferie, sickness or injury and the run that closes the employment pay none "
+        "of it, with a provisional agreed_diaria_average notice that does not block; "
         "zero states no diaria fissa; a level without one rejects an average",
     ),
     "PeriodFacts.hourly_pay_elements": requires_fact(

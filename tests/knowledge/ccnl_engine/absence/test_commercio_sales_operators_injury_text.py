@@ -1,6 +1,6 @@
 """Commercio, operatori di vendita: the work injury of protocol art. 12.
 
-2026 text, PDF pp. 497-498: "Al lavoratore non in prova che debba
+2026 text, PDF pp. 498-499: "Al lavoratore non in prova che debba
 interrompere il servizio a causa di infortunio o malattia sarà riservato il
 seguente trattamento: a) Fino a 6 anni 8 5 3 / b) Oltre 6 anni 12 8 4", and
 the Chiarimento a verbale: "il trattamento economico per infortunio di cui al
