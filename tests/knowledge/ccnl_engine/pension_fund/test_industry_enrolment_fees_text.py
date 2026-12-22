@@ -19,8 +19,11 @@ of the employer part.
 - Cometa (CCNL 2021 art. 15, vademecum aziende pp. 10-12): 5.16 EUR each, the
   month after for a worker who joins at the hiring, "sulle competenze di
   luglio" for one in service who joins from March to May.  Level C3: 2158.26,
-  2% 43.17, 1.2% 25.90, 4.32; February with the fee 48.33, 31.06, 4.83; July,
-  2211.43, 44.23 + 5.16 = 49.39, 26.54 + 5.16 = 31.70, 4.94.
+  2% 43.17, 1.2% 25.90, 4.32; February with the fee 48.33, 31.06, 4.83; from
+  July 2211.43: 44.23, 26.54, 4.42; with the fee 49.39, 31.70, 4.94.
+
+Fonchim and Cometa collect nothing before those months: the caller states the
+enrolment from the first contribution, so no run before it is asserted here.
 """
 
 from __future__ import annotations
@@ -70,10 +73,17 @@ def test_arco_none_for_the_tfr_alone() -> None:
 
 @pytest.mark.census("vetro-meccanizzato-assovetro")
 def test_fonchim_on_the_glass_industry() -> None:
-    """Joined in March: 12 and 4 EUR in April, with the first contribution."""
+    """Joined in March: 12 and 4 EUR in April, the rates alone in May."""
     joined = date(2026, 3, 10)
     assert posted(member_run(*_VETRO, 4, joined)) == shares("48.60", "35.37", "4.86")
-    assert posted(member_run(*_VETRO, 3, joined)) == shares("36.60", "31.37", "3.66")
+    assert posted(member_run(*_VETRO, 5, joined)) == shares("36.60", "31.37", "3.66")
+
+
+@pytest.mark.census("vetro-meccanizzato-assovetro")
+def test_fonchim_joined_in_december() -> None:
+    """In service since 2024, joined in December 2025: the fee in January."""
+    january = member_run(*_VETRO, 1, date(2025, 12, 10), hired=date(2024, 5, 2))
+    assert posted(january) == shares("48.60", "35.37", "4.86")
 
 
 @pytest.mark.census("chimica-farmaceutica-federchimica")
@@ -96,15 +106,22 @@ def test_fonchim_asks_for_the_day_in_the_month_after_the_hiring(
 
 @pytest.mark.census("metalmeccanico-federmeccanica")
 def test_cometa_of_a_worker_in_service() -> None:
-    """Joined in March: nothing in April, 5.16 each in July."""
+    """Joined in March: 5.16 each in July, the rates alone in August."""
     joined = date(2026, 3, 10)
-    assert posted(member_run(*_COMETA, 4, joined)) == shares("43.17", "25.90", "4.32")
     assert posted(member_run(*_COMETA, 7, joined)) == shares("49.39", "31.70", "4.94")
+    assert posted(member_run(*_COMETA, 8, joined)) == shares("44.23", "26.54", "4.42")
+
+
+@pytest.mark.census("metalmeccanico-federmeccanica")
+def test_cometa_joined_in_october() -> None:
+    """In service since 2024, joined in October 2025: the window of January."""
+    january = member_run(*_COMETA, 1, date(2025, 10, 10), hired=date(2024, 5, 2))
+    assert posted(january) == shares("48.33", "31.06", "4.83")
 
 
 @pytest.mark.census("metalmeccanico-federmeccanica")
 def test_cometa_of_a_new_hire() -> None:
     """Joined in the month of the hiring: 5.16 each the month after."""
     joined = date(2026, 1, 12)
-    assert posted(member_run(*_COMETA, 1, joined)) == shares("43.17", "25.90", "4.32")
     assert posted(member_run(*_COMETA, 2, joined)) == shares("48.33", "31.06", "4.83")
+    assert posted(member_run(*_COMETA, 3, joined)) == shares("43.17", "25.90", "4.32")

@@ -1,4 +1,4 @@
-"""Runs of a worker hired on 1 January 2026 who joins a pension fund."""
+"""Runs of a worker who joins a pension fund."""
 
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ if TYPE_CHECKING:
 
 __all__ = ["HIRED", "member_run", "posted", "shares"]
 
-#: Hiring of every worker of these scenarios.
+#: Hiring of the worker, unless the scenario states another.
 HIRED = date(2026, 1, 1)
 
 
@@ -33,6 +33,7 @@ def member_run(
     enrolled_on: date | None,
     *,
     apprentice: bool = False,
+    hired: date = HIRED,
 ) -> PeriodResult:
     """Return the regular run of ``month`` 2026 of a member of ``fund``.
 
@@ -49,7 +50,7 @@ def member_run(
             level_code=level_code,
             seniority=new_hire(),
             contract_type=Apprentice(0) if apprentice else Permanent(),
-            employment_period=EmploymentPeriod(HIRED),
+            employment_period=EmploymentPeriod(hired),
             pension_fund=PensionFundEnrolment(
                 code, Decimal(rate), tfr_to_fund=True, enrolled_on=enrolled_on
             ),

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -141,6 +142,21 @@ def test_the_window_of_a_new_hire_is_the_next_month() -> None:
     assert _charged(window, date(2027, 3, 31), date(2026, 3, 2)) == [(2027, 7)]
 
 
+@pytest.mark.parametrize(
+    ("timing", "joined", "charged"),
+    [
+        (EnrolmentFeeTiming.NEXT_MONTH, date(2025, 12, 10), (2026, 1)),
+        (EnrolmentFeeTiming.QUARTERLY_WINDOW, date(2025, 10, 10), (2026, 1)),
+        (EnrolmentFeeTiming.QUARTERLY_WINDOW, date(2025, 12, 10), (2026, 4)),
+    ],
+)
+def test_joined_before_the_amounts_on_file(
+    timing: EnrolmentFeeTiming, joined: date, charged: tuple[int, int]
+) -> None:
+    """The amounts are those of the run, on file from 2026, not of the joining."""
+    assert _charged(timing, joined, date(2024, 5, 2)) == [charged]
+
+
 @pytest.mark.parametrize("timing", list(EnrolmentFeeTiming))
 def test_the_unknown_day_blocks_the_run_that_would_carry_the_fee(
     timing: EnrolmentFeeTiming,
@@ -176,7 +192,10 @@ def test_a_fee_of_the_contributors_alone(
     enrolment = PensionFundEnrolment(
         "FONTE", Decimal(rate), tfr_to_fund=True, enrolled_on=_HIRED
     )
+    unknown = replace(enrolment, enrolled_on=None)
+    asked = expected == _FEE
     assert enrolment_fee_due(fund, enrolment, _HIRED, _HIRED) == expected
+    assert enrolment_fee_due(fund, unknown, _HIRED, _HIRED).unknown is asked
 
 
 def test_a_fund_without_a_fee_charges_none() -> None:

@@ -65,8 +65,8 @@ def enrolment_fee_due(
         competence: A day of the month of the run.
 
     Returns:
-        The shares due, by the day of joining; nothing for a fund without
-        a fee or before the fee applied.
+        The shares due, at the amounts of the month of the run; nothing for
+        a fund without a fee or before the fee applied.
     """
     fee = fund.enrolment_fee
     if fee is None or (fee.contributors_only and enrolment.tfr_only):
@@ -79,12 +79,16 @@ def enrolment_fee_due(
     if hired is not None and joined < hired:
         return EnrolmentFeeDue()
     charged = _charged_in(fee.timing, joined, hired)
-    if charged != run or fee.employer.period_at(joined) is None:
+    if charged != run or fee.employer.period_at(competence) is None:
         return EnrolmentFeeDue()
     employee = (
-        fee.employee.value_at(joined) if fee.employee.period_at(joined) else _ZERO
+        fee.employee.value_at(competence)
+        if fee.employee.period_at(competence)
+        else _ZERO
     )
-    return EnrolmentFeeDue(employer=fee.employer.value_at(joined), employee=employee)
+    return EnrolmentFeeDue(
+        employer=fee.employer.value_at(competence), employee=employee
+    )
 
 
 def _month(day: date) -> int:

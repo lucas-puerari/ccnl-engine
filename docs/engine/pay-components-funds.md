@@ -312,7 +312,11 @@ A fund can raise the employer rate with the rate the worker chooses
 (minimum 1.06%).
 
 A fund can charge a fee once at the enrolment (`EmployerFund.enrolment_fee`,
-an employer and a worker share), with the first contribution. State the day
+an employer and a worker share), with the first contribution. The engine posts
+the contributions of every run that states the enrolment: leave
+`pension_fund` out of the runs before the first contribution the fund
+collects (Fonchim the month after the joining, Cometa the window below).
+State the day
 the worker joined in `PensionFundEnrolment.enrolled_on`; a member who joined
 before the hiring owes none. Left `None`, the run that would carry the fee of
 a worker who joined at the hiring has the issue

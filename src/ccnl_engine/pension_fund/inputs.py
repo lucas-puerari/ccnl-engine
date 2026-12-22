@@ -86,7 +86,9 @@ class PensionFundEnrolment:
             day before the hiring states a member who joined with an earlier
             employer, who owes none.  ``None`` when not stated: the run that
             would carry the fee of a worker who joined at the hiring has a
-            ``missing_fact`` blocker.
+            ``missing_fact`` blocker.  The day does not delay the
+            contributions: a run before the first one the fund collects
+            takes no ``pension_fund``.
 
     Raises:
         InvalidInputError: When a field is not of its type, ``fund_code``
