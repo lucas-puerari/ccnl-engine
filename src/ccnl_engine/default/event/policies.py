@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.default.event.board.policies import BOARD_DEFAULTS
 from ccnl_engine.default.event.fund import FUND_DEFAULTS
 from ccnl_engine.default.event.hardship import HARDSHIP_DEFAULTS
+from ccnl_engine.default.event.leave.policies import LEAVE_DEFAULTS
 from ccnl_engine.default.event.overtime import OVERTIME_DEFAULTS
 from ccnl_engine.default.event.parental import PARENTAL_DEFAULTS
 from ccnl_engine.default.event.sickness import SICKNESS_DEFAULTS
@@ -287,13 +288,7 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
         "full-time measure, with a provisional extraordinary_paid_days_unknown "
         "issue",
     ),
-    "PaternityLeaveEvent.paternity_base_pay": requires_fact(
-        "paternity_leave",
-        "event.paternity_base_pay",
-        FactEnforcement.REPORTED,
-        "unknown pay of the month before the leave: the indemnity is computed "
-        "on the pay of the run, with a missing_fact paternity_base_pay blocker",
-    ),
+    **LEAVE_DEFAULTS,
     **SICKNESS_DEFAULTS,
     **PARENTAL_DEFAULTS,
 }

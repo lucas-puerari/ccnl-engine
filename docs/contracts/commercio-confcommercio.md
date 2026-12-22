@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-03-22 |
-| **Last review** | 2026-12-19 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2027-02-01 |
 
 ## Review history
@@ -117,6 +117,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 186 of the 2026 testo unico (PDF p. 204), the diaria of a transfer for the worker and the family. | corrected | The bundle paid no diaria for the dependants moving with the worker: art. 186 b) 4 pays one each, three fifths for a child. The transfer diaria is taxed as art. 51 c. 7 TUIR (half exempt up to 1,549.37 a year), not as a trasferta. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Protocollo aggiuntivo operatori di vendita art. 10 of the 2026 testo unico (PDF p. 495), the diaria of a transfer. | corrected | A transfer of an operatore di vendita took the diaria of art. 186 for each member of the family. Art. 10 pays the worker's own diaria 'per giorni 10' without dependants living with them and 'per giorni 20 oltre un giorno per ogni figlio a carico' with a family, nothing per member: levels OV1 and OV2, the days replace those of the event. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Fon.Te. enrolment fee: the operating instructions of 28 November 2025 (p. 11) against Allegato 10 point 4 of the 2026 text. | corrected | The enrolment fee of Fon.Te., 11.88 EUR of the employer and 3.62 of the worker for every member, explicit or tacit, was not modelled; the fund's current instructions confirm the split of the 1996 protocol in euro. |
+| 2026-12-22 | claude-opus-5-5 (ai) | Art. 17 of the 2026 text (PDF pp. 39-40), the gender-violence leave, against art. 24 D.Lgs. 80/2015 and INPS circ. 65/2016. | corrected | The leave had no event: art. 17 repeats the 90 statutory days, the indemnity INPS pays through the employer and the hourly half day, and adds 90 more days on request, paid by the employer at 100% of the current pay. |
 
 ## Salary table
 
@@ -255,6 +256,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     The INPS indemnity of the leave is computed on the pay of the month before, as the sickness base (art. 23 D.Lgs. 151/2001): an operaio's pay over the days worked or paid with the monthly share of the extra months over 25, a month not worked in full over its days worked or paid; the pay of the month before, its days and the pay of a whole month are facts of the leave, missing when not stated. The run keeps its own pay only when the category or the monthly payments of the CCNL are unknown.
 
     **Applies when:** `paternity_leave` applies; the run takes the engine code path.
+
+    **Remediation:** Resolved: the base of an operaio and of a partial month is the sickness base of the month before.
+
+!!! note "gender_violence_daily_base · gender_violence_leave · impact unknown · resolved"
+    The INPS indemnity of the gender-violence leave is computed on the pay of the month before, its fixed and continuous items, as the maternity base (art. 24 c. 4 D.Lgs. 80/2015; art. 23 D.Lgs. 151/2001 by INPS circ. 65/2016 par. 1): an operaio's pay over the days worked or paid with the monthly share of the extra months over 25, a month not worked in full over its days worked or paid; the pay of the month before, its days and the pay of a whole month are facts of the leave, missing when not stated. The run keeps its own pay only when the category or the monthly payments of the CCNL are unknown.
+
+    **Applies when:** `gender_violence_leave` applies; the run takes the engine code path.
 
     **Remediation:** Resolved: the base of an operaio and of a partial month is the sickness base of the month before.
 

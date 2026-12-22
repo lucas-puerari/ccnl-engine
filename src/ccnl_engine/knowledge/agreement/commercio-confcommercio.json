@@ -4627,7 +4627,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "457ba08461d1d70fe388abcc6cd696c5b7cdc6c3980db34adcc0b2ebc72cd141",
+    "source_hash": "a2b0e0ec7e5d940a6d1d851908088aa17b907b530fa56ac09cb87b0537355f3f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7174,6 +7174,36 @@
           },
           "transformation": "integration_days 150: the compulsory leave of art. 16 D.Lgs. 151/2001 (five months) the clause refers to"
         }
+      },
+      "gender_violence": {
+        "employer_days": 90,
+        "employer_rate": "1",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "confcommercio-tds-2026",
+              "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+              "kind": "associazione",
+              "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+              "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+            },
+            "page": "40",
+            "section": "Art. 17 - Congedi per le donne vittime di violenza di genere",
+            "quote": "Sussistendo le condizioni di cui al comma 1 dell’art. 24 del d.lgs. citato e a richiesta della lavoratrice, il congedo di cui al comma 1 sarà prorogato per ulteriori 90 giorni con diritto al pagamento di un’indennità pari al 100% della retribuzione corrente."
+          },
+          "transformation": "employer_days 90 after the 90 statutory days INPS pays (art. 17 c. 1 and art. 24 D.Lgs. 80/2015), employer_rate 1: the current pay of each such day, so the day is paid as worked; ordinary pay, in the INPS and TFR bases. The clause gives the days on the worker's request: the caller passes them in the event only when asked. The leave counts for seniority, ferie, the permessi of art. 161, the 13th, the 14th and the TFR (art. 17 c. 3).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-22T15:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-22T15:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-22-ai-commercio-gender-violence-leave"
+          }
+        }
       }
     },
     "parental_hourly": {
@@ -9717,6 +9747,27 @@
         ],
         "findings": [
           "The enrolment fee of Fon.Te., 11.88 EUR of the employer and 3.62 of the worker for every member, explicit or tacit, was not modelled; the fund's current instructions confirm the split of the 1996 protocol in euro."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-commercio-gender-violence-leave",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 17 of the 2026 text (PDF pp. 39-40), the gender-violence leave, against art. 24 D.Lgs. 80/2015 and INPS circ. 65/2016.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.gender_violence"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "The leave had no event: art. 17 repeats the 90 statutory days, the indemnity INPS pays through the employer and the hourly half day, and adds 90 more days on request, paid by the employer at 100% of the current pay."
         ]
       }
     ],

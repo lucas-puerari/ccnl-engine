@@ -5,7 +5,7 @@ from __future__ import annotations
 import dataclasses
 import json
 import typing
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 
 import pytest
@@ -28,6 +28,7 @@ from ccnl_engine.absence.insured.parental.inputs import (
 )
 from ccnl_engine.absence.insured.permit.inputs import DisabilityPermitEvent
 from ccnl_engine.absence.insured.rest.inputs import NursingRestEvent
+from ccnl_engine.absence.insured.violence.inputs import GenderViolenceLeaveEvent
 from ccnl_engine.agreement.types import TaxSector
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.balance.serializers import STATE_TYPES
@@ -195,6 +196,9 @@ _EVENTS: dict[type, WorkEvent] = {
             ),
         ),
         PaternityLeaveEvent((_DAY,)),
+        GenderViolenceLeaveEvent(
+            (_DAY,), (LeaveHours(_DAY + timedelta(days=1), Decimal(4)),)
+        ),
         DisabilityPermitEvent((_DAY,), (LeaveHours(date(2026, 3, 3), Decimal("1.5")),)),
         ExtraordinaryLeaveEvent(_DAY, _DAY, Decimal("2000.00")),
         NursingRestEvent((LeaveHours(_DAY, Decimal(2)),), date(2026, 1, 15)),

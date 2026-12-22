@@ -42,6 +42,7 @@ from ccnl_engine.absence.insured.parental.hourly.inputs import (
 from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
 from ccnl_engine.absence.insured.permit.inputs import DisabilityPermitEvent
 from ccnl_engine.absence.insured.rest.inputs import NursingRestEvent
+from ccnl_engine.absence.insured.violence.inputs import GenderViolenceLeaveEvent
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.leave.inputs import LeaveTakenEvent
 from ccnl_engine.leave.types import LeaveBucket
@@ -145,9 +146,9 @@ def _whole(event: object) -> Iterable[date]:
     """Return the dates ``event`` is absent in full.
 
     Returns:
-        The days of a sickness, a parental, extraordinary or paternity
-        leave, an unpaid absence of days and a maternity leave after its
-        first five months; none for another event.
+        The days of a sickness, a parental, extraordinary, paternity or
+        gender-violence leave taken whole, an unpaid absence of days and a
+        maternity leave after its first five months; none for another event.
     """
     if isinstance(
         event, (SicknessEpisode, ParentalLeaveEvent, ExtraordinaryLeaveEvent)
@@ -160,7 +161,7 @@ def _whole(event: object) -> Iterable[date]:
         return (d for d, _ in _working_days(event.event_date, Decimal(event.sick_days)))
     if isinstance(event, AbsenceEvent) and not _in_hours(event):
         return _span(event.event_date, event.end_date or event.event_date)
-    if isinstance(event, PaternityLeaveEvent):
+    if isinstance(event, PaternityLeaveEvent | GenderViolenceLeaveEvent):
         return event.days
     return ()
 

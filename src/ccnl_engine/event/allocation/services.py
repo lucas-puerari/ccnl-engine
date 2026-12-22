@@ -15,6 +15,7 @@ from ccnl_engine.event.facade import (
     ArrearsEvent,
     DisabilityPermitEvent,
     ExtraordinaryLeaveEvent,
+    GenderViolenceLeaveEvent,
     HourlyParentalLeaveEvent,
     MaternityLeaveEvent,
     NoticeIndemnityEvent,
@@ -83,6 +84,7 @@ def _check_event_date(
         (
             MaternityLeaveEvent,
             PaternityLeaveEvent,
+            GenderViolenceLeaveEvent,
             ParentalLeaveEvent,
             DisabilityPermitEvent,
             NursingRestEvent,

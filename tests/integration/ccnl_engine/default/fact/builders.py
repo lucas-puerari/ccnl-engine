@@ -19,6 +19,7 @@ from ccnl_engine import (
 from ccnl_engine.employment.period.inputs import DismissalGround, TerminationCause
 from ccnl_engine.events import (
     ExtraordinaryLeaveEvent,
+    GenderViolenceLeaveEvent,
     HourlyParentalLeaveEvent,
     InpsSicknessBase,
     LeaveHours,
@@ -794,6 +795,19 @@ def _paternity(base: InpsSicknessBase | None) -> PeriodInput:
     return replace(run, employment=employment, facts=PeriodFacts(events=(leave,)))
 
 
+def _violence(base: InpsSicknessBase | None) -> PeriodInput:
+    """Return a week of gender-violence leave in March of an impiegata.
+
+    Returns:
+        The March run; the indemnity needs the pay of the month before.
+    """
+    days = tuple(date(2026, 3, d) for d in (2, 3, 4, 5, 6))
+    leave = GenderViolenceLeaveEvent(days, violence_base_pay=base)
+    run = _march(PeriodState.zero())
+    employment = replace(_EMPLOYMENT, category=WorkerCategory.IMPIEGATO)
+    return replace(run, employment=employment, facts=PeriodFacts(events=(leave,)))
+
+
 _FEBRUARY_PAY = InpsSicknessBase(Decimal("2158.26"), Decimal(0))
 _MATERNITY_END = date(2023, 1, 1)
 
@@ -1166,6 +1180,13 @@ def sickness_cases[C](
                 _paternity(InpsSicknessBase(Decimal("2158.26"), Decimal(0))),
                 _paternity(None),
                 "paternity_base_pay",
+            ),
+        ),
+        "GenderViolenceLeaveEvent.violence_base_pay": (
+            case(
+                _violence(InpsSicknessBase(Decimal("2158.26"), Decimal(0))),
+                _violence(None),
+                "violence_base_pay",
             ),
         ),
         "ParentalLeaveEvent.parental_base_pay": (
