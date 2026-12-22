@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.absence.insured.services import InsuredTerms
+    from ccnl_engine.compensation.polling_duty.rules import PollingDutyTerms
     from ccnl_engine.decision.models import (
         CalculationDecision,
         CalculationIssue,
@@ -88,6 +89,7 @@ class _EventHandlerCtx:
     ``availability`` the intermittent availability rule and pay; ``leave``
     the CCNL leave rules a leave taken is decided with; ``notice`` the
     CCNL notice the indemnity of a termination is computed with;
+    ``polling_duty`` what a day of electoral duty is paid on;
     ``cassa_edile_share`` the share of a bilateral fund contribution the
     INPS base takes (``CCNLParameters.cassa_edile_inps_base_share``).
     """
@@ -115,6 +117,7 @@ class _EventHandlerCtx:
     ccnl_travel: TravelTerms | None = None
     leave: LeaveTerms | None = None
     notice: NoticeTerms | None = None
+    polling_duty: PollingDutyTerms | None = None
     cassa_edile_share: Decimal = _ZERO
 
     @property
