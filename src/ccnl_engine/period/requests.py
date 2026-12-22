@@ -97,8 +97,7 @@ class PeriodCalculationRequest:
             a domestic CCNL, the part time below ``full_time_weekly_hours``.
         contributable_hours: Hours worked and paid subject to INPS
             contributions (domestic CCNLs).  ``ordinary_hours_worked``: the
-            ordinary hours actually worked, which a CCNL with ``hourly_pay``
-            pays (operai edili) and the Prevedi operai amount is due on.
+            ordinary hours worked, for a CCNL with ``hourly_pay`` and Prevedi;
             ``paid_holiday_days`` separately counts eligible paid holidays.
         full_time_weekly_hours: Full-time weekly hours, at least ``weekly_hours``;
             ``full_time_week_days`` its days, 5 or 6; ``rota`` a guard's rota.
@@ -125,7 +124,7 @@ class PeriodCalculationRequest:
         hourly_pay_elements: Additional hourly remuneration elements (permits,
             a territorial extra rate), not monthly pay; ``None`` is unknown.
         commission_average: Average monthly commissions, ``commission_fixed_part``
-            the agreed fixed part, ``agreed_diaria_average`` the average diaria.
+            the fixed part; also ``agreed_diaria_average``, ``service_percentage_pay``.
         category: Worker category declared on the employment.  ``None``
             takes the category fixed by the level, if any.  Must match the
             level's category when the level fixes one, and is required when
@@ -196,6 +195,7 @@ class PeriodCalculationRequest:
     commission_average: Decimal | None = None
     commission_fixed_part: Decimal | None = None
     agreed_diaria_average: Decimal | None = None
+    service_percentage_pay: Decimal | None = None
     full_time_weekly_hours: WeeklyHours | None = None
     full_time_week_days: int | None = None
     rota: Rota | None = None

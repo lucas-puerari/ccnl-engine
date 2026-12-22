@@ -38,7 +38,8 @@ class PollingDutyTerms:
 
 
 def _divisor(ctx: RunContext) -> Decimal | None:
-    if ctx.proration.hourly is not None:
+    basis = ctx.proration.hourly
+    if basis is not None and basis.by_hours:
         return None
     work = ctx.contract.ccnl.work_rules
     absence = None if work is None else work.absence_rules
