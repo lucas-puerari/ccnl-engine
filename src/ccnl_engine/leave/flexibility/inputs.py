@@ -29,10 +29,19 @@ class FlexibilityWeekEvent:
     Attributes:
         event_date: First day of the week, within the period.
         hours_worked: Hours worked in the week.  Must be > 0.
+        programme_hours: Weekly limit of the programme the week belongs to,
+            for a CCNL that sets the permit by the programme and not by the
+            hours of the week (``FlexibilityPermits.by_programme``; Commercio
+            FIMAA: 44 or 48); one of the limits of its bands, not below
+            ``hours_worked``.  ``None`` when not stated.
+
+    Raises:
+        InvalidInputError: When a field is not of its type or not above 0.
     """
 
     event_date: date
     hours_worked: Decimal
+    programme_hours: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         require_date(
@@ -44,3 +53,10 @@ class FlexibilityWeekEvent:
             feature=_FEATURE,
             positive=True,
         )
+        if self.programme_hours is not None:
+            require_decimal(
+                self.programme_hours,
+                "FlexibilityWeekEvent.programme_hours",
+                feature=_FEATURE,
+                positive=True,
+            )
