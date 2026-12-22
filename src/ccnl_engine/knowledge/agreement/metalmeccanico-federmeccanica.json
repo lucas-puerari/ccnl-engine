@@ -3646,6 +3646,7 @@
             "saturday"
           ],
           "hour_threshold_per_day": 2,
+          "exception": "hours needed for repair and maintenance, or a week not laid out from Monday to Friday",
           "provenance": {
             "status": "verified",
             "location": {
@@ -3671,7 +3672,7 @@
               "verified_at": "2026-12-22T19:50:05Z",
               "review_id": "2026-12-22-ai-metalmeccanico-federmeccanica-daily-overtime"
             },
-            "transformation": "Saturday overtime past the first two hours of the day, with a Monday-Friday week: 50%, in place of the 30% of row a). 'Per esso' is the extension past the two daily hours, so those two stay at 25%, as the artisan metalworkers' text prints. The extension for repair and maintenance needs is outside the clause and takes 30%: the events do not say it, so the 50% is paid (worker-favourable) and the caller states the multiplier of that case. The hours before an event are the overtime hours of the earlier events of its day, of every kind (day, night, Saturday, holiday)."
+            "transformation": "Saturday overtime past the first two hours of the day, with a Monday-Friday week: 50%, in place of the 30% of row a). 'Per esso' is the extension past the two daily hours, so those two stay at 25%, as the artisan metalworkers' text prints. The extension for repair and maintenance needs is outside the clause and takes 30%: the events do not say it, so the 50% is paid (worker-favourable) with the notice overtime_tier_exception_not_checked and the caller states the multiplier of that case. The hours before an event are the overtime hours of the earlier events of its day, of every kind (day, night, Saturday, holiday)."
           }
         },
         {

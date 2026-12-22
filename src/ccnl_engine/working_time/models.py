@@ -84,16 +84,15 @@ class OvertimeBand(BaseModel):
     ``premium_base`` selects the monthly elements for the percentage premium
     when they differ from those used to pay the ordinary hour; ``hour_base``
     those of the hour itself in place of the CCNL method (Cooperative
-    agricole art. 48: the impiegati overtime on minimo, integrativo and
-    seniority).
+    agricole art. 48: the impiegati on minimo, integrativo and seniority).
     ``shift_workers`` keeps an overtime band to the turnisti
     (``OvertimeEvent.in_periodic_shift``) when ``True``, to the others when
     ``False`` (Federmeccanica art. 7: a column for each); ``None``, to all;
     ``role``, to an ``Employment.roles`` code, replacing the general band;
     ``occasional`` to occasional overtime (``OvertimeEvent.non_occasional``
     false) when ``True``, to the other when ``False``, to all when ``None``.
-    ``hour_paid`` false pays the premium alone, not the hour (Commercio art.
-    149 with art. 129: the quadri's overtime earns no special pay).
+    ``hour_paid`` false pays the premium alone (Commercio art. 149, quadri).
+    ``exception``: a case the clause leaves out and no event states (notice).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -117,6 +116,7 @@ class OvertimeBand(BaseModel):
     shift_workers: bool | None = None
     occasional: bool | None = None
     hour_paid: bool = True
+    exception: str | None = None
     provenance: RuleProvenance | None = None
 
 

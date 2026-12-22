@@ -47,6 +47,7 @@ _DAY = OvertimeKind.WEEKDAY
 _NIGHT = OvertimeKind.NIGHT
 _SATURDAY = OvertimeKind.SATURDAY
 _HOLIDAY = OvertimeKind.HOLIDAY
+_REPAIR_EXCEPTED = {"metalmeccanico-federmeccanica", "metalmeccanica-cooperative"}
 
 
 def _case(
@@ -119,5 +120,8 @@ def test_the_hours_of_a_day_take_their_tier(
     (paid,) = [i.amount for i in result.pay_items if i.kind == "overtime_earning"]
     assert paid == Decimal(amount)
     # Radiotelevisive keeps the tier past 48 weekly hours, which need the week.
-    unresolved = "overtime_tier_not_applied" in {i.code for i in result.issues}
-    assert unresolved is slug.startswith("radiotelevisive")
+    codes = {i.code for i in result.issues}
+    assert ("overtime_tier_not_applied" in codes) is slug.startswith("radiotelevisive")
+    # Art. 7 leaves repair and maintenance out of the 50%: paid, with a notice.
+    noticed = event.kind is _SATURDAY and slug in _REPAIR_EXCEPTED
+    assert ("overtime_tier_exception_not_checked" in codes) is noticed

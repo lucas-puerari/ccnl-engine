@@ -1247,7 +1247,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_daily_overtime_tiers_text.py::test_the_hours_of_a_day_take_their_tier[metalmeccanica-cooperative-saturday]"
       ],
-      "remediation": "Recheck art. 7 at the next renewal. The extension for repair and maintenance needs (30%) is stated by the caller as a multiplier."
+      "remediation": "Recheck art. 7 at the next renewal. The extension for repair and maintenance needs (30%) is stated by the caller as a multiplier: the run gives a notice."
     },
     {
       "id": "overtime_siderurgia_extra_turno",
