@@ -45,6 +45,16 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "art. 217) raises MissingRequiredFactError without it; other CCNLs "
         "reject it",
     ),
+    "PeriodFacts.agreed_diaria_average": requires_fact(
+        "base_salary",
+        "facts.agreed_diaria_average",
+        _PERIOD_REPORTED,
+        "unknown average diaria fissa of a level whose agreed diaria is pay in "
+        "part (Commercio, operatori di vendita): an extra month, a month with "
+        "ferie, sickness or injury and the run that closes the employment pay none "
+        "of it, with a provisional agreed_diaria_average notice that does not block; "
+        "zero states no diaria fissa; a level without one rejects an average",
+    ),
     "PeriodFacts.hourly_pay_elements": requires_fact(
         "leave",
         "facts.hourly_pay_elements",

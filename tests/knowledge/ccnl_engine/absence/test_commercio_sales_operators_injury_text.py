@@ -1,6 +1,6 @@
 """Commercio, operatori di vendita: the work injury of protocol art. 12.
 
-2026 text, PDF pp. 497-498: "Al lavoratore non in prova che debba
+2026 text, PDF pp. 498-499: "Al lavoratore non in prova che debba
 interrompere il servizio a causa di infortunio o malattia sarà riservato il
 seguente trattamento: a) Fino a 6 anni 8 5 3 / b) Oltre 6 anni 12 8 4", and
 the Chiarimento a verbale: "il trattamento economico per infortunio di cui al
@@ -78,7 +78,7 @@ def _lines(level: str, month: int, hired: date) -> dict[str, Decimal]:
 
 @pytest.mark.census("commercio-confcommercio")
 @pytest.mark.parametrize(
-    ("months", "half", "none"), [(12, 152, 243), (72, 152, 243), (73, 243, 365)]
+    ("months", "half", "none"), [(12, 152, 243), (71, 152, 243), (72, 243, 365)]
 )
 def test_the_bands_of_the_table(months: int, half: int, none: int) -> None:
     """Full from the day after, half after 5 or 8 months, then nothing."""

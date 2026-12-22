@@ -23,10 +23,9 @@ from ccnl_engine.sickness.day.rules import SickDayKind, SickDaySegment
 from ccnl_engine.sickness.pay.handlers import (
     EpisodePay,
     _grossed,
-    _quota,
     _segment_pay,
-    _within_month,
 )
+from ccnl_engine.sickness.pay.month.rules import month_quota, within_month
 from ccnl_engine.sickness.term.rules import SicknessTerms
 
 if TYPE_CHECKING:
@@ -49,16 +48,16 @@ def _segment(first: int, last: int, kind: SickDayKind) -> SickDaySegment:
 
 def test_bands_rounded_apart_exceed_the_month() -> None:
     """9 and 17 days of 26, each rounded half up, add up to 2211.44."""
-    nine = _quota(_CHAIN, Decimal(9), _DIVISOR)
-    seventeen = _quota(_CHAIN, Decimal(17), _DIVISOR)
+    nine = month_quota(_CHAIN, Decimal(9), _DIVISOR)
+    seventeen = month_quota(_CHAIN, Decimal(17), _DIVISOR)
     assert (nine, seventeen) == (Decimal("765.50"), Decimal("1445.94"))
     assert nine + seventeen == Decimal("2211.44")
 
 
 def test_bands_rounded_once_add_up_to_the_month() -> None:
     """The 17 days are the 26 counted less the 9 before: 1445.93."""
-    nine = _quota(_CHAIN, Decimal(9), _DIVISOR)
-    month = _quota(_CHAIN, _DIVISOR, _DIVISOR)
+    nine = month_quota(_CHAIN, Decimal(9), _DIVISOR)
+    month = month_quota(_CHAIN, _DIVISOR, _DIVISOR)
     assert month == Decimal("2211.43")
     assert month - nine == Decimal("1445.93")
 
@@ -77,7 +76,7 @@ def test_units_past_the_month_are_dropped(
     units: tuple[int, ...], counted: int, kept: tuple[int, ...]
 ) -> None:
     """The units of a month never pass its divisor, in day order."""
-    assert _within_month(
+    assert within_month(
         tuple(map(Decimal, units)), Decimal(counted), _DIVISOR
     ) == tuple(map(Decimal, kept))
 
@@ -111,7 +110,7 @@ def test_the_quota_adds_the_seniority_to_the_base() -> None:
     chain = MonthlyPayChain(
         base=Decimal("2000.00"), seniority=Decimal("100.00"), allowances=()
     )
-    assert _quota(chain, Decimal(13), _DIVISOR) == Decimal("1050.00")
+    assert month_quota(chain, Decimal(13), _DIVISOR) == Decimal("1050.00")
 
 
 def test_the_units_of_a_kind_sum_its_segments_only() -> None:
@@ -194,3 +193,24 @@ def test_the_inps_base_pays_the_days_inps_pays(
     )
 
     assert inps == share
+
+
+@pytest.mark.parametrize(
+    ("kind", "treatment", "paid"),
+    [
+        (SickDayKind.CARENZA, "360.004", ("0", "0", "360.00")),
+        (SickDayKind.INDEMNIFIED, "360.00", ("150.00", "210.00", "0")),
+        (SickDayKind.INDEMNIFIED, "299.99", ("150.00", "150.00", "0")),
+        (SickDayKind.BEYOND_COMPORTO, "360.00", ("150.00", "0", "0")),
+    ],
+)
+def test_the_worker_receives_no_less_than_the_treatment(
+    kind: SickDayKind, treatment: str, paid: tuple[str, str, str]
+) -> None:
+    """300.00 of pay in full, INPS 50% of it: the larger pay less the INPS."""
+    segment = replace(_segment(4, 10, kind), inps_rate=Decimal("0.5"))
+    rules = (_rules(net_basis=False), SicknessTerms())
+
+    assert _segment_pay(
+        segment, Decimal("300.00"), rules, excluded=False, treatment=Decimal(treatment)
+    ) == tuple(map(Decimal, paid))
