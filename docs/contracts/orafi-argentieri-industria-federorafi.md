@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 43 verified / 31 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 46 verified / 31 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -71,6 +71,7 @@ l’inquadramento saranno corrispondenti a quella minima contrattuale prevista p
 | 2026-12-10 | claude-opus-5-5 (ai) | Whether the coverage notes say that night-holiday overtime is left to the caller. | corrected | Art. 6 (PDF pp. 80-81) prints overtime 25%/30%, 22-6 work 30% (20% in rotating shifts), holiday 45% and holiday overtime 55%, and no row for night holiday overtime. The bundle rightly holds no night_holiday band, but only the review of the overtime rates said so: added an info note on the overtime capability that the text is silent and the caller states the multiplier. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The notice of Parte prima art. 7 (renewal of 10 February 2026) and Parte terza art. 11 (CCNL of 18 May 2017). | corrected | The notice was not encoded; the renewal of 2026 sets the operai notice in working days and the sickness and injury suspend a dismissal notice only. |
 | 2026-12-22 | claude-opus-5-6 (ai) | The daily hour threshold of the overtime bands: which hours of the day it counts. | corrected | Overtime is the work 'eseguito dopo l'orario giornaliero' and row a) pays 25% for the 'prime due ore' and 30% for the 'ore successive' (2017 text, p. 81; art. 5 ter of the 2026 renewal, p. 19, read on the page): the hours of a day. The engine now places them from the events of the day; the notes that called the tier unpaid are corrected. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Cometa: art. 44 of the renewal of 23 December 2021 (p. 8, page image) and of the 2017 text (PDF pp. 69-70), with the fund's nota informativa Parte I and its vademecum for the employers, October 2026 (pp. 10-12). | corrected | The fund was not modelled: employer 2% (2.2% under 35), worker 1.2%, and the one-off fee of 5.16 EUR each of art. 44. |
 
 ## Salary table
 

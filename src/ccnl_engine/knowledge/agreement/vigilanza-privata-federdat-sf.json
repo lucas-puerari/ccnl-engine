@@ -112,9 +112,9 @@
         "monetary_impact": "no"
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the source names levels C, D, E and F for 15 days, but the repository agreement contains only A, B, C, D and E. Mapping: A→A, B→B, C→C, D→D, E→E; F has no repository level code and is omitted. 'Dalla metà o dalla fine del mese' does not specify how notices received exactly on those dates are treated; first_or_sixteenth is a model approximation, not an explicit start-date formula. Art. 147 does not expressly settle whether 13th/14th-month accruals are part of the replacement indemnity. extra_months_included=false is a provisional model default, not a finding that they are excluded. Art. 147 does not expressly settle whether the indemnity enters the TFR base; tfr_base=null. The source prescribes no notice during probation (art. 124, PDF p. 71); this notice model has no probation exception.",
-        "capability": "termination_notice"
+        "kind": "info",
+        "capability": "termination_notice",
+        "text": "TERMINATION NOTICE (art. 164 of the CCNL of 9 July 2026): 15 calendar days for levels C, D and E (F until June 2026), 30 for B, 40 for A, at any service, the same for resignation; from the next 1st or 16th."
       }
     ]
   },
@@ -1189,7 +1189,7 @@
     "effective_until": null,
     "source": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
     "verification_status": "unverified",
-    "source_hash": "249c784f7a9367d04871aa1bca6747997706403238272ed18de98eb3d14d9cf0",
+    "source_hash": "9ec8f33786ae64f180333c5ccdf1fe41749ed37e02ebf83ecda0c1ceacea6561",
     "published_at": "2026-11-06",
     "source_type": "contracting_party"
   },
@@ -1993,6 +1993,70 @@
           "verification_status": "verified"
         }
       }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 15
+        },
+        {
+          "levels": [
+            "B"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 30
+        },
+        {
+          "levels": [
+            "A"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 40
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-hv51-245848-ccnl-2026",
+            "title": "CCNL Vigilanza privata e servizi fiduciari FEDERDAT, 9 luglio 2026 (archivio CNEL HV51, accordo 245848)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
+            "published_on": "2026-07-09",
+            "sha256": "6a3c337847f6be1a3bae390eff58b7d95b9ec2f7a21d79130cb6ae1519de3a29"
+          },
+          "page": "80",
+          "section": "Art. 164 - Preavviso",
+          "quote": "giorni quindici di calendario per il personale inquadrato ai livelli C, D, E; giorni trenta di calendario per il personale inquadrato al livello B; giorni quaranta di calendario per il personale inquadrato al livello A. I termini di preavviso decorrono dalla metà o dalla fine del mese."
+        },
+        "transformation": "Read on the page image: calendar days by level, whatever the service, owed by 'il recedente, datore di lavoro o lavoratore', from the next 1st or 16th of a month (first_or_sixteenth). Level F, dropped by the 2026 text, takes the 15 days of art. 147 of the CCNL of 4 May 2023 (PDF p. 80: 'ai livelli C, D, E ed F'), whose other terms are the same; a run at F after June 2026 is refused. The article does not say whether the indemnity enters the TFR base: tfr_base unset, out of it.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-22T20:32:44Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T20:32:44Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-22-ai-federdat-sf-notice"
+        }
+      }
     }
   },
   "verification": {
@@ -2236,6 +2300,32 @@
           "work_rules.time_supplements.supplement_bands",
           "parameters.health_funds",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-federdat-sf-notice",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 164 of the CCNL of 9 July 2026 (PDF p. 80) and art. 147 of the CCNL of 4 May 2023 (PDF p. 80), both on the page image: the notice of the fiduciary services.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
+            "sha256": "6a3c337847f6be1a3bae390eff58b7d95b9ec2f7a21d79130cb6ae1519de3a29"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/167336",
+            "sha256": "40f3628a8d1cf28cf73f4445dd4c8013027c8e68933569ea36ae50c50061cb14"
+          }
+        ],
+        "findings": [
+          "The notice was not encoded for want of a level F; the bundle has it (EUR 865.68 until June 2026) and the 2023 text gives it 15 days with C, D and E.",
+          "The two texts agree on every term: 15, 30 and 40 calendar days, from the middle or the end of the month, for both parties; arts. 124 (2023) and 141 (2026), p. 71, owe none during the probation."
         ]
       }
     ]

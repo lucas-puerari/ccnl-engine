@@ -1227,11 +1227,13 @@
         "section": "Art. 50"
       },
       "discriminant": "priamo (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for pension_fund_priamo in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_priamo_on_the_travelling_staff"
+      ],
+      "remediation": "Recheck the listed elements of art. 50 c. 2 when the text changes. Not modelled: the terzo elemento of the workers with seniority up to 30.9.1981 and the indennità di mensa, which the engine has no input for."
     },
     {
       "id": "reimbursement_mission",

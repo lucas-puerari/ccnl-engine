@@ -582,7 +582,54 @@
           "IND_FUN"
         ],
         "minimum_seniority": true,
-        "minimum_individual": true
+        "minimum_individual": true,
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "5.16"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "5.16"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "priamo-nota-informativa-2026-10",
+                "title": "Fondo Priamo, Nota informativa integrale, 29 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.fondopriamo.it/cms/resource/1422/fondo-priamo-139-nota-informativa-integrale-cda-29102026(1).pdf",
+                "published_on": "2026-10-29",
+                "sha256": "97d9ae1b88f2d9265ef743fe05c3fd76bd97cc838f40fadb33eee26d1a94f182"
+              },
+              "page": "9",
+              "section": "Scheda 'I costi', Spese di adesione",
+              "quote": "€ 5,16 a carico dell’aderente da versare in unica soluzione all’atto dell’adesione e 5,16 € a carico dell’azienda. Non sono previste spese per le adesioni contrattuali."
+            },
+            "transformation": "Employer 5.16 and worker 5.16, once, in the month the worker joins the fund (PensionFundEnrolment.enrolled_on).",
+            "note": "The contributions run 'dalla data di sottoscrizione del modulo di adesione' (same nota, scheda 'I destinatari e i contributi'). Art. 50 of the CCNL (pp. 63-64) names no fee. A worker already a member of the fund owes none. valid_from is the first day of the bundled tax year.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-22T20:27:24Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T20:27:24Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-logistica-trasporto-confetra-priamo-enrolment-fee"
+            }
+          }
+        }
       },
       {
         "code": "PREVIDENZA_COOPERATIVA",
@@ -4903,7 +4950,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "771b9588d44f78429d2246590aa2db07018c81887a4f64896eeff28ba346e01a",
+    "source_hash": "7af6f0ae92dd3b9a56cd18c6bc8ea153a8727fe3cb92df993f676d531f944fea",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8441,6 +8488,27 @@
         ],
         "findings": [
           "Priamo was computed on the TFR base of the month, which also holds the EDRs of 2011 and 2021 the clause does not list; it is now the sum of the listed elements (minimo, EPA, scatti, superminimi, indennità di funzione)."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-logistica-trasporto-confetra-priamo-enrolment-fee",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Priamo enrolment fee: the fund's nota informativa of 29 October 2026, scheda 'I costi' (PDF p. 9).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondopriamo.it/cms/resource/1422/fondo-priamo-139-nota-informativa-integrale-cda-29102026(1).pdf",
+            "sha256": "97d9ae1b88f2d9265ef743fe05c3fd76bd97cc838f40fadb33eee26d1a94f182"
+          }
+        ],
+        "findings": [
+          "The enrolment fee of Priamo, 5.16 EUR of the employer and 5.16 of the worker, was not modelled."
         ]
       },
       {

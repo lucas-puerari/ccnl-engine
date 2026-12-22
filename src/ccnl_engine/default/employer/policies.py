@@ -33,10 +33,17 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
         "whose employers differ, the Assicurazione Sociale Vita is left out "
         "and the run has a missing_fact public_life_insurance blocker",
     ),
+    "EmployerProfile.seasonal_rate": requires_fact(
+        "base_salary",
+        "employer.seasonal_rate",
+        _REPORTED,
+        "the seasonal supplement of a territorial agreement is left out: a "
+        "seasonal_rate blocker in a seasonal business, else a notice",
+    ),
     "EmployerProfile.cigs_indotto": requires_fact(
         "inps_employer",
         "employer.cigs_indotto",
-        FactEnforcement.REPORTED,
+        _REPORTED,
         "unknown indotto: a craft firm above fifteen employees is charged no "
         "CIGS, with an incomplete cigs_indotto_unknown issue",
     ),
@@ -156,16 +163,12 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
     "EmployerProfile.second_level_rates": absence_is_fact(
         "none agreed: the CCNL bands price the work, or the event states it"
     ),
-    "EmployerProfile.sickness_window_counting": absence_is_fact(
-        "the comporto of each illness the CCNL sets"
-    ),
+    "EmployerProfile.sickness_window_counting": absence_is_fact("each illness"),
     "SecondLevelElement.valid_until": absence_is_fact("in force, no end"),
     "SecondLevelElement.levels": absence_is_fact("every level"),
     "SecondLevelElement.extra_months": absence_is_fact("paid on the extra months"),
     "SecondLevelElement.tfr_relevant": absence_is_fact("in the TFR base"),
-    "SecondLevelElement.apprenticeship_pct": absence_is_fact(
-        "paid in full to an apprentice"
-    ),
+    "SecondLevelElement.apprenticeship_pct": absence_is_fact("paid in full"),
     "SecondLevelRate.valid_until": absence_is_fact("in force, no end"),
     "SecondLevelRate.levels": absence_is_fact("every level"),
     "SecondLevelRate.hours_paid_apart": absence_is_fact(
@@ -213,9 +216,7 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
     "Employment.type_b_disadvantaged": absence_is_fact(
         "not a disadvantaged worker of a type-B social cooperative"
     ),
-    "Employment.type_b_detainee": absence_is_fact(
-        "not a detainee or internee of a type-B social cooperative"
-    ),
+    "Employment.type_b_detainee": absence_is_fact("not a detainee or internee"),
     "Employment.service_lodging": requires_fact(
         "fringe_benefit",
         "employment.service_lodging",
@@ -270,9 +271,7 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
     "ServiceLodging.rent_paid": absence_is_fact(
         "the worker pays nothing: the lodging is free (Portieri art. 119 c. 1 lett. e)"
     ),
-    "ContributionExemption.made_permanent": absence_is_fact(
-        "a hire, not a fixed term made permanent"
-    ),
+    "ContributionExemption.made_permanent": absence_is_fact("a new hire"),
     "PriorYearTaxFacts.pay_above_ccnl": requires_fact(
         "base_salary",
         "prior_year.pay_above_ccnl",

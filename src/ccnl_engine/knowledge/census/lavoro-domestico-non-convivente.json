@@ -13,9 +13,12 @@
       "discriminant": "fifteen_days",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#parameters.accrual_rule",
       "calculation": "accrual",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check >=15-calendar-day fraction for applicable entitlements; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_a_month_of_fifteen_days_counts_whole[lavoro-domestico-non-convivente-15-322.83-ferie2]",
+        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_a_month_of_fifteen_days_counts_whole[lavoro-domestico-non-convivente-14-215.22-ferie5]"
+      ],
+      "remediation": "Recheck the linked tests against chiarimento a verbale 4 when the text changes"
     },
     {
       "id": "annual_leave_all",
@@ -28,9 +31,11 @@
       "discriminant": "all",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check 26 days and monthly/hourly valuation, board substitution, accrual; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_a_month_of_fifteen_days_counts_whole[lavoro-domestico-non-convivente-15-322.83-ferie2]"
+      ],
+      "remediation": "Recheck the linked tests against art. 17 cc. 1 and 6 when the text changes"
     },
     {
       "id": "annual_leave_hospital_interruption",
@@ -41,11 +46,11 @@
         "section": "Art. 17 c. 12"
       },
       "discriminant": "hospital_interruption",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json",
-      "calculation": "annual_leave (not computed)",
-      "state": "absent",
+      "rule": "ccnl/lavoro-domestico-non-convivente:annual_leave",
+      "calculation": "annual_leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Suspend annual-leave usage during certified hospitalization; collect test."
+      "remediation": "Art. 17 c. 12 (PDF p. 30): a hospital stay stops the ferie. It sets which days are ferie, not an amount: the caller states the days taken with LeaveTakenEvent and the sick days with SicknessEpisode, each paid by its own rule"
     },
     {
       "id": "annual_leave_termination_ratei",
@@ -56,11 +61,14 @@
         "section": "Art. 17 c. 9"
       },
       "discriminant": "termination_ratei",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json",
-      "calculation": "annual_leave (not computed)",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue 1/12 per worked month on termination or short service; collect test."
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.leave_rules.termination",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_a_month_of_fifteen_days_counts_whole[lavoro-domestico-non-convivente-15-322.83-ferie2]",
+        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_a_month_of_fifteen_days_counts_whole[lavoro-domestico-non-convivente-14-215.22-ferie5]"
+      ],
+      "remediation": "Recheck the linked tests against art. 17 c. 9 when the text changes"
     },
     {
       "id": "assistance_contribution_hourly",
@@ -73,9 +81,11 @@
       "discriminant": "hourly",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#parameters.assistance_contribution",
       "calculation": "assistance_contribution",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check per-hour 0,04 employer and 0,02 worker; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_assistance_contribution_by_the_hour[lavoro-domestico-non-convivente-3.47-6.93]"
+      ],
+      "remediation": "Recheck the linked tests against art. 54 c. 2 when the text changes"
     },
     {
       "id": "base_salary_annual_adjustment",
@@ -103,9 +113,11 @@
       "discriminant": "babysitter_under_six",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check allowance amount and absorption against text; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_allowances_of_art_34[lavoro-domestico-non-convivente-BS-baby_sitter_under_6-145.60]"
+      ],
+      "remediation": "Recheck the linked tests against art. 34 c. 3 and Tabella H when the text changes"
     },
     {
       "id": "base_salary_daily_divisor",
@@ -118,9 +130,11 @@
       "discriminant": "daily_divisor",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#parameters.hourly_divisor",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify monthly ÷26 or hourly×weekly×52÷12÷26 and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_a_holiday_on_sunday_pays_a_twenty_sixth[lavoro-domestico-non-convivente-49.67]"
+      ],
+      "remediation": "Recheck the linked tests against chiarimento a verbale 1 when the text changes"
     },
     {
       "id": "base_salary_function_allowance_d_ds",
@@ -131,11 +145,11 @@
         "section": "Tabella A / Art. 34 c. 2"
       },
       "discriminant": "function_allowance_d_ds",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#levels[*].base_salary",
+      "rule": "ccnl/lavoro-domestico-non-convivente:base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Check €207,69 separately from base salary and test."
+      "remediation": "The function allowance is a column of Tabella A, of the live-in worker; Tabella C gives levels D and D super one hourly minimum (9.57 and 9.97) that already holds it (art. 34 c. 2 a)"
     },
     {
       "id": "base_salary_global_actual_pay",
@@ -148,9 +162,12 @@
       "discriminant": "global_actual_pay",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#parameters.hourly_divisor",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Include all table allowances and board in percentage and absence bases; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_four_ordinary_hours_by_night_on_sunday_and_on_a_holiday[lavoro-domestico-non-convivente-night-5.96]",
+        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_the_notice_indemnity_from_25_weekly_hours[lavoro-domestico-non-convivente-2025-699.47]"
+      ],
+      "remediation": "Recheck the linked tests against chiarimento a verbale 5 when the text changes"
     },
     {
       "id": "base_salary_increase_2027",
@@ -176,11 +193,11 @@
         "section": "Art. 8 c. 4"
       },
       "discriminant": "job_sharing",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json",
-      "calculation": "base_salary (not computed)",
-      "state": "absent",
+      "rule": "ccnl/lavoro-domestico-non-convivente:base_salary",
+      "calculation": "base_salary",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add split-worker actual-hours and pay allocation to calculation."
+      "remediation": "Art. 8 c. 4 (PDF p. 16): the pay of each of the two workers follows the work each did. It is the pay of the hours each run states, with no rate or amount of its own"
     },
     {
       "id": "base_salary_level_minima_2026",
@@ -193,9 +210,18 @@
       "discriminant": "level_minima_2026",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check every 2026 level against both signed reproductions and commission table; identify B discrepancy; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_minimum_of_the_2026_table[lavoro-domestico-non-convivente-A-1128.40]",
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_minimum_of_the_2026_table[lavoro-domestico-non-convivente-AS-1171.73]",
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_minimum_of_the_2026_table[lavoro-domestico-non-convivente-B-1215.07]",
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_minimum_of_the_2026_table[lavoro-domestico-non-convivente-BS-1291.33]",
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_minimum_of_the_2026_table[lavoro-domestico-non-convivente-C-1362.40]",
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_minimum_of_the_2026_table[lavoro-domestico-non-convivente-CS-1438.67]",
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_minimum_of_the_2026_table[lavoro-domestico-non-convivente-D-1658.80]",
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_minimum_of_the_2026_table[lavoro-domestico-non-convivente-DS-1728.13]"
+      ],
+      "remediation": "Recheck the linked tests against the 2026 table when the text changes"
     },
     {
       "id": "base_salary_multiple_non_self_sufficient",
@@ -208,9 +234,11 @@
       "discriminant": "multiple_non_self_sufficient",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check 119,66/0,70 and absorption; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_allowances_of_art_34[lavoro-domestico-non-convivente-CS-assistenza_piu_non_autosufficienti-121.33]"
+      ],
+      "remediation": "Recheck the linked tests against art. 34 c. 4 and Tabella I when the text changes"
     },
     {
       "id": "base_salary_night_assistance",
@@ -283,9 +311,11 @@
       "discriminant": "uni_certificate",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check 30,27, expiry and absorption; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_allowances_of_art_34[lavoro-domestico-non-convivente-BS-certificazione_uni_11766-30.27]"
+      ],
+      "remediation": "Recheck the linked tests against art. 34 c. 7 and Tabella L when the text changes"
     },
     {
       "id": "board_lodging_daily_2026",
@@ -296,11 +326,13 @@
         "section": "Art. 36 c. 3 / Tabella F"
       },
       "discriminant": "daily_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#levels[*].fixed_allowances",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#parameters.meal_indennity_daily",
       "calculation": "board_lodging",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check daily 2,33+2,33+2,00, monthly 199,80 and benefit conditions; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_twelve_meals_not_given_pay_their_value"
+      ],
+      "remediation": "Recheck the linked test against art. 36 c. 3 and Tabella F when the text changes; a non convivente is owed only the value of the meal (art. 14 c. 8)"
     },
     {
       "id": "board_lodging_regional_agreement",
@@ -311,11 +343,11 @@
         "section": "Art. 49 c. 3"
       },
       "discriminant": "regional_agreement",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json",
-      "calculation": "board_lodging (not computed)",
-      "state": "absent",
+      "rule": "ccnl/lavoro-domestico-non-convivente:board_lodging",
+      "calculation": "board_lodging",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add actual applicable second-level agreement and territory-specific board amounts; collect test."
+      "remediation": "Art. 49 c. 3 (PDF p. 52): a second-level agreement may set the indemnity of board and lodging. The clause owes nothing by itself; a search on 22 December 2026 found no such agreement. Until one exists Tabella F applies"
     },
     {
       "id": "leave_bereavement",
@@ -326,11 +358,11 @@
         "section": "Art. 19 c. 3"
       },
       "discriminant": "bereavement",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json",
-      "calculation": "leave (not computed)",
-      "state": "absent",
+      "rule": "ccnl/lavoro-domestico-non-convivente:leave",
+      "calculation": "leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 3 paid working days upon qualifying family bereavement; collect test."
+      "remediation": "Art. 19 c. 3 (PDF p. 31): three working days for a bereavement or a proven serious illness, a paid leave: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "leave_marriage",
@@ -341,11 +373,11 @@
         "section": "Art. 24 c. 1"
       },
       "discriminant": "marriage",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json",
-      "calculation": "leave (not computed)",
-      "state": "absent",
+      "rule": "ccnl/lavoro-domestico-non-convivente:leave",
+      "calculation": "leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 15 calendar days paid marriage leave plus board substitute; collect test."
+      "remediation": "Art. 24 c. 1 (PDF p. 34): fifteen days of marriage leave, a paid leave: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own; the board and lodging of c. 2 is of the worker who receives it"
     },
     {
       "id": "leave_medical_residency",
@@ -356,11 +388,11 @@
         "section": "Art. 19 c. 1"
       },
       "discriminant": "medical_residency",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json",
-      "calculation": "leave (not computed)",
-      "state": "absent",
+      "rule": "ccnl/lavoro-domestico-non-convivente:leave",
+      "calculation": "leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid personal leave 16/12 hours and prorating for non-conviventi; collect test."
+      "remediation": "Art. 19 c. 1 (PDF p. 31): 16 or 12 hours a year for medical visits and the documents of a stay permit, a paid leave: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "leave_paternity_birth",
@@ -371,11 +403,11 @@
         "section": "Art. 19 c. 4"
       },
       "discriminant": "paternity_birth",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json",
-      "calculation": "leave (not computed)",
-      "state": "absent",
+      "rule": "ccnl/lavoro-domestico-non-convivente:leave",
+      "calculation": "leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 2 paid days for father; collect test."
+      "remediation": "Art. 19 c. 4 (PDF p. 31): two days at the birth of a child, a paid leave: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own. The ten days of art. 25 c. 3 are paternity_leave_ten_days"
     },
     {
       "id": "leave_study_exams",
@@ -386,11 +418,11 @@
         "section": "Art. 23 c. 2"
       },
       "discriminant": "study_exams",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json",
-      "calculation": "leave (not computed)",
-      "state": "absent",
+      "rule": "ccnl/lavoro-domestico-non-convivente:leave",
+      "calculation": "leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid exam hours, exclude non-exam study hours; collect test."
+      "remediation": "Art. 23 c. 2 (PDF p. 34): the hours needed for the exams, a paid leave: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "leave_training",
@@ -401,11 +433,11 @@
         "section": "Art. 20 cc. 1-2"
       },
       "discriminant": "training",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json",
-      "calculation": "leave (not computed)",
-      "state": "absent",
+      "rule": "ccnl/lavoro-domestico-non-convivente:leave",
+      "calculation": "leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 40/64 annual paid hours with training eligibility; collect test."
+      "remediation": "Art. 20 (PDF p. 32): 40 or 64 hours a year for training, a paid leave: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "leave_violence_accrual",
@@ -420,7 +452,7 @@
       "calculation": "leave (not computed)",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority, annual leave, thirteenth and TFR accrual through INPS-paid protected leave; collect test."
+      "remediation": "Art. 21: INPS pays the indemnity directly, but the engine posts it as advanced by the employer: add a direct payment by INPS, then test the accruals of c. 3"
     },
     {
       "id": "maternity_compulsory_accrual",
@@ -435,7 +467,7 @@
       "calculation": "maternity (not computed)",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/holiday/13th accrual through compulsory maternity, without inventing employer top-up; collect test."
+      "remediation": "INPS pays domestic workers directly (D.L. 663/1979 art. 1 c. 6), but the engine posts the indemnity as advanced by the employer: add a direct payment by INPS, then test the ratei of tredicesima and ferie of art. 25 c. 2"
     },
     {
       "id": "meal_benefit_six_hour_continuous",
@@ -448,9 +480,11 @@
       "discriminant": "six_hour_continuous",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#parameters.meal_indennity_daily",
       "calculation": "meal_benefit",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check 6+ hours continuous and 2,33 food substitution, not blanket payment; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_twelve_meals_not_given_pay_their_value"
+      ],
+      "remediation": "Recheck the linked tests against art. 14 c. 8 and Tabella F when the text changes"
     },
     {
       "id": "night_work_ordinary",
@@ -463,9 +497,11 @@
       "discriminant": "ordinary",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check 22-06 ordinary 20%, excluding Art. 10-11 special roles; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_four_ordinary_hours_by_night_on_sunday_and_on_a_holiday[lavoro-domestico-non-convivente-night-5.96]"
+      ],
+      "remediation": "Recheck the linked tests against art. 14 c. 6 when the text changes"
     },
     {
       "id": "overtime_day",
@@ -478,9 +514,11 @@
       "discriminant": "day",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check daily and weekly threshold, 25% band and hourly global pay; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-non-convivente-weekday-18.63]"
+      ],
+      "remediation": "Recheck the linked tests against art. 15 c. 3 when the text changes"
     },
     {
       "id": "overtime_forty_one_to_forty_four",
@@ -493,9 +531,11 @@
       "discriminant": "forty_one_to_forty_four",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check daytime 41st–44th hour 10%, daily overtime independent 25%; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_hours_from_the_41st_to_the_44th_add_a_tenth"
+      ],
+      "remediation": "Recheck the linked tests against art. 15 c. 4 when the text changes"
     },
     {
       "id": "overtime_holiday",
@@ -508,9 +548,11 @@
       "discriminant": "holiday",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check holiday and Sunday overtime 60%; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-non-convivente-holiday-23.84]"
+      ],
+      "remediation": "Recheck the linked tests against art. 15 c. 3 when the text changes"
     },
     {
       "id": "overtime_night",
@@ -523,9 +565,11 @@
       "discriminant": "night",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check night overtime 50%, excluding ordinary 20%; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-non-convivente-night-22.35]"
+      ],
+      "remediation": "Recheck the linked tests against art. 15 c. 3 when the text changes"
     },
     {
       "id": "paid_suspension_employer",
@@ -536,11 +580,11 @@
         "section": "Art. 18 c. 1"
       },
       "discriminant": "employer",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json",
-      "calculation": "paid_suspension (not computed)",
-      "state": "absent",
+      "rule": "ccnl/lavoro-domestico-non-convivente:paid_suspension",
+      "calculation": "paid_suspension",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement full pay and board substitute on employer-directed extra-holiday suspension; collect test."
+      "remediation": "Art. 18 c. 1 (PDF p. 30): the household pays the days it suspends the work; the month's pay runs on unchanged, so the run needs no event; the board and lodging is of the worker who receives it"
     },
     {
       "id": "parental_leave_unpaid_four_months",
@@ -570,7 +614,7 @@
       "calculation": "paternity_leave (not computed)",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model statutory 10-working-day entitlement and employer-vs-INPS payment boundary; collect test."
+      "remediation": "INPS pays domestic workers directly (D.Lgs. 151/2001 art. 29 c. 1, art. 22 c. 2; D.L. 663/1979 art. 1 c. 6), but the engine posts the indemnity as advanced by the employer: add a direct payment by INPS, then test the ten days of art. 25 c. 3"
     },
     {
       "id": "pension_fund_proposed",
@@ -585,7 +629,7 @@
       "calculation": "pension_fund (not computed)",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Confirm whether complementary fund became operational in 2026-27; then implement 1% employer/0.55% employee and test."
+      "remediation": "Art. 52 leaves the fund to a later agreement, but a Pensplan sheet (domestic work, Confedilizia) lists Laborfonds with domestic workers since 1 August 2009 at 1% of the employer and 0.55% of the worker on the TFR base. Find the act that admits the workers of this CCNL to a fund, then post the contribution of a worker who joins"
     },
     {
       "id": "seniority_increments_biennial",
@@ -615,9 +659,13 @@
       "discriminant": "comporto_regular",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check job preservation 10/45/180 days by seniority in rolling 365-day window; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_domestic.py::test_an_oncological_illness_keeps_the_job_half_as_long_again[3-10-15-lavoro-domestico-non-convivente]",
+        "tests/knowledge/ccnl_engine/sickness/test_domestic.py::test_an_oncological_illness_keeps_the_job_half_as_long_again[12-45-68-lavoro-domestico-non-convivente]",
+        "tests/knowledge/ccnl_engine/sickness/test_domestic.py::test_an_oncological_illness_keeps_the_job_half_as_long_again[36-180-270-lavoro-domestico-non-convivente]"
+      ],
+      "remediation": "Recheck the linked tests against art. 27 c. 4 when the text changes"
     },
     {
       "id": "sickness_oncology_comporto",
@@ -647,9 +695,13 @@
       "discriminant": "paid_days_seniority",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check 8/10/15 employer-paid days and 50% first three, 100% thereafter; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_domestic_injury_sickness_text.py::test_the_paid_days_of_a_sickness_grow_with_the_service[lavoro-domestico-non-convivente-3-64.57-215.22]",
+        "tests/knowledge/ccnl_engine/absence/test_domestic_injury_sickness_text.py::test_the_paid_days_of_a_sickness_grow_with_the_service[lavoro-domestico-non-convivente-12-64.57-301.31]",
+        "tests/knowledge/ccnl_engine/absence/test_domestic_injury_sickness_text.py::test_the_paid_days_of_a_sickness_grow_with_the_service[lavoro-domestico-non-convivente-36-67.15-537.20]"
+      ],
+      "remediation": "Recheck the linked tests against art. 27 c. 7 when the text changes"
     },
     {
       "id": "sunday_holiday_hourly_holiday",
@@ -677,9 +729,11 @@
       "discriminant": "paid_holidays",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check rest-day ordinary pay, 60% worked hours and 4 October; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_four_ordinary_hours_by_night_on_sunday_and_on_a_holiday[lavoro-domestico-non-convivente-holiday-47.68]"
+      ],
+      "remediation": "Recheck the linked tests against art. 16 cc. 1 and 3 when the text changes"
     },
     {
       "id": "sunday_holiday_sunday_overlap",
@@ -692,9 +746,11 @@
       "discriminant": "sunday_overlap",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check paid 1/26 or alternative rest, not both; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_a_holiday_on_sunday_pays_a_twenty_sixth[lavoro-domestico-non-convivente-49.67]"
+      ],
+      "remediation": "Recheck the linked tests against art. 16 c. 4 when the text changes"
     },
     {
       "id": "sunday_holiday_sunday_work",
@@ -705,11 +761,13 @@
         "section": "Art. 13 c. 4"
       },
       "discriminant": "sunday_work",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.sunday_holidays",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check substitute unpaid rest plus Sunday work 60%; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_four_ordinary_hours_by_night_on_sunday_and_on_a_holiday[lavoro-domestico-non-convivente-sunday-17.88]"
+      ],
+      "remediation": "Recheck the linked tests against art. 13 c. 4 when the text changes"
     },
     {
       "id": "termination_notice_at_least_25_hours",
@@ -722,9 +780,13 @@
       "discriminant": "at_least_25_hours",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check ≥25 hours 15/30 by 5y, resignations half; collect eligible variant test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_the_notice_indemnity_from_25_weekly_hours[lavoro-domestico-non-convivente-2025-699.47]",
+        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_the_notice_indemnity_from_25_weekly_hours[lavoro-domestico-non-convivente-2020-1566.80]",
+        "tests/mutation/ccnl_engine/termination/notice/test_domestic.py::test_the_resignation_is_halved_from_25_hours[lavoro-domestico-non-convivente]"
+      ],
+      "remediation": "Recheck the linked tests against art. 40 c. 1 when the text changes"
     },
     {
       "id": "termination_notice_death_worker",
@@ -735,11 +797,13 @@
         "section": "Art. 42 c. 1"
       },
       "discriminant": "death_worker",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json",
-      "calculation": "termination_notice (not computed)",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay notice and TFR to eligible survivors on worker death; collect test."
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_the_death_of_the_worker_owes_the_notice[lavoro-domestico-non-convivente-699.47]"
+      ],
+      "remediation": "Recheck the linked tests against art. 42 c. 1 when the text changes"
     },
     {
       "id": "termination_notice_indemnity",
@@ -752,9 +816,11 @@
       "discriminant": "indemnity",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check pay in lieu for missing notice and resignation for cause; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_the_notice_indemnity_from_25_weekly_hours[lavoro-domestico-non-convivente-2025-699.47]"
+      ],
+      "remediation": "Recheck the linked tests against art. 40 c. 4 when the text changes"
     },
     {
       "id": "termination_notice_independent_lodging",
@@ -814,7 +880,7 @@
       "calculation": "termination_notice (not computed)",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Exempt qualifying voluntary parental resignations from notice; collect test."
+      "remediation": "Art. 25 c. 5 frees the worker from the notice, but termination case PROTECTED_MATERNITY also makes the household pay the indemnity of art. 55 D.Lgs. 151/2001, which art. 62 of the decree does not extend to domestic work: add a case that owes nothing on either side"
     },
     {
       "id": "termination_notice_transfer_refusal",
@@ -825,11 +891,13 @@
         "section": "Art. 32 c. 4"
       },
       "discriminant": "transfer_refusal",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json",
-      "calculation": "termination_notice (not computed)",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pay in lieu for refused transfer without prescribed 15 days; collect test."
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_the_notice_indemnity_from_25_weekly_hours[lavoro-domestico-non-convivente-2025-699.47]"
+      ],
+      "remediation": "Recheck the linked tests against art. 32 c. 4 (the refusal without the 15 days of notice of the transfer is stated as a dismissal: the household owes the same indemnity) when the text changes"
     },
     {
       "id": "termination_notice_under_25_hours",
@@ -842,9 +910,12 @@
       "discriminant": "under_25_hours",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check <25 hours 8/15 by 2 years; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_the_notice_indemnity_below_25_weekly_hours[2025-186.53]",
+        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_the_notice_indemnity_below_25_weekly_hours[2023-363.73]"
+      ],
+      "remediation": "Recheck the linked tests against art. 40 c. 1 when the text changes"
     },
     {
       "id": "termination_tfr_advance",
@@ -870,11 +941,13 @@
         "section": "Art. 41 c. 1"
       },
       "discriminant": "annual",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json",
-      "calculation": "termination_tfr (not computed)",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute annual TFR, include in-kind board, indexation and contributions; collect test."
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#levels[*].base_salary",
+      "calculation": "termination_tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_the_tfr_of_a_month_and_of_the_tredicesima[lavoro-domestico-non-convivente-95.65]"
+      ],
+      "remediation": "Recheck the linked tests against art. 41 c. 1 when the text changes"
     },
     {
       "id": "thirteenth_month_all",
@@ -915,11 +988,11 @@
         "section": "Art. 43 c. 1"
       },
       "discriminant": "officials",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json",
-      "calculation": "union_leave (not computed)",
-      "state": "absent",
+      "rule": "ccnl/lavoro-domestico-non-convivente:union_leave",
+      "calculation": "union_leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement six paid days for qualifying union officials; collect test."
+      "remediation": "Art. 43 c. 1 (PDF p. 49): six working days a year for union officers, a paid leave: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "working_time_regular_hours",
@@ -932,9 +1005,11 @@
       "discriminant": "regular_hours",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#parameters.hourly_divisor",
       "calculation": "working_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check 40 hours, divisor 173,33 vs 40*52/12 precision; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-non-convivente-weekday-18.63]"
+      ],
+      "remediation": "Recheck the linked tests against art. 14 cc. 1-2, whose weekly hours give the hourly pay of the test when the text changes"
     },
     {
       "id": "workplace_injury_comporto_regular",
@@ -960,11 +1035,13 @@
         "section": "Art. 29 c. 6"
       },
       "discriminant": "first_three_days",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json",
-      "calculation": "workplace_injury (not computed)",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement employer full pay first three days, in-kind board when due; collect test."
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.insured_absence",
+      "calculation": "workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_domestic_injury_sickness_text.py::test_the_three_days_after_the_injury_are_paid_in_full[lavoro-domestico-non-convivente-430.44-129.13]"
+      ],
+      "remediation": "Recheck the linked tests against art. 29 c. 6 when the text changes"
     }
   ]
 }

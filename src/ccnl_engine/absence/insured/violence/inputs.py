@@ -43,7 +43,9 @@ class GenderViolenceLeaveEvent:
         violence_base_pay: Pay of the month before the leave, its fixed and
             continuous items only, which the INPS indemnity is computed on
             (art. 24 c. 4; art. 23 D.Lgs. 151/2001 by circ. 65/2016 par. 1);
-            ``None`` when not stated.
+            ``None`` when not stated.  Leave out a diaria fissa stated in
+            ``PeriodFacts.agreed_diaria_average``, whose pay share the
+            employer pays: it would be paid twice.
         days_taken_before: Days of the same leave taken in earlier events
             within the three years, in halves (an hourly day is half a day):
             ``days`` and ``hours`` follow them in the count of the days INPS

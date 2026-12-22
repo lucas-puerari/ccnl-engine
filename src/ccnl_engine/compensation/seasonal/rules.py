@@ -9,6 +9,12 @@ paid with the extra months and counts in the INPS and TFR bases and in the
 monthly pay of the indemnities.  The length is the one agreed, from the hire
 to ``FixedTerm.term_ends_on``: a month is a calendar month, so a contract of
 one month and some days is in the band up to two months.
+
+Turismo arts. 209 and 260 leave the shares to the territorial agreements: the
+employer states the one of its own (``EmployerProfile.seasonal_rate``), taken
+on the same elements.  It is paid to the seasonal staff of a seasonal
+business (c. 1) and to the staff hired in the season by a business open all
+year in a seaside or climatic place (c. 3).
 """
 
 from __future__ import annotations
@@ -39,6 +45,8 @@ if TYPE_CHECKING:
 __all__ = [
     "SEASONAL_SUPPLEMENT",
     "engagement_rate",
+    "seasonal_business",
+    "seasonal_engagement",
     "seasonal_worker",
     "with_seasonal_supplement",
 ]
@@ -46,6 +54,40 @@ __all__ = [
 #: Code of the supplement in the chain.
 SEASONAL_SUPPLEMENT = "MAGGIORAZIONE_STAGIONALE"
 _DAY = timedelta(days=1)
+_ZERO = Decimal(0)
+#: Reasons of a fixed term that is not for the season.
+_NOT_SEASONAL = frozenset({NaspiExclusion.REPLACEMENT, NaspiExclusion.SHORT_SERVICE})
+
+
+def seasonal_business(ccnl: CCNL, options: Mapping[str, str]) -> bool:
+    """Return whether the employer is a seasonal business.
+
+    Returns:
+        ``True`` when the option ``seasonal_business``, stated or by the
+        CCNL default, is ``seasonal``.
+    """
+    declared = ccnl.parameters.employer_options
+    return option_choice(declared, options, SEASONAL) == SEASONAL_SEASONAL
+
+
+def seasonal_engagement(ccnl: CCNL, request: PeriodCalculationRequest) -> bool:
+    """Return whether the worker is hired for the season (Turismo art. 209).
+
+    Returns:
+        ``True`` for a fixed term stated seasonal
+        (``FixedTerm.naspi_exclusion``) or for a peak of the year
+        (``peak_period``), and for any other fixed term of a seasonal
+        business but a replacement and a service of up to three days.
+    """
+    contract = request.contract_type
+    if not isinstance(contract, FixedTerm):
+        return False
+    if contract.naspi_exclusion is NaspiExclusion.SEASONAL or contract.peak_period:
+        return True
+    return (
+        seasonal_business(ccnl, request.employer.options)
+        and contract.naspi_exclusion not in _NOT_SEASONAL
+    )
 
 
 def seasonal_worker(ccnl: CCNL, contract: object, options: Mapping[str, str]) -> bool:
@@ -63,8 +105,7 @@ def seasonal_worker(ccnl: CCNL, contract: object, options: Mapping[str, str]) ->
         or contract.naspi_exclusion is not NaspiExclusion.SEASONAL
     ):
         return False
-    declared = ccnl.parameters.employer_options
-    return option_choice(declared, options, SEASONAL) == SEASONAL_SEASONAL
+    return seasonal_business(ccnl, options)
 
 
 def engagement_rate(rule: SeasonalSupplement, hired_on: date, term: date) -> Decimal:
@@ -99,21 +140,46 @@ def with_seasonal_supplement(
     """Return ``chain`` with the seasonal supplement of the worker, if owed.
 
     Returns:
-        ``chain`` with one more element, the rate of the engagement on its
-        base, seniority and allowances, for a fixed-term worker of a
-        seasonal business of a CCNL with the supplement; ``chain`` otherwise.
-
-    Raises:
-        MissingRequiredFactError: When the supplement is owed and the hire
-            or the agreed term is not stated.
+        ``chain`` with one more element, the rate of the engagement or of
+        the territorial agreement on its base, seniority and allowances,
+        for a worker the supplement of the CCNL covers; ``chain`` otherwise.
     """
     rule = ccnl.parameters.seasonal_supplement
+    if rule is None:
+        return chain
+    rate = _rate(rule, ccnl, request)
+    if not rate:
+        return chain
+    elements = chain.base + chain.seniority + chain.allowances_total
+    amount = money(elements * rate)
+    return replace(
+        chain, allowances=(*chain.allowances, (_element(amount, rate), amount))
+    )
+
+
+def _rate(
+    rule: SeasonalSupplement, ccnl: CCNL, request: PeriodCalculationRequest
+) -> Decimal:
+    """Return the share the worker is paid, zero when none is owed or stated.
+
+    Returns:
+        Without bands, the stated rate of a worker hired for the season;
+        with bands, the higher of the band and the stated rate ("condizioni
+        di miglior favore [...] degli Accordi Integrativi provinciali",
+        Pubblici esercizi art. 95) of a fixed term of a seasonal business.
+
+    Raises:
+        MissingRequiredFactError: When a band is owed and the hire or the
+            agreed term is not stated.
+    """
+    stated = request.employer.seasonal_rate or _ZERO
+    if not rule.bands:
+        return stated if seasonal_engagement(ccnl, request) else _ZERO
     contract = request.contract_type
-    if rule is None or not isinstance(contract, FixedTerm):
-        return chain
-    declared = ccnl.parameters.employer_options
-    if option_choice(declared, request.employer.options, SEASONAL) != SEASONAL_SEASONAL:
-        return chain
+    if not isinstance(contract, FixedTerm) or not seasonal_business(
+        ccnl, request.employer.options
+    ):
+        return _ZERO
     period = request.employment_period
     if period is None or contract.term_ends_on is None:
         msg = (
@@ -126,9 +192,5 @@ def with_seasonal_supplement(
             feature="base_salary",
             remediation="State the hire and the agreed term of the contract.",
         )
-    rate = engagement_rate(rule, period.started_on, contract.term_ends_on)
-    elements = chain.base + chain.seniority + chain.allowances_total
-    amount = money(elements * rate)
-    return replace(
-        chain, allowances=(*chain.allowances, (_element(amount, rate), amount))
-    )
+    band = engagement_rate(rule, period.started_on, contract.term_ends_on)
+    return max(band, stated)
