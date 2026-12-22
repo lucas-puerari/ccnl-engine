@@ -30,6 +30,7 @@ from ccnl_engine.event.facade import (
     GenderViolenceLeaveEvent,
     HourlyParentalLeaveEvent,
     MaternityLeaveEvent,
+    MilitaryRecallEvent,
     NursingRestEvent,
     ParentalLeaveEvent,
     PaternityLeaveEvent,
@@ -67,6 +68,7 @@ _REDUCING_EVENTS = (
     ParentalLeaveEvent,
     PaternityLeaveEvent,
     GenderViolenceLeaveEvent,
+    MilitaryRecallEvent,
     WorkInjuryEvent,
 )
 #: Fact each undetermined reason misses: the category the sector's minimum

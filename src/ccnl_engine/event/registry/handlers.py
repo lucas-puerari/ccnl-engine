@@ -22,6 +22,7 @@ from ccnl_engine.absence.insured.parental.hourly.handlers import (
 )
 from ccnl_engine.absence.insured.paternity.handlers import _handle_paternity_leave
 from ccnl_engine.absence.insured.permit.handlers import _handle_disability_permit
+from ccnl_engine.absence.insured.recall.handlers import _handle_military_recall
 from ccnl_engine.absence.insured.rest.handlers import _handle_nursing_rest
 from ccnl_engine.absence.insured.violence.handlers import (
     _handle_gender_violence_leave,
@@ -50,6 +51,7 @@ from ccnl_engine.event.facade import (
     LeaveTakenEvent,
     MaternityLeaveEvent,
     MealIndennityEvent,
+    MilitaryRecallEvent,
     NightShiftEvent,
     NoticeIndemnityEvent,
     NursingRestEvent,
@@ -118,6 +120,7 @@ _HANDLER_REGISTRY: dict[type, _EventHandlerFn] = {
     MaternityLeaveEvent: _handle_maternity_leave,
     PaternityLeaveEvent: _handle_paternity_leave,
     GenderViolenceLeaveEvent: _handle_gender_violence_leave,
+    MilitaryRecallEvent: _handle_military_recall,
     ParentalLeaveEvent: _handle_parental_leave,
     DisabilityPermitEvent: _handle_disability_permit,
     NursingRestEvent: _handle_nursing_rest,

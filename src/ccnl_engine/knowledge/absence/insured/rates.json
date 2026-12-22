@@ -72,6 +72,25 @@
       "note": "Art. 24 c. 4 also counts the leave 'ai fini dell'anzianità di servizio a tutti gli effetti, nonché ai fini della maturazione delle ferie, della tredicesima mensilità e del trattamento di fine rapporto', and has the employer advance the indemnity as the maternity one. INPS circ. 65/2016 of 15 April 2016 (https://servizi2.inps.it/CircolariZIP/Circolare%20numero%2065%20del%2015-04-2016.pdf): par. 1 computation and hourly day, par. 3 figurative contributions, par. 6 no leave for domestic workers."
     }
   },
+  "military_recall": {
+    "full_pay_months": 2,
+    "provenance": {
+      "status": "derived",
+      "location": {
+        "source_document": {
+          "document_id": "legge-653-1940-art1",
+          "title": "L. 10 giugno 1940 n. 653, art. 1 (Normattiva, testo vigente al 22/12/2026)",
+          "kind": "legge",
+          "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1940-06-10;653~art1",
+          "sha256": "f27585f62128f27933f3dc4faa15891aa291380ef3f7af6ce2b7b4b967c00194"
+        },
+        "section": "art. 1 lett. a) e b)",
+        "quote": "a) per i primi due mesi una indennità mensile pari alla retribuzione; b) successivamente a tale periodo e sino alla fine del richiamo, nel caso che il trattamento economico militare sia inferiore alla retribuzione inerente all'impiego, una indennità mensile pari alla differenza tra i due trattamenti. L'indennità di cui alla lettera a) non può essere concessa, nel periodo di un anno, che per l'ammontare di due mensilità della retribuzione"
+      },
+      "transformation": "The first two months of the recall, less the months at the whole pay of an earlier recall in the year, are paid at the pay of the days; the days after them at the part of that pay above the military treatment. The pay is the monthly pay of the chain with 1/12 of each extra month (INPS service page on the indemnity, updated 31 January 2025: 'nonché 1/12 della tredicesima mensilità e delle eventuali mensilità aggiuntive'). C. Cost. 136/1984 extends the treatment to the operai (Normattiva note to the act). The law is not among the acts D.Lgs. 66/2010 art. 2268 repeals.",
+      "note": "The indemnity is borne by the Cassa INPS of art. 3, which the employers fund: INPS pays the impiegati of the commerce, the employees of property owners, professionals and artists and the operai of agriculture directly, and the employer advances it to the others, offsetting it against the contributions (INPS service page, https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.indennit-per-i-lavoratori-dipendenti-del-settore-privato-richiamati-alle-armi.Indennit--per-i-lavoratori-dipendenti-del-settore-privato-richiamati-alle-armi.html). Being a sum 'posta a carico di gestioni assistenziali e previdenziali obbligatorie per legge', it is out of the INPS base (art. 12 c. 4 lett. d L. 153/1969, Normattiva, sha256 0ca4bfe6532344f10c1c37177ea8c5c4ed5d5898cb861a3717b532cb64dc3690)."
+    }
+  },
   "parental": {
     "indemnity_rate": "0.30",
     "enhanced_rate": "0.80",
@@ -226,9 +245,9 @@
     "effective_from": "1965-10-28",
     "effective_until": null,
     "published_at": "2026-10-20",
-    "source": "D.Lgs. 151/2001 artt. 22-23 (maternity), 27-bis and 29 (paternity), D.Lgs. 80/2015 art. 24 (gender-violence leave), 34 (parental leave), 43-44 and L. 104/1992 art. 33 (disability permits), 42 c. 5 (extraordinary leave); D.P.R. 1124/1965 artt. 68, 73, 116-117 (work injury), Normattiva, texts in force read on 2026-10-20 and 2026-10-30",
+    "source": "D.Lgs. 151/2001 artt. 22-23 (maternity), 27-bis and 29 (paternity), D.Lgs. 80/2015 art. 24 (gender-violence leave), 34 (parental leave), 43-44 and L. 104/1992 art. 33 (disability permits), 42 c. 5 (extraordinary leave); D.P.R. 1124/1965 artt. 68, 73, 116-117 (work injury), Normattiva, texts in force read on 2026-10-20 and 2026-10-30; L. 653/1940 art. 1 (recall to arms).",
     "verification_status": "verified",
-    "source_hash": "6e6d5c1bde449b3de2586302291c8b1939ab5d826093f5ad9ca60e9b65b77180",
+    "source_hash": "623793ac2cc0db032ea39c997fedcbde27dce219cb0945106ab86df85318b574",
     "source_type": "official_primary",
     "verified_by": "claude-opus-5-5",
     "verified_at": "2026-10-20"

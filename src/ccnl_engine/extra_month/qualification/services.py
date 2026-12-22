@@ -15,12 +15,12 @@ window accrued for part of its days, reports the rule as unsourced.
 
 from __future__ import annotations
 
-from datetime import timedelta
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.insured.accrual.rules import unaccrued_days
 from ccnl_engine.absence.insured.inputs import WorkInjuryEvent
 from ccnl_engine.employment.category.models import parse_worker_category
-from ccnl_engine.event.facade import AbsenceEvent, ExtraordinaryLeaveEvent
+from ccnl_engine.event.facade import AbsenceEvent
 from ccnl_engine.extra_month.days import absence_days
 from ccnl_engine.extra_month.models import (
     DEFAULT_MONTH_ACCRUAL_RULE,
@@ -69,19 +69,13 @@ def non_accruing_days(
 
     Returns:
         Every calendar day of an :class:`AbsenceEvent` with
-        ``suspends_accrual`` set, of an extraordinary leave, which accrues
-        no 13th (art. 42 c. 5-quinquies D.Lgs. 151/2001), and of a work
+        ``suspends_accrual`` set, of an extraordinary leave and a recall to
+        arms, which accrue no 13th (``unaccrued_days``), and of a work
         injury past the ``extra_months_until`` day of ``injury``.
     """
-    leave = {
-        event.started_on + timedelta(days=i)
-        for event in events
-        if isinstance(event, ExtraordinaryLeaveEvent)
-        for i in range((event.ended_on - event.started_on).days + 1)
-    }
     return (
         _absence_days(events, suspends=True)
-        | leave
+        | unaccrued_days(events)
         | _late_injury_days(events, _injury(ccnl))
     )
 
