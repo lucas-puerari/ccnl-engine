@@ -104,6 +104,10 @@ class SicknessCumulation(BaseModel):
             left out of the comporto at most, as a share of the comporto
             (Chimica art. 31 B: "fino ad un massimo di un periodo pari al
             100% del periodo di comporto spettante"); ``None`` for no cap.
+        therapy_unpaid: Whether the days the therapy days add to the
+            comporto keep the job but not the pay (Ceramica art. 37: the
+            50% periods "sono prolungati di un ulteriore numero di giornate
+            pari a quelle di ricovero ospedaliero", not of the therapy days).
         exhausted_restart_stay_days: A hospital stay longer than these days,
             in the episode that exhausted the treatment, starts it anew
             from its first day (Chimica art. 31 C, renewal of 2025:
@@ -144,6 +148,7 @@ class SicknessCumulation(BaseModel):
     term_bands: tuple[SicknessTermBand, ...] = ()
     disabled_comporto_increase: Decimal | None = Field(default=None, gt=0, le=1)
     therapy_cap_share: Decimal | None = Field(default=None, gt=0)
+    therapy_unpaid: bool = False
     exhausted_restart_stay_days: int | None = Field(default=None, ge=1)
     reduced_uncovered_only: bool = False
 
