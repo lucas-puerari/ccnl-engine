@@ -314,6 +314,31 @@
         "findings": [
           "The three tables and the starts match the page images of PDF pp. 94, 98-99 and 103; the 2026 renewal only refers to them for fixed-term contracts."
         ]
+      },
+      {
+        "id": "2026-12-19-ai-occhiali-sick-pay",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Artt. 24, 52, 77, 84 and 93 of the definitive text of 10 June 2021 (CNEL 152279, PDF pp. 40, 70, 89, 93, 97), the same in the text of 2023, and art. 52 of the renewal of 28 April 2023 (p. 16): sick pay and comporto.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.apprentice_sickness_rules",
+          "work_rules.sickness_rules_by_category"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/152279",
+            "sha256": "abb4d8a7c8d35e84ecc4208eaea781883c15f1bee2364067113ffcd1eb61c4ff"
+          }
+        ],
+        "findings": [
+          "The bundle paid every worker in full for 180 days: the operai and apprentice carenza is 50%, days 4-180 the whole net pay, then 70% to the comporto (artt. 24 and 77).",
+          "Impiegati: the whole pay for six months, then 70% (art. 93).",
+          "The single illness reaches the comporto of 13 months, 18 for a serious one."
+        ]
       }
     ]
   },
@@ -3465,7 +3490,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/occhiali/260130_OCCHIALI_RINNOVO%20CCNL%202026_2028.pdf",
     "verification_status": "verified",
-    "source_hash": "d26ef38b3adbea9e8c668788a9d98465049869c76de062f2e6c892d74caad11c",
+    "source_hash": "ac55bc9ce28da641acb0d8222c4b7d2556f1b0aa9bf0cde53bb3b4997fb42d0c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4126,27 +4151,23 @@
       }
     },
     "sickness_rules": {
-      "carenza_integration_rate": "1",
+      "carenza_integration_rate": "0.50",
       "full_pay_integration_rate": "1",
-      "max_duration_days": 180,
-      "provenance": {
-        "status": "derived",
-        "location": {
-          "source_document": {
-            "document_id": "ccnl-occhiali-industria-2023",
-            "title": "CCNL Occhiali e Articoli Inerenti l'Occhialeria — Industria (ANFAO) 2023-2025",
-            "kind": "tabella_retributiva",
-            "url": "https://italpaghe.ilccnl.it/ccnl/occhiali---industria/occhiali---industria/tabelleretributive"
-          },
-          "section": "Art. malattia — integrazione al 100% per 180 giorni"
-        },
-        "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2023-01-01"
+      "net_basis": true,
+      "day_bands": [
+        {
+          "day_from": 181,
+          "integration_rate": "0.70",
+          "gross_basis": true
         }
-      },
+      ],
+      "comporto_bands": [
+        {
+          "seniority_months_from": 0,
+          "comporto_days": 395,
+          "serious_comporto_days": 548
+        }
+      ],
       "comporto_windows": [
         {
           "seniority_months_from": 0,
@@ -4155,7 +4176,34 @@
           "serious_comporto_days": 548,
           "hospital_excluded": true
         }
-      ]
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "occhiali-testo-2021-cnel-152279",
+            "title": "CCNL Occhiali e Occhialeria Industria (ANFAO), testo definitivo del 10 giugno 2021 (CNEL D271, 152279)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/152279",
+            "sha256": "abb4d8a7c8d35e84ecc4208eaea781883c15f1bee2364067113ffcd1eb61c4ff"
+          },
+          "page": "40, 70, 89",
+          "section": "Artt. 24 (apprendisti), 52 (comporto) and 77 (operai)",
+          "quote": "Art. 77: 'all'operaio non in prova saranno corrisposti trattamenti assistenziali ad integrazione dell'indennità di malattia [...] fino al raggiungimento dei seguenti limiti massimi: — dal 1° al 3° giorno di malattia, il 50% della retribuzione normale di fatto; — dal 4° al 180° giorno di malattia, il 100% della retribuzione netta normale di fatto; In aggiunta a quanto sopra, ove venisse a cessare il trattamento mutualistico dell'Istituto assicuratore, l'azienda riconoscerà all'operaio ammalato una integrazione pari al 70% della retribuzione normale di fatto per il periodo di malattia eccedente il 6° mese compiuto e fino al termine del periodo di conservazione del posto.' The apprentice the same (p. 40). Art. 52: 'sarà conservato il posto di lavoro [...] per 13 mesi'; 'elevato a 18 mesi per le gravi patologie invalidanti, comprese quelle oncologiche e degenerative' (renewal of 28 April 2023, p. 16, 15 struck out for 18); 'ove nell'arco di 30 mesi si superino i predetti limiti [...] anche con più malattie, con esclusione [...] dei periodi di ricovero ospedaliero e di ricovero in day hospital'."
+        },
+        "transformation": "Operai and apprentices: carenza at 50% of the gross pay, days 4-180 at the whole net pay (net_basis), from day 181 to the comporto 70% of the gross pay (day_bands, gross_basis). Comporto 395 days, 548 for a serious illness (SicknessEpisode.serious_illness), for one illness (comporto_bands) and in 30 months, hospital stays left out (comporto_windows).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-occhiali-sick-pay",
+          "effective_from": "2023-04-28"
+        },
+        "note": "Artt. 77, 84 and 93 are the same in the text of 2023; the renewal of 2026 changes only the unpaid leave past the comporto. Not modelled: the day hospital and the oncological therapy days (up to 2 more months) left out of the comporto; the fixed-term comporto of a third of the contract. Intermedi (art. 84: the whole net pay for 6 months, then 70%) have no category in the engine. The 70% runs from day 181 of the illness, the day INPS stops paying a long illness."
+      }
     },
     "parental_hourly": {
       "part_time_scaled": true,
@@ -4651,6 +4699,169 @@
           "effective_from": "2017-07-01"
         },
         "note": "Not modelled: no overlap with ferie (arts. 82 and 89); the early resignation of a fixed-term contract of the 2026 art. 23. The CCNL does not say whether the indemnity is in the TFR base."
+      }
+    },
+    "apprentice_sickness_rules": {
+      "carenza_integration_rate": "0.50",
+      "full_pay_integration_rate": "1",
+      "net_basis": true,
+      "day_bands": [
+        {
+          "day_from": 181,
+          "integration_rate": "0.70",
+          "gross_basis": true
+        }
+      ],
+      "comporto_bands": [
+        {
+          "seniority_months_from": 0,
+          "comporto_days": 395,
+          "serious_comporto_days": 548
+        }
+      ],
+      "comporto_windows": [
+        {
+          "seniority_months_from": 0,
+          "window_months": 30,
+          "comporto_days": 395,
+          "serious_comporto_days": 548,
+          "hospital_excluded": true
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "occhiali-testo-2021-cnel-152279",
+            "title": "CCNL Occhiali e Occhialeria Industria (ANFAO), testo definitivo del 10 giugno 2021 (CNEL D271, 152279)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/152279",
+            "sha256": "abb4d8a7c8d35e84ecc4208eaea781883c15f1bee2364067113ffcd1eb61c4ff"
+          },
+          "page": "40, 70, 89",
+          "section": "Artt. 24 (apprendisti), 52 (comporto) and 77 (operai)",
+          "quote": "Art. 77: 'all'operaio non in prova saranno corrisposti trattamenti assistenziali ad integrazione dell'indennità di malattia [...] fino al raggiungimento dei seguenti limiti massimi: — dal 1° al 3° giorno di malattia, il 50% della retribuzione normale di fatto; — dal 4° al 180° giorno di malattia, il 100% della retribuzione netta normale di fatto; In aggiunta a quanto sopra, ove venisse a cessare il trattamento mutualistico dell'Istituto assicuratore, l'azienda riconoscerà all'operaio ammalato una integrazione pari al 70% della retribuzione normale di fatto per il periodo di malattia eccedente il 6° mese compiuto e fino al termine del periodo di conservazione del posto.' The apprentice the same (p. 40). Art. 52: 'sarà conservato il posto di lavoro [...] per 13 mesi'; 'elevato a 18 mesi per le gravi patologie invalidanti, comprese quelle oncologiche e degenerative' (renewal of 28 April 2023, p. 16, 15 struck out for 18); 'ove nell'arco di 30 mesi si superino i predetti limiti [...] anche con più malattie, con esclusione [...] dei periodi di ricovero ospedaliero e di ricovero in day hospital'."
+        },
+        "transformation": "Operai and apprentices: carenza at 50% of the gross pay, days 4-180 at the whole net pay (net_basis), from day 181 to the comporto 70% of the gross pay (day_bands, gross_basis). Comporto 395 days, 548 for a serious illness (SicknessEpisode.serious_illness), for one illness (comporto_bands) and in 30 months, hospital stays left out (comporto_windows).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-occhiali-sick-pay",
+          "effective_from": "2023-04-28"
+        },
+        "note": "Artt. 77, 84 and 93 are the same in the text of 2023; the renewal of 2026 changes only the unpaid leave past the comporto. Not modelled: the day hospital and the oncological therapy days (up to 2 more months) left out of the comporto; the fixed-term comporto of a third of the contract. Intermedi (art. 84: the whole net pay for 6 months, then 70%) have no category in the engine. The 70% runs from day 181 of the illness, the day INPS stops paying a long illness."
+      }
+    },
+    "sickness_rules_by_category": {
+      "impiegato": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "day_bands": [
+          {
+            "day_from": 184,
+            "integration_rate": "0.70"
+          }
+        ],
+        "comporto_bands": [
+          {
+            "seniority_months_from": 0,
+            "comporto_days": 395,
+            "serious_comporto_days": 548
+          }
+        ],
+        "comporto_windows": [
+          {
+            "seniority_months_from": 0,
+            "window_months": 30,
+            "comporto_days": 395,
+            "serious_comporto_days": 548,
+            "hospital_excluded": true
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "occhiali-testo-2021-cnel-152279",
+              "title": "CCNL Occhiali e Occhialeria Industria (ANFAO), testo definitivo del 10 giugno 2021 (CNEL D271, 152279)",
+              "kind": "associazione",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/152279",
+              "sha256": "abb4d8a7c8d35e84ecc4208eaea781883c15f1bee2364067113ffcd1eb61c4ff"
+            },
+            "page": "70, 97",
+            "section": "Artt. 52 (comporto) and 93 (impiegati)",
+            "quote": "Art. 93: 'In caso di malattia l'impiegato non in prova, nell'ambito della conservazione del posto prevista dall'art. 52, avrà diritto alla corresponsione dell'intera retribuzione di fatto per i primi sei mesi e al 70% per il periodo eccedente il 6° mese e sino al termine della conservazione del posto.' Art. 52: 'sarà conservato il posto di lavoro [...] per 13 mesi'; 'elevato a 18 mesi per le gravi patologie invalidanti, comprese quelle oncologiche e degenerative' (renewal of 28 April 2023, p. 16, 15 struck out for 18); 'ove nell'arco di 30 mesi si superino i predetti limiti [...] anche con più malattie, con esclusione [...] dei periodi di ricovero ospedaliero e di ricovero in day hospital'."
+          },
+          "transformation": "Impiegati and quadri (L. 190/1985 art. 2: the rules of the impiegati apply to the quadri unless stated otherwise): the whole pay for 183 days (six months of 365/12 days, rounded half up), carenza included, then 70% to the comporto; comporto as the operai.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-occhiali-sick-pay",
+            "effective_from": "2023-04-28"
+          },
+          "note": "Artt. 77, 84 and 93 are the same in the text of 2023; the renewal of 2026 changes only the unpaid leave past the comporto. Not modelled: the day hospital and the oncological therapy days (up to 2 more months) left out of the comporto; the fixed-term comporto of a third of the contract. Intermedi (art. 84: the whole net pay for 6 months, then 70%) have no category in the engine."
+        }
+      },
+      "quadro": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "day_bands": [
+          {
+            "day_from": 184,
+            "integration_rate": "0.70"
+          }
+        ],
+        "comporto_bands": [
+          {
+            "seniority_months_from": 0,
+            "comporto_days": 395,
+            "serious_comporto_days": 548
+          }
+        ],
+        "comporto_windows": [
+          {
+            "seniority_months_from": 0,
+            "window_months": 30,
+            "comporto_days": 395,
+            "serious_comporto_days": 548,
+            "hospital_excluded": true
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "occhiali-testo-2021-cnel-152279",
+              "title": "CCNL Occhiali e Occhialeria Industria (ANFAO), testo definitivo del 10 giugno 2021 (CNEL D271, 152279)",
+              "kind": "associazione",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/152279",
+              "sha256": "abb4d8a7c8d35e84ecc4208eaea781883c15f1bee2364067113ffcd1eb61c4ff"
+            },
+            "page": "70, 97",
+            "section": "Artt. 52 (comporto) and 93 (impiegati)",
+            "quote": "Art. 93: 'In caso di malattia l'impiegato non in prova, nell'ambito della conservazione del posto prevista dall'art. 52, avrà diritto alla corresponsione dell'intera retribuzione di fatto per i primi sei mesi e al 70% per il periodo eccedente il 6° mese e sino al termine della conservazione del posto.' Art. 52: 'sarà conservato il posto di lavoro [...] per 13 mesi'; 'elevato a 18 mesi per le gravi patologie invalidanti, comprese quelle oncologiche e degenerative' (renewal of 28 April 2023, p. 16, 15 struck out for 18); 'ove nell'arco di 30 mesi si superino i predetti limiti [...] anche con più malattie, con esclusione [...] dei periodi di ricovero ospedaliero e di ricovero in day hospital'."
+          },
+          "transformation": "Impiegati and quadri (L. 190/1985 art. 2: the rules of the impiegati apply to the quadri unless stated otherwise): the whole pay for 183 days (six months of 365/12 days, rounded half up), carenza included, then 70% to the comporto; comporto as the operai.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-occhiali-sick-pay",
+            "effective_from": "2023-04-28"
+          },
+          "note": "Artt. 77, 84 and 93 are the same in the text of 2023; the renewal of 2026 changes only the unpaid leave past the comporto. Not modelled: the day hospital and the oncological therapy days (up to 2 more months) left out of the comporto; the fixed-term comporto of a third of the contract. Intermedi (art. 84: the whole net pay for 6 months, then 70%) have no category in the engine."
+        }
       }
     }
   }

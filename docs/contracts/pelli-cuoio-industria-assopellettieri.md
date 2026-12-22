@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 44 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 48 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -75,6 +75,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | Arts. 81, 89 and 98 of the official text of 22 December 2023 (PDF pp. 123-124, 128, 133-134, page images) and the ipotesi of 1 March 2021 (pp. 19-20), the notice. | corrected | Impiegati of levels 5, 4S and 4 beyond ten years had 3 months 15 days of notice; art. 98 says 2 months and a half.<br>Intermedi and impiegati had no resignation notice; the 2021 ipotesi halves the dismissal terms, kept by the worker-favourable reading although the 2023 text omits the sentence.<br>The operai bands of art. 81 match the text: 4, 5, 6 weeks for levels 4 and 4S, 2, 3, 4 for levels 2 and 3. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 31 of the definitive text of 22/12/2023 (PDF p. 55): the notice of a fixed-term worker who resigns before the term. | corrected | The engine refused the notice on a fixed-term contract; art. 31 applies the notice of arts. 81, 89 and 98 to an early resignation, one working week for the operai.<br>Art. 31 still reads 'confermato il preavviso di una settimana lavorativa come previsto dall'art. 81' while the 2023 art. 81 has tiered weeks: the one week, shorter for the worker who owes it, is taken. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 50 of the definitive text of 22 December 2023 (PDF pp. 83-84), checked against the 2017 renewal (p. 47): the trasferta. | corrected | The bundle had no trasferta: the hours of travel beyond the working hours now pay 100% of the hourly minimo. |
+| 2026-12-19 | claude-opus-5-5 (ai) | Parte Sellerie art. 104 and Parte generale art. 76 of the definitive text of 22/12/2023 (PDF pp. 117-118, 151-152): the premium of squad work. | corrected | The 1.05% of the retribuzione di fatto on the hours of squad work of the saddlery was not modelled; now two supplement bands of the subsector sellerie.<br>Art. 76 extends the 1.05% to the discontinuous workers of every sector on rotating shifts over the 24 hours: two bands of the role discontinuo.<br>The 2021 text (art. 104, p. 87) has the same 1.05%. |
 
 ## Salary table
 
