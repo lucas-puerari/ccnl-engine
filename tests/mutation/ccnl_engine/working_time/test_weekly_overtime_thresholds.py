@@ -151,11 +151,12 @@ def test_panificazione_pays_thirty_percent_from_the_41st_hour() -> None:
             "1.15",
             "OT_DIURNO_DALLA_10",
         ),
-        # Art. 24 row 3: past 8 hours of work on the rest day, 90%.
+        # Art. 24 row 3: past 8 hours of work on the rest day, 90%.  A Tuesday
+        # is not the rest day of a run whose rest day is unknown.
         (
             "aziende-termali-federterme",
             "2",
-            OvertimeKind.REST_DAY,
+            OvertimeKind.SUNDAY,
             "1.65",
             "OT_FESTIVO_OLTRE_8_IMPIEGATI",
         ),
@@ -164,7 +165,7 @@ def test_panificazione_pays_thirty_percent_from_the_41st_hour() -> None:
 def test_a_tier_on_the_hours_worked_in_the_day_is_reported(
     slug: str, level: str, kind: OvertimeKind, base: str, daily: str
 ) -> None:
-    """The events do not say the hours worked in the day: the tier is reported."""
+    """Nothing says the hours worked in the day: the tier is reported."""
     event = _event("10", "40", kind)
     bands = _bands(slug, level)
     if slug.startswith("aziende"):

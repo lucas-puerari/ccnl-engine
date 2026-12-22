@@ -32,6 +32,13 @@ OVERTIME_DEFAULTS: Mapping[str, FieldDefault] = {
         "rate rises past yearly thresholds pays the first tier, with the "
         "provisional issue overtime_tier_not_applied"
     ),
+    "OvertimeEvent.daily_hours_before": absence_is_fact(
+        "the hours worked on the date before the event, known for overtime of "
+        "the weekly rest day only (its holiday work and earlier overtime): "
+        "otherwise a CCNL whose overtime rate rises past hours worked in the "
+        "day pays the first tier, with the provisional issue "
+        "overtime_tier_not_applied"
+    ),
     "OvertimeEvent.annual_overtime_hours_before": absence_is_fact(
         "unknown overtime hours earlier in the year: the yearly overtime limit "
         "of the CCNL (ANCE art. 19) is not checked; it changes no amount"

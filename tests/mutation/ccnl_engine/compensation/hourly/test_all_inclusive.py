@@ -128,6 +128,16 @@ def test_the_ccnl_of_an_extra_pays_twelve_months_without_leave() -> None:
     assert with_all_inclusive_rate(bare, _EXTRA, "5").work_rules is None
 
 
+def test_the_ccnl_of_an_extra_has_no_seasonal_supplement() -> None:
+    """Pubblici esercizi art. 95 is one of the institutes art. 164 c. 3 pays."""
+    fipe = load_ccnl("pubblici-esercizi-fipe-angem")
+    assert fipe.parameters.seasonal_supplement is not None
+    ccnl = with_all_inclusive_rate(fipe, _EXTRA, "5")
+    assert ccnl.parameters.seasonal_supplement is None
+    assert ccnl.parameters.hourly_pay == fipe.parameters.hourly_pay
+    assert with_all_inclusive_rate(fipe, frozenset(), "5") is fipe
+
+
 def test_only_a_selected_rate_is_all_inclusive() -> None:
     """A CCNL without hourly pay or a worker without the role is not."""
     assert all_inclusive(_CCNL, _EXTRA, "5")

@@ -21,12 +21,14 @@ from typing import TYPE_CHECKING
 from ccnl_engine.compensation.allowance.models import Allowance
 from ccnl_engine.employer.option.models import SEASONAL, SEASONAL_SEASONAL
 from ccnl_engine.employer.option.rules import option_choice
+from ccnl_engine.employment.fixed_term.inputs import NaspiExclusion
 from ccnl_engine.employment.inputs import FixedTerm
 from ccnl_engine.errors import MissingRequiredFactError
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.termination.notice.rules import add_months
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
     from datetime import date
 
     from ccnl_engine.agreement.facade import CCNL
@@ -34,11 +36,35 @@ if TYPE_CHECKING:
     from ccnl_engine.compensation.seasonal.models import SeasonalSupplement
     from ccnl_engine.period.requests import PeriodCalculationRequest
 
-__all__ = ["SEASONAL_SUPPLEMENT", "engagement_rate", "with_seasonal_supplement"]
+__all__ = [
+    "SEASONAL_SUPPLEMENT",
+    "engagement_rate",
+    "seasonal_worker",
+    "with_seasonal_supplement",
+]
 
 #: Code of the supplement in the chain.
 SEASONAL_SUPPLEMENT = "MAGGIORAZIONE_STAGIONALE"
 _DAY = timedelta(days=1)
+
+
+def seasonal_worker(ccnl: CCNL, contract: object, options: Mapping[str, str]) -> bool:
+    """Return whether the worker is a seasonal one of a seasonal business.
+
+    Pubblici esercizi art. 89: the business closes to the public in the year
+    (c. 1, option ``seasonal_business``) and the term is for the activities
+    of DPR 1525/1963 (c. 2, ``FixedTerm.naspi_exclusion`` seasonal).
+
+    Returns:
+        ``True`` when both facts are stated.
+    """
+    if (
+        not isinstance(contract, FixedTerm)
+        or contract.naspi_exclusion is not NaspiExclusion.SEASONAL
+    ):
+        return False
+    declared = ccnl.parameters.employer_options
+    return option_choice(declared, options, SEASONAL) == SEASONAL_SEASONAL
 
 
 def engagement_rate(rule: SeasonalSupplement, hired_on: date, term: date) -> Decimal:

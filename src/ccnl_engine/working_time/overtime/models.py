@@ -2,16 +2,19 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.seasonal.rules import seasonal_worker
 from ccnl_engine.employment.fixed_term.inputs import FixedTerm
 from ccnl_engine.errors import MissingRequiredFactError
-from ccnl_engine.working_time.inputs import OvertimeEvent
+from ccnl_engine.working_time.inputs import HolidayWorkEvent, OvertimeEvent
+from ccnl_engine.working_time.overtime.day.rules import DayEvents
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.employment.rest_day.inputs import Weekday
     from ccnl_engine.event.types import WorkEvent
     from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.provenance.source.rule.models import RuleProvenance
@@ -51,9 +54,8 @@ class CCNLOvertimeBands:
         unstated_role_kinds: Work kinds a band of a role pays apart, when the
             worker's roles are not stated: an event of them is blocked.
         annual_limits: Yearly limits of the overtime and elastic hours.
-        events: Overtime events of the run in its order, which place each of
-            them among the overtime hours of its day; empty for an event
-            taken alone.
+        day: The work of the run, which places each overtime event among
+            the hours of its day; empty for an event taken alone.
     """
 
     bands: tuple[OvertimeBand, ...] = ()
@@ -68,7 +70,7 @@ class CCNLOvertimeBands:
     multiweek_excess: MultiweekExcess | None = None
     unstated_role_kinds: frozenset[str] = frozenset()
     annual_limits: AnnualLimits | None = None
-    events: tuple[OvertimeEvent, ...] = ()
+    day: DayEvents = field(default_factory=DayEvents)
 
     @classmethod
     def of(
@@ -127,8 +129,8 @@ class CCNLOvertimeBands:
         Returns:
             :meth:`of` with the competence year, the level and the headcount,
             :meth:`placing` the events of the run in their day;
-            without the bank rule for a worker not on a fixed term when the
-            CCNL keeps the bank to the fixed-term workers.
+            without the bank rule for a worker outside the fixed-term, or
+            the seasonal, workers the CCNL keeps the bank to.
         """
         bands = cls.of(
             ctx.contract.ccnl,
@@ -136,25 +138,38 @@ class CCNLOvertimeBands:
             ctx.request.level_code,
             ctx.request.employer.headcount.value,
             ctx.request.roles,
-        ).placing(ctx.request.events)
+        ).placing(ctx.request.events, ctx.request.weekly_rest_day)
         rules = ctx.contract.ccnl.work_rules
         supplements = None if rules is None else rules.time_supplements
+        if supplements is None:
+            return bands
+        contract = ctx.request.contract_type
         if (
-            supplements is not None
-            and supplements.overtime_bank_fixed_term_only
-            and not isinstance(ctx.request.contract_type, FixedTerm)
+            supplements.overtime_bank_fixed_term_only
+            and not isinstance(contract, FixedTerm)
+        ) or (
+            supplements.overtime_bank_seasonal_only
+            and not seasonal_worker(
+                ctx.contract.ccnl, contract, ctx.request.employer.options
+            )
         ):
             return replace(bands, bank_share=None, bank_source=None)
         return bands
 
-    def placing(self, events: tuple[WorkEvent, ...]) -> CCNLOvertimeBands:
-        """Return the bands with the overtime events of a run.
+    def placing(
+        self, events: tuple[WorkEvent, ...], rest_day: Weekday
+    ) -> CCNLOvertimeBands:
+        """Return the bands with the work of a run and its weekly rest day.
 
         Returns:
             A copy that places each overtime event of ``events`` in its day.
         """
-        overtime = tuple(e for e in events if isinstance(e, OvertimeEvent))
-        return replace(self, events=overtime)
+        day = DayEvents(
+            tuple(e for e in events if isinstance(e, OvertimeEvent)),
+            tuple(e for e in events if isinstance(e, HolidayWorkEvent)),
+            rest_day,
+        )
+        return replace(self, day=day)
 
     def require_roles(self, event: OvertimeEvent) -> None:
         """Block an event without a multiplier a band of a role pays apart.

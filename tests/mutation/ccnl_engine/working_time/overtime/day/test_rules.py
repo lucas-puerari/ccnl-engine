@@ -1,4 +1,7 @@
-"""Overtime hours of a day worked before an event of the run."""
+"""Hours of a day worked before an overtime event of the run.
+
+10 March 2026 is a Tuesday, 15 March a Sunday.
+"""
 
 from __future__ import annotations
 
@@ -7,16 +10,26 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.event.facade import OvertimeEvent, OvertimeKind
-from ccnl_engine.working_time.overtime.day.rules import daily_hours_before
+from ccnl_engine.employment.rest_day.inputs import Weekday
+from ccnl_engine.event.facade import HolidayWorkEvent, OvertimeEvent, OvertimeKind
+from ccnl_engine.working_time.overtime.day.rules import (
+    DayEvents,
+    daily_hours_before,
+    daily_overtime_before,
+)
 
 _DAY = date(2026, 3, 10)
+_SUNDAY = date(2026, 3, 15)
 
 
 def _event(
-    hours: str, kind: OvertimeKind = OvertimeKind.WEEKDAY, day: date = _DAY
+    hours: str,
+    kind: OvertimeKind = OvertimeKind.WEEKDAY,
+    day: date = _DAY,
+    before: str | None = None,
 ) -> OvertimeEvent:
-    return OvertimeEvent(day, Decimal(hours), kind=kind)
+    stated = None if before is None else Decimal(before)
+    return OvertimeEvent(day, Decimal(hours), kind=kind, daily_hours_before=stated)
 
 
 def test_the_events_of_a_day_are_counted_in_their_order() -> None:
@@ -25,7 +38,7 @@ def test_the_events_of_a_day_are_counted_in_their_order() -> None:
     The last two are equal: each keeps its own place.
     """
     events = (_event("1.5"), _event("2"), _event("2"))
-    assert [daily_hours_before(e, events) for e in events] == [
+    assert [daily_overtime_before(e, events) for e in events] == [
         Decimal(0),
         Decimal("1.5"),
         Decimal("3.5"),
@@ -35,7 +48,7 @@ def test_the_events_of_a_day_are_counted_in_their_order() -> None:
 def test_another_date_does_not_count() -> None:
     """The hours of the day before leave the event at the start of its day."""
     event = _event("2")
-    assert daily_hours_before(event, (_event("3", day=date(2026, 3, 9)), event)) == 0
+    assert daily_overtime_before(event, (_event("3", day=date(2026, 3, 9)), event)) == 0
 
 
 @pytest.mark.parametrize(
@@ -66,7 +79,7 @@ def test_every_kind_of_overtime_counts_and_no_other_hour(
 ) -> None:
     """Two hours of ``kind`` before a night hour of the same day."""
     event = _event("1", OvertimeKind.NIGHT)
-    assert daily_hours_before(event, (_event("2", kind), event)) == before
+    assert daily_overtime_before(event, (_event("2", kind), event)) == before
 
 
 @pytest.mark.parametrize(("hours", "before"), [("22", 22), ("22.5", None)])
@@ -75,9 +88,107 @@ def test_a_date_with_more_than_24_hours_is_not_a_day(
 ) -> None:
     """24 hours are a day; 24.5 a total of the month put on one date."""
     event = _event("2")
-    assert daily_hours_before(event, (_event(hours), event)) == before
+    assert daily_overtime_before(event, (_event(hours), event)) == before
 
 
 def test_an_event_outside_the_run_has_no_position() -> None:
     """An equal event is not the event: its place is not known."""
-    assert daily_hours_before(_event("2"), (_event("2"),)) is None
+    assert daily_overtime_before(_event("2"), (_event("2"),)) is None
+
+
+def _worked(
+    *events: OvertimeEvent,
+    holiday: tuple[HolidayWorkEvent, ...] = (),
+    rest_day: Weekday | None = Weekday.SUNDAY,
+) -> list[Decimal | None]:
+    day = DayEvents(events, holiday, rest_day)
+    return [daily_hours_before(e, day) for e in events]
+
+
+def test_the_stated_hours_place_the_event_and_the_next_ones_of_its_date() -> None:
+    """8 h stated and 1.5 h: the next event starts at 9.5, the one after at 7.
+
+    The last states its own hours; the event before the first statement and
+    the one of another date have no position.
+    """
+    events = (
+        _event("1"),
+        _event("1.5", before="8"),
+        _event("3", day=date(2026, 3, 11)),
+        _event("2"),
+        _event("1", before="7"),
+    )
+    assert _worked(*events) == [None, 8, None, Decimal("9.5"), 7]
+
+
+def test_the_supplementary_hours_say_nothing_of_the_day() -> None:
+    """Hours of a kind out of the count neither state nor add the hours."""
+    extra = _event("2", OvertimeKind.SUPPLEMENTARY, before="6")
+    assert _worked(extra, _event("1")) == [None, None]
+    assert _worked(_event("1", before="8"), extra, _event("1")) == [8, None, 9]
+
+
+@pytest.mark.parametrize(
+    ("kind", "day", "rest_day", "expected"),
+    [
+        (OvertimeKind.SUNDAY, _SUNDAY, Weekday.SUNDAY, [0, 3]),
+        (OvertimeKind.REST_DAY, _DAY, Weekday.SUNDAY, [0, 3]),
+        (OvertimeKind.REST_DAY, _DAY, None, [0, 3]),
+        (OvertimeKind.SUNDAY, _SUNDAY, Weekday.MONDAY, [None, None]),
+        (OvertimeKind.SUNDAY, _SUNDAY, None, [None, None]),
+        (OvertimeKind.SUNDAY, _DAY, Weekday.SUNDAY, [None, None]),
+        (OvertimeKind.WEEKDAY, _SUNDAY, Weekday.SUNDAY, [None, None]),
+    ],
+    ids=[
+        "sunday",
+        "rest",
+        "rest-unknown",
+        "other-rest",
+        "unknown",
+        "tuesday",
+        "stated-as-weekday",
+    ],
+)
+def test_the_overtime_of_a_rest_day_is_all_its_work(
+    kind: OvertimeKind, day: date, rest_day: Weekday | None, expected: list[int | None]
+) -> None:
+    """3 h and 2 h on the rest day start at 0 and 3; another day is unknown."""
+    events = (_event("3", kind, day), _event("2", kind, day))
+    assert _worked(*events, rest_day=rest_day) == expected
+
+
+def test_the_holiday_work_of_the_rest_day_comes_first() -> None:
+    """8 h of holiday work: the overtime starts at 8; another date adds none."""
+    event = _event("2", OvertimeKind.SUNDAY, _SUNDAY)
+    work = HolidayWorkEvent(_SUNDAY, hours=Decimal(8))
+    other = HolidayWorkEvent(date(2026, 3, 8), hours=Decimal(5))
+    assert _worked(event, holiday=(work, other)) == [8]
+
+
+@pytest.mark.parametrize(
+    "work",
+    [
+        (HolidayWorkEvent(_SUNDAY, Decimal(50)),),
+        (
+            HolidayWorkEvent(_SUNDAY, hours=Decimal(8)),
+            HolidayWorkEvent(_SUNDAY, hours=Decimal(4)),
+        ),
+    ],
+    ids=["no-hours", "two-events"],
+)
+def test_holiday_work_that_does_not_say_its_hours_places_nothing(
+    work: tuple[HolidayWorkEvent, ...],
+) -> None:
+    """An amount alone, or two events that may be the same hours."""
+    assert _worked(_event("2", OvertimeKind.SUNDAY, _SUNDAY), holiday=work) == [None]
+
+
+@pytest.mark.parametrize(("before", "expected"), [("22", 22), ("22.5", None)])
+def test_a_day_ends_at_24_hours_worked(before: str, expected: int | None) -> None:
+    """22 h before 2 h are a day; 22.5 are not."""
+    assert _worked(_event("2", before=before)) == [expected]
+
+
+def test_a_total_of_the_month_on_one_date_places_nothing() -> None:
+    """25 h of overtime are not a day, whatever the event states."""
+    assert _worked(_event("25"), _event("1", before="8")) == [None, None]

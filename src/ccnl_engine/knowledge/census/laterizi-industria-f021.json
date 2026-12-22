@@ -1308,11 +1308,13 @@
         "section": "Art. 9"
       },
       "discriminant": "apprentice_end",
-      "rule": "ccnl/laterizi-industria-f021:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No F021 bundle value or engine path for Art. 9 (di quindici giorni. Durante il periodo di preavviso continua ad applicarsi la disciplina del contratto dl apprendistato.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_laterizi_notice_text.py::test_the_end_of_an_apprenticeship_takes_fifteen_days"
+      ],
+      "remediation": "Art. 9; recheck at the next renewal."
     },
     {
       "id": "termination_notice_company_closure",
@@ -1323,11 +1325,13 @@
         "section": "Art. 63"
       },
       "discriminant": "company_closure",
-      "rule": "ccnl/laterizi-industria-f021:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No F021 bundle value or engine path for Art. 63 (al lavoratore non in prova è dovuto il trattamento di licenziamento (trattamento di fine rapporto ed indennità di preavviso).); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_laterizi_notice_text.py::test_the_comporto_and_the_closure_pay_the_indemnity[closure]"
+      ],
+      "remediation": "Art. 63; recheck at the next renewal."
     },
     {
       "id": "termination_notice_death",
@@ -1368,11 +1372,15 @@
         "section": "Art. 96"
       },
       "discriminant": "impiegati_tiers",
-      "rule": "ccnl/laterizi-industria-f021:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No F021 bundle value or engine path for Art. 96 (mesi quattro di preavviso per i lavoratori delle categorie A e AS;); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_laterizi_notice_text.py::test_the_months_of_the_impiegati[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_laterizi_notice_text.py::test_the_months_of_the_impiegati[resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_laterizi_notice_text.py::test_the_indemnity[impiegato]"
+      ],
+      "remediation": "Art. 96; recheck at the next renewal."
     },
     {
       "id": "termination_notice_operai",
@@ -1383,11 +1391,14 @@
         "section": "Art. 83"
       },
       "discriminant": "operai",
-      "rule": "ccnl/laterizi-industria-f021:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No F021 bundle value or engine path for Art. 83 (6 giornate lavorative in caso di anzianità presso l’azienda fino a 5 anni;); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_laterizi_notice_text.py::test_the_working_days_of_the_operai[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_laterizi_notice_text.py::test_the_indemnity[operaio]"
+      ],
+      "remediation": "Art. 83; recheck at the next renewal."
     },
     {
       "id": "termination_notice_operai_dismissal_2022",
@@ -1398,11 +1409,15 @@
         "section": "Art. 83"
       },
       "discriminant": "operai_dismissal_2022",
-      "rule": "ccnl/laterizi-industria-f021:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No F021 bundle value or engine path for Art. 83 (— 6 giornate lavorative in caso di anzianità presso l’azienda fino a 5 anni;); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_laterizi_notice_text.py::test_the_working_days_of_the_operai[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_laterizi_notice_text.py::test_the_working_days_of_the_operai[resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_laterizi_notice_text.py::test_the_operaio_who_resigns_owes_the_six_days"
+      ],
+      "remediation": "Art. 83; recheck at the next renewal."
     },
     {
       "id": "termination_notice_probation_impiegati",
@@ -1432,7 +1447,7 @@
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No F021 bundle value or engine path for Art. 33 (ivi compresa l’indennità sostitutiva del preavviso.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+      "remediation": "The indemnity of a dismissal past the comporto is paid: tests/knowledge/ccnl_engine/termination/test_laterizi_notice_text.py. Still to model: the worker who resigns past the comporto owes no notice."
     },
     {
       "id": "termination_tfr_included_earnings",

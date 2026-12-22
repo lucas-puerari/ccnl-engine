@@ -377,7 +377,7 @@
       "evidence": "derived",
       "variants": [],
       "required_facts": [],
-      "description": "Multa disciplinare trattenuta sul netto, entro quattro ore di retribuzione base (art. 7 c. 4 L. 300/1970; Commercio art. 242): non riduce l'imponibile IRPEF né la base INPS"
+      "description": "Multa disciplinare trattenuta sul netto, entro quattro ore di retribuzione base (art. 7 c. 4 L. 300/1970; Commercio art. 242) o il limite minore del CCNL (Commercio, operatori di vendita, artt. 7 e 22): non riduce l'imponibile IRPEF né la base INPS"
     },
     {
       "feature": "union_dues",
