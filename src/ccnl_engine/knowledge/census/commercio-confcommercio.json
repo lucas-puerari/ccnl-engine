@@ -339,9 +339,9 @@
       "discriminant": "the operatori vendita clauses of the text",
       "rule": "ccnl/commercio-confcommercio:company_supplement",
       "calculation": "company_supplement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Protocol 1 art. 27 (PDF p. 510): in the firms 'che occupano oltre sette Operatori di Vendita' a premio aziendale 'nella misura del 10% dei minimi garantiti previsti dall'art. 38 CCNL 5 marzo 1975', absorbable by advances and elements declared absorbable. The 2026 text does not print the minimi of art. 38 of the CCNL Viaggiatori e Piazzisti of 5 March 1975 (lire amounts of 1975, the only base of the 10%), and the engine has no count of the operatori di vendita of the employer (EmployerProfile.headcount counts every employee). Remediation: source the table of art. 38 of the CCNL of 5 March 1975 (and its euro conversion), then model the premio as a fixed monthly element of OV1 and OV2 gated by a new optional employer fact, the number of operatori di vendita (None: missing-fact blocker)"
+      "remediation": "Protocol 1 art. 27 (PDF p. 510): in the firms 'che occupano oltre sette Operatori di Vendita' a premio aziendale 'nella misura del 10% dei minimi garantiti previsti dall'art. 38 CCNL 5 marzo 1975', absorbable by advances and elements declared absorbable. Not applicable by maintainer decision of 22 December 2026: the only base of the 10% is the lire table of art. 38 of the CCNL Viaggiatori e Piazzisti of 5 March 1975, which the 2026 testo unico does not print and of which no public copy in euro was found, and the premium is absorbed by any advance or absorbable element. A firm that still pays it states the amount as an IndividualElement of the worker"
     },
     {
       "id": "contract_renewal_arrears_all",
