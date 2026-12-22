@@ -113,9 +113,9 @@
         "capability": "base_salary"
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: no extractable preavviso clause in checked documents. source URLs: https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=501, https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=500, https://farecontrattazione.adapt.it/ccnl-uniontessile-confapi-relazioni-industriali-e-sostegno-ai-dipendenti-al-centro-del-rinnovo-2025/, https://www.fiscoetasse.com/approfondimenti/16754-ccnl-tessile-abbigliamento-moda-pmi-tabelle-retributive-2025-2027.html, https://www.normattiva.it/atto/caricaArticolo?art.versione=2&art.idGruppo=0&art.flagTipoArticolo=0&art.codiceRedazionale=049U0260&art.idArticolo=5&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1949-05-31&art.progressivo=0, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/101877, https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/118136;.",
-        "capability": "termination_notice"
+        "kind": "info",
+        "capability": "termination_notice",
+        "text": "TERMINATION NOTICE, special cases not read: the ferie and the marriage leave a notice may not overlap (pp. 16, 17, 20); the dismissal for age limits during a sickness (p. 9), which the sickness does not suspend. Levels 4, 4s, 5 and 6 also hold intermedi: Employment.roles, with intermedio or empty, selects the table; level 6 holds them in calzature and penne only and the role is asked in every sector."
       }
     ]
   },
@@ -419,6 +419,34 @@
         ],
         "findings": [
           "Operai pay 50/100/50 by day; comporto 13 months over 30 by sector, 15 for documented serious illness; hospital stays out of the count in footwear, pens, eyewear and toys."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-tessile-pmi-notice",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 16 (operai), 8 (intermedi), 12 (impiegati and quadri), 30 (fixed term) and the sickness article of the renewal of 18 February 2025 (PDF pp. 5, 9, 15-17, 19-20, page images), with arts. 16-17 (p. 119) and 50 (pp. 75-83) of the CCNL of 7 October 2013 on the page images and art. 57 (p. 85) by OCR.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice",
+          "levels[*].category"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf",
+            "sha256": "da80d84ce2fa95d35415eff5b7c612dd8f0382a15999c47621edd9c5f04c3b5e"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/101877",
+            "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f"
+          }
+        ],
+        "findings": [
+          "The earlier note found no clause in the documents of the bundle: the renewal of 2025 is a scan without a text layer and prints the three articles again.",
+          "The renewal adds one month to a resignation after a certified training paid by the company, for the operai of levels 3 to 5 only and for all the intermedi, impiegati and quadri.",
+          "Levels 2 to 3 bis were closed to the impiegati and levels 4 and 5 to the operai: art. 50 of the text of 2013 (p. 75, page image) puts 'impiegati, operai' at 2 and 3 and 'impiegati, intermedi, operai' at 4 and 5. The level no longer fixes the category there; the caller states it."
         ]
       }
     ]
@@ -2078,7 +2106,7 @@
     {
       "code": "2",
       "order": 2,
-      "category": "operaio",
+      "category": null,
       "description": "Livello 2",
       "provenance": {
         "status": "assumed",
@@ -2878,7 +2906,7 @@
     {
       "code": "2bis",
       "order": 3,
-      "category": "operaio",
+      "category": null,
       "description": "Livello 2 bis",
       "provenance": {
         "status": "assumed",
@@ -3162,7 +3190,7 @@
     {
       "code": "3",
       "order": 4,
-      "category": "operaio",
+      "category": null,
       "description": "Livello 3",
       "provenance": {
         "status": "assumed",
@@ -3962,7 +3990,7 @@
     {
       "code": "3bis",
       "order": 5,
-      "category": "operaio",
+      "category": null,
       "description": "Livello 3 bis",
       "provenance": {
         "status": "assumed",
@@ -4246,7 +4274,7 @@
     {
       "code": "4",
       "order": 6,
-      "category": "impiegato",
+      "category": null,
       "description": "Livello 4",
       "provenance": {
         "status": "assumed",
@@ -5731,7 +5759,7 @@
     {
       "code": "5",
       "order": 8,
-      "category": "impiegato",
+      "category": null,
       "description": "Livello 5",
       "provenance": {
         "status": "assumed",
@@ -8206,7 +8234,7 @@
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "b54d00a87a47a1703e4eaab0123c6e0c11c1bb7fa11390618d11a3b079d082aa"
+    "source_hash": "4d0716162b8e76bb90eb1abb0263c8004cc1038fc168c2392b4ffd927ab78fdc"
   },
   "work_rules": {
     "sunday_holidays": {
@@ -9169,6 +9197,620 @@
             "verification_status": "verified",
             "review_id": "2026-12-11-ai-uniontessile-paternity-day"
           }
+        }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "3",
+            "3bis",
+            "4",
+            "4s",
+            "5"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 14,
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "levels": [
+            "1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 7
+        },
+        {
+          "levels": [
+            "2",
+            "2bis"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 7,
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "levels": [
+            "4",
+            "4s",
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "roles": [
+            "intermedio"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "4",
+            "4s",
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15,
+          "roles": [
+            "intermedio"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "4",
+            "4s",
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "roles": [
+            "intermedio"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "8",
+            "7"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 2,
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "8",
+            "7"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 3,
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "8",
+            "7"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 4,
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15,
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 2,
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 3,
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "5"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "5"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 2,
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "5"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 3,
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "4",
+            "4s",
+            "3",
+            "3bis",
+            "2",
+            "2bis"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "4",
+            "4s",
+            "3",
+            "3bis",
+            "2",
+            "2bis"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "4",
+            "4s",
+            "3",
+            "3bis",
+            "2",
+            "2bis"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "first_or_sixteenth"
+        }
+      ],
+      "starts": "day_after",
+      "suspended_by": [
+        "sickness"
+      ],
+      "suspended_on": [
+        "dismissal"
+      ],
+      "tfr_base": true,
+      "training_extensions": [
+        {
+          "levels": [
+            "3",
+            "3bis",
+            "4",
+            "4s",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "months": 1,
+          "acts_from": "2025-02-18"
+        },
+        {
+          "levels": [
+            "2",
+            "2bis"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "months": 1,
+          "acts_from": "2025-02-18"
+        }
+      ],
+      "fixed_term_resignation": {
+        "bands": [
+          {
+            "levels": [
+              "4",
+              "4s",
+              "5",
+              "6"
+            ],
+            "causes": [
+              "resignation"
+            ],
+            "up_to_months": 60,
+            "days": 15,
+            "roles": [
+              "intermedio"
+            ],
+            "starts": "first_or_sixteenth"
+          },
+          {
+            "levels": [
+              "4",
+              "4s",
+              "5",
+              "6"
+            ],
+            "causes": [
+              "resignation"
+            ],
+            "up_to_months": 120,
+            "days": 22,
+            "roles": [
+              "intermedio"
+            ],
+            "starts": "first_or_sixteenth"
+          },
+          {
+            "levels": [
+              "4",
+              "4s",
+              "5",
+              "6"
+            ],
+            "causes": [
+              "resignation"
+            ],
+            "months": 1,
+            "roles": [
+              "intermedio"
+            ],
+            "starts": "first_or_sixteenth"
+          },
+          {
+            "levels": [
+              "8",
+              "7"
+            ],
+            "causes": [
+              "resignation"
+            ],
+            "up_to_months": 60,
+            "months": 1,
+            "starts": "first_or_sixteenth"
+          },
+          {
+            "levels": [
+              "8",
+              "7"
+            ],
+            "causes": [
+              "resignation"
+            ],
+            "up_to_months": 120,
+            "months": 1,
+            "days": 15,
+            "starts": "first_or_sixteenth"
+          },
+          {
+            "levels": [
+              "8",
+              "7"
+            ],
+            "causes": [
+              "resignation"
+            ],
+            "months": 2,
+            "starts": "first_or_sixteenth"
+          },
+          {
+            "levels": [
+              "6"
+            ],
+            "causes": [
+              "resignation"
+            ],
+            "up_to_months": 60,
+            "days": 22,
+            "starts": "first_or_sixteenth"
+          },
+          {
+            "levels": [
+              "6"
+            ],
+            "causes": [
+              "resignation"
+            ],
+            "up_to_months": 120,
+            "months": 1,
+            "starts": "first_or_sixteenth"
+          },
+          {
+            "levels": [
+              "6"
+            ],
+            "causes": [
+              "resignation"
+            ],
+            "months": 1,
+            "days": 15,
+            "starts": "first_or_sixteenth"
+          },
+          {
+            "levels": [
+              "5"
+            ],
+            "causes": [
+              "resignation"
+            ],
+            "up_to_months": 60,
+            "days": 22,
+            "categories": [
+              "impiegato"
+            ],
+            "starts": "first_or_sixteenth"
+          },
+          {
+            "levels": [
+              "5"
+            ],
+            "causes": [
+              "resignation"
+            ],
+            "up_to_months": 120,
+            "months": 1,
+            "categories": [
+              "impiegato"
+            ],
+            "starts": "first_or_sixteenth"
+          },
+          {
+            "levels": [
+              "5"
+            ],
+            "causes": [
+              "resignation"
+            ],
+            "months": 1,
+            "days": 15,
+            "categories": [
+              "impiegato"
+            ],
+            "starts": "first_or_sixteenth"
+          },
+          {
+            "levels": [
+              "4",
+              "4s",
+              "3",
+              "3bis",
+              "2",
+              "2bis"
+            ],
+            "causes": [
+              "resignation"
+            ],
+            "up_to_months": 60,
+            "days": 15,
+            "categories": [
+              "impiegato"
+            ],
+            "starts": "first_or_sixteenth"
+          },
+          {
+            "levels": [
+              "4",
+              "4s",
+              "3",
+              "3bis",
+              "2",
+              "2bis"
+            ],
+            "causes": [
+              "resignation"
+            ],
+            "up_to_months": 120,
+            "days": 22,
+            "categories": [
+              "impiegato"
+            ],
+            "starts": "first_or_sixteenth"
+          },
+          {
+            "levels": [
+              "4",
+              "4s",
+              "3",
+              "3bis",
+              "2",
+              "2bis"
+            ],
+            "causes": [
+              "resignation"
+            ],
+            "months": 1,
+            "categories": [
+              "impiegato"
+            ],
+            "starts": "first_or_sixteenth"
+          }
+        ],
+        "within_term": true,
+        "training_extensions": [
+          {
+            "levels": [
+              "6",
+              "7",
+              "8"
+            ],
+            "days": 15,
+            "acts_from": "2025-02-18"
+          },
+          {
+            "levels": [
+              "2",
+              "2bis",
+              "3",
+              "3bis",
+              "4",
+              "4s",
+              "5"
+            ],
+            "categories": [
+              "impiegato"
+            ],
+            "days": 15,
+            "acts_from": "2025-02-18"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "uniontessile-rinnovo-2024-2027",
+              "title": "CCNL Tessile abbigliamento moda PMI (Uniontessile Confapi), rinnovo 2024-2027 firmato",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf",
+              "published_on": "2025-02-18",
+              "sha256": "da80d84ce2fa95d35415eff5b7c612dd8f0382a15999c47621edd9c5f04c3b5e"
+            },
+            "page": "5",
+            "section": "Art. 30 - Contratto a tempo determinato",
+            "quote": "il lavoratore è tenuto a prestare il preavviso pari alla metà di quanto previsto nel contratto per i lavoratori a tempo indeterminato dello stesso livello di inquadramento, entro il limite massimo di durata del rapporto. [...] sono ridotte alla metà; fanno eccezione le durate previste per i lavoratori con qualifica di operaio, che sono confermate in una settimana lavorativa per i lavoratori di primo e secondo livello e in due settimane lavorative per i lavoratori di terzo, quarto e quinto livello."
+          },
+          "transformation": "Read on the page image. The intermedi and the impiegati who resign before the term owe half of the notice, a month of 30 days and a half day dropped (1 1/2 months are 22 days); the operai keep the whole week or two weeks of art. 16. 'Entro il limite massimo di durata del rapporto': no day is owed past the agreed term (within_term). The month a certified training adds is one of the durations the clause halves: 15 days for the intermedi and the impiegati; the operai, whose weeks are 'confermate', add none, the worker-favourable reading.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-22T21:58:02Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-22T21:58:02Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-22-ai-tessile-pmi-notice"
+          }
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "uniontessile-rinnovo-2024-2027",
+            "title": "CCNL Tessile abbigliamento moda PMI (Uniontessile Confapi), rinnovo 2024-2027 firmato",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf",
+            "published_on": "2025-02-18",
+            "sha256": "da80d84ce2fa95d35415eff5b7c612dd8f0382a15999c47621edd9c5f04c3b5e"
+          },
+          "page": "9, 15-17, 19-20",
+          "section": "Art. 16 (operai), art. 8 (intermedi) e art. 12 (impiegati e quadri) - Preavviso",
+          "quote": "2 Settimana lavorative per gli operai di 3°, 3° bis, 4° e 5° livello. 1 Settimana lavorativa per gli altri operai. [...] 1 mese per anzianità di servizio fino a 5 anni. 1 mese e mezzo per anzianità di servizio da oltre 5 fino a 10 anni. 2 mesi per anzianità di servizio superiore a 10 anni. [...] livelli 8°-7° 2 mesi 3 mesi 4 mesi; livelli 6°-5° 1 mese e mezzo 2 mesi 3 mesi; livelli 4°-3°-2° 1 mese 1 mese e mezzo 2 mesi"
+        },
+        "transformation": "Read on the page images, either party. Operai (p. 16) 14 calendar days at 3, 3 bis, 4 and 5, 7 at the others, any service: a working week is read as a week of the calendar, as for Assopellettieri; no start is set: the day after the act. Intermedi (p. 17, role intermedio, at the levels where a sector holds them in art. 50 of the text of 2013: 4, 4s and 5, PDF pp. 75-83, and 6 in calzature and penne, pp. 77 and 80) 1, 1 1/2, 2 months and impiegati and quadri (p. 20) by level, up to 5 years, over 5 and up to 10, over 10, from the next 1st or 16th; a half month is 15 days. The bis levels are not levels of their own (art. 50 of 2013, PDF p. 75): the impiegati of 2 bis and 3 bis follow 2 and 3; the 4s of pelli, occhiali, giocattoli and penne follows the 4, whose operai have the two weeks. A resignation after a certified training paid by the company in the 36 months before it adds one month (training_extensions, from the renewal of 18 February 2025). The sick worker cannot be 'in preavviso di licenziamento' (p. 9): sickness suspends the notice of a dismissal. The notice 'anche se sostituito dalla corrispondente indennità, sarà computato nella anzianità agli effetti della indennità di anzianità', which arts. 16 and 17 of 2013 (PDF p. 119) follow with the TFR of L. 297/1982: read as the indemnity in the TFR base, as for Tessile SMI.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-22T21:58:02Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T21:58:02Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-22-ai-tessile-pmi-notice"
         }
       }
     }

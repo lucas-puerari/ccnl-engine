@@ -32,6 +32,7 @@ if TYPE_CHECKING:
     from ccnl_engine.decision.models import CalculationDecision
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.employment.inputs import Contract
+    from ccnl_engine.employment.period.causes import NaspiCase
     from ccnl_engine.period.results import PeriodResult
     from ccnl_engine.sickness.models import SicknessEpisode
 
@@ -39,13 +40,15 @@ __all__ = ["Leaver", "apprentice_until", "decision", "length", "terminate", "tfr
 
 
 class Leaver(NamedTuple):
-    """The worker who leaves: CCNL, level, category and first day."""
+    """The worker who leaves: CCNL, level, category, first day and roles."""
 
     ccnl_id: str
     level: str
     hired_on: date
     category: WorkerCategory | None = None
     contract: Contract | None = None
+    roles: frozenset[str] = frozenset()
+    subsector: str | None = None
 
 
 def apprentice_until(training_end: date) -> Apprentice:
@@ -71,6 +74,8 @@ def terminate(
     ground: DismissalGround | None = None,
     probation_until: date | None = None,
     sickness: tuple[SicknessEpisode, ...] = (),
+    training_hours: Decimal | None = None,
+    naspi_case: NaspiCase | None = None,
 ) -> PeriodResult:
     """Return the run of the month the employment ends in, without a notice given.
 
@@ -92,9 +97,13 @@ def terminate(
                     worker.hired_on,
                     last,
                     cause,
-                    None if cause is TerminationCause.DEATH else just_cause,
+                    None
+                    if cause is TerminationCause.DEATH or naspi_case
+                    else just_cause,
                     dismissal_ground=ground,
                     probation_until=probation_until,
+                    training_hours=training_hours,
+                    naspi_case=naspi_case,
                 ),
                 full_time_week_days=5,
                 seniority=SeniorityFact.since(
@@ -102,9 +111,11 @@ def terminate(
                 ),
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
-                roles=frozenset(),
+                roles=worker.roles,
             ),
-            employer=EmployerProfile(headcount=Headcount(20)),
+            employer=EmployerProfile(
+                headcount=Headcount(20), subsector=worker.subsector
+            ),
             facts=PeriodFacts(
                 events=(
                     NoticeIndemnityEvent(act, withheld_from_worker=True),
@@ -148,6 +159,8 @@ def length(
     *,
     part_month: bool = False,
     received_on: date = date(2026, 3, 10),
+    roles: frozenset[str] = frozenset(),
+    subsector: str | None = None,
 ) -> tuple[int, int] | None:
     """Return the months and days of notice of a level after ``months`` of service.
 
@@ -156,13 +169,15 @@ def length(
     """
     work = load_ccnl(ccnl_id).work_rules
     assert work is not None
-    assert work.notice is not None
-    band = work.notice.band(
+    notice = work.subsector_rules[subsector].notice if subsector else work.notice
+    assert notice is not None
+    band = notice.band(
         level,
         cause,
         months,
         category,
         part_month=part_month,
         received_on=received_on,
+        roles=roles,
     )
     return None if band is None else (band.months, band.days)

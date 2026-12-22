@@ -253,7 +253,7 @@ def _handle_notice_indemnity(
         )
     else:
         amount = money(monthly * pays * unworked / Decimal(period.counted))
-        effect = _post(amount, terms, inputs, ctx, (), tfr=rules.tfr_base is True)
+        effect = _post(amount, terms, inputs, ctx, (), tfr=rules.in_tfr_base(band))
     effect.issues = [*effect.issues, *_week_issues(band, terms)]
     return effect
 

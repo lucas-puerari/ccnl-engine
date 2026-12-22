@@ -110,9 +110,9 @@
         "text": "BAKERY PREMIUM CUMULATION (art. 29, PANIFICAZIONE, PDF p. 119): the premiums marked * are 'Cumulabile con le altre maggiorazioni in misura non superiore al 55%'. Read as each further premium adding at most 55 points (maintainer, 2026-11-16): night or holiday overtime 45% + 55% = 100%, night holiday overtime 155%, ordinary night holiday work 65% + 55% = 120%. The ** bread Sunday 90% cumulates with nothing. Night is 21.00-4.00 in this table: the caller states the night hours by it."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE (art. 58 of the CCNL of 18 March 2026): quadri, impiegati and intermedi (role intermedio, levels 3 and 4) in calendar months by level group and service (4 and 10 years), operai 6, 9 or 12 working days of a six-day week (5, 7.5, 10 on five days, the hours unchanged), dismissal and resignation alike, from the day after the act. Not modelled: the cap of a fixed-term resignation at the end of the term.",
-        "capability": "termination_notice"
+        "kind": "info",
+        "capability": "termination_notice",
+        "text": "TERMINATION NOTICE (art. 58 of the CCNL of 18 March 2026): quadri, impiegati and intermedi (role intermedio, levels 3 and 4) in calendar months by level group and service (4 and 10 years), operai 6, 9 or 12 working days of a six-day week (5, 7.5, 10 on five days, the hours unchanged), dismissal and resignation alike, from the day after the act. A fixed-term worker who resigns owes the same notice, never past the term; 15 days at the end of an apprenticeship (p. 62)."
       }
     ]
   },
@@ -412,6 +412,28 @@
         "findings": [
           "Corrected: 'fino a 5 anni compiuti' and 'oltre 5 anni': 61 to 60 months. The provenance already named 60; the band said 61.",
           "The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-alimentari-pmi-notice-term",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 58 (PDF p. 159), art. 14 disciplina generale letters d and e (p. 62) and art. 7 (p. 33) of the CCNL of 18 March 2026, page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-piccola-e-media-industria-alimentare-28-05-2025q.pdf",
+            "sha256": "1cec66bff121aef674237795a22e01653d3ca8fe7cd17297061e627a80c86dae"
+          }
+        ],
+        "findings": [
+          "Art. 58 opens the notice to the fixed-term worker who resigns and holds it to the days left to the term.",
+          "Art. 14 letter e sets 15 days at the end of the training: the run took the days of the level."
         ]
       }
     ]
@@ -6228,7 +6250,7 @@
     "effective_until": null,
     "source": "https://www.unionalimentari.com/",
     "verification_status": "unverified",
-    "source_hash": "a9a6e9998e7fa302fdd2613daab5603cec58828a915bce4d0bb03179e42bf45e",
+    "source_hash": "400ca62bebe01dba4e06b299329a75b58cc03e72e63da8b3ad892cb723946f58",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -16615,20 +16637,51 @@
             "sha256": "1cec66bff121aef674237795a22e01653d3ca8fe7cd17297061e627a80c86dae",
             "published_on": "2026-03-18"
           },
-          "page": "159-160",
+          "page": "62, 159-160",
           "section": "Art. 58 - Preavviso",
           "quote": "- 6 giorni (40 ore) fino al 5° anno di anzianità di servizio compiuto; - 9 giorni (60 ore) oltre il 5° e fino al 10° anno compiuto di servizio; - 12 giorni (80 ore) oltre il 10° anno compiuto di anzianità di servizio."
         },
-        "transformation": "Art. 58, one table for dismissal and resignation. Quadri, impiegati and intermedi (role intermedio, on levels 3 and 4, the only ones art. 18 opens to the 'ex intermedi', pp. 91-92): Quadri, 1° and 2° (and P1, P2 of the industrial bakery) 2, 3, 4 months up to 4 years, up to 10, beyond; 3° (and P3A) 1 month, 1 month 15 days, 2 months; the other levels 15 days, 1 month, 1 month 15 days; calendar periods ('I periodi indicati si intendono di calendario'). Operai: 6 days (40 hours) up to 5 completed years, 9 (60 hours) up to 10, 12 (80 hours) beyond, working days of a six-day week; on five days 'riproporzionati in ragione del coefficiente 1,2 fermi restando i valori orari': the days over 1.2 (5, 7.5, 10), the hours and so the indemnity unchanged (six_day_week). No start is stated: the day after the act. Not modelled: the cap of a fixed-term resignation at the end of the term.",
+        "transformation": "Art. 58, one table for dismissal and resignation. Quadri, impiegati and intermedi (role intermedio, on levels 3 and 4, the only ones art. 18 opens to the 'ex intermedi', pp. 91-92): Quadri, 1° and 2° (and P1, P2 of the industrial bakery) 2, 3, 4 months up to 4 years, up to 10, beyond; 3° (and P3A) 1 month, 1 month 15 days, 2 months; the other levels 15 days, 1 month, 1 month 15 days; calendar periods ('I periodi indicati si intendono di calendario'). Operai: 6 days (40 hours) up to 5 completed years, 9 (60 hours) up to 10, 12 (80 hours) beyond, working days of a six-day week; on five days 'riproporzionati in ragione del coefficiente 1,2 fermi restando i valori orari': the days over 1.2 (5, 7.5, 10), the hours and so the indemnity unchanged (six_day_week). No start is stated: the day after the act. At the end of the training of an apprentice either party withdraws 'dando un preavviso [...] di 15 giorni' (art. 14, disciplina generale, letter e, p. 62).",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-16T19:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-22T21:45:01Z",
           "effective_from": "2026-03-18",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-16T19:00:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T21:45:01Z",
           "verification_status": "verified",
-          "review_id": "2026-12-16-ai-alimentari-pmi-notice"
+          "review_id": "2026-12-22-ai-alimentari-pmi-notice-term"
+        }
+      },
+      "apprentice_end_days": 15,
+      "fixed_term_resignation": {
+        "within_term": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "uila-ccnl-alimentari-pmi-unionalimentari-2026",
+              "title": "CCNL piccola e media industria alimentare Unionalimentari-Confapi, testo coordinato 2024-2028 firmato (Roma, 18 marzo 2026)",
+              "kind": "associazione",
+              "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-piccola-e-media-industria-alimentare-28-05-2025q.pdf",
+              "sha256": "1cec66bff121aef674237795a22e01653d3ca8fe7cd17297061e627a80c86dae",
+              "published_on": "2026-03-18"
+            },
+            "page": "159",
+            "section": "Art. 58 - Preavviso",
+            "quote": "Il rapporto di lavoro a tempo determinato può essere risolto dal lavoratore prima della scadenza del termine osservando i termini di preavviso sottoindicati, che comunque non potranno superare il periodo intercorrente tra la data delle dimissioni e la scadenza del contratto."
+          },
+          "transformation": "Read on the page image: a fixed-term worker who resigns before the term owes the notice of the same table, and no day of it past the term (within_term).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-22T21:45:01Z",
+            "effective_from": "2026-03-18",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-22T21:45:01Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-22-ai-alimentari-pmi-notice-term"
+          }
         }
       }
     }

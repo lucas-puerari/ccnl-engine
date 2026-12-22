@@ -117,7 +117,9 @@ def service_band(
     band = per_year(band, months, round_up=cause is TerminationCause.DISMISSAL)
     hours = terms.training_hours
     if cause is TerminationCause.RESIGNATION and hours is not None:
-        added = extension(rules.training_extensions, terms.level, hours, months, day)
+        added = extension(
+            rules.training_extensions, terms.level, terms.category, hours, months, day
+        )
         if added is not None:
             band = extended(band, added)
     return band, months
