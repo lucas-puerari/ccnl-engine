@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="ccnl-light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="simulator.page_title">Simulatore · ccnl-engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5.7.50/daisyui.css" integrity="sha384-UwBu1IAWgb8nYSKlFTAgsMdqElJVcwjO1O31z47tHuvyhJ4rgjfif927I0JH2zI1" crossorigin="anonymous" />
+  <link rel="stylesheet" href="style.css?build=WHEEL_BUILD" />
+</head>
+<body>
+
+<header>
+  <a class="header-logo" href="./">ccnl-engine</a>
+  <nav class="header-nav" data-i18n-aria="nav.label" aria-label="Demo">
+    <a href="simulator.html" aria-current="page" data-i18n="nav.simulator">Simulatore</a>
+    <a href="payslip.html" data-i18n="nav.payslip">Busta paga</a>
+  </nav>
+  <div class="lang-selector" id="lang-selector">
+    <button class="lang-btn" id="btn-it">IT</button>
+    <span class="lang-sep">/</span>
+    <button class="lang-btn" id="btn-en">EN</button>
+  </div>
+  <button id="btn-theme" class="btn btn-ghost btn-sm btn-square" data-i18n-aria="header.theme" aria-label="Tema">
+    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+    </svg>
+    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+</header>
+
+<main class="wide">
+
+  <div class="page-head">
+    <h1 data-i18n="simulator.title">Simula un anno di paga</h1>
+    <p data-i18n="simulator.sub">Scegli contratto e livello: il motore calcola ogni mensilità dell'anno e spiega come ci arriva.</p>
+  </div>
+
+  <div class="examples-row">
+    <span class="examples-label" data-i18n="examples.title">Parti da un caso:</span>
+    <fieldset id="example-list" class="tool example-list" disabled></fieldset>
+  </div>
+
+  <div id="engine-status" class="engine-status" role="status">
+    <span id="engine-msg" data-i18n="loading.init">Preparazione del calcolatore…</span>
+    <progress id="engine-progress" class="progress progress-primary" value="0" max="100"></progress>
+    <div id="engine-failed" hidden>
+      <button id="engine-retry" class="btn btn-sm" data-i18n="loading.retry">Riprova</button>
+      <details><summary data-i18n="loading.details">Dettagli</summary><code id="engine-error"></code></details>
+    </div>
+  </div>
+
+  <div class="simulator">
+  <fieldset class="tool" disabled>
+  <div class="app-card app-card-pad" id="form-card">
+    <h2 class="card-title" data-i18n="form.title">Il tuo scenario</h2>
+
+    <div class="form-grid">
+      <div class="full">
+        <div class="label-row">
+          <label for="sel-ccnl" data-i18n="form.ccnl.label">CCNL</label>
+          <span class="tip" tabindex="0" data-i18n-tip="form.ccnl.tip">?</span>
+        </div>
+        <div class="combobox-wrap" id="combo-ccnl-wrap">
+          <select id="sel-ccnl" hidden disabled><option value=""></option></select>
+        </div>
+        <div class="hint" data-i18n="form.ccnl.tiers">🏁 in produzione · 🔍 revisionato · 🧪 esplorativo</div>
+      </div>
+
+      <div class="full">
+        <div class="label-row">
+          <label for="sel-level" data-i18n="form.level.label">Livello</label>
+          <span class="tip" tabindex="0" data-i18n-tip="form.level.tip">?</span>
+        </div>
+        <select id="sel-level" class="select select-bordered" disabled></select>
+      </div>
+
+      <div class="full" id="subsector-field" hidden>
+        <div class="label-row">
+          <label for="sel-subsector" data-i18n="form.subsector.label">Sottosettore</label>
+          <span class="tip" tabindex="0" data-i18n-tip="form.subsector.tip">?</span>
+        </div>
+        <select id="sel-subsector" class="select select-bordered"></select>
+      </div>
+
+      <div>
+        <div class="label-row">
+          <label for="sel-contract" data-i18n="form.contract.label">Tipo di contratto</label>
+          <span class="tip" tabindex="0" data-i18n-tip="form.contract.tip">?</span>
+        </div>
+        <select id="sel-contract" class="select select-bordered">
+          <option value="permanent" data-i18n="contract.permanent">Tempo indeterminato</option>
+          <option value="fixed_term" data-i18n="contract.fixed_term">Tempo determinato</option>
+          <option value="apprentice" data-i18n="contract.apprentice">Apprendistato</option>
+        </select>
+      </div>
+
+      <div>
+        <div class="label-row">
+          <label for="sel-category" data-i18n="form.category.label">Categoria</label>
+          <span class="tip" tabindex="0" data-i18n-tip="form.category.tip">?</span>
+        </div>
+        <select id="sel-category" class="select select-bordered">
+          <option value="" data-i18n="form.category.from_level">Dal livello</option>
+          <option value="operaio" data-i18n="form.category.operaio">Operaio</option>
+          <option value="impiegato" data-i18n="form.category.impiegato">Impiegato</option>
+          <option value="quadro" data-i18n="form.category.quadro">Quadro</option>
+        </select>
+      </div>
+
+      <div>
+        <div class="label-row">
+          <label for="inp-parttime" data-i18n="form.parttime.label">Part-time</label>
+          <span class="tip" tabindex="0" data-i18n-tip="form.parttime.tip">?</span>
+        </div>
+        <div class="range-row">
+          <input type="range" id="inp-parttime" class="range range-primary range-sm" min="1" max="100" value="100" step="1" />
+          <input type="number" id="inp-parttime-pct" class="input input-bordered input-sm" min="1" max="100" value="100" step="0.1" style="width:70px; text-align:right" />
+          <span style="color:var(--c-muted); font-size:13px">%</span>
+        </div>
+      </div>
+
+      <div id="div-apprentice" class="full" hidden>
+        <div class="form-grid">
+          <div>
+            <div class="label-row">
+              <label for="inp-apprentice-months" data-i18n="form.apprentice.months">Mesi di apprendistato già svolti</label>
+              <span class="tip" tabindex="0" data-i18n-tip="form.apprentice.months_tip">?</span>
+            </div>
+            <input type="number" id="inp-apprentice-months" class="input input-bordered input-sm" value="0" min="0" max="60" />
+          </div>
+          <div id="div-apprentice-track" hidden>
+            <div class="label-row">
+              <label for="sel-apprentice-track" data-i18n="form.apprentice.track">Percorso di apprendistato</label>
+              <span class="tip" tabindex="0" data-i18n-tip="form.apprentice.track_tip">?</span>
+            </div>
+            <select id="sel-apprentice-track" class="select select-bordered"></select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Personalise the estimate -->
+      <div class="full">
+        <details class="app-details" id="personalise">
+          <summary data-i18n="form.personalise">Personalizza la stima</summary>
+          <div class="form-grid" style="margin-top:12px">
+            <div>
+              <div class="label-row">
+                <label for="inp-seniority" data-i18n="form.seniority.label">Mesi di servizio al 1° gennaio</label>
+                <span class="tip" tabindex="0" data-i18n-tip="form.seniority.tip">?</span>
+              </div>
+              <input type="number" id="inp-seniority" class="input input-bordered input-sm" min="0" max="600" data-i18n-placeholder="form.seniority.placeholder" />
+            </div>
+            <div>
+              <div class="label-row">
+                <label for="inp-employees" data-i18n="form.employees.label">Dipendenti del datore</label>
+                <span class="tip" tabindex="0" data-i18n-tip="form.employees.tip">?</span>
+              </div>
+              <input type="number" id="inp-employees" class="input input-bordered input-sm" value="50" min="1" max="100000" />
+            </div>
+            <div>
+              <div class="label-row">
+                <label for="sel-regione" data-i18n="form.regione.label">Regione di residenza</label>
+                <span class="tip" tabindex="0" data-i18n-tip="form.regione.tip">?</span>
+              </div>
+              <div class="combobox-wrap" id="combo-regione-wrap">
+                <select id="sel-regione" hidden><option value=""></option></select>
+              </div>
+            </div>
+            <div>
+              <div class="label-row">
+                <label for="sel-comune" data-i18n="form.comune.label">Comune di residenza</label>
+                <span class="tip" tabindex="0" data-i18n-tip="form.comune.tip">?</span>
+              </div>
+              <div class="combobox-wrap" id="combo-comune-wrap">
+                <select id="sel-comune" hidden disabled><option value=""></option></select>
+              </div>
+            </div>
+            <div id="div-work-province" hidden>
+              <div class="label-row">
+                <label for="sel-work-province" data-i18n="form.work_province.label">Provincia della sede di lavoro</label>
+                <span class="tip" tabindex="0" data-i18n-tip="form.work_province.tip">?</span>
+              </div>
+              <select id="sel-work-province" class="select select-bordered select-sm"><option value=""></option></select>
+              <div class="hint" id="work-province-hint"></div>
+            </div>
+            <div>
+              <div class="label-row">
+                <label for="inp-fulltime" data-i18n="form.fulltime.label">Orario pieno settimanale (ore)</label>
+                <span class="tip" tabindex="0" data-i18n-tip="form.fulltime.tip">?</span>
+              </div>
+              <input type="number" id="inp-fulltime" class="input input-bordered input-sm" value="40" min="1" max="60" />
+            </div>
+            <div class="check-row">
+              <input type="checkbox" id="chk-ivs" class="checkbox checkbox-primary checkbox-sm" />
+              <label for="chk-ivs" data-i18n="form.ivs.label">Prima iscrizione all'INPS dal 1996</label>
+              <span class="tip" tabindex="0" data-i18n-tip="form.ivs.tip">?</span>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <p id="err-form" class="field-error" hidden></p>
+    <button id="calc-btn" class="btn btn-primary" disabled data-i18n="form.calculate">Calcola</button>
+  </div>
+
+  <div id="error-box" class="alert alert-error" role="alert" hidden></div>
+  </fieldset>
+
+  <div class="simulator-result">
+  <div id="results-empty" class="results-empty" data-i18n="results.empty">Il risultato compare qui. Compila lo scenario e premi Calcola, oppure parti da un caso già pronto.</div>
+
+  <section id="results" hidden>
+    <div id="stale-banner" class="alert alert-warning" hidden data-i18n="results.stale">Hai modificato i dati: ricalcola la stima.</div>
+
+    <div class="results-card">
+      <div class="results-card-header">
+        <div class="scenario-header-label" id="scenario-title"></div>
+        <p class="scenario-why" id="scenario-why" hidden></p>
+        <div id="scenario-strip"></div>
+      </div>
+      <div class="results-card-body">
+        <div class="kpi-row">
+          <div class="kpi-tile">
+            <div class="kpi-label" data-i18n="kpi.gross">Lordo mensile</div>
+            <div class="kpi-value" id="kpi-gross"></div>
+            <div class="kpi-sub" id="kpi-gross-sub"></div>
+          </div>
+          <div class="kpi-tile kpi-net">
+            <div class="kpi-label" data-i18n="kpi.net">Netto medio stimato</div>
+            <div class="kpi-value" id="kpi-net"></div>
+            <div class="kpi-sub" id="kpi-net-sub"></div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-label" data-i18n="kpi.cost">Costo azienda annuo</div>
+            <div class="kpi-value is-cost" id="kpi-cost"></div>
+            <div class="kpi-sub" data-i18n="kpi.cost_sub">contributi del datore e TFR inclusi</div>
+          </div>
+        </div>
+        <p class="kpi-explain" id="kpi-explain"></p>
+
+        <section class="trust" id="trust" aria-labelledby="trust-title">
+          <h3 id="trust-title" data-i18n="trust.title">Posso usare questa stima?</h3>
+          <p id="trust-payability"></p>
+          <details id="trust-blockers" hidden>
+            <summary data-i18n="trust.blockers">Mostra i blocker (codice e dettaglio)</summary>
+            <ul id="trust-blocker-list"></ul>
+          </details>
+          <p id="trust-readiness"></p>
+          <p id="trust-comparisons"></p>
+          <a href="https://lucas-puerari.github.io/ccnl-engine/docs/trust/" target="_blank" rel="noopener" data-i18n="trust.details">Come si valuta l’affidabilità</a>
+        </section>
+      </div>
+
+      <div class="result-sections">
+        <details class="collapsible-section" id="breakdown-section">
+          <summary><span class="card-title" data-i18n="breakdown.title">Prospetto annuo</span></summary>
+          <table class="breakdown-table">
+            <colgroup><col style="width:70%"/><col style="width:30%"/></colgroup>
+            <thead><tr>
+              <th data-i18n="breakdown.col.item">Voce</th>
+              <th style="text-align:right" data-i18n="breakdown.col.annual">Anno</th>
+            </tr></thead>
+            <tbody id="breakdown-body"></tbody>
+          </table>
+          <p class="breakdown-note" id="breakdown-note"></p>
+        </details>
+
+        <details class="collapsible-section" id="months-section">
+          <summary><span class="card-title" data-i18n="months.title">Mese per mese</span></summary>
+          <p class="section-note" data-i18n="months.note">Ogni busta paga dell'anno, nell'ordine in cui è pagata.</p>
+          <table class="table table-sm">
+            <thead><tr>
+              <th data-i18n="months.run">Busta paga</th>
+              <th data-i18n="months.gross">Lordo</th>
+              <th data-i18n="months.net">Netto</th>
+              <th data-i18n="months.cost">Costo azienda</th>
+            </tr></thead>
+            <tbody id="months-body"></tbody>
+          </table>
+        </details>
+
+        <details class="collapsible-section" id="trace-section">
+          <summary><span class="card-title" data-i18n="trace.title">Calcolo</span></summary>
+          <p class="section-note" id="trace-note"></p>
+          <div class="trace-body" id="trace-body"></div>
+        </details>
+
+        <details class="collapsible-section" id="sources-section">
+          <summary><span class="card-title" data-i18n="sources.title">Fonti</span></summary>
+          <div class="sources-body">
+            <div>
+              <div class="sources-sub-title" data-i18n="sources.documents">Documenti citati dal CCNL</div>
+              <div class="source-list" id="source-list"></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="collapsible-section" id="integrate-section">
+          <summary><span class="card-title" data-i18n="integrate.title">Per sviluppatori: lo stesso calcolo in Python</span></summary>
+          <div class="integrate-body">
+          <p class="section-note" data-i18n="integrate.note">Lo stesso calcolo con l'API Python di ccnl-engine:</p>
+          <div class="snippet-wrap">
+            <button class="btn btn-xs snippet-copy" id="btn-copy" data-i18n="integrate.copy">Copia</button>
+            <pre class="snippet"><code id="snippet-code"></code></pre>
+          </div>
+          <div class="integrate-actions">
+            <a class="btn btn-primary btn-sm" href="../docs/getting-started/" target="_blank" rel="noopener" data-i18n="integrate.cta">Guida all'integrazione</a>
+            <button class="btn btn-ghost btn-sm" id="btn-download" data-i18n="integrate.download">Scarica JSON</button>
+            <a class="btn btn-ghost btn-sm" href="../docs/api/" target="_blank" rel="noopener" data-i18n="integrate.api">Documentazione API</a>
+          </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+  </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-links">
+    <a href="https://github.com/lucas-puerari/ccnl-engine" target="_blank" rel="noopener">GitHub</a>
+    <span>·</span>
+    <a href="../docs/" data-i18n="footer.docs">Documentazione</a>
+    <span>·</span>
+    <a href="../docs/contracts/" data-i18n="footer.contracts">Contratti coperti</a>
+    <span>·</span>
+    <a href="../docs/trust/" data-i18n="footer.trust">Affidabilità</a>
+  </div>
+  <div data-i18n="footer.disclaimer">Stime calcolate nel browser · Non è consulenza fiscale o del lavoro</div>
+  <div data-i18n="footer.privacy.simulator">I dati inseriti restano nel browser. La pagina carica i caratteri da Google Fonts e il runtime Python da jsDelivr.</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.0/full/pyodide.js" integrity="sha384-Jbsp01bfi5QMUu9TQeO+5kXvBTqk5CQkcSgbSP9rSEDuQnaamwBF7YDKrSsBmfXw" crossorigin="anonymous"></script>
+<script src="page.js?build=WHEEL_BUILD"></script>
+<script src="engine.js?build=WHEEL_BUILD"></script>
+<script src="simulator.js?build=WHEEL_BUILD"></script>
+<script>startTool({ prepare: prepareSimulator, ready: readySimulator, onLanguage: redrawSimulator });</script>
+</body>
+</html>

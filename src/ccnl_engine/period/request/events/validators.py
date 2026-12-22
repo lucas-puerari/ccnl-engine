@@ -15,6 +15,7 @@ from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.absence.insured.inputs import PaternityLeaveEvent
 from ccnl_engine.absence.insured.recall.inputs import MilitaryRecallEvent
 from ccnl_engine.absence.insured.violence.inputs import GenderViolenceLeaveEvent
+from ccnl_engine.compensation.board.live_in.validators import live_in_errors
 from ccnl_engine.compensation.hardship.inputs import HardshipWorkEvent
 from ccnl_engine.extra_month.days import absence_days
 from ccnl_engine.leave.inputs import LeaveTakenEvent
@@ -279,4 +280,5 @@ def event_errors(
         *repeated_paternity_errors(events),
         *paternity_errors(events),
         *shared_day_errors(events),
+        *live_in_errors(events),
     )

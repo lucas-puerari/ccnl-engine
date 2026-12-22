@@ -21,6 +21,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.board.price.inputs import STATED_VALUES
 from ccnl_engine.compensation.second_level.rules import (
     CAPABILITY as SECOND_LEVEL_CAPABILITY,
 )
@@ -146,7 +147,7 @@ _RULES: dict[type, _CallerRule] = {
     BoardTakenEvent: _CallerRule(
         "board_price",
         CALLER_SUPPLIED_AMOUNT,
-        ("meal_price", "breakfast_price", "overnight_price"),
+        STATED_VALUES,
     ),
 }
 
@@ -197,7 +198,7 @@ def _amount(event: WorkEvent) -> Decimal | None:
         return money((event.daily_amount or Decimal(0)) * event.days)
     if isinstance(event, BoardTakenEvent):
         stated = (price * count for _, count, price in event.taken() if price)
-        return money(sum(stated, Decimal(0)))
+        return money(sum(stated, event.live_in_value or Decimal(0)))
     if isinstance(event, _CASH_EVENTS):
         return _standard_event_gross(event)
     if isinstance(
