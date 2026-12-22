@@ -1811,6 +1811,8 @@
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_the_permits_past_their_deadline[0-224.85]",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_the_permits_past_their_deadline[1000-290.33]",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_the_run_of_the_deadline_asks_the_average",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_two_absences_of_a_month_add_up[sickness]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_two_absences_of_a_month_add_up[violence]",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_illness_text.py::test_a_sickness_at_full_pay[diaria]",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_illness_text.py::test_a_sickness_at_full_pay[no-diaria]",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_illness_text.py::test_a_sickness_at_half_pay[diaria]",

@@ -32,6 +32,11 @@ def test_an_absence_holds_half_of_the_average(
     text.test_an_absence_holds_half_of_the_average(event, average, lines, growth)
 
 
+def test_two_absences_of_a_month_add_up() -> None:
+    """47.62 of permits and 108.06 of leave: 155.68; the deduction stays."""
+    text.test_two_absences_of_a_month_add_up(text._VIOLENCE, "155.68")
+
+
 def test_the_permits_past_their_deadline() -> None:
     """22 x 2,217.04 / 168 = 290.33; the run asks the average when unstated."""
     text.test_the_permits_past_their_deadline(1000, "290.33")

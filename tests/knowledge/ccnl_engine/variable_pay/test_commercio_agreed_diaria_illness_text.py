@@ -68,7 +68,9 @@ _INJURY = WorkInjuryEvent(date(2026, 1, 9), date(2026, 12, 31))
 _NOTICE = "agreed_diaria_average_unknown"
 
 
-def _run(month: int, event: WorkEvent, average: Decimal | None) -> PeriodResult:
+def _run(
+    month: int, event: WorkEvent, average: Decimal | None, *others: WorkEvent
+) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, month),
@@ -84,7 +86,7 @@ def _run(month: int, event: WorkEvent, average: Decimal | None) -> PeriodResult:
                 tfr_treasury_fund=False,
             ),
             employer=EmployerProfile(headcount=Headcount(20)),
-            facts=PeriodFacts(events=(event,), agreed_diaria_average=average),
+            facts=PeriodFacts(events=(event, *others), agreed_diaria_average=average),
         )
     )
 

@@ -139,11 +139,11 @@ def test_a_run_that_pays_the_share_asks_the_average(ctx: RunContext) -> None:
     assert issue.message == (
         "50% of a diaria fissa agreed with the worker is pay for the extra "
         "months, the ferie, the paid permits, the sickness, injury, maternity "
-        "and gender-violence leave (in the last at the employer's charge, not "
-        "refunded by INPS) and the indemnities of the termination, and its "
-        "monthly average is not stated: the run pays none; state "
-        "PeriodFacts.agreed_diaria_average, zero for a worker without a diaria "
-        "fissa"
+        "and gender-violence leave (in the last at the employer's charge, as "
+        "the law does not say that INPS refunds it) and the indemnities of the "
+        "termination, and its monthly average is not stated: the run pays none; "
+        "state PeriodFacts.agreed_diaria_average, zero for a worker without a "
+        "diaria fissa"
     )
 
 

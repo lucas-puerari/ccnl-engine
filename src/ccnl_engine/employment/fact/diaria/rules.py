@@ -81,10 +81,10 @@ def diaria_issue(ctx: RunContext) -> CalculationIssue | None:
             f"{clause.pay_share:.0%} of a diaria fissa agreed with the worker is "
             "pay for the extra months, the ferie, the paid permits, the sickness, "
             "injury, maternity and gender-violence leave (in the last at the "
-            "employer's charge, not refunded by INPS) and the indemnities of the "
-            "termination, and its monthly average is not stated: the run pays none; "
-            "state PeriodFacts.agreed_diaria_average, zero for a worker without a "
-            "diaria fissa"
+            "employer's charge, as the law does not say that INPS refunds it) and "
+            "the indemnities of the termination, and its monthly average is not "
+            "stated: the run pays none; state PeriodFacts.agreed_diaria_average, zero "
+            "for a worker without a diaria fissa"
         ),
         status=CalculationStatus.PROVISIONAL,
         fact=DIARIA_FACT,

@@ -11,7 +11,7 @@ absences is of the whole pay:
   corrente" for the leave of a victim of gender violence;
 - art. 161 c. 6 (p. 187): the permits past their deadline "con la retribuzione
   di fatto di cui all'art. 212"; art. 213 (p. 226): a pay "non variabile in
-  relazione [...] ai permessi retribuiti";
+  relazione alle festività, ai permessi retribuiti";
 - art. 170 (p. 191): the days of a poll "a tutti gli effetti, giorni di
   attività lavorativa";
 - art. 182 (p. 202), the recall to arms: the treatment of L. 653/1940, no part
@@ -102,6 +102,7 @@ _EXTENDED = GenderViolenceLeaveEvent(
     days=_WEEK, violence_base_pay=_BASE, days_taken_before=Decimal("87.5")
 )
 _ROL = LeaveTakenEvent(_DAY, LeaveBucket.ROL, Decimal(16))
+_ROL_LATE = LeaveTakenEvent(date(2026, 3, 17), LeaveBucket.ROL, Decimal(16))
 _STUDY = StudyPermitEvent(_DAY, StudyPermitKind.EXAM_PREPARATION, Decimal(12))
 _PAID_DUTY = PollingDutyEvent(_WEEKEND, compensatory_rest=False)
 _RESTED_DUTY = PollingDutyEvent(_WEEKEND, compensatory_rest=True)
@@ -173,6 +174,21 @@ def test_an_absence_holds_half_of_the_average(
     before = illness._lines(none)
     for line in {"abs", "habs", "inps", "own"} & set(before):
         assert before[line] == illness._lines(stated)[line]
+
+
+@pytest.mark.parametrize(
+    ("event", "growth"),
+    [(_VIOLENCE, "155.68"), (illness._WEEK, "143.77")],
+    ids=["violence", "sickness"],
+)
+def test_two_absences_of_a_month_add_up(event: WorkEvent, growth: str) -> None:
+    """47.62 of permits with 108.06, or with 57.69 + 38.46; no deduction moves."""
+    stated, none = (illness._run(3, event, Decimal(a), _ROL_LATE) for a in (1000, 0))
+
+    assert stated.period_gross - none.period_gross == Decimal(growth)
+    before, after = illness._lines(none), illness._lines(stated)
+    for line in {"abs", "habs", "inps"} & set(before):
+        assert before[line] == after[line]
 
 
 def test_an_unstated_average_is_noticed_but_not_for_the_recall() -> None:
