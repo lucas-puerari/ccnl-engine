@@ -13,10 +13,15 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.absence.insured.inputs import PaternityLeaveEvent
+from ccnl_engine.absence.insured.recall.inputs import MilitaryRecallEvent
 from ccnl_engine.absence.insured.violence.inputs import GenderViolenceLeaveEvent
-from ccnl_engine.compensation.board.price.inputs import BoardTakenEvent
+from ccnl_engine.compensation.board.live_in.validators import live_in_errors
 from ccnl_engine.compensation.hardship.inputs import HardshipWorkEvent
+from ccnl_engine.compensation.polling_duty.validators import polling_duty_errors
+from ccnl_engine.extra_month.days import absence_days
 from ccnl_engine.leave.inputs import LeaveTakenEvent
+from ccnl_engine.leave.study.inputs import StudyPermitEvent
+from ccnl_engine.leave.study.validators import study_permit_errors
 from ccnl_engine.termination.inputs import TerminationTFREvent
 from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
 from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
@@ -42,7 +47,7 @@ __all__ = [
     "paternity_errors",
     "repeated_paternity_errors",
     "settled_errors",
-    "violence_errors",
+    "shared_day_errors",
 ]
 
 #: Events of work done or not done on a day: a day outside the employment
@@ -57,6 +62,7 @@ WORK_DAY_EVENTS = (
     OvertimeEvent,
     ShiftWorkEvent,
     StandbyEvent,
+    StudyPermitEvent,
     TravelAllowanceEvent,
 )
 
@@ -204,9 +210,9 @@ def repeated_paternity_errors(events: Iterable[object]) -> tuple[str, ...]:
     """Return why one run states the same paid leave more than once.
 
     Every event of a run is paid, so two equal copies of a paternity or a
-    gender-violence leave pay the days twice.  Across runs, the same event
-    repeated in the months of one leave is legitimate and checked by
-    :func:`paternity_errors` and :func:`violence_errors`.
+    gender-violence leave, or of a recall, pay the days twice.  Across runs,
+    the same event repeated in the months of one leave is legitimate and
+    checked by :func:`paternity_errors` and :func:`shared_day_errors`.
 
     Returns:
         One reason per event stated more than once in the run.
@@ -214,7 +220,9 @@ def repeated_paternity_errors(events: Iterable[object]) -> tuple[str, ...]:
     leaves = [
         e
         for e in events
-        if isinstance(e, PaternityLeaveEvent | GenderViolenceLeaveEvent)
+        if isinstance(
+            e, PaternityLeaveEvent | GenderViolenceLeaveEvent | MilitaryRecallEvent
+        )
     ]
     repeated = [e for i, e in enumerate(leaves) if e in leaves[:i]]
     return tuple(
@@ -224,51 +232,38 @@ def repeated_paternity_errors(events: Iterable[object]) -> tuple[str, ...]:
     )
 
 
-def violence_errors(events: Iterable[object]) -> tuple[str, ...]:
-    """Return why two gender-violence leaves share a day.
+def shared_day_errors(events: Iterable[object]) -> tuple[str, ...]:
+    """Return why two gender-violence leaves, or two recalls, share a day.
 
     The same event repeated in the runs of its months counts once; two
-    different events with a common day, whole or by the hour, pay it twice.
+    different events of a kind with a common day pay it twice.
 
     Returns:
-        One reason per event holding a day of an earlier one; empty otherwise.
+        One reason per event holding a day of an earlier one of its kind;
+        empty otherwise.
     """
-    leaves = sorted(
-        {e for e in events if isinstance(e, GenderViolenceLeaveEvent)},
-        key=lambda e: (e.started_on, e.days_taken_before),
-    )
     errors: list[str] = []
-    seen: set[date] = set()
-    for event in leaves:
-        twice = sorted(seen.intersection(event.all_days))
-        if twice:
-            errors.append(
-                f"GenderViolenceLeaveEvent of {event.event_date}: {len(twice)} "
-                f"day(s) from {twice[0]} are in another such event; a day of "
-                "leave is paid once"
-            )
-        seen.update(event.all_days)
+    for kind in (GenderViolenceLeaveEvent, MilitaryRecallEvent):
+        seen: set[date] = set()
+        for event in sorted(
+            {e for e in events if isinstance(e, kind)}, key=lambda e: e.started_on
+        ):
+            days = _days_of(event)
+            twice = sorted(seen.intersection(days))
+            if twice:
+                errors.append(
+                    f"{kind.__name__} of {event.event_date}: {len(twice)} day(s) "
+                    f"from {twice[0]} are in another such event; a day of "
+                    "leave is paid once"
+                )
+            seen.update(days)
     return tuple(errors)
 
 
-def live_in_errors(events: Iterable[object]) -> tuple[str, ...]:
-    """Return why one run states more than one board of a live-in worker.
-
-    Each such event is valued for the whole month: a second one charges the
-    board, or adds it to the TFR base, twice.
-
-    Returns:
-        One reason when the run states more than one; empty otherwise.
-    """
-    boards = [e for e in events if isinstance(e, BoardTakenEvent) and e.live_in]
-    if len(boards) < 2:
-        return ()
-    kinds = ", ".join(str(e.live_in) for e in boards)
-    reason = (
-        f"{len(boards)} BoardTakenEvent state live_in in one run ({kinds}): "
-        "each values the whole month, state one"
-    )
-    return (reason,)
+def _days_of(event: GenderViolenceLeaveEvent | MilitaryRecallEvent) -> frozenset[date]:
+    if isinstance(event, GenderViolenceLeaveEvent):
+        return frozenset(event.all_days)
+    return absence_days(event.started_on, event.ended_on)
 
 
 def event_errors(
@@ -288,6 +283,8 @@ def event_errors(
         *_work_day_errors(events, employment),
         *repeated_paternity_errors(events),
         *paternity_errors(events),
-        *violence_errors(events),
+        *shared_day_errors(events),
         *live_in_errors(events),
+        *polling_duty_errors(events, employment),
+        *study_permit_errors(events),
     )

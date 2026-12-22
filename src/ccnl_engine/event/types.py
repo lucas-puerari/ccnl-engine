@@ -17,14 +17,17 @@ from ccnl_engine.absence.insured.parental.hourly.inputs import (
 )
 from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
 from ccnl_engine.absence.insured.permit.inputs import DisabilityPermitEvent
+from ccnl_engine.absence.insured.recall.inputs import MilitaryRecallEvent
 from ccnl_engine.absence.insured.rest.inputs import NursingRestEvent
 from ccnl_engine.absence.insured.violence.inputs import GenderViolenceLeaveEvent
 from ccnl_engine.compensation.board.inputs import BoardLodgingEvent
 from ccnl_engine.compensation.board.price.inputs import BoardTakenEvent
 from ccnl_engine.compensation.hardship.inputs import HardshipWorkEvent
 from ccnl_engine.compensation.meal.inputs import MealIndennityEvent
+from ccnl_engine.compensation.polling_duty.inputs import PollingDutyEvent
 from ccnl_engine.leave.flexibility.inputs import FlexibilityWeekEvent
 from ccnl_engine.leave.inputs import LeaveTakenEvent
+from ccnl_engine.leave.study.inputs import StudyPermitEvent
 from ccnl_engine.personal_withholding.fine.inputs import DisciplinaryFineEvent
 from ccnl_engine.sickness.models import SicknessEpisode
 from ccnl_engine.termination.inputs import TerminationTFREvent
@@ -64,6 +67,7 @@ WorkEvent = (
     | MaternityLeaveEvent
     | PaternityLeaveEvent
     | GenderViolenceLeaveEvent
+    | MilitaryRecallEvent
     | ParentalLeaveEvent
     | DisabilityPermitEvent
     | NursingRestEvent
@@ -86,6 +90,8 @@ WorkEvent = (
     | MealIndennityEvent
     | HardshipWorkEvent
     | TrainingHoursEvent
+    | PollingDutyEvent
+    | StudyPermitEvent
 )
 
 #: The classes of :data:`WorkEvent`, for ``isinstance`` checks.
@@ -102,6 +108,7 @@ WORK_EVENT_TYPES: tuple[type[WorkEvent], ...] = (
     MaternityLeaveEvent,
     PaternityLeaveEvent,
     GenderViolenceLeaveEvent,
+    MilitaryRecallEvent,
     ParentalLeaveEvent,
     DisabilityPermitEvent,
     NursingRestEvent,
@@ -124,4 +131,6 @@ WORK_EVENT_TYPES: tuple[type[WorkEvent], ...] = (
     MealIndennityEvent,
     HardshipWorkEvent,
     TrainingHoursEvent,
+    PollingDutyEvent,
+    StudyPermitEvent,
 )

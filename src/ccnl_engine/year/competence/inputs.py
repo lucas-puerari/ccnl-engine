@@ -26,12 +26,13 @@ from ccnl_engine.employment.inputs import Employment
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
 from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
+from ccnl_engine.leave.study.validators import study_permit_errors
 from ccnl_engine.period.inputs import PeriodFacts
 from ccnl_engine.period.request.events.validators import (
     once_per_employment_errors,
     paternity_errors,
     repeated_paternity_errors,
-    violence_errors,
+    shared_day_errors,
 )
 from ccnl_engine.run.models import PayrollRun, PayrollRunId
 from ccnl_engine.types import FrozenDict
@@ -197,7 +198,8 @@ class CompetenceYearPlan:
         parts = (
             *(p for f in by_run.values() for p in repeated_paternity_errors(f.events)),
             *paternity_errors(stated),
-            *violence_errors(stated),
+            *shared_day_errors(stated),
+            *study_permit_errors(stated),
             *once_per_employment_errors(stated),
         )
         if parts:

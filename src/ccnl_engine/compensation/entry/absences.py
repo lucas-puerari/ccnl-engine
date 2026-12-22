@@ -14,7 +14,9 @@ missing.
 
 Not effective service: the calendar days of an extraordinary leave of
 art. 42 c. 5 D.Lgs. 151/2001 (c. 5-quinquies refers to art. 4 c. 2 L.
-53/2000: "Il congedo non è computato nell'anzianità di servizio"), the days
+53/2000: "Il congedo non è computato nell'anzianità di servizio"), the
+days of a recall to arms (Commercio art. 182 counts them for the seniority
+steps, the notice and the TFR alone), the days
 of an unpaid absence of whole days (one stating its ``working_days``,
 suspending the accrual or owing no pay) and the hours of any other unpaid
 absence.  Effective service, by law or by the CCNL: sickness and work
@@ -36,6 +38,7 @@ from ccnl_engine.compensation.entry.service import Absences
 from ccnl_engine.event.facade import (
     AbsenceEvent,
     ExtraordinaryLeaveEvent,
+    MilitaryRecallEvent,
 )
 
 if TYPE_CHECKING:
@@ -76,7 +79,7 @@ def _days(event: object) -> tuple[date, ...]:
         Its calendar days, or none for an event of effective service or
         of hours.
     """
-    if isinstance(event, ExtraordinaryLeaveEvent):
+    if isinstance(event, ExtraordinaryLeaveEvent | MilitaryRecallEvent):
         return _span(event.started_on, event.ended_on)
     if isinstance(event, AbsenceEvent) and (
         event.working_days is not None or event.suspends_accrual or event.no_pay_due

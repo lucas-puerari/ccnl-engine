@@ -5,11 +5,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.insured.recall.rules import unpaid_days
 from ccnl_engine.balance.opening.rules import opening_state_issue
 from ccnl_engine.compensation.hourly.inclusive import inclusive_tfr_excluded
 from ccnl_engine.employment.inputs import FixedTerm
 from ccnl_engine.employment.spell.models import EmploymentSpell, spells_with
-from ccnl_engine.event.facade import AbsenceEvent
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.tax_credit.recovery.models import InstallmentRun
@@ -204,7 +204,8 @@ class RunContext:
         of the run's employment in place of the one of its first day: the
         income the withholding projects is the income of every one of them.
         The spell keeps the unpaid days earlier runs recorded and adds those
-        of the absences of the run with ``no_pay_due``.
+        of the absences of the run with ``no_pay_due`` and of its recalls
+        INPS pays directly.
         """
         request = self.request
         opening = self.opening.cash.employment_spells
@@ -214,12 +215,7 @@ class RunContext:
             fixed_term=isinstance(request.contract_type, FixedTerm),
         )
         earlier = [day for s in opening for day in s.unpaid_days]
-        unpaid = [
-            day
-            for event in request.events
-            if isinstance(event, AbsenceEvent) and event.no_pay_due
-            for day in event.days
-        ]
+        unpaid = unpaid_days(request.events, self.contract.ccnl, self.worker_category)
         # A day of an earlier spell is kept by the spell it falls within.
         merged = None if spell is None else spell.with_unpaid([*earlier, *unpaid])
         return spells_with(opening, merged)
