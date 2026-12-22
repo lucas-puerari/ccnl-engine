@@ -34,7 +34,8 @@ class StudyPermitEvent:
         hours: Hours of permit taken in the month, above 0.
         hours_taken_before: Hours of the same kind taken earlier in the
             period the CCNL grants them for: the calendar year for the exams,
-            the three years for the right to study (Commercio).
+            the three years, from 1 October 1976, for the right to study
+            (Commercio).
 
     Raises:
         InvalidInputError: When a field is not of its type or out of range.

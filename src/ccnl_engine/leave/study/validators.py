@@ -13,21 +13,24 @@ if TYPE_CHECKING:
 
 __all__ = ["study_permit_errors"]
 
-#: First month of a three-year period of the right to study (Commercio art.
-#: 174: "a decorrere dal l° ottobre 1976"), when the count may start again.
-_OCTOBER = 10
+#: Start of the first three-year period of the right to study (Commercio art.
+#: 174: "all'inizio di ogni triennio - a decorrere dal l° ottobre 1976").
+_FIRST_YEAR, _FIRST_MONTH, _YEARS = 1976, 10, 3
 
 
-def _span(event: StudyPermitEvent) -> tuple[StudyPermitKind, int, bool]:
-    """Return the span of a year whose permits surely share one allowance.
+def _span(event: StudyPermitEvent) -> tuple[StudyPermitKind, int]:
+    """Return the period whose permits share one allowance.
 
     Returns:
-        The kind and the year; for the right to study, also whether the day
-        is from 1 October, where a new period may start.
+        The kind, with the calendar year for the exams or the number of the
+        three-year period from 1 October 1976 for the right to study (1
+        October 2024 to 30 September 2027 is the 17th, numbered 16).
     """
     day = event.event_date
-    restarts = event.kind is StudyPermitKind.RIGHT_TO_STUDY and day.month >= _OCTOBER
-    return event.kind, day.year, restarts
+    if event.kind is StudyPermitKind.EXAM_PREPARATION:
+        return event.kind, day.year
+    begun = day.year - _FIRST_YEAR - (day.month < _FIRST_MONTH)
+    return event.kind, begun // _YEARS
 
 
 def study_permit_errors(events: Iterable[object]) -> tuple[str, ...]:
@@ -37,14 +40,14 @@ def study_permit_errors(events: Iterable[object]) -> tuple[str, ...]:
 
     Returns:
         One reason per event whose ``hours_taken_before`` is less than the
-        hours of the earlier events of its kind in the same span.
+        hours of the earlier events of its kind in the same period.
     """
     permits = sorted(
         (e for e in events if isinstance(e, StudyPermitEvent)),
         key=lambda e: (e.event_date, e.hours_taken_before),
     )
     errors: list[str] = []
-    taken: dict[tuple[StudyPermitKind, int, bool], Decimal] = {}
+    taken: dict[tuple[StudyPermitKind, int], Decimal] = {}
     for event in permits:
         span = _span(event)
         before = taken.get(span)

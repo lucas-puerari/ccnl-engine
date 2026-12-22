@@ -491,7 +491,7 @@
         "section": "Art. 95 (PDF p. 96)"
       },
       "discriminant": "Employment.weekly_hours",
-      "rule": "ccnl/commercio-confcommercio:extraordinary_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/commercio-confcommercio.json#work_rules.study_permits",
       "calculation": "extraordinary_leave",
       "state": "implemented",
       "scenarios": [

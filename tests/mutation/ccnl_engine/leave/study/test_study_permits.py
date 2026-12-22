@@ -291,19 +291,37 @@ def test_same_day_permits_chain_in_the_order_of_their_count() -> None:
     assert study_permit_errors((second, first)) == ()
 
 
-def test_the_three_years_may_start_again_in_october() -> None:
-    """Art. 174: the periods run from 1 October; the exams' year does not."""
-    september = date(2027, 9, 30)
-    october = date(2027, 10, 1)
+@pytest.mark.parametrize(
+    ("kind", "first", "second", "shared"),
+    [
+        # Within the three years from 1 October 2024 to 30 September 2027.
+        (_STUDY, date(2026, 9, 30), date(2026, 10, 1), True),
+        (_STUDY, date(2026, 12, 31), date(2027, 1, 1), True),
+        (_STUDY, date(2024, 10, 1), date(2027, 9, 30), True),
+        (_STUDY, date(2027, 9, 30), date(2027, 10, 1), False),
+        (_STUDY, date(2024, 9, 30), date(2024, 10, 1), False),
+        (_EXAM, date(2027, 9, 30), date(2027, 10, 1), True),
+        (_EXAM, date(2026, 12, 31), date(2027, 1, 1), False),
+    ],
+)
+def test_the_period_an_allowance_is_for(
+    kind: StudyPermitKind, first: date, second: date, shared: bool
+) -> None:
+    """Art. 174: three years at a time from 1 October 1976; art. 169: a year."""
+    permits = (
+        StudyPermitEvent(first, kind, Decimal(10)),
+        StudyPermitEvent(second, kind, Decimal(10)),
+    )
+    assert bool(study_permit_errors(permits)) is shared
 
-    def permits(kind: StudyPermitKind) -> tuple[StudyPermitEvent, StudyPermitEvent]:
-        return (
-            StudyPermitEvent(september, kind, Decimal(10)),
-            StudyPermitEvent(october, kind, Decimal(10)),
-        )
 
-    assert study_permit_errors(permits(_STUDY)) == ()
-    assert len(study_permit_errors(permits(_EXAM))) == 1
+def test_unstated_full_time_hours_block_the_run() -> None:
+    """Without the full week the proportion is unknown: the run is not final."""
+    unknown = replace(_EMPLOYMENT, weekly_hours=WeeklyHours(Decimal(20)))
+    result = _run(StudyPermitEvent(_DAY, _EXAM, Decimal(40)), employment=unknown)
+    blockers = {i.fact for i in result.issues if i.blocks}
+
+    assert "full_time_weekly_hours" in blockers
 
 
 def test_a_run_and_a_plan_refuse_permits_that_do_not_chain() -> None:
