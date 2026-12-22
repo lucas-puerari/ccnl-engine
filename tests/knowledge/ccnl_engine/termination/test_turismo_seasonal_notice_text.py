@@ -11,7 +11,8 @@ CCNL Turismo of 20 February 2010:
 A level 4 hired in 2016, dismissed on 10 March 2026, has over ten years of
 service: art. 187 gives 45 days, to 24 April. The employer that chooses
 ``seasonal`` for ``seasonal_business`` gives 15 days, to 25 March; the
-indemnity of a notice not given is 15/30 of a month in place of 45/30.
+indemnity of a notice not given is 15/30 of a month in place of 45/30.  The
+clauses make no exception for the small hotels, which have a file of their own.
 """
 
 from __future__ import annotations
@@ -59,12 +60,27 @@ def test_a_seasonal_business_gives_fifteen_days(
     options: dict[str, str], days: int, last_day: str
 ) -> None:
     """The dismissal of a level 4 over ten years, notice not given."""
+    assert _notice("turismo-federalberghi", options) == (
+        Decimal(days) / 30,
+        last_day,
+    )
+
+
+def test_a_small_seasonal_hotel_gives_them_too() -> None:
+    """Art. 210 covers every hotel."""
+    options = {"seasonal_business": "seasonal"}
+    due = _notice("turismo-federalberghi-alberghi-minori", options)
+
+    assert due == (Decimal("0.5"), "2026-03-25")
+
+
+def _notice(ccnl_id: str, options: dict[str, str]) -> tuple[object, object]:
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 3),
             payment_date=date(2026, 3, 27),
             employment=Employment(
-                ccnl_id="turismo-federalberghi",
+                ccnl_id=ccnl_id,
                 level_code="4",
                 category=WorkerCategory.IMPIEGATO,
                 contract_type=Permanent(),
@@ -81,5 +97,4 @@ def test_a_seasonal_business_gives_fifteen_days(
     )
 
     (due,) = (d for d in result.decisions if d.reason_code == "notice_indemnity_due")
-    assert due.inputs["indemnity_months"] == Decimal(days) / 30
-    assert due.inputs["notice_last_day"] == last_day
+    return due.inputs["indemnity_months"], due.inputs["notice_last_day"]
