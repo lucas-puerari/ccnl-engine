@@ -87,8 +87,10 @@ def test_bank_without_a_rule_names_the_gap() -> None:
     assert error.as_of == day
     assert error.feature == "overtime"
     assert error.detail == "No percentage overtime bank rule applies to these hours"
-    assert error.remediation == "Use an agreement with a verified overtime bank rule and state the "
-        "contract and employer facts it asks."
+    assert error.remediation == (
+        "Use an agreement with a verified overtime bank rule and state "
+        "the contract and employer facts it asks."
+    )
 
 
 def test_bank_decision_cites_the_bank_share() -> None:
