@@ -72,7 +72,7 @@ class TravelAllowanceEvent:
         tfr_base: What enters the TFR base: ``"none"``, ``"whole"``, or
             ``"above_exempt"`` (the part above the exemption); ``None``
             takes the CCNL rule, required without one (Commercio, operatori di
-            vendita art. 11: half of the diaria; whole for a day not travelled).
+            vendita art. 11: half of the diaria, or the taxable part if larger).
         abroad: Whether the trasferta is abroad, with the higher cap.
         trasfertista: Whether the worker is bound by contract to work in
             places always different (art. 51 c. 6 TUIR, 50% exempt):

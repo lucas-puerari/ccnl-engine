@@ -115,7 +115,8 @@ def _with_ccnl_cap(
 
     Returns:
         ``legal`` with a notice when the day of pay cannot be derived; else
-        the lowest cap, with a notice when the fine would pass the cap of an
+        the lowest cap, with a notice when the day is that of the full time
+        of a part-time worker, or the fine would pass the cap of an
         unjustified absence the event does not rule out.
     """
     share = clause.rule.daily_share
@@ -123,9 +124,9 @@ def _with_ccnl_cap(
     if day is None:
         issue = _notice(
             "disciplinary_fine_ccnl_cap_unchecked",
-            f"the CCNL caps the fine at {share:.0%} of a day of pay and the day "
-            "of the worker cannot be derived: the fine is checked against four "
-            f"hours of base pay only ({_SOURCE})",
+            f"the CCNL caps the fine at {share:.0%} of a day of pay and has no "
+            "verified rule on the day: the fine is checked against four hours of "
+            f"base pay only ({_SOURCE})",
         )
         return replace(legal, issues=(issue,))
     cap = money(share * day)
@@ -139,6 +140,13 @@ def _with_ccnl_cap(
             name=f"{share:.0%} of a day of pay, {cap} (CCNL)",
             source=clause.rule.provenance.location,
         )
+    if ctx.hourly.part_time:
+        issue = _notice(
+            "disciplinary_fine_part_time_day",
+            f"the CCNL cap of {cap} is measured on a full-time day of pay: the "
+            "day of the part-time worker may be shorter and its cap lower",
+        )
+        limit = replace(limit, issues=(issue,))
     if clause.absence_rule is None:
         return limit
     absence = clause.absence_rule.daily_share
@@ -152,7 +160,7 @@ def _with_ccnl_cap(
         "DisciplinaryFineEvent.unjustified_absence",
         "unjustified_absence",
     )
-    return replace(limit, issues=(issue,))
+    return replace(limit, issues=(*limit.issues, issue))
 
 
 def _handle_disciplinary_fine(

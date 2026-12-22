@@ -7,9 +7,10 @@ the half to "l'incidenza di tale elemento nel calcolo della retribuzione
 degli istituti riflessi": the tax and INPS treatment of the diaria itself
 stays that of the law (art. 51 c. 5 TUIR).
 
-The half enters the TFR base in place of what art. 253 would put there, never
-on top of it: art. 253 leaves out only the exempt part of a continuing
-diaria, art. 11 sets the incidence of the whole.  In the extra months, the
+The half and the part above the exemption, which art. 253 keeps in the TFR
+base of a continuing diaria (art. 20 of the protocol leaves art. 253 as it
+is), are parts of the same amount: the larger of the two enters the base,
+never their sum.  In the extra months, the
 ferie, the residual leave and the notice, months or days without the diaria,
 the half of its monthly average is ordinary pay, taxed as such.
 """

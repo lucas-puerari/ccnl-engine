@@ -118,7 +118,6 @@ def test_another_level_is_paid_no_day_not_travelled() -> None:
     ("event", "terms", "part"),
     [
         (_trip(tfr_base=None), _terms(), ("agreed_share", "61.73")),
-        (_idle(), _terms(), ("whole", "123.45")),
         (_trip(tfr_base="none"), _terms(), ("none", "0")),
         (_trip(tfr_base="whole"), _terms(), ("whole", "123.45")),
         (_trip(tfr_base="above_exempt"), _terms(), ("above_exempt", "30")),
@@ -129,7 +128,7 @@ def test_another_level_is_paid_no_day_not_travelled() -> None:
             ("none", "0"),
         ),
     ],
-    ids=["half", "idle", "none", "whole", "above", "other-level", "transfer"],
+    ids=["half", "none", "whole", "above", "other-level", "transfer"],
 )
 def test_what_enters_the_tfr_base(
     event: TravelAllowanceEvent, terms: TravelTerms, part: tuple[str, str]
@@ -138,6 +137,26 @@ def test_what_enters_the_tfr_base(
     base, amount = tfr_part(event, terms, Decimal("123.45"), Decimal(30))
 
     assert (base, amount) == (part[0], Decimal(part[1]))
+
+
+@pytest.mark.parametrize(
+    ("taxable", "part"),
+    [
+        ("61.72", ("agreed_share", "61.73")),
+        ("61.73", ("above_exempt", "61.73")),
+        ("90.00", ("above_exempt", "90.00")),
+    ],
+)
+def test_the_larger_part_enters_the_tfr_base(
+    taxable: str, part: tuple[str, str]
+) -> None:
+    """Half of 123.45, or the taxable part once it is no smaller."""
+    event = _trip(tfr_base=None)
+
+    assert tfr_part(event, _terms(), Decimal("123.45"), Decimal(taxable)) == (
+        part[0],
+        Decimal(part[1]),
+    )
 
 
 @pytest.mark.parametrize("terms", [None, _terms("4", ccnl_tfr=None)])
@@ -193,7 +212,7 @@ def test_the_days_not_travelled_are_taxed_in_full() -> None:
 
     assert inputs["taxable"] == Decimal("197.44")
     assert inputs["exempt_amount"] == Decimal(0)
-    assert inputs["tfr_base"] == "whole"
+    assert inputs["tfr_base"] == "above_exempt"
 
 
 @pytest.mark.parametrize("not_travelled", [True, False])

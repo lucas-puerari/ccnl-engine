@@ -25,7 +25,8 @@ TRAVEL_DEFAULTS: Mapping[str, FieldDefault] = {
     "TravelAllowanceEvent.tfr_base": absence_is_fact(
         "the TFR rule of the CCNL; a CCNL that states none (Studi art. 115) "
         "requires it on the event, which is otherwise rejected; the agreed "
-        "diaria of the operatori di vendita of Commercio enters by half"
+        "diaria of the operatori di vendita of Commercio enters by half, or by "
+        "its taxable part when larger"
     ),
     "TravelAllowanceEvent.abroad": absence_is_fact(
         "a trasferta in Italy; abroad is a fact the event records"

@@ -9,7 +9,10 @@ indennità nella misura di 2/5 della diaria".
 
 By hand, OV1 in 2026.  Ten days outside the comune at 60: 600 paid, 46.48 x 10
 = 464.80 exempt (art. 51 c. 5 TUIR), 135.20 taxable as without the clause, 300
-in the TFR base (not 300 + 135.20).  Twelve days not travelled at 60: 2/5 is
+in the TFR base (not 300 + 135.20).  With meals and lodging given the
+exemption is 15.49 a day: 445.10 taxable, more than the half, so 445.10 enters
+the base (art. 253, which protocol art. 20 leaves as it is); within the comune
+nothing is exempt and the whole 600 enters.  Twelve days not travelled at 60: 2/5 is
 24, 288 paid, taxable and in the TFR base.  An average diaria of 1,000 a
 month: 500 is pay, so a whole tredicesima or quattordicesima grows by 500,
 three days of ferie by 3 x 500 / 26 = 57.69, and the residual leave and the
@@ -127,6 +130,25 @@ def test_half_of_the_diaria_enters_the_tfr_base() -> None:
     assert accrued == Decimal("22.22")
 
 
+@pytest.mark.parametrize(
+    ("changes", "accrued"),
+    [
+        ({"meals_lodging": "both"}, "32.97"),
+        ({"outside_municipality": False}, "44.44"),
+    ],
+    ids=["meals-and-lodging", "within-the-comune"],
+)
+def test_a_larger_taxable_part_enters_the_tfr_base(
+    changes: dict[str, object], accrued: str
+) -> None:
+    """445.10 / 13.5 = 32.97 and 600 / 13.5 = 44.44 of TFR."""
+    result = _run(_MARCH, _travel(**changes))
+    left_out = _run(_MARCH, _travel(**changes, tfr_base="none"))
+
+    difference = _paid(result, "tfr_accrual_item") - _paid(left_out, "tfr_accrual_item")
+    assert difference == Decimal(accrued)
+
+
 def test_the_tax_and_inps_bases_stay_those_of_the_law() -> None:
     """The clause moves the TFR alone: contributions and tax as with none."""
     clause = _run(_MARCH, _travel())
@@ -149,7 +171,7 @@ def test_a_day_not_travelled_is_paid_two_fifths() -> None:
     assert paid == Decimal("288.00")
     assert decision["taxable"] == Decimal("288.00")
     assert decision["exempt_amount"] == Decimal(0)
-    assert decision["tfr_base"] == "whole"
+    assert decision["tfr_base"] == "above_exempt"
 
 
 @pytest.mark.parametrize(

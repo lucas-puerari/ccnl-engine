@@ -31,7 +31,7 @@ from tests.knowledge.ccnl_engine.support import regular_period
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.decision.models import CalculationDecision, CalculationIssue
-    from ccnl_engine.event.handlers import _EventHandlerCtx
+    from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
     from ccnl_engine.period.results import PeriodResult
     from ccnl_engine.working_time.hourly.policies import HourlyBase
 
@@ -43,6 +43,7 @@ _CCNL = load_ccnl("commercio-confcommercio")
 _BASE = cast("HourlyBase", SimpleNamespace(monthly=Decimal("1719.11")))
 _ABOVE = "disciplinary_fine_above_cap"
 _UNSTATED = "disciplinary_fine_reason_unstated"
+_PART_TIME = "disciplinary_fine_part_time_day"
 _UNCHECKED = "disciplinary_fine_ccnl_cap_unchecked"
 
 
@@ -138,18 +139,61 @@ def test_the_notices_say_what_is_missing() -> None:
     )
 
 
-def test_a_part_time_worker_keeps_the_cap_of_the_law() -> None:
-    """The day of a part time is not a 26th: 40.93, and a notice."""
-    result = _run(_fine("50.00", absence=True), weekly_hours=WeeklyHours(Decimal(20)))
+def test_a_part_time_worker_is_capped_at_the_full_time_day() -> None:
+    """6.61, a ceiling: a notice says the cap of the shorter day may be lower."""
+    result = _run(_fine("5.00", absence=True), weekly_hours=WeeklyHours(Decimal(20)))
+    above = _run(_fine("50.00"), weekly_hours=WeeklyHours(Decimal(20)))
     issues = _issues(result)
 
-    assert _decision(result).amount == Decimal("40.93")
-    assert _decision(result).source is None
-    assert set(issues) == {_UNCHECKED, _ABOVE}
-    assert issues[_UNCHECKED].message == (
-        "the CCNL caps the fine at 10% of a day of pay and the day of the worker "
-        "cannot be derived: the fine is checked against four hours of base pay "
-        "only (art. 7 c. 4 L. 300/1970)"
+    assert _decision(result).amount == Decimal("5.00")
+    assert _decision(above).amount == Decimal("33.06")
+    assert set(issues) == {_PART_TIME}
+    assert set(_issues(above)) == {_PART_TIME, _UNSTATED, _ABOVE}
+    assert issues[_PART_TIME].message == (
+        "the CCNL cap of 6.61 is measured on a full-time day of pay: the day of "
+        "the part-time worker may be shorter and its cap lower"
+    )
+
+
+def _handled(ccnl: CCNL, fine: DisciplinaryFineEvent) -> EventEffect:
+    """Handle ``fine`` for an OV1 of ``ccnl`` paid 1,719.11 a month.
+
+    Returns:
+        The effect of the event.
+    """
+
+    class _Terms(HourlyTerms):
+        __slots__ = ()
+
+        def base(self, *_args: object) -> HourlyBase:  # type: ignore[override]
+            return cast(
+                "HourlyBase",
+                SimpleNamespace(monthly=_BASE.monthly, rate=_BASE.monthly / 168),
+            )
+
+    terms = _Terms(ccnl=ccnl, level_code="OV1")
+    ctx = cast("_EventHandlerCtx", SimpleNamespace(hourly=terms))
+    return _handle_disciplinary_fine(fine, ctx)
+
+
+def test_no_rule_on_the_day_leaves_the_cap_of_the_law() -> None:
+    """Without the absence rule the day is unknown: 40.93, and a notice."""
+    work = _CCNL.work_rules
+    assert work is not None
+    bare = work.model_copy(update={"absence_rules": None})
+    effect = _handled(
+        _CCNL.model_copy(update={"work_rules": bare}), _fine("50.00", absence=True)
+    )
+
+    (decision,) = effect.decisions
+    assert decision.amount == Decimal("40.93")
+    assert decision.source is None
+    unchecked, above = effect.issues
+    assert (unchecked.code, above.code) == (_UNCHECKED, _ABOVE)
+    assert unchecked.message == (
+        "the CCNL caps the fine at 10% of a day of pay and has no verified rule "
+        "on the day: the fine is checked against four hours of base pay only "
+        "(art. 7 c. 4 L. 300/1970)"
     )
 
 
@@ -170,19 +214,7 @@ def _with_caps(share: str) -> CCNL:
 
 def test_the_law_caps_a_fine_under_a_higher_ccnl_cap() -> None:
     """A whole day of pay, 66.12, is above the four hours: 40.93 holds."""
-
-    class _Terms(HourlyTerms):
-        __slots__ = ()
-
-        def base(self, *_args: object) -> HourlyBase:  # type: ignore[override]
-            return cast(
-                "HourlyBase",
-                SimpleNamespace(monthly=_BASE.monthly, rate=_BASE.monthly / 168),
-            )
-
-    terms = _Terms(ccnl=_with_caps("1"), level_code="OV1")
-    ctx = cast("_EventHandlerCtx", SimpleNamespace(hourly=terms))
-    effect = _handle_disciplinary_fine(_fine("50.00", absence=True), ctx)
+    effect = _handled(_with_caps("1"), _fine("50.00", absence=True))
 
     (decision,) = effect.decisions
     assert decision.amount == Decimal("40.93")
@@ -219,12 +251,11 @@ def test_the_clause_needs_the_level_and_its_rule() -> None:
 
 
 def test_the_day_of_pay_needs_the_absence_rule() -> None:
-    """A 26th of the month; none without the rule or for a part time."""
+    """A 26th of the month; none without the rule."""
     terms = HourlyTerms(ccnl=_CCNL, level_code="OV1")
 
     assert daily_pay(_fine("1"), terms, _BASE) == Decimal("1719.11") / 26
     assert daily_pay(_fine("1"), HourlyTerms(), _BASE) is None
-    assert daily_pay(_fine("1"), replace(terms, part_time=True), _BASE) is None
 
 
 def test_the_reason_is_a_boolean() -> None:

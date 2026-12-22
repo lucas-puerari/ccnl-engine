@@ -7255,14 +7255,14 @@
             "section": "Protocollo aggiuntivo 1 - Operatori di vendita - Art. 11",
             "quote": "La diaria fissa costituirà ad ogni effetto per il 50% parte integrante della retribuzione."
           },
-          "transformation": "Pay share 0.5: the norma di interpretazione autentica (PDF p. 498) gives the clause 'unicamente la finalità di determinare contrattualmente l’incidenza di tale elemento nel calcolo della retribuzione degli istituti riflessi', and leaves the tax and INPS bases of the diaria to the law. Half of the diaria enters the TFR base in place of the part above the exemption art. 253 (PDF p. 247) would leave in it, not on top; half of its monthly average (PeriodFacts.agreed_diaria_average) is paid in the tredicesima and quattordicesima (arts. 224 and 225, 'una mensilità della retribuzione di fatto'), a 26th of it a day of ferie (arts. 162 and 164), and enters the residual leave and the notice. Not travelled share 0.4: 'Qualora, però, durante l’anno non sia stato mandato in viaggio per tutto il periodo convenuto contrattualmente, gli sarà corrisposta una indennità per i giorni di mancato viaggio', letter a) 'nella misura di 2/5 della diaria' (letter b adds a refund of expenses): TravelAllowanceEvent.not_travelled, taxable in full, since the worker does not travel, and whole in the TFR base, no exclusion of art. 253 naming it.",
+          "transformation": "Pay share 0.5: the norma di interpretazione autentica (PDF p. 498) gives the clause 'unicamente la finalità di determinare contrattualmente l’incidenza di tale elemento nel calcolo della retribuzione degli istituti riflessi', and leaves the tax and INPS bases of the diaria to the law. Half of the diaria enters the TFR base, or the part above the exemption when larger, which art. 253 (PDF p. 247) keeps in it and protocol art. 20 does not touch ('Fermo restando quanto previsto all’art. 253'): two parts of the same amount, never summed; half of its monthly average (PeriodFacts.agreed_diaria_average) is paid in the tredicesima and quattordicesima (arts. 224 and 225, 'una mensilità della retribuzione di fatto'), a 26th of it a day of ferie (arts. 162 and 164), and enters the residual leave and the notice. Not travelled share 0.4: 'Qualora, però, durante l’anno non sia stato mandato in viaggio per tutto il periodo convenuto contrattualmente, gli sarà corrisposta una indennità per i giorni di mancato viaggio', letter a) 'nella misura di 2/5 della diaria' (letter b adds a refund of expenses): TravelAllowanceEvent.not_travelled, taxable in full, since the worker does not travel, and so whole in the TFR base.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-22T21:00:00Z",
+            "extraction_timestamp": "2026-12-22T19:00:00Z",
             "effective_from": "2024-04-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-22T21:00:00Z",
+            "verified_at": "2026-12-22T19:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-22-ai-commercio-sales-operators-fine-diaria"
           }
@@ -8628,10 +8628,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-22T21:00:00Z",
+            "extraction_timestamp": "2026-12-22T19:00:00Z",
             "effective_from": "2024-04-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-22T21:00:00Z",
+            "verified_at": "2026-12-22T19:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-22-ai-commercio-sales-operators-fine-diaria"
           }
@@ -8658,14 +8658,14 @@
             "section": "Protocollo aggiuntivo 1 - Operatori di vendita - Art. 7, letter a)",
             "quote": "trattenuta della retribuzione giornaliera di fatto e multa non eccedente un importo pari al 10% (dieci per cento) della retribuzione stessa, nel caso di assenza fino a tre giorni"
           },
-          "transformation": "10% of one day of pay for the fine of an unjustified absence, whatever its days, up to three: 'la retribuzione stessa' is 'la retribuzione giornaliera di fatto' of the sentence, a single day, not the sum withheld for the days of absence. The text can also be read as 10% of the pay of each day of absence; the lower cap is the reading more favourable to the worker, the general criterion for an ambiguous text. The day of pay is the monthly pay over the 26 of art. 214.",
+          "transformation": "10% of one day of pay for the fine of an unjustified absence, whatever its days, up to three: 'la retribuzione stessa' is 'la retribuzione giornaliera di fatto' of the sentence, a single day, not the sum withheld for the days of absence. The text can also be read as 10% of the pay of each day of absence; the lower cap is the reading more favourable to the worker, the general criterion for an ambiguous text. The day of pay is the monthly pay over the 26 of art. 214, that of the full time for a part-time worker.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-22T21:00:00Z",
+            "extraction_timestamp": "2026-12-22T19:00:00Z",
             "effective_from": "2024-04-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-22T21:00:00Z",
+            "verified_at": "2026-12-22T19:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-22-ai-commercio-sales-operators-fine-diaria"
           }

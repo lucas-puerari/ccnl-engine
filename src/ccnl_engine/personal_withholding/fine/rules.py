@@ -65,15 +65,14 @@ def ccnl_cap(event: DisciplinaryFineEvent, terms: HourlyTerms) -> CcnlFineCap | 
 def daily_pay(
     event: DisciplinaryFineEvent, terms: HourlyTerms, base: HourlyBase
 ) -> Decimal | None:
-    """Return one day of the monthly pay of ``base``, unrounded.
+    """Return one day of the full-time monthly pay of ``base``, unrounded.
 
     Returns:
-        The monthly pay over the days of the CCNL absence rule; ``None``
-        for a part-time worker, whose day is not a quota of the full-time
-        month, or without a verified daily rule.
+        The monthly pay over the days of the CCNL absence rule, at most the
+        day of a part-time worker; ``None`` without a verified daily rule.
     """
     rules = verified_rules(terms, event.event_date)
-    if isinstance(rules, str) or terms.part_time:
+    if isinstance(rules, str):
         return None
     days = DAILY_DIVISORS.get(rules.daily_divisor_method)
     return None if days is None else base.monthly / days

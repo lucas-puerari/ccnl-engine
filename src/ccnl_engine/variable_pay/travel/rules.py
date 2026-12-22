@@ -142,15 +142,16 @@ def tfr_part(
     """Return what of the allowance enters the TFR base, and its amount.
 
     Returns:
-        The event's choice, else the pay share of an agreed diaria (a day
-        not travelled whole), else the CCNL's; the event is rejected when
-        neither states it.
+        The event's choice; else, of an agreed diaria, the larger of its pay
+        share and the taxable part; else the CCNL's.  The event is rejected
+        when neither states it.
     """
     clause = agreed_clause(event, terms)
     if event.tfr_base is None and clause is not None and not event.relocation:
-        if event.not_travelled:
-            return "whole", gross
-        return "agreed_share", money(gross * clause.pay_share)
+        share = money(gross * clause.pay_share)
+        if share > taxable:
+            return "agreed_share", share
+        return "above_exempt", taxable
     base = event.tfr_base or _ccnl_tfr_base(event, terms)
     return base, {"none": _ZERO, "whole": gross, "above_exempt": taxable}[base]
 
