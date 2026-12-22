@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 71 verified / 15 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 72 verified / 15 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -68,6 +68,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-16 | claude-opus-5-5 (ai) | The termination notice of art. 49, from a proposal by gpt-6-sol on the OCR of the CNEL text of 2014 and the renewals of 2016, 2020 and 2024. | confirmed | The two tables and the clauses match the OCR of pp. 104-105 (sha256 of the PDF recorded); the 2020 abrogation (OCR of p. 5) removes the extra indemnity on retirement or comporto, not the notice terms. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Foncer, FASIE and ferie of Capitolo VII; renewal of 16 November 2016. | corrected | Neither fund was in the bundle and the ferie were 20 at every seniority from an unsigned web page. The renewal of 2016 (signed ipotesi febcf735, definitive extract 9245068f) sets Foncer at 1.7% then 1.8% from July 2019 plus 0.2% for Capitolo VII, FASIE 140 + 140 a year for the workers who join, and the ferie of Capitolo VII at 4 weeks up to 10 years, 5 beyond. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 37 of the CCNL of 28 July 2014 (PDF p. 60) and its letter b) as amended by the renewal of 22 July 2024 (p. 4): what the comporto count leaves out. | corrected | The comporto counted every sick day: the hospital stays up to 60 days and the life-saving therapy days of a serious illness up to the comporto of the band are now left out. |
+| 2026-12-19 | claude-opus-5-5 (ai) | Capitolo VII art. 65 of the CCNL of 28 July 2014 (PDF p. 123): the EAR of the quadri; the renewals of 2020 and 2024 checked for changes. | corrected | The bundle had no EAR for the quadri: 172 EUR a month added on level A, every worker of which is a quadro (p. 112). |
 
 ## Salary table
 

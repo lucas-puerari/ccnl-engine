@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -15,10 +15,38 @@ if TYPE_CHECKING:
     from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
     from ccnl_engine.variable_pay.travel.terms import TravelTerms
 
-__all__ = ["RelocationAssessment", "family_daily", "relocation_assessment"]
+__all__ = ["RelocationAssessment", "family_daily", "relocated", "relocation_assessment"]
 
 _FEATURE = "travel_allowance"
 _ZERO = Decimal(0)
+
+
+def relocated(
+    event: TravelAllowanceEvent, terms: TravelTerms | None
+) -> TravelAllowanceEvent:
+    """Return the transfer with the days of diaria the CCNL counts.
+
+    Commercio, Protocollo operatori di vendita art. 10: the worker's diaria
+    "per giorni 10" without dependants living with them, "per giorni 20 oltre
+    un giorno per ogni figlio a carico" with a family; none for the family.
+
+    Returns:
+        ``event`` with the clause's days and no family when it is a transfer
+        of a level the clause names, else ``event`` unchanged.
+    """
+    if not event.relocation or terms is None or terms.hourly is None:
+        return event
+    rules = terms.resolved(event.event_date)
+    clause = None if rules is None else rules.relocation_days
+    if clause is None or terms.hourly.level_code not in clause.levels:
+        return event
+    family = bool(event.dependants or event.dependent_children)
+    days = (
+        clause.family + clause.per_child * event.dependent_children
+        if family
+        else clause.alone
+    )
+    return replace(event, days=days, dependants=0, dependent_children=0)
 
 
 def family_daily(
