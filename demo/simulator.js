@@ -1,106 +1,6 @@
-// ── Theme ────────────────────────────────────────────────────────────────────
-
-function initTheme() {
-  let saved = null;
-  try { saved = localStorage.getItem("ccnl_theme"); } catch (e) { /* storage blocked */ }
-  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  applyTheme(saved || (prefersDark ? "ccnl-dark" : "ccnl-light"));
-}
-function toggleTheme() {
-  const cur = document.documentElement.getAttribute("data-theme") || "ccnl-light";
-  const next = cur === "ccnl-dark" ? "ccnl-light" : "ccnl-dark";
-  try { localStorage.setItem("ccnl_theme", next); } catch (e) { /* storage blocked */ }
-  applyTheme(next);
-}
-function applyTheme(theme) {
-  document.documentElement.setAttribute("data-theme", theme);
-  const btn = document.getElementById("btn-theme");
-  btn.querySelector(".icon-sun").style.display  = theme === "ccnl-dark"  ? "" : "none";
-  btn.querySelector(".icon-moon").style.display = theme === "ccnl-light" ? "" : "none";
-}
-initTheme();
-
-// ── i18n ────────────────────────────────────────────────────────────────────
-
-let _strings = {};
-let _lang = "it";
-
-function detectLang() {
-  let saved = null;
-  try { saved = sessionStorage.getItem("ccnl_lang"); } catch (e) { /* storage blocked */ }
-  if (saved === "it" || saved === "en") return saved;
-  return (navigator.language || "it").toLowerCase().startsWith("en") ? "en" : "it";
-}
-
-// Translate key, substituting {var} placeholders from vars.
-function t(key, vars) {
-  let s = _strings[key] ?? key;
-  for (const [k, v] of Object.entries(vars || {})) s = s.replaceAll(`{${k}}`, v);
-  return s;
-}
-
-function applyTranslations() {
-  for (const el of document.querySelectorAll("[data-i18n]")) {
-    const val = _strings[el.dataset.i18n];
-    if (val !== undefined) el.textContent = val;
-  }
-  for (const el of document.querySelectorAll("[data-i18n-tip]")) {
-    const val = _strings[el.dataset.i18nTip];
-    if (val !== undefined) el.dataset.tip = val;
-  }
-  for (const el of document.querySelectorAll("[data-i18n-placeholder]")) {
-    const val = _strings[el.dataset.i18nPlaceholder];
-    if (val !== undefined) el.placeholder = val;
-  }
-  for (const el of document.querySelectorAll("[data-i18n-aria]")) {
-    const val = _strings[el.dataset.i18nAria];
-    if (val !== undefined) el.setAttribute("aria-label", val);
-  }
-  document.getElementById("btn-it").classList.toggle("active", _lang === "it");
-  document.getElementById("btn-en").classList.toggle("active", _lang === "en");
-  document.documentElement.lang = _lang;
-  for (const combo of Object.values(_combos)) combo.refresh();
-  renderExamples();
-}
-
-async function loadI18n(lang) {
-  const resp = await fetch(`./i18n/${lang}.json`);
-  if (!resp.ok) throw new Error(`i18n/${lang}.json: ${resp.status}`);
-  _strings = await resp.json();
-  _lang = lang;
-}
-
-async function setLang(lang) {
-  try { sessionStorage.setItem("ccnl_lang", lang); } catch (e) { /* storage blocked */ }
-  await loadI18n(lang);
-  applyTranslations();
-  if (_pyodide) refreshLevels(document.getElementById("sel-level"), selectedCcnl());
-  if (_lastResult) renderResult(_lastResult, _lastExample);
-}
-
-// ── Formatters ──────────────────────────────────────────────────────────────
-
-function fmt(v, digits = 2) {
-  return new Intl.NumberFormat(_lang === "en" ? "en-GB" : "it-IT", {
-    style: "currency", currency: "EUR",
-    minimumFractionDigits: digits, maximumFractionDigits: digits,
-  }).format(v);
-}
-
-function esc(s) {
-  return String(s)
-    .replace(/&/g, "&amp;").replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-}
-
-function show(id, visible) { document.getElementById(id).hidden = !visible; }
-
-// ── Loading overlay ─────────────────────────────────────────────────────────
-
-function setProgress(pct, key) {
-  document.getElementById("progress-fill").value = pct;
-  document.getElementById("loading-msg").textContent = t(key);
-}
+// The simulator: a scenario, a whole year computed, and its explanation.
+// ?example=<key> opens one of EXAMPLES already computed.  Relies on page.js
+// and engine.js.
 
 // ── Combobox ────────────────────────────────────────────────────────────────
 
@@ -202,7 +102,7 @@ function makeCombobox(wrapId, selectId, placeholderKey) {
   return combo;
 }
 
-// ── Examples: each shows a different capability of the engine ────────────────
+// ── Examples: each shows a different capability of the engine ───────────────
 
 const EXAMPLES = [
   {
@@ -241,24 +141,27 @@ const EXAMPLES = [
 ];
 
 function renderExamples() {
-  const grid = document.getElementById("example-grid");
-  grid.querySelectorAll(".example-card").forEach(el => el.remove());
-  EXAMPLES.forEach((ex, idx) => {
-    const btn = document.createElement("button");
-    btn.className = "example-card";
-    btn.disabled = !_pyodide;
-    btn.innerHTML =
-      `<span class="example-title">${esc(t(`example.${ex.key}.title`))}</span>` +
-      `<span class="example-sub">${esc(t(`example.${ex.key}.sub`))}</span>`;
-    btn.addEventListener("click", () => runExample(idx));
-    grid.appendChild(btn);
-  });
+  document.getElementById("example-list").innerHTML = EXAMPLES.map(ex =>
+    `<button type="button" class="example-chip" data-example="${ex.key}"` +
+    ` aria-pressed="${ex === _lastExample}">${esc(t(`example.${ex.key}.title`))}</button>`).join("");
 }
 
-function runExample(idx) {
-  const ex = EXAMPLES[idx];
+function runExample(ex) {
   fillForm(ex.params);
   compute(ex);
+}
+
+// The example the address names, or null: the home links here with it.
+function linkedExample() {
+  const key = new URLSearchParams(window.location.search).get("example");
+  return EXAMPLES.find(ex => ex.key === key) ?? null;
+}
+
+// Keep the address on the example shown, so that it can be shared; a
+// scenario of the visitor is never written in the address.
+function nameExample(example) {
+  const query = example ? `?example=${example.key}` : "";
+  history.replaceState(null, "", window.location.pathname + query);
 }
 
 // Put every parameter of a scenario in the form, so that what the form shows
@@ -292,15 +195,9 @@ function fillForm(p) {
 
 // ── Form ────────────────────────────────────────────────────────────────────
 
-let _pyodide = null;
 // The independent comparisons of each CCNL (demo/validation.json), or null
 // when the file could not be read.
 let _checks = null;
-
-function py(call, ...args) {
-  const encoded = args.map(a => JSON.stringify(a)).join(", ");
-  return JSON.parse(_pyodide.runPython(`${call}(${encoded})`));
-}
 
 function selectedCcnl() { return document.getElementById("sel-ccnl").value; }
 
@@ -315,18 +212,31 @@ function setPartTime(pct) {
 // interface shows the level code only.
 function levelLabel(level) {
   const label = _lang === "it" ? t("form.level.option", { code: level.code })
-    : `${level.code} — ${level.description}`;
+    : `${level.code}: ${level.description}`;
   return level.months ? `${label} ${t("form.level.partial", { months: level.months.join(", ") })}` : label;
+}
+
+// An empty choice that follows the language of the page.
+function placeholderOption(key) {
+  return `<option value="" data-i18n="${key}">${esc(t(key))}</option>`;
+}
+
+// The levels of the CCNL chosen, as load_ccnl_levels lists them.
+let _levels = [];
+
+function relabelLevels() {
+  const options = document.getElementById("sel-level").options;
+  _levels.forEach((level, i) => { options[i + 1].textContent = levelLabel(level); });
 }
 
 function refreshLevels(levelSel, ccnlId) {
   const current = levelSel.value;
-  levelSel.innerHTML = `<option value="">${esc(t("form.level.placeholder"))}</option>`;
+  levelSel.innerHTML = placeholderOption("form.level.placeholder");
   levelSel.disabled = !ccnlId;
-  if (!ccnlId) return;
+  _levels = ccnlId ? py("load_ccnl_levels", ccnlId) : [];
   _levelSubsectors = {};
   _levelCategory = {};
-  for (const level of py("load_ccnl_levels", ccnlId)) {
+  for (const level of _levels) {
     const opt = document.createElement("option");
     opt.value = level.code;
     opt.textContent = levelLabel(level);
@@ -360,8 +270,7 @@ function refreshSubsectors(levelCode) {
   const options = _levelSubsectors[levelCode] || [];
   const sel = document.getElementById("sel-subsector");
   // Several sub-sectors: none is chosen for the visitor, the first included.
-  const neutral = options.length > 1
-    ? `<option value="">${esc(t("form.subsector.placeholder"))}</option>` : "";
+  const neutral = options.length > 1 ? placeholderOption("form.subsector.placeholder") : "";
   sel.innerHTML = neutral + options.map(s => `<option value="${esc(s)}">${esc(s.replaceAll("_", " "))}</option>`).join("");
   show("subsector-field", options.length > 0);
 }
@@ -374,7 +283,7 @@ function updateApprentice(track) {
   const subsector = readForm().subsector;
   const tracks = isApprentice && ccnl && level ? py("load_level_tracks", ccnl, level, subsector) : [];
   const trackSel = document.getElementById("sel-apprentice-track");
-  trackSel.innerHTML = `<option value="">${esc(t("form.apprentice.track_auto"))}</option>`;
+  trackSel.innerHTML = placeholderOption("form.apprentice.track_auto");
   for (const { name } of tracks) {
     const opt = document.createElement("option");
     opt.value = name;
@@ -456,11 +365,21 @@ function compute(example) {
   _lastParams = params;
   _lastExample = example || null;
   renderResult(r, _lastExample);
+  renderExamples();
+  nameExample(_lastExample);
+  show("results-empty", false);
   show("results", true);
   show("stale-banner", false);
   // After layout, so that the long synchronous run does not cancel the scroll.
-  requestAnimationFrame(() => requestAnimationFrame(() =>
-    document.getElementById("results").scrollIntoView({ behavior: "smooth", block: "start" })));
+  requestAnimationFrame(() => requestAnimationFrame(revealResults));
+}
+
+// On a wide screen the result is beside the form: scroll only when its
+// start is out of sight.
+function revealResults() {
+  const results = document.getElementById("results");
+  const top = results.getBoundingClientRect().top;
+  if (top < 0 || top > window.innerHeight / 2) results.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 // ── Result ──────────────────────────────────────────────────────────────────
@@ -657,7 +576,7 @@ async function copySnippet() {
   setTimeout(() => { btn.textContent = t("integrate.copy"); }, 1500);
 }
 
-// ── Boot ────────────────────────────────────────────────────────────────────
+// ── Start ───────────────────────────────────────────────────────────────────
 
 // Same symbols as the documentation catalogue.
 const TIER_SYMBOL = { production: "🏁", reviewed: "🔍", exploratory: "🧪" };
@@ -690,7 +609,7 @@ function refreshWorkProvince(ccnlId) {
   box.hidden = !territory.family;
   if (!territory.family) { sel.value = ""; return; }
   const current = sel.value;
-  sel.innerHTML = `<option value="">${esc(t("form.work_province.unknown"))}</option>` +
+  sel.innerHTML = placeholderOption("form.work_province.unknown") +
     _provinces.map(p => `<option value="${esc(p.code)}">${esc(p.name)}</option>`).join("");
   sel.value = _provinces.some(p => p.code === current) ? current : "";
   document.getElementById("work-province-hint").textContent =
@@ -730,7 +649,10 @@ function wireForm() {
   document.getElementById("sel-subsector").addEventListener("change", () => updateApprentice(""));
   document.getElementById("sel-contract").addEventListener("change", () => updateApprentice(""));
   document.getElementById("calc-btn").addEventListener("click", () => compute(null));
-  document.getElementById("btn-hero").addEventListener("click", () => runExample(0));
+  document.getElementById("example-list").addEventListener("click", e => {
+    const example = EXAMPLES.find(ex => ex.key === e.target.dataset.example);
+    if (example) runExample(example);
+  });
   document.getElementById("btn-download").addEventListener("click", downloadResult);
   document.getElementById("btn-copy").addEventListener("click", copySnippet);
   // A change after a calculation makes the shown result stale.
@@ -739,58 +661,33 @@ function wireForm() {
   }
 }
 
-async function main() {
-  document.getElementById("btn-it").addEventListener("click", () => setLang("it"));
-  document.getElementById("btn-en").addEventListener("click", () => setLang("en"));
-  document.getElementById("btn-theme").addEventListener("click", toggleTheme);
-  document.getElementById("detail-toggle").addEventListener("click", () => {
-    const detail = document.getElementById("loading-error-detail");
-    detail.style.display = detail.style.display === "block" ? "none" : "block";
-  });
-  try {
-    await loadI18n(detectLang());
-  } catch (e) {
-    console.warn("i18n load failed:", e);
-  }
+function prepareSimulator() {
   makeCombobox("combo-ccnl-wrap", "sel-ccnl", "form.ccnl.placeholder");
   makeCombobox("combo-regione-wrap", "sel-regione", "form.regione.placeholder");
   makeCombobox("combo-comune-wrap", "sel-comune", "form.comune.placeholder");
-  applyTranslations();
-  try {
-    setProgress(5, "loading.runtime");
-    const pyodide = await loadPyodide();
-    setProgress(30, "loading.deps");
-    await pyodide.loadPackage(["pydantic", "micropip"]);
-    setProgress(60, "loading.engine");
-    const micropip = pyodide.pyimport("micropip");
-    // WHEEL_VERSION is replaced at build time (Makefile and pages.yml).
-    // WHEEL_BUILD names the deploy, so a cached wheel is never reused.
-    const wheelUrl = new URL("./wheels/WHEEL_BUILD/ccnl_engine-WHEEL_VERSION-py3-none-any.whl", window.location.href).href;
-    await micropip.install(wheelUrl);
-    setProgress(80, "loading.app");
-    const resp = await fetch("./app.py?build=WHEEL_BUILD");
-    if (!resp.ok) throw new Error(`app.py: ${resp.status}`);
-    pyodide.runPython(await resp.text());
-    _pyodide = pyodide;
-    populate("sel-ccnl", py("list_ccnls"), c => `${c.name} ${TIER_SYMBOL[c.readiness] ?? ""}`.trim());
-    populate("sel-regione", py("list_regioni"), r => r.name);
-    const comuni = py("list_comuni");
-    for (const c of comuni) _comuneRegion[c.code] = c.region;
-    populate("sel-comune", comuni, c => `${c.name} (${c.code})`);
-    _provinces = py("list_provinces");
-    wireForm();
-    wirePayslip();
-    renderExamples();
-    await loadChecks();
-    document.getElementById("btn-hero").disabled = false;
-    setProgress(100, "loading.ready");
-    setTimeout(() => document.getElementById("loading").classList.add("hidden"), 300);
-  } catch (err) {
-    document.getElementById("loading-msg").textContent = t("loading.error");
-    document.getElementById("retry-btn").style.display = "inline-block";
-    document.getElementById("detail-toggle").style.display = "inline";
-    document.getElementById("loading-error-detail").textContent = String(err);
-  }
 }
 
-main();
+// Redraw what this script wrote, without touching what the visitor chose.
+function redrawSimulator() {
+  for (const combo of Object.values(_combos)) combo.refresh();
+  renderExamples();
+  relabelLevels();
+  if (_pyodide) refreshWorkProvince(selectedCcnl());
+  if (_lastResult) renderResult(_lastResult, _lastExample);
+}
+
+async function readySimulator() {
+  populate("sel-ccnl", _lists.ccnls, c => `${c.name} ${TIER_SYMBOL[c.readiness] ?? ""}`.trim());
+  populate("sel-regione", _lists.regioni, r => r.name);
+  const comuni = _lists.comuni;
+  for (const c of comuni) _comuneRegion[c.code] = c.region;
+  populate("sel-comune", comuni, c => `${c.name} (${c.code})`);
+  _provinces = _lists.provinces;
+  wireForm();
+  await loadChecks();
+  const example = linkedExample();
+  if (!example) return;
+  setProgress(90, "loading.example");
+  await painted();
+  runExample(example);
+}

@@ -2,15 +2,18 @@
 // the engine and, on explicit consent, send the typed case to the project
 // form.  The PDF and its text never leave the page; only the case built by
 // payslip.py::payload (numbers, a year-month, codes) is sent, with no
-// cookie and no referrer.  Relies on ui.js: py(), t(), esc(), _pyodide.
+// cookie and no referrer.  Relies on page.js and engine.js.
 //
 // What is sent is what is shown: a case becomes sendable only once its
 // JSON is on the page, the send, the download and the confirmation use
 // that same text and its id, and any change (a field, a new file, an
-// error) withdraws it with the consent.
+// error) withdraws it with the consent.  The example payslip of the page is
+// read and compared like any other and never becomes sendable.
 
 const PDFJS = "./vendor/pdfjs/pdf.min.mjs?build=WHEEL_BUILD";
 const PDFJS_WORKER = "./vendor/pdfjs/pdf.worker.min.mjs?build=WHEEL_BUILD";
+// An invented payslip, for a visitor who has none at hand.
+const SAMPLE = "./sample-payslip.pdf?build=WHEEL_BUILD";
 // The form the cases go to: its action URL, the entry id of its single
 // question, and its page, which holds the full privacy notice.  Empty
 // values hide the send button.
@@ -32,6 +35,10 @@ const LOAD_PAYSLIP = [
 
 let _payslipReady = false;
 let _reading = null;
+// The last comparison shown, to redraw it in another language.
+let _compared = null;
+// The last message of the reader: { key, vars }.
+let _status = null;
 // The case on the page: { text, id }, null when none may be sent.
 let _shown = null;
 let _sending = false;
@@ -51,12 +58,19 @@ async function payslipModule() {
 // Withdraw the case on the page and the consent given to it.
 function withdrawCase() {
   _shown = null;
+  _compared = null;
+  document.getElementById("ps-compare-failed").textContent = "";
   document.getElementById("ps-consent").checked = false;
   document.getElementById("ps-send-btn").disabled = true;
   document.getElementById("ps-case-json").textContent = "";
   document.getElementById("ps-compare-assumptions").innerHTML = "";
   show("ps-compare", false);
   show("ps-send", false);
+}
+
+function setStatus(key, vars) {
+  _status = { key, vars };
+  document.getElementById("ps-status").textContent = t(key, vars);
 }
 
 // The text of a PDF, one line per row of glyphs, page after page.
@@ -97,7 +111,8 @@ function payslipInput(name, value, ccnl) {
   if (["ccnl", "level", "region", "category", "contract"].includes(name)) {
     const options = payslipOptions(name, ccnl);
     const opts = options.map(o =>
-      `<option value="${esc(o.code)}"${o.code === value ? " selected" : ""}>${esc(o.label)}</option>`).join("");
+      `<option value="${esc(o.code)}"${o.code === value ? " selected" : ""}` +
+      `${o.key ? ` data-i18n="${o.key}"` : ""}>${esc(o.key ? t(o.key) : o.label)}</option>`).join("");
     return `<select id="${id}" class="select select-bordered select-sm"><option value=""></option>${opts}</select>`;
   }
   // A part-time share keeps four places (62.50% is 0.625), an amount two.
@@ -106,14 +121,14 @@ function payslipInput(name, value, ccnl) {
 }
 
 function payslipOptions(name, ccnl) {
-  if (name === "ccnl") return py("list_ccnls").map(c => ({ code: c.id, label: c.name }));
-  if (name === "region") return py("list_regioni").map(r => ({ code: r.code, label: r.name }));
+  if (name === "ccnl") return _lists.ccnls.map(c => ({ code: c.id, label: c.name }));
+  if (name === "region") return _lists.regioni.map(r => ({ code: r.code, label: r.name }));
   if (name === "level") {
     if (!ccnl) return [];
     return py("load_ccnl_levels", ccnl).map(l => ({ code: l.code, label: l.code }));
   }
-  if (name === "category") return ["operaio", "impiegato", "quadro"].map(c => ({ code: c, label: t(`form.category.${c}`) }));
-  return ["permanent", "fixed_term", "apprentice"].map(c => ({ code: c, label: t(`contract.${c}`) }));
+  if (name === "category") return ["operaio", "impiegato", "quadro"].map(c => ({ code: c, key: `form.category.${c}` }));
+  return ["permanent", "fixed_term", "apprentice"].map(c => ({ code: c, key: `contract.${c}` }));
 }
 
 function renderReading() {
@@ -121,21 +136,25 @@ function renderReading() {
   const names = ["ccnl", "level", "category", "contract", "competence", "region", ...NUMBER_FIELDS];
   const rows = names.map(name => {
     const source = _reading.sources[name];
-    return `<tr><th>${esc(t(`payslip.field.${name}`))}</th><td>${payslipInput(name, fields[name], fields.ccnl)}</td>` +
+    return `<tr><th><label for="ps-${name}" data-i18n="payslip.field.${name}">${esc(t(`payslip.field.${name}`))}</label></th><td>${payslipInput(name, fields[name], fields.ccnl)}</td>` +
       `<td class="ps-source">${source ? esc(source) : ""}</td></tr>`;
   }).join("");
   document.getElementById("ps-fields").innerHTML = rows;
+  renderReadingNotes();
+  const ccnl = document.getElementById("ps-ccnl");
+  ccnl.addEventListener("change", () => {
+    document.getElementById("ps-level").outerHTML = payslipInput("level", "", ccnl.value);
+  });
+  show("ps-review", true);
+}
+
+function renderReadingNotes() {
   document.getElementById("ps-elements").textContent =
     _reading.elements.map(e => `${t(`payslip.element.${e.code}`)} ${fmt(Number(e.amount))}`).join(" · ") || t("payslip.none");
   document.getElementById("ps-discarded").textContent =
     _reading.discarded.map(k => t(`payslip.discarded.${k}`)).join(", ") || t("payslip.none");
   document.getElementById("ps-missing").textContent =
     _reading.missing.map(k => t(`payslip.field.${k}`)).join(", ") || t("payslip.none");
-  const ccnl = document.getElementById("ps-ccnl");
-  ccnl.addEventListener("change", () => {
-    document.getElementById("ps-level").outerHTML = payslipInput("level", "", ccnl.value);
-  });
-  show("ps-review", true);
 }
 
 function confirmedFields() {
@@ -151,9 +170,9 @@ function confirmedFields() {
 function closedLists(fields) {
   const levels = fields.ccnl ? py("load_ccnl_levels", fields.ccnl).map(l => l.code) : [];
   return {
-    ccnl: py("list_ccnls").map(c => c.id),
+    ccnl: _lists.ccnls.map(c => c.id),
     level: levels,
-    region: py("list_regioni").map(r => r.code),
+    region: _lists.regioni.map(r => r.code),
   };
 }
 
@@ -161,6 +180,7 @@ function closedLists(fields) {
 // (an answer worth collecting): the case is shown and can be sent.
 // Incomplete (no CCNL, level, month or totals): the reason is shown, there
 // is nothing to send.  Failed (an exception): only the status says why.
+// The example payslip is compared the same way, with nothing to send.
 // Each starts by withdrawing the consent given to the case before it.
 const UNSENDABLE = new Set(["missing_facts", "no_totals"]);
 
@@ -178,9 +198,25 @@ function comparePayslip() {
     candidate = py("_payslip.payload_json", JSON.stringify(fields), JSON.stringify(closedLists(fields)));
     result = py("_payslip.compare_payslip", JSON.stringify(candidate));
   } catch (err) {
-    document.getElementById("ps-status").textContent = t("payslip.failed", { detail: String(err) });
+    document.getElementById("ps-compare-failed").textContent = t("payslip.compare.failed", { detail: String(err) });
     return;
   }
+  _compared = result;
+  renderComparison(result);
+  show("ps-compare", true);
+  document.getElementById("ps-compare").scrollIntoView({ behavior: "smooth", block: "start" });
+  show("ps-sample-note", Boolean(_reading.sample));
+  if (_reading.sample || UNSENDABLE.has(result.error)) return;
+  const text = JSON.stringify(candidate, null, 2);
+  document.getElementById("ps-case-json").textContent = text;
+  _shown = { text, id: candidate.case_id };
+  show("ps-send", true);
+  const configured = PAYSLIP_FORM.action && PAYSLIP_FORM.entry;
+  show("ps-send-form", Boolean(configured));
+  if (PAYSLIP_FORM.notice) document.getElementById("ps-notice-link").href = PAYSLIP_FORM.notice;
+}
+
+function renderComparison(result) {
   const body = document.getElementById("ps-compare-body");
   if (result.error) {
     body.innerHTML = `<tr><td colspan="4">${esc(t(`payslip.error.${result.error}`, { detail: result.detail ?? "" }))}</td></tr>`;
@@ -192,15 +228,6 @@ function comparePayslip() {
   document.getElementById("ps-compare-blockers").textContent =
     result.blockers?.length ? t("payslip.compare.blockers", { n: result.blockers.length }) : "";
   showAssumptions(result.assumptions ?? []);
-  show("ps-compare", true);
-  if (UNSENDABLE.has(result.error)) return;
-  const text = JSON.stringify(candidate, null, 2);
-  document.getElementById("ps-case-json").textContent = text;
-  _shown = { text, id: candidate.case_id };
-  show("ps-send", true);
-  const configured = PAYSLIP_FORM.action && PAYSLIP_FORM.entry;
-  show("ps-send-form", Boolean(configured));
-  if (PAYSLIP_FORM.notice) document.getElementById("ps-notice-link").href = PAYSLIP_FORM.notice;
 }
 
 async function sendCase() {
@@ -236,27 +263,47 @@ function downloadCase() {
   URL.revokeObjectURL(link.href);
 }
 
-async function readPayslip(file) {
+// ``file`` is a File, or anything with its arrayBuffer().
+async function readPayslip(file, sample = false) {
   const id = ++_readId;
   const current = () => id === _readId;
-  const status = document.getElementById("ps-status");
   withdrawCase();
   show("ps-review", false);
-  status.textContent = t("payslip.reading");
+  setStatus("payslip.reading");
   try {
     await payslipModule();
     const text = await pdfText(await file.arrayBuffer());
     if (!current()) return;
     if (text.replace(/\s/g, "").length < 40) {
-      status.textContent = t("payslip.scan");
+      setStatus("payslip.scan");
       return;
     }
-    _reading = py("_payslip.read_payslip_json", text, JSON.stringify(py("list_ccnls")));
-    status.textContent = t("payslip.read");
+    _reading = py("_payslip.read_payslip_json", text, JSON.stringify(_lists.ccnls));
+    _reading.sample = sample;
+    setStatus(sample ? "payslip.read_sample" : "payslip.read");
     renderReading();
   } catch (err) {
-    if (current()) status.textContent = t("payslip.failed", { detail: String(err) });
+    if (current()) setStatus("payslip.failed", { detail: String(err) });
   }
+}
+
+function readSample() {
+  document.getElementById("ps-file").value = "";
+  return readPayslip({
+    arrayBuffer: async () => {
+      const resp = await fetch(SAMPLE);
+      if (!resp.ok) throw new Error(`sample-payslip.pdf: ${resp.status}`);
+      return resp.arrayBuffer();
+    },
+  }, true);
+}
+
+// Redraw what this script wrote; the fields keep what the visitor corrected
+// and the case keeps its consent.
+function redrawPayslip() {
+  if (_status) setStatus(_status.key, _status.vars);
+  if (_reading) renderReadingNotes();
+  if (_compared) renderComparison(_compared);
 }
 
 function wirePayslip() {
@@ -264,6 +311,7 @@ function wirePayslip() {
     const file = e.target.files[0];
     if (file) readPayslip(file);
   });
+  document.getElementById("ps-sample-btn").addEventListener("click", readSample);
   document.getElementById("ps-compare-btn").addEventListener("click", comparePayslip);
   // Any edit of a field withdraws the case compared before it.
   for (const kind of ["input", "change"]) {
@@ -274,5 +322,4 @@ function wirePayslip() {
   });
   document.getElementById("ps-send-btn").addEventListener("click", sendCase);
   document.getElementById("ps-download-btn").addEventListener("click", downloadCase);
-  document.getElementById("ps-file").disabled = false;
 }

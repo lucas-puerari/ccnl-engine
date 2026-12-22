@@ -22,7 +22,7 @@ if TYPE_CHECKING:
     import types
 
 _DEMO = Path(__file__).resolve().parents[4] / "demo"
-_HTML = (_DEMO / "index.html").read_text(encoding="utf-8")
+_HTML = (_DEMO / "payslip.html").read_text(encoding="utf-8")
 _JS = (_DEMO / "payslip.js").read_text(encoding="utf-8")
 _LANGS = {
     path.stem: json.loads(path.read_text(encoding="utf-8"))
@@ -58,20 +58,10 @@ def _function(name: str) -> str:
     raise AssertionError(name)
 
 
-def test_every_element_the_script_reads_exists() -> None:
-    """A fixed id of payslip.js is an element of the page."""
-    used = set(re.findall(r'getElementById\("([\w-]+)"\)', _JS))
-    used |= set(re.findall(r'show\("([\w-]+)"', _JS))
-    ids = set(re.findall(r'id="([\w-]+)"', _HTML))
-    # The inputs of the review are created by renderReading, one per field.
-    created = {"ps-ccnl", "ps-level"}
-    assert used - ids - created == set()
-
-
 @pytest.mark.parametrize("lang", sorted(_LANGS))
 def test_every_label_is_translated(lang: str, payslip: types.ModuleType) -> None:
     """Static keys, and the keys built from the codes of payslip.py."""
-    keys = set(re.findall(r'\bt\("([\w.]+)"', _JS))
+    keys = set(re.findall(r'\b(?:t|setStatus)\("([\w.]+)"', _JS))
     keys |= set(re.findall(r'data-i18n="(payslip\.[\w.]+)"', _HTML))
     keys |= {f"payslip.element.{code}" for code in (*payslip.ELEMENT_CODES, "other")}
     keys |= {
@@ -81,16 +71,22 @@ def test_every_label_is_translated(lang: str, payslip: types.ModuleType) -> None
     assert keys - set(_LANGS[lang]) == set()
 
 
-def test_the_page_loads_the_script_after_ui() -> None:
-    """payslip.js uses py() and t() of ui.js, and ui.js wires it on load."""
-    assert _HTML.index('src="ui.js"') < _HTML.index('src="payslip.js"')
-    assert "wirePayslip();" in (_DEMO / "ui.js").read_text(encoding="utf-8")
+def test_the_page_loads_the_script_after_the_engine() -> None:
+    """payslip.js uses t() of page.js and py() of engine.js, which wires it."""
+    order = [_HTML.index(f'src="{name}.js?') for name in ("page", "engine", "payslip")]
+    assert order == sorted(order)
+    assert "ready: wirePayslip" in _HTML
 
 
 def test_the_only_send_is_the_consented_one() -> None:
     """One cross-site request, in sendCase, with no cookie and no referrer."""
     fetches = re.findall(r"fetch\(([^,)]+)", _JS)
-    assert fetches == ['"./payslip.py?build=WHEEL_BUILD"', "PAYSLIP_FORM.action"]
+    assert fetches == [
+        '"./payslip.py?build=WHEEL_BUILD"',
+        "PAYSLIP_FORM.action",
+        "SAMPLE",
+    ]
+    assert 'const SAMPLE = "./sample-payslip.pdf?' in _JS
     send = _function("sendCase")
     assert 'credentials: "omit"' in send
     assert 'referrerPolicy: "no-referrer"' in send

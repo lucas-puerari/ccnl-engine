@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.absence.insured.inputs import PaternityLeaveEvent
 from ccnl_engine.absence.insured.violence.inputs import GenderViolenceLeaveEvent
+from ccnl_engine.compensation.board.price.inputs import BoardTakenEvent
 from ccnl_engine.compensation.hardship.inputs import HardshipWorkEvent
 from ccnl_engine.leave.inputs import LeaveTakenEvent
 from ccnl_engine.termination.inputs import TerminationTFREvent
@@ -250,6 +251,26 @@ def violence_errors(events: Iterable[object]) -> tuple[str, ...]:
     return tuple(errors)
 
 
+def live_in_errors(events: Iterable[object]) -> tuple[str, ...]:
+    """Return why one run states more than one board of a live-in worker.
+
+    Each such event is valued for the whole month: a second one charges the
+    board, or adds it to the TFR base, twice.
+
+    Returns:
+        One reason when the run states more than one; empty otherwise.
+    """
+    boards = [e for e in events if isinstance(e, BoardTakenEvent) and e.live_in]
+    if len(boards) < 2:
+        return ()
+    kinds = ", ".join(str(e.live_in) for e in boards)
+    reason = (
+        f"{len(boards)} BoardTakenEvent state live_in in one run ({kinds}): "
+        "each values the whole month, state one"
+    )
+    return (reason,)
+
+
 def event_errors(
     events: tuple[object, ...], employment: EmploymentPeriod | None
 ) -> tuple[str, ...]:
@@ -268,4 +289,5 @@ def event_errors(
         *repeated_paternity_errors(events),
         *paternity_errors(events),
         *violence_errors(events),
+        *live_in_errors(events),
     )

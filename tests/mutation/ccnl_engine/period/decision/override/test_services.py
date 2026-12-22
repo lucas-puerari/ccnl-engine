@@ -383,3 +383,14 @@ def test_a_local_board_price_is_a_caller_value() -> None:
 
     assert caller_supplied_fields(decisions) == {"board_price": ("meal_price",)}
     assert decisions[0].amount == Decimal("4.00")
+
+
+def test_a_local_live_in_value_is_a_caller_value() -> None:
+    """A provincial value of the live-in board stands for the CCNL share."""
+    (decision,) = caller_supplied_decisions(
+        (BoardTakenEvent(_DAY, live_in="lodging", live_in_value=Decimal("150.00")),),
+        _CCNL,
+    )
+
+    assert caller_supplied_fields((decision,)) == {"board_price": ("live_in_value",)}
+    assert decision.amount == Decimal("150.00")

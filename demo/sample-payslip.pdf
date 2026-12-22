@@ -1,0 +1,56 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1515 >>
+stream
+BT /F1 9 Tf 14 TL 40 800 Td
+(CEDOLINO PAGA DI ESEMPIO \(dati inventati\)) Tj T*
+(Azienda: AZIENDA ESEMPIO SRL     P.IVA 01234567890) Tj T*
+(Dipendente: ROSSI MARIO     Cod. fiscale RSSMRA80A01H501U) Tj T*
+(Mese di competenza: 01/2026) Tj T*
+(CCNL: Commercio Terziario Distribuzione e Servizi - Confcommercio) Tj T*
+(Livello 4   Qualifica: IMPIEGATO   Rapporto: tempo indeterminato) Tj T*
+(Data assunzione 01/01/2026   Part-time 100%) Tj T*
+(Giorni lavorati 26   Ore lavorate 172) Tj T*
+() Tj T*
+(COD   DESCRIZIONE                                COMPETENZE    TRATTENUTE) Tj T*
+(0001  Paga base                                    1.257,46) Tj T*
+(0002  Contingenza                                    524,22) Tj T*
+(0003  Terzo elemento nazionale                         2,07) Tj T*
+(6000  Contributo IVS                                               174,06) Tj T*
+(7000  Ritenute IRPEF                                                73,88) Tj T*
+() Tj T*
+(TOTALE COMPETENZE                                  1.783,75) Tj T*
+(Imponibile INPS                                    1.784,00) Tj T*
+(Contributi INPS                                                    174,06) Tj T*
+(Imponibile IRPEF                                   1.606,80) Tj T*
+(IRPEF netta                                                         73,88) Tj T*
+(NETTO DEL MESE                                                   1.532,92) Tj T*
+(Quota TFR                                            123,21) Tj T*
+(IBAN IT60X0542811101000000123456) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001808 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1903
+%%EOF

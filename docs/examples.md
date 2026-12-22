@@ -30,8 +30,7 @@ levels and their validity dates:
 Download the [serialized request](examples/compare-case/request.json) and
 [illustrative provider values](examples/compare-case/provider.json) into
 `docs/examples/compare-case/`, then run `python docs/examples/period/example.py`.
-The demo's **Compare an example payslip** uses these files too. These values
-are illustrative, derived from engine output plus labelled deltas, and do
+These values are illustrative, derived from engine output plus labelled deltas, and do
 not provide independent evidence. The request uses an illustrative INAIL
 rate of 12 per mille, not the rate of any real employer. The period example
 shows deltas, tolerance, decisions and totals not compared; if facts are
