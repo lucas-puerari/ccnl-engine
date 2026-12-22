@@ -17,6 +17,7 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -32,7 +33,6 @@ from ccnl_engine import (
 )
 from ccnl_engine.agreement.facade import CCNL, TaxSector
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.models import Level
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.inputs import (
     AgriculturalZone,
@@ -56,6 +56,9 @@ from tests.knowledge.ccnl_engine.seniority.builders import (
     new_hire,
     pricing_category,
 )
+
+if TYPE_CHECKING:
+    from ccnl_engine.compensation.models import Level
 
 _ENGINE = PayrollEngine.bundled()
 _SLUGS = [info.ccnl_id for info in PayrollEngine.bundled().list_contracts()]
