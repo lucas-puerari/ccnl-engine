@@ -23,11 +23,13 @@ from ccnl_engine.pay_item.services import _make_entry, _require_resolution
 from ccnl_engine.withholding.cap.services import run_net
 
 if TYPE_CHECKING:
+    from collections.abc import Callable, Iterable
+
     from ccnl_engine.ledger.models import LedgerEntry
     from ccnl_engine.pay_item.facade import PayItem
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["NetDeduction", "NetPostings", "withhold_from_net"]
+__all__ = ["NetDeduction", "NetPostings", "withhold_from_net", "withhold_in_turn"]
 
 _ZERO = Decimal(0)
 _KIND = "employee_withholding_item"
@@ -35,6 +37,7 @@ _KIND = "employee_withholding_item"
 type NetPostings = tuple[
     tuple[PayItem, ...], tuple[LedgerEntry, ...], tuple[CalculationIssue, ...]
 ]
+type Withhold = Callable[[RunContext, tuple[LedgerEntry, ...], Decimal], NetPostings]
 
 
 @dataclass(frozen=True, slots=True)
@@ -112,4 +115,23 @@ def withhold_from_net(
             ),
         )
     )
+    return items, posted, issues
+
+
+def withhold_in_turn(
+    ctx: RunContext,
+    entries: tuple[LedgerEntry, ...],
+    dues: Iterable[tuple[Withhold, Decimal]],
+) -> NetPostings:
+    """Withhold each due in order, each from the net the earlier ones leave.
+
+    Returns:
+        The lines, the entries and the issues of every withholding, in order.
+    """
+    items: tuple[PayItem, ...] = ()
+    posted: tuple[LedgerEntry, ...] = ()
+    issues: tuple[CalculationIssue, ...] = ()
+    for withhold, due in dues:
+        lines, taken, left = withhold(ctx, entries + posted, due)
+        items, posted, issues = items + lines, posted + taken, issues + left
     return items, posted, issues

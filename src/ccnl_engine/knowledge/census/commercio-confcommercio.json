@@ -17,9 +17,11 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_commercio_absence_deduction_text.py::test_a_late_arrival_deducts_the_hourly_quota",
         "tests/knowledge/ccnl_engine/absence/test_commercio_absence_deduction_text.py::test_an_unjustified_absence_deducts_daily_quotas[1-68.61]",
-        "tests/knowledge/ccnl_engine/absence/test_commercio_absence_deduction_text.py::test_an_unjustified_absence_deducts_daily_quotas[10-686.06]"
+        "tests/knowledge/ccnl_engine/absence/test_commercio_absence_deduction_text.py::test_an_unjustified_absence_deducts_daily_quotas[10-686.06]",
+        "tests/mutation/ccnl_engine/personal_withholding/fine/test_fine.py::test_the_fine_comes_off_the_net_only",
+        "tests/mutation/ccnl_engine/personal_withholding/fine/test_fine.py::test_four_hours_of_pay_cap_the_fine[a_cent_above]"
       ],
-      "remediation": "Arts. 239, 240 and 242 point 4 are tested (daily quota 1/26, hourly quota 1/168). Art. 181 and 206 post nothing (compulsory service suspended since 2005; an employer suspension keeps the full pay), art. 232 is an AbsenceEvent with no_pay_due and suspends_accrual. Open: the fine of art. 242 point 3 (up to 4 hours of pay), which has no input yet and waits for the maintainer decision on its IRPEF treatment, and the military recall of art. 182 (pay imputed to the TFR base)"
+      "remediation": "Arts. 239, 240 and 242 point 4 are tested (daily quota 1/26, hourly quota 1/168). Art. 181 and 206 post nothing (compulsory service suspended since 2005; an employer suspension keeps the full pay), art. 232 is an AbsenceEvent with no_pay_due and suspends_accrual. The fine of art. 242 point 3 is a DisciplinaryFineEvent withheld from the net pay, taxable income and INPS base unchanged (maintainer decision of 22 December 2026), up to four hours of pay (art. 7 c. 4 L. 300/1970, the cap art. 242 repeats on the pay of art. 210). Open: the military recall of art. 182 (pay imputed to the TFR base)"
     },
     {
       "id": "absence_operatori_vendita",
@@ -39,7 +41,7 @@
         "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_absence_text.py::test_the_days_of_absence_and_suspension[OV2-1-58.58]",
         "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_absence_text.py::test_the_days_of_absence_and_suspension[OV2-10-585.82]"
       ],
-      "remediation": "Protocol 1 art. 7 a) (PDF pp. 494-495) and art. 22 point 4 (PDF p. 504) are tested: an unjustified absence, and a suspension of up to ten days, deduct one 26th of the monthly pay of the operatore (fisso, contingenza and third element) a day, as art. 239. Open: the fines, 'multa non eccedente un importo pari al 10%' of the daily pay (art. 7 a) and 'multa in misura non eccedente l'importo di mezza giornata di retribuzione' (art. 22 point 3), both destined to the INPS pension fund: maxima the employer sets case by case with no input yet, waiting for the same maintainer decision on their treatment as the fine of art. 242 (row absence_all). Art. 7 b) (dismissal past three days) owes no amount"
+      "remediation": "Protocol 1 art. 7 a) (PDF pp. 494-495) and art. 22 point 4 (PDF p. 504) are tested: an unjustified absence, and a suspension of up to ten days, deduct one 26th of the monthly pay of the operatore (fisso, contingenza and third element) a day, as art. 239. The fines of art. 7 a) and art. 22 point 3, destined to the INPS pension fund, are a DisciplinaryFineEvent withheld from the net pay (maintainer decision of 22 December 2026), capped by the engine at the four hours of art. 7 c. 4 L. 300/1970. Open: the engine does not check the lower caps of the protocol, 'non eccedente un importo pari al 10%' of the daily pay for an unjustified absence (art. 7 a) and half a day of pay (art. 22 point 3); the employer states a fine within them. Art. 7 b) (dismissal past three days) owes no amount"
     },
     {
       "id": "assistance_contribution_all",

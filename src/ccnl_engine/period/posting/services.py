@@ -19,6 +19,8 @@ from ccnl_engine.pay_item.services import (
     _make_entry,
     _require_resolution,
 )
+from ccnl_engine.personal_withholding.fine.services import withhold_fine
+from ccnl_engine.personal_withholding.net.services import withhold_in_turn
 from ccnl_engine.personal_withholding.services import (
     PersonalWithholdingPostings,
     post_personal_withholdings,
@@ -225,6 +227,7 @@ def post_run(
     other_entries: tuple[LedgerEntry, ...],
     worker_debt: Decimal = Decimal(0),
     board: Decimal = Decimal(0),
+    fine: Decimal = Decimal(0),
 ) -> RunPostings:
     """Cap the withholding to the pay left and post the base lines of the run.
 
@@ -236,7 +239,8 @@ def post_run(
     pay left after every other line.  The personal withholdings come last,
     on the net pay of the run, and after them the notice indemnity a
     resigning worker owes (``worker_debt``), the price of the board the
-    worker took (``board``) and the union dues of a signed delegation.
+    worker took (``board``), the disciplinary fines (``fine``) and the
+    union dues of a signed delegation.
 
     Returns:
         The capped amounts, the base pay items and every ledger entry.
@@ -264,20 +268,23 @@ def post_run(
     form730 = settle_form730(ctx, run_net(all_entries))
     all_entries += form730.entries
     personal = post_personal_withholdings(ctx, all_entries)
-    debt_items, debt_entries, debt_issues = withhold_worker_debt(
-        ctx, all_entries + personal.entries, worker_debt
-    )
-    board_items, board_entries, board_issues = withhold_board(
-        ctx, all_entries + personal.entries + debt_entries, board
+    taken_items, taken_entries, taken_issues = withhold_in_turn(
+        ctx,
+        all_entries + personal.entries,
+        (
+            (withhold_worker_debt, worker_debt),
+            (withhold_board, board),
+            (withhold_fine, fine),
+        ),
     )
     union_items, union_entries, union_issues, union_decisions = post_union_dues(
-        ctx, pay_items, all_entries + personal.entries + debt_entries + board_entries
+        ctx, pay_items, all_entries + personal.entries + taken_entries
     )
     personal = replace(
         personal,
-        items=personal.items + debt_items + board_items + union_items,
-        entries=personal.entries + debt_entries + board_entries + union_entries,
-        issues=personal.issues + debt_issues + board_issues + union_issues,
+        items=personal.items + taken_items + union_items,
+        entries=personal.entries + taken_entries + union_entries,
+        issues=personal.issues + taken_issues + union_issues,
         decisions=personal.decisions + union_decisions,
     )
     return RunPostings(

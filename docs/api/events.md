@@ -39,6 +39,8 @@ gross, net and employer cost according to its treatment; see
 
 ::: ccnl_engine.events.BoardTakenEvent
 
+::: ccnl_engine.events.DisciplinaryFineEvent
+
 ::: ccnl_engine.events.HardshipWorkEvent
 
 ::: ccnl_engine.events.TrainingHoursEvent
