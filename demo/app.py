@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import json
 import operator
-from dataclasses import replace
 from decimal import Decimal
 from collections import defaultdict
 from datetime import UTC, date, datetime
@@ -25,7 +24,6 @@ from ccnl_engine import (
     Headcount,
     PayrollEngine,
     PeriodFacts,
-    PeriodInput,
     engine_version,
 )
 from ccnl_engine.catalog import (
@@ -45,10 +43,8 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WeeklyHours,
     WorkerCategory,
-    request_from_json,
 )
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.results import compare_totals
 from ccnl_engine.surtax.jurisdiction.provinces import PROVINCE_REGIONS
 from ccnl_engine.surtax.loaders import load_surtax_rules
 from ccnl_engine.territorial.loaders import load_territorial_tables
@@ -313,9 +309,6 @@ def _contract(params: dict[str, Any]) -> Permanent | FixedTerm | Apprentice:
         )
     code = "unsupported_contract"
     raise ValueError(code)
-
-
-_CENT = Decimal("0.01")
 
 
 def _hours(params: dict[str, Any]) -> tuple[WeeklyHours | None, WeeklyHours | None]:
@@ -623,66 +616,6 @@ def _payload(
         ),
         "decisions": sorted({(d.capability, str(d.status)) for d in year.decisions}),
     }
-
-
-def compare_case(request_json: str, provider_json: str, missing: bool = False) -> str:
-    """Compare a serialized example run with illustrative values.
-
-    Returns:
-        JSON-ready shared inputs, differences, decision trace and blockers.
-        A missing current-year declaration stops the comparison entirely.
-    """
-    request = request_from_json(request_json, PeriodInput)
-    provider = json.loads(provider_json)
-    if missing:
-        request = replace(request, current_year=None)
-    result = _ENGINE.calculate_period(request)
-    blockers = [{"code": str(b.code), "detail": b.detail} for b in result.blockers]
-    if blockers:
-        return json.dumps({"payable": False, "blockers": blockers, "differences": []})
-    totals = {key: Decimal(value) for key, value in provider["totals"].items()}
-    comparison = compare_totals(
-        result, totals, tolerance=Decimal(provider["tolerance"])
-    )
-    return json.dumps({
-        "payable": comparison.payable,
-        "blockers": blockers,
-        "inputs": {
-            "ccnl": request.employment.ccnl_id,
-            "level": request.employment.level_code,
-            "run": f"{request.run.year}-{request.run.month:02d} {request.run.run_kind}",
-            "payment_date": request.payment_date.isoformat(),
-            "headcount": request.employer.headcount.value,
-            "category": str(request.employment.category),
-            "weekly_hours": str(request.employment.weekly_hours.value)
-            if request.employment.weekly_hours is not None
-            else None,
-            "region": request.facts.regione,
-            "municipality": request.facts.comune_belfiore,
-            "current_year_declared": request.current_year is not None,
-        },
-        "tolerance": str(comparison.tolerance),
-        "not_compared": comparison.not_compared,
-        "differences": [
-            {
-                "total": d.total,
-                "provider": str(d.expected),
-                "engine": str(d.engine),
-                "delta": str(d.difference),
-                "within_tolerance": d.within_tolerance,
-                "decisions": [
-                    {
-                        "code": decision.reason_code,
-                        "rule": decision.rule,
-                        "status": str(decision.status),
-                    }
-                    for decision in result.decisions
-                    if decision.capability == provider["decision_capabilities"][d.total]
-                ],
-            }
-            for d in comparison.differences
-        ],
-    })
 
 
 def scenario_snippet(params_json: str) -> str:

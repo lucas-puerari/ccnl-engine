@@ -26,6 +26,7 @@ class Element {
     for (const handler of this.listeners[kind] ?? []) await handler({ target });
   }
   click() {}
+  scrollIntoView() {}
 }
 
 function scenario() {
@@ -158,6 +159,43 @@ const results = {};
     consent: page.element("ps-consent").checked,
     button_disabled: page.element("ps-send-btn").disabled,
     posts: page.posts.length,
+  };
+}
+
+// The example payslip is compared, and there is nothing to consent to.
+{
+  const page = scenario();
+  vm.runInContext("payslipModule = async () => {}; pdfText = async () => 'A'.padEnd(200, ' x');", page.context);
+  page.context.fetch = async () => ({ ok: true, arrayBuffer: async () => new ArrayBuffer(0) });
+  await vm.runInContext("readSample()", page.context);
+  await compare(page, "1");
+  await consent(page);
+  await send(page);
+  results.sample = {
+    compare_shown: !page.element("ps-compare").hidden,
+    note_shown: !page.element("ps-sample-note").hidden,
+    send_shown: !page.element("ps-send").hidden,
+    button_disabled: page.element("ps-send-btn").disabled,
+    case_shown: page.element("ps-case-json").textContent !== "",
+    posts: page.posts.length,
+  };
+}
+
+// Another language redraws the texts: the fields, the case and the consent
+// given to it stay.
+{
+  const page = scenario();
+  await compare(page, "1");
+  await consent(page);
+  const fields = page.element("ps-fields");
+  fields.innerHTML = "corrected";
+  const shown = page.element("ps-case-json").textContent;
+  vm.runInContext("redrawPayslip();", page.context);
+  results.language = {
+    fields_kept: fields.innerHTML === "corrected",
+    case_kept: page.element("ps-case-json").textContent === shown && shown !== "",
+    consent: page.element("ps-consent").checked,
+    button_enabled: !page.element("ps-send-btn").disabled,
   };
 }
 
