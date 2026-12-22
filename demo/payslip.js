@@ -121,8 +121,8 @@ function payslipInput(name, value, ccnl) {
 }
 
 function payslipOptions(name, ccnl) {
-  if (name === "ccnl") return py("list_ccnls").map(c => ({ code: c.id, label: c.name }));
-  if (name === "region") return py("list_regioni").map(r => ({ code: r.code, label: r.name }));
+  if (name === "ccnl") return _lists.ccnls.map(c => ({ code: c.id, label: c.name }));
+  if (name === "region") return _lists.regioni.map(r => ({ code: r.code, label: r.name }));
   if (name === "level") {
     if (!ccnl) return [];
     return py("load_ccnl_levels", ccnl).map(l => ({ code: l.code, label: l.code }));
@@ -170,9 +170,9 @@ function confirmedFields() {
 function closedLists(fields) {
   const levels = fields.ccnl ? py("load_ccnl_levels", fields.ccnl).map(l => l.code) : [];
   return {
-    ccnl: py("list_ccnls").map(c => c.id),
+    ccnl: _lists.ccnls.map(c => c.id),
     level: levels,
-    region: py("list_regioni").map(r => r.code),
+    region: _lists.regioni.map(r => r.code),
   };
 }
 
@@ -278,7 +278,7 @@ async function readPayslip(file, sample = false) {
       setStatus("payslip.scan");
       return;
     }
-    _reading = py("_payslip.read_payslip_json", text, JSON.stringify(py("list_ccnls")));
+    _reading = py("_payslip.read_payslip_json", text, JSON.stringify(_lists.ccnls));
     _reading.sample = sample;
     setStatus(sample ? "payslip.read_sample" : "payslip.read");
     renderReading();

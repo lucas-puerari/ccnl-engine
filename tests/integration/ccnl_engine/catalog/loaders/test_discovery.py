@@ -61,6 +61,20 @@ class TestGetCcnl:
         found = get_ccnl(first.ccnl_id)
         assert found == first
 
+    def test_a_slug_reads_its_own_file_only(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """Naming one CCNL does not load the bundle; every slug resolves so."""
+        summaries = list_contracts()
+
+        def _refuse() -> tuple[ContractSummary, ...]:
+            raise AssertionError
+
+        monkeypatch.setattr("ccnl_engine.catalog.loaders._load_all", _refuse)
+        assert [get_ccnl(info.ccnl_id) for info in summaries] == list(summaries)
+        with pytest.raises(AssertionError):
+            get_ccnl("E042")
+
     def test_lookup_by_cnel_code(self) -> None:
         """Lookup by CNEL code returns the matching ContractSummary."""
         first = list_contracts()[0]
