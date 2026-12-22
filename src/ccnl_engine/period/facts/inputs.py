@@ -52,6 +52,14 @@ class PeriodFacts:
             it replaces the paga base of the level, and a regular run tops
             it and the commissions of the month up to the CCNL minimum.
             ``None`` is unknown: a month with commissions is then blocked.
+        agreed_diaria_average: Average monthly diaria fissa, whole, of the
+            twelve months before (or of the shorter service), of a level
+            whose agreed diaria is pay in part (Commercio protocollo
+            operatori di vendita art. 11: half).  The engine pays that part
+            in the extra months, on the days of ferie, in the residual leave
+            and in the notice.  Leave it out of ``commission_average``; zero
+            states no diaria fissa, or one still paid during the ferie.
+            ``None`` is unknown: those runs pay none of it, with a notice.
         hourly_pay_elements: Sum of additional hourly remuneration elements
             applicable to contractual hourly pay, excluding monthly elements
             already in monthly pay: the permits paid at their deadline, and
@@ -109,6 +117,7 @@ class PeriodFacts:
     hourly_pay_elements: Decimal | None = None
     commission_average: Decimal | None = None
     commission_fixed_part: Decimal | None = None
+    agreed_diaria_average: Decimal | None = None
     presence_days: int | None = None
     site_presence_days: int | None = None
     events: tuple[WorkEvent, ...] = ()
@@ -152,7 +161,11 @@ class PeriodFacts:
             feature=feature,
             optional=True,
         )
-        for name in ("commission_average", "commission_fixed_part"):
+        for name in (
+            "commission_average",
+            "commission_fixed_part",
+            "agreed_diaria_average",
+        ):
             require_decimal(
                 getattr(self, name),
                 f"PeriodFacts.{name}",

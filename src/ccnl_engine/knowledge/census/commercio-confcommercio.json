@@ -29,19 +29,23 @@
       "variant": "operatori_vendita",
       "source": {
         "document_id": "confcommercio-tds-2026",
-        "section": "Protocollo aggiuntivo 1 – Operatori di vendita – Art. 7; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 22 (PDF p. 495)"
+        "section": "Protocollo aggiuntivo 1 – Operatori di vendita – Art. 7 (PDF p. 495); Protocollo aggiuntivo 1 – Operatori di vendita – Art. 22 (PDF p. 505)"
       },
       "discriminant": "the operatori vendita clauses of the text",
       "rule": "ccnl/commercio-confcommercio:absence",
       "calculation": "absence",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_absence_text.py::test_the_days_of_absence_and_suspension[OV1-1-66.12]",
         "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_absence_text.py::test_the_days_of_absence_and_suspension[OV1-10-661.20]",
         "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_absence_text.py::test_the_days_of_absence_and_suspension[OV2-1-58.58]",
-        "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_absence_text.py::test_the_days_of_absence_and_suspension[OV2-10-585.82]"
+        "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_absence_text.py::test_the_days_of_absence_and_suspension[OV2-10-585.82]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_commercio_sales_operators_fine_text.py::test_the_fine_stops_at_the_cap_of_the_protocol[OV1-False-33.06-40.93]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_commercio_sales_operators_fine_text.py::test_the_fine_stops_at_the_cap_of_the_protocol[OV1-True-6.61-40.93]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_commercio_sales_operators_fine_text.py::test_the_fine_stops_at_the_cap_of_the_protocol[OV2-False-29.29-36.27]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_commercio_sales_operators_fine_text.py::test_the_fine_stops_at_the_cap_of_the_protocol[OV2-True-5.86-36.27]"
       ],
-      "remediation": "Protocol 1 art. 7 a) (PDF pp. 494-495) and art. 22 point 4 (PDF p. 504) are tested: an unjustified absence, and a suspension of up to ten days, deduct one 26th of the monthly pay of the operatore (fisso, contingenza and third element) a day, as art. 239. The fines of art. 7 a) and art. 22 point 3, destined to the INPS pension fund, are a DisciplinaryFineEvent withheld from the net pay (maintainer decision of 22 December 2026), capped by the engine at the four hours of art. 7 c. 4 L. 300/1970. Open: the engine does not check the lower caps of the protocol, 'non eccedente un importo pari al 10%' of the daily pay for an unjustified absence (art. 7 a) and half a day of pay (art. 22 point 3); the employer states a fine within them. Art. 7 b) (dismissal past three days) owes no amount"
+      "remediation": "Recheck the linked tests against protocol 1 art. 7 (PDF p. 495) and art. 22 (PDF p. 505) when the text changes. An unjustified absence, and a suspension of up to ten days, deduct one 26th of the monthly pay of the operatore a day. A DisciplinaryFineEvent is withheld from the net pay up to the lower of the four hours of art. 7 c. 4 L. 300/1970 and the cap of the protocol (work_rules.fine_caps): half a day of pay (art. 22 point 3), 10% of one day of pay for an unjustified absence (art. 7 a), whatever its days, up to three: the text can also be read as 10% of each day, and the lower cap is the reading more favourable to the worker. The event states the reason (unjustified_absence); unstated, the half day applies, with a notice above the 10%. The day of pay is the monthly pay without the commission average of art. 15; the day of a part-time operatore is not derived, and a notice says only the four hours were checked. Art. 7 b) (dismissal past three days) owes no amount"
     },
     {
       "id": "assistance_contribution_all",
@@ -1754,12 +1758,19 @@
       "calculation": "travel_allowance",
       "state": "unverified",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_text.py::test_a_day_not_travelled_is_paid_two_fifths",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_text.py::test_a_day_of_ferie_holds_a_26th_of_the_half",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_text.py::test_an_extra_month_holds_half_of_the_average[quattordicesima]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_text.py::test_an_extra_month_holds_half_of_the_average[tredicesima]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_text.py::test_half_of_the_diaria_enters_the_tfr_base",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_text.py::test_the_payments_of_the_termination_read_the_half",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_text.py::test_the_tax_and_inps_bases_stay_those_of_the_law",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_operatore_transferred_takes_days_of_diaria[alone]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_operatore_transferred_takes_days_of_diaria[family]",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_operatore_transferred_takes_days_of_diaria[family-two-children]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_operatore_transferred_takes_days_of_diaria[family]",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_operatore_transferred_takes_days_of_diaria[one-child]"
       ],
-      "remediation": "Protocol 1 art. 10 (PDF p. 495) is tested: a transfer (TravelAllowanceEvent.relocation) of levels OV1 and OV2 pays the agreed diaria fissa 'per giorni 10' without dependants living with the worker and 'per giorni 20 oltre un giorno per ogni figlio a carico' with a family (work_rules.travel_allowance.relocation_days), whatever the event's days, none of the art. 186 diarie for the family, taxed as art. 51 c. 7 TUIR. Open, art. 11 (PDF pp. 496-497): (1) the 2/5 of the diaria for the days not travelled of the period agreed in the hiring letter, fully taxable pay, needs the days not travelled of the year, a fact no input carries; remediation an optional count of those days (None: missing-fact blocker). (2) 50% of the diaria fissa is 'parte integrante della retribuzione' for the istituti riflessi (norma di interpretazione autentica, PDF p. 497), and no input carries it into the ferie, the extra months or the TFR base (TravelAllowanceEvent.tfr_base offers none, whole or above_exempt)."
+      "remediation": "Protocol 1 art. 10 (PDF p. 496) is tested: a transfer (TravelAllowanceEvent.relocation) of levels OV1 and OV2 pays the agreed diaria fissa 'per giorni 10' without dependants living with the worker and 'per giorni 20 oltre un giorno per ogni figlio a carico' with a family (work_rules.travel_allowance.relocation_days), whatever the event's days, none of the art. 186 diarie for the family, taxed as art. 51 c. 7 TUIR. Art. 11 (PDF pp. 497-498, work_rules.travel_allowance.agreed_diaria) is tested: a day not travelled of the period agreed (TravelAllowanceEvent.not_travelled) pays 2/5 of the diaria, taxable in full; half of the diaria fissa enters the TFR base, and half of its monthly average (PeriodFacts.agreed_diaria_average; unstated, none and a notice) the extra months, the ferie taken, the residual leave and the notice; the tax and INPS bases of the diaria stay those of the law. Open: whether that half also enters the sickness and injury pay of art. 12 (PDF pp. 498-499), paid on the 'retribuzione di fatto' on top of the INPS and INAIL benefits: the norma di interpretazione autentica speaks of the 'istituti riflessi' without listing them, and the engine leaves it out; remediation a source that says whether the two are among them"
     },
     {
       "id": "travel_allowance_quadri",

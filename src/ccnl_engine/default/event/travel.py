@@ -24,7 +24,8 @@ TRAVEL_DEFAULTS: Mapping[str, FieldDefault] = {
     ),
     "TravelAllowanceEvent.tfr_base": absence_is_fact(
         "the TFR rule of the CCNL; a CCNL that states none (Studi art. 115) "
-        "requires it on the event, which is otherwise rejected"
+        "requires it on the event, which is otherwise rejected; the agreed "
+        "diaria of the operatori di vendita of Commercio enters by half"
     ),
     "TravelAllowanceEvent.abroad": absence_is_fact(
         "a trasferta in Italy; abroad is a fact the event records"
@@ -32,6 +33,10 @@ TRAVEL_DEFAULTS: Mapping[str, FieldDefault] = {
     "TravelAllowanceEvent.trasfertista": absence_is_fact(
         "an ordinary trasferta; a worker bound to always different places "
         "is a fact of the contract"
+    ),
+    "TravelAllowanceEvent.not_travelled": absence_is_fact(
+        "days of trasferta; the days an agreed diaria is owed a share of "
+        "because the worker was not sent travelling are a fact the event records"
     ),
     "TravelAllowanceEvent.mission_hours": absence_is_fact(
         "read only by a CCNL that sets the diaria by mission duration "

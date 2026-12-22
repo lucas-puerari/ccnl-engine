@@ -19,11 +19,13 @@ from ccnl_engine import (
 from ccnl_engine.employment.period.inputs import DismissalGround, TerminationCause
 from ccnl_engine.events import (
     BoardTakenEvent,
+    DisciplinaryFineEvent,
     ExtraordinaryLeaveEvent,
     GenderViolenceLeaveEvent,
     HourlyParentalLeaveEvent,
     InpsSicknessBase,
     LeaveHours,
+    LeaveTakenEvent,
     MaternityLeaveEvent,
     NoticeIndemnityEvent,
     OvertimeEvent,
@@ -48,6 +50,7 @@ from ccnl_engine.inputs import (
     TaxSector,
     WorkerCategory,
 )
+from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.period.facts.holiday import PaidHolidayDays
 from ccnl_engine.run.models import RunKind
 from tests.integration.ccnl_engine.withholding.builders import paid_before
@@ -939,6 +942,44 @@ def _live_in(charged: bool | None) -> PeriodInput:
     return replace(run, employment=employment, facts=PeriodFacts(events=(board,)))
 
 
+def _operatore(facts: PeriodFacts) -> PeriodInput:
+    """Return the March run of a Commercio operatore di vendita, level OV1.
+
+    A fact left out adds a notice, no blocker.
+
+    Returns:
+        The March run with ``facts``.
+    """
+    employment = replace(
+        _EMPLOYMENT,
+        ccnl_id="commercio-confcommercio",
+        level_code="OV1",
+        category=None,
+        roles=frozenset(),
+    )
+    return replace(_march(PeriodState.zero()), employment=employment, facts=facts)
+
+
+def _fined(absence: bool | None) -> PeriodInput:
+    """Return the March run of an operatore fined 20.00.
+
+    Returns:
+        The run, the reason of the fine given.
+    """
+    fine = DisciplinaryFineEvent(date(2026, 3, 10), Decimal(20), absence)
+    return _operatore(PeriodFacts(events=(fine,)))
+
+
+def _diaria_ferie(average: Decimal | None) -> PeriodInput:
+    """Return the March run of an operatore with three days of ferie.
+
+    Returns:
+        The run, the average diaria given.
+    """
+    ferie = LeaveTakenEvent(date(2026, 3, 9), LeaveBucket.FERIE, Decimal(3))
+    return _operatore(PeriodFacts(events=(ferie,), agreed_diaria_average=average))
+
+
 def _bank_dismissal(ground: DismissalGround | None) -> PeriodInput:
     """Return the March run of an ABI 3A1 dismissed on 31 March.
 
@@ -1111,7 +1152,7 @@ def _coop_fund_sickness(member: bool | None) -> PeriodInput:
 
 
 def sickness_cases[C](
-    case: Callable[[PeriodInput, PeriodInput, str], C],
+    case: Callable[..., C],
 ) -> Mapping[str, tuple[C, ...]]:
     """Return the cases of the sickness facts, built with ``case``.
 
@@ -1272,6 +1313,12 @@ def sickness_cases[C](
                 _notice(TerminationCause.RESIGNATION, False, None),
                 "withheld_from_worker",
             ),
+        ),
+        "DisciplinaryFineEvent.unjustified_absence": (
+            case(_fined(True), _fined(None)),
+        ),
+        "PeriodFacts.agreed_diaria_average": (
+            case(_diaria_ferie(Decimal(1000)), _diaria_ferie(None)),
         ),
         "BoardTakenEvent.live_in_charged": tuple(
             case(_live_in(charged), _live_in(None), "live_in_charged")

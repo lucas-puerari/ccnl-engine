@@ -14,6 +14,7 @@ from ccnl_engine.ledger.models import AccountKind, PostingIntent
 from ccnl_engine.pay_item.facade import TravelAllowanceItem
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pay_item.services import _ZERO, _require_resolution
+from ccnl_engine.variable_pay.travel.agreed.rules import paid_share
 from ccnl_engine.variable_pay.travel.relocation.rules import (
     RelocationAssessment,
     relocated,
@@ -22,7 +23,7 @@ from ccnl_engine.variable_pay.travel.relocation.rules import (
 from ccnl_engine.variable_pay.travel.rules import (
     capped,
     divided_band,
-    tfr_base_of,
+    tfr_part,
     travel_hours_pay,
 )
 from ccnl_engine.working_time.travel.night.rules import night_amount
@@ -96,6 +97,8 @@ class TravelAllowanceAssessment:
     @property
     def reason_code(self) -> str:
         """Why the part is exempt or not."""
+        if self.event.not_travelled:
+            return "not_travelled"
         if not self.event.outside_municipality:
             return "within_municipality"
         return "above_cap" if self.taxable else "within_cap"
@@ -245,16 +248,16 @@ def _handle_travel_allowance(
         base deltas and the ``travel_allowance`` decision.
     """
     event = relocated(event, ctx.ccnl_travel)
-    tfr_base = tfr_base_of(event, ctx.ccnl_travel)
     paid, daily = capped(event, ctx.ccnl_travel, _daily_amount(event, ctx.ccnl_travel))
     daily += travel_hours_pay(event, ctx.ccnl_travel, daily)
+    daily *= paid_share(event, ctx.ccnl_travel)
     assessment: TravelAllowanceAssessment | RelocationAssessment = (
         relocation_assessment(paid, *_tax(ctx), daily, ctx.ccnl_travel)
         if event.relocation
         else TravelAllowanceAssessment(paid, *_tax(ctx), daily)
     )
     gross, taxable = assessment.gross, assessment.taxable
-    tfr = {"none": _ZERO, "whole": gross, "above_exempt": taxable}[tfr_base]
+    tfr_base, tfr = tfr_part(event, ctx.ccnl_travel, gross, taxable)
     terms, night = ctx.ccnl_travel, _ZERO
     if terms is not None and terms.rules is not None:
         night = night_amount(event, terms.rules, terms.ruleset)

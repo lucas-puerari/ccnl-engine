@@ -8,13 +8,14 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.variable_pay.travel.agreed.rules import agreed_clause
 
 if TYPE_CHECKING:
     from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
     from ccnl_engine.variable_pay.travel.terms import TravelTerms
     from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
 
-__all__ = ["capped", "divided_band", "tfr_base_of", "travel_hours_pay"]
+__all__ = ["capped", "divided_band", "tfr_part", "travel_hours_pay"]
 
 _ZERO = Decimal(0)
 _FEATURE = "travel_allowance"
@@ -132,17 +133,29 @@ def capped(
     return (replace(event, days=left), daily) if left else (event, _ZERO)
 
 
-def tfr_base_of(event: TravelAllowanceEvent, terms: TravelTerms | None) -> str:
-    """Return what of the allowance enters the TFR base.
+def tfr_part(
+    event: TravelAllowanceEvent,
+    terms: TravelTerms | None,
+    gross: Decimal,
+    taxable: Decimal,
+) -> tuple[str, Decimal]:
+    """Return what of the allowance enters the TFR base, and its amount.
 
     Returns:
-        The event's choice, else the CCNL's.
-
-    Raises:
-        MissingRuleError: When neither states it.
+        The event's choice, else the pay share of an agreed diaria (a day
+        not travelled whole), else the CCNL's; the event is rejected when
+        neither states it.
     """
-    if event.tfr_base is not None:
-        return event.tfr_base
+    clause = agreed_clause(event, terms)
+    if event.tfr_base is None and clause is not None and not event.relocation:
+        if event.not_travelled:
+            return "whole", gross
+        return "agreed_share", money(gross * clause.pay_share)
+    base = event.tfr_base or _ccnl_tfr_base(event, terms)
+    return base, {"none": _ZERO, "whole": gross, "above_exempt": taxable}[base]
+
+
+def _ccnl_tfr_base(event: TravelAllowanceEvent, terms: TravelTerms | None) -> str:
     rules = None if terms is None else terms.resolved(event.event_date)
     if rules is None or rules.tfr_base is None:
         msg = (

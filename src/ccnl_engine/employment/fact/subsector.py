@@ -11,6 +11,7 @@ from ccnl_engine.decision.models import (
 )
 from ccnl_engine.employment.fact.roles import ROLES_FACT
 from ccnl_engine.event.facade import OvertimeEvent
+from ccnl_engine.variable_pay.travel.agreed.rules import clause_of
 from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 
 if TYPE_CHECKING:
@@ -65,7 +66,7 @@ def travel_subsector_issue(ctx: RunContext) -> CalculationIssue | None:
     if rules is None or not priced:
         return None
     subsector = ctx.request.employer.subsector
-    if ctx.request.level_code in rules.agreed_levels:
+    if clause_of(ctx.contract.ccnl, ctx.request.level_code) is not None:
         return _agreed_issue("the worker's level")
     if rules.others_agreed and subsector not in rules.subsectors:
         return _agreed_issue("the employer's sector")

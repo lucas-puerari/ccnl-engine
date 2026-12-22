@@ -29,6 +29,7 @@ from ccnl_engine.limitation.models import (
     MonetaryImpact,
     NoteLimitation,
 )
+from ccnl_engine.personal_withholding.fine.models import FineCap
 from ccnl_engine.personal_withholding.union.models import UnionDues
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.integration.models import SicknessRules
@@ -147,10 +148,11 @@ class CCNLWorkRules(BaseModel):
     whose amount the CCNL hands to the employer; ``board_prices`` the price
     of the meals and lodging the worker takes, ``live_in_board`` the shares
     of the pay the board of a live-in worker is valued at (Commercio art.
-    233); ``union_dues`` the share of
-    the base salary withheld on a signed delegation; ``hire_cohorts`` the
-    rules the workers hired by a day keep (Commercio, agenzie di scommesse
-    protocol arts. 5, 6 and 9); ``paid_training`` the training outside the
+    233); ``fine_caps`` the caps of the disciplinary fines of some levels;
+    ``union_dues`` the share of the base salary withheld on a signed
+    delegation; ``hire_cohorts`` the rules the workers hired by a day keep
+    (Commercio, agenzie di scommesse protocol arts. 5, 6 and 9);
+    ``paid_training`` the training outside the
     shift paid out of the working time.
     """
 
@@ -186,6 +188,7 @@ class CCNLWorkRules(BaseModel):
     intermittent_availability: IntermittentAvailability | None = None
     board_prices: BoardPrices | None = None
     live_in_board: LiveInBoardShares | None = None
+    fine_caps: tuple[FineCap, ...] = ()
     union_dues: UnionDues | None = None
     paid_training: PaidTraining | None = None
 

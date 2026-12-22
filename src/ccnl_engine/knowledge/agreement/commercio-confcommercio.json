@@ -4627,7 +4627,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "06065c4063ca307d8989b8aac3238d9de89314cb2ba69dbc8e81ba1487b68f57",
+    "source_hash": "343b2bfc67497b4907be0c37a6b566f5817f10f4587f2e4e6019206458a541cb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7234,10 +7234,40 @@
         "divisor": "26",
         "no_overnight_discount": "0.3333333333"
       },
-      "agreed_levels": [
-        "OV1",
-        "OV2"
-      ],
+      "agreed_diaria": {
+        "levels": [
+          "OV1",
+          "OV2"
+        ],
+        "not_travelled_share": "0.4",
+        "pay_share": "0.5",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "confcommercio-tds-2026",
+              "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+              "kind": "associazione",
+              "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+              "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+            },
+            "page": "497",
+            "section": "Protocollo aggiuntivo 1 - Operatori di vendita - Art. 11",
+            "quote": "La diaria fissa costituirà ad ogni effetto per il 50% parte integrante della retribuzione."
+          },
+          "transformation": "Pay share 0.5: the norma di interpretazione autentica (PDF p. 498) gives the clause 'unicamente la finalità di determinare contrattualmente l’incidenza di tale elemento nel calcolo della retribuzione degli istituti riflessi', and leaves the tax and INPS bases of the diaria to the law. Half of the diaria enters the TFR base in place of the part above the exemption art. 253 (PDF p. 247) would leave in it, not on top; half of its monthly average (PeriodFacts.agreed_diaria_average) is paid in the tredicesima and quattordicesima (arts. 224 and 225, 'una mensilità della retribuzione di fatto'), a 26th of it a day of ferie (arts. 162 and 164), and enters the residual leave and the notice. Not travelled share 0.4: 'Qualora, però, durante l’anno non sia stato mandato in viaggio per tutto il periodo convenuto contrattualmente, gli sarà corrisposta una indennità per i giorni di mancato viaggio', letter a) 'nella misura di 2/5 della diaria' (letter b adds a refund of expenses): TravelAllowanceEvent.not_travelled, taxable in full, since the worker does not travel, and whole in the TFR base, no exclusion of art. 253 naming it.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-22T21:00:00Z",
+            "effective_from": "2024-04-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-22T21:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-22-ai-commercio-sales-operators-fine-diaria"
+          }
+        }
+      },
       "relocation_child_share": "0.6",
       "relocation_days": {
         "levels": [
@@ -7262,7 +7292,7 @@
           "section": "Art. 179 cc. 2-5",
           "quote": "In tal caso al personale – fatta eccezione per gli operatori di vendita – compete: 1) il rimborso delle spese effettive di viaggio; 2) il rimborso delle spese effettive per il trasporto del bagaglio; 3) il rimborso delle spese postali, telegrafiche ed altre, sostenute in esecuzione del mandato nell’interesse dell’azienda; 4) una diaria non inferiore al doppio della quota giornaliera della retribuzione di fatto di cui all’art. 208; qualora non vi sia pernottamento fuori sede la diaria verrà ridotta di un terzo. Per le missioni di durata superiore al mese verrà corrisposta una diaria ridotta del 10%. Analogamente si procederà quando le attribuzioni del lavoratore comportino viaggi abituali. In luogo delle diarie di cui al n. 4) del secondo comma, nonché della diaria di cui al terzo comma del presente articolo, il datore di lavoro ha facoltà di corrispondere il rimborso a piè di lista delle spese di vitto e alloggio, con trattamento uniforme per tutto il personale. Per brevi trasferte in località vicine verrà rimborsata la spesa effettiva del viaggio e quella di soggiorno."
         },
-        "transformation": "Each day of trasferta is paid at least twice the daily quota of the retribuzione di fatto of art. 208 (the monthly pay over 26): the engine pays that floor on the minimo, the seniority and the cash allowances; individual elements the worker states are not in it. A third less on a day without an overnight stay away; 10% less on a mission over a month or for a worker whose duties carry habitual travel. The employer may refund meals and lodging at cost instead (a piè di lista): then no diaria event is stated. The CCNL states no TFR rule for the diaria: the event states it. The operatori di vendita are left out of the diaria ('fatta eccezione per gli operatori di vendita', art. 183 of the 2026 text): their diaria fissa is the one agreed with the worker (Protocollo aggiuntivo per operatori di vendita art. 11, PDF p. 496), so levels OV1 and OV2 are paid the diaria the event states and none without it, with a notice (agreed_levels). Art. 186 b) 4 of the 2026 text (PDF p. 204): on a transfer the capofamiglia is paid 'una diaria nella misura fissata per il personale in missione temporanea, per sé e per ciascun convivente a carico; per i figli conviventi a carico la diaria è ridotta a tre quinti': the art. 183 diaria for the worker and each dependant, 3/5 of it (relocation_child_share 0.6) for each dependent child, each rounded. A worker who is not capofamiglia (art. 186 a) 4) is paid the diaria alone: no dependants. The days are those 'strettamente necessario al trasloco', up to 8 days after the furniture arrives: the caller's days.",
+        "transformation": "Each day of trasferta is paid at least twice the daily quota of the retribuzione di fatto of art. 208 (the monthly pay over 26): the engine pays that floor on the minimo, the seniority and the cash allowances; individual elements the worker states are not in it. A third less on a day without an overnight stay away; 10% less on a mission over a month or for a worker whose duties carry habitual travel. The employer may refund meals and lodging at cost instead (a piè di lista): then no diaria event is stated. The CCNL states no TFR rule for the diaria: the event states it. The operatori di vendita are left out of the diaria ('fatta eccezione per gli operatori di vendita', art. 183 of the 2026 text): their diaria fissa is the one agreed with the worker (Protocollo aggiuntivo per operatori di vendita art. 11, PDF p. 497), so levels OV1 and OV2 are paid the diaria the event states and none without it, with a notice (agreed_diaria). Art. 186 b) 4 of the 2026 text (PDF p. 204): on a transfer the capofamiglia is paid 'una diaria nella misura fissata per il personale in missione temporanea, per sé e per ciascun convivente a carico; per i figli conviventi a carico la diaria è ridotta a tre quinti': the art. 183 diaria for the worker and each dependant, 3/5 of it (relocation_child_share 0.6) for each dependent child, each rounded. A worker who is not capofamiglia (art. 186 a) 4) is paid the diaria alone: no dependants. The days are those 'strettamente necessario al trasloco', up to 8 days after the furniture arrives: the caller's days.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -8572,7 +8602,76 @@
           }
         ]
       }
-    }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "OV1",
+          "OV2"
+        ],
+        "daily_share": "0.5",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "confcommercio-tds-2026",
+              "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+              "kind": "associazione",
+              "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+              "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+            },
+            "page": "505",
+            "section": "Protocollo aggiuntivo 1 - Operatori di vendita - Art. 22, point 3",
+            "quote": "multa in misura non eccedente l’importo di mezza giornata di retribuzione"
+          },
+          "transformation": "Half of one day of pay: the monthly pay of the hourly base (fisso, scatti, contingenza, third element and individual elements) over the 26 of art. 214, the day an unjustified absence is deducted at. The commissions, which art. 15 counts in the retribuzione as a twelve-month average, are not in it. The four hours of art. 7 c. 4 L. 300/1970 still hold: the lower of the two caps applies. The fines of an unjustified absence are those of art. 7 ('Fermo restando quanto previsto dal precedente art. 7 per le assenze ingiustificate').",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-22T21:00:00Z",
+            "effective_from": "2024-04-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-22T21:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-22-ai-commercio-sales-operators-fine-diaria"
+          }
+        }
+      },
+      {
+        "levels": [
+          "OV1",
+          "OV2"
+        ],
+        "daily_share": "0.1",
+        "unjustified_absence": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "confcommercio-tds-2026",
+              "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+              "kind": "associazione",
+              "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+              "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+            },
+            "page": "495",
+            "section": "Protocollo aggiuntivo 1 - Operatori di vendita - Art. 7, letter a)",
+            "quote": "trattenuta della retribuzione giornaliera di fatto e multa non eccedente un importo pari al 10% (dieci per cento) della retribuzione stessa, nel caso di assenza fino a tre giorni"
+          },
+          "transformation": "10% of one day of pay for the fine of an unjustified absence, whatever its days, up to three: 'la retribuzione stessa' is 'la retribuzione giornaliera di fatto' of the sentence, a single day, not the sum withheld for the days of absence. The text can also be read as 10% of the pay of each day of absence; the lower cap is the reading more favourable to the worker, the general criterion for an ambiguous text. The day of pay is the monthly pay over the 26 of art. 214.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-22T21:00:00Z",
+            "effective_from": "2024-04-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-22T21:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-22-ai-commercio-sales-operators-fine-diaria"
+          }
+        }
+      }
+    ]
   },
   "verification": {
     "confidence": "verified",
@@ -9931,6 +10030,31 @@
         ],
         "findings": [
           "The board of a live-in worker had no value: art. 233 sets half, a third, a quarter and a fifth of the retribuzione di fatto of art. 212 where no local rule applies; the series starts on 1 April 2024, the start the bundle gives the renewal the 2026 Testo Unico consolidates."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-commercio-sales-operators-fine-diaria",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Protocol 1 (operatori di vendita) of the 2026 text: arts. 7 a) and 22 point 3 (PDF pp. 495 and 505), the caps of the fines, and art. 11 with its norma di interpretazione autentica (PDF pp. 497-498), the diaria fissa.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.fine_caps",
+          "work_rules.travel_allowance.agreed_diaria"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "The fines of levels OV1 and OV2 were capped only at the four hours of L. 300/1970: art. 22 caps them at half a day of pay, art. 7 a) at 10% of a day for an unjustified absence.",
+          "The diaria for the days not travelled (2/5, art. 11 a) had no input, and half of the diaria fissa entered no TFR base, extra month, ferie, residual leave or notice.",
+          "The note on the agreed diaria cited art. 11 at PDF p. 496: it is printed on p. 496, PDF p. 497.",
+          "Left open: whether half of the diaria fissa enters the sickness and injury pay of protocol art. 12, paid on the retribuzione di fatto."
         ]
       }
     ],

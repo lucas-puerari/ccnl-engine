@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ccnl_engine.default.event.board.policies import BOARD_DEFAULTS
+from ccnl_engine.default.event.fine.policies import FINE_DEFAULTS
 from ccnl_engine.default.event.fund import FUND_DEFAULTS
 from ccnl_engine.default.event.hardship import HARDSHIP_DEFAULTS
 from ccnl_engine.default.event.leave.policies import LEAVE_DEFAULTS
@@ -180,6 +181,7 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
     ),
     **TRAVEL_DEFAULTS,
     **BOARD_DEFAULTS,
+    **FINE_DEFAULTS,
     **FUND_DEFAULTS,
     **HARDSHIP_DEFAULTS,
     "SicknessEpisode.hospital_stays": requires_fact(
