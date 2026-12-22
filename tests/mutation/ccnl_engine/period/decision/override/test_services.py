@@ -13,6 +13,13 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from ccnl_engine import (
+    Employment,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+)
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.capability.trace.models import TraceState
@@ -32,6 +39,7 @@ from ccnl_engine.event.facade import (
     HolidayWorkEvent,
     NightShiftEvent,
     OvertimeEvent,
+    OvertimeKind,
     ShiftWorkEvent,
     SickLeaveEvent,
     TerminationTFREvent,
@@ -64,6 +72,7 @@ from ccnl_engine.events import (
     TrainingHoursEvent,
     WorkInjuryEvent,
 )
+from ccnl_engine.inputs import NoPensionFund, Permanent, Weekday
 from ccnl_engine.ledger.models import AccountKind
 from ccnl_engine.period.decision.override.services import (
     _RULES,
@@ -83,6 +92,7 @@ from ccnl_engine.period.services import (
     calculate_period,
 )
 from ccnl_engine.run.types import PeriodId
+from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
@@ -288,6 +298,45 @@ def test_shift_without_kind_compares_with_every_shift_band() -> None:
     chimica = load_ccnl("chimica-farmaceutica-federchimica")
     shift = _only((ShiftWorkEvent(_DAY, Decimal(12)),), chimica)
     assert shift.inputs["bundle_band[CHIM_TURNO_DIURNO]"] == Decimal("0.04")
+
+
+@pytest.mark.parametrize(
+    ("rest_day", "amount"),
+    [(Weekday.SUNDAY, "170.00"), (Weekday.MONDAY, "165.00")],
+    ids=["sunday", "monday"],
+)
+def test_a_caller_rate_follows_the_tiers_of_the_rest_day(
+    rest_day: Weekday, amount: str
+) -> None:
+    """Termali art. 24, 10 h at EUR 10 on a Sunday: 8 at 165% and 2 at 190%.
+
+    For a worker who rests on Monday the hours worked on Sunday are not known:
+    the caller's SUNDAY takes the first tier alone, 165%.
+    """
+    event = OvertimeEvent(
+        date(2026, 3, 15), Decimal(10), Decimal(10), kind=OvertimeKind.SUNDAY
+    )
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=date(2026, 3, 27),
+            employment=Employment(
+                ccnl_id="aziende-termali-federterme",
+                level_code="2",
+                contract_type=Permanent(),
+                seniority=new_hire(),
+                weekly_rest_day=rest_day,
+                pension_fund=NoPensionFund(),
+                tfr_treasury_fund=False,
+                roles=frozenset(),
+            ),
+            employer=EmployerProfile(headcount=Headcount(20)),
+            facts=PeriodFacts(events=(event,)),
+        )
+    )
+    (decision,) = [d for d in result.decisions if d.reason_code == CALLER_SUPPLIED_RATE]
+    (paid,) = [i for i in result.pay_items if i.item_id.endswith("_evt0")]
+    assert decision.amount == paid.amount == Decimal(amount)
 
 
 def test_values_left_to_the_ccnl_are_not_caller_supplied() -> None:

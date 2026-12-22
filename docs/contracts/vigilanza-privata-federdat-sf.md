@@ -32,9 +32,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-4 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-07-09 |
-| **Last review** | 2026-12-07 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2026-12-01 |
 
 ## Review history
@@ -68,6 +68,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, none.night_work, none.shift_work.<br>Left out: travel: kind expenses_only applied by hand. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
 | 2026-12-07 | claude-opus-5-5 (ai) | Art. 156 table from July 2026 and the end of level F, art. 143 ordinary-hour premiums, arts. 21 and 64 fund substitutes, on the page images of the CNEL scan. | corrected | Art. 156 (PDF p. 76): A-E 2003.05 / 1822.65 / 1534.00 / 1281.43 / 1188.57 in force from July 2026, 2032.24 / 1849.18 / 1556.29 / 1300.00 / 1207.14 from December 2026, as encoded; no F row.<br>Level F ends on 30 June 2026: a former F in the first months of D duties is classified E.<br>Art. 143 (PDF p. 72): Sunday night 50% and sixth-day 10% added as bands.<br>Arts. 21 and 64 (PDF pp. 16, 34): the two elements are owed on 14 payments in a 13-payment section. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Art. 164 of the CCNL of 9 July 2026 (PDF p. 80) and art. 147 of the CCNL of 4 May 2023 (PDF p. 80), both on the page image: the notice of the fiduciary services. | corrected | The notice was not encoded for want of a level F; the bundle has it (EUR 865.68 until June 2026) and the 2023 text gives it 15 days with C, D and E.<br>The two texts agree on every term: 15, 30 and 40 calendar days, from the middle or the end of the month, for both parties; arts. 124 (2023) and 141 (2026), p. 71, owe none during the probation. |
 
 ## Salary table
 
@@ -307,6 +308,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     SICKNESS COMPORTO (Art. 105): the job is kept for 240 days of several illnesses in a calendar year, 300 of one; the file keeps the 180 paid days.
     
     COMPORTO AND PAID DAYS (Artt. 101 and 105 (CNEL archive, PDF in base64), PDF p. 51, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848, sha256 6a3c337847f6be1a3bae390eff58b7d95b9ec2f7a21d79130cb6ae1519de3a29): 'ha diritto alla normale retribuzione netta mensile [...] per un periodo massimo di 180 giorni'; 'ha diritto alla conservazione del posto di lavoro per i seguenti periodi: - fino a 240 (duecentoquaranta) giorni di malattia riferibile a più episodi morbosi, nell'arco di un anno solare'. Modelled as sickness_rules.comporto_calendar_year with max_duration_days 240; day_bands end the pay on day 180 (day 181 on at 0) of the relapse chain.
+    
+    TERMINATION NOTICE (art. 164 of the CCNL of 9 July 2026): 15 calendar days for levels C, D and E (F until June 2026), 30 for B, 40 for A, at any service, the same for resignation; from the next 1st or 16th.
     
 
 ## Raw data

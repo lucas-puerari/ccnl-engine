@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-2 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-11-11 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2028-12-01 |
 
 ## Review history
@@ -68,6 +68,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 13 monthly pays. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Fondo TLC: D.I. 4 agosto 2023 art. 7 and 10, D.I. 1 settembre 2026 art. 1, INPS circ. 107/2023, read in the cited files by sha256. | corrected | Applied: the Fondo TLC by INPS sector and date.<br>The INPS sector is the employer's: industria or terziario. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Art. 43 Trasferte (PDF p. 84) read in the cited file by sha256; the renewal of 11 November 2025 checked for changes. | corrected | Applied: travel delegated to the company level. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Art. 50 of the coordinated text of 29 October 2026 (PDF p. 116), with art. 20 c. 8 (p. 32), the 5S scale (pp. 46-47), the quadri (p. 53) and the table of confluence (p. 203). | corrected | Art. 50 now prints two tables, by levels until 30 June 2026 and by areas from 1 July 2026; the table of confluence of the same text settles the mapping the earlier reading could not.<br>Only the old level 5 changes (1 1/2, 2, 2 1/2 months before, 2, 3, 4 after); every other column keeps its terms. |
 
 ## Salary table
 
@@ -305,6 +306,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     ADDITIONAL MONTHS: 13 (tredicesima only). Source: Art. 42, CCNL 12/11/2020. Quattordicesima not provided by this CCNL.
     
     INPS SECTOR AND FONDO TLC: the employers of the filiera are in the CIGO and CIGS (industria) or were in the FIS and CIGS (terziario): INPS circ. 107/2023 (sha256 20865780…, p. 2) names both, so the CCNL does not settle it and EmployerProfile.inps_sector chooses (meta.inps_sectors). The Fondo di solidarietà bilaterale per la Filiera delle Telecomunicazioni (D.I. 4 agosto 2023) charges every employer 0.45% (0.75% from February 2027) and an employer outside the CIGO also 0.80% in place of the FIS and CIGS: parameters.solidarity_funds, by sector and date, on the permanent workers and apprentices, not the dirigenti.
+    
+    TERMINATION NOTICE, special cases not read: the 15 days of a dismissal and the 3 days of a resignation on a change of the CRM/BPO contractor (Parte speciale CRM/BPO, p. 136) and the absence of notice of the worker recalled to arms who ends the employment (art. 35 c. 3, p. 94). The run takes the table of art. 50 in those cases.
     
 
 ## Raw data

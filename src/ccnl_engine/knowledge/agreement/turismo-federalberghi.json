@@ -754,6 +754,64 @@
           "transformation": "0.10% each of the pay of every run, the extra months included ('retribuzioni corrisposte'). The hotels (artt. 244-249) and the campeggi (artt. 282-287) have the same rates. Art. 249 c. 2: withheld from every worker who does not refuse in writing by the next pay period; art. 247 c. 2: the firm pays as much as its workers do. A refusal therefore leaves out both shares, and the fund is posted only when the employer names it in EmployerProfile.contractual_funds. Distinct from the 0.20% each of the bilateral bodies (art. 23).",
           "note": "Collection today: INPS circular 105 of 14 July 2021 opens the UniEmens code W551 to the firms of Federalberghi for the 'contributi per assistenza contrattuale stabiliti dai contratti di lavoro', under a convention to 31 December 2023 renewable once for three years; the UniEmens technical annex 4.34.0 of 30 November 2026, p. 189 (https://www.inps.it/content/dam/inps-site/pdf/prestazioni-e-servizi/uniemens-aziende-private/UniemensInd_AllegatoTecnico.pdf, sha256 df82a1f7bc00c3bbe54dfba76e4bafb10c3588631e774a7b29dfb7c77fb6a18a) lists W551 with no end date, while it prints one for the codes that ended. The act of renewal was not found, and the circular gives no rate and speaks of what the firms owe. A trade union summary of the 2014 text reads the rate on the paga base; art. 246, on the way to compute it, says the pay. The worker's share is not left out of the IRPEF base: no rule of art. 51 TUIR was found for it."
         }
+      },
+      {
+        "code": "quadrifor",
+        "description": "Quadrifor, formazione dei quadri, Art. 146",
+        "levels": [
+          "A",
+          "B"
+        ],
+        "employer": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "50.00"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          }
+        },
+        "on_statement": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-turismo-federalberghi-2010",
+              "title": "CCNL Turismo 20 febbraio 2010 (Federalberghi)",
+              "kind": "associazione",
+              "url": "https://www.federalberghi.it/ccnl/ccnl-turismo-20-febbraio-2010.aspx",
+              "sha256": "efa7c43d517ca4be8d13c5ec48cd48cb4106a88262231dbabdd92cc54adfb0a5"
+            },
+            "page": "135",
+            "section": "Articolo 146 - Formazione ed aggiornamento",
+            "quote": "Il contributo annuo a favore di Quadrifor è pari a euro 75,00, di cui euro 50,00 a carico dell’azienda ed euro 25,00 a carico del Quadro. (3) La decorrenza della contribuzione di cui al comma precedente sarà stabilita dalle parti, previa definizione di apposita convenzione e relativa armonizzazione statutaria."
+          },
+          "transformation": "50 EUR a year from the firm and 25 from the quadro, a twelfth a month, posted only when the employer names the fund in EmployerProfile.contractual_funds (the criterion of Commercio art. 259). The start of the periods is the start of the validity of this file, not the date of c. 3.",
+          "note": "The convention of c. 3 and its date were not found. Searched on 22 December 2026: the renewals of 18 January 2014 and 5 July 2024 and the accords of 30 March 2016, 30 November 2016, 9 February 2017 and 31 October 2018 on the site of Federalberghi, none of which names Quadrifor, and the page of Quadrifor for the firms (aziende.quadrifor.it), which names only art. 109 of the CCNL Terziario. A firm that does not pay it owes nothing here.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-22T20:29:02Z",
+            "effective_from": "2024-07-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-22T20:29:02Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-22-ai-turismo-federalberghi-seasonal-quadrifor"
+          }
+        }
       }
     ],
     "equalisation_element": {
@@ -1854,6 +1912,36 @@
           "verified_at": "2026-12-18T12:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-18-ai-turismo-federalberghi-fourteenth-july"
+        }
+      }
+    },
+    "seasonal_supplement": {
+      "bands": [],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-turismo-federalberghi-2010",
+            "title": "CCNL Turismo 20 febbraio 2010 (Federalberghi)",
+            "kind": "associazione",
+            "url": "https://www.federalberghi.it/ccnl/ccnl-turismo-20-febbraio-2010.aspx",
+            "sha256": "efa7c43d517ca4be8d13c5ec48cd48cb4106a88262231dbabdd92cc54adfb0a5"
+          },
+          "page": "180, 200",
+          "section": "Artt. 209 (aziende alberghiere) e 260 (complessi turistico-ricettivi dell'aria aperta) - Maggiorazioni",
+          "quote": "Fermi restando i valori della paga base nazionale, i contratti integrativi territoriali determinano le quote di maggiorazione della retribuzione per i lavoratori stagionali, tenendo conto della durata della stagione convenuta a quel livello"
+        },
+        "transformation": "No national rate: the share is EmployerProfile.seasonal_rate, taken on the paga base, the scatti and the allowances of the month ('retribuzione'), an element of the pay that counts in the extra months, the INPS and the TFR bases. It covers a fixed term stated seasonal or for a peak of the year, and any other fixed term of a seasonal business but a replacement and a service of up to three days. C. 3 extends it to the staff hired in the season by a business open all year in a seaside or climatic place: the engine does not know the place, so an unstated rate is a blocker in a seasonal business and a notice elsewhere.",
+        "note": "An agreement whose share is taken on other elements, or covers other workers, is stated as a monthly amount (EmployerProfile.second_level_elements) with a rate of zero. Example: the provincial agreement of Bolzano of 2 August 2024, art. 15 (p. 8, read on the page image, https://www.federalberghi.it/contratti/bolzano-alberghi-e-pe--02-08-2024_01.aspx, sha256 bd57e05be17c), 8% on paga base, contingenza and elemento provinciale, for every fixed term but a replacement; in force from 1 January 2024 to 31 December 2027. It is not in the bundle: its elemento provinciale is not either.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-22T20:29:02Z",
+          "effective_from": "2010-02-20",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T20:29:02Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-22-ai-turismo-federalberghi-seasonal-quadrifor"
         }
       }
     }
@@ -5000,6 +5088,10 @@
       {
         "kind": "info",
         "text": "EXTENDED FLEXIBILITY (Art. 114 c. 5, 2010 text, Federalberghi copy, PDF pp. 117-118): a worker on a programme of twelve and twenty-four weeks takes 116 hours of permits a year instead of the 104 of Art. 111 (108 in the stabilimenti balneari). State the role flessibilita_estesa in Employment.roles for the months of the year the programme covers: without it, or with the roles not stated, the ordinary pool accrues and no issue says so."
+      },
+      {
+        "kind": "info",
+        "text": "SEASONAL STAFF (Arts. 209 and 260, 2010 text, Federalberghi copy, PDF pp. 180 and 200): the territorial agreement sets a supplement on the pay of the staff hired for the season. State it as EmployerProfile.seasonal_rate, zero when no agreement sets one, and a business that closes to the public in the year with the option seasonal_business 'seasonal'. No provincial rate is in the bundle. An agreement that also counts its own provincial element, or covers every fixed term, as Bolzano does (2 August 2024, art. 15: 8% on paga base, contingenza and elemento provinciale), is not a seasonal_rate: state the provincial element and the amount of the supplement as SecondLevelElement entries (EmployerProfile.second_level_elements), with a seasonal_rate of zero."
       }
     ]
   },
@@ -5010,7 +5102,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "f630fa2ccbda735d134881da8b3703045ca5120f033e40080656f14393fd16f4",
+    "source_hash": "ce6ca44038701ff08b2a6489ef2674166cfe6d3fdf204026dfd771a06720c366",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7576,6 +7668,37 @@
           "The contributo di assistenza of the Commissione nazionale had no data: 0.10% each of the pay, posted only when the employer names it, since a worker may refuse it in writing.",
           "A worker on the flexibility extended to 12 and 24 weeks accrued 104 hours of permits: art. 114 c. 5 raises the pool to 116.",
           "The note on the premio di anzianità said Annex G is in none of the texts: it is on p. 346 of the Federalberghi copy. Its last step, the third decade, was reached by 31 May 2016 by every worker it protects."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-turismo-federalberghi-seasonal-quadrifor",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 82, 146, 205, 209, 210, 260 and 261 of the 2010 text, read on the clean Federalberghi copy (PDF pp. 104, 135, 179-180, 199-200), against the renewals of 2014 and 2024.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.seasonal_supplement",
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federalberghi.it/ccnl/ccnl-turismo-20-febbraio-2010.aspx",
+            "sha256": "efa7c43d517ca4be8d13c5ec48cd48cb4106a88262231dbabdd92cc54adfb0a5"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          }
+        ],
+        "findings": [
+          "Arts. 209 and 260 owe a seasonal worker a share of the pay set by the territorial agreement, and a run without it gave no issue: the employer now states the rate, and an unstated one is a blocker in a seasonal business.",
+          "Art. 146 (Quadrifor, 50 and 25 EUR a year for a quadro) had no data: a fund posted only when the employer names it, since the convention that starts it was not found."
         ]
       }
     ],

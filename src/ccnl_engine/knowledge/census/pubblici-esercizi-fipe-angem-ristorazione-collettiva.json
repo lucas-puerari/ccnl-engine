@@ -992,11 +992,14 @@
         "section": "Articolo 185"
       },
       "discriminant": "fonte",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.employer_funds",
+      "rule": "parameters.employer_funds",
       "calculation": "pension_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Review a contract-specific test of pension_fund:fonte and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.employer_funds."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_fipe_fonte_enrolment_fee_text.py::test_the_fee_falls_in_the_month_of_joining_alone[pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_fipe_fonte_enrolment_fee_text.py::test_the_month_of_hiring_asks_for_the_day_of_joining[pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+      ],
+      "remediation": "Recheck the linked tests against art. 185 c. 3 (PDF p. 129) and the operating instructions of Fon.Te. when either changes: 0.55% each side of the TFR base and the fee of 15.50 EUR at the enrolment, 11.88 of the employer and 3.62 of the worker"
     },
     {
       "id": "protected_leave_violence_extra_ninety",

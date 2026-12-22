@@ -140,7 +140,8 @@ class Allowance(BaseModel):
     ``in_global_pay=True``: its value enters the bases the CCNL measures on
     the "retribuzione globale di fatto" (domestico, chiarimento a verbale 5:
     "ivi incluse le indennità di vitto e alloggio"), the hourly base of the
-    time supplements and the daily quota of a holiday on a Sunday.
+    time supplements, the daily quota of a holiday on a Sunday, the notice
+    indemnity and the ferie left at the end of the employment.
     ``tfr_relevant_from`` dates the TFR relevance (Federalimentare art. 73).
     ``below_weekly_hours`` pays the allowance only to a worker whose stated
     ``Employment.weekly_hours`` is below it (Portieri art. 122 c. 2: B5 under

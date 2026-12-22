@@ -18,13 +18,17 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
+from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.seasonal.models import SeasonalBand, SeasonalSupplement
 from ccnl_engine.compensation.seasonal.rules import (
     SEASONAL_SUPPLEMENT,
     _element,
     engagement_rate,
+    seasonal_worker,
 )
+from ccnl_engine.compensation.seasonal.services import SEASONAL_RATE_UNKNOWN
 from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.employment.fixed_term.inputs import NaspiExclusion
 from ccnl_engine.errors import MissingRequiredFactError
 from ccnl_engine.inputs import (
     EmploymentPeriod,
@@ -83,6 +87,7 @@ def _run(
     *,
     contract: FixedTerm | Permanent | None = None,
     options: dict[str, str] | None = None,
+    rate: str | None = None,
 ) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -105,6 +110,7 @@ def _run(
                 options={"seasonal_business": "seasonal"}
                 if options is None
                 else options,
+                seasonal_rate=None if rate is None else Decimal(rate),
             ),
             facts=PeriodFacts(),
         )
@@ -178,3 +184,41 @@ def test_no_supplement_outside_a_seasonal_fixed_term(
 
     codes = {getattr(i, "allowance_code", None) for i in result.pay_items}
     assert SEASONAL_SUPPLEMENT not in codes
+
+
+@pytest.mark.parametrize(
+    ("rate", "amount"),
+    [("0.25", "423.17"), ("0.10", "338.54"), ("0", "338.54")],
+    ids=["better", "lower", "none"],
+)
+def test_a_better_territorial_rate_replaces_the_band(rate: str, amount: str) -> None:
+    """Art. 95 keeps the better provincial terms: 25% of 1,692.69 over 20%."""
+    result = _run(date(2026, 7, 31), rate=rate)
+
+    paid = [
+        i.amount
+        for i in result.pay_items
+        if getattr(i, "allowance_code", None) == SEASONAL_SUPPLEMENT
+    ]
+    assert paid == [Decimal(amount)]
+    assert SEASONAL_RATE_UNKNOWN not in {i.code for i in result.issues}
+
+
+@pytest.mark.parametrize(
+    ("contract", "options", "expected"),
+    [
+        (FixedTerm(naspi_exclusion=NaspiExclusion.SEASONAL), "seasonal", True),
+        (FixedTerm(naspi_exclusion=NaspiExclusion.SEASONAL), "ordinary", False),
+        (FixedTerm(naspi_exclusion=NaspiExclusion.REPLACEMENT), "seasonal", False),
+        (FixedTerm(), "seasonal", False),
+        (Permanent(), "seasonal", False),
+    ],
+    ids=["seasonal", "ordinary-business", "replacement", "not-stated", "permanent"],
+)
+def test_a_seasonal_worker_of_a_seasonal_business(
+    contract: FixedTerm | Permanent, options: str, *, expected: bool
+) -> None:
+    """Art. 89: both the closing business (c. 1) and the seasonal term (c. 2)."""
+    ccnl = load_ccnl("pubblici-esercizi-fipe-angem")
+    chosen = {"seasonal_business": options}
+    assert seasonal_worker(ccnl, contract, chosen) is expected

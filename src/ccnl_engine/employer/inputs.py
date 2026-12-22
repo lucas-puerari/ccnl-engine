@@ -160,6 +160,15 @@ class EmployerProfile:
             blocker on the employer cost only.
         second_level_rates: The supplements of the employer's agreement
             (:class:`SecondLevelRate`), in place of the CCNL bands of a work.
+        seasonal_rate: The share of the pay, from 0 to 1, the territorial agreement adds
+            for the staff hired for the season, on a CCNL that leaves it to that
+            agreement (Turismo art. 209: ``Decimal("0.08")``). ``Decimal(0)`` states
+            that no agreement sets one, or that its amount is a
+            :class:`SecondLevelElement`, as when it also counts a provincial element.
+            ``None`` means not known: a seasonal worker is paid none, with a
+            ``missing_fact`` blocker in a seasonal business and a notice in one open all
+            year. Where the CCNL prints its own bands (Pubblici esercizi art. 95) a
+            higher rate replaces them.
         options: The employer's choice of each option its CCNL offers
             (``parameters.employer_options``), by option code (Logistica
             art. 60 c. 7: ``{"patron_permits": "permits"}``).  An option
@@ -188,7 +197,8 @@ class EmployerProfile:
             ``solidarity_fund_covered``, ``extra_legem_fund_member`` or
             ``sickness_window_counting`` is not a bool, ``subsector`` is
             not a non-blank string, ``inail_rate`` is neither a non-negative
-            ``Decimal`` nor an :class:`InailCoverage` value, ``options``
+            ``Decimal`` nor an :class:`InailCoverage` value,
+            ``seasonal_rate`` is not a ``Decimal`` from 0 to 1, ``options``
             is not a mapping of strings, or ``territorial_shares`` is not a
             mapping of element codes to ``Decimal`` shares from 0 to 1.
     """
@@ -215,6 +225,7 @@ class EmployerProfile:
     second_level_elements: tuple[SecondLevelElement, ...] = ()
     inail_rate: Decimal | InailCoverage | None = None
     second_level_rates: tuple[SecondLevelRate, ...] = ()
+    seasonal_rate: Decimal | None = None
     options: Mapping[str, str] = field(default_factory=FrozenDict[str, str])
     territorial_shares: Mapping[str, Decimal] = field(
         default_factory=FrozenDict[str, Decimal]

@@ -54,7 +54,8 @@ class PensionFundEnrolment:
             company or goes to the Fondo Tesoreria.
         young_member: Whether the worker belongs to the members the CCNL
             favours for the age at enrolment (Cometa: enrolled after 5
-            February 2021 before turning 35), read only by a fund with a
+            February 2021, orafi after 31 December 2021, before turning
+            35), read only by a fund with a
             ``young_member_rate``; ``None`` when not stated.
         support_contract: Whether the worker is on a sostegno all'occupazione
             contract, or in the 24 months after its conversion (DMO art. 70

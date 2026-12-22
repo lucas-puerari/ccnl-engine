@@ -444,9 +444,17 @@
       "discriminant": "integrative_2024_2027_standard_award",
       "rule": "ccnl/turismo-federalberghi:equalisation_element",
       "calculation": "equalisation_element",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 13 cc. 1-9 (2024 pp. 10-11, read on the page images): A and B 296, 1-3 251, 4-5 222, 6S-7 178 EUR, for firms with no integrative agreement, but c. 3 ties the payment to the objectives 'definiti con accordo integrativo' and c. 4 to the dates 'stabilite nei contratti integrativi': without one nothing falls due, and cc. 10-14 then owe the guarantee element of November 2027, which is modelled. Needs a fact of the employer (the month an agreement sets and the share of the objectives reached); the days worked, part time and absorption of cc. 5-8 are those of the guarantee element."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_turismo_standard_award_text.py::test_the_award_is_paid_outside_every_institute[3-251]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_turismo_standard_award_text.py::test_the_award_is_paid_outside_every_institute[4-222]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_turismo_standard_award_text.py::test_the_award_is_paid_outside_every_institute[4-absorbed-122]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_turismo_standard_award_text.py::test_the_award_is_paid_outside_every_institute[6s-178]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_turismo_standard_award_text.py::test_the_award_is_paid_outside_every_institute[A-296]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_turismo_standard_award_text.py::test_the_tax_follows_the_agreement[ordinary]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_turismo_standard_award_text.py::test_the_tax_follows_the_agreement[substitute]"
+      ],
+      "remediation": "Recheck the linked tests against art. 13 cc. 1-9 (renewal of 2024, PDF pp. 10-11) at the next renewal: A and B 296, 1-3 251, 4-5 222, 6S-7 178 EUR. C. 3 ties the payment to the objectives and c. 4 to the dates of an integrative agreement, so nothing falls due without one, and the guarantee element of cc. 10-14 is owed then. The caller states the amount due as a BonusEvent: the national figure for the objectives reached, in proportion to the days worked (c. 5) and the part time (c. 6), less the treatments granted after 1 July 2024 (c. 8); kind productivity_bonus when the agreement meets the conditions of the substitute tax, bonus otherwise. C. 7 keeps it out of every institute and the TFR"
     },
     {
       "id": "equalisation_element_legacy_march_2016",
@@ -809,9 +817,9 @@
       "discriminant": "uninsured_clerical",
       "rule": "ccnl/turismo-federalberghi:hotel_injury",
       "calculation": "hotel_injury",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 229 (2010 p. 185, Titolo X aziende alberghiere; amounts read on the page image): clerical staff not insured by INAIL get the same protection, the employer insuring them or bearing the risk itself, with a 'massimale di almeno 7.746,85 euro per l'invalidità permanente e 5.164,57 euro per la morte' (15 and 10 million lire). The engine has no path for a lump-sum indemnity on permanent disability or death paid by the employer (WorkInjuryEvent pays the temporary-incapacity days only), and the indemnity is an insurance sum, not payroll. Needs an employer insurance-indemnity event (disability degree, death) with the CCNL floor and its tax treatment (art. 6 c. 2 TUIR, replacement income), then a test of both floors."
+      "remediation": "Art. 229 (Federalberghi copy, PDF p. 186): the clerical staff not insured by law 'beneficia della stessa tutela con facoltà del datore di lavoro di assumere in proprio il rischio conseguente o provvedere attraverso una forma di assicurazione', with 'un massimale di almeno 7.746,85 euro per l'invalidità permanente e 5.164,57 euro per la morte'. A cover of a risk, by a policy or by the firm itself, up to a ceiling and with no scale by degree: an insurance sum paid once on a permanent disability or a death, not pay of a period, and no run posts it. C. 2 sets no indemnity for the days of absence. If 'la stessa tutela' is read to reach them too, they are those of arts. 170 and 172, which the injury rules pay to a worker of any category; only the refund, that the firm or its insurer then bears in place of INAIL, would differ"
     },
     {
       "id": "hourly_pay_extras_four_hour_minimum",
@@ -931,7 +939,7 @@
         "tests/knowledge/ccnl_engine/fund/test_turismo_covelco_text.py::test_a_worker_who_refused_leaves_out_both_shares",
         "tests/knowledge/ccnl_engine/fund/test_turismo_covelco_text.py::test_unnamed_it_is_a_notice"
       ],
-      "remediation": "Arts. 246-247 (campeggi 284-285): the fund covelco, 0.10% each of the pay of the run, is posted only when the employer names it in EmployerProfile.contractual_funds, with a notice otherwise: art. 249 c. 2 lets a worker refuse in writing, and art. 247 c. 2 then leaves out the firm's share too. INPS code W551 is in the UniEmens annex of 30 November 2026 with no end date; the convention of circular 105/2021 can last to 31 December 2026 at most: recheck the collection in 2027."
+      "remediation": "Arts. 246-247 (campeggi 284-285): the fund covelco, 0.10% each of the pay of the run, is posted only when the employer names it in EmployerProfile.contractual_funds, with a notice otherwise: art. 249 c. 2 lets a worker refuse in writing, and art. 247 c. 2 then leaves out the firm's share too. INPS code W551 is in the UniEmens annex of 30 November 2026 with no end date; the convention of circular 105/2021 can last to 31 December 2026 at most: recheck the collection in 2027 (issue #2782)."
     },
     {
       "id": "joint_commission_contribution_local_hotel_optional",
@@ -1651,12 +1659,19 @@
         "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
         "section": "Art. 209 commi 1–3"
       },
-      "discriminant": "seasonal_hotel",
-      "rule": "ccnl/turismo-federalberghi:seasonal_supplement",
+      "discriminant": "EmployerProfile.seasonal_rate",
+      "rule": "ccnl/turismo-federalberghi:parameters.seasonal_supplement",
       "calculation": "seasonal_supplement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 209 cc. 1-3 (Federalberghi copy, PDF p. 180) owes the supplement and leaves its rates, by length of the season, for shorter engagements and for the businesses open all year in seaside or climatic places, to the territorial agreements: no national rate exists. Today the caller can state only the monthly amount, an EmployerProfile.second_level_elements, and a seasonal worker without it gets no issue. Missing: an input for the territorial rate, applied to the pay as parameters.seasonal_supplement does for Pubblici esercizi art. 95, the option seasonal_business on this CCNL, and an issue when a seasonal worker has no rate stated; or the provincial agreements in force with their rates"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_seasonal_supplement_text.py::test_an_unstated_rate_blocks_a_seasonal_business",
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_seasonal_supplement_text.py::test_an_unstated_rate_is_a_notice_elsewhere",
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_seasonal_supplement_text.py::test_the_territorial_rate_raises_the_pay[no-agreement]",
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_seasonal_supplement_text.py::test_the_territorial_rate_raises_the_pay[open-all-year]",
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_seasonal_supplement_text.py::test_the_territorial_rate_raises_the_pay[peak]",
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_seasonal_supplement_text.py::test_the_territorial_rate_raises_the_pay[seasonal-business]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 209 and 260 (Federalberghi copy, PDF pp. 180 and 200) at the next renewal. No national rate exists: the employer states the one of its territorial agreement (EmployerProfile.seasonal_rate) for the staff hired for the season, by the length of the season or of a shorter engagement (cc. 1-2); unstated, it is a blocker in a seasonal business (option seasonal_business) and a notice in one open all year (c. 3). No provincial rate is in the bundle; Bolzano, agreement of 2 August 2024 art. 15, sets 8% also on its elemento provinciale: it is stated as second-level elements with a zero rate"
     },
     {
       "id": "seniority_increments_ordinary_levels",
@@ -1911,12 +1926,16 @@
         "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
         "section": "Art. 146"
       },
-      "discriminant": "quadro and convention triggering Quadrifor contribution",
+      "discriminant": "EmployerProfile.contractual_funds",
       "rule": "ccnl/turismo-federalberghi:training_fund",
       "calculation": "training_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 146 (2010, PDF p. 135 of the Federalberghi copy) sets 75 EUR a year for a quadro, 50 of the firm and 25 of the worker, but c. 3 leaves the start to the parties, 'previa definizione di apposita convenzione'. Missing: that convention or its date. The renewals of 2014 and 2024 do not name Quadrifor, and Quadrifor's page for the firms (aziende.quadrifor.it, December 2026) names only art. 109 of the CCNL Terziario. With the date, a fund as agenzie-viaggio-fiavet art. 141."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_turismo_quadrifor_text.py::test_a_twelfth_of_each_share_when_named[turismo-federalberghi]",
+        "tests/knowledge/ccnl_engine/fund/test_turismo_quadrifor_text.py::test_unnamed_it_is_a_notice_for_the_quadri_alone[4]",
+        "tests/knowledge/ccnl_engine/fund/test_turismo_quadrifor_text.py::test_unnamed_it_is_a_notice_for_the_quadri_alone[A]"
+      ],
+      "remediation": "Art. 146 c. 2: 50 EUR a year of the firm and 25 of the quadro, the fund quadrifor, posted only when the employer names it in EmployerProfile.contractual_funds. C. 3 leaves the start to a convention that was not found (searched: the renewals of 2014 and 2024, the accords of 2016 to 2018 and the site of Quadrifor): recheck the linked tests if it is"
     },
     {
       "id": "union_dues_voluntary_one_percent",
@@ -2002,7 +2021,7 @@
       "calculation": "working_time",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 114 bis (2014 renewal pp. 15-17, untouched by the 2024 renewal; hotels, open-air complexes, ports and mountain huts; not permanent part-timers; 'in via sperimentale'): hours over 40 a week are compensated within 8 weeks, otherwise added to the permit pool of art. 111 and paid with the overtime premium; hours under 40 are recovered within 13 weeks, otherwise debited from the permits (at most 64 h a year from 2016); a 26-week programme adds 30 minutes of permit for each week beyond 13; a 52-week programme by company agreement up to 128 h. The engine has no multi-week ledger of a Turismo flexibility programme: FlexibilityWeekEvent credits a permit per week by band (LeaveRules.flexibility) but cannot settle the excess left after 8 weeks as permit plus overtime premium, nor debit the shortfall after 13 weeks. Needs a programme ledger carried in the opening balance (weeks, hours over and under, settlement deadlines), then a knowledge test with an 8-week window ending in an uncompensated excess."
+      "remediation": "Whether art. 114 bis (2014 renewal, PDF pp. 15-17) is in force is open, so it is not built. C. 2 adopts it 'in via sperimentale nell'arco della vigenza del presente contratto': the renewal of 2014 ran to 31 August 2016 (art. 199) and the accord of 9 February 2017, letter d), fixed its expiry at 31 December 2018. Art. 199 c. 3 kept its effects until the next renewal, 1 July 2024. The parties undertook a joint evaluation at the renewal (dichiarazione a verbale), and the renewal of 5 July 2024 neither names nor confirms it; its closing clause only says that the single text will include the CCNL of 2010 and that of 2014. Missing: the single text, or a statement of the parties. If it is in force: hours over 40 are compensated within 8 weeks or added to the permits of art. 111 with the overtime premium paid; hours under 40 are recovered within 13 weeks or taken from the permits, at most 64 hours a year; 26 and 52 weeks by c. 7, up to 128 hours. The engine has no ledger of the weeks"
     },
     {
       "id": "working_time_historical_2010_annual_bank_leave",

@@ -397,12 +397,15 @@
         "document_id": "fipe-ccnl-2018-02-08",
         "section": "Articolo 11"
       },
-      "discriminant": "company",
+      "discriminant": "BonusEvent.kind \"productivity_bonus\"",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:bonus_pdr",
       "calculation": "bonus_pdr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule and input facts for bonus_pdr/company; collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_fipe_result_bonus_text.py::test_the_premio_counts_for_no_other_institute",
+        "tests/knowledge/ccnl_engine/variable_pay/test_fipe_result_bonus_text.py::test_the_premio_takes_the_substitute_tax"
+      ],
+      "remediation": "Recheck the linked tests against art. 11 (PDF p. 27) at the next renewal: c. 1 leaves the amount to the second-level agreement, stated by the caller as a BonusEvent; c. 4 keeps it out of every institute; c. 6 gives a seasonal business the supplement of art. 95 in its place. The amount due without an agreement is the row equalisation_element_company_2027"
     },
     {
       "id": "company_supplement_catering_transfer",
@@ -430,9 +433,9 @@
       "discriminant": "company",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:company_supplement",
       "calculation": "company_supplement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule and input facts for company_supplement/company; collect a specific test."
+      "remediation": "Art. 18 c. 1 (PDF p. 34) sets no pay: 'la contrattazione integrativa territoriale [...] può regolamentare, in via sperimentale, sistemi di retribuzione che prevedano la corresponsione con cadenza mensile degli elementi salariali differiti e/o il conglobamento di ulteriori elementi', the TFR left out. The national text pays the 13th and the 14th at their dates (arts. 183-184); only a territorial agreement may pay their ratei monthly, and none is in the bundle. A firm under such an agreement is outside the rows of this census: the engine has no monthly payment of the ratei, and an element stated by the caller would be paid on top of the extra months"
     },
     {
       "id": "equalisation_element_company_2027",
@@ -667,7 +670,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_fipe_seasonal_supplement_text.py::test_the_seasonal_fixed_term_pay_is_raised_by_the_engagement[season-8]",
         "tests/knowledge/ccnl_engine/compensation/test_fipe_seasonal_supplement_text.py::test_the_seasonal_fixed_term_pay_is_raised_by_the_engagement[two-months-15]"
       ],
-      "remediation": "Recheck parameters.seasonal_supplement against art. 95 c. 1 (PDF p. 87) at the next renewal; the employer states the seasonal business (option seasonal_business, art. 89 c. 1) and the agreed term; a more favourable provincial agreement is not modelled."
+      "remediation": "Recheck parameters.seasonal_supplement against art. 95 c. 1 (PDF p. 87) at the next renewal; the employer states the seasonal business (option seasonal_business, art. 89 c. 1) and the agreed term; a more favourable provincial agreement is EmployerProfile.seasonal_rate, paid in place of a lower band."
     },
     {
       "id": "fixed_term_seasonal_caution_withholding",
@@ -1162,9 +1165,9 @@
       "discriminant": "annex_c_contribution",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:meal_benefit",
       "calculation": "meal_benefit",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement meal_benefit/annex_c_contribution per Allegato C, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Allegato C c. 1 (PDF p. 201), 'Ogni pasto deve essere composto da un primo piatto, un secondo con contorno, pane, frutta (o equivalente) ed una bevanda': the composition of the meal, no amount and no effect on the pay. The price the worker pays is c. 2, row meal_benefit_annex_c_price; the supply is art. 151, row meal_benefit_daily_meals"
     },
     {
       "id": "meal_benefit_annex_c_price",
@@ -1206,12 +1209,15 @@
         "document_id": "fipe-ccnl-2018-02-08",
         "section": "Articolo 151"
       },
-      "discriminant": "daily_meals",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem:meal_benefit",
-      "calculation": "meal_benefit",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement meal_benefit/daily_meals per Articolo 151, including eligibility and amount; collect a variant-specific pytest node."
+      "discriminant": "BoardTakenEvent.meals",
+      "rule": "work_rules.board_prices.meal",
+      "calculation": "board_price",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_daily_meals_text.py::test_two_meals_a_day_come_off_the_net_alone",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_daily_meals_text.py::test_a_worker_who_opted_out_pays_no_meal"
+      ],
+      "remediation": "Recheck the linked tests against art. 151 (PDF p. 114) and Allegato C (p. 201) at the next renewal: up to two meals a day, each at the price withheld from the net pay (row meal_benefit_annex_c_price); c. 3 keeps the supply out of the pay and the contributions. The caller states the meals taken; a worker who opted out in writing takes none"
     },
     {
       "id": "night_work_alberghi_diurni",
@@ -1337,13 +1343,18 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_fipe_seasonal_rest_text.py::test_a_contract_ended_at_its_term_cumulates_the_fractions",
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seasonal_rest_text.py::test_a_late_end_in_an_ordinary_business_cumulates_the_fractions",
         "tests/knowledge/ccnl_engine/working_time/test_fipe_seasonal_rest_text.py::test_a_permanent_worker_has_no_seasonal_rest",
         "tests/knowledge/ccnl_engine/working_time/test_fipe_seasonal_rest_text.py::test_the_extension_never_pays_less_than_the_cumulated_days",
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seasonal_rest_text.py::test_the_overtime_in_an_ordinary_business_is_paid",
         "tests/knowledge/ccnl_engine/working_time/test_fipe_seasonal_rest_text.py::test_the_rest_extends_the_contract_and_its_ratei_by_26ths",
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seasonal_rest_text.py::test_the_rest_is_for_a_seasonal_worker_of_a_seasonal_business[ordinary-business]",
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seasonal_rest_text.py::test_the_rest_is_for_a_seasonal_worker_of_a_seasonal_business[reason-not-stated]",
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seasonal_rest_text.py::test_the_rest_is_for_a_seasonal_worker_of_a_seasonal_business[replacement]",
         "tests/knowledge/ccnl_engine/working_time/test_fipe_seasonal_rest_text.py::test_the_rested_overtime_of_a_seasonal_worker_is_not_paid[opted-out]",
         "tests/knowledge/ccnl_engine/working_time/test_fipe_seasonal_rest_text.py::test_the_rested_overtime_of_a_seasonal_worker_is_not_paid[rested]"
       ],
-      "remediation": "Recheck work_rules.time_supplements.overtime_bank_share 0, overtime_bank_fixed_term_only and rest_extension_26ths against art. 127 (PDF p. 100) at the next renewal; the caller states the rested hours banked and the extended last day (EmploymentPeriod.ended_on after FixedTerm.term_ends_on); the 13th and 14th of the extended term take the higher of 26ths and cumulated days over their window, the ferie month by month (worker-favourable reading); the TFR keeps its own rule and accrues on the extension (c. 4, worker-favourable reading)."
+      "remediation": "Recheck work_rules.time_supplements.overtime_bank_share 0, overtime_bank_seasonal_only and rest_extension_26ths against arts. 89 and 127 (PDF pp. 85 and 100) at the next renewal; the caller states the rested hours banked and the extended last day (EmploymentPeriod.ended_on after FixedTerm.term_ends_on); the 13th and 14th of the extended term take the higher of 26ths and cumulated days over their window, the ferie month by month (worker-favourable reading); the TFR keeps its own rule and accrues on the extension (c. 4, worker-favourable reading)."
     },
     {
       "id": "parental_leave_hourly",
@@ -1477,9 +1488,11 @@
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_fipe_fonte_rates_text.py::test_fonte_collects_055_percent_from_each_side"
+        "tests/knowledge/ccnl_engine/pension_fund/test_fipe_fonte_rates_text.py::test_fonte_collects_055_percent_from_each_side",
+        "tests/knowledge/ccnl_engine/pension_fund/test_fipe_fonte_enrolment_fee_text.py::test_the_fee_falls_in_the_month_of_joining_alone[pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_fipe_fonte_enrolment_fee_text.py::test_the_month_of_hiring_asks_for_the_day_of_joining[pubblici-esercizi-fipe-angem]"
       ],
-      "remediation": "Recheck the linked test against Articolo 185 when the text changes"
+      "remediation": "Recheck the linked tests against art. 185 c. 3 (PDF p. 129) and the operating instructions of Fon.Te. when either changes: 0.55% each side and the fee of 15.50 EUR at the enrolment, 11.88 of the employer and 3.62 of the worker"
     },
     {
       "id": "pension_fund_fonte",
@@ -1666,7 +1679,7 @@
       "calculation": "temporary_work",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement temporary_work/balneari_extra_20_percent per Articolo 164, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Art. 164 c. 4 (PDF p. 120): 'Il personale extra assunto negli stabilimenti balneari per prestazioni temporanee, per rinforzi o sostituzioni, ha diritto alla retribuzione maggiorata del 20 per cento'. The extra rates of c. 3 are in parameters.hourly_pay.rates; open: whether the 20% raises that rate or the ordinary pay of the level, and a rate raised by the sub-sector (EmployerProfile.subsector stabilimenti_balneari). Until then the caller states the 20% as PeriodFacts.hourly_pay_elements. Close it with the other rows of the balneari and collect a test"
     },
     {
       "id": "temporary_work_extra_hourly_rate",
@@ -1676,12 +1689,16 @@
         "document_id": "fipe-ccnl-2018-02-08",
         "section": "Articolo 164"
       },
-      "discriminant": "extra_hourly_rate",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem:temporary_work",
+      "discriminant": "Employment.roles \"extra\"",
+      "rule": "parameters.hourly_pay",
       "calculation": "temporary_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement temporary_work/extra_hourly_rate per Articolo 164, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_extras_text.py::test_each_service_is_paid_at_least_four_hours",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_extras_text.py::test_a_territorial_rate_adds_to_the_national_one",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_extras_text.py::test_a_seasonal_business_adds_no_supplement_to_the_rate"
+      ],
+      "remediation": "Recheck the linked tests against art. 164 cc. 1 and 3 (PDF pp. 119-120) at the next renewal. The rates of 2018-2021 are replaced by those of temporary_work_renewal_extra_hourly; each service is paid at least four hours (maintainer decision of 2026-12-07 on the same words of the CCNL Turismo). A territorial or better rate is what PeriodFacts.hourly_pay_elements adds; c. 2, the share of the service percentage, belongs to the percentage-paid staff (rows base_salary_service_percentage and following)"
     },
     {
       "id": "temporary_work_extra_surroga",
@@ -1691,12 +1708,14 @@
         "document_id": "fipe-ccnl-2018-02-08",
         "section": "Articolo 104"
       },
-      "discriminant": "extra_surroga",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem:temporary_work",
+      "discriminant": "Employment.roles \"extra\"",
+      "rule": "parameters.hourly_pay",
       "calculation": "temporary_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule and input facts for temporary_work/extra_surroga; collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_extras_text.py::test_the_rate_pays_the_ratei_the_leave_and_the_tfr"
+      ],
+      "remediation": "Recheck the linked test against arts. 104 and 164 c. 3 at the next renewal. Art. 104 (PDF pp. 90-91) sets when a worker may be hired as an extra ('una durata non superiore a tre giorni', for special services): the caller states the role; the pay is the all-inclusive rate of art. 164"
     },
     {
       "id": "temporary_work_renewal_extra_hourly",
@@ -1706,12 +1725,17 @@
         "document_id": "fipe-accordo-integrativo-2024-06-26",
         "section": "Articolo 164"
       },
-      "discriminant": "renewal_extra_hourly",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem:temporary_work",
+      "discriminant": "Employment.roles \"extra\"",
+      "rule": "parameters.hourly_pay.rates",
       "calculation": "temporary_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement temporary_work/renewal_extra_hourly per Articolo 164, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_extras_text.py::test_the_hourly_rates_of_the_extra_staff[june-2025]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_extras_text.py::test_the_hourly_rates_of_the_extra_staff[june-2026]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_extras_text.py::test_the_hourly_rates_of_the_extra_staff[june-2027]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_extras_text.py::test_the_hourly_rates_of_the_extra_staff[december-2027]"
+      ],
+      "remediation": "Recheck parameters.hourly_pay.rates against the table of the accordo integrativo of 26 June 2024 (p. 7) at the next renewal: the printed totals are kept where the rounded increments differ by a cent"
     },
     {
       "id": "termination_notice_all",
