@@ -58,7 +58,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-12-06 |
-| **Last review** | 2026-12-19 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2027-06-01 |
 
 ## Review history
@@ -116,6 +116,7 @@ minimo contrattuale.
 | 2026-12-19 | claude-opus-5-5 (ai) | The sickness of section two, art. 77 cc. 7-8. | corrected | An employer of section two paid the sickness of section one (art. 63). Art. 77 c. 8 pays the net pay in full for 6 months and at half for 6 more, within 30 months; c. 7 keeps the job 15 months. |
 | 2026-12-19 | claude-opus-5-5 (ai) | The EPA of the minimum tables and the apprentice percentage of art. 57. | corrected | The base salary summed the minimo and the EPA, so the apprentice percentage reduced the EPA too; art. 57 c. 8 applies it 'sul minimo contrattuale' and the tables print the EPA apart: the EPA is now an allowance paid whole to the apprentices (maintainer decision of 2026-12-19). |
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 50 c. 2 (pp. 63-64), the elements of the Priamo contribution base. | corrected | Priamo was computed on the TFR base of the month, which also holds the EDRs of 2011 and 2021 the clause does not list; it is now the sum of the listed elements (minimo, EPA, scatti, superminimi, indennità di funzione). |
+| 2026-12-22 | claude-opus-5-6 (ai) | Priamo enrolment fee: the fund's nota informativa of 29 October 2026, scheda 'I costi' (PDF p. 9). | corrected | The enrolment fee of Priamo, 5.16 EUR of the employer and 5.16 of the worker, was not modelled. |
 
 ## Salary table
 

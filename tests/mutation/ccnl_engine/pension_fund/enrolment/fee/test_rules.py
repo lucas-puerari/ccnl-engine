@@ -29,7 +29,7 @@ def _due(
     enrolment = PensionFundEnrolment(
         "FONTE", Decimal("0.0055"), tfr_to_fund=True, enrolled_on=enrolled_on
     )
-    return enrolment_fee_due(_FONTE, enrolment, hired, competence)
+    return enrolment_fee_due(_FONTE, enrolment, hired, competence, 0)
 
 
 @pytest.mark.parametrize(
@@ -83,7 +83,7 @@ def _timed(
     enrolment = PensionFundEnrolment(
         "FONTE", Decimal("0.0055"), tfr_to_fund=True, enrolled_on=enrolled_on
     )
-    return enrolment_fee_due(fund, enrolment, hired, competence)
+    return enrolment_fee_due(fund, enrolment, hired, competence, 0)
 
 
 def _charged(
@@ -194,15 +194,15 @@ def test_a_fee_of_the_contributors_alone(
     )
     unknown = replace(enrolment, enrolled_on=None)
     asked = expected == _FEE
-    assert enrolment_fee_due(fund, enrolment, _HIRED, _HIRED) == expected
-    assert enrolment_fee_due(fund, unknown, _HIRED, _HIRED).unknown is asked
+    assert enrolment_fee_due(fund, enrolment, _HIRED, _HIRED, 0) == expected
+    assert enrolment_fee_due(fund, unknown, _HIRED, _HIRED, 0).unknown is asked
 
 
 def test_a_fund_without_a_fee_charges_none() -> None:
     """A fund whose bundle holds no fee asks for no day of joining."""
     fund = _FONTE.model_copy(update={"enrolment_fee": None})
     enrolment = PensionFundEnrolment("FONTE", Decimal("0.0055"), tfr_to_fund=True)
-    assert enrolment_fee_due(fund, enrolment, _HIRED, _HIRED) == EnrolmentFeeDue()
+    assert enrolment_fee_due(fund, enrolment, _HIRED, _HIRED, 0) == EnrolmentFeeDue()
 
 
 def test_the_day_of_joining_must_be_a_date() -> None:

@@ -605,11 +605,13 @@
         "section": "Allegato II, punto N"
       },
       "discriminant": "apprentice",
-      "rule": "ccnl/farmacie-private-h121:pension_contribution",
-      "calculation": "pension_contribution",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement FON.TE coverage for apprentices."
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_farmacie_private_fonte_text.py::test_an_apprentice_has_the_same_conditions"
+      ],
+      "remediation": "Recheck Allegato II, lettera N at the next renewal."
     },
     {
       "id": "pension_contribution_fonte",
@@ -620,11 +622,14 @@
         "section": "Art. 81"
       },
       "discriminant": "fonte",
-      "rule": "ccnl/farmacie-private-h121:pension_contribution",
-      "calculation": "pension_contribution",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement FON.TE contributions based on TFR wage after six months."
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_farmacie_private_fonte_text.py::test_the_private_pharmacies_from_the_seventh_month",
+        "tests/knowledge/ccnl_engine/pension_fund/test_farmacie_private_fonte_text.py::test_a_worker_long_in_service_owes_from_the_joining"
+      ],
+      "remediation": "Recheck art. 81 at the next renewal."
     },
     {
       "id": "regional_allowances_negotiated",
