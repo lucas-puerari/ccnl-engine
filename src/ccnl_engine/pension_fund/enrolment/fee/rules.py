@@ -51,7 +51,7 @@ def enrolment_fee_due(
     enrolment: PensionFundEnrolment,
     hired: date | None,
     competence: date,
-    first_due: int = 0,
+    first_due: int,
 ) -> EnrolmentFeeDue:
     """Return the fee of the enrolment the run of ``competence`` charges.
 
