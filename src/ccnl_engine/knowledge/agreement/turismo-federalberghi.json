@@ -4996,6 +4996,10 @@
       {
         "kind": "source",
         "text": "APPRENTICESHIP DURATIONS: 2012 accordo art. 2 c. 1, PDF p. 2, 'da qualsiasi azienda del settore Turismo, di qualsiasi dimensione'; art. 13 c. 1 PDF p. 7, '2, 3, 4, 5, 6s  36' and '6  24'; annex 4 PDF p. 42, '2° livello – durata massima 48 mesi', '3° livello – durata massima 48 mesi', '4° livello – durata massima 42 mesi'. https://www.lavoro.gov.it/temi-e-priorita/orientamento-e-formazione/focus-on/Apprendistato/Documents/turismo-assoturismo.pdf sha256 9785d1f8ad113da809ed760ddb4339fbfbe61e368c77307c15bc8be18f8db4ac. 2014 renewal art. 14 bis cc. 1-2 PDF p. 12, '2*, 3*  46  60', '4*  40  45', '2, 3  34  60', '4, 5, 6s  34  45', '6  22  30'; 'I valori indicati al comma 1 sono applicabili qualora ricorra almeno una delle seguenti condizioni'. https://www.federalberghi.it/download/download.aspx?file=240a858d-9cdd-492d-b6d0-c88cdc96e524&listId=d04a4141-fcf1-42a7-a41e-a14861df68d4 sha256 c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356. Asterisk denotes artisan-like profiles only. The 2017, 2018 and 2024 texts inspected do not replace these tables."
+      },
+      {
+        "kind": "info",
+        "text": "EXTENDED FLEXIBILITY (Art. 114 c. 5, 2010 text, Federalberghi copy, PDF pp. 117-118): a worker on a programme of twelve and twenty-four weeks takes 116 hours of permits a year instead of the 104 of Art. 111 (108 in the stabilimenti balneari). State the role flessibilita_estesa in Employment.roles for the months of the year the programme covers: without it, or with the roles not stated, the ordinary pool accrues and no issue says so."
       }
     ]
   },
@@ -5006,7 +5010,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "7909b79bdb2a9893254fea965e06ac5acb15c29fab6c5bb104b9057da8aad6ad",
+    "source_hash": "f630fa2ccbda735d134881da8b3703045ca5120f033e40080656f14393fd16f4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
