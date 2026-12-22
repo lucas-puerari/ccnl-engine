@@ -575,7 +575,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/contoterzismo-caiagromec",
       "ruleset_version": "2026.2",
-      "source_hash": "c8befa084469b63a37c5f3e3998494526f5c4fba3c30d31df856720c9092b0b1",
+      "source_hash": "b3879d23b12b5aa487364b229928b3caf67ea8454c54ab9a771fb402a2a14532",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/contoterzismo-caiagromec.json.gz"
@@ -3081,7 +3081,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "2406e43d6aa286f9ccc54b936a669264ebda1332f63be52fe68d3d82e14bbcb9",
+      "source_hash": "76dea1ff54cef6e33c464513f8d41f4cc679038299dff0d35894497af686216d",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/contoterzismo-caiagromec.json.gz",
