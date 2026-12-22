@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import pytest
 
 from ccnl_engine.catalog.loaders import (
@@ -11,6 +13,7 @@ from ccnl_engine.catalog.loaders import (
     get_ccnl,
     list_contracts,
     load_ccnl,
+    resolve_contract,
     search_ccnls,
 )
 from ccnl_engine.errors import UnknownCcnlError
@@ -74,6 +77,11 @@ class TestGetCcnl:
         assert [get_ccnl(info.ccnl_id) for info in summaries] == list(summaries)
         with pytest.raises(AssertionError):
             get_ccnl("E042")
+
+    def test_an_identifier_of_another_repository_resolves(self) -> None:
+        """A repository may name a CCNL outside the slug shape of the bundle."""
+        own = replace(list_contracts()[0], ccnl_id=CcnlId("Own_CCNL"))
+        assert resolve_contract((*list_contracts(), own), "Own_CCNL") is own
 
     def test_lookup_by_cnel_code(self) -> None:
         """Lookup by CNEL code returns the matching ContractSummary."""
