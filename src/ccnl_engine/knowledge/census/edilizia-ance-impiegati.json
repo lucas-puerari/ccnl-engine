@@ -1196,11 +1196,11 @@
         "section": "Art. 71 PREAVVISO DI LICENZIAMENTO E DI DIMISSIONI"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Notice period or pay in lieu by category and service.; Notice ranges one to four months, half on resignation; pay in lieu.; Office dismissal/resignation notice varies by category and service; absent notice requires substitute indemnity.; Employer can deduct missing resignation notice indemnity from sums owed to office employee.; Office dismissal requires category- and service-specific notice or pay in lieu.; Office employee resignation/dismissal without notice triggers substitute indemnity.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.notice",
+      "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model termination_notice (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "remediation": "The two tables of art. 71 are encoded and tested in tests/knowledge/ccnl_engine/termination/test_ance_impiegati_notice_text.py. Still to model: the terms by level at the end of an apprenticeship, counted from the end of the training."
     },
     {
       "id": "trained_worker_adaptation_all",

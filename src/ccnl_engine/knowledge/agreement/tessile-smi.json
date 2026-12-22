@@ -91,9 +91,9 @@
         "text": "COMPORTO OF SEVERAL ILLNESSES (Malattia - conservazione del posto, PDF p. 18, https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf, sha256 58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3): 'il periodo di conservazione del posto si considera nell'ambito di un periodo mobile da determinare con riferimento ai 909 giorni di calendario immediatamente precedenti. Il periodo di conservazione del posto di 13 mesi è pari a 394 giorni di calendario.' Modelled as sickness_rules.comporto_windows: 394 days within 909 days before the day. The pay bands count by illness ('per i primi quattro mesi di ogni malattia'); those of the quadri are not stated."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: quoted article is only clerical; other categories, levels including 2S/3S, and renewal continuity need verification.",
-        "capability": "termination_notice"
+        "kind": "info",
+        "capability": "termination_notice",
+        "text": "TERMINATION NOTICE, special cases not read: the month of the assistants of cotton spinning (coadiutori di assistenti di filatura, Capitolo VIII, p. 171 of the text of 2022), the terms of the travelling salespeople (Allegato, art. 16, p. 207), and the ferie and the marriage leave a notice may not overlap (renewal of 2024, p. 35)."
       }
     ]
   },
@@ -1996,7 +1996,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "fe21982f197b2bb554f9b4cded1bbe94e4e55dc8718c80a6de5032526a9f138c",
+    "source_hash": "e692528c19727339f4f449b3e1cda9197d0790be15ee2f6a67599e14a4ab7488",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2999,6 +2999,568 @@
           "note": "Not modelled: the treatment before 1 January 2025 (artt. 94, 101, 111 of the CCNL of 31 January 2022); the fixed-term comporto of a third of the contract (art. 29). The rank of a short event counts every earlier event of the year the caller does not state exempt (SicknessEpisode.short_absence_exempt: the oncological and degenerative illnesses and the certified menstrual syndromes). Intermedi have no category in the engine: an intermedio stated as impiegato takes these rules."
         }
       }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "8",
+            "7"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 2,
+          "acts_from": "2025-01-01"
+        },
+        {
+          "levels": [
+            "8",
+            "7"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 3,
+          "acts_from": "2025-01-01"
+        },
+        {
+          "levels": [
+            "8",
+            "7"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4,
+          "acts_from": "2025-01-01"
+        },
+        {
+          "levels": [
+            "8",
+            "7"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 2,
+          "acts_from": "2025-01-01",
+          "starts": "same_day"
+        },
+        {
+          "levels": [
+            "8",
+            "7"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 3,
+          "acts_from": "2025-01-01",
+          "starts": "same_day"
+        },
+        {
+          "levels": [
+            "8",
+            "7"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 4,
+          "acts_from": "2025-01-01",
+          "starts": "same_day"
+        },
+        {
+          "levels": [
+            "6",
+            "5"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15,
+          "acts_from": "2025-01-01"
+        },
+        {
+          "levels": [
+            "6",
+            "5"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 2,
+          "acts_from": "2025-01-01"
+        },
+        {
+          "levels": [
+            "6",
+            "5"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 3,
+          "acts_from": "2025-01-01"
+        },
+        {
+          "levels": [
+            "6",
+            "5"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15,
+          "acts_from": "2025-01-01",
+          "starts": "same_day"
+        },
+        {
+          "levels": [
+            "6",
+            "5"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 2,
+          "acts_from": "2025-01-01",
+          "starts": "same_day"
+        },
+        {
+          "levels": [
+            "6",
+            "5"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 3,
+          "acts_from": "2025-01-01",
+          "starts": "same_day"
+        },
+        {
+          "levels": [
+            "4",
+            "3S",
+            "3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "days": 21,
+          "acts_from": "2025-01-01"
+        },
+        {
+          "levels": [
+            "4",
+            "3S",
+            "3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "acts_from": "2025-01-01"
+        },
+        {
+          "levels": [
+            "4",
+            "3S",
+            "3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 1,
+          "days": 15,
+          "acts_from": "2025-01-01"
+        },
+        {
+          "levels": [
+            "4",
+            "3S",
+            "3"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 21,
+          "acts_from": "2025-01-01",
+          "starts": "same_day"
+        },
+        {
+          "levels": [
+            "4",
+            "3S",
+            "3"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "acts_from": "2025-01-01",
+          "starts": "same_day"
+        },
+        {
+          "levels": [
+            "4",
+            "3S",
+            "3"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "days": 15,
+          "acts_from": "2025-01-01",
+          "starts": "same_day"
+        },
+        {
+          "levels": [
+            "2S",
+            "2"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "days": 14,
+          "acts_from": "2025-01-01"
+        },
+        {
+          "levels": [
+            "2S",
+            "2"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "days": 21,
+          "acts_from": "2025-01-01"
+        },
+        {
+          "levels": [
+            "2S",
+            "2"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 1,
+          "acts_from": "2025-01-01"
+        },
+        {
+          "levels": [
+            "2S",
+            "2"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 14,
+          "acts_from": "2025-01-01",
+          "starts": "same_day"
+        },
+        {
+          "levels": [
+            "2S",
+            "2"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 21,
+          "acts_from": "2025-01-01",
+          "starts": "same_day"
+        },
+        {
+          "levels": [
+            "2S",
+            "2"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "acts_from": "2025-01-01",
+          "starts": "same_day"
+        },
+        {
+          "levels": [
+            "1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "days": 7,
+          "acts_from": "2025-01-01"
+        },
+        {
+          "levels": [
+            "1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "days": 7,
+          "acts_from": "2025-01-01",
+          "starts": "same_day"
+        }
+      ],
+      "starts": "day_after",
+      "suspended_by": [
+        "sickness"
+      ],
+      "suspended_on": [
+        "dismissal"
+      ],
+      "tfr_base": true,
+      "apprentice_end_days": 15,
+      "fixed_term_resignation": {
+        "bands": [
+          {
+            "levels": [
+              "8",
+              "7"
+            ],
+            "causes": [
+              "resignation"
+            ],
+            "up_to_months": 60,
+            "months": 1,
+            "acts_from": "2025-01-01",
+            "starts": "same_day"
+          },
+          {
+            "levels": [
+              "8",
+              "7"
+            ],
+            "causes": [
+              "resignation"
+            ],
+            "up_to_months": 120,
+            "months": 1,
+            "days": 15,
+            "acts_from": "2025-01-01",
+            "starts": "same_day"
+          },
+          {
+            "levels": [
+              "8",
+              "7"
+            ],
+            "causes": [
+              "resignation"
+            ],
+            "months": 2,
+            "acts_from": "2025-01-01",
+            "starts": "same_day"
+          },
+          {
+            "levels": [
+              "6",
+              "5"
+            ],
+            "causes": [
+              "resignation"
+            ],
+            "up_to_months": 60,
+            "days": 22,
+            "acts_from": "2025-01-01",
+            "starts": "same_day"
+          },
+          {
+            "levels": [
+              "6",
+              "5"
+            ],
+            "causes": [
+              "resignation"
+            ],
+            "up_to_months": 120,
+            "months": 1,
+            "acts_from": "2025-01-01",
+            "starts": "same_day"
+          },
+          {
+            "levels": [
+              "6",
+              "5"
+            ],
+            "causes": [
+              "resignation"
+            ],
+            "months": 1,
+            "days": 15,
+            "acts_from": "2025-01-01",
+            "starts": "same_day"
+          },
+          {
+            "levels": [
+              "4",
+              "3S",
+              "3"
+            ],
+            "causes": [
+              "resignation"
+            ],
+            "up_to_months": 60,
+            "days": 10,
+            "acts_from": "2025-01-01",
+            "starts": "same_day"
+          },
+          {
+            "levels": [
+              "4",
+              "3S",
+              "3"
+            ],
+            "causes": [
+              "resignation"
+            ],
+            "up_to_months": 120,
+            "days": 15,
+            "acts_from": "2025-01-01",
+            "starts": "same_day"
+          },
+          {
+            "levels": [
+              "4",
+              "3S",
+              "3"
+            ],
+            "causes": [
+              "resignation"
+            ],
+            "days": 22,
+            "acts_from": "2025-01-01",
+            "starts": "same_day"
+          },
+          {
+            "levels": [
+              "2S",
+              "2"
+            ],
+            "causes": [
+              "resignation"
+            ],
+            "up_to_months": 60,
+            "days": 7,
+            "acts_from": "2025-01-01",
+            "starts": "same_day"
+          },
+          {
+            "levels": [
+              "2S",
+              "2"
+            ],
+            "causes": [
+              "resignation"
+            ],
+            "up_to_months": 120,
+            "days": 10,
+            "acts_from": "2025-01-01",
+            "starts": "same_day"
+          },
+          {
+            "levels": [
+              "2S",
+              "2"
+            ],
+            "causes": [
+              "resignation"
+            ],
+            "days": 15,
+            "acts_from": "2025-01-01",
+            "starts": "same_day"
+          },
+          {
+            "levels": [
+              "1"
+            ],
+            "causes": [
+              "resignation"
+            ],
+            "days": 3,
+            "acts_from": "2025-01-01",
+            "starts": "same_day"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "filctem-tessile-rinnovo-2024-11-11",
+              "title": "Ipotesi di accordo di rinnovo del CCNL Tessile-Abbigliamento-Moda, 11 novembre 2024 (Filctem CGIL)",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+              "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3",
+              "published_on": "2024-11-11"
+            },
+            "page": "10",
+            "section": "Art. 29 - Contratto a tempo determinato",
+            "quote": "In caso di risoluzione anticipata del contratto a termine - rispetto alla scadenza prevista - ad opera del lavoratore, trova applicazione l’articolo ....... del vigente contratto in materia di preavviso. Le durate ivi indicate, anche ai fini della determinazione dell’indennità sostitutiva del preavviso, sono ridotte alla metà."
+          },
+          "transformation": "Read on the page image: the renewal strikes out the exception that kept the operai of the 2022 text at one or two whole weeks, so every fixed-term worker who resigns before the term owes half of the notice. A month counts 30 days and a half day is dropped, the shorter obligation of the worker who owes it: 1 1/2 months are 22 days, 3 weeks 10, 1 week 3.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-22T20:32:44Z",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-22T20:32:44Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-22-ai-tessile-smi-notice"
+          }
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "filctem-tessile-rinnovo-2024-11-11",
+            "title": "Ipotesi di accordo di rinnovo del CCNL Tessile-Abbigliamento-Moda, 11 novembre 2024 (Filctem CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3",
+            "published_on": "2024-11-11"
+          },
+          "page": "34-35",
+          "section": "Art. ... - Risoluzione del rapporto e preavviso",
+          "quote": "8°-7° | 6°-5° | 4°-3° | 2°: Fino a 5 anni 2 mesi | 1,5 mesi | 3 sett | 2 sett; da 5 a 10 anni 3 mesi | 2 mesi | 1 mese | 3 sett; Oltre 10 anni 4 mesi | 3 mesi | 1,5 mesi | 1 mese. Per i lavoratori inquadrati al 1° livello il preavviso è fissato in una settimana. [...] La presente nuova disciplina del preavviso contrattuale avrà decorrenza dal 1° gennaio 2025. Fino a tale data restano in vigore gli artt. 96, 104 e 114 del CCNL 31 gennaio 2022."
+        },
+        "transformation": "Read on the page image. One table for operai, intermedi, impiegati and quadri replaces arts. 96, 104 and 114 of 2022 from 1 January 2025 (acts_from), for either party; the text says weeks and no longer working weeks: 7, 14 and 21 calendar days, a half month 15. 2S and 3S follow 2 and 3 ('Le suddivisioni super [...] non sono autonomi livelli', art. 52 A, p. 70 of the text of 2022, left as it is by the renewal, p. 14). A resignation runs 'dalla data della ricevuta di invio' (same_day); no start is set for a dismissal: the day after the act, the mid-month start of 2022 is gone. The sick worker 'non può essere considerato [...] in preavviso di licenziamento' (art. 62, p. 19): sickness suspends the notice of a dismissal. The notice 'anche se sostituito dalla corrispondente indennità, sarà computato nella anzianità agli effetti della maturazione del TFR': read as the indemnity in the TFR base, as for Federterme and Assaeroporti. Art. 31 B of 2022 (p. 47): 15 days at the end of an apprenticeship, not touched by the renewal.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-22T20:32:44Z",
+          "effective_from": "2025-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T20:32:44Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-22-ai-tessile-smi-notice"
+        }
+      }
     }
   },
   "verification": {
@@ -3224,6 +3786,32 @@
           "The bundle paid 60% of the carenza and 75% of the INPS days to day 180: from 2025 the carenza is 100%, or 66%/50% for the second and later short events of the year, and the operai get the whole net pay to day 180 and 50% to the comporto.",
           "Impiegati had the operai rules: four months of each illness in full, then half.",
           "The 456 days of a worker with a disability added."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-tessile-smi-notice",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The notice of the renewal of 11 November 2024 (PDF pp. 10, 14, 19, 34-35, on the page image) and, for the levels and the apprentices, arts. 31 B and 52 of the text of 2022 (PDF pp. 47, 70).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          },
+          {
+            "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2022%2Ff3495dfe-2d54-44fa-8603-be436ddfe900%2F20308.pdf",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "The renewal replaces the three articles of 2022 (operai one or two working weeks, intermedi and impiegati in months from the middle or end of the month) with one table by level and service from 1 January 2025: the 2022 terms are not in force and are not encoded.",
+          "The renewal strikes out the operai exception of art. 29: the early resignation of any fixed-term worker is at half."
         ]
       }
     ]
