@@ -670,7 +670,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_fipe_seasonal_supplement_text.py::test_the_seasonal_fixed_term_pay_is_raised_by_the_engagement[season-8]",
         "tests/knowledge/ccnl_engine/compensation/test_fipe_seasonal_supplement_text.py::test_the_seasonal_fixed_term_pay_is_raised_by_the_engagement[two-months-15]"
       ],
-      "remediation": "Recheck parameters.seasonal_supplement against art. 95 c. 1 (PDF p. 87) at the next renewal; the employer states the seasonal business (option seasonal_business, art. 89 c. 1) and the agreed term; a more favourable provincial agreement is not modelled."
+      "remediation": "Recheck parameters.seasonal_supplement against art. 95 c. 1 (PDF p. 87) at the next renewal; the employer states the seasonal business (option seasonal_business, art. 89 c. 1) and the agreed term; a more favourable provincial agreement is EmployerProfile.seasonal_rate, paid in place of a lower band."
     },
     {
       "id": "fixed_term_seasonal_caution_withholding",

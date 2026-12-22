@@ -88,6 +88,7 @@ class OvertimeBand(BaseModel):
     ``shift_workers`` keeps an overtime band to the turnisti
     (``OvertimeEvent.in_periodic_shift``) when ``True``, to the others when
     ``False`` (Federmeccanica art. 7: a column for each); ``None``, to all;
+    ``after_night_shift`` to that following a night shift of so many hours;
     ``role``, to an ``Employment.roles`` code, replacing the general band;
     ``occasional`` to occasional overtime (``OvertimeEvent.non_occasional``
     false) when ``True``, to the other when ``False``, to all when ``None``.
@@ -114,6 +115,7 @@ class OvertimeBand(BaseModel):
     premium_base: HourlyBaseMethod | None = None
     hour_base: HourlyBaseMethod | None = None
     shift_workers: bool | None = None
+    after_night_shift: Decimal | None = Field(default=None, gt=Decimal(0))
     occasional: bool | None = None
     hour_paid: bool = True
     exception: str | None = None
@@ -127,7 +129,8 @@ def _unconditional_keys(band: OvertimeBand) -> list[str]:
         ``kind/column/role`` for each kind and column (both columns without
         ``shift_workers``); none for a band with a threshold or a context.
     """
-    if band.required_context_kinds or _has_threshold(band):
+    context = band.required_context_kinds or band.after_night_shift
+    if context or _has_threshold(band):
         return []
     shift = band.shift_workers
     columns = (True, False) if shift is None else (shift,)
@@ -263,11 +266,8 @@ class TimeSupplements(BaseModel):
             if overlap.bands_overlap(found, overlap.overtime_terms)
         }
         if collisions:
-            details = "; ".join(f"{k}: {c}" for k, c in sorted(collisions.items()))
-            msg = (
-                "Ambiguous OvertimeBand collisions (missing threshold or predicate): "
-                + details
-            )
+            msg = "Ambiguous OvertimeBand collisions (missing threshold or predicate): "
+            msg += "; ".join(f"{k}: {c}" for k, c in sorted(collisions.items()))
             raise ValueError(msg)
         return bands
 

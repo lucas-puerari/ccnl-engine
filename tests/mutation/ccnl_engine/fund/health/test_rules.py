@@ -44,6 +44,7 @@ def _ctx(
         "RunContext",
         SimpleNamespace(
             request=SimpleNamespace(
+                employer=SimpleNamespace(subsector=None),
                 contract_type=contract,
                 employment_period=EmploymentPeriod(
                     date(2026, 1, 15), ends, probation_until=probation

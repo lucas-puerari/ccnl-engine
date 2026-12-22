@@ -41,11 +41,16 @@
         "section": "Art. 21"
       },
       "discriminant": "non_operai_over_18_pre_1990",
-      "rule": "ccnl/chimica-affini-pmi-unionchimica:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.hire_cohorts",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 21 C: 5 weeks + 2 days (27 days) for groups 1-3 hired up to 31 July 1990 with more than 18 years. Not modelled: LeaveEntitlementTier has no hire-date bound, and the cohort has 36 years of service in 2026. Needs a hired_until on the tier if a case appears."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_hired_by_1990_text.py::test_the_ferie_of_the_workers_hired_by_july_1990[impiegato]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_hired_by_1990_text.py::test_the_ferie_of_the_workers_hired_by_july_1990[quadro]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_hired_by_1990_text.py::test_the_ferie_of_the_workers_hired_by_july_1990[hired-in-august]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_hired_by_1990_text.py::test_the_ferie_of_the_workers_hired_by_july_1990[operaio]"
+      ],
+      "remediation": "Recheck art. 21 at the next renewal."
     },
     {
       "id": "annual_leave_operai_over_10_years",
@@ -82,6 +87,22 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "No clause-specific bundle value and engine calculation found for Art. 9 (qualification_change; cited: considerata utile per il 50% della sua entità agli effetti delle ferie). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
+    },
+    {
+      "id": "apprentice_notice_during_training",
+      "institute": "termination_notice",
+      "variant": "apprentice",
+      "discriminant": "applies_when.trigger = run",
+      "rule": "TERMINATION NOTICE: art. 62 (Chimica - Concia), operai of levels A to D 6 or 15 working days; impiegati and qualifica speciale by area and service; quadri 4 months; the indemnity in the TFR base. Levels B, C and D hold operai and impiegati: the file gives each the category of its level (operaio for B and C, impiegato for D) and the engine admits no other, so the notice of an impiegato of B or C, or of an operaio of D, is not reached. From 23 February 2026 a resignation after certified training paid by the company adds one month (EmploymentPeriod.training_hours above 0; 0 for none or when the company waives it). A withdrawal at the end of the apprenticeship gives one month (apprentice_end_days); a withdrawal during it, one month too in the text, still takes the band of the level. The other sectors of the unified CCNL (plastica e gomma, abrasivi, vetro, ceramica) are not distinguished.",
+      "calculation": "ccnl/chimica-affini-pmi-unionchimica:coverage.notes",
+      "state": "absent",
+      "remediation": "Give the notice rules a term for an apprentice who leaves before the end of the training (one month, art. 62); meanwhile state the notice given in the event.",
+      "origin": "seeded",
+      "links": {
+        "limitations": [
+          "chimica-affini-pmi-unionchimica/apprentice_notice_during_training"
+        ]
+      }
     },
     {
       "id": "base_salary_apprentice_chimica_concia",
@@ -777,8 +798,12 @@
       "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "General comporto has 215/260 working days; extra 90 unpaid disability days and no seniority are not encoded; add and test."
+      "scenarios": [
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_unionchimica_disability.py::test_the_ninety_working_days[first-day]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_unionchimica_disability.py::test_the_ninety_working_days[ninetieth]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_unionchimica_disability.py::test_the_ninety_working_days[ninety-first]"
+      ],
+      "remediation": "The 90 unpaid working days are encoded (cumulation.disability) and tested in tests/mutation/ccnl_engine/sickness/cumulation/test_unionchimica_disability.py. Still open: the clause stops 'l'anzianità in riferimento ad ogni istituto' on those days, and the engine goes on accruing ratei, TFR and seniority."
     },
     {
       "id": "sickness_fixed_term_quarter_max_six_months",
@@ -908,8 +933,10 @@
       "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Ordinary notice bands exist but applicability to apprentices is not established; collect an apprentice-specific notice test."
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_chimica_pmi.py::test_the_end_of_an_apprenticeship_gives_one_month"
+      ],
+      "remediation": "One month (art. 62, PDF p. 261) at the end of the training is encoded (apprentice_end_days). Still open: a withdrawal during the training takes the band of the level, not the month; it needs a term for it in the notice rules."
     },
     {
       "id": "termination_notice_fixed_term_resignation",

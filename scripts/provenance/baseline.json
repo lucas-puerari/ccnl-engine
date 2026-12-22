@@ -200,6 +200,9 @@
     }
   },
   "open_limitations": {
+    "agreement/chimica-affini-pmi-unionchimica.json": [
+      "chimica-affini-pmi-unionchimica/apprentice_notice_during_training"
+    ],
     "agreement/marittimi-industria-armatoriale.json": [
       "marittimi-industria-armatoriale/una_tantum_2024_2025"
     ],

@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
+| **Limits of this contract** | termination_notice |
 
-0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-02-23 |
-| **Last review** | 2026-12-19 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2028-12-01 |
 
 ## Review history
@@ -69,6 +69,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 21 of the CCNL (Chimica - Concia, PDF pp. 149-150), the ferie by group and seniority. | corrected | The bundle gave every worker 25 days beyond ten years; art. 21 gives the operai (group 4) 23 days from ten to 18 years and 25 beyond.<br>Not modelled: 27 days for the workers of groups 1-3 hired up to 31 July 1990 with more than 18 years. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Punto 11 of the renewal of 8 March 2019 (PDF pp. 8-9): ENFEA and ENFEA Salute contributions and the element of a firm outside them; the renewals of 2023 and 2026 checked for changes. | corrected | The bundle had no contractual funds: ENFEA (72 EUR a year, 60 with an RLS) and ENFEA Salute (120 EUR a year) added, with the 25 EUR x 13 element owed by a firm outside either.<br>ENFEA Salute: the written renunciation and the end of cover are left to the fund's regulation, not modelled. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Tabelle retributive Chimica - Concia of the ipotesi of 23 February 2026 (PDF p. 18), every level at the five tranches. | confirmed | All 40 values match the minimo of 31/12/2025 plus the tranches of 01/01/2026, 01/04/2027, 01/12/2027, 01/06/2028 and 01/12/2028.<br>The 'aumento a regime' column is off by a cent on A, B, F and H against the sum of the tranches: a rounding of the text; the tranches govern. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Artt. 17, 21 and 62 of the text of 2010 (PDF pp. 146, 149, 261) and art. 45 of the ipotesi of 23 February 2026 (PDF p. 11), read on the page images. | corrected | Art. 45, from 1 January 2026: 90 more days of comporto for a certified disability, without pay; they were past the comporto.<br>Art. 17, note: the maggiorazioni of the quadri are a share of the monthly pay over 165; they were on 175.<br>Art. 21 C: 27 days of ferie for impiegati and quadri hired by 31 July 1990; they had 25.<br>Art. 62: one month of notice at the end of an apprenticeship; the band of the level applied. The month of a withdrawal during the training stays open.<br>Not modelled: the seniority the 90 days of art. 45 stop for every institute. |
 
 ## Salary table
 
@@ -117,6 +118,13 @@ Destination levels: `A`
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
+
+!!! warning "chimica-affini-pmi-unionchimica/apprentice_notice_during_training · termination_notice · impact yes · open"
+    TERMINATION NOTICE: art. 62 (Chimica - Concia), operai of levels A to D 6 or 15 working days; impiegati and qualifica speciale by area and service; quadri 4 months; the indemnity in the TFR base. Levels B, C and D hold operai and impiegati: the file gives each the category of its level (operaio for B and C, impiegato for D) and the engine admits no other, so the notice of an impiegato of B or C, or of an operaio of D, is not reached. From 23 February 2026 a resignation after certified training paid by the company adds one month (EmploymentPeriod.training_hours above 0; 0 for none or when the company waives it). A withdrawal at the end of the apprenticeship gives one month (apprentice_end_days); a withdrawal during it, one month too in the text, still takes the band of the level. The other sectors of the unified CCNL (plastica e gomma, abrasivi, vetro, ceramica) are not distinguished.
+
+    **Applies when:** `termination_notice` applies; contract type in apprentice.
+
+    **Remediation:** Give the notice rules a term for an apprentice who leaves before the end of the training (one month, art. 62); meanwhile state the notice given in the event.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -308,9 +316,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     APPRENTICE SENIORITY (Art. 1 Disciplina dell'apprendistato, p. 4 of the renewal of 26 July 2016): the apprenticeship does not count for the institutes tied to seniority; no increment during it (seniority_increments.apprentice_amount 0.00).
     
-    SICKNESS 2026 (ipotesi of 23 February 2026, art. 45 Chimica - Concia, PDF p. 11, https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf, sha256 25943682585c00199c06bfdc8e6310e32d2d2742e5e61aa766176deca9f5a2c1): 'Per i lavoratori con disabilità certificata ai sensi della Legge n. 68/99 [...] il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni, Durante tale ulteriore periodo di conservazione del posto di lavoro non decorrerà la retribuzione': the further 90 days keep the job and pay nothing, as the days past the comporto, which the engine pays with the INPS share alone. The aspettativa for grave cases (6, from 2026 10 months) is unpaid.
-    
-    TERMINATION NOTICE: art. 62 (Chimica - Concia), operai of levels A to D 6 or 15 working days; impiegati and qualifica speciale by area and service; quadri 4 months; the indemnity in the TFR base. Levels B, C and D hold operai and impiegati: the level's category is the default, an impiegato of B or C, or an operaio of D, states Employment.category. From 23 February 2026 a resignation after certified training paid by the company adds one month (EmploymentPeriod.training_hours above 0; 0 for none or when the company waives it). The apprentice's one month and the other sectors of the unified CCNL (plastica e gomma, abrasivi, vetro, ceramica) are not distinguished.
+    SICKNESS 2026 (ipotesi of 23 February 2026, art. 45 Chimica - Concia, PDF p. 11, https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf, sha256 25943682585c00199c06bfdc8e6310e32d2d2742e5e61aa766176deca9f5a2c1): 'Per i lavoratori con disabilità certificata ai sensi della Legge n. 68/99 [...] il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni. Durante tale ulteriore periodo [...] non decorrerà la retribuzione e l'anzianità in riferimento ad ogni istituto'. The 90 days are working days as the comporto they lengthen, at rate 0, for a worker with the role certified_disability (cumulation.disability). The engine does not stop the seniority of those days: ratei, TFR and increments go on as on the other sick days, and the run says so (issue sickness_disability_accrual_not_stopped). The aspettativa for grave cases (6, from 2026 10 months) is unpaid.
     
 
 ## Raw data

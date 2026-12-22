@@ -10,9 +10,12 @@ fine di ciascun mese."  The renewal of 14 May 2024 leaves the article.
 
 An act of 10 March 2026 against a service since 1 June 2025, level 4: 15
 days from the 11th to the 25th for an operaio, from the 16th to the 30th for
-an impiegato.  Art. 16 (p. 25): none in probation.  Art. 24 (p. 34): 15 days
-at the end of an apprenticeship.  Art. 55 B (p. 55): a dismissal for grave
-faults loses the indemnity.
+an impiegato.  The month of art. 2121 c.c. counts each element with the extra
+months that pay it: minimo, contingenza and IAR (1445.65 + 519.99 + 78.84) x
+14 / 12 = 2385.2267, the EDR, out of the fourteenth, 10.33 x 13 / 12 =
+11.1908; half of 2396.4175 is 1198.21.  Art. 16 (p. 25): none in
+probation.  Art. 24 (p. 34): 15 days at the end of an apprenticeship.  Art.
+55 B (p. 55): a dismissal for grave faults loses the indemnity.
 """
 
 from __future__ import annotations
@@ -75,6 +78,7 @@ def test_the_start_of_the_term(category: WorkerCategory, first: str, last: str) 
         terminate(_OPERAIO._replace(category=category), _ACT), "notice_indemnity_due"
     )
 
+    assert due.amount == Decimal("1198.21")
     assert due.inputs["indemnity_months"] == Decimal("0.5")
     assert due.inputs["unworked_days"] == "15"
     assert due.inputs["notice_first_day"] == first

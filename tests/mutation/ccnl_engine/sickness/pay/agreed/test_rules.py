@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -24,16 +25,18 @@ _FIRST = date(2026, 3, 5)
 _HALF = Decimal("0.5")
 
 
-def _rules(probation_until: date | None = None) -> SickPayRules:
+def _rules(
+    probation_until: date | None = None, *, episode: SicknessEpisode = _EPISODE
+) -> SickPayRules:
     """Return rules whose treatment pays 0.5 on day 4, 5 March, alone.
 
     Returns:
         The rules of a CCNL that pays after the probation.
     """
 
-    def treatment(episode: SicknessEpisode, _history: SicknessHistory) -> object:
+    def treatment(asked_of: SicknessEpisode, _history: SicknessHistory) -> object:
         def day(index: int, on: date) -> CcnlDay:
-            asked = (episode, index, on) == (_EPISODE, 4, _FIRST)
+            asked = (asked_of, index, on) == (episode, 4, _FIRST)
             return CcnlDay(False, _HALF if asked else Decimal(0), Decimal(1))
 
         return day
@@ -90,3 +93,20 @@ def test_the_treatment_is_of_the_whole_pay() -> None:
 
     assert pay(terms) == Decimal(300)
     assert pay(SicknessTerms()) == Decimal(0)
+
+
+def test_an_illness_inps_denies_pays_the_share_at_the_whole_rate() -> None:
+    """The base keeps the employer's 0.25, the diaria takes the CCNL 0.5.
+
+    300.00 x 0.25 = 75.00 and 1,300 x 6 / 26 x 0.5 = 150.00: 225.00.
+    """
+    denied = replace(_EPISODE, inps_recognized=False)
+    segment = _segment(worker="0.25", inps="0")
+    terms = SicknessTerms(agreed_share=Decimal(1300))
+    share = Decimal(6) / Decimal(26)
+
+    rules = _rules(episode=denied)
+    paid = treatment_pay(segment, denied, rules, terms, Decimal(300), share)
+
+    assert ccnl_rate(segment, denied, rules, terms) == _HALF
+    assert paid.quantize(Decimal("0.0001")) == Decimal(225)

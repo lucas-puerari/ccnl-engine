@@ -3,10 +3,14 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 
 from ccnl_engine.apprenticeship.completion import training_end
-from ccnl_engine.compensation.element.indemnity import indemnity_allowances
+from ccnl_engine.compensation.element.indemnity import (
+    extra_months_unpaid,
+    indemnity_allowances,
+)
 from ccnl_engine.employer.option.models import SEASONAL, SEASONAL_SEASONAL
 from ccnl_engine.employer.option.rules import option_choice
 from ccnl_engine.employment.apprentice.inputs import Apprentice
@@ -19,7 +23,6 @@ from ccnl_engine.variable_pay.travel.agreed.services import run_pay_share
 
 if TYPE_CHECKING:
     from datetime import date
-    from decimal import Decimal
 
     from ccnl_engine.calendar.holiday.models import NationalHolidays
     from ccnl_engine.employment.category.models import WorkerCategory
@@ -80,6 +83,8 @@ class NoticeTerms:
             cash allowances and the pay share of an agreed diaria.
         yearly_payments: Monthly payments of a year (13 with the 13th, 14
             with the 14th).
+        extra_unpaid: What the extra months of a year leave out of
+            ``monthly``: the elements they do not pay.
         rule: Identifier of the CCNL rule.
         rule_version: Version of the CCNL ruleset.
         source: Location of the clause, if recorded.
@@ -109,10 +114,21 @@ class NoticeTerms:
     training_hours: Decimal | None = None
     weekly_hours: Decimal | None = None
     regime_unknown: bool = False
+    extra_unpaid: Decimal = Decimal(0)
     protected_parent: bool = False
     training_ended_on: date | None = None
     fixed_term: FixedTerm | None = None
     seasonal_business: bool = False
+
+    @property
+    def monthly_with_ratei(self) -> Decimal:
+        """The monthly pay the indemnities of the notice are measured on.
+
+        Returns:
+            The year's pay over twelve (art. 2121 c. 1 c.c.): each element of
+            ``monthly`` with the ratei of the extra months that pay it.
+        """
+        return (self.monthly * self.yearly_payments - self.extra_unpaid) / 12
 
 
 def _seasonal_business(ctx: RunContext) -> bool:
@@ -239,6 +255,7 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
     rules = _seasonal(ctx, None if work is None else work.notice)
     resigned = _fixed_term_resigned(ctx, rules)
     chain = ctx.regular_chain
+    payments = ccnl.parameters.additional_months.value_at(ctx.contract.tctx.competence)
     period = request.employment_period
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
     year = ctx.contract.tctx.competence.year
@@ -258,9 +275,8 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         + chain.seniority
         + indemnity_allowances(chain)
         + run_pay_share(ctx),
-        yearly_payments=ccnl.parameters.additional_months.value_at(
-            ctx.contract.tctx.competence
-        ),
+        yearly_payments=payments,
+        extra_unpaid=extra_months_unpaid(chain, payments),
         rule=f"{name}:work_rules.notice",
         rule_version=str(year) if ccnl.ruleset is None else ccnl.ruleset.version,
         source=None if rules is None else rules.provenance.location,
