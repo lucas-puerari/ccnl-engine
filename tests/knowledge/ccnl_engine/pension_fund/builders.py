@@ -12,6 +12,7 @@ from ccnl_engine.inputs import (
     EmploymentPeriod,
     PensionFundEnrolment,
     Permanent,
+    WorkerCategory,
 )
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 from tests.knowledge.ccnl_engine.support import EMPLOYER, ENGINE, regular_period
@@ -37,6 +38,7 @@ def member_run(
     young_member: bool | None = None,
     year: int = 2026,
     thirteenth: bool = False,
+    category: WorkerCategory | None = None,
 ) -> PeriodResult:
     """Return the regular run of ``month`` of a member of ``fund``.
 
@@ -50,6 +52,7 @@ def member_run(
     member = Employment(
         ccnl_id=ccnl_id,
         level_code=level_code,
+        category=category,
         seniority=new_hire(),
         contract_type=Apprentice(0) if apprentice else Permanent(),
         employment_period=EmploymentPeriod(hired),

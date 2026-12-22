@@ -105,12 +105,14 @@
     {
       "level_code": "5",
       "as_of": "2025-08-01",
-      "expected_amount": "80.03"
+      "expected_amount": "80.03",
+      "worker_category": "impiegato"
     },
     {
       "level_code": "6",
       "as_of": "2025-08-01",
-      "expected_amount": "95.22"
+      "expected_amount": "95.22",
+      "worker_category": "impiegato"
     },
     {
       "level_code": "7",

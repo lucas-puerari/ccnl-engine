@@ -25,6 +25,7 @@ from ccnl_engine.inputs import (
     Permanent,
     SeniorityFact,
     SenioritySource,
+    WorkerCategory,
 )
 from ccnl_engine.pension_fund.models import ComplementaryPensionRules
 from ccnl_engine.pension_fund.rules import resolve_terms
@@ -46,6 +47,7 @@ def test_frozen_monthly_base(level: str, fund: str, base: str, each: str) -> Non
             employment=Employment(
                 ccnl_id="multiservizi-anip",
                 level_code=level,
+                category=WorkerCategory.OPERAIO,
                 contract_type=Permanent(),
                 employment_period=EmploymentPeriod(_HIRED, None),
                 seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
