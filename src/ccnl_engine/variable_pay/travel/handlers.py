@@ -16,6 +16,7 @@ from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pay_item.services import _ZERO, _require_resolution
 from ccnl_engine.variable_pay.travel.relocation.rules import (
     RelocationAssessment,
+    relocated,
     relocation_assessment,
 )
 from ccnl_engine.variable_pay.travel.rules import (
@@ -243,6 +244,7 @@ def _handle_travel_allowance(
         Handler result with the travel allowance item, its ledger entry, the
         base deltas and the ``travel_allowance`` decision.
     """
+    event = relocated(event, ctx.ccnl_travel)
     tfr_base = tfr_base_of(event, ctx.ccnl_travel)
     paid, daily = capped(event, ctx.ccnl_travel, _daily_amount(event, ctx.ccnl_travel))
     daily += travel_hours_pay(event, ctx.ccnl_travel, daily)

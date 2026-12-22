@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 52 verified / 19 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 53 verified / 18 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-05-08 |
-| **Last review** | 2026-12-16 |
+| **Last review** | 2026-12-19 |
 | **Latest salary tranche** | 2026-07-01 |
 
 ## Review history
@@ -78,6 +78,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | The INPS sector of the gas and water firms, and the holidays falling on a Sunday. | corrected | L. 88/1989 art. 49 c. 1 lett. a: the industria sector by activity; D.Lgs. 148/2015 art. 10 c. 1 lett. a names the production and distribution of energy, water and gas for the CIGO: the industria rates are the law's, not a proxy. The firms of public bodies with wholly public capital (art. 10 lett. l) are outside.<br>Art. 29 c. 4-5 (PDF p. 108) and art. 35 c. 5 (p. 117): a daily quota of the retribuzione globale for a holiday on a Sunday or the fixed rest day, the same for 4 November; daily quota = monthly / 167 x weekly hours / working days. |
 | 2026-12-10 | claude-opus-5-5 (ai) | Ordinary holiday work of the staff on shifts and not on shifts (art. 24 c. 10, art. 26 lavoro festivo c. 1). | corrected | Art. 24 c. 10 (p. 97): 31% for each hour worked on a holiday outside the night hours, only for the worker on shifts; U_HOLIDAY_2 now carries the role turnista.<br>Art. 26, lavoro festivo c. 1 (p. 103): the worker not on shifts is paid only the 35% on the hourly quota of the individual monthly pay for the holiday hours within the normal daily work; new band GA_FESTIVO_ORDINARIO without role. Before this the 31% applied to everyone. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The termination notice of art. 43, from a proposal by gpt-6-sol on the integral text of 8 May 2025 and the signed renewal. | confirmed | The bands, the Quadro term, the 8-day term of the pension-eligible worker, the halving and the start match the text layer of PDF p. 123; art. 44 c. 2 n. 8 puts the indemnity in the TFR base. |
+| 2026-12-19 | claude-opus-5-5 (ai) | Art. 32 of the CCNL of 8 May 2025 (integral text, PDF pp. 112-114): comporto and pay during sickness. | corrected | One illness ended at day 180 (max_duration_days): art. 32 keeps the job and the whole pay for 12 continuous months, 18 for a serious illness.<br>The 36-month window gains the 24 months of a serious illness (c. 5). |
 
 ## Salary table
 

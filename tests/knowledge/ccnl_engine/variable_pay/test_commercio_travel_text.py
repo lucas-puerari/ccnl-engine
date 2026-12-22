@@ -121,3 +121,39 @@ def test_the_transfer_diaria_of_art_186(changes: dict[str, object], daily: str) 
     amount, _ = _daily("4", relocation=True, **changes)
 
     assert amount == Decimal(daily)
+
+
+@pytest.mark.census("commercio-confcommercio")
+@pytest.mark.parametrize(
+    ("changes", "amount"),
+    [
+        ({}, "600.00"),
+        ({"dependants": 1}, "1200.00"),
+        ({"dependants": 1, "dependent_children": 2}, "1320.00"),
+        ({"dependent_children": 1}, "1260.00"),
+    ],
+    ids=["alone", "family", "family-two-children", "one-child"],
+)
+def test_the_operatore_transferred_takes_days_of_diaria(
+    changes: dict[str, object], amount: str
+) -> None:
+    """Protocollo operatori di vendita art. 10 (PDF p. 495), diaria fissa 60.
+
+    "È dovuta inoltre la diaria per giorni 10 all'Operatore di Vendita celibe
+    o senza congiunti conviventi a carico e per giorni 20 oltre un giorno per
+    ogni figlio a carico all'Operatore di Vendita con famiglia": 10 x 60 =
+    600; 20 x 60 = 1200; (20 + 2) x 60 = 1320; (20 + 1) x 60 = 1260.  The
+    event's two days give way, no diaria of art. 186 for the family.
+    """
+    result = _run(
+        _trip(relocation=True, daily_amount=Decimal(60), **changes),
+        ccnl=(_SLUG, "OV1"),
+    )
+    (decision,) = (
+        d
+        for d in result.decisions
+        if d.capability == "travel_allowance" and d.rule == "travel_allowance"
+    )
+
+    assert decision.inputs["daily_amount"] == Decimal(60)
+    assert Decimal(decision.inputs["exempt_amount"]) * 2 == Decimal(amount)

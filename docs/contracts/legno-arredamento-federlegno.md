@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 31 verified / 99 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 32 verified / 98 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-06-20 |
-| **Last review** | 2026-12-16 |
+| **Last review** | 2026-12-19 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -73,6 +73,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | The trasferta diaria against the signed text. | corrected | The file had no travel allowance. |
 | 2026-12-07 | claude-opus-5-5 (ai) | Artt. 21, 23 and 36 of the CCNL 2010 (FILCA CISL text layer) and the TRATTAMENTO ECONOMICO of the ipotesi of 3 September 2026, pp. 52-53 (page images). | corrected | The 39.00 at AS1 from January 2027, riparametrato as the 95.00 of September 2026, is added to the paga base; the IPCA increases of 2027 and 2028 await the parties' meeting.<br>Art. 23: a 26th of the monthly pay for the holidays of b), c) and d) on a Sunday, not on the compensatory rest day; 4 November absorbed in the reduction of hours (art. 21).<br>The una tantum of December 2026: hires by the 15th count their month, part time by the hours in force, no arrears; the tredicesima of art. 36 is the only additional month. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The notice of arts. 82, 99 and 116 and the categories of Tabella 1 against the signed consolidated text, and the renewals of 2023 and 2026 for changes to them. | corrected | Arts. 82, 99 and 116 (pp. 119, 128-129, 139): operai by level in calendar days, intermedi and impiegati by level and service in months; the renewals of 2023 and 2026 do not amend them.<br>Corrected: AE4 named operaio; Tabella 1 (p. 47) says 'AE 4 = ex 3^ categoria: solo impiegati'. AE2 and AE3 named only operaio; Tabella 1 puts impiegati and operai in both, so they name no category.<br>AC5, AD1 and AD2 are impiegati in Tabella 1 and stay quadro in the bundle: their notice band and the overtime rules of impiegati and quadri are the same. |
+| 2026-12-19 | claude-opus-5-5 (ai) | Artt. 76, 95 and 111 of the CCNL as renewed on 3 September 2026 (text of the ipotesi, PDF pp. 43-49): sick pay and comporto of operai, intermedi, impiegati and quadri. | corrected | The bundle paid 100% for 180 days and nothing after: operai and intermedi get 50% from day 181 to the comporto of 395 days.<br>Impiegati and quadri had the operai rules: art. 111 pays six months in full and half after, counted over the 30 months with the comporto.<br>The 50% carenza of a worker with more than 3 events in the previous calendar year is not modelled: the carenza stays at 100%, the worker-favourable reading. |
 
 ## Salary table
 

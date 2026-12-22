@@ -62,19 +62,12 @@ class ComportoExclusions(BaseModel):
             (``SicknessEpisode.excluded_comporto_days``) of a serious illness
             (``SicknessEpisode.serious_illness``) left out at most; its stays
             count here, not against ``hospital_max_days``.
-        serious_stays_apart: Whether the stays of a serious illness count
-            against ``hospital_max_days`` and its therapy days alone against
-            ``serious_max_days`` (Ceramica art. 37: "a) [...] ricovero
-            ospedaliero fino ad un massimo di 60 giorni"; "b) [...] terapie
-            salvavita [...] fino ad un massimo di periodo pari al 100% del
-            periodo di comporto spettante").
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     hospital_max_days: int = Field(ge=1)
     serious_max_days: int = Field(ge=1)
-    serious_stays_apart: bool = False
 
 
 class ApprenticeWindow(BaseModel):
