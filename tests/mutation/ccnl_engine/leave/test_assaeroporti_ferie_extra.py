@@ -43,6 +43,8 @@ def _ctx(competence: date, roles: frozenset[str] | None) -> RunContext:
         hourly_pay_elements=Decimal("1.50"),
         weekly_hours=None,
         full_time_weekly_hours=None,
+        level_code="9",
+        agreed_diaria_average=None,
     )
     contract = SimpleNamespace(
         ccnl=_CCNL,

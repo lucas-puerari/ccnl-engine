@@ -35,6 +35,7 @@ _TRAVEL_FLAGS = (
     "trasfertista",
     "habitual_travel",
     "relocation",
+    "not_travelled",
 )
 _MEALS_LODGING = ("none", "one", "both")
 _TFR_BASES = ("none", "whole", "above_exempt")
@@ -52,7 +53,8 @@ class TravelAllowanceEvent:
 
     Attributes:
         event_date: Date the block of days is attributed to.
-        days: Days of trasferta, at least 1.
+        days: Days of trasferta, at least 1 and at most 31; up to 366 with
+            ``not_travelled``.
         outside_municipality: Whether the trasferta is outside the comune of
             the place of work: within it no part is exempt.
         meals_lodging: ``"one"`` when meals or lodging are reimbursed or
@@ -63,9 +65,14 @@ class TravelAllowanceEvent:
             takes the CCNL amount for :attr:`hours_away`.
         hours_away: Hours away of each day, read with ``daily_amount``
             ``None`` to select the CCNL span.
+        not_travelled: Whether the days are those the worker was not sent
+            travelling, of the period agreed in the hiring letter: the CCNL
+            pays a share of ``daily_amount``, the whole diaria, as ordinary
+            taxable pay (Commercio, operatori di vendita art. 11: 2/5).
         tfr_base: What enters the TFR base: ``"none"``, ``"whole"``, or
             ``"above_exempt"`` (the part above the exemption); ``None``
-            takes the CCNL rule, required without one.
+            takes the CCNL rule, required without one (Commercio, operatori di
+            vendita art. 11: half of the diaria, or the taxable part if larger).
         abroad: Whether the trasferta is abroad, with the higher cap.
         trasfertista: Whether the worker is bound by contract to work in
             places always different (art. 51 c. 6 TUIR, 50% exempt):
@@ -125,8 +132,9 @@ class TravelAllowanceEvent:
             already left out of the income in earlier runs of the tax year.
 
     Raises:
-        InvalidInputError: When a field is invalid, or ``trasfertista`` is
-            ``True``.  The facts the CCNL diaria needs (hours away, meals,
+        InvalidInputError: When a field is invalid, ``trasfertista`` is
+            ``True``, or days not travelled are outside the comune or of a
+            transfer.  The facts the CCNL diaria needs (hours away, meals,
             the overnight stay) are checked by the run, against the CCNL.
     """
 
@@ -159,12 +167,16 @@ class TravelAllowanceEvent:
     dependants: int = 0
     dependent_children: int = 0
     relocation_exempt_used: Decimal = _ZERO
+    not_travelled: bool = False
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "travel_allowance"
         name = "TravelAllowanceEvent"
         require_date(self.event_date, f"{name}.event_date", feature=feature)
-        require_int(self.days, f"{name}.days", feature=feature, minimum=1, maximum=31)
+        most_days = 366 if self.not_travelled else 31
+        require_int(
+            self.days, f"{name}.days", feature=feature, minimum=1, maximum=most_days
+        )
         require_decimal(
             self.daily_amount,
             f"{name}.daily_amount",
@@ -225,6 +237,9 @@ class TravelAllowanceEvent:
         ):
             msg = "the family and the used exemption are facts of a transfer"
             raise InvalidInputError(msg, field=f"{name}.relocation", feature=feature)
+        if self.not_travelled and (self.outside_municipality or self.relocation):
+            msg = "days not travelled are neither outside the comune nor of a transfer"
+            raise InvalidInputError(msg, field=f"{name}.not_travelled", feature=feature)
         if self.trasfertista:
             msg = (
                 "TravelAllowanceEvent.trasfertista: the allowance of a worker "

@@ -11,6 +11,7 @@ from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
+from ccnl_engine.working_time.travel.agreed.models import AgreedDiaria
 from ccnl_engine.working_time.travel.band.models import TravelAllowanceBand
 from ccnl_engine.working_time.travel.relocation.models import RelocationDays
 from ccnl_engine.working_time.travel.share.models import TravelDailyShare
@@ -196,10 +197,8 @@ class CcnlTravelAllowance(BaseModel):
             determinarsi direttamente o, in difetto, dalle Organizzazioni
             territoriali"): an event of theirs without ``daily_amount`` is
             paid none, with a notice that does not block the payment.
-        agreed_levels: The levels whose diaria is the individual agreement's,
-            outside the CCNL's (Commercio art. 183, "fatta eccezione per gli
-            operatori di vendita", whose diaria fissa is agreed): an event of
-            theirs without ``daily_amount`` is paid none, with the same notice.
+        agreed_diaria: The levels whose diaria is the individual agreement's
+            and its shares (:class:`AgreedDiaria`); ``None`` for no such level.
         relocation_child_share: Share of the diaria of a transfer paid for
             each dependent child moving with the worker, the other dependants
             paid it whole (Commercio art. 186 b) 4: "ridotta a tre quinti");
@@ -249,7 +248,7 @@ class CcnlTravelAllowance(BaseModel):
     mission_days_from: int | None = Field(default=None, ge=2)
     subsectors: tuple[str, ...] = ()
     others_agreed: bool = False
-    agreed_levels: tuple[str, ...] = ()
+    agreed_diaria: AgreedDiaria | None = None
     relocation_child_share: Decimal | None = Field(default=None, gt=0, le=Decimal(1))
     relocation_days: RelocationDays | None = None
     provenance: RuleProvenance | None = None

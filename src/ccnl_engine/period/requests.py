@@ -109,9 +109,8 @@ class PeriodCalculationRequest:
             ``weekly_hours`` and the months worked.  A regular or termination run of a
             month not worked posts no monthly pay, and the months not worked accrue no
             extra-month rateo.  ``None`` for a horizontal part time or a full time.
-        employment_period: Start and optional end of the employment, ``None`` when
-            not tracked; it selects the runs of the year, and a regular run must
-            fall in a month with at least one day of employment.
+        employment_period: Start and optional end of the employment (``None``: not
+            tracked); a regular run must fall in a month with a day of it.
         weekly_rest_day: Day of the weekly rest, for a CCNL paying a holiday on it.
         seniority: Recognised seniority, aged to the competence month; ``None``
             unknown, a ``missing_fact`` blocker when the level pays on seniority.
@@ -125,8 +124,8 @@ class PeriodCalculationRequest:
         individual_elements: Pay agreed above the CCNL minimum.
         hourly_pay_elements: Additional hourly remuneration elements (permits,
             a territorial extra rate), not monthly pay; ``None`` is unknown.
-        commission_average: Average monthly commissions an extra month pays;
-            ``commission_fixed_part`` the agreed fixed part.
+        commission_average: Average monthly commissions, ``commission_fixed_part``
+            the agreed fixed part, ``agreed_diaria_average`` the average diaria.
         category: Worker category declared on the employment.  ``None``
             takes the category fixed by the level, if any.  Must match the
             level's category when the level fixes one, and is required when
@@ -196,6 +195,7 @@ class PeriodCalculationRequest:
     hourly_pay_elements: Decimal | None = None
     commission_average: Decimal | None = None
     commission_fixed_part: Decimal | None = None
+    agreed_diaria_average: Decimal | None = None
     full_time_weekly_hours: WeeklyHours | None = None
     full_time_week_days: int | None = None
     rota: Rota | None = None
