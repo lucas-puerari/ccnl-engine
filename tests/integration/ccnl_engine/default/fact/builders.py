@@ -18,6 +18,7 @@ from ccnl_engine import (
 )
 from ccnl_engine.employment.period.inputs import DismissalGround, TerminationCause
 from ccnl_engine.events import (
+    BoardTakenEvent,
     ExtraordinaryLeaveEvent,
     GenderViolenceLeaveEvent,
     HourlyParentalLeaveEvent,
@@ -918,6 +919,26 @@ def _notice(
     return replace(run, employment=employment, facts=PeriodFacts(events=(act,)))
 
 
+def _live_in(charged: bool | None) -> PeriodInput:
+    """Return the March run of a Commercio level 4 lodged by the employer.
+
+    Returns:
+        The March run with the lodging of the month, its charge given.
+    """
+    run = _march(PeriodState.zero())
+    employment = replace(
+        _EMPLOYMENT,
+        ccnl_id="commercio-confcommercio",
+        level_code="4",
+        category=None,
+        roles=frozenset(),
+    )
+    board = BoardTakenEvent(
+        date(2026, 3, 1), live_in="lodging", live_in_charged=charged
+    )
+    return replace(run, employment=employment, facts=PeriodFacts(events=(board,)))
+
+
 def _bank_dismissal(ground: DismissalGround | None) -> PeriodInput:
     """Return the March run of an ABI 3A1 dismissed on 31 March.
 
@@ -1251,6 +1272,10 @@ def sickness_cases[C](
                 _notice(TerminationCause.RESIGNATION, False, None),
                 "withheld_from_worker",
             ),
+        ),
+        "BoardTakenEvent.live_in_charged": tuple(
+            case(_live_in(charged), _live_in(None), "live_in_charged")
+            for charged in (False, True)
         ),
         "EmploymentPeriod.just_cause": (
             case(

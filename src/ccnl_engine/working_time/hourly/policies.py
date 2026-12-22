@@ -82,6 +82,7 @@ class HourlyTerms:
     Attributes:
         ccnl: The CCNL of the run.
         chain: Full-time pay chain of the worker on the competence date.
+        pay_chain: Pay chain of the run, at the worker's hours.
         level_code: Level of the worker, selecting the bands of a level.
         roles: Roles of the worker; ``None`` when not stated.
         full_time_weekly_hours: Full-time week of the employment, when
@@ -95,6 +96,7 @@ class HourlyTerms:
 
     ccnl: CCNL | None = None
     chain: MonthlyPayChain | None = None
+    pay_chain: MonthlyPayChain | None = None
     level_code: str | None = None
     roles: frozenset[str] | None = None
     full_time_weekly_hours: Decimal | None = None
