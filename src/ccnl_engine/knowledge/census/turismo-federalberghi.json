@@ -1937,9 +1937,13 @@
       "discriminant": "paid_extension",
       "rule": "ccnl/turismo-federalberghi:violence_protection_leave",
       "calculation": "violence_protection_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model employer-paid three-month extension on qualifying request."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_turismo_gender_violence_text.py::test_the_days_across_the_ninetieth_split_between_inps_and_the_employer",
+        "tests/knowledge/ccnl_engine/absence/test_turismo_gender_violence_text.py::test_the_three_months_added_are_paid_as_worked",
+        "tests/knowledge/ccnl_engine/absence/test_turismo_gender_violence_text.py::test_a_day_past_the_six_months_is_refused"
+      ],
+      "remediation": "Recheck work_rules.insured_absence.gender_violence against art. 177 bis c. 7 (renewal of 5 July 2024, p. 50) at the next renewal: 'ulteriori tre mesi' read as 90 working days (INPS circ. 65/2016: three months 'equivalenti a 90 giornate'), paid by the employer at 100% of the fixed pay of each day (c. 7 names no payer and no INPS offset), ordinary pay in the INPS and TFR bases; the caller states the days in the event only on the worker's request. The run pays the current pay, which differs from 'l'ultima retribuzione' only when the pay changes during the leave."
     },
     {
       "id": "violence_protection_leave_paid_first_three_months",
@@ -1952,9 +1956,12 @@
       "discriminant": "paid_first_three_months",
       "rule": "ccnl/turismo-federalberghi:violence_protection_leave",
       "calculation": "violence_protection_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model fixed-continuous salary, accrual and INPS advance for first three months."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_turismo_gender_violence_text.py::test_the_statutory_days_are_paid_by_inps_through_the_employer",
+        "tests/knowledge/ccnl_engine/absence/test_turismo_gender_violence_text.py::test_the_leave_keeps_ferie_ratei_and_tfr"
+      ],
+      "remediation": "Art. 177 bis cc. 2-6 (renewal of 5 July 2024, p. 50) restate art. 24 D.Lgs. 80/2015: a GenderViolenceLeaveEvent pays the 90 statutory days, whole or by the hour (half the daily indemnity), at 100% of the daily base of the month before, its fixed and continuous items (the caller's violence_base_pay), advanced by the employer and offset as maternity (INPS circ. 65/2016); the days keep seniority, ferie, the 13th, the 14th and the TFR (c. 6). Statutory data (knowledge/absence/insured/rates.json), no CCNL figure. Recheck art. 177 bis at the next renewal."
     },
     {
       "id": "work_injury_ordinary_first_three_days",
