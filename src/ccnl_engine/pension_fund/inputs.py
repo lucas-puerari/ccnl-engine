@@ -81,12 +81,14 @@ class PensionFundEnrolment:
             ``None`` for a new hire who opted at the hire (c. 1).
         enrolled_on: Day the worker joined the fund, explicitly or tacitly,
             read only by a fund with an ``enrolment_fee``: the fee falls in
-            the regular run of that month (Fon.Te.: "al momento
-            dell'iscrizione [...] nella prima distinta di contribuzione
-            utile"), and a day before the hiring states a member who joined
-            with an earlier employer, who owes none.  ``None`` when not
-            stated: the run of the month of hiring, when a new hire may join,
-            has a ``missing_fact`` blocker.
+            the regular run of the month the fund sets from it (Fon.Te. that
+            month, Fonchim the next one, Cometa a quarterly window), and a
+            day before the hiring states a member who joined with an earlier
+            employer, who owes none.  ``None`` when not stated: the run that
+            would carry the fee of a worker who joined at the hiring has a
+            ``missing_fact`` blocker.  The day does not delay the
+            contributions: a run before the first one the fund collects
+            takes no ``pension_fund``.
 
     Raises:
         InvalidInputError: When a field is not of its type, ``fund_code``

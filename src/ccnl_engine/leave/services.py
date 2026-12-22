@@ -80,7 +80,8 @@ def leave_terms(ctx: RunContext) -> LeaveTerms:
         The terms the leave handler and the settlement read.
     """
     bands = CCNLOvertimeBands.of(ctx.contract.ccnl, ctx.contract.tctx.competence.year)
-    return LeaveTerms(leave_rules(ctx), bands.ruleset, bands.version)
+    ratio = part_time_ratio(ctx)
+    return LeaveTerms(leave_rules(ctx), bands.ruleset, bands.version, ratio)
 
 
 def part_time_ratio(ctx: RunContext) -> Decimal | None:

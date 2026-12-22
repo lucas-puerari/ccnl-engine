@@ -11,6 +11,7 @@ sesto mese successivo" to the end of the programme.
 January 2026, a level 4 worker of a FIMAA agency, programme from January:
 weeks of 44, 48, 49 and 40 hours earn 45 + 70 + 0 + 0 = 115 minutes, 23
 twelfths of an hour credited to the flessibilita bucket of 2026.  A week
+of 42 hours in a programme of point 2 earns its 70 minutes.  A week
 over 48 hours is beyond the regime; another Commercio employer has no
 flexibility permits (the clause is of the FIMAA protocol only).
 """
@@ -37,7 +38,9 @@ _WEEKS = tuple(
 )
 
 
-def _run(subsector: str | None) -> tuple[list[tuple[str, Decimal]], Decimal]:
+def _run(
+    subsector: str | None, events: tuple[FlexibilityWeekEvent, ...] = _WEEKS
+) -> tuple[list[tuple[str, Decimal]], Decimal]:
     """Return the permit of each week and the twelfths credited.
 
     Returns:
@@ -46,7 +49,7 @@ def _run(subsector: str | None) -> tuple[list[tuple[str, Decimal]], Decimal]:
     """
     result = regular_period(
         employer=replace(EMPLOYER, subsector=subsector, flexibility_programme_month=1),
-        events=_WEEKS,
+        events=events,
     )
     weeks = [
         (d.reason_code, Decimal(d.inputs["permit_hours"]))
@@ -83,6 +86,16 @@ def test_the_weeks_of_a_fimaa_agency() -> None:
     ]
     assert {reason for reason, _ in weeks} == {"flexibility_week"}
     assert credited.quantize(Decimal(1)) == Decimal(23)
+
+
+@pytest.mark.census("commercio-confcommercio")
+def test_a_short_week_of_the_longer_programme_earns_seventy_minutes() -> None:
+    """Point 2 grants 70 minutes "per ciascuna settimana": 14 twelfths, not 9."""
+    week = FlexibilityWeekEvent(date(2026, 1, 5), Decimal(42), Decimal(48))
+    weeks, credited = _run("agenti_immobiliari", (week,))
+
+    assert weeks == [("flexibility_week", Decimal(70) / 60)]
+    assert credited.quantize(Decimal(1)) == Decimal(14)
 
 
 @pytest.mark.census("commercio-confcommercio")

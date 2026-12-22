@@ -442,6 +442,53 @@
             "verification_status": "verified",
             "review_id": "2026-10-13-ai-production"
           }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "11.88"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "3.62"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fonte-istruzioni-aziende-2025-11",
+                "title": "Fon.Te., Istruzioni operative per le aziende, 28 novembre 2025",
+                "kind": "associazione",
+                "url": "https://fondofonte.it/wp-content/uploads/2025/11/11_2025_ISTRUZIONI-OPERATIVE-PER-LE-AZIENDE_28.11.25.pdf",
+                "published_on": "2025-11-28",
+                "sha256": "96d5275f584b7f52ffdcd4dcb883370e51cb1886657789cb584564ac6c54916a"
+              },
+              "page": "11",
+              "section": "Le quote di iscrizione, point 1",
+              "quote": "Le spese di adesione da pagare una tantum, al momento dell’iscrizione per ciascun iscritto esplicito o tacito da inserire nella prima distinta di contribuzione utile, sono: 1. Per i lavoratori dipendenti 15,50 €, di cui € 11,88 a carico del datore di lavoro ed € 3,62 a carico del lavoratore"
+            },
+            "transformation": "Employer 11.88 and worker 3.62, once, in the month the worker joins the fund (PensionFundEnrolment.enrolled_on); the employer share is a fund contribution (10% solidarity, deduction cap), the worker share is withheld.",
+            "note": "The CCNL text sets the same split in lire: Allegato 10 point 4 (Testo Unico 2019, PDF p. 226), 'un versamento al momento dell’adesione al Fondo a titolo di iscrizione, pari a lire 30.000 di cui 7.000 a carico del dipendente' (23,000 lire = 11.88 EUR, 7,000 = 3.62), for Marco Polo, merged into Fon.Te. (art. 107, p. 87). The other splits of the page (cleaning firms, ANASTE, farmacie private, small chemical industry) do not concern this CCNL. valid_from is the first day of the bundled tax year.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-22T19:48:01Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T19:48:01Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-terziario-confesercenti-fonte-enrolment-fee"
+            }
+          }
         }
       }
     ],
@@ -4746,7 +4793,7 @@
     "effective_until": "2027-03-31",
     "source": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
     "verification_status": "unverified",
-    "source_hash": "f5eddde7195851f752ca37e6e9291f87e3df5c8e78f7add2d13cc0664b04047a",
+    "source_hash": "b06d2e5f276e6827de5962e38b5e2bbd7e9e71e22e9786b80d0d67b783dd7654",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7035,6 +7082,31 @@
           "2026-11-14-ai-48th-hour",
           "2026-11-28-ai-confesercenti-close",
           "2026-12-10-ai-terziario-confesercenti-stale-notes"
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-terziario-confesercenti-fonte-enrolment-fee",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Fon.Te. enrolment fee: the fund's operating instructions of 28 November 2025 (p. 11) against Allegato 10 point 4 of the Testo Unico of 12 December 2019 (PDF p. 226).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://fondofonte.it/wp-content/uploads/2025/11/11_2025_ISTRUZIONI-OPERATIVE-PER-LE-AZIENDE_28.11.25.pdf",
+            "sha256": "96d5275f584b7f52ffdcd4dcb883370e51cb1886657789cb584564ac6c54916a"
+          },
+          {
+            "url": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
+            "sha256": "18a2f10cf41209a56523473660321348214c1d8d54900257cf805ad8488f7ec0"
+          }
+        ],
+        "findings": [
+          "The enrolment fee of Fon.Te., 11.88 EUR of the employer and 3.62 of the worker, was not modelled; the fund's current instructions confirm the split of the 1997 protocol in euro."
         ]
       }
     ],

@@ -77,7 +77,7 @@ def accrue_weeks(
     for event in events:
         if not isinstance(event, FlexibilityWeekEvent):
             continue
-        hours = flex.hours_for(event.hours_worked)
+        hours = flex.hours_for(event.hours_worked, event.programme_hours)
         year = programme_year(event.event_date, month)
         account = account.credited(
             _BUCKET, year, hours * _TWELVE, exact=month is not None

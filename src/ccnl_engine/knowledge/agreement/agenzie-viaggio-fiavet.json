@@ -238,6 +238,52 @@
           },
           "transformation": "Employer 0.55% and worker minimum 0.55%, the columns 'Datore di Lavoro' and 'Lavoratore' of the table of the CCNL. The quota of TFR is the worker's choice in PensionFundEnrolment.tfr_to_fund.",
           "note": "Read from the PDF the url serves (sha256 e1604b50f245d34b4ea04aa53bb91056f55635b39b8c0935f31f2a79b578d40e), text layer; valid_from is the first day of the bundled tax year, the rates being in force since 29 November 1996. The base is the retribuzione utile ai fini del calcolo del TFR, as note (1) of the Scheda 'I destinatari e i contributi' states (https://www.fondofonte.it/statuto-e-nota-informativa/parte-i-scheda-iii-i-destinatari-e-i-contributi/, sha256 dc19e50af945d0671920bb1ebc77e5d75cc2a9dd2f6fd8cad5dd2882a66c8cb2). No human review recorded."
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "11.88"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "3.62"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-fiavet-2019",
+                "title": "CCNL per i dipendenti delle imprese di viaggi e turismo, 24 luglio 2019 (firmato)",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "62",
+              "section": "Art. 160 c. 3 - Previdenza complementare",
+              "quote": "una quota una tantum, non utile ai fini pensionistici, da versarsi all’atto dell’iscrizione, pari a euro 15,50 di cui euro 11,88 a carico dell’azienda e euro 3,62 a carico del lavoratore."
+            },
+            "transformation": "Employer 11.88 and worker 3.62, once, in the month the worker joins the fund (PensionFundEnrolment.enrolled_on); the employer share is a fund contribution (10% solidarity, deduction cap), the worker share is withheld.",
+            "note": "The fund's operating instructions of 28 November 2025 (p. 11, sha256 96d5275f584b7f52ffdcd4dcb883370e51cb1886657789cb584564ac6c54916a) set the same split. The clause calls the fee not useful for the pension (it pays the costs of the fund): it is still charged with the contributions and treated as they are. The other splits of the page (cleaning firms, ANASTE, farmacie private, small chemical industry) do not concern this CCNL. valid_from is the first day of the bundled tax year.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-22T19:48:01Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T19:48:01Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-agenzie-viaggio-fiavet-fonte-enrolment-fee"
+            }
+          }
         }
       }
     ],
@@ -2746,7 +2792,7 @@
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
     "verification_status": "unverified",
-    "source_hash": "63aef5bc89f44781eb23ecb7a2554235100e283bbeb377c97f94c95b9b2b2940",
+    "source_hash": "d00297f6e8eb913c03be05d7d9d8e0141d09c7b9044b7fc8649cb0bf01465452",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3857,6 +3903,31 @@
         ],
         "findings": [
           "The Fondo EST had no enrolment fee. Art. 161 c. 2 of the 2019 text (p. 62) charges 15 EUR for a full-time worker and c. 3 8 EUR for a part-timer, from the employer."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-agenzie-viaggio-fiavet-fonte-enrolment-fee",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Fon.Te. rates and enrolment fee: art. 160 c. 3 of the CCNL of 24 July 2019 (p. 62) against the fund's operating instructions of 28 November 2025 (p. 11); the 2024 renewal does not touch them.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+          },
+          {
+            "url": "https://fondofonte.it/wp-content/uploads/2025/11/11_2025_ISTRUZIONI-OPERATIVE-PER-LE-AZIENDE_28.11.25.pdf",
+            "sha256": "96d5275f584b7f52ffdcd4dcb883370e51cb1886657789cb584564ac6c54916a"
+          }
+        ],
+        "findings": [
+          "The enrolment fee of art. 160 c. 3, 11.88 EUR of the employer and 3.62 of the worker, was not modelled. The rates of the bundle (0.55% each of the TFR base) match the clause."
         ]
       }
     ]

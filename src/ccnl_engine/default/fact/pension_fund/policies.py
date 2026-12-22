@@ -33,8 +33,8 @@ PENSION_FUND_DEFAULTS: Mapping[str, FieldDefault] = {
         "employment.pension_fund.enrolled_on",
         _REPORTED,
         "unknown day of joining: a fund with an enrolment fee (Fon.Te.) "
-        "leaves the fee out and the run of the month of hiring has a "
-        "missing_fact enrolled_on blocker",
+        "leaves the fee out and the run that would carry the fee of a worker "
+        "who joined at the hiring has a missing_fact enrolled_on blocker",
     ),
     "PensionFundEnrolment.support_contract": requires_fact(
         "pension_fund_contribution",

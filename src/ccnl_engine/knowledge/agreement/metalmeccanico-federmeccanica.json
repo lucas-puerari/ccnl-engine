@@ -565,6 +565,54 @@
           },
           "transformation": "Employer 2% (2.2% for a young member) and worker minimum 1.2% of the minimi contrattuali, the base salary of the level, which in the bundle is the consolidated minimum with contingenza and EDR; a worker rate above 1.2% on the TFR base. The 40% TFR quota of a worker employed before 28.04.1993 is not modelled (PensionFundEnrolment.tfr_to_fund is all or nothing).",
           "note": "Art. 15 is not amended by the ipotesi of 22 November 2025 (sha256 37152685..., which changes art. 17 Welfare only). The Cometa nota informativa in force from 31/07/2026 (https://www.cometafondo.it/parte-i-scheda-iii-i-destinatari-e-i-contributi) gives the same rates and the bases: Lavoratori occupati dopo il 28.04.1993 100% 1,2% 2%; (1) Il contributo a carico datore di lavoro è calcolato percentualmente sul valore dei minimi contrattuali del livello di inquadramento del lavoratore aderente. [...] per i lavoratori di nuova adesione dopo il 5 febbraio 2021 e con età inferiore ai 35 anni compiuti, prevede che la contribuzione a carico del datore di lavoro, a decorrere dal 1° g Verified on 2026-10-14: art. 15 re-read in the CCNL of 5 February 2021 (sha256 ff182dd8..., physical pp. 182-183): 'A decorrere dal 1° giugno 2017 [...] un'aliquota pari al 2% dei minimi contrattuali', the worker 'almeno pari all'1,2% del minimo contrattuale', and 2,2% from 1 June 2022 for members joining after 5 February 2021 under 35."
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "5.16"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "5.16"
+              }
+            ]
+          },
+          "timing": "quarterly_window",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fiom-ccnl-2021",
+                "title": "CCNL 5 febbraio 2021 per l'industria metalmeccanica privata e della installazione di impianti (testo)",
+                "kind": "associazione",
+                "url": "https://www.fiom-cgil.it/images/CCNL/INDUSTRIA/2021_02_05-CCNL-federmeccanica.pdf",
+                "published_on": "2021-02-05",
+                "sha256": "ff182dd8aeb42b15b236c48775030a12720b9affabba460d38e426ec7be5c151"
+              },
+              "page": "183",
+              "section": "Sez. Quarta, Titolo IV, Art. 15 - Previdenza complementare",
+              "quote": "All’atto dell’iscrizione del singolo lavoratore a Cometa si procederà al versamento di un importo di 5,16 euro a carico azienda e di 5,16 euro a carico lavoratore a titolo di quota di iscrizione."
+            },
+            "transformation": "Employer 5.16 and worker 5.16, once, with the first contribution: the month after the joining for a worker who joins in the month of the hiring; for one already in service April, July, October or January, at least two months later.",
+            "note": "The month is the one of the fund's vademecum for the employers (October 2026, sha256 ed597a09cf72a65a446fca5961de830f31def2c9a6851b82771e0d919cfc9ebd): p. 10, 'Per tutte le forme di adesione è prevista una quota di iscrizione una tantum', paid 'contestualmente al primo versamento' and not due by a worker already a member; p. 12, a new hire contributes 'dal mese successivo al mese in cui ha compilato la domanda di adesione', a worker already in service who joins from December to February has the first contributions, 'comprensivi della quota di iscrizione di €. 5,16', computed 'sulle competenze di aprile', March to May July, June to August October, September to November January. A new hire is read as one who joins in the month of the hiring. The vademecum has the worker share deducted from the IRPEF base with the contributions and the employer share under the 10% solidarity contribution. valid_from is the first day of the bundled tax year.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-22T19:48:01Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T19:48:01Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-metalmeccanico-federmeccanica-cometa-enrolment-fee"
+            }
+          }
         }
       }
     ],
@@ -3383,7 +3431,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "0a6be44e0bc3b50e1cce3e9f91a2d8eaabde9a8bf12184c39e9552c3fb7bece4",
+    "source_hash": "cb5c5ddd4c06703bc7d06018e449672d07ac6cc8249aaa936471e1a1ccea4055",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -7714,6 +7762,31 @@
         "findings": [
           "The sickness note listed the full pay of hospital stays over 10 days as unmodelled; cumulation.hospital_stay holds it. The disability days and the fixed-term scaling stay unmodelled.",
           "A separate session checked the reworded texts against the bundle data and the engine code on the same day: all true; its two precisions (the small-firm first-level rates, the note the net-basis decision points to) applied."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-metalmeccanico-federmeccanica-cometa-enrolment-fee",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Cometa enrolment fee: art. 15 of the CCNL of 5 February 2021 (PDF p. 183) and the month of the fund's vademecum for the employers, October 2026 (pp. 10-12).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fiom-cgil.it/images/CCNL/INDUSTRIA/2021_02_05-CCNL-federmeccanica.pdf",
+            "sha256": "ff182dd8aeb42b15b236c48775030a12720b9affabba460d38e426ec7be5c151"
+          },
+          {
+            "url": "https://www.cometafondo.it/wp-content/uploads/2026/10/Vademecum-Aziende.pdf",
+            "sha256": "ed597a09cf72a65a446fca5961de830f31def2c9a6851b82771e0d919cfc9ebd"
+          }
+        ],
+        "findings": [
+          "The enrolment fee of art. 15, 5.16 EUR of the employer and 5.16 of the worker, was not modelled; the fund charges it with the first contribution, in the month its vademecum sets."
         ]
       }
     ],

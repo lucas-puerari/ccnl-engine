@@ -1107,9 +1107,11 @@
       "discriminant": "fonte",
       "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.employer_funds[FONTE]",
       "calculation": "src/ccnl_engine: pension_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.employer_funds[FONTE] needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_fonte_enrolment_fees_text.py::test_fiavet_art_160"
+      ],
+      "remediation": "Recheck art. 160 c. 3 at the next renewal: 0.55% each of the TFR base. The enrolment fee, 11.88 EUR of the employer and 3.62 of the worker (Fon.Te. instructions of 28 November 2025, p. 11), falls in the month of PensionFundEnrolment.enrolled_on."
     },
     {
       "id": "relocation_family_head",

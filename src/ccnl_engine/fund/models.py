@@ -73,6 +73,25 @@ class SeniorityConversion(BaseModel):
     provenance: RuleProvenance
 
 
+class EnrolmentFeeTiming(StrEnum):
+    """Month whose pay carries the enrolment fee, the first contribution's.
+
+    Attributes:
+        JOINING_MONTH: The month the worker joins the fund (Fon.Te.).
+        NEXT_MONTH: The month after it, when the contributions start
+            (Fonchim, manuale operativo aziende 2026, pp. 6-7).
+        QUARTERLY_WINDOW: The month after it for a worker who joins in the
+            month of the hiring; for one already in service the first of
+            January, April, July and October at least two months later
+            (Cometa, vademecum aziende, p. 12: December to February pay it
+            in April).
+    """
+
+    JOINING_MONTH = "joining_month"
+    NEXT_MONTH = "next_month"
+    QUARTERLY_WINDOW = "quarterly_window"
+
+
 class PensionEnrolmentFee(BaseModel):
     """Fee the fund charges once when the worker joins it.
 
@@ -88,6 +107,9 @@ class PensionEnrolmentFee(BaseModel):
         employer: Employer share, by the day of enrolment.
         employee: Worker share, by the day of enrolment.
         provenance: Source of the fee.
+        timing: Month whose pay carries it.
+        contributors_only: Whether a worker who confers the TFR alone owes
+            none (Arco, scheda 'I costi').
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -95,6 +117,8 @@ class PensionEnrolmentFee(BaseModel):
     employer: TimeSeries
     employee: TimeSeries
     provenance: RuleProvenance
+    timing: EnrolmentFeeTiming = EnrolmentFeeTiming.JOINING_MONTH
+    contributors_only: bool = False
 
 
 class EmployerFund(BaseModel):

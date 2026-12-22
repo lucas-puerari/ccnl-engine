@@ -35,9 +35,12 @@ from ccnl_engine.compensation.board.inputs import BoardLodgingEvent
 from ccnl_engine.compensation.board.price.inputs import BoardTakenEvent
 from ccnl_engine.compensation.hardship.inputs import HardshipWorkEvent
 from ccnl_engine.compensation.meal.inputs import MealIndennityEvent
+from ccnl_engine.compensation.polling_duty.inputs import PollingDutyEvent
 from ccnl_engine.event.types import WORK_EVENT_TYPES, WorkEvent
 from ccnl_engine.leave.flexibility.inputs import FlexibilityWeekEvent
 from ccnl_engine.leave.inputs import LeaveTakenEvent
+from ccnl_engine.leave.study.inputs import StudyPermitEvent
+from ccnl_engine.leave.study.models import StudyPermitKind
 from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.personal_withholding.fine.inputs import DisciplinaryFineEvent
 from ccnl_engine.sickness.models import SicknessEpisode
@@ -100,12 +103,15 @@ __all__ = [
     "ParentalLeaveEvent",
     "ParentalLeaveTaken",
     "PaternityLeaveEvent",
+    "PollingDutyEvent",
     "ShiftKind",
     "ShiftWorkEvent",
     "SickLeaveEvent",
     "SicknessEpisode",
     "StandbyEvent",
     "StandbyKind",
+    "StudyPermitEvent",
+    "StudyPermitKind",
     "TerminationTFREvent",
     "TrainingHoursEvent",
     "TravelAllowanceEvent",

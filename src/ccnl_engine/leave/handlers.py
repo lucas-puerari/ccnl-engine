@@ -39,11 +39,14 @@ class LeaveTerms:
         rules: Leave rules of the CCNL, ``None`` when it has none.
         ruleset: Ruleset identifier of the CCNL.
         version: Ruleset version.
+        part_time_ratio: Weekly over full-time hours of a part-time worker,
+            ``None`` for a full-time one or when either is not stated.
     """
 
     rules: LeaveRules | None
     ruleset: str
     version: str
+    part_time_ratio: Decimal | None = None
 
 
 def _handle_leave_taken(event: LeaveTakenEvent, ctx: _EventHandlerCtx) -> EventEffect:
