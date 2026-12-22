@@ -166,8 +166,8 @@ _COMMERCIO = load_ccnl("commercio-confcommercio")
 @pytest.mark.parametrize(
     ("level", "contract", "months_from"),
     [
-        ("OV1", Permanent(), [0, 73]),
-        ("OV2", Permanent(), [0, 73]),
+        ("OV1", Permanent(), [0, 72]),
+        ("OV2", Permanent(), [0, 72]),
         ("4", Permanent(), None),
         ("OV1", Apprentice(months_elapsed=3), None),
     ],

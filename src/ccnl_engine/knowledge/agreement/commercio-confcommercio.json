@@ -4627,7 +4627,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "cbdeab9277e2a2894a96997698557f336e65b7a1632ad8ea5b55c17897d9cc00",
+    "source_hash": "6f7155e89c6ca9c780d9cbd265776854ef00a98431f9b9555c64216935de335f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7521,7 +7521,7 @@
               ]
             },
             {
-              "seniority_months_from": 73,
+              "seniority_months_from": 72,
               "full_pay_days": 243,
               "comporto_days": 365,
               "window_months": 18,
@@ -7579,7 +7579,7 @@
             "section": "Protocollo aggiuntivo per operatori di vendita, Art. 12 - Trattamento economico di malattia e infortunio",
             "quote": "a) Fino a 6 anni 8 5 3 b) Oltre 6 anni 12 8 4"
           },
-          "transformation": "Art. 12 of the protocol, in place of the general sickness rules for levels OV1 and OV2: to the worker 'non in prova', up to 6 years of uninterrupted seniority 8 months of comporto, 5 of full pay and 3 of half pay; over 6 years 12, 8 and 4; the employer's duties end when the worker reaches those limits 'in complesso, durante 12 mesi consecutivi' (a) or '18 mesi consecutivi' (b), 'anche in caso di diverse malattie'. Months as calendar days by the convention of the bundle (5 = 152, 8 = 243, 12 = 365); full pay as 100% of the gross pay with INPS ('retribuzione di fatto'), half pay as 50%, the waiting days paid in full; 'oltre 6 anni' from the 73rd month. Art. 12 pays from the first day and names no reduction for repeated events, so the art. 191 cut of the waiting days (2026 text) after the third event in the year (carenza_by_event) is not carried over, the worker-favourable reading. The holidays during sickness keep the general rule, which the protocol does not derogate. Half of the diaria fissa of art. 11 is in the retribuzione di fatto of the days (travel_allowance.agreed_diaria), never in the base of the insurer.",
+          "transformation": "Art. 12 of the protocol, in place of the general sickness rules for levels OV1 and OV2: to the worker 'non in prova', up to 6 years of uninterrupted seniority 8 months of comporto, 5 of full pay and 3 of half pay; over 6 years 12, 8 and 4; the employer's duties end when the worker reaches those limits 'in complesso, durante 12 mesi consecutivi' (a) or '18 mesi consecutivi' (b), 'anche in caso di diverse malattie'. Months as calendar days by the convention of the bundle (5 = 152, 8 = 243, 12 = 365); full pay as 100% of the gross pay with INPS ('retribuzione di fatto'), half pay as 50%, the waiting days paid in full; 'oltre 6 anni' from 72 completed months. Art. 12 pays from the first day and names no reduction for repeated events, so the art. 191 cut of the waiting days (2026 text) after the third event in the year (carenza_by_event) is not carried over, the worker-favourable reading. The holidays during sickness keep the general rule, which the protocol does not derogate. Half of the diaria fissa of art. 11 is in the retribuzione di fatto of the days (travel_allowance.agreed_diaria), never in the base of the insurer.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -7612,7 +7612,7 @@
               ]
             },
             {
-              "seniority_months_from": 73,
+              "seniority_months_from": 72,
               "full_pay_days": 243,
               "comporto_days": 365,
               "window_months": 18,
@@ -7670,7 +7670,7 @@
             "section": "Protocollo aggiuntivo per operatori di vendita, Art. 12 - Trattamento economico di malattia e infortunio",
             "quote": "a) Fino a 6 anni 8 5 3 b) Oltre 6 anni 12 8 4"
           },
-          "transformation": "Art. 12 of the protocol, in place of the general sickness rules for levels OV1 and OV2: to the worker 'non in prova', up to 6 years of uninterrupted seniority 8 months of comporto, 5 of full pay and 3 of half pay; over 6 years 12, 8 and 4; the employer's duties end when the worker reaches those limits 'in complesso, durante 12 mesi consecutivi' (a) or '18 mesi consecutivi' (b), 'anche in caso di diverse malattie'. Months as calendar days by the convention of the bundle (5 = 152, 8 = 243, 12 = 365); full pay as 100% of the gross pay with INPS ('retribuzione di fatto'), half pay as 50%, the waiting days paid in full; 'oltre 6 anni' from the 73rd month. Art. 12 pays from the first day and names no reduction for repeated events, so the art. 191 cut of the waiting days (2026 text) after the third event in the year (carenza_by_event) is not carried over, the worker-favourable reading. The holidays during sickness keep the general rule, which the protocol does not derogate. Half of the diaria fissa of art. 11 is in the retribuzione di fatto of the days (travel_allowance.agreed_diaria), never in the base of the insurer.",
+          "transformation": "Art. 12 of the protocol, in place of the general sickness rules for levels OV1 and OV2: to the worker 'non in prova', up to 6 years of uninterrupted seniority 8 months of comporto, 5 of full pay and 3 of half pay; over 6 years 12, 8 and 4; the employer's duties end when the worker reaches those limits 'in complesso, durante 12 mesi consecutivi' (a) or '18 mesi consecutivi' (b), 'anche in caso di diverse malattie'. Months as calendar days by the convention of the bundle (5 = 152, 8 = 243, 12 = 365); full pay as 100% of the gross pay with INPS ('retribuzione di fatto'), half pay as 50%, the waiting days paid in full; 'oltre 6 anni' from 72 completed months. Art. 12 pays from the first day and names no reduction for repeated events, so the art. 191 cut of the waiting days (2026 text) after the third event in the year (carenza_by_event) is not carried over, the worker-favourable reading. The holidays during sickness keep the general rule, which the protocol does not derogate. Half of the diaria fissa of art. 11 is in the retribuzione di fatto of the days (travel_allowance.agreed_diaria), never in the base of the insurer.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -7733,7 +7733,7 @@
             ]
           },
           {
-            "seniority_months_from": 73,
+            "seniority_months_from": 72,
             "bands": [
               {
                 "day_from": 4,
@@ -7765,7 +7765,7 @@
             "section": "Protocollo aggiuntivo per operatori di vendita, Art. 12 - Trattamento economico di malattia e infortunio",
             "quote": "Al lavoratore non in prova che debba interrompere il servizio a causa di infortunio o malattia sarà riservato il seguente trattamento"
           },
-          "transformation": "Art. 12 of the protocol gives the operatori di vendita (levels OV1 and OV2) the table of the sickness for a work injury too, in place of the bands of art. 193: up to 6 years of uninterrupted seniority 5 months of full and 3 of half 'retribuzione mensile', over 6 years 8 and 4; the 'Chiarimento a verbale' reads the treatment as 'comprensivo dell'indennità a carico dell'INAIL', so the employer tops the INAIL indemnity up to it. Full pay as 100% of the gross pay ('retribuzione di fatto'), the three days of carenza too; months as calendar days counted from the injury day (5 = 152, 8 = 243, 3 = 91, 4 = 122): full from the day after to offset 151, half from offset 152 (243 over 6 years), nothing from offset 243 (365); 'oltre 6 anni' from the 73rd month, as for the sickness. Half pay stays below the INAIL indemnity (60%, 75% from the 91st day), so after the full months the employer adds nothing. The holidays during the injury keep the general rule (art. 191). Not counted: the limits reached 'in complesso' with sicknesses over 12 or 18 months, the bands run per injury. Half of the diaria fissa of art. 11 is in the retribuzione di fatto of the days (travel_allowance.agreed_diaria), never in the base of the insurer.",
+          "transformation": "Art. 12 of the protocol gives the operatori di vendita (levels OV1 and OV2) the table of the sickness for a work injury too, in place of the bands of art. 193: up to 6 years of uninterrupted seniority 5 months of full and 3 of half 'retribuzione mensile', over 6 years 8 and 4; the 'Chiarimento a verbale' reads the treatment as 'comprensivo dell'indennità a carico dell'INAIL', so the employer tops the INAIL indemnity up to it. Full pay as 100% of the gross pay ('retribuzione di fatto'), the three days of carenza too; months as calendar days counted from the injury day (5 = 152, 8 = 243, 3 = 91, 4 = 122): full from the day after to offset 151, half from offset 152 (243 over 6 years), nothing from offset 243 (365); 'oltre 6 anni' from 72 completed months, as for the sickness. Half pay stays below the INAIL indemnity (60%, 75% from the 91st day), so after the full months the employer adds nothing. The holidays during the injury keep the general rule (art. 191). Not counted: the limits reached 'in complesso' with sicknesses over 12 or 18 months, the bands run per injury. Half of the diaria fissa of art. 11 is in the retribuzione di fatto of the days (travel_allowance.agreed_diaria), never in the base of the insurer.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -7826,7 +7826,7 @@
             ]
           },
           {
-            "seniority_months_from": 73,
+            "seniority_months_from": 72,
             "bands": [
               {
                 "day_from": 4,
@@ -7858,7 +7858,7 @@
             "section": "Protocollo aggiuntivo per operatori di vendita, Art. 12 - Trattamento economico di malattia e infortunio",
             "quote": "Al lavoratore non in prova che debba interrompere il servizio a causa di infortunio o malattia sarà riservato il seguente trattamento"
           },
-          "transformation": "Art. 12 of the protocol gives the operatori di vendita (levels OV1 and OV2) the table of the sickness for a work injury too, in place of the bands of art. 193: up to 6 years of uninterrupted seniority 5 months of full and 3 of half 'retribuzione mensile', over 6 years 8 and 4; the 'Chiarimento a verbale' reads the treatment as 'comprensivo dell'indennità a carico dell'INAIL', so the employer tops the INAIL indemnity up to it. Full pay as 100% of the gross pay ('retribuzione di fatto'), the three days of carenza too; months as calendar days counted from the injury day (5 = 152, 8 = 243, 3 = 91, 4 = 122): full from the day after to offset 151, half from offset 152 (243 over 6 years), nothing from offset 243 (365); 'oltre 6 anni' from the 73rd month, as for the sickness. Half pay stays below the INAIL indemnity (60%, 75% from the 91st day), so after the full months the employer adds nothing. The holidays during the injury keep the general rule (art. 191). Not counted: the limits reached 'in complesso' with sicknesses over 12 or 18 months, the bands run per injury. Half of the diaria fissa of art. 11 is in the retribuzione di fatto of the days (travel_allowance.agreed_diaria), never in the base of the insurer.",
+          "transformation": "Art. 12 of the protocol gives the operatori di vendita (levels OV1 and OV2) the table of the sickness for a work injury too, in place of the bands of art. 193: up to 6 years of uninterrupted seniority 5 months of full and 3 of half 'retribuzione mensile', over 6 years 8 and 4; the 'Chiarimento a verbale' reads the treatment as 'comprensivo dell'indennità a carico dell'INAIL', so the employer tops the INAIL indemnity up to it. Full pay as 100% of the gross pay ('retribuzione di fatto'), the three days of carenza too; months as calendar days counted from the injury day (5 = 152, 8 = 243, 3 = 91, 4 = 122): full from the day after to offset 151, half from offset 152 (243 over 6 years), nothing from offset 243 (365); 'oltre 6 anni' from 72 completed months, as for the sickness. Half pay stays below the INAIL indemnity (60%, 75% from the 91st day), so after the full months the employer adds nothing. The holidays during the injury keep the general rule (art. 191). Not counted: the limits reached 'in complesso' with sicknesses over 12 or 18 months, the bands run per injury. Half of the diaria fissa of art. 11 is in the retribuzione di fatto of the days (travel_allowance.agreed_diaria), never in the base of the insurer.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -10057,7 +10057,8 @@
           "The diaria for the days not travelled (2/5, art. 11 a) had no input, and half of the diaria fissa entered no TFR base, extra month, ferie, sickness or injury pay, residual leave or notice.",
           "The note on the agreed diaria cited art. 11 at PDF p. 496: it is printed on p. 496, PDF p. 497.",
           "Read, not stated by the text: half of the diaria fissa enters the sickness and injury pay of art. 12, paid on the retribuzione di fatto; no clause of arts. 11 and 12 says the contrary.",
-          "The sickness and injury rules of levels OV1 and OV2 cited art. 12 at PDF pp. 496-498: it is on PDF pp. 498-499."
+          "The sickness and injury rules of levels OV1 and OV2 cited art. 12 at PDF pp. 496-498: it is on PDF pp. 498-499.",
+          "The band 'Oltre 6 anni' of art. 12 for levels OV1 and OV2 started at 73 completed months, a month late: the seniority passes six years right after the anniversary, 72 completed months."
         ]
       }
     ],

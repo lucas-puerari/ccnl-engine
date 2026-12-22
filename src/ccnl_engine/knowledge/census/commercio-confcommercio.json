@@ -2138,8 +2138,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_bands_of_the_table[12-152-243]",
-        "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_bands_of_the_table[72-152-243]",
-        "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_bands_of_the_table[73-243-365]",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_bands_of_the_table[71-152-243]",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_bands_of_the_table[72-243-365]",
         "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_carenza_is_paid_in_full[OV1-1-hired0-expected0]",
         "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_carenza_is_paid_in_full[4-1-hired1-expected1]",
         "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_top_up_of_the_inail[full_pay]",

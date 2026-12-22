@@ -78,7 +78,7 @@ def _lines(level: str, month: int, hired: date) -> dict[str, Decimal]:
 
 @pytest.mark.census("commercio-confcommercio")
 @pytest.mark.parametrize(
-    ("months", "half", "none"), [(12, 152, 243), (72, 152, 243), (73, 243, 365)]
+    ("months", "half", "none"), [(12, 152, 243), (71, 152, 243), (72, 243, 365)]
 )
 def test_the_bands_of_the_table(months: int, half: int, none: int) -> None:
     """Full from the day after, half after 5 or 8 months, then nothing."""
