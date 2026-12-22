@@ -58,7 +58,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-12-06 |
-| **Last review** | 2026-12-19 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2027-06-01 |
 
 ## Review history
@@ -97,6 +97,7 @@ minimo contrattuale. |
 | 2026-12-18 | claude-opus-5-5 (ai) | Art. 64 of the signed consolidated text of 25 September 2025 (p. 90), read on the page image: the maternity top-up of the Sezione prima. | corrected | The travelling bundle had no maternity top-up: a travelling worker on maternity leave got the INPS indemnity alone. Art. 64 c. 1 b) gives the whole retribuzione globale for the first five months and half of it for the sixth, as the staff bundle already modelled.<br>Open: art. 64 imports the criteria of art. 63 A c. 14, which subtract only the part of the indemnity for the normal monthly pay, grossed up by the worker's contributions; the engine subtracts the whole indemnity, with no gross-up. The monthly top-up differs from the text. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 6 (Rider, p. 26) of the signed consolidated text of 25 September 2025, read on the page: the steps of the parametri 110, 116 and 119. | corrected | The rider levels had no step: a rider stated at parametro 110 stayed there. Art. 6: 'Lettera I [...] parametro 110 che trascorsi 6 mesi passerà al parametro 116; Lettera L [...] parametro 110 che trascorsi 6 mesi passerà al parametro 116 e trascorsi ulteriori 9 mesi passerà al parametro 119'. I110 and L110 now pass to 116 after 6 months on the level, L116 to L119 after 9 more. |
 | 2026-12-19 | claude-opus-5-5 (ai) | The EPA of the minimum tables and the apprentice percentage of art. 57. | corrected | The base salary summed the minimo and the EPA, so the apprentice percentage reduced the EPA too; art. 57 c. 8 applies it 'sul minimo contrattuale' and the tables print the EPA apart: the EPA is now an allowance paid whole to the apprentices (maintainer decision of 2026-12-19). |
+| 2026-12-22 | claude-opus-5-6 (ai) | The EDR of 18 May 2021 of the travelling staff in the indemnities of the termination: the table and the clause of PDF pp. 82-83, read in the text layer of the signed consolidated text of 25 September 2025. | corrected | The EDR of the 'Personale viaggiante' column (C3 10,04 to L 8,27) entered the notice indemnity and the residual leave; p. 83: 'sarà erogato da gennaio 2022 per 13 mensilità e non avrà incidenza su alcun istituto contrattuale'. It is now left out of both (indemnity_relevant false). |
 
 ## Salary table
 

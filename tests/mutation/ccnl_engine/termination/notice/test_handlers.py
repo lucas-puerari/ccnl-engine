@@ -283,15 +283,15 @@ def test_fipe_pays_the_normale_retribuzione_of_its_days() -> None:
     Art. 208 (CCNL 8 February 2018, PDF p. 144): levels 4 and 5, over ten
     years, 45 days, from the day after: 11 March to 24 April.  Art. 209: the
     normale retribuzione of those days, with the 13th and 14th ratei (art.
-    2121 c. 1 c.c.): (1652.69 + 2 scatti of 33.05) * 14 / 12 * 45 / 30 =
-    3007.88.
+    2121 c. 1 c.c.), the scatti out of the 14th: (1652.69 * 14 + 2 scatti of
+    33.05 * 13) / 12 * 45 / 30 = 2999.62.
     """
     result = _run(
         _notice(date(2026, 3, 10)),
         ccnl="pubblici-esercizi-fipe-angem-ristorazione-collettiva",
     )
 
-    assert _indemnity(result) == Decimal("3007.88")
+    assert _indemnity(result) == Decimal("2999.62")
     (due,) = (d for d in result.decisions if d.reason_code == "notice_indemnity_due")
     assert (due.inputs["notice_first_day"], due.inputs["notice_last_day"]) == (
         "2026-03-11",
@@ -358,9 +358,9 @@ def test_dmo_pays_the_days_with_the_extra_months_out_of_the_tfr() -> None:
     )
 
 
-_ALIMENTARI_MONTHLY = (
-    Decimal("1445.65") + Decimal("519.99") + Decimal("10.33") + Decimal("78.84")
-) + 5 * Decimal("26.83")
+_ALIMENTARI_YEARLY = (
+    Decimal("1445.65") + Decimal("519.99") + Decimal("78.84") + 5 * Decimal("26.83")
+) * 14 + Decimal("10.33") * 13
 
 
 @pytest.mark.parametrize(
@@ -377,9 +377,10 @@ def test_alimentari_sets_the_notice_by_category(
 ) -> None:
     """Alimentari level 4, hired 2016, dismissed on 10 March (Art. 72, pp. 149-150).
 
-    The retribuzione of the period: (1445.65 + 519.99 + 10.33 + 78.84 + 5
-    scatti of 26.83) * 14 / 12 / 30 per day, the 13th and 14th ratei in
-    (art. 2121 c. 1 c.c.): 4256.31 for 50 days, 1702.52 for 20.
+    The retribuzione of the period, the 13th and 14th ratei in (art. 2121 c.
+    1 c.c.), the EDR of 10.33 paid in the 13th only: ((1445.65 + 519.99 +
+    78.84 + 5 scatti of 26.83) * 14 + 10.33 * 13) / 12 / 30 per day: 4254.88
+    for 50 days, 1701.95 for 20.
     """
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -400,7 +401,7 @@ def test_alimentari_sets_the_notice_by_category(
         )
     )
 
-    expected = (_ALIMENTARI_MONTHLY * 14 / 12 * days / 30).quantize(Decimal("0.01"))
+    expected = (_ALIMENTARI_YEARLY / 12 * days / 30).quantize(Decimal("0.01"))
     assert _indemnity(result) == expected
     (due,) = (d for d in result.decisions if d.reason_code == "notice_indemnity_due")
     assert (due.inputs["notice_first_day"], due.inputs["notice_last_day"]) == (

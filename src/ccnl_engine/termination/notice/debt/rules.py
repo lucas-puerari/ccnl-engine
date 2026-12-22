@@ -38,7 +38,6 @@ __all__ = ["WITHHELD", "worker_debt_effect"]
 
 #: Reason of the decision whose amount the run withholds from the net pay.
 WITHHELD = "notice_withheld_from_worker"
-_MONTHS = Decimal(12)
 
 
 def _decision(
@@ -85,7 +84,7 @@ def worker_debt_effect(
                 )
             ]
         )
-    monthly = terms.monthly * terms.yearly_payments / _MONTHS
+    monthly = terms.monthly_with_ratei
     pays = period_months(period, terms.week_days)
     amount = money(monthly * pays * unworked / Decimal(period.counted))
     stated = event.withheld_from_worker
