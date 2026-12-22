@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-05 |
-| **Last review** | 2026-12-19 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2027-11-01 |
 
 ## Review history
@@ -93,6 +93,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | The yearly allowance agreed in place of the premiums of the flexible and elastic clauses, art. 76 c. 2 | confirmed | Art. 76 c. 2 (p. 99), read on the page image: in place of the 1.5% premiums of arts. 74 and 75 the parties may agree a yearly allowance of at least 120 EUR, not cumulable, paid in monthly quotas. Art. 75 c. 2 (pp. 98-99) prices the elastic hours at 31.5% '(30% + 1,5%)': only the 1.5% is replaced. |
 | 2026-12-19 | claude-opus-5-5 (ai) | The apprentice's training outside the shift, accord of 17 April 2012 art. 6 c. 3 and CCNL 2010 art. 59 c. 5 | confirmed | Accord of 17 April 2012 art. 6 c. 3 (p. 4) and CCNL 2010 art. 59 c. 5 (p. 92, page image): training held outside the shift is paid and does not count in the working time. No rate is set: the ordinary hourly pay of the apprentice, no premium. |
 | 2026-12-19 | claude-opus-5-5 (ai) | The compensatory rest of a seasonal or fixed-term worker at the term and the extension it brings, art. 114 bis c. 5 of the 2014 renewal | corrected | Art. 114 bis c. 12 (p. 17: 'Il comma 8 dell'articolo 114 nonché gli articoli 115 e 123 del CCNL Turismo 20 febbraio 2010 sono abrogati') abrogated art. 123, on which the rest was sourced: re-sourced on art. 114 bis c. 5 (pp. 15-16).<br>C. 5 makes the extension opt-in by the individual contract (no written opt-out at hire as in art. 123 c. 5) and counts the longer duration 'ai soli fini del calcolo dei ratei di ferie, tredicesima e quattordicesima mensilità, con esclusione del trattamento di fine rapporto e di ogni altro istituto': the TFR no longer accrues on the extension, nor do the permits of art. 111. |
+| 2026-12-22 | claude-opus-5-5 (ai) | Art. 177 bis of the renewal of 5 July 2024 (PDF p. 50, OCR checked on the page image), the gender-violence leave, against art. 24 D.Lgs. 80/2015 and INPS circ. 65/2016. | corrected | The extension had no data, so a day past the 90 statutory ones was refused: art. 177 bis cc. 2-6 repeat the 90 statutory days, the indemnity INPS pays through the employer and the hourly half day, and c. 7 adds three more months on request 'con diritto al pagamento di una indennità corrispondente all'ultima retribuzione', with no INPS offset: 90 days paid by the employer at the full fixed pay. |
 
 ## Salary table
 
