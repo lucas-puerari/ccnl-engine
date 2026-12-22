@@ -387,6 +387,33 @@
         ]
       },
       {
+        "id": "2026-12-22-ai-orafi-argentieri-industria-federorafi-daily-overtime",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The daily hour threshold of the overtime bands: which hours of the day it counts.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands[OT_DIURNO_EXTRA]",
+          "work_rules.time_supplements.overtime_bands[OT_NOTTURNO_EXTRA]",
+          "work_rules.time_supplements.overtime_bands[OT_NOTTURNO_TURNI_EXTRA]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-orafi-argentieri-18-5-2017.pdf",
+            "sha256": "093a8610fb069f16df77cee5fec9e858568f2f3776bcf14013eb4673869dc45b"
+          },
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/02/20260210-rinnovo-CCNL-Industria-Orafa-Argentiera_FEDERORAFI-con-copertina.pdf",
+            "sha256": "6d6e945bccd716360debcc1b7519fb79979fb2c2d039e0395a2102adf5b16440"
+          }
+        ],
+        "findings": [
+          "Overtime is the work 'eseguito dopo l'orario giornaliero' and row a) pays 25% for the 'prime due ore' and 30% for the 'ore successive' (2017 text, p. 81; art. 5 ter of the 2026 renewal, p. 19, read on the page): the hours of a day. The engine now places them from the events of the day; the notes that called the tier unpaid are corrected."
+        ]
+      },
+      {
         "id": "2026-12-22-ai-orafi-argentieri-industria-federorafi-cometa-fund",
         "date": "2026-12-22",
         "reviewer": "claude-opus-5-6",
@@ -2665,7 +2692,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2022/01/20211223-CCNL-Orafi-ipotesi-di-rinnovo-apprendistato-firmato.pdf",
     "verification_status": "unverified",
-    "source_hash": "9be0cf849b3e2b34c729bc091e1f2b4eb9eb3ec4aeaf0f90edc7fdc165b05970",
+    "source_hash": "264babb40127869d98e4b17a7bb45d124fc3d5b1d28876c3a88f3b0376fa5c8f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2748,16 +2775,16 @@
               "section": "Disciplina speciale, Parte prima, Art. 6 - Lavoro straordinario, festivo e prestato tra le ore 22,00 e le ore 06,00",
               "quote": "questo sarà ai soli fini contrattuali contenuto in due ore giornaliere e otto settimanali. [...] prime due ore 25% a) Lavoro straordinario ore successive 30%"
             },
-            "transformation": "Overtime past the first two hours: 30%. Overtime is the work past the daily schedule and is capped at two hours a day for contractual purposes, so the 'prime due ore' are read per day, as the metalmeccanico 'prime 2 ore' (hour_threshold_per_day 2): the engine pays the first tier and reports the daily tier it cannot place (overtime_tier_not_applied).",
+            "transformation": "Overtime past the first two hours: 30%. Overtime is the work past the daily schedule and is capped at two hours a day for contractual purposes, so the 'prime due ore' are read per day, as the metalmeccanico 'prime 2 ore' (hour_threshold_per_day 2). The hours before an event are the overtime hours of the earlier events of its day, of every kind (day, night, Saturday, holiday). Art. 5 ter of the renewal of 10 February 2026 (p. 19) prints the same two rates.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-12-10T17:55:21Z",
               "effective_from": "2017-05-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-10T17:55:21Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T19:50:05Z",
               "verification_status": "verified",
-              "review_id": "2026-12-10-ai-orafi-argentieri-industria-federorafi-overtime-weekly-thresholds"
+              "review_id": "2026-12-22-ai-orafi-argentieri-industria-federorafi-daily-overtime"
             }
           },
           "hour_threshold_per_day": 2
@@ -2838,16 +2865,16 @@
               "section": "Disciplina speciale, Parte prima, Art. 6 - Lavoro straordinario, festivo e prestato tra le ore 22,00 e le ore 06,00",
               "quote": "Le percentuali di maggiorazione per il lavoro straordinario, festivo ovvero prestato tra le ore 22,00 e le ore 06,00, da corrispondersi oltre alla normale retribuzione [...] sono le seguenti: prime due ore 25% a) Lavoro straordinario ore successive 30% a turni avvicendati 20% b) Lavoro prestato tra le ore 22,00 e le ore 06,00 non a turni 30% c) Festivo 45% d) Straordinario festivo 55%"
             },
-            "transformation": "Night overtime outside rotating shifts past the first two daily overtime hours: 30% + 30% = 60% (hour_threshold_per_day 2, as OT_DIURNO_EXTRA: the engine pays the first tier and reports this one). Art. 6 prints no rate for overtime worked between 22 and 6 and no clause that the premiums do not add up (unlike its row d for holiday overtime): the overtime premium and the 22-6 premium are both due, 'oltre alla normale retribuzione'. Maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): the text may also be read as the higher premium alone, which pays less; the combined holiday row (55%, below 25% + 45%) shows the parties set a combined rate where they meant one, and they set none for night overtime. The same table is in Parte terza, art. 6 (p. 91, night from 21 to 6) and, from 1 January 2022, in the single Disciplina Comune article of the renewal of 23 December 2021 (p. 14).",
+            "transformation": "Night overtime outside rotating shifts past the first two daily overtime hours: 30% + 30% = 60% (hour_threshold_per_day 2, as OT_DIURNO_EXTRA). Art. 6 prints no rate for overtime worked between 22 and 6 and no clause that the premiums do not add up (unlike its row d for holiday overtime): the overtime premium and the 22-6 premium are both due, 'oltre alla normale retribuzione'. Maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): the text may also be read as the higher premium alone, which pays less; the combined holiday row (55%, below 25% + 45%) shows the parties set a combined rate where they meant one, and they set none for night overtime. The same table is in Parte terza, art. 6 (p. 91, night from 21 to 6) and, from 1 January 2022, in the single Disciplina Comune article of the renewal of 23 December 2021 (p. 14). Row a) covers the overtime at any hour, so the daytime overtime of the day counts in the two hours. The hours before an event are the overtime hours of the earlier events of its day, of every kind (day, night, Saturday, holiday).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-12-10T18:49:33Z",
               "effective_from": "2017-05-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-10T18:49:33Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T19:50:05Z",
               "verification_status": "verified",
-              "review_id": "2026-12-10-ai-orafi-argentieri-industria-federorafi-overtime-rates"
+              "review_id": "2026-12-22-ai-orafi-argentieri-industria-federorafi-daily-overtime"
             }
           },
           "shift_workers": false,
@@ -2929,16 +2956,16 @@
               "section": "Disciplina speciale, Parte prima, Art. 6 - Lavoro straordinario, festivo e prestato tra le ore 22,00 e le ore 06,00",
               "quote": "Le percentuali di maggiorazione per il lavoro straordinario, festivo ovvero prestato tra le ore 22,00 e le ore 06,00, da corrispondersi oltre alla normale retribuzione [...] sono le seguenti: prime due ore 25% a) Lavoro straordinario ore successive 30% a turni avvicendati 20% b) Lavoro prestato tra le ore 22,00 e le ore 06,00 non a turni 30% c) Festivo 45% d) Straordinario festivo 55%"
             },
-            "transformation": "Night overtime of a worker in rotating shifts past the first two daily overtime hours: 30% + 20% = 50% (hour_threshold_per_day 2). Art. 6 prints no rate for overtime worked between 22 and 6 and no clause that the premiums do not add up (unlike its row d for holiday overtime): the overtime premium and the 22-6 premium are both due, 'oltre alla normale retribuzione'. Maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): the text may also be read as the higher premium alone, which pays less; the combined holiday row (55%, below 25% + 45%) shows the parties set a combined rate where they meant one, and they set none for night overtime. The same table is in Parte terza, art. 6 (p. 91, night from 21 to 6) and, from 1 January 2022, in the single Disciplina Comune article of the renewal of 23 December 2021 (p. 14).",
+            "transformation": "Night overtime of a worker in rotating shifts past the first two daily overtime hours: 30% + 20% = 50% (hour_threshold_per_day 2). Art. 6 prints no rate for overtime worked between 22 and 6 and no clause that the premiums do not add up (unlike its row d for holiday overtime): the overtime premium and the 22-6 premium are both due, 'oltre alla normale retribuzione'. Maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): the text may also be read as the higher premium alone, which pays less; the combined holiday row (55%, below 25% + 45%) shows the parties set a combined rate where they meant one, and they set none for night overtime. The same table is in Parte terza, art. 6 (p. 91, night from 21 to 6) and, from 1 January 2022, in the single Disciplina Comune article of the renewal of 23 December 2021 (p. 14). Row a) covers the overtime at any hour, so the daytime overtime of the day counts in the two hours. The hours before an event are the overtime hours of the earlier events of its day, of every kind (day, night, Saturday, holiday).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-12-10T18:49:33Z",
               "effective_from": "2017-05-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-10T18:49:33Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T19:50:05Z",
               "verification_status": "verified",
-              "review_id": "2026-12-10-ai-orafi-argentieri-industria-federorafi-overtime-rates"
+              "review_id": "2026-12-22-ai-orafi-argentieri-industria-federorafi-daily-overtime"
             }
           },
           "shift_workers": true,

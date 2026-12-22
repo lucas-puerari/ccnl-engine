@@ -7,7 +7,7 @@
     "effective_until": null,
     "published_at": "2026-09-11",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/concia/240307_CONCIA_RINNOVO%20CCNL%202023-2026.pdf",
-    "source_hash": "c8451d19008da97bbba8dad5b50d3e9fe0290b92d37124657eac67c0e08a8d20",
+    "source_hash": "961259c0a83d5a8128590779546230b0af4fb4c3256a209364f944d7c836fca7",
     "verification_status": "verified",
     "source_type": "contracting_party"
   },
@@ -3488,9 +3488,12 @@
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-10-12T09:48:19Z",
               "verification_status": "unverified",
-              "effective_from": "2024-03-01"
+              "effective_from": "2024-03-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T19:50:05Z",
+              "review_id": "2026-12-22-ai-concia-unic-daily-overtime"
             },
-            "transformation": "The text does not say what the '1a ora' counts over; read as the first night overtime hour of each day, as the metalmeccanico 'prime 2 ore'."
+            "transformation": "The text does not say what the '1a ora' counts over; read as the first night overtime hour of each day, as the metalmeccanico 'prime 2 ore'. The hours before an event are the overtime hours of the earlier events of its day, of every kind (day, night, Saturday, holiday). An hour at night after daytime overtime is not the first of the day (worker-favourable). A count by week, which the weekly overtime of art. 31 and the '1a ora' past the 48th of row 2 may suggest, would pay more when overtime falls on several nights of a week."
           }
         }
       ],
@@ -4355,7 +4358,7 @@
       },
       {
         "kind": "info",
-        "text": "OVERTIME: Art. 35 weekday weekly bands (15% through the 48th hour, 25% for the 49th, 35% after) split automatically when OvertimeEvent.weekly_hours_before is supplied. Night overtime is 61% for the first hour of the day and 76% after (OT_NOTTURNO_EXTRA, hour_threshold_per_day 1); without the position of the hours the run pays the first tier and flags overtime_tier_not_applied, as for every CCNL with tiers. Holiday overtime is 71%. Premiums do not accumulate ('la maggiore assorbe la minore', p. 57)."
+        "text": "OVERTIME: Art. 35 weekday weekly bands (15% through the 48th hour, 25% for the 49th, 35% after) split automatically when OvertimeEvent.weekly_hours_before is supplied. Night overtime is 61% for the first hour of the day and 76% after (OT_NOTTURNO_EXTRA, hour_threshold_per_day 1), split from the overtime events of the day. Holiday overtime is 71%. Premiums do not accumulate ('la maggiore assorbe la minore', p. 57)."
       },
       {
         "kind": "simplification",
@@ -4623,6 +4626,27 @@
         ],
         "rechecks": [
           "2026-11-10-ai-weekly-overtime"
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-concia-unic-daily-overtime",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The daily hour threshold of the overtime bands: which hours of the day it counts.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands[OT_NOTTURNO_EXTRA]"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+            "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
+          }
+        ],
+        "findings": [
+          "Art. 35 row 8 (p. 58) pays night overtime 61% '1a ora' and 76% 'ore successive' without saying over what the first hour is counted. The daily count of the review that added the band is kept and the engine now applies it; the possible weekly count is recorded in the provenance as the alternative."
         ]
       },
       {

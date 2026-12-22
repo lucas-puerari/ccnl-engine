@@ -623,9 +623,11 @@
       "discriminant": "first_two_and_later",
       "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The first-hour 25% CCNL rate is collected in test_overtime_rates_by_text.py, but the 30% weekday rate after two hours is not tested as a paid weekday event; collect a CCNL-specific two-tier pay test, including the applicable actual-pay base."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_daily_overtime_tiers_text.py::test_the_hours_of_a_day_take_their_tier[orafi-argentieri-industria-federorafi-weekday]"
+      ],
+      "remediation": "Recheck art. 5 ter at the next renewal."
     },
     {
       "id": "overtime_saturday_40_percent",
@@ -638,9 +640,11 @@
       "discriminant": "saturday_40_percent",
       "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The Saturday 40% rate is exercised by tests/mutation/ccnl_engine/working_time/test_overtime_rates_by_text.py::test_orafi_night_overtime_adds_the_two_premiums[saturday-None-1.40-OT_SABATO], but that multiplier test does not check the clause's paga base di fatto including individual premiums; add a CCNL-specific full-pay-base test (bundle hourly_base_method=minimo_tabellare)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_daily_overtime_tiers_text.py::test_the_hours_of_a_day_take_their_tier[orafi-argentieri-industria-federorafi-saturday]"
+      ],
+      "remediation": "Recheck art. 5 ter at the next renewal."
     },
     {
       "id": "paid_break_shift_meal_30_min",

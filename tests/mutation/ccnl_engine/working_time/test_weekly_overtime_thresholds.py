@@ -7,12 +7,14 @@ so the higher band was paid from the first overtime hour.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.events import OvertimeEvent, OvertimeKind
 from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
 from ccnl_engine.working_time.overtime.policies import (
@@ -125,7 +127,7 @@ def test_weekly_tier_starts_after_the_total_weekly_hours(
     event = _event(hours, before, non_occasional=True)
     rate = resolve_overtime_rate(event, _bands(slug))
     assert Decimal(hours) * Decimal(10) * rate.multiplier == Decimal(pay)
-    assert [slice_[0].code for slice_ in rate.weekly_slices] == codes
+    assert [slice_[0].code for slice_ in rate.slices] == codes
     assert not overtime_issues(event, rate)
 
 
@@ -135,24 +137,46 @@ def test_panificazione_pays_thirty_percent_from_the_41st_hour() -> None:
     event = _event("2", "40")
     rate = resolve_overtime_rate(event, _bands("panificazione-assipan"))
     assert rate.multiplier == Decimal("1.3")
-    assert [slice_[0].code for slice_ in rate.weekly_slices] == ["OT_DIURNO"]
+    assert [slice_[0].code for slice_ in rate.slices] == ["OT_DIURNO"]
 
 
 @pytest.mark.parametrize(
-    ("slug", "level", "base", "daily"),
+    ("slug", "level", "kind", "base", "daily"),
     [
-        # Art. 6: 25% for the first two daily overtime hours, 30% after.
-        ("orafi-argentieri-industria-federorafi", None, "1.25", "OT_DIURNO_EXTRA"),
         # Art. 53 c. 2: 15% to the 9th hour of the day, 20% from the 10th.
-        ("portieri-fabbricati-confedilizia", "A1", "1.15", "OT_DIURNO_DALLA_10"),
+        (
+            "portieri-fabbricati-confedilizia",
+            "A1",
+            OvertimeKind.WEEKDAY,
+            "1.15",
+            "OT_DIURNO_DALLA_10",
+        ),
+        # Art. 24 row 3: past 8 hours of work on the rest day, 90%.
+        (
+            "aziende-termali-federterme",
+            "2",
+            OvertimeKind.REST_DAY,
+            "1.65",
+            "OT_FESTIVO_OLTRE_8_IMPIEGATI",
+        ),
     ],
 )
-def test_daily_tier_is_reported_not_paid_from_the_first_hour(
-    slug: str, level: str | None, base: str, daily: str
+def test_a_tier_on_the_hours_worked_in_the_day_is_reported(
+    slug: str, level: str, kind: OvertimeKind, base: str, daily: str
 ) -> None:
-    """A daily tier stays out of the weekly position and raises an issue."""
-    event = _event("1", "40")
-    rate = resolve_overtime_rate(event, _bands(slug, level))
+    """The events do not say the hours worked in the day: the tier is reported."""
+    event = _event("10", "40", kind)
+    bands = _bands(slug, level)
+    if slug.startswith("aziende"):
+        bands = replace(
+            bands,
+            bands=tuple(
+                b
+                for b in bands.bands
+                if not b.categories or WorkerCategory.IMPIEGATO in b.categories
+            ),
+        )
+    rate = resolve_overtime_rate(event, bands)
     assert rate.multiplier == Decimal(base)
     assert [band.code for band, _ in rate.tiers] == [daily]
     assert {issue.code for issue in overtime_issues(event, rate)} == {
