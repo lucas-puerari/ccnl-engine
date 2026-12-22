@@ -3779,6 +3779,72 @@
             }
           },
           "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "EAR_QUADRI",
+          "description": "Elemento Aggiuntivo della Retribuzione dei quadri (Cap. VII art. 65)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2014-07-28",
+                "valid_until": null,
+                "value": "172.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-accordi-68",
+                      "title": "CCNL ceramica sanitaria, stoviglieria, testo depositato al CNEL (2014)",
+                      "kind": "cnel",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+                      "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+                    },
+                    "page": "123",
+                    "section": "Capitolo VII (ceramica sanitaria), Art. 65 - Minimi e indennità di posizione organizzativa",
+                    "quote": "Ai lavoratori con la qualifica di quadro sarà corrisposto sotto la voce “Elemento Aggiuntivo della Retribuzione” un importo mensile pari ad euro 172,00."
+                  },
+                  "transformation": "Every worker of categoria A: the sistema classificatorio of the ceramica sanitaria (PDF p. 112) gives them all the qualifica di quadro ('Ai suddetti lavoratori, ai sensi della legge 13/5/1985, n. 190, è attribuita la qualifica di quadro'), so no role is needed. 172 EUR a month on the 13 monthly pays of the CCNL, from the CCNL of 28 July 2014; the renewals of 26 November 2020 and 22 July 2024 leave it untouched.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-19T17:00:00Z",
+                    "effective_from": "2014-07-28",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-19T17:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-19-ai-ceramica-sanitaria-quadri-ear"
+                  }
+                }
+              }
+            ]
+          },
+          "apprenticeship_pct_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-68",
+                "title": "CCNL ceramica sanitaria, stoviglieria, testo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+                "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+              },
+              "page": "123",
+              "section": "Capitolo VII (ceramica sanitaria), Art. 65 - Minimi e indennità di posizione organizzativa",
+              "quote": "Ai lavoratori con la qualifica di quadro sarà corrisposto sotto la voce “Elemento Aggiuntivo della Retribuzione” un importo mensile pari ad euro 172,00."
+            },
+            "transformation": "Every worker of categoria A: the sistema classificatorio of the ceramica sanitaria (PDF p. 112) gives them all the qualifica di quadro ('Ai suddetti lavoratori, ai sensi della legge 13/5/1985, n. 190, è attribuita la qualifica di quadro'), so no role is needed. 172 EUR a month on the 13 monthly pays of the CCNL, from the CCNL of 28 July 2014; the renewals of 26 November 2020 and 22 July 2024 leave it untouched.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T17:00:00Z",
+              "effective_from": "2014-07-28",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T17:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-ceramica-sanitaria-quadri-ear"
+            }
+          }
         }
       ],
       "base_salary": {
@@ -4347,7 +4413,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
     "verification_status": "unverified",
-    "source_hash": "88ecd10fbb0640046561ef6197be4e830f7a6dc8f71577536900bc5cdfe6ad59",
+    "source_hash": "a75c0b43bff4c96e73c6c1722e4f62f0cee05f1ce4e12c4bef72adb7555bec45",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -5080,57 +5146,78 @@
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
-      "max_duration_days": 180,
+      "excluded_treatment_days": true,
+      "net_basis": true,
+      "cumulation": {
+        "window_years": 3,
+        "reset_after_days": 61,
+        "reduced_integration_rate": "0.50",
+        "bands": [
+          {
+            "seniority_months_from": 0,
+            "full_pay_days": 91,
+            "comporto_days": 243,
+            "steps": [
+              {
+                "day_from": 92,
+                "day_until": 184,
+                "integration_rate": "0.66"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 36,
+            "full_pay_days": 122,
+            "comporto_days": 304,
+            "steps": [
+              {
+                "day_from": 123,
+                "day_until": 214,
+                "integration_rate": "0.66"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 72,
+            "full_pay_days": 213,
+            "comporto_days": 365
+          }
+        ],
+        "hospital_comporto": {
+          "more_than_days": 0,
+          "max_days": 60
+        },
+        "therapy_cap_share": "1",
+        "therapy_unpaid": true
+      },
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ceramica-industria-confindustria",
-            "title": "CCNL per i lavoratori dell'industria della ceramica (Confindustria Ceramica)",
-            "kind": "tabella_retributiva",
-            "url": "https://ilccnl.it/contratto/ccnl/ceramica---industria"
+            "document_id": "cnel-68-ceramica-2014",
+            "title": "CCNL piastrelle di ceramica, materiali refrattari, ceramica sanitaria, porcellana e ceramica per uso domestico e ornamentale, ceramica tecnica, tubi in gres (Confindustria Ceramica), testo coordinato 28 luglio 2014 (CNEL)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+            "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154",
+            "published_on": "2014-07-28"
           },
-          "section": "Malattia — integrazione 100% ferie ratei; comporto da definire; max 180 gg stimato"
+          "page": "60-61",
+          "section": "Art. 37 (trattamento in caso di malattia e infortunio non sul lavoro)",
+          "quote": "1) 8 mesi per anzianità di servizio fino a 3 anni compiuti; 2) 10 mesi [...] oltre i 3 e fino a 6 anni compiuti; 3) 12 mesi [...] oltre i 6 anni compiuti. [...] a) non saranno tenuti in considerazione i periodi di ricovero ospedaliero fino ad un massimo di 60 giorni complessivi di calendario [...] In caso di più assenze i periodi di conservazione del posto suindicati si intendono riferiti ad un arco temporale pari a 36 mesi. [...] primo caso: alla retribuzione di fatto netta per i primi 3 mesi; al 66% per i 3 mesi successivi e al 50% per gli ultimi 2 mesi; secondo caso: alla retribuzione di fatto netta per i primi 4 mesi; al 66% per i 3 mesi successivi; al 50% per gli altri 3 mesi successivi; terzo caso: alla retribuzione di fatto netta per i primi 7 mesi; al 50% per gli altri 5 mesi successivi. [...] i periodi [...] durante i quali viene assicurato un trattamento complessivo pari al 50% della retribuzione di fatto netta, sono prolungati di un ulteriore numero di giornate pari a quelle di ricovero ospedaliero (fino ad un massimo di 60 giorni). [...] il trattamento economico suindicato ricomincia \"ex novo\" in caso di malattia intervenuta dopo un periodo di due mesi di effettiva prestazione."
         },
+        "transformation": "Months at 365/12 rounded half up: comporto 243, 304, 365 days over 3 years; net pay in full for 91, 122, 213 days, at 66% up to day 183 or 213, at 50% up to the comporto. Hospital stays left out of the comporto up to 60 days (hospital_comporto more_than_days 0): the 50% runs to the comporto they extend, i.e. it is prolonged by the stays. Letter b) as amended on 22 July 2024 (renewal p. 4): the therapy days of oncological illnesses, SLA, Parkinson and Alzheimer left out of the comporto up to 100% of it (therapy_cap_share 1, excluded_treatment_days); the pay is prolonged only by the stays, so the days those therapy days add are unpaid (therapy_unpaid). Two months of work = 61 days (reset_after_days). Seniority bands from 36 and 72 completed months, as the comporto had.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2024-07-22"
-        }
-      },
-      "comporto_windows": [
-        {
-          "seniority_months_from": 0,
-          "window_months": 36,
-          "comporto_days": 243,
-          "exclusions": {
-            "hospital_max_days": 60,
-            "serious_max_days": 243,
-            "serious_stays_apart": true
-          }
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-ceramica-sanitaria-sick-pay",
+          "effective_from": "2014-07-28"
         },
-        {
-          "seniority_months_from": 36,
-          "window_months": 36,
-          "comporto_days": 304,
-          "exclusions": {
-            "hospital_max_days": 60,
-            "serious_max_days": 304,
-            "serious_stays_apart": true
-          }
-        },
-        {
-          "seniority_months_from": 72,
-          "window_months": 36,
-          "comporto_days": 365,
-          "exclusions": {
-            "hospital_max_days": 60,
-            "serious_max_days": 365,
-            "serious_stays_apart": true
-          }
-        }
-      ]
+        "note": "Unchanged by the renewals of 2016 (Uiltec FVG text, pp. 20-21) and 2020; the 2024 renewal amends letter b) only. Not modelled: the treatment up to the end of the notice of a worker who falls ill after being dismissed."
+      }
     },
     "parental_hourly": {
       "provenance": {
@@ -6085,6 +6172,54 @@
         ],
         "findings": [
           "The comporto counted every sick day: the hospital stays up to 60 days and the life-saving therapy days of a serious illness up to the comporto of the band are now left out."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-ceramica-sanitaria-quadri-ear",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Capitolo VII art. 65 of the CCNL of 28 July 2014 (PDF p. 123): the EAR of the quadri; the renewals of 2020 and 2024 checked for changes.",
+        "independence": "same_process",
+        "checked": [
+          "levels[A].fixed_allowances"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+            "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+          }
+        ],
+        "findings": [
+          "The bundle had no EAR for the quadri: 172 EUR a month added on level A, every worker of which is a quadro (p. 112)."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-ceramica-sanitaria-sick-pay",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 37 of the CCNL of 28 July 2014 (PDF pp. 60-61), the sick pay by seniority, its prolongation by the hospital stays and its restart; the renewals of 2016, 2020 and 2024 checked for changes.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+            "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027.pdf",
+            "sha256": "b3ba1b4418666d8e2dfb9e98787a93006734fb1b887feba2159f0058cdb5593d"
+          }
+        ],
+        "findings": [
+          "The bundle paid 100% of the gross pay for 180 days and nothing after: art. 37 pays the net pay in full, then 66% and 50% up to the comporto by seniority (3/3/2, 4/3/3, 7/5 months).",
+          "The comporto and its exclusions move from comporto_windows to the cumulation, which also restarts the pay after two months of work and prolongs the 50% by the hospital stays.",
+          "The therapy days of letter b) keep the job, not the pay: new engine flag therapy_unpaid."
         ]
       }
     ]

@@ -2410,11 +2410,14 @@
         "section": "Art. 76"
       },
       "discriminant": "After insurer stops paying, employer pays 50% to end of 13-month window.",
-      "rule": "ccnl/legno-arredamento-federlegno:sickness_after_day180_50pct",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
       "calculation": "sickness_after_day180_50pct",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement After insurer stops paying, employer pays 50% to end of 13-month window. and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_full_to_day_180_then_half[day-181]",
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_full_to_day_180_then_half[day-395]"
+      ],
+      "remediation": "Art. 76 B-C (2026, PDF pp. 43-44): 100% to day 180 of the illness, 50% from day 181 to the comporto of 395 days in 910. Recheck at the next renewal."
     },
     {
       "id": "sickness_apprentice_as_operai",
@@ -2455,11 +2458,11 @@
         "section": "Art. 76"
       },
       "discriminant": "First 3 working days 50%, or 100% on duration/history exceptions; days 4–180 top-up to 100%.",
-      "rule": "ccnl/legno-arredamento-federlegno:sickness_carenza_conditional",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
       "calculation": "sickness_carenza_conditional",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Implement First 3 working days 50%, or 100% on duration/history exceptions; days 4–180 top-up to 100%. and collect specific test."
+      "remediation": "The carenza is paid at 100% (worker-favourable reading, general criterion of 2026-12-06): art. 76 B pays 50% of the three waiting days only for an illness of at most 9 days of a worker absent more than 3 times in the previous calendar year, a count of the year before the engine does not hold. Remediation: an optional fact of the events of the previous calendar year (None: the 100% stays, with a notice), then the 50% rule."
     },
     {
       "id": "sickness_disability_plus_45_days",
@@ -2530,11 +2533,14 @@
         "section": "Art. 111"
       },
       "discriminant": "impiegati_395_in_910",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules.comporto_windows",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules_by_category.impiegato",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node for sickness_impiegati_395_in_910; recheck source values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_six_months_full_then_half[day-395]",
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_six_months_full_then_half[day-396]"
+      ],
+      "remediation": "Art. 111 (2026, PDF pp. 48-49): 183 days in full and 50% to the comporto of 395, both counted over the 910 days; quadri alike. Recheck at the next renewal."
     },
     {
       "id": "sickness_impiegati_disability_plus_45_days",
@@ -2560,11 +2566,14 @@
         "section": "Art. 111"
       },
       "discriminant": "impiegati_first_six_months",
-      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules_by_category.impiegato",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/impiegati_first_six_months per Art. 111 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_six_months_full_then_half[day-183]",
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_six_months_full_then_half[day-184]"
+      ],
+      "remediation": "Art. 111 (2026, PDF pp. 48-49): 183 days in full and 50% to the comporto of 395, both counted over the 910 days; quadri alike. Recheck at the next renewal."
     },
     {
       "id": "sickness_impiegati_full_six_then_half",
@@ -2575,11 +2584,16 @@
         "section": "Art. 111"
       },
       "discriminant": "impiegati_full_six_then_half",
-      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules_by_category.impiegato",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/impiegati_full_six_then_half per Art. 111 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_six_months_full_then_half[day-183]",
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_six_months_full_then_half[day-184]",
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_pay_cumulated_over_30_months[day-33]",
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_pay_cumulated_over_30_months[day-34]"
+      ],
+      "remediation": "Art. 111 (2026, PDF pp. 48-49): 183 days in full and 50% to the comporto of 395, both counted over the 910 days; quadri alike. Recheck at the next renewal."
     },
     {
       "id": "sickness_impiegati_next_seven_months",
@@ -2590,11 +2604,15 @@
         "section": "Art. 111"
       },
       "discriminant": "impiegati_next_seven_months",
-      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules_by_category.impiegato",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/impiegati_next_seven_months per Art. 111 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_six_months_full_then_half[day-184]",
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_six_months_full_then_half[day-395]",
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_six_months_full_then_half[day-396]"
+      ],
+      "remediation": "Art. 111 (2026, PDF pp. 48-49): 183 days in full and 50% to the comporto of 395, both counted over the 910 days; quadri alike. Recheck at the next renewal."
     },
     {
       "id": "sickness_intermedi_13_in_30",
@@ -2605,11 +2623,15 @@
         "section": "Art. 95"
       },
       "discriminant": "intermedi_13_in_30",
-      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/intermedi_13_in_30 per Art. 95 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_past_the_comporto_on_day_396",
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_comporto_over_two_illnesses[day-95]",
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_comporto_over_two_illnesses[day-96]"
+      ],
+      "remediation": "Art. 95 (2026) gives the intermedi the operai treatment; the engine has no intermedio category, so an intermedio (category unstated or operaio) takes the default rules, the operai ones. Recheck at the next renewal."
     },
     {
       "id": "sickness_intermedi_395_in_910",
@@ -2620,11 +2642,15 @@
         "section": "Art. 95"
       },
       "discriminant": "intermedi_395_in_910",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules.comporto_windows",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node for sickness_intermedi_395_in_910; recheck source values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_past_the_comporto_on_day_396",
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_comporto_over_two_illnesses[day-95]",
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_comporto_over_two_illnesses[day-96]"
+      ],
+      "remediation": "Art. 95 (2026) gives the intermedi the operai treatment; the engine has no intermedio category, so an intermedio (category unstated or operaio) takes the default rules, the operai ones. Recheck at the next renewal."
     },
     {
       "id": "sickness_intermedi_6_months_full_then_half",
@@ -2665,11 +2691,11 @@
         "section": "Art. 95"
       },
       "discriminant": "intermedi_first_3_days_2026",
-      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Implement sickness/intermedi_first_3_days_2026 per Art. 95 and collect a variant-specific pytest node."
+      "remediation": "The carenza is paid at 100% (worker-favourable reading, general criterion of 2026-12-06): art. 76 B pays 50% of the three waiting days only for an illness of at most 9 days of a worker absent more than 3 times in the previous calendar year, a count of the year before the engine does not hold. Remediation: an optional fact of the events of the previous calendar year (None: the 100% stays, with a notice), then the 50% rule."
     },
     {
       "id": "sickness_operai_13_months_in_30",
@@ -2680,11 +2706,15 @@
         "section": "Art. 76"
       },
       "discriminant": "operai_13_months_in_30",
-      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/operai_13_months_in_30 per Art. 76 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_past_the_comporto_on_day_396",
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_comporto_over_two_illnesses[day-95]",
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_comporto_over_two_illnesses[day-96]"
+      ],
+      "remediation": "Art. 76 B-C (2026, PDF pp. 43-44): 100% to day 180 of the illness, 50% from day 181 to the comporto of 395 days in 910. Recheck at the next renewal."
     },
     {
       "id": "sickness_operai_395_in_910",
@@ -2695,11 +2725,15 @@
         "section": "Art. 76"
       },
       "discriminant": "operai_395_in_910",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules.comporto_windows",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node for sickness_operai_395_in_910; recheck source values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_past_the_comporto_on_day_396",
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_comporto_over_two_illnesses[day-95]",
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_comporto_over_two_illnesses[day-96]"
+      ],
+      "remediation": "Art. 76 B-C (2026, PDF pp. 43-44): 100% to day 180 of the illness, 50% from day 181 to the comporto of 395 days in 910. Recheck at the next renewal."
     },
     {
       "id": "sickness_operai_4_180_2026",
@@ -2710,11 +2744,13 @@
         "section": "Art. 76"
       },
       "discriminant": "operai_4_180_2026",
-      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/operai_4_180_2026 per Art. 76 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_full_to_day_180_then_half[day-180]"
+      ],
+      "remediation": "Art. 76 B-C (2026, PDF pp. 43-44): 100% to day 180 of the illness, 50% from day 181 to the comporto of 395 days in 910. Recheck at the next renewal."
     },
     {
       "id": "sickness_operai_4_to_180",
@@ -2725,11 +2761,13 @@
         "section": "Art. 76"
       },
       "discriminant": "operai_4_to_180",
-      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/operai_4_to_180 per Art. 76 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_full_to_day_180_then_half[day-180]"
+      ],
+      "remediation": "Art. 76 B-C (2026, PDF pp. 43-44): 100% to day 180 of the illness, 50% from day 181 to the comporto of 395 days in 910. Recheck at the next renewal."
     },
     {
       "id": "sickness_operai_after_180",
@@ -2740,11 +2778,14 @@
         "section": "Art. 76"
       },
       "discriminant": "operai_after_180",
-      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/operai_after_180 per Art. 76 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_full_to_day_180_then_half[day-181]",
+        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_full_to_day_180_then_half[day-395]"
+      ],
+      "remediation": "Art. 76 B-C (2026, PDF pp. 43-44): 100% to day 180 of the illness, 50% from day 181 to the comporto of 395 days in 910. Recheck at the next renewal."
     },
     {
       "id": "sickness_operai_first_3_days",
@@ -2755,11 +2796,11 @@
         "section": "Art. 76"
       },
       "discriminant": "operai_first_3_days",
-      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Implement sickness/operai_first_3_days per Art. 76 and collect a variant-specific pytest node."
+      "remediation": "The carenza is paid at 100% (worker-favourable reading, general criterion of 2026-12-06): art. 76 B pays 50% of the three waiting days only for an illness of at most 9 days of a worker absent more than 3 times in the previous calendar year, a count of the year before the engine does not hold. Remediation: an optional fact of the events of the previous calendar year (None: the 100% stays, with a notice), then the 50% rule."
     },
     {
       "id": "sickness_operai_first_3_days_2026",
@@ -2770,11 +2811,11 @@
         "section": "Art. 76"
       },
       "discriminant": "operai_first_3_days_2026",
-      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Implement sickness/operai_first_3_days_2026 per Art. 76 and collect a variant-specific pytest node."
+      "remediation": "The carenza is paid at 100% (worker-favourable reading, general criterion of 2026-12-06): art. 76 B pays 50% of the three waiting days only for an illness of at most 9 days of a worker absent more than 3 times in the previous calendar year, a count of the year before the engine does not hold. Remediation: an optional fact of the events of the previous calendar year (None: the 100% stays, with a notice), then the 50% rule."
     },
     {
       "id": "sickness_professionalising_apprentice",
