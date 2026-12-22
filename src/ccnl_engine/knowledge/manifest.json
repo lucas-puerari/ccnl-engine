@@ -2781,7 +2781,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "32b808b48eb85c85ca0a280ae4397c35479136506078d118994a71605979ab1f",
+      "source_hash": "4ee3e2cb0eb7f28e280b74e38d33c67cd0cf4058bf99787a1f2cfca5f74c332f",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/calzaturiero-assocalzaturifici.json.gz",
