@@ -379,6 +379,7 @@ Issues that lower the calculation axis include:
 | Code | Status | When |
 |---|---|---|
 | `rule_source_missing` | `incomplete` | An executed capability read a payable rule whose provenance status is `missing` |
+| `pay_category_unknown` | `incomplete` | The CCNL pays the operai by the hour and the impiegati by the month (construction), the level fixes no category and none was declared: the amounts are those of a worker paid by the month. It stands for every other issue that asks for the category |
 | `employer_rate_category_assumed` | `provisional` | The sector sets INPS employer rates by worker category (artigianato: impiegati and quadri 24.71%), the level fixes no category and none was declared, so the general rate (26.93%, the operai rate) applied |
 | `somma_esente_band_assumed` | `provisional` | The worker has employment income from other employers this tax year; the percentage of the somma esente is taken on the income of this employer alone |
 | `withholding_shortfall_unrecovered` | `provisional` | The pay of the run cannot cover the tax due; the worker must be told the amount |

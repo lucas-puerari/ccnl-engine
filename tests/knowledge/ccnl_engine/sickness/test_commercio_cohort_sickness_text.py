@@ -5,12 +5,13 @@ assunto antecedentemente al 1.1.2000, con una anzianità di servizio
 superiore a 10 anni conserva il diritto [...] alla conservazione del posto
 fino ad un massimo di mesi 10 e alla corresponsione dell'intero trattamento
 economico", or the INPS indemnity topped up "al 100% della retribuzione
-giornaliera netta".  Ten months by the calendar for one illness: from 1
-January to 31 October 304 days, from 1 February to 30 November 303, from 1
-March to 31 December 306.  Several illnesses add up to 10 x 365 / 12 = 304
-days: after 10 days in January, the 294th day of an illness from 1 February
-is the last.  An illness from 1 December 2025 is in its tenth month of 2026
-on 31 October, its 335th day (31 + 304).
+giornaliera netta".  Ten months of each illness from its first
+day: from 1 January to 31 October 304 days, from 1 February to 30 November
+303, from 1 March to 31 December 306, from 1 December 2025 to 30 September
+304.  The clause does not sum several illnesses: one of January leaves the
+303 days of the next.  A relapse on 1 February of an illness of 1 to 10
+January has the 304 days of the ten months from 1 January, 10 used: its last
+day is the 294th.
 
 Allegato 4 (PDF p. 289), Trieste and Gorizia: "i datori di lavoro
 integreranno, per i lavoratori in servizio alla data del 1° ottobre 1976,
@@ -236,11 +237,11 @@ def test_a_serious_illness_keeps_the_sixty_days_of_art_197(
         (date(2026, 1, 1), (), 304),
         (date(2026, 2, 1), (), 303),
         (date(2026, 3, 1), (), 306),
-        (date(2025, 12, 1), (), 335),
+        (date(2025, 12, 1), (), 304),
         (
             date(2026, 2, 1),
             (SicknessEpisode("january", date(2026, 1, 1), date(2026, 1, 10)),),
-            294,
+            303,
         ),
     ],
     ids=["january", "february", "march", "over-two-years", "two-illnesses"],
@@ -248,7 +249,7 @@ def test_a_serious_illness_keeps_the_sixty_days_of_art_197(
 def test_the_last_day_of_the_ten_months(
     first: date, earlier: tuple[SicknessEpisode, ...], last: int
 ) -> None:
-    """One illness ends the ten months by the calendar, several at 304 days."""
+    """Each illness ends its own ten months by the calendar."""
     rules = _rules(date(1999, 12, 31), "agenzie_scommesse", None)
     episode = SicknessEpisode("long", first, date(2026, 12, 31))
     inside = (episode.ended_on - first).days + 1 == last
@@ -257,3 +258,23 @@ def test_the_last_day_of_the_ten_months(
     beyond = [past for _, _, past in _days(rules, episode, days, earlier)]
 
     assert beyond == [False, True][: len(days)]
+
+
+@pytest.mark.census("commercio-confcommercio")
+def test_a_relapse_continues_the_ten_months() -> None:
+    """Ten days of January and 294 of the relapse are the 304 days."""
+    rules = _rules(date(1999, 12, 31), "agenzie_scommesse", None)
+    january = SicknessEpisode("january", date(2026, 1, 1), date(2026, 1, 10))
+    relapse = SicknessEpisode(
+        "relapse", date(2026, 2, 1), date(2026, 12, 31), relapse_of="january"
+    )
+    treatment = SickPayRules(load_sick_pay_rates(), True, rules).treatment(
+        relapse, SicknessHistory((january,))
+    )
+
+    beyond = [
+        treatment(10 + n, date(2026, 1, 31) + timedelta(days=n)).beyond_comporto
+        for n in (294, 295)
+    ]
+
+    assert beyond == [False, True]

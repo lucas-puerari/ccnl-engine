@@ -4,8 +4,9 @@ import itertools
 from collections.abc import Sequence
 from datetime import date, timedelta
 from decimal import Decimal
+from typing import Self
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.sickness.window.rules import months_after, window_start
 
@@ -109,22 +110,37 @@ class ComportoBand(BaseModel):
             calendar year that is the comporto of a vertical or mixed part
             time, in place of ``comporto_days`` (Commercio Art. 89: "la
             metà delle giornate lavorative concordate"); ``None`` for none.
-        comporto_months: The comporto in calendar months, when the CCNL
-            counts it so over the calendar year: an illness with no earlier
-            sick day in the year ends it by the calendar (Commercio protocol
-            2 art. 9: "fino ad un massimo di mesi 10"), several illnesses
-            add up to ``comporto_days``, the same months in days; ``None``
-            always takes the days.
+        comporto_months: The comporto of one illness in calendar months, from
+            its first day, in place of ``comporto_days`` (Commercio protocol
+            2 art. 9: "fino ad un massimo di mesi 10"): the CCNL states no
+            sum of several illnesses, and none is made.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     seniority_months_from: int = Field(ge=0)
-    comporto_days: int = Field(ge=1)
+    comporto_days: int | None = Field(default=None, ge=1)
     serious_comporto_days: int | None = Field(default=None, ge=1)
     oncological_comporto_days: int | None = Field(default=None, ge=1)
     vertical_agreed_share: Decimal | None = Field(default=None, gt=0, le=1)
     comporto_months: int | None = Field(default=None, ge=1)
+
+    @model_validator(mode="after")
+    def _one_length(self) -> Self:
+        if (self.comporto_days is None) is (self.comporto_months is None):
+            msg = "a comporto band states either comporto_days or comporto_months"
+            raise ValueError(msg)
+        return self
+
+    def days_from(self, first: date) -> int:
+        """Return the comporto of an illness that starts on ``first``, in days.
+
+        Returns:
+            ``comporto_days``, or the days of the calendar months.
+        """
+        if self.comporto_days is not None:
+            return self.comporto_days
+        return (months_after(first, self.comporto_months or 0) - first).days
 
 
 class ComportoWindow(ComportoBand):
@@ -168,6 +184,7 @@ class ComportoWindow(ComportoBand):
             sets its own.
     """
 
+    comporto_days: int = Field(ge=1)
     window_months: int = Field(ge=1)
     hospital_excluded: bool = False
     window_days: int | None = Field(default=None, ge=1)

@@ -1206,10 +1206,13 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_cohort_sickness_text.py::test_a_relapse_continues_the_ten_months",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_cohort_sickness_text.py::test_the_last_day_of_the_ten_months[february]",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_cohort_sickness_text.py::test_the_last_day_of_the_ten_months[two-illnesses]",
         "tests/knowledge/ccnl_engine/sickness/test_commercio_cohort_sickness_text.py::test_the_ten_months_of_art_9[hired-1999]",
         "tests/knowledge/ccnl_engine/sickness/test_commercio_cohort_sickness_text.py::test_the_ten_months_of_art_9[hired-2000]"
       ],
-      "remediation": "Recheck the linked tests against protocol 2 art. 9 when the text changes. Ten months read as 304 calendar days counted over the calendar year, as art. 190 counts the general comporto; the ten years of service hold for the whole cohort from 2010"
+      "remediation": "Recheck the linked tests against protocol 2 art. 9 when the text changes. Each illness has its own ten calendar months, the reading more favourable to the worker of a clause that names no sum; the run says so when another illness falls in the last twelve months; the ten years of service hold for the whole cohort from 2010"
     },
     {
       "id": "sickness_all",
@@ -1263,11 +1266,15 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_sales_operators_sickness_text.py::test_the_months_of_an_illness_from_february[one-illness]",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_sales_operators_sickness_text.py::test_the_months_of_an_illness_from_february[over-six-years]",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_sales_operators_sickness_text.py::test_the_months_of_an_illness_from_february[relapse]",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_sales_operators_sickness_text.py::test_the_months_of_an_illness_from_february[two-illnesses]",
         "tests/knowledge/ccnl_engine/sickness/test_commercio_sales_operators_sickness_text.py::test_the_pay_of_art_12[after_150_days]",
         "tests/knowledge/ccnl_engine/sickness/test_commercio_sales_operators_sickness_text.py::test_the_pay_of_art_12[fresh]",
         "tests/knowledge/ccnl_engine/sickness/test_commercio_sales_operators_sickness_text.py::test_the_pay_of_art_12[over_six_years]"
       ],
-      "remediation": "Recheck the linked test against art. 12 of the protocol when the text changes"
+      "remediation": "Recheck the linked tests against art. 12 of the protocol when the text changes. One illness runs by calendar months; several add up in days, a conversion of the file (5, 8 and 12 months as 152, 243 and 365 days)"
     },
     {
       "id": "sickness_part_time",

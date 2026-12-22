@@ -24,7 +24,7 @@ from ccnl_engine.sickness.comporto.models import window_of, window_of_illness
 from ccnl_engine.sickness.comporto.rules import excluded_days, for_worker, hospital_days
 from ccnl_engine.sickness.cumulation.rules import CcnlDay
 from ccnl_engine.sickness.cumulation.year.cap import year_capped
-from ccnl_engine.sickness.cumulation.year.count import count_day, limit_on
+from ccnl_engine.sickness.cumulation.year.count import count_day
 from ccnl_engine.sickness.cumulation.year.minimum import last_period
 from ccnl_engine.sickness.cumulation.year.serious import serious_rate
 from ccnl_engine.sickness.cumulation.year.vertical.rules import vertical_beyond
@@ -33,6 +33,7 @@ from ccnl_engine.sickness.day.episode_extension import (
     disability_window,
 )
 from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
+from ccnl_engine.sickness.history import relapse_chain
 from ccnl_engine.sickness.short.rules import doubled_days
 
 if TYPE_CHECKING:
@@ -168,8 +169,8 @@ class YearTreatment:
             return band.oncological_comporto_days
         else:  # ABI c. 4: a documented diagnosis only
             serious = kind is not None
-        extended = band.serious_comporto_days or band.comporto_days
-        return extended if serious else band.comporto_days
+        ordinary = band.days_from(self.chain[-1].started_on)
+        return (band.serious_comporto_days or ordinary) if serious else ordinary
 
     @property
     def seniority_reach(self) -> bool:
@@ -182,7 +183,8 @@ class YearTreatment:
         return (
             self.worker.seniority is None
             and len(bands) > 1
-            and self.offset + self.episode.days > bands[0].comporto_days
+            and self.offset + self.episode.days
+            > bands[0].days_from(self.chain[-1].started_on)
         )
 
     @cached_property
@@ -193,7 +195,7 @@ class YearTreatment:
         highest only those known not exempt; a relapse takes the rank of the
         event it continues, the full rate when that event is not recorded.
         """
-        events, first = self.rules.carenza_by_event, self._chain[-1]
+        events, first = self.rules.carenza_by_event, self.chain[-1]
         if events is None or first.relapse_of is not None:
             return 1, 1
         end = first.started_on
@@ -265,8 +267,8 @@ class YearTreatment:
             Whether the day is past a comporto (of the illness, year or
             window), and its rates, none past the integration cap of the year.
         """
-        limit = limit_on(self, day)
-        count = count_day(self, index, day, self._chain)
+        limit = self.limit
+        count = count_day(self, index, day, self.chain)
         window = self.window
         summed = window is not None and self.window_days(window, day) > self._limit(
             window
@@ -283,12 +285,6 @@ class YearTreatment:
         return year_capped(self.rules, lambda: self.year_days(day), last, episodes, day)
 
     @cached_property
-    def _chain(self) -> tuple[SicknessEpisode, ...]:
+    def chain(self) -> tuple[SicknessEpisode, ...]:
         """The episode and the recorded episodes it continues, the first last."""
-        chain = [self.episode]
-        while (previous := chain[-1].relapse_of) is not None:
-            found = next((e for e in self.earlier if e.episode_id == previous), None)
-            if found is None or found in chain:
-                break
-            chain.append(found)
-        return tuple(chain)
+        return relapse_chain(self.episode, self.earlier)

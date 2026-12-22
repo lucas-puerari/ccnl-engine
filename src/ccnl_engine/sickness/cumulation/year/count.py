@@ -5,13 +5,13 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.window.rules import months_after
+from ccnl_engine.sickness.window.rules import window_start
 
 if TYPE_CHECKING:
     from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
     from ccnl_engine.sickness.models import SicknessEpisode
 
-__all__ = ["count_day", "limit_on"]
+__all__ = ["count_day", "unsummed"]
 
 
 def count_day(
@@ -35,18 +35,19 @@ def count_day(
     )
 
 
-def limit_on(treatment: YearTreatment, day: date) -> int:
-    """Return the comporto the count of ``day`` is compared with.
+def unsummed(treatment: YearTreatment) -> bool:
+    """Return whether an illness of the last twelve months is not added up.
+
+    A comporto in calendar months is of each illness: the CCNL does not
+    state how several add up.
 
     Returns:
-        The days of the calendar months of the band for an illness with no
-        earlier sick day in the year, otherwise the limit in days.
+        ``True`` with such a comporto and a sick day of another illness in
+        the twelve months that end on the first day of the episode.
     """
     band = treatment.band
     if band is None or band.comporto_months is None:
-        return treatment.limit
-    year_start = date(day.year, 1, 1)
-    first = max(treatment.episode.started_on, year_start)
-    if treatment.days_from(year_start, first) > 1:
-        return treatment.limit
-    return (months_after(first, band.comporto_months) - first).days
+        return False
+    first = window_start(treatment.episode.started_on, 1)
+    chain = treatment.chain
+    return any(e.ended_on >= first and e not in chain for e in treatment.earlier)
