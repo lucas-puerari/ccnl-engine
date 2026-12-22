@@ -64,12 +64,15 @@
       "calculation": "assistance_contribution",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/health/test_on_statement.py::test_the_named_contribution_takes_both_shares",
+        "tests/mutation/ccnl_engine/fund/health/test_on_statement.py::test_the_base_of_lazio[gross-pay]",
+        "tests/mutation/ccnl_engine/fund/health/test_on_statement.py::test_the_base_of_lazio[lazio]",
         "tests/mutation/ccnl_engine/fund/health/test_on_statement.py::test_the_contribution_on_the_thirteenth",
+        "tests/mutation/ccnl_engine/fund/health/test_on_statement.py::test_the_named_contribution_takes_both_shares",
         "tests/mutation/ccnl_engine/fund/health/test_on_statement.py::test_the_shares_of_bolzano",
-        "tests/mutation/ccnl_engine/fund/health/test_on_statement.py::test_unnamed_it_is_a_notice[milano]"
+        "tests/mutation/ccnl_engine/fund/health/test_on_statement.py::test_unnamed_it_is_a_notice[milano]",
+        "tests/mutation/ccnl_engine/fund/health/test_on_statement.py::test_unnamed_it_is_a_notice[roma]"
       ],
-      "remediation": "Art. 259 leaves the measure to separate agreements. The funds ascom_covelco (employer 1.20% and worker 0.10% of the gross pay, documents of the Confcommercio associations of 2012 and June 2026) and ascom_covelco_bolzano (0.40% each of paga base and contingenza) are posted only when the employer names them in EmployerProfile.contractual_funds, with a notice otherwise (maintainer decision of 22 December 2026). Recheck the worker's share when a document of the unions or of INPS gives it."
+      "remediation": "Art. 259 leaves the measure to separate agreements. The funds ascom_covelco (employer 1.20% and worker 0.10% of the gross pay, documents of the Confcommercio associations of 2012 and June 2026), ascom_covelco_lazio (the same rates on paga base, contingenza and terzo elemento) and ascom_covelco_bolzano (0.40% each of paga base and contingenza) are posted only when the employer names them in EmployerProfile.contractual_funds, with a notice otherwise (maintainer decision of 22 December 2026). No primary source prints the worker's 0.10%, only documents of the associations of Milano and Lazio: recheck it when a document of the unions or of INPS gives it."
     },
     {
       "id": "assistance_contribution_apprentice",
@@ -105,7 +108,9 @@
         "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_a_quadro_or_fixed_term_worker_is_not_enrolled[quadro]",
         "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_the_omitted_quota_pays_16_euro_on_14_months[march]",
         "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_the_omitted_quota_pays_16_euro_on_14_months[thirteenth]",
-        "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_the_quota_of_a_permanent_worker"
+        "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_the_quota_of_a_permanent_worker[4]",
+        "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_the_quota_of_a_permanent_worker[OV1]",
+        "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_the_quota_of_a_permanent_worker[OV2]"
       ],
       "remediation": "Recheck the linked tests against art. 106 when the text changes or the Fondo EST quota is renewed. The one-off quota of 30 EUR is due since 1 March 2011 only from an employer enrolling its workers in the fund for the first time, a fact of the employer outside the run: the employer posts it"
     },
@@ -561,7 +566,9 @@
       "calculation": "holiday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_commercio_fimaa_overtime_text.py::test_the_overtime_of_art_8[4-holiday-day1-multiplier1]"
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_fimaa_overtime_text.py::test_the_overtime_of_art_8[4-holiday-day1-multiplier1]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_fimaa_overtime_text.py::test_the_superminimo_in_the_premium[agenti-immobiliari]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_fimaa_overtime_text.py::test_the_superminimo_in_the_premium[general]"
       ],
       "remediation": "Recheck the linked test against FIMAA art. 8 when the text changes"
     },
@@ -672,7 +679,7 @@
       "variant": "all",
       "source": {
         "document_id": "confcommercio-tds-2026",
-        "section": "Art. 26; Art. 29; Art. 30; Art. 31; Art. 33; Art. 133; Art. 135; Art. 136; Art. 140; Art. 141; Art. 142; Art. 144; Art. 145; Art. 161; Art. 162; Art. 163; Art. 164; Art. 167; Art. 203; Allegato 9; Appendice 1 – Accordo interconfederale RSU – Art. 8; Appendice 3 – Avviso comune Società Europea – Art."
+        "section": "Art. 26; Art. 29; Art. 30; Art. 31; Art. 33; Art. 133; Art. 135; Art. 136; Art. 140; Art. 141; Art. 142; Art. 144; Art. 145; Art. 161; Art. 162; Art. 163; Art. 164; Art. 167; Art. 203; Allegato 9; Appendice 1 – Accordo interconfederale RSU – Art. 7 – Bis; Appendice 1 – Accordo interconfederale RSU – Art. 8; Appendice 1 – Regolamento elettorale RSU – Art. 20 Bis; Appendice 3 – Avviso comune Società Europea – Art."
       },
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:leave",
@@ -685,7 +692,7 @@
         "tests/mutation/ccnl_engine/leave/test_week_absorption.py::test_another_shop_of_a_firm_of_20_follows_art_133",
         "tests/mutation/ccnl_engine/leave/test_week_absorption.py::test_the_week_absorbs_its_permits[38-0-16-commercio-confcommercio]"
       ],
-      "remediation": "Recheck the linked test against arts. 161 and 162 when the text changes"
+      "remediation": "Recheck the linked test against arts. 161 and 162 when the text changes. The paid union permits (arts. 26 to 31 and 33, and the RSU agreement, arts. 7-bis, 8 and 20-bis) take no line: the monthly pay 'è in misura fissa e cioè non variabile in relazione alle festività, ai permessi retribuiti' (art. 213, PDF p. 226)"
     },
     {
       "id": "leave_apprentice",
@@ -808,7 +815,9 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_commercio_fimaa_overtime_text.py::test_the_overtime_of_art_8[4-night-day3-multiplier3]",
         "tests/knowledge/ccnl_engine/compensation/test_commercio_fimaa_overtime_text.py::test_the_overtime_of_art_8[4-night_holiday-day4-multiplier4]",
-        "tests/knowledge/ccnl_engine/compensation/test_commercio_fimaa_overtime_text.py::test_the_overtime_of_art_8[4-night_sunday-day5-multiplier5]"
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_fimaa_overtime_text.py::test_the_overtime_of_art_8[4-night_sunday-day5-multiplier5]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_fimaa_overtime_text.py::test_the_superminimo_in_the_premium[agenti-immobiliari]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_fimaa_overtime_text.py::test_the_superminimo_in_the_premium[general]"
       ],
       "remediation": "Recheck the linked test against FIMAA art. 8; ordinary night work is left to company agreements (art. 6) when the text changes"
     },
@@ -825,6 +834,7 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_supplements_text.py::test_the_night_premium_holds_the_superminimo",
         "tests/knowledge/ccnl_engine/compensation/test_commercio_supplements_text.py::test_the_overtime_of_arts_97_and_152[OT_NOTTURNO-0.50-None]",
         "tests/knowledge/ccnl_engine/compensation/test_commercio_supplements_text.py::test_the_supplements_of_arts_154_and_155[TDS_NOTTURNO-0.15-False]"
       ],
@@ -863,7 +873,9 @@
         "tests/knowledge/ccnl_engine/compensation/test_commercio_fimaa_overtime_text.py::test_the_overtime_of_art_8[4-sunday-day2-multiplier2]",
         "tests/knowledge/ccnl_engine/compensation/test_commercio_fimaa_overtime_text.py::test_the_overtime_of_art_8[4-weekday-day0-multiplier0]",
         "tests/knowledge/ccnl_engine/compensation/test_commercio_fimaa_overtime_text.py::test_the_overtime_of_art_8[Q-sunday-day7-multiplier7]",
-        "tests/knowledge/ccnl_engine/compensation/test_commercio_fimaa_overtime_text.py::test_the_overtime_of_art_8[Q-weekday-day6-multiplier6]"
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_fimaa_overtime_text.py::test_the_overtime_of_art_8[Q-weekday-day6-multiplier6]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_fimaa_overtime_text.py::test_the_superminimo_in_the_premium[agenti-immobiliari]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_fimaa_overtime_text.py::test_the_superminimo_in_the_premium[general]"
       ],
       "remediation": "Recheck the linked test against FIMAA arts. 5, 7 and 8; the hours past the flexible schedule of art. 5 are the overtime the caller states when the text changes"
     },
@@ -935,7 +947,8 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_commercio_supplements_text.py::test_the_overtime_of_arts_97_and_152[OT_SUPPLEMENTARE_PT-0.35-None]"
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_supplements_text.py::test_the_overtime_of_arts_97_and_152[OT_SUPPLEMENTARE_PT-0.35-None]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_supplements_text.py::test_the_supplementary_premium_holds_the_superminimo"
       ],
       "remediation": "Recheck the linked supplements test against art. 97 when the text changes"
     },
@@ -1609,7 +1622,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_commercio_leave_text.py::test_the_ferie_of_art_162",
-        "tests/mutation/ccnl_engine/leave/settlement/test_services.py::test_commercio_leaves_the_indemnity_out_of_the_tfr"
+        "tests/mutation/ccnl_engine/leave/settlement/test_services.py::test_commercio_leaves_the_ferie_out_of_the_tfr"
       ],
       "remediation": "Recheck the linked test against arts. 162 and 165 when the text changes"
     },
@@ -1626,7 +1639,7 @@
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/leave/settlement/test_services.py::test_commercio_leaves_the_indemnity_out_of_the_tfr",
+        "tests/mutation/ccnl_engine/leave/settlement/test_services.py::test_commercio_leaves_the_ferie_out_of_the_tfr",
         "tests/mutation/ccnl_engine/pension_fund/services/test_tfr_only.py::test_half_the_tfr_to_the_fund",
         "tests/mutation/ccnl_engine/pension_fund/services/test_tfr_only.py::test_no_contribution_and_the_tfr_paid",
         "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_commercio_pays_the_days_with_the_extra_months_out_of_the_tfr"
@@ -1808,6 +1821,8 @@
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_an_absence_holds_half_of_the_average[violence]",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_an_hour_of_a_part_time_worker",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_an_unstated_average_is_noticed_but_not_for_the_recall",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_the_days_no_event_states[holiday]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_the_days_no_event_states[union]",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_the_permits_past_their_deadline[0-224.85]",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_the_permits_past_their_deadline[1000-290.33]",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_agreed_diaria_absences_text.py::test_the_run_of_the_deadline_asks_the_average",
@@ -1837,7 +1852,7 @@
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_operatore_transferred_takes_days_of_diaria[family]",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_operatore_transferred_takes_days_of_diaria[one-child]"
       ],
-      "remediation": "Recheck the linked tests against protocol 1 arts. 10, 11 and 12 and arts. 17, 161, 169, 170, 174 and 201 when the text changes. Protocol 1 art. 10 (PDF p. 496) is tested: a transfer (TravelAllowanceEvent.relocation) of levels OV1 and OV2 pays the agreed diaria fissa 'per giorni 10' without dependants living with the worker and 'per giorni 20 oltre un giorno per ogni figlio a carico' with a family (work_rules.travel_allowance.relocation_days), whatever the event's days, none of the art. 186 diarie for the family, taxed as art. 51 c. 7 TUIR. Art. 11 (PDF pp. 497-498, work_rules.travel_allowance.agreed_diaria) is tested: a day not travelled of the period agreed (TravelAllowanceEvent.not_travelled) pays 2/5 of the diaria, taxable in full; half of the diaria fissa, or its taxable part when larger (art. 253), enters the TFR base, and half of its monthly average (PeriodFacts.agreed_diaria_average; unstated, none and a notice) the extra months, the ferie taken, the residual leave and the notice; the tax and INPS bases of the diaria stay those of the law. The same half enters the sickness and injury pay of art. 12 (PDF pp. 498-499) at the full and at the half rate, for the days of absence, and not the INPS and INAIL indemnities, set against the whole. This is a reading: the norma di interpretazione autentica speaks of the 'istituti riflessi' without listing them, art. 12 pays 'la retribuzione di fatto', and that the illness is one of them is the reading more favourable to the worker. The paid absences hold it too (PDF pp. 40, 187, 191, 195 and 216): the maternity top-up, the gender-violence leave (the employer's on the days of INPS as well, the law not saying that INPS refunds it), the permits taken or paid at their deadline, the study permits and the electoral duty on rest days, paid or given back as rest; not the recall to arms of art. 182, which has the treatment of L. 653/1940. The working days at a poll have no event and stay in the monthly pay, without the half. Protocol art. 10 also refunds the travel, the removal and up to 6 months of rent of a transfer, and art. 11 the board and lodging without a diaria: costs borne for the employer, which no run posts"
+      "remediation": "Recheck the linked tests against protocol 1 arts. 10, 11 and 12 and arts. 17, 161, 169, 170, 174 and 201 when the text changes. Protocol 1 art. 10 (PDF p. 496) is tested: a transfer (TravelAllowanceEvent.relocation) of levels OV1 and OV2 pays the agreed diaria fissa 'per giorni 10' without dependants living with the worker and 'per giorni 20 oltre un giorno per ogni figlio a carico' with a family (work_rules.travel_allowance.relocation_days), whatever the event's days, none of the art. 186 diarie for the family, taxed as art. 51 c. 7 TUIR. Art. 11 (PDF pp. 497-498, work_rules.travel_allowance.agreed_diaria) is tested: a day not travelled of the period agreed (TravelAllowanceEvent.not_travelled) pays 2/5 of the diaria, taxable in full; half of the diaria fissa, or its taxable part when larger (art. 253), enters the TFR base, and half of its monthly average (PeriodFacts.agreed_diaria_average; unstated, none and a notice) the extra months, the ferie taken, the residual leave and the notice; the tax and INPS bases of the diaria stay those of the law. The same half enters the sickness and injury pay of art. 12 (PDF pp. 498-499) at the full and at the half rate, for the days of absence, and not the INPS and INAIL indemnities, set against the whole. This is a reading: the norma di interpretazione autentica speaks of the 'istituti riflessi' without listing them, art. 12 pays 'la retribuzione di fatto', and that the illness is one of them is the reading more favourable to the worker. The paid absences hold it too (PDF pp. 40, 187, 191, 195 and 216): the maternity top-up, the gender-violence leave (the employer's on the days of INPS as well, the law not saying that INPS refunds it), the permits taken or paid at their deadline, the study permits and the electoral duty on rest days, paid or given back as rest; not the recall to arms of art. 182, which has the treatment of L. 653/1940. The paid days no event states (weekday holidays not spent travelling, union permits, working days at a poll, the leaves of arts. 171 and 173) take the half by PeriodFacts.agreed_diaria_days. Protocol art. 10 also refunds the travel, the removal and up to 6 months of rent of a transfer, and art. 11 the board and lodging without a diaria: costs borne for the employer, which no run posts"
     },
     {
       "id": "travel_allowance_quadri",
@@ -1923,6 +1938,21 @@
         "tests/knowledge/ccnl_engine/compensation/test_commercio_una_tantum_text.py::test_the_fifteen_quotas[months-lost]"
       ],
       "remediation": "Recheck the linked tests against art. 217 and its table when the text changes; the apprentice share follows the level the apprenticeship pays in the run (apprentice_pay_level), as for Terziario Confesercenti"
+    },
+    {
+      "id": "union_leave_operatori_vendita",
+      "institute": "leave",
+      "variant": "operatori_vendita_union",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 1 – Operatori di vendita – Art. 23 (PDF p. 507)"
+      },
+      "discriminant": "the RSA managers, the members of the executive and of the union councils, the assemblies",
+      "rule": "ccnl/commercio-confcommercio:leave",
+      "calculation": "leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 23 (PDF pp. 506-508): the RSA manager has four days of permit a year and one more a quarter when the area of work is over 250 km away, the member of the executive five more, the member of a union council nine and seven more for several councils, and the assemblies take up to two days a year 'con decorrenza della retribuzione'. No line is due: the monthly pay 'è in misura fissa e cioè non variabile in relazione [...] ai permessi retribuiti' (art. 213, PDF p. 226), so a run without an event already pays the day whole. The half of a diaria fissa that is part of the pay (protocol art. 11) is not in the monthly pay: the caller counts the day in PeriodFacts.agreed_diaria_days, which pays a 26th of it (row travel_allowance_operatori_vendita)"
     },
     {
       "id": "welfare_lavoro_agile",
@@ -2192,9 +2222,9 @@
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_bands_of_the_table[12-152-243]",
-        "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_bands_of_the_table[71-152-243]",
-        "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_bands_of_the_table[72-243-365]",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_bands_of_the_table[12-5-8]",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_bands_of_the_table[71-5-8]",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_bands_of_the_table[72-8-12]",
         "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_carenza_is_paid_in_full[OV1-1-hired0-expected0]",
         "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_carenza_is_paid_in_full[4-1-hired1-expected1]",
         "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_top_up_of_the_inail[full_pay]",

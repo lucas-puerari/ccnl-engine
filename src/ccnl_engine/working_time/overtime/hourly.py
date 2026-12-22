@@ -60,9 +60,7 @@ def hourly_paid(
         paid = replace(paid, hourly_rate=base.rate)
         inputs = {"hours": event.hours, **base.inputs()}
         multiplier = paid.multiplier
-        premium_method = (
-            None if rate.derived_band is None else rate.derived_band.premium_base
-        )
+        premium_method = None if band is None else band.premium_base
         if multiplier and premium_method is not None:
             premium = hourly.base(
                 event.event_date,
@@ -75,7 +73,12 @@ def hourly_paid(
             paid = replace(paid, multiplier=restated)
             inputs["multiplier_on_hour"] = restated
             inputs["premium_monthly_base"] = premium.monthly
-        elif base.individual == "included" and hourly.hour_only and multiplier:
+        elif (
+            base.individual == "included"
+            and hourly.hour_only
+            and multiplier
+            and not (band is not None and band.premium_on_actual_pay)
+        ):
             restated = _restated(multiplier, event.event_date, hourly)
             paid = replace(paid, multiplier=restated)
             inputs["multiplier_on_hour"] = restated

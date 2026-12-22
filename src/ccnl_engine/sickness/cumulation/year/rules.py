@@ -24,7 +24,7 @@ from ccnl_engine.sickness.comporto.models import window_of, window_of_illness
 from ccnl_engine.sickness.comporto.rules import excluded_days, for_worker, hospital_days
 from ccnl_engine.sickness.cumulation.rules import CcnlDay
 from ccnl_engine.sickness.cumulation.year.cap import year_capped
-from ccnl_engine.sickness.cumulation.year.count import count_day
+from ccnl_engine.sickness.cumulation.year.count import count_day, limit_on
 from ccnl_engine.sickness.cumulation.year.minimum import last_period
 from ccnl_engine.sickness.cumulation.year.serious import serious_rate
 from ccnl_engine.sickness.cumulation.year.vertical.rules import vertical_beyond
@@ -265,7 +265,7 @@ class YearTreatment:
             Whether the day is past a comporto (of the illness, year or
             window), and its rates, none past the integration cap of the year.
         """
-        limit = self.limit
+        limit = limit_on(self, day)
         count = count_day(self, index, day, self._chain)
         window = self.window
         summed = window is not None and self.window_days(window, day) > self._limit(

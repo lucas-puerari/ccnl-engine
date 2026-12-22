@@ -109,6 +109,12 @@ class ComportoBand(BaseModel):
             calendar year that is the comporto of a vertical or mixed part
             time, in place of ``comporto_days`` (Commercio Art. 89: "la
             metà delle giornate lavorative concordate"); ``None`` for none.
+        comporto_months: The comporto in calendar months, when the CCNL
+            counts it so over the calendar year: an illness with no earlier
+            sick day in the year ends it by the calendar (Commercio protocol
+            2 art. 9: "fino ad un massimo di mesi 10"), several illnesses
+            add up to ``comporto_days``, the same months in days; ``None``
+            always takes the days.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -118,6 +124,7 @@ class ComportoBand(BaseModel):
     serious_comporto_days: int | None = Field(default=None, ge=1)
     oncological_comporto_days: int | None = Field(default=None, ge=1)
     vertical_agreed_share: Decimal | None = Field(default=None, gt=0, le=1)
+    comporto_months: int | None = Field(default=None, ge=1)
 
 
 class ComportoWindow(ComportoBand):

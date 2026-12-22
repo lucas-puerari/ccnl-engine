@@ -76,15 +76,19 @@ def _account(*, exact: bool = True, known: bool = True) -> LeaveAccount:
 
 
 @pytest.mark.parametrize(
-    ("tfr_base", "expected"),
-    [(None, Decimal("913.65")), (True, Decimal("913.65")), (False, _ZERO)],
+    ("ferie_in_tfr", "expected"),
+    [
+        (None, Decimal("913.65")),
+        (True, Decimal("913.65")),
+        (False, Decimal("113.25")),
+    ],
 )
-def test_the_ccnl_may_leave_the_indemnity_out_of_the_tfr(
-    tfr_base: bool | None, expected: Decimal
+def test_the_ccnl_may_leave_the_ferie_out_of_the_tfr(
+    ferie_in_tfr: bool | None, expected: Decimal
 ) -> None:
-    """Commercio art. 253: no TFR on the indemnity; the other bases stay."""
+    """Commercio art. 253: 913.65 less the 800.40 of the ferie; the permits stay."""
     termination = LeaveTermination(
-        ferie_divisor=Decimal(26), permits_hourly=True, tfr_base=tfr_base
+        ferie_divisor=Decimal(26), permits_hourly=True, ferie_in_tfr=ferie_in_tfr
     )
     rules = _RULES.model_copy(update={"termination": termination})
 
@@ -95,18 +99,18 @@ def test_the_ccnl_may_leave_the_indemnity_out_of_the_tfr(
 
 
 @pytest.mark.census("commercio-confcommercio")
-def test_commercio_leaves_the_indemnity_out_of_the_tfr() -> None:
-    """The bundled Commercio rule of art. 253."""
+def test_commercio_leaves_the_ferie_out_of_the_tfr() -> None:
+    """The bundled Commercio rule of art. 253, on the ferie and no permit."""
     work = load_ccnl("commercio-confcommercio").work_rules
     rules = None if work is None else work.leave_rules
 
     assert rules is not None
-    assert rules.settlement_in_tfr(policy=True) is False
-    assert _RULES.settlement_in_tfr(policy=True) is True
-    assert (
-        LeaveRules(default_annual_days=Decimal(26)).settlement_in_tfr(policy=False)
-        is False
-    )
+    ferie = LeaveBucket.FERIE
+    assert rules.settlement_in_tfr(ferie, policy=True) is False
+    assert rules.settlement_in_tfr(LeaveBucket.ROL, policy=True) is True
+    assert _RULES.settlement_in_tfr(ferie, policy=True) is True
+    bare = LeaveRules(default_annual_days=Decimal(26))
+    assert bare.settlement_in_tfr(ferie, policy=False) is False
 
 
 def test_residual_is_paid_and_settled() -> None:

@@ -89,6 +89,21 @@ def cohort_of(ccnl: CCNL, request: PeriodCalculationRequest) -> HireCohort | Non
     return None
 
 
+def _annual_leave_days(
+    cohort: HireCohort, request: PeriodCalculationRequest
+) -> Decimal | None:
+    """Return the days of ferie the worker keeps from the cohort.
+
+    Returns:
+        The days of the cohort; ``None`` when it has none or its role
+        (``annual_leave_role``) is not among those stated.
+    """
+    role = cohort.annual_leave_role
+    if role is not None and role not in (request.roles or frozenset()):
+        return None
+    return cohort.annual_leave_days
+
+
 def with_cohorts(
     ccnl: CCNL, request: PeriodCalculationRequest, period_id: PeriodId
 ) -> CCNL:
@@ -110,7 +125,7 @@ def with_cohorts(
         update: dict[str, object] = {}
         if cohort.sickness_rules is not None:
             update["sickness_rules"] = cohort.sickness_rules
-        days = cohort.annual_leave_days
+        days = _annual_leave_days(cohort, request)
         if days is not None and work.leave_rules is not None:
             tier = LeaveEntitlementTier(service_months_min=0, annual_days=days)
             update["leave_rules"] = work.leave_rules.model_copy(
@@ -132,14 +147,65 @@ def with_cohorts(
     )
 
 
+def _placing_issue(cohort: HireCohort, hired_on: date | None) -> CalculationIssue:
+    """Return the issue of a worker no stated fact places in or out of ``cohort``.
+
+    Returns:
+        An incomplete issue naming the hire date, else the province of work.
+    """
+    what, fact, capability, state = (
+        ("hire date", "seniority", "seniority", "Employment.employment_period")
+        if hired_on is None
+        else (
+            "province of work",
+            "work_province",
+            "sickness",
+            "PeriodFacts.work_province",
+        )
+    )
+    return CalculationIssue(
+        code="hire_cohort_unknown",
+        capability=capability,
+        message=(
+            "the CCNL keeps its own rules for the workers hired by "
+            f"{cohort.hired_until.isoformat()} and the {what} is not "
+            f"stated: the run applies the rules of the CCNL; state {state}"
+        ),
+        status=CalculationStatus.INCOMPLETE,
+        fact=fact,
+    )
+
+
+def _leave_issue(cohort: HireCohort) -> CalculationIssue:
+    """Return the issue of a cohort whose days of ferie need a role.
+
+    Returns:
+        An incomplete issue naming ``roles``.
+    """
+    return CalculationIssue(
+        code="hire_cohort_leave_unknown",
+        capability="leave",
+        message=(
+            f"the CCNL keeps {cohort.annual_leave_days} days of ferie for the "
+            f"workers hired by {cohort.hired_until.isoformat()} who already had "
+            "them, and the roles are not stated: the run credits the days of "
+            f"the CCNL; state Employment.roles ({cohort.annual_leave_role} for "
+            "a worker who had them, an empty set for none)"
+        ),
+        status=CalculationStatus.INCOMPLETE,
+        fact="roles",
+    )
+
+
 def cohort_issue(ctx: RunContext) -> CalculationIssue | None:
     """Return the issue of a hire cohort the run cannot place the worker in.
 
     Returns:
         An incomplete issue when the first cohort of the CCNL no stated fact
         rules the worker out misses the hire date (``seniority``) or the
-        province of work (``work_province``): the run applies the rules of
-        the CCNL; else ``None``.
+        province of work (``work_province``), or the worker's cohort needs
+        a role not stated for its days of ferie: the run applies the rules
+        of the CCNL; else ``None``.
     """
     request = ctx.request
     work = ctx.contract.ccnl.work_rules
@@ -147,27 +213,8 @@ def cohort_issue(ctx: RunContext) -> CalculationIssue | None:
     for cohort in () if work is None else work.hire_cohorts:
         held = cohort.holds(hired_on, request.employer.subsector, request.work_province)
         if held is None:
-            what, fact = (
-                ("hire date", "seniority")
-                if hired_on is None
-                else ("province of work", "work_province")
-            )
-            return CalculationIssue(
-                code="hire_cohort_unknown",
-                capability="seniority" if hired_on is None else "sickness",
-                message=(
-                    "the CCNL keeps its own rules for the workers hired by "
-                    f"{cohort.hired_until.isoformat()} and the {what} is not "
-                    "stated: the run applies the rules of the CCNL; state "
-                    + (
-                        "Employment.employment_period"
-                        if hired_on is None
-                        else "PeriodFacts.work_province"
-                    )
-                ),
-                status=CalculationStatus.INCOMPLETE,
-                fact=fact,
-            )
+            return _placing_issue(cohort, hired_on)
         if held:
-            return None
+            unknown = cohort.annual_leave_role is not None and request.roles is None
+            return _leave_issue(cohort) if unknown else None
     return None

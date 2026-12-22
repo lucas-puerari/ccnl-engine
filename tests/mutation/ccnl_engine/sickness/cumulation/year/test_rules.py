@@ -396,3 +396,61 @@ def test_a_window_may_count_days_back(
 
     assert window.first_day(day) == first
     assert year.window_days(window, day) == counted
+
+
+_TEN_MONTHS = SicknessRules(
+    carenza_integration_rate=_ONE,
+    full_pay_integration_rate=_ONE,
+    comporto_calendar_year=True,
+    comporto_bands=(
+        ComportoBand(seniority_months_from=0, comporto_days=304, comporto_months=10),
+    ),
+)
+
+
+@pytest.mark.parametrize(
+    ("start", "earlier", "last"),
+    [
+        (date(2026, 2, 1), (), date(2026, 11, 30)),
+        (date(2025, 12, 1), (), date(2026, 10, 31)),
+        (
+            date(2026, 2, 1),
+            (_episode("ten", date(2026, 1, 5), 10),),
+            date(2026, 11, 21),
+        ),
+        (
+            date(2026, 2, 1),
+            (_episode("old", date(2025, 12, 5), 1),),
+            date(2026, 11, 30),
+        ),
+    ],
+    ids=["one-illness", "over-two-years", "ten-days-before", "a-day-of-last-year"],
+)
+def test_the_months_of_one_illness_run_by_the_calendar(
+    start: date, earlier: tuple[SicknessEpisode, ...], last: date
+) -> None:
+    """Ten months from 1 February end on 30 November, the 303rd day.
+
+    From December the count restarts on 1 January and ends on 31 October.
+    Ten sick days in January leave 304 - 10 = 294: 28 of February, 275 to
+    30 November are 303, so the 294th is nine days earlier, 21 November.
+    """
+    year = _year(_episode("long", start, 400), *earlier, rules=_TEN_MONTHS)
+
+    past = [
+        year.day((d - start).days + 1, d).beyond_comporto
+        for d in (last, date.fromordinal(last.toordinal() + 1))
+    ]
+
+    assert past == [False, True]
+
+
+def test_a_band_without_months_counts_its_days() -> None:
+    """From 1 February the 304th day is 1 December: the days hold alone."""
+    band = ComportoBand(seniority_months_from=0, comporto_days=304)
+    rules = _TEN_MONTHS.model_copy(update={"comporto_bands": (band,)})
+    start = date(2026, 2, 1)
+    year = _year(_episode("long", start, 330), rules=rules)
+
+    assert not year.day(304, date(2026, 12, 1)).beyond_comporto
+    assert year.day(305, date(2026, 12, 2)).beyond_comporto

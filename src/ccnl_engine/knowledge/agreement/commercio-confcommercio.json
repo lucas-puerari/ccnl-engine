@@ -220,6 +220,18 @@
             "expected_by": "2027-09-30"
           }
         }
+      },
+      {
+        "kind": "info",
+        "text": "DIARIA FISSA OF THE OPERATORI DI VENDITA ON THE PAID DAYS WITHOUT AN EVENT (protocol 1 art. 11, arts. 213 and 214): half of the diaria is pay, and the weekday holidays, the union permits and assemblies, the working days at a poll and the leaves of arts. 171 and 173 are paid as worked. The engine cannot count these days: a holiday may be spent travelling with the diaria, or fall inside another absence that already holds the half. PeriodFacts.agreed_diaria_days states them, each paid a 26th of half the monthly average; unstated, a regular run with an average pays none and gives the notice agreed_diaria_days_unknown."
+      },
+      {
+        "kind": "source",
+        "text": "NOT CONFIRMED BY A PRIMARY SOURCE: the rates of the contributo di assistenza contrattuale (art. 259), the worker's 0.10% (Covelco) first of all, which only documents of the associations of Milano, Lazio and Bolzano print; it is withheld only when the employer names the fund."
+      },
+      {
+        "kind": "source",
+        "text": "INPS pays the recalled impiegati directly (art. 182): its service page on the indemnity (updated 31 January 2025) says so; no clause of the CCNL and no article read of L. 653/1940 or L. 190/1985 does."
       }
     ]
   },
@@ -649,7 +661,7 @@
     "health_funds": [
       {
         "code": "ebt",
-        "description": "Ente Bilaterale Territoriale del Terziario, Art. 23",
+        "description": "Ente Bilaterale Territoriale del Terziario, Art. 24",
         "rate_allowances": [
           "CONTINGENZA_EDR"
         ],
@@ -713,7 +725,7 @@
       },
       {
         "code": "fondo_est",
-        "description": "Fondo EST, assistenza sanitaria integrativa, Art. 104 (as renewed 22 marzo 2024)",
+        "description": "Fondo EST, assistenza sanitaria integrativa, Art. 106",
         "levels": [
           "1",
           "2",
@@ -721,7 +733,9 @@
           "4",
           "5",
           "6",
-          "7"
+          "7",
+          "OV1",
+          "OV2"
         ],
         "permanent_only": true,
         "apprentices_permanent": true,
@@ -729,7 +743,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2005-09-01",
+                "valid_from": "2014-01-01",
                 "valid_until": "2025-04-01",
                 "value": "10.0"
               },
@@ -785,7 +799,7 @@
             "page": "17",
             "quote": "A decorrere dal 1°aprile 2025 il contributo obbligatorio a favore del Fondo è incrementato di euro 3,00 mensile, a carico del datore di lavoro. [...] l'azienda che ometta il versamento delle suddette quote è tenuta ad erogare al lavoratore un elemento distinto della retribuzione non assorbibile di importo pari ad euro 16,00 lordi, da corrispondere per 14 mensilità e che rientra nella retribuzione di fatto, di cui all'art. 208."
           },
-          "transformation": "Also: CCNL Terziario Distribuzione e Servizi (Confcommercio), Testo Unico 30 luglio 2019, p. 102: per il personale assunto a tempo pieno, 10 euro mensili per ciascun iscritto, con decorrenza dal 1° settembre 2005; ... A decorrere dal 1° giugno 2011 il contributo obbligatorio a favore del Fondo è incrementato di euro 1,00 mensile, a carico del lavoratore. A decorrere dal 1° gennaio 2012 il contributo obbligatorio a favore del Fondo è incrementato di euro 1,00 mensile, a carico del lavoratore. Art. 57 of the 2026 text (PDF p. 75): 'gli apprendisti rispondono ai requisiti di iscrivibilità al Fondo di Assistenza Sanitaria Integrativa di categoria (EST)': the professionalising apprenticeship is a contract a tempo indeterminato (art. 41 D.Lgs. 81/2015), so an apprentice counts as permanent for art. 106 (apprentices_permanent).",
+          "transformation": "Also: CCNL Terziario Distribuzione e Servizi (Confcommercio), Testo Unico 30 luglio 2019, p. 102: per il personale assunto a tempo pieno, 10 euro mensili per ciascun iscritto, con decorrenza dal 1° settembre 2005; ... A decorrere dal 1° giugno 2011 il contributo obbligatorio a favore del Fondo è incrementato di euro 1,00 mensile, a carico del lavoratore. A decorrere dal 1° gennaio 2012 il contributo obbligatorio a favore del Fondo è incrementato di euro 1,00 mensile, a carico del lavoratore. Art. 57 of the 2026 text (PDF p. 75): 'gli apprendisti rispondono ai requisiti di iscrivibilità al Fondo di Assistenza Sanitaria Integrativa di categoria (EST)': the professionalising apprenticeship is a contract a tempo indeterminato (art. 41 D.Lgs. 81/2015), so an apprentice counts as permanent for art. 106 (apprentices_permanent). The operatori di vendita (OV1, OV2) are enrolled too: art. 106 leaves out the quadri alone, and the protocollo aggiuntivo of the operatori di vendita (2026 text, PDF p. 491) applies to them 'Tutti gli articoli compresi nel presente CCNL escluso quanto espressamente previsto dal presente protocollo aggiuntivo', which has no health fund of its own. The 10 euro start on 1 January 2014, when the quota of the part-time workers (7 euro) was made equal to that of the full-time ones.",
           "note": "Employer share 13 EUR from 1 April 2025 (10 + 3), worker share 2 EUR; the observed payslip p17 (January 2026) prints 'contributo fondo EST' 2.00 and 'c/ditta' 13.00. The element is dated 'dal mese successivo alla data di sottoscrizione' of an earlier CCNL whose signature date was not identified: its valid_from is floored to the Testo Unico of 30 July 2019, before every period the bundle computes. The one-off 30 EUR of a first enrolment is not modelled.",
           "extraction": {
             "review_id": "2026-12-17-ai-commercio-confcommercio-apprentice-est",
@@ -806,7 +820,9 @@
           "4",
           "5",
           "6",
-          "7"
+          "7",
+          "OV1",
+          "OV2"
         ],
         "permanent_only": true,
         "apprentices_permanent": true,
@@ -857,7 +873,7 @@
             "section": "Allegato, Quote contributive Fondo Est in regime di armonizzazione con Sanimpresa",
             "quote": "Ccnl Terziario, Distribuzione e Servizi – codice Cnel H011 dal 01.04.2025 Fondo Est Sanimpresa Totale € 13 a carico dell'azienda e € 2 euro a carico del lavoratore (part time e full time) € 14 € € 29"
           },
-          "transformation": "The Lazio integrativo of 9 December 2024 (art. 1: the firms with 'sede legale od operativa nel territorio della Regione Lazio'; art. 4: the payment to Sanimpresa 'per ogni lavoratore dipendente' raised by 3 euro a month from 1 January 2025) and the circular, which collects the Sanimpresa quota with Fondo Est: 14 euro a month of the employer from 1 January 2025 ('l'aumento della quota mensile Sanimpresa dagli attuali 11 euro a 14 euro a dipendente'), on top of the Fondo Est shares, full and part time alike. The workers are those of Fondo Est, with whom it is collected: levels 1 to 7, permanent and apprentices. The work province stands for the seat of the firm: a run in a province of Lazio. Art. 108 of the 2026 text (PDF p. 105): the employer that omits it pays 'un elemento distinto della retribuzione non assorbibile di importo pari ad un dodicesimo della quota annua dovuta dall'azienda a Sanimpresa incrementato di euro 5,00 da corrispondere per quattordici mensilità, che rientra nella retribuzione di fatto': 14 * 12 / 12 + 5 = 19.00 for 14 months, in the TFR base. 10% INPS solidarity contribution on the employer share, as for Fondo Est.",
+          "transformation": "The Lazio integrativo of 9 December 2024 (art. 1: the firms with 'sede legale od operativa nel territorio della Regione Lazio'; art. 4: the payment to Sanimpresa 'per ogni lavoratore dipendente' raised by 3 euro a month from 1 January 2025) and the circular, which collects the Sanimpresa quota with Fondo Est: 14 euro a month of the employer from 1 January 2025 ('l'aumento della quota mensile Sanimpresa dagli attuali 11 euro a 14 euro a dipendente'), on top of the Fondo Est shares, full and part time alike. The workers are those of Fondo Est, with whom it is collected: levels 1 to 7 and the operatori di vendita, permanent and apprentices. The work province stands for the seat of the firm: a run in a province of Lazio. Art. 108 of the 2026 text (PDF p. 105): the employer that omits it pays 'un elemento distinto della retribuzione non assorbibile di importo pari ad un dodicesimo della quota annua dovuta dall'azienda a Sanimpresa incrementato di euro 5,00 da corrispondere per quattordici mensilità, che rientra nella retribuzione di fatto': 14 * 12 / 12 + 5 = 19.00 for 14 months, in the TFR base. 10% INPS solidarity contribution on the employer share, as for Fondo Est.",
           "note": "Not modelled: a first enrolment fee of Sanimpresa, not found. Earlier shares (11 euro to 31 December 2024) lie before the declared window.",
           "extraction": {
             "method": "ai",
@@ -873,7 +889,7 @@
       },
       {
         "code": "quas",
-        "description": "Cassa Qu.A.S., assistenza sanitaria quadri, Art. 105",
+        "description": "Cassa Qu.A.S., assistenza sanitaria quadri, Art. 107",
         "levels": [
           "Q"
         ],
@@ -958,7 +974,7 @@
       },
       {
         "code": "quadrifor",
-        "description": "Quadrifor, investimenti formativi quadri, Art. 109",
+        "description": "Quadrifor, investimenti formativi quadri, Art. 111",
         "levels": [
           "Q"
         ],
@@ -1003,7 +1019,7 @@
       },
       {
         "code": "ascom_covelco",
-        "description": "Contributo di assistenza contrattuale (Ascom W020, Covelco W030), Art. 259",
+        "description": "Contributo di assistenza contrattuale (Ascom W020, Covelco W030), Art. 259, outside Lazio and Bolzano",
         "rate_base": "monthly_pay",
         "employer": {
           "rate": {
@@ -1044,8 +1060,64 @@
             "section": "Contributo di adesione contrattuale (ASCOM 1,20)",
             "quote": "La misura del Contributo di adesione contrattuale è pari all’1,20% della retribuzione lorda mensile dei lavoratori. Il versamento avviene tramite INPS (UNIEMENS) con codice di versamento: W020."
           },
-          "transformation": "Art. 259 of the 2026 text (PDF p. 250) binds every employer applying the CCNL and its workers and leaves the measure to 'appositi accordi e regolamenti' with the institute that collects it: the rates differ by province, so the fund is posted only when the employer names it. Employer 1.20% of the gross monthly pay. Worker 0.10%, the Covelco: the contribution tables of Confcommercio Milano (Informatore, January 2012, pp. 28-33) list 'Contributo ASCOM 1,20' and 'Contributo COVELCO 0,10' for apprentices, operai, impiegati and quadri; EBiT Lazio (2020, p. 4) prints 'Covelco (0,10%)'. Charged on the extra months too, which are pay of the worker.",
-          "note": "The worker's share rests on older and local documents, and one of them (Ires Veneto 2002-2004) splits a Covelco of 0.20% in halves between employer and worker. INPS lists W020 'ASCOM-capoluoghi provinciali' and W030 'COVELCO-capoluoghi prov.ali' (UniEmens technical annex, 29 June 2023) without rates. The worker's share is not left out of the IRPEF base: no rule of art. 51 TUIR was found for it."
+          "transformation": "Art. 259 of the 2026 text (PDF p. 250) binds every employer applying the CCNL and its workers and leaves the measure to 'appositi accordi e regolamenti' with the institute that collects it: the rates differ by province, so the fund is posted only when the employer names it. Employer 1.20% of the gross monthly pay. Worker 0.10%, the Covelco: the contribution tables of Confcommercio Milano (Informatore, January 2012, pp. 28-33) list 'Contributo ASCOM 1,20' and 'Contributo COVELCO 0,10' for apprentices, operai, impiegati and quadri; Lazio has its own base (ascom_covelco_lazio). Charged on the extra months too, which are pay of the worker.",
+          "note": "NOT CONFIRMED BY A PRIMARY SOURCE: no national agreement prints the worker's 0.10%, which rests on documents of the associations of Milano and Lazio. The worker's share rests on older and local documents, and one of them (Ires Veneto 2002-2004) splits a Covelco of 0.20% in halves between employer and worker. INPS lists W020 'ASCOM-capoluoghi provinciali' and W030 'COVELCO-capoluoghi prov.ali' (UniEmens technical annex, 29 June 2023) without rates. The worker's share is not left out of the IRPEF base: no rule of art. 51 TUIR was found for it."
+        }
+      },
+      {
+        "code": "ascom_covelco_lazio",
+        "description": "Contributo di assistenza contrattuale (Ascom W020, Covelco W030), Art. 259, Lazio",
+        "provinces": [
+          "IT-FR",
+          "IT-LT",
+          "IT-RI",
+          "IT-RM",
+          "IT-VT"
+        ],
+        "rate_allowances": [
+          "CONTINGENZA_EDR",
+          "TERZO_ELEMENTO_NAZIONALE"
+        ],
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-01",
+                "valid_until": null,
+                "value": "0.012"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-01",
+                "valid_until": null,
+                "value": "0.001"
+              }
+            ]
+          }
+        },
+        "extra_months": true,
+        "on_statement": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ebit-lazio-come-aderire",
+              "title": "EBiT Lazio, Ente Bilaterale del Terziario del Lazio, Come aderire",
+              "kind": "associazione",
+              "url": "https://ebitlazio.it/come-aderire.html",
+              "sha256": "e7ab10066d324aeabe5ef4e6c166c2b3098d85891ecbbe3f0db6689b15255398"
+            },
+            "page": "1",
+            "section": "Assistenza Contrattuale",
+            "quote": "composta di due aliquote, da calcolare su paga base, indennità di contingenza e terzo elemento della retribuzione di ogni dipendente, per 14 mensilità: Aliquota Azienda 1,20%; Aliquota Dipendente 0,10%."
+          },
+          "transformation": "Art. 259 of the 2026 text (PDF p. 250) leaves the measure to 'appositi accordi e regolamenti': the fund is posted only when the employer names it. Lazio: 1.20% and 0.10% of paga base, contingenza and terzo elemento for 14 months, not of the gross pay as in Milano; the presentation of EBiT Lazio of September 2020 (p. 4) prints the same base and 'Covelco (0,10%)', whence valid_from.",
+          "note": "Web page without a date, read on 22 December 2026: a secondary document, no agreement of the parties prints the rates. A provincial third element, paid as an individual element, is not in the base."
         }
       },
       {
@@ -4744,7 +4816,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "2b6fbd3328fa693aaa247bb4695d693ba4a583668ecf778d763fea4757bf25dd",
+    "source_hash": "0a176471f4b859ddc669a2ec59c827c0ae719db4e558752dcd73c07845b14596",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5232,6 +5304,7 @@
           "applies_to_kinds": [
             "supplementare"
           ],
+          "premium_on_actual_pay": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -5246,7 +5319,7 @@
               "section": "Art. 96",
               "quote": "Le ore di lavoro supplementare [...] riamente e convenzionalmente determinata nella misura del 35%, comprensiva di tutti gli istituti differiti, ivi compreso il trattamento di fine rapporto, da calcolare sulla quota oraria della retribuzione di fatto di cui all’art. 212."
             },
-            "transformation": "Part-time supplementary hours paid with 35% on the hourly retribuzione di fatto of art. 212, inclusive of every deferred institute and the TFR.",
+            "transformation": "Part-time supplementary hours paid with 35% on the hourly retribuzione di fatto of art. 212, inclusive of every deferred institute and the TFR. The 35% is on the retribuzione di fatto like the hour, so it holds the individual elements (premium_on_actual_pay), where art. 152 keeps its percentages on the normale retribuzione.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -5278,6 +5351,7 @@
           "subsectors": [
             "agenti_immobiliari"
           ],
+          "premium_on_actual_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5292,7 +5366,7 @@
               "section": "Protocollo aggiuntivo agenti immobiliari FIMAA, Art. 7 - Lavoro straordinario; Art. 8 - Maggiorazione del lavoro straordinario",
               "quote": "1. 15% (quindici per cento) per le ore di lavoro eccedenti l'orario di lavoro settimanale [...] 2. 30% [...] nei giorni festivi; 3. 30% [...] la notte, intendendosi per tali quelle effettuate dalle ore 22 alle ore 6 del mattino; 4. 50% [...] notturno festivo."
             },
-            "transformation": "Protocollo aggiuntivo per le agenzie immobiliari FIMAA art. 8 (2026 text, PDF p. 529), for the employers of sub-sector agenti_immobiliari in place of the general bands with the same terms (art. 7: straordinario over the weekly schedule of art. 4, 40 hours): 15% for every weekday hour over the weekly schedule, with no higher step past 48 hours; 30% on a holiday and, as a giorno festivo, on Sunday; 30% at night (22-6) where the general rule pays 50%; 50% on a holiday or Sunday night. The hour is paid with the premium ('la quota oraria della retribuzione ... con le seguenti maggiorazioni'). Art. 8 names no exception for the quadri of art. 1, so the worker-favourable reading pays them as the other levels in place of art. 149. Ordinary night work is left to company agreements (art. 6) and Sunday work in tourist localities has its own 10% (art. 3): both outside these bands.",
+            "transformation": "Protocollo aggiuntivo per le agenzie immobiliari FIMAA art. 8 (2026 text, PDF p. 529), for the employers of sub-sector agenti_immobiliari in place of the general bands with the same terms (art. 7: straordinario over the weekly schedule of art. 4, 40 hours): 15% for every weekday hour over the weekly schedule, with no higher step past 48 hours; 30% on a holiday and, as a giorno festivo, on Sunday; 30% at night (22-6) where the general rule pays 50%; 50% on a holiday or Sunday night. The hour is paid with the premium, both on the same base: 'la quota oraria della retribuzione di cui al CAPO XIII (Trattamento economico) del CCNL del Terziario e di eventuali superminimi, con le seguenti maggiorazioni da calcolare sulla quota oraria della retribuzione', so the premium holds the superminimi (premium_on_actual_pay), where art. 152 computes it on the normale retribuzione. Art. 8 sets this base for all 'le ore di lavoro straordinario' of art. 7, whatever the day; Sunday is a giorno festivo by L. 260/1949 art. 2. Art. 8 names no exception for the quadri of art. 1, so the worker-favourable reading pays them as the other levels in place of art. 149. Ordinary night work is left to company agreements (art. 6) and Sunday work in tourist localities has its own 10% (art. 3): both outside these bands.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -5322,6 +5396,7 @@
           "subsectors": [
             "agenti_immobiliari"
           ],
+          "premium_on_actual_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5336,7 +5411,7 @@
               "section": "Protocollo aggiuntivo agenti immobiliari FIMAA, Art. 7 - Lavoro straordinario; Art. 8 - Maggiorazione del lavoro straordinario",
               "quote": "1. 15% (quindici per cento) per le ore di lavoro eccedenti l'orario di lavoro settimanale [...] 2. 30% [...] nei giorni festivi; 3. 30% [...] la notte, intendendosi per tali quelle effettuate dalle ore 22 alle ore 6 del mattino; 4. 50% [...] notturno festivo."
             },
-            "transformation": "Protocollo aggiuntivo per le agenzie immobiliari FIMAA art. 8 (2026 text, PDF p. 529), for the employers of sub-sector agenti_immobiliari in place of the general bands with the same terms (art. 7: straordinario over the weekly schedule of art. 4, 40 hours): 15% for every weekday hour over the weekly schedule, with no higher step past 48 hours; 30% on a holiday and, as a giorno festivo, on Sunday; 30% at night (22-6) where the general rule pays 50%; 50% on a holiday or Sunday night. The hour is paid with the premium ('la quota oraria della retribuzione ... con le seguenti maggiorazioni'). Art. 8 names no exception for the quadri of art. 1, so the worker-favourable reading pays them as the other levels in place of art. 149. Ordinary night work is left to company agreements (art. 6) and Sunday work in tourist localities has its own 10% (art. 3): both outside these bands.",
+            "transformation": "Protocollo aggiuntivo per le agenzie immobiliari FIMAA art. 8 (2026 text, PDF p. 529), for the employers of sub-sector agenti_immobiliari in place of the general bands with the same terms (art. 7: straordinario over the weekly schedule of art. 4, 40 hours): 15% for every weekday hour over the weekly schedule, with no higher step past 48 hours; 30% on a holiday and, as a giorno festivo, on Sunday; 30% at night (22-6) where the general rule pays 50%; 50% on a holiday or Sunday night. The hour is paid with the premium, both on the same base: 'la quota oraria della retribuzione di cui al CAPO XIII (Trattamento economico) del CCNL del Terziario e di eventuali superminimi, con le seguenti maggiorazioni da calcolare sulla quota oraria della retribuzione', so the premium holds the superminimi (premium_on_actual_pay), where art. 152 computes it on the normale retribuzione. Art. 8 sets this base for all 'le ore di lavoro straordinario' of art. 7, whatever the day; Sunday is a giorno festivo by L. 260/1949 art. 2. Art. 8 names no exception for the quadri of art. 1, so the worker-favourable reading pays them as the other levels in place of art. 149. Ordinary night work is left to company agreements (art. 6) and Sunday work in tourist localities has its own 10% (art. 3): both outside these bands.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -5365,6 +5440,7 @@
           "subsectors": [
             "agenti_immobiliari"
           ],
+          "premium_on_actual_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5379,7 +5455,7 @@
               "section": "Protocollo aggiuntivo agenti immobiliari FIMAA, Art. 7 - Lavoro straordinario; Art. 8 - Maggiorazione del lavoro straordinario",
               "quote": "1. 15% (quindici per cento) per le ore di lavoro eccedenti l'orario di lavoro settimanale [...] 2. 30% [...] nei giorni festivi; 3. 30% [...] la notte, intendendosi per tali quelle effettuate dalle ore 22 alle ore 6 del mattino; 4. 50% [...] notturno festivo."
             },
-            "transformation": "Protocollo aggiuntivo per le agenzie immobiliari FIMAA art. 8 (2026 text, PDF p. 529), for the employers of sub-sector agenti_immobiliari in place of the general bands with the same terms (art. 7: straordinario over the weekly schedule of art. 4, 40 hours): 15% for every weekday hour over the weekly schedule, with no higher step past 48 hours; 30% on a holiday and, as a giorno festivo, on Sunday; 30% at night (22-6) where the general rule pays 50%; 50% on a holiday or Sunday night. The hour is paid with the premium ('la quota oraria della retribuzione ... con le seguenti maggiorazioni'). Art. 8 names no exception for the quadri of art. 1, so the worker-favourable reading pays them as the other levels in place of art. 149. Ordinary night work is left to company agreements (art. 6) and Sunday work in tourist localities has its own 10% (art. 3): both outside these bands.",
+            "transformation": "Protocollo aggiuntivo per le agenzie immobiliari FIMAA art. 8 (2026 text, PDF p. 529), for the employers of sub-sector agenti_immobiliari in place of the general bands with the same terms (art. 7: straordinario over the weekly schedule of art. 4, 40 hours): 15% for every weekday hour over the weekly schedule, with no higher step past 48 hours; 30% on a holiday and, as a giorno festivo, on Sunday; 30% at night (22-6) where the general rule pays 50%; 50% on a holiday or Sunday night. The hour is paid with the premium, both on the same base: 'la quota oraria della retribuzione di cui al CAPO XIII (Trattamento economico) del CCNL del Terziario e di eventuali superminimi, con le seguenti maggiorazioni da calcolare sulla quota oraria della retribuzione', so the premium holds the superminimi (premium_on_actual_pay), where art. 152 computes it on the normale retribuzione. Art. 8 sets this base for all 'le ore di lavoro straordinario' of art. 7, whatever the day; Sunday is a giorno festivo by L. 260/1949 art. 2. Art. 8 names no exception for the quadri of art. 1, so the worker-favourable reading pays them as the other levels in place of art. 149. Ordinary night work is left to company agreements (art. 6) and Sunday work in tourist localities has its own 10% (art. 3): both outside these bands.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -5408,6 +5484,7 @@
           "subsectors": [
             "agenti_immobiliari"
           ],
+          "premium_on_actual_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5422,7 +5499,7 @@
               "section": "Protocollo aggiuntivo agenti immobiliari FIMAA, Art. 7 - Lavoro straordinario; Art. 8 - Maggiorazione del lavoro straordinario",
               "quote": "1. 15% (quindici per cento) per le ore di lavoro eccedenti l'orario di lavoro settimanale [...] 2. 30% [...] nei giorni festivi; 3. 30% [...] la notte, intendendosi per tali quelle effettuate dalle ore 22 alle ore 6 del mattino; 4. 50% [...] notturno festivo."
             },
-            "transformation": "Protocollo aggiuntivo per le agenzie immobiliari FIMAA art. 8 (2026 text, PDF p. 529), for the employers of sub-sector agenti_immobiliari in place of the general bands with the same terms (art. 7: straordinario over the weekly schedule of art. 4, 40 hours): 15% for every weekday hour over the weekly schedule, with no higher step past 48 hours; 30% on a holiday and, as a giorno festivo, on Sunday; 30% at night (22-6) where the general rule pays 50%; 50% on a holiday or Sunday night. The hour is paid with the premium ('la quota oraria della retribuzione ... con le seguenti maggiorazioni'). Art. 8 names no exception for the quadri of art. 1, so the worker-favourable reading pays them as the other levels in place of art. 149. Ordinary night work is left to company agreements (art. 6) and Sunday work in tourist localities has its own 10% (art. 3): both outside these bands.",
+            "transformation": "Protocollo aggiuntivo per le agenzie immobiliari FIMAA art. 8 (2026 text, PDF p. 529), for the employers of sub-sector agenti_immobiliari in place of the general bands with the same terms (art. 7: straordinario over the weekly schedule of art. 4, 40 hours): 15% for every weekday hour over the weekly schedule, with no higher step past 48 hours; 30% on a holiday and, as a giorno festivo, on Sunday; 30% at night (22-6) where the general rule pays 50%; 50% on a holiday or Sunday night. The hour is paid with the premium, both on the same base: 'la quota oraria della retribuzione di cui al CAPO XIII (Trattamento economico) del CCNL del Terziario e di eventuali superminimi, con le seguenti maggiorazioni da calcolare sulla quota oraria della retribuzione', so the premium holds the superminimi (premium_on_actual_pay), where art. 152 computes it on the normale retribuzione. Art. 8 sets this base for all 'le ore di lavoro straordinario' of art. 7, whatever the day; Sunday is a giorno festivo by L. 260/1949 art. 2. Art. 8 names no exception for the quadri of art. 1, so the worker-favourable reading pays them as the other levels in place of art. 149. Ordinary night work is left to company agreements (art. 6) and Sunday work in tourist localities has its own 10% (art. 3): both outside these bands.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -5434,7 +5511,7 @@
         },
         {
           "code": "OT_DOMENICA_FIMAA",
-          "description": "Agenti immobiliari: Sunday overtime 30% (FIMAA art. 8)",
+          "description": "Agenti immobiliari: Sunday overtime 30% (FIMAA art. 8; the same 30% as art. 152)",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -5451,6 +5528,7 @@
           "subsectors": [
             "agenti_immobiliari"
           ],
+          "premium_on_actual_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5465,7 +5543,7 @@
               "section": "Protocollo aggiuntivo agenti immobiliari FIMAA, Art. 7 - Lavoro straordinario; Art. 8 - Maggiorazione del lavoro straordinario",
               "quote": "1. 15% (quindici per cento) per le ore di lavoro eccedenti l'orario di lavoro settimanale [...] 2. 30% [...] nei giorni festivi; 3. 30% [...] la notte, intendendosi per tali quelle effettuate dalle ore 22 alle ore 6 del mattino; 4. 50% [...] notturno festivo."
             },
-            "transformation": "Protocollo aggiuntivo per le agenzie immobiliari FIMAA art. 8 (2026 text, PDF p. 529), for the employers of sub-sector agenti_immobiliari in place of the general bands with the same terms (art. 7: straordinario over the weekly schedule of art. 4, 40 hours): 15% for every weekday hour over the weekly schedule, with no higher step past 48 hours; 30% on a holiday and, as a giorno festivo, on Sunday; 30% at night (22-6) where the general rule pays 50%; 50% on a holiday or Sunday night. The hour is paid with the premium ('la quota oraria della retribuzione ... con le seguenti maggiorazioni'). Art. 8 names no exception for the quadri of art. 1, so the worker-favourable reading pays them as the other levels in place of art. 149. Ordinary night work is left to company agreements (art. 6) and Sunday work in tourist localities has its own 10% (art. 3): both outside these bands.",
+            "transformation": "Protocollo aggiuntivo per le agenzie immobiliari FIMAA art. 8 (2026 text, PDF p. 529), for the employers of sub-sector agenti_immobiliari in place of the general bands with the same terms (art. 7: straordinario over the weekly schedule of art. 4, 40 hours): 15% for every weekday hour over the weekly schedule, with no higher step past 48 hours; 30% on a holiday and, as a giorno festivo, on Sunday; 30% at night (22-6) where the general rule pays 50%; 50% on a holiday or Sunday night. The hour is paid with the premium, both on the same base: 'la quota oraria della retribuzione di cui al CAPO XIII (Trattamento economico) del CCNL del Terziario e di eventuali superminimi, con le seguenti maggiorazioni da calcolare sulla quota oraria della retribuzione', so the premium holds the superminimi (premium_on_actual_pay), where art. 152 computes it on the normale retribuzione. Art. 8 sets this base for all 'le ore di lavoro straordinario' of art. 7, whatever the day; Sunday is a giorno festivo by L. 260/1949 art. 2. Art. 8 names no exception for the quadri of art. 1, so the worker-favourable reading pays them as the other levels in place of art. 149. Ordinary night work is left to company agreements (art. 6) and Sunday work in tourist localities has its own 10% (art. 3): both outside these bands.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -5495,6 +5573,7 @@
           "subsectors": [
             "agenti_immobiliari"
           ],
+          "premium_on_actual_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5509,7 +5588,7 @@
               "section": "Protocollo aggiuntivo agenti immobiliari FIMAA, Art. 7 - Lavoro straordinario; Art. 8 - Maggiorazione del lavoro straordinario",
               "quote": "1. 15% (quindici per cento) per le ore di lavoro eccedenti l'orario di lavoro settimanale [...] 2. 30% [...] nei giorni festivi; 3. 30% [...] la notte, intendendosi per tali quelle effettuate dalle ore 22 alle ore 6 del mattino; 4. 50% [...] notturno festivo."
             },
-            "transformation": "Protocollo aggiuntivo per le agenzie immobiliari FIMAA art. 8 (2026 text, PDF p. 529), for the employers of sub-sector agenti_immobiliari in place of the general bands with the same terms (art. 7: straordinario over the weekly schedule of art. 4, 40 hours): 15% for every weekday hour over the weekly schedule, with no higher step past 48 hours; 30% on a holiday and, as a giorno festivo, on Sunday; 30% at night (22-6) where the general rule pays 50%; 50% on a holiday or Sunday night. The hour is paid with the premium ('la quota oraria della retribuzione ... con le seguenti maggiorazioni'). Art. 8 names no exception for the quadri of art. 1, so the worker-favourable reading pays them as the other levels in place of art. 149. Ordinary night work is left to company agreements (art. 6) and Sunday work in tourist localities has its own 10% (art. 3): both outside these bands.",
+            "transformation": "Protocollo aggiuntivo per le agenzie immobiliari FIMAA art. 8 (2026 text, PDF p. 529), for the employers of sub-sector agenti_immobiliari in place of the general bands with the same terms (art. 7: straordinario over the weekly schedule of art. 4, 40 hours): 15% for every weekday hour over the weekly schedule, with no higher step past 48 hours; 30% on a holiday and, as a giorno festivo, on Sunday; 30% at night (22-6) where the general rule pays 50%; 50% on a holiday or Sunday night. The hour is paid with the premium, both on the same base: 'la quota oraria della retribuzione di cui al CAPO XIII (Trattamento economico) del CCNL del Terziario e di eventuali superminimi, con le seguenti maggiorazioni da calcolare sulla quota oraria della retribuzione', so the premium holds the superminimi (premium_on_actual_pay), where art. 152 computes it on the normale retribuzione. Art. 8 sets this base for all 'le ore di lavoro straordinario' of art. 7, whatever the day; Sunday is a giorno festivo by L. 260/1949 art. 2. Art. 8 names no exception for the quadri of art. 1, so the worker-favourable reading pays them as the other levels in place of art. 149. Ordinary night work is left to company agreements (art. 6) and Sunday work in tourist localities has its own 10% (art. 3): both outside these bands.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -5523,7 +5602,7 @@
       "supplement_bands": [
         {
           "code": "TDS_NOTTURNO",
-          "description": "Lavoro ordinario notturno dalle 22 alle 6 (art. 151)",
+          "description": "Lavoro ordinario notturno dalle 22 alle 6 (art. 151 TU 2019, 154 of the 2026 text)",
           "work": "night",
           "rate": {
             "periods": [
@@ -5536,6 +5615,7 @@
             ]
           },
           "hours_paid_apart": false,
+          "premium_on_actual_pay": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -5560,12 +5640,13 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-10-19T09:00:00Z",
               "review_id": "2026-10-19-ai-hourly-rates"
-            }
+            },
+            "transformation": "Art. 154 of the 2026 text (PDF p. 182): 'quota oraria della retribuzione di fatto di cui all’art. 212 maggiorata del 15%', so the 15% holds the individual elements (premium_on_actual_pay)."
           }
         },
         {
           "code": "TDS_FESTIVO",
-          "description": "Lavoro nelle festività dell'art. 154, come straordinario festivo (art. 155)",
+          "description": "Lavoro nelle festività, come straordinario festivo (arts. 154-155 TU 2019, 157-158 of the 2026 text)",
           "work": "holiday",
           "rate": {
             "periods": [
@@ -5608,7 +5689,7 @@
         },
         {
           "code": "TDS_DOMENICA",
-          "description": "Lavoro ordinario domenicale (art. 153)",
+          "description": "Lavoro ordinario domenicale (art. 153 TU 2019, 156 of the 2026 text)",
           "work": "sunday",
           "rate": {
             "periods": [
@@ -5739,7 +5820,7 @@
         },
         {
           "code": "TDS_DOMENICA_AUTOSTRADE",
-          "description": "Lavoro ordinario domenicale negli impianti di carburante autostradali (art. 157)",
+          "description": "Lavoro ordinario domenicale negli impianti di carburante esclusivamente autostradali, riposo in altro giorno (art. 157 TU 2019, 160 of the 2026 text)",
           "work": "sunday",
           "rate": {
             "periods": [
@@ -5768,7 +5849,7 @@
               "section": "Art. 157 - Distributori di carburante autostradali",
               "quote": "la sola maggiorazione del 10% (dieci per cento) della quota oraria della normale retribuzione di cui all'art. 206."
             },
-            "transformation": "Reserved to the role impianto_carburante_autostradale of Employment.roles.",
+            "transformation": "Reserved to the role impianto_carburante_autostradale of Employment.roles: a worker of an 'impianto esclusivamente autostradale' whose weekly rest is on a day other than Sunday, the two conditions of the clause; the caller states the role only when both hold.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -5783,7 +5864,7 @@
         },
         {
           "code": "TDS_RIPOSO",
-          "description": "Lavoro nel giorno di riposo settimanale (art. 156)",
+          "description": "Lavoro nel giorno di riposo settimanale (art. 156 TU 2019, 159 of the 2026 text)",
           "work": "rest_day",
           "rate": {
             "periods": [
@@ -6206,7 +6287,7 @@
       "termination": {
         "ferie_divisor": "26",
         "permits_hourly": true,
-        "tfr_base": false,
+        "ferie_in_tfr": false,
         "provenance": {
           "status": "verified",
           "location": {
@@ -6232,7 +6313,7 @@
             "verified_at": "2026-10-31T15:00:00Z",
             "review_id": "2026-12-17-ai-commercio-confcommercio-leave-tfr"
           },
-          "transformation": "Ferie: residual days x monthly pay / 26, as quoted. Permits: residual hours x monthly pay / the hourly divisor of the file (168, Art. 211 quota oraria). The text pays the permits not taken at the deadline with the retribuzione di fatto of Art. 208 (Art. 158: 'I permessi non fruiti entro l’anno di maturazione decadranno e saranno pagati con la retribuzione di fatto di cui all’art. 208'); paying the residual hours at the end of the employment at the same hourly quota is the reading adopted, not a clause on termination. The monthly pay is the CCNL pay chain of the level (paga base, contingenza, scatti, CCNL allowances): an individual superminimo of the retribuzione di fatto is not an input. The indemnity stays out of the TFR base (tfr_base false): art. 253 of the 2026 text (PDF p. 246) excludes from the yearly pay of the TFR 'l'indennità sostitutiva di ferie di cui all'art. 162'."
+          "transformation": "Ferie: residual days x monthly pay / 26, as quoted. Permits: residual hours x monthly pay / the hourly divisor of the file (168, Art. 211 quota oraria). The text pays the permits not taken at the deadline with the retribuzione di fatto of Art. 208 (Art. 158: 'I permessi non fruiti entro l’anno di maturazione decadranno e saranno pagati con la retribuzione di fatto di cui all’art. 208'); paying the residual hours at the end of the employment at the same hourly quota is the reading adopted, not a clause on termination. The monthly pay is the CCNL pay chain of the level (paga base, contingenza, scatti, CCNL allowances): an individual superminimo of the retribuzione di fatto is not an input. The indemnity of the ferie stays out of the TFR base (ferie_in_tfr false): art. 253 of the 2026 text (PDF p. 246-247) excludes from the yearly pay of the TFR 'l'indennità sostitutiva di ferie di cui all'art. 162'. That of the permits is not in its list and enters the base."
         }
       },
       "permit_deadline": {
@@ -6401,7 +6482,7 @@
         "termination": {
           "ferie_divisor": "26",
           "permits_hourly": true,
-          "tfr_base": false,
+          "ferie_in_tfr": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -6427,7 +6508,7 @@
               "verified_at": "2026-10-31T15:00:00Z",
               "review_id": "2026-12-17-ai-commercio-confcommercio-leave-tfr"
             },
-            "transformation": "Ferie: residual days x monthly pay / 26, as quoted. Permits: residual hours x monthly pay / the hourly divisor of the file (168, Art. 211 quota oraria). The text pays the permits not taken at the deadline with the retribuzione di fatto of Art. 208 (Art. 158: 'I permessi non fruiti entro l’anno di maturazione decadranno e saranno pagati con la retribuzione di fatto di cui all’art. 208'); paying the residual hours at the end of the employment at the same hourly quota is the reading adopted, not a clause on termination. The monthly pay is the CCNL pay chain of the level (paga base, contingenza, scatti, CCNL allowances): an individual superminimo of the retribuzione di fatto is not an input. The indemnity stays out of the TFR base (tfr_base false): art. 253 of the 2026 text (PDF p. 246) excludes from the yearly pay of the TFR 'l'indennità sostitutiva di ferie di cui all'art. 162'."
+            "transformation": "Ferie: residual days x monthly pay / 26, as quoted. Permits: residual hours x monthly pay / the hourly divisor of the file (168, Art. 211 quota oraria). The text pays the permits not taken at the deadline with the retribuzione di fatto of Art. 208 (Art. 158: 'I permessi non fruiti entro l’anno di maturazione decadranno e saranno pagati con la retribuzione di fatto di cui all’art. 208'); paying the residual hours at the end of the employment at the same hourly quota is the reading adopted, not a clause on termination. The monthly pay is the CCNL pay chain of the level (paga base, contingenza, scatti, CCNL allowances): an individual superminimo of the retribuzione di fatto is not an input. The indemnity of the ferie stays out of the TFR base (ferie_in_tfr false): art. 253 of the 2026 text (PDF p. 246-247) excludes from the yearly pay of the TFR 'l'indennità sostitutiva di ferie di cui all'art. 162'. That of the permits is not in its list and enters the base."
           }
         },
         "permit_deadline": {
@@ -6595,7 +6676,7 @@
         "termination": {
           "ferie_divisor": "26",
           "permits_hourly": true,
-          "tfr_base": false,
+          "ferie_in_tfr": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -6621,7 +6702,7 @@
               "verified_at": "2026-10-31T15:00:00Z",
               "review_id": "2026-12-17-ai-commercio-confcommercio-leave-tfr"
             },
-            "transformation": "Ferie: residual days x monthly pay / 26, as quoted. Permits: residual hours x monthly pay / the hourly divisor of the file (168, Art. 211 quota oraria). The text pays the permits not taken at the deadline with the retribuzione di fatto of Art. 208 (Art. 158: 'I permessi non fruiti entro l’anno di maturazione decadranno e saranno pagati con la retribuzione di fatto di cui all’art. 208'); paying the residual hours at the end of the employment at the same hourly quota is the reading adopted, not a clause on termination. The monthly pay is the CCNL pay chain of the level (paga base, contingenza, scatti, CCNL allowances): an individual superminimo of the retribuzione di fatto is not an input. The indemnity stays out of the TFR base (tfr_base false): art. 253 of the 2026 text (PDF p. 246) excludes from the yearly pay of the TFR 'l'indennità sostitutiva di ferie di cui all'art. 162'."
+            "transformation": "Ferie: residual days x monthly pay / 26, as quoted. Permits: residual hours x monthly pay / the hourly divisor of the file (168, Art. 211 quota oraria). The text pays the permits not taken at the deadline with the retribuzione di fatto of Art. 208 (Art. 158: 'I permessi non fruiti entro l’anno di maturazione decadranno e saranno pagati con la retribuzione di fatto di cui all’art. 208'); paying the residual hours at the end of the employment at the same hourly quota is the reading adopted, not a clause on termination. The monthly pay is the CCNL pay chain of the level (paga base, contingenza, scatti, CCNL allowances): an individual superminimo of the retribuzione di fatto is not an input. The indemnity of the ferie stays out of the TFR base (ferie_in_tfr false): art. 253 of the 2026 text (PDF p. 246-247) excludes from the yearly pay of the TFR 'l'indennità sostitutiva di ferie di cui all'art. 162'. That of the permits is not in its list and enters the base."
           }
         },
         "permit_deadline": {
@@ -7350,7 +7431,8 @@
             "verified_at": "2026-12-22T18:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-22-ai-commercio-military-recall"
-          }
+          },
+          "note": "Who pays the recalled impiegati rests on the INPS service page alone: no clause of the CCNL and no article of L. 653/1940 or L. 190/1985 read says it."
         }
       }
     },
@@ -7403,7 +7485,7 @@
             "section": "Protocollo aggiuntivo 1 - Operatori di vendita - Art. 11",
             "quote": "La diaria fissa costituirà ad ogni effetto per il 50% parte integrante della retribuzione."
           },
-          "transformation": "Pay share 0.5: the norma di interpretazione autentica (PDF p. 498) gives the clause 'unicamente la finalità di determinare contrattualmente l’incidenza di tale elemento nel calcolo della retribuzione degli istituti riflessi', and leaves the tax and INPS bases of the diaria to the law. Half of the diaria enters the TFR base, or the part above the exemption when larger, which art. 253 (PDF p. 247) keeps in it and protocol art. 20 does not touch ('Fermo restando quanto previsto all’art. 253'): two parts of the same amount, never summed; half of its monthly average (PeriodFacts.agreed_diaria_average) is paid in the tredicesima and quattordicesima (arts. 224 and 225, 'una mensilità della retribuzione di fatto'), a 26th of it a day of ferie (arts. 162 and 164), and enters the residual leave and the notice. It also enters the sickness and injury pay of art. 12 (PDF pp. 498-499), 'si fa riferimento alla retribuzione di fatto', at the full and at the half rate, for the days of absence, on which no diaria is paid; the INPS and INAIL indemnities do not hold it and are set against the whole. This is a reading: the norma speaks of the 'istituti riflessi' without listing them, and that the illness is one is the reading more favourable to the worker, the general criterion for an ambiguous text. Not travelled share 0.4: 'Qualora, però, durante l’anno non sia stato mandato in viaggio per tutto il periodo convenuto contrattualmente, gli sarà corrisposta una indennità per i giorni di mancato viaggio', letter a) 'nella misura di 2/5 della diaria' (letter b adds a refund of expenses): TravelAllowanceEvent.not_travelled, taxable in full, since the worker does not travel, and so whole in the TFR base. The absences that are paid the whole pay hold it too: the maternity, art. 201 (PDF p. 216) topping INPS up to the pay due 'in caso di normale svolgimento del rapporto'; the leave of a victim of gender violence, art. 17 (PDF p. 40), 'ultima retribuzione' and then 'retribuzione corrente'; the permits of art. 161 past their deadline, 'con la retribuzione di fatto di cui all'art. 212' (PDF p. 187), and those taken, the pay being 'non variabile in relazione alle festività, ai permessi retribuiti' (art. 213, PDF p. 226), the study permits of arts. 169 and 174 and the days at a poll, 'a tutti gli effetti, giorni di attività lavorativa' (art. 170, PDF p. 191): a day a 26th, an hour a 168th (arts. 214 and 215). The insurers' indemnities do not hold it. An illness INPS does not recognise pays it at the whole rate of art. 12, INPS never paying any of it. Art. 212 leaves out of the retribuzione di fatto what the law excludes from the contributions, as the exempt part of a diaria is: art. 11, special and 'ad ogni effetto', prevails for the half. The recall to arms of art. 182 does not hold it: its indemnity is that of the law and its TFR the normale retribuzione. The paid absences no event states stay in the monthly pay and their half is not paid: the weekday holidays, which art. 213 names with the permits, the working days at a poll, the leaves of arts. 171 and 173 and the union permits of protocol art. 23.",
+          "transformation": "Pay share 0.5: the norma di interpretazione autentica (PDF p. 498) gives the clause 'unicamente la finalità di determinare contrattualmente l’incidenza di tale elemento nel calcolo della retribuzione degli istituti riflessi', and leaves the tax and INPS bases of the diaria to the law. Half of the diaria enters the TFR base, or the part above the exemption when larger, which art. 253 (PDF p. 247) keeps in it and protocol art. 20 does not touch ('Fermo restando quanto previsto all’art. 253'): two parts of the same amount, never summed; half of its monthly average (PeriodFacts.agreed_diaria_average) is paid in the tredicesima and quattordicesima (arts. 224 and 225, 'una mensilità della retribuzione di fatto'), a 26th of it a day of ferie (arts. 162 and 164), and enters the residual leave and the notice. It also enters the sickness and injury pay of art. 12 (PDF pp. 498-499), 'si fa riferimento alla retribuzione di fatto', at the full and at the half rate, for the days of absence, on which no diaria is paid; the INPS and INAIL indemnities do not hold it and are set against the whole. This is a reading: the norma speaks of the 'istituti riflessi' without listing them, and that the illness is one is the reading more favourable to the worker, the general criterion for an ambiguous text. Not travelled share 0.4: 'Qualora, però, durante l’anno non sia stato mandato in viaggio per tutto il periodo convenuto contrattualmente, gli sarà corrisposta una indennità per i giorni di mancato viaggio', letter a) 'nella misura di 2/5 della diaria' (letter b adds a refund of expenses): TravelAllowanceEvent.not_travelled, taxable in full, since the worker does not travel, and so whole in the TFR base. The absences that are paid the whole pay hold it too: the maternity, art. 201 (PDF p. 216) topping INPS up to the pay due 'in caso di normale svolgimento del rapporto'; the leave of a victim of gender violence, art. 17 (PDF p. 40), 'ultima retribuzione' and then 'retribuzione corrente'; the permits of art. 161 past their deadline, 'con la retribuzione di fatto di cui all'art. 212' (PDF p. 187), and those taken, the pay being 'non variabile in relazione alle festività, ai permessi retribuiti' (art. 213, PDF p. 226), the study permits of arts. 169 and 174 and the days at a poll, 'a tutti gli effetti, giorni di attività lavorativa' (art. 170, PDF p. 191): a day a 26th, an hour a 168th (arts. 214 and 215). The insurers' indemnities do not hold it. An illness INPS does not recognise pays it at the whole rate of art. 12, INPS never paying any of it. Art. 212 leaves out of the retribuzione di fatto what the law excludes from the contributions, as the exempt part of a diaria is: art. 11, special and 'ad ogni effetto', prevails for the half. The recall to arms of art. 182 does not hold it: its indemnity is that of the law and its TFR the normale retribuzione. The paid days no event states stay whole in the monthly pay, which art. 213 keeps fixed 'in relazione alle festività, ai permessi retribuiti'; the diaria is not in it, so the caller counts them in PeriodFacts.agreed_diaria_days and each pays a 26th of the half: the weekday holidays not spent travelling, the working days at a poll, the leaves of arts. 171 and 173 and the union permits of protocol art. 23.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -7871,11 +7953,11 @@
                 "rate": "1"
               },
               {
-                "day_from": 152,
+                "month_from": 5,
                 "rate": "0.5"
               },
               {
-                "day_from": 243,
+                "month_from": 8,
                 "rate": "0"
               }
             ]
@@ -7888,11 +7970,11 @@
                 "rate": "1"
               },
               {
-                "day_from": 243,
+                "month_from": 8,
                 "rate": "0.5"
               },
               {
-                "day_from": 365,
+                "month_from": 12,
                 "rate": "0"
               }
             ]
@@ -7913,7 +7995,7 @@
             "section": "Protocollo aggiuntivo per operatori di vendita, Art. 12 - Trattamento economico di malattia e infortunio",
             "quote": "Al lavoratore non in prova che debba interrompere il servizio a causa di infortunio o malattia sarà riservato il seguente trattamento"
           },
-          "transformation": "Art. 12 of the protocol gives the operatori di vendita (levels OV1 and OV2) the table of the sickness for a work injury too, in place of the bands of art. 193: up to 6 years of uninterrupted seniority 5 months of full and 3 of half 'retribuzione mensile', over 6 years 8 and 4; the 'Chiarimento a verbale' reads the treatment as 'comprensivo dell'indennità a carico dell'INAIL', so the employer tops the INAIL indemnity up to it. Full pay as 100% of the gross pay ('retribuzione di fatto'), the three days of carenza too; months as calendar days counted from the injury day (5 = 152, 8 = 243, 3 = 91, 4 = 122): full from the day after to offset 151, half from offset 152 (243 over 6 years), nothing from offset 243 (365); 'oltre 6 anni' from 72 completed months, as for the sickness. Half pay stays below the INAIL indemnity (60%, 75% from the 91st day), so after the full months the employer adds nothing. The holidays during the injury keep the general rule (art. 191). Not counted: the limits reached 'in complesso' with sicknesses over 12 or 18 months, the bands run per injury. Half of the diaria fissa of art. 11 is in the retribuzione di fatto of the days (travel_allowance.agreed_diaria), never in the base of the insurer.",
+          "transformation": "Art. 12 of the protocol gives the operatori di vendita (levels OV1 and OV2) the table of the sickness for a work injury too, in place of the bands of art. 193: up to 6 years of uninterrupted seniority 5 months of full and 3 of half 'retribuzione mensile', over 6 years 8 and 4; the 'Chiarimento a verbale' reads the treatment as 'comprensivo dell'indennità a carico dell'INAIL', so the employer tops the INAIL indemnity up to it. Full pay as 100% of the gross pay ('retribuzione di fatto'), the three days of carenza too; whole calendar months from the day after the injury, whose day art. 193 pays apart (month_from): full for 5 (8 over 6 years), half up to 8 (12), then nothing beside the INAIL indemnity; 'oltre 6 anni' from 72 completed months, as for the sickness. Half pay stays below the INAIL indemnity (60%, 75% from the 91st day), so after the full months the employer adds nothing. The holidays during the injury keep the general rule (art. 191). Not counted: the limits reached 'in complesso' with sicknesses over 12 or 18 months, the bands run per injury. Half of the diaria fissa of art. 11 is in the retribuzione di fatto of the days (travel_allowance.agreed_diaria), never in the base of the insurer.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -7964,11 +8046,11 @@
                 "rate": "1"
               },
               {
-                "day_from": 152,
+                "month_from": 5,
                 "rate": "0.5"
               },
               {
-                "day_from": 243,
+                "month_from": 8,
                 "rate": "0"
               }
             ]
@@ -7981,11 +8063,11 @@
                 "rate": "1"
               },
               {
-                "day_from": 243,
+                "month_from": 8,
                 "rate": "0.5"
               },
               {
-                "day_from": 365,
+                "month_from": 12,
                 "rate": "0"
               }
             ]
@@ -8006,7 +8088,7 @@
             "section": "Protocollo aggiuntivo per operatori di vendita, Art. 12 - Trattamento economico di malattia e infortunio",
             "quote": "Al lavoratore non in prova che debba interrompere il servizio a causa di infortunio o malattia sarà riservato il seguente trattamento"
           },
-          "transformation": "Art. 12 of the protocol gives the operatori di vendita (levels OV1 and OV2) the table of the sickness for a work injury too, in place of the bands of art. 193: up to 6 years of uninterrupted seniority 5 months of full and 3 of half 'retribuzione mensile', over 6 years 8 and 4; the 'Chiarimento a verbale' reads the treatment as 'comprensivo dell'indennità a carico dell'INAIL', so the employer tops the INAIL indemnity up to it. Full pay as 100% of the gross pay ('retribuzione di fatto'), the three days of carenza too; months as calendar days counted from the injury day (5 = 152, 8 = 243, 3 = 91, 4 = 122): full from the day after to offset 151, half from offset 152 (243 over 6 years), nothing from offset 243 (365); 'oltre 6 anni' from 72 completed months, as for the sickness. Half pay stays below the INAIL indemnity (60%, 75% from the 91st day), so after the full months the employer adds nothing. The holidays during the injury keep the general rule (art. 191). Not counted: the limits reached 'in complesso' with sicknesses over 12 or 18 months, the bands run per injury. Half of the diaria fissa of art. 11 is in the retribuzione di fatto of the days (travel_allowance.agreed_diaria), never in the base of the insurer.",
+          "transformation": "Art. 12 of the protocol gives the operatori di vendita (levels OV1 and OV2) the table of the sickness for a work injury too, in place of the bands of art. 193: up to 6 years of uninterrupted seniority 5 months of full and 3 of half 'retribuzione mensile', over 6 years 8 and 4; the 'Chiarimento a verbale' reads the treatment as 'comprensivo dell'indennità a carico dell'INAIL', so the employer tops the INAIL indemnity up to it. Full pay as 100% of the gross pay ('retribuzione di fatto'), the three days of carenza too; whole calendar months from the day after the injury, whose day art. 193 pays apart (month_from): full for 5 (8 over 6 years), half up to 8 (12), then nothing beside the INAIL indemnity; 'oltre 6 anni' from 72 completed months, as for the sickness. Half pay stays below the INAIL indemnity (60%, 75% from the 91st day), so after the full months the employer adds nothing. The holidays during the injury keep the general rule (art. 191). Not counted: the limits reached 'in complesso' with sicknesses over 12 or 18 months, the bands run per injury. Half of the diaria fissa of art. 11 is in the retribuzione di fatto of the days (travel_allowance.agreed_diaria), never in the base of the insurer.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -8185,7 +8267,7 @@
             "1": {
               "periods": [
                 {
-                  "valid_from": "1998-10-01",
+                  "valid_from": "1998-10-02",
                   "valid_until": null,
                   "value": "30.99"
                 }
@@ -8194,7 +8276,7 @@
             "2": {
               "periods": [
                 {
-                  "valid_from": "1998-10-01",
+                  "valid_from": "1998-10-02",
                   "valid_until": null,
                   "value": "33.57"
                 }
@@ -8203,7 +8285,7 @@
             "3": {
               "periods": [
                 {
-                  "valid_from": "1998-10-01",
+                  "valid_from": "1998-10-02",
                   "valid_until": null,
                   "value": "35.12"
                 }
@@ -8212,7 +8294,7 @@
             "4": {
               "periods": [
                 {
-                  "valid_from": "1998-10-01",
+                  "valid_from": "1998-10-02",
                   "valid_until": null,
                   "value": "38.73"
                 }
@@ -8221,7 +8303,7 @@
             "5": {
               "periods": [
                 {
-                  "valid_from": "1998-10-01",
+                  "valid_from": "1998-10-02",
                   "valid_until": null,
                   "value": "43.90"
                 }
@@ -8303,7 +8385,7 @@
               "section": "Protocollo aggiuntivo 2 - Agenzie di scommesse - Art. 9 - Trattamento in caso di malattia o di infortunio non sul lavoro",
               "quote": "Il personale assunto antecedentemente al 1.1.2000, con una anzianità di servizio superiore a 10 anni conserva il diritto, in caso di assenza per malattia o infortunio non sul lavoro, alla conservazione del posto fino ad un massimo di mesi 10 e alla corresponsione dell’intero trattamento economico"
             },
-            "transformation": "For the workers of an agenzia di scommesse (EmployerProfile.subsector agenzie_scommesse) hired before 1 January 2000: every sick day is paid in full up to the comporto, carenza included and with no reduction from the third event of art. 187; where INPS pays an indemnity the employer tops it up to 100% of the net daily pay ('all'integrazione al 100% della retribuzione giornaliera netta': net_basis), past the INPS days it pays the whole. Comporto of ten months, 304 days (10 x 365 / 12, the months as calendar days as in protocol 1 art. 12), counted over the calendar year as art. 186 counts the general 180 days, the documented serious illness included. The seniority of more than ten years holds for every worker of the cohort from 1 January 2010, before the window of the text.",
+            "transformation": "For the workers of an agenzia di scommesse (EmployerProfile.subsector agenzie_scommesse) hired before 1 January 2000: every sick day is paid in full up to the comporto, carenza included and with no reduction from the third event of art. 187; where INPS pays an indemnity the employer tops it up to 100% of the net daily pay ('all'integrazione al 100% della retribuzione giornaliera netta': net_basis), past the INPS days it pays the whole. Comporto of ten months: by the calendar from the first day for an illness with no earlier sick day in the year (303 to 306 days), 304 days (10 x 365 / 12) for several illnesses added up, counted over the calendar year as art. 186 counts the general 180 days, the documented serious illness included. The seniority of more than ten years holds for every worker of the cohort from 1 January 2010, before the window of the text.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -8321,7 +8403,8 @@
               "seniority_months_from": 0,
               "comporto_days": 304,
               "serious_comporto_days": 304,
-              "vertical_agreed_share": "0.5"
+              "vertical_agreed_share": "0.5",
+              "comporto_months": 10
             }
           ],
           "holiday": {
@@ -8356,6 +8439,7 @@
           }
         },
         "annual_leave_days": "30",
+        "annual_leave_role": "ferie_trenta_giorni",
         "provenance": {
           "status": "verified",
           "location": {
@@ -8370,7 +8454,7 @@
             "section": "Protocollo aggiuntivo 2 - Agenzie di scommesse - Art. 5 - Ferie",
             "quote": "Nei confronti dei lavoratori assunti antecedentemente al 1.1.2000 che già usufruivano di un periodo di ferie di trenta giorni lavorativi verranno mantenute le condizioni di miglior favore."
           },
-          "transformation": "The workers of an agenzia di scommesse (EmployerProfile.subsector agenzie_scommesse) hired on or before 31 December 1999 (EmploymentPeriod.started_on, else the start of the SeniorityFact) form the cohort of arts. 5, 6 and 9. Art. 5: thirty working days of ferie a year on the six-day week, in place of the twenty-six of the art. and of the CCNL. The clause keeps them to the workers who 'già usufruivano' of thirty days: no input states the ferie of 1999, and the worker-favourable reading gives them to the whole cohort. The workers hired from 1 January 2000 keep the twenty-six days the protocol and the CCNL share. The permits of art. 4 are those of the CCNL; the assegno ad personam of art. 4 is the caller's IndividualElement (row special_supplement_agenzie_scommesse).",
+          "transformation": "The workers of an agenzia di scommesse (EmployerProfile.subsector agenzie_scommesse) hired on or before 31 December 1999 (EmploymentPeriod.started_on, else the start of the SeniorityFact) form the cohort of arts. 5, 6 and 9. Art. 5: thirty working days of ferie a year on the six-day week, in place of the twenty-six of the art. and of the CCNL. The clause keeps them to the workers who 'già usufruivano' of thirty days: Employment.roles states it (ferie_trenta_giorni), the others have the twenty-six, with a notice when the roles are not stated. The workers hired from 1 January 2000 keep the twenty-six days the protocol and the CCNL share. The permits of art. 4 are those of the CCNL; the assegno ad personam of art. 4 is the caller's IndividualElement (row special_supplement_agenzie_scommesse).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -8406,7 +8490,7 @@
               "section": "Allegato 4 - Trattamento di malattia nelle province di Trieste e Gorizia, punti 2 e 3",
               "quote": "per i dipendenti da aziende commerciali operanti nella provincia di Trieste con anzianità di lavoro superiore a 10 anni alla data del 1° ottobre 1976, i datori di lavoro si impegnano al mantenimento del miglior trattamento in atto (50% della retribuzione dal 181° al 270° giorno di malattia)."
             },
-            "transformation": "Point 2 tops the INPS indemnity up to 100% of the gross pay on every sick day up to the comporto of art. 186 (180 days in the calendar year), the carenza included and with no reduction from the third event. Point 3, for a worker in the province of Trieste with more than ten years of service on 1 October 1976 (hired by 30 September 1966): 50% of the pay from the 181st to the 270th day, which the employer pays alone past the INPS days, the job kept for those days (comporto 270). A documented serious illness keeps the 100% of days 181 to 240 of art. 197 (serious_day_bands), then 50% to day 270: point 3 keeps a better treatment, never a worse one. The days are those of the illness (day_bands of the episode), so a later illness of the same year starts again at 100%: the worker-favourable side of the count of art. 186.",
+            "transformation": "Point 2 tops the INPS indemnity up to 100% of the gross pay on every sick day up to the comporto of art. 186 (180 days in the calendar year), the carenza included and with no reduction from the third event. Point 3, for a worker in the province of Trieste with more than ten years of service on 1 October 1976 (hired by 30 September 1966): 50% of the pay from the 181st to the 270th day, which the employer pays alone past the INPS days, the job kept for those days (comporto 270). A documented serious illness keeps the 100% of days 181 to 240 of art. 197 (serious_day_bands), then 50% to day 270: point 3 keeps a better treatment, never a worse one. The days are those of the illness (day_bands of the episode), so a later illness of the same year starts again at 100%: the worker-favourable side of the count of art. 186. 'Dipendenti da aziende commerciali' is read as the workers of the CCNL, as in Allegato 5 (PDF p. 290), whose priorities for the TFR advances of every worker use the same words.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -8421,8 +8505,13 @@
           "day_bands": [
             {
               "day_from": 181,
-              "day_until": null,
+              "day_until": 271,
               "integration_rate": "0.5"
+            },
+            {
+              "day_from": 271,
+              "day_until": null,
+              "integration_rate": "0"
             }
           ],
           "serious_day_bands": [
@@ -9697,7 +9786,7 @@
         ],
         "independence": "separate_model",
         "checked": [
-          "work_rules.leave_rules.termination.tfr_base"
+          "work_rules.leave_rules.termination.ferie_in_tfr"
         ]
       },
       {
@@ -10407,6 +10496,288 @@
           "Read, not stated by the text: whether INPS refunds the half in the leave of art. 24 D.Lgs. 80/2015; the employer is charged with it.",
           "The insured capitals of protocol art. 12 (PDF p. 499), 27,500 for death and 37,500 for a permanent total disability, had no census row.",
           "Protocol art. 23 (PDF pp. 507-508) grants paid time without a census row: 4 days a year for the union representatives with one more a quarter, 5 for the executive, 9 for the members of the councils with 7 more, and up to 2 days of assembly 'con decorrenza della retribuzione'."
+        ]
+      },
+      {
+        "id": "2026-12-22-gpt-commercio-recheck-time-supplements",
+        "date": "2026-12-22",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The hourly base, the overtime bands and the supplements of arts. 96, 149, 152 to 160 and 215 and of protocols 2, 3 and 4, read again in the signed text without the earlier conclusions.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements"
+        ],
+        "rechecks": [
+          "2026-12-18-ai-commercio-confcommercio-fimaa-sunday"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Corrected: the FIMAA percentages (protocol 4 art. 8, PDF p. 530) are on the quota oraria with the superminimi; the file left them out.",
+          "Corrected: the 35% of the supplementary hours (art. 96, PDF p. 97) and, on the same words, the 15% of the ordinary night (art. 154, PDF p. 182) are on the retribuzione di fatto, individual elements included.",
+          "The rates, divisors, thresholds and conditions of every band agree with the text after the corrections. An earlier pass disputed the FIMAA premium on a Sunday, which art. 8 does not name; the last one, with L. 260/1949 read, found it right.",
+          "Not held by the bands: the overtime premium of the staff paid by commission is on the retribuzione di fatto with the average of the commissions (art. 152)."
+        ]
+      },
+      {
+        "id": "2026-12-22-gpt-commercio-recheck-subsectors",
+        "date": "2026-12-22",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The flexibility of protocol 4 (FIMAA) art. 5 and the standby of protocol 3 (parking) art. 2, read again in the signed text.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.subsector_rules"
+        ],
+        "rechecks": [
+          "2026-12-19-ai-commercio-confcommercio-fimaa-flexibility",
+          "2026-12-22-ai-commercio-fimaa-programme"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Every field agrees with the text: hours, minutes by programme, the payout after six months with the 15%, the sums of the standby, no flat call fee. The weekly sums are those of six days of availability, derived from the daily ones."
+        ]
+      },
+      {
+        "id": "2026-12-22-gpt-commercio-recheck-sales-operators-leave",
+        "date": "2026-12-22",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The ferie and the paid permits of the operatori di vendita, protocol 1 art. 6 and arts. 161 to 165 and 253, read again in the signed text.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.leave_rules_by_level"
+        ],
+        "rechecks": [
+          "2026-12-18-ai-commercio-confcommercio-sales-operators-leave"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Corrected: art. 253 (PDF p. 247) leaves out of the TFR base the indennità sostitutiva of the ferie alone; the file left out that of the permits too, for every level.",
+          "26 days, 32 and 72 hours, whole months, June of the next year and the divisor 26 agree with the text."
+        ]
+      },
+      {
+        "id": "2026-12-22-gpt-commercio-recheck-sales-operators-pay",
+        "date": "2026-12-22",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The sickness, the work injury, the fine and the agreed diaria of the operatori di vendita, protocol 1 arts. 11, 12 and 22, read again in the signed text.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.fine_caps",
+          "work_rules.travel_allowance.agreed_diaria",
+          "work_rules.sickness_rules_by_level",
+          "work_rules.injury_rules_by_level"
+        ],
+        "rechecks": [
+          "2026-12-17-ai-commercio-confcommercio-sales-operators-injury",
+          "2026-12-22-ai-commercio-sales-operators-fine-diaria"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Corrected: the injury of art. 12 (PDF p. 498) runs by calendar months, 5 and 3 or 8 and 4, from the day after the injury; the file counted 152, 243 and 365 days.",
+          "The sickness adds up days of several illnesses, so its months stay calendar days (152, 243, 365): a fair count, up to two days from the real months.",
+          "The fine caps, the 2/5 of the days not travelled and the half of the diaria agree with the text."
+        ]
+      },
+      {
+        "id": "2026-12-22-gpt-commercio-recheck-insured-absences",
+        "date": "2026-12-22",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Maternity, gender violence, recall to arms and the ratei after the 180th day of an injury, arts. 17, 182, 193 and 201, with the INPS page on the recall, L. 653/1940 and L. 190/1985.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.insured_absence.military_recall",
+          "work_rules.insured_absence.injury.extra_months_until",
+          "work_rules.travel_allowance.agreed_diaria"
+        ],
+        "rechecks": [
+          "2026-12-22-ai-commercio-gender-violence-leave",
+          "2026-12-22-ai-commercio-military-recall",
+          "2026-12-19-ai-commercio-injury-ratei",
+          "2026-12-22-ai-commercio-sales-operators-diaria-absences"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          },
+          {
+            "url": "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.indennit-per-i-lavoratori-dipendenti-del-settore-privato-richiamati-alle-armi.Indennit--per-i-lavoratori-dipendenti-del-settore-privato-richiamati-alle-armi.html",
+            "sha256": "54d42e8d2c9c51550e0fcacb696318fbb66494018cb47a84b899df66944da6a0"
+          }
+        ],
+        "findings": [
+          "Every field agrees with the text. The 150 days of the maternity are five months of 30 days.",
+          "INPS pays the recalled impiegati of the commerce directly: its service page (updated 31 January 2025) says so; neither the CCNL nor the laws read do."
+        ]
+      },
+      {
+        "id": "2026-12-22-gpt-commercio-recheck-transfers",
+        "date": "2026-12-22",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The diaria of a transfer, art. 186 and protocol 1 art. 10, read again in the signed text.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance.relocation_child_share",
+          "work_rules.travel_allowance.relocation_days"
+        ],
+        "rechecks": [
+          "2026-12-19-ai-commercio-relocation-diaria",
+          "2026-12-19-ai-commercio-ov-transfer-days"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "The share of a dependent child and the 10, 20 and one more day for each child agree with the text."
+        ]
+      },
+      {
+        "id": "2026-12-22-gpt-commercio-recheck-board-permits-absence",
+        "date": "2026-12-22",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Board and lodging (art. 233), the study permits (arts. 169 and 174) and the deduction of the unpaid absences (arts. 214 and 215), read again in the signed text.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.live_in_board",
+          "work_rules.study_permits",
+          "work_rules.absence_rules"
+        ],
+        "rechecks": [
+          "2026-12-22-ai-commercio-live-in-board",
+          "2026-12-22-ai-commercio-study-permits",
+          "2026-12-18-ai-commercio-confcommercio-late-arrival"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Every field agrees with the text."
+        ]
+      },
+      {
+        "id": "2026-12-22-gpt-commercio-recheck-funds",
+        "date": "2026-12-22",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The bilateral, health and pension funds, arts. 24, 57, 58, 106 to 111 and 259, protocol 1 and the documents of the funds, read again.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds",
+          "parameters.employer_funds"
+        ],
+        "rechecks": [
+          "2026-12-22-ai-commercio-assistance-contribution",
+          "2026-12-19-ai-commercio-fonte-enrolment-fee"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/2025-04-10/Circolare%20n.%201-25.pdf",
+            "sha256": "cb3ecdc5d8254b24a2d8e853b7a015389fc69d2cbc4faa37a0de98faa6a94f45"
+          },
+          {
+            "url": "https://fondofonte.it/wp-content/uploads/2025/11/11_2025_ISTRUZIONI-OPERATIVE-PER-LE-AZIENDE_28.11.25.pdf",
+            "sha256": "96d5275f584b7f52ffdcd4dcb883370e51cb1886657789cb584564ac6c54916a"
+          },
+          {
+            "url": "https://cms.confcommercioroma.it/wp-content/uploads/2024/12/CIR-TERZIARIO-CON-ACCORDI-REGIONALI-1.pdf",
+            "sha256": "5dc906d49d6fe6fa2e7c990f47952ba5d01bf2dc216394c6236a7df3137aba44"
+          },
+          {
+            "url": "https://www.federlingue.it/export/sites/unione/federlingue/chi_siamo/come-associarsi/quote.pdf",
+            "sha256": "8139266a925d1260ef5ab4a3d96f2b45bad24c27252f560e52b85ce8ccbcffab"
+          },
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/news_comunicati/informatore/fare/2012/informatore_gen_2012/files/informatore_gen_2012.pdf",
+            "sha256": "0dafe74f20c85bd64c63c9e2de1cdf862a4ff49b280ca2b4fe882be7d0fca6ac"
+          },
+          {
+            "url": "https://www.confcommerciolaziosud.it/wp-content/uploads/2020/09/Presentazione-EBiT-Lazio.pdf",
+            "sha256": "89b4dc4b5df674c52b289d892672a8bd04ce2ad976cd83ed2d28b6e9c4fd0e92"
+          },
+          {
+            "url": "https://ebitlazio.it/come-aderire.html",
+            "sha256": "e7ab10066d324aeabe5ef4e6c166c2b3098d85891ecbbe3f0db6689b15255398"
+          },
+          {
+            "url": "https://ebk.bz.it/it/come-aderire",
+            "sha256": "bb90ef81e9479872a1196ea4bb48b70cee18ecff90f25299d29730feb1526909"
+          }
+        ],
+        "findings": [
+          "Corrected: the operatori di vendita are enrolled in Fondo Est and Sanimpresa (art. 106 leaves out the quadri alone; protocol 1, PDF p. 491, applies every article).",
+          "Corrected: in Lazio the contribution of art. 259 is on paga base, contingenza and terzo elemento, not on the gross pay (ascom_covelco_lazio); the 10 euro of Fondo Est start in 2014, the part-time quota being 7 before.",
+          "NOT CONFIRMED BY A PRIMARY SOURCE: the rates and bases of art. 259, the worker's 0.10% (Covelco) first of all. Art. 259 (PDF p. 250) prints none and the documents of the associations of Milano, Lazio and Bolzano that do are secondary: the values are what those documents print.",
+          "All the other values agree with the CCNL and the documents of the funds."
+        ]
+      },
+      {
+        "id": "2026-12-22-gpt-commercio-recheck-hire-cohorts",
+        "date": "2026-12-22",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The hire cohorts of protocol 2 (agenzie di scommesse) arts. 5, 6 and 9 and of Allegato 4 (Trieste and Gorizia), read again in the signed text without the earlier conclusions.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.hire_cohorts"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "OPEN, so no earlier entry is named as rechecked: protocol 2 art. 9 (PDF p. 515) keeps the post 'fino ad un massimo di mesi 10' and prints neither a number of days nor a sum over the calendar year. The 304 days that hold when several illnesses of one year add up are the file's own conversion (10 x 365 / 12), which the reviewer does not accept.",
+          "Corrected: one illness with no earlier sick day in the year ends the ten months by the calendar (303 to 306 days); the file took 304 for every illness.",
+          "Corrected: the 30 days of ferie (art. 5, PDF p. 513) are only of the workers 'che già usufruivano' of them; the fixed sums of the scatti start on 2 October 1998 ('maturati dopo il 1° ottobre 1998', PDF p. 514); in Trieste the 50% ends on day 270 (PDF p. 289).",
+          "The two cohorts of Trieste and Gorizia and every other field of the betting one agree with the text."
         ]
       }
     ],
