@@ -248,9 +248,11 @@ dell'indennità sostitutiva del preavviso") and out of the TFR base unless
 the CCNL puts it in (`tfr_base`): "L'indennità di mancato preavviso non
 rientra nella base di computo del T.f.r." (Cass. 19 January 2023 n. 1581,
 after Cass. 21216/2009 and 17248/2015). The monthly pay counts the ratei of
-the extra months: the monthly pay of the run times the yearly payments over
-twelve (13 or 14 over 12), as art. 2121 c.c. includes every continuing
-element. It is taxed apart (art. 17 c. 1 lett. a
+the extra months, as art. 2121 c.c. includes every continuing element: each
+element of the monthly pay times the payments a year that pay it, over
+twelve. An allowance paid twelve times a year adds no rateo, an EDR paid in
+the 13th and not in the 14th adds one, and the seniority none for an extra
+month it does not enter. It is taxed apart (art. 17 c. 1 lett. a
 TUIR), net of its employee INPS, at the rate of the TFR settlement of the
 run (art. 19 c. 2); its INPS is no deduction of the ordinary taxable.
 Without a TFR settlement taxed in the run, nothing is withheld on it and the
