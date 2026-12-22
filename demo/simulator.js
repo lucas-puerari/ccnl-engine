@@ -677,12 +677,12 @@ function redrawSimulator() {
 }
 
 async function readySimulator() {
-  populate("sel-ccnl", py("list_ccnls"), c => `${c.name} ${TIER_SYMBOL[c.readiness] ?? ""}`.trim());
-  populate("sel-regione", py("list_regioni"), r => r.name);
-  const comuni = py("list_comuni");
+  populate("sel-ccnl", _lists.ccnls, c => `${c.name} ${TIER_SYMBOL[c.readiness] ?? ""}`.trim());
+  populate("sel-regione", _lists.regioni, r => r.name);
+  const comuni = _lists.comuni;
   for (const c of comuni) _comuneRegion[c.code] = c.region;
   populate("sel-comune", comuni, c => `${c.name} (${c.code})`);
-  _provinces = py("list_provinces");
+  _provinces = _lists.provinces;
   wireForm();
   await loadChecks();
   const example = linkedExample();
