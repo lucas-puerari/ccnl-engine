@@ -1363,9 +1363,11 @@
       "discriminant": "apprentice",
       "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#employer_funds[code=FONTE].apprentice_rate",
       "calculation": "src/ccnl_engine: pension_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle: 1.05% TFR base; bundle agrees. No collected variant-specific text test linked; collect one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_fonte_enrolment_fees_text.py::test_the_apprentice_rate[terziario-confesercenti]"
+      ],
+      "remediation": "Recheck art. 57 at the next renewal: employer 1.05% of the TFR base for the whole apprenticeship, the 22 EUR of quota associativa included in it."
     },
     {
       "id": "pension_fund_disadvantaged_fixed_term",
@@ -1393,9 +1395,11 @@
       "discriminant": "ordinary",
       "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#employer_funds[code=FONTE].rate/employee_min_rate",
       "calculation": "src/ccnl_engine: pension_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle: 1.55%/0.55% TFR base; bundle agrees. No collected variant-specific text test linked; collect one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_fonte_enrolment_fees_text.py::test_confesercenti_art_107"
+      ],
+      "remediation": "Recheck art. 107 at the next renewal: 1.55% and 0.55% of the TFR base. The enrolment fee, 11.88 EUR of the employer and 3.62 of the worker (Fon.Te. instructions of 28 November 2025, p. 11), falls in the month of PensionFundEnrolment.enrolled_on."
     },
     {
       "id": "relocation_executive_rent",

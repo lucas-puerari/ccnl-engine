@@ -909,7 +909,8 @@
       "calculation": "pension_fund_contribution",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/pension_fund/services/test_ccnl_rates.py::test_fonte_on_the_agenti_immobiliari"
+        "tests/mutation/ccnl_engine/pension_fund/services/test_ccnl_rates.py::test_fonte_on_the_agenti_immobiliari",
+        "tests/knowledge/ccnl_engine/pension_fund/test_fonte_enrolment_fees_text.py::test_fiaip_art_15"
       ],
       "remediation": "Rivalutare il test al prossimo rinnovo."
     },

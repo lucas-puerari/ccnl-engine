@@ -19418,6 +19418,53 @@
               }
             }
           ]
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "12.00"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "4.00"
+              }
+            ]
+          },
+          "timing": "next_month",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fonchim-manuale-operativo-aziende-2026",
+                "title": "Fonchim, Manuale operativo per le aziende 2026",
+                "kind": "associazione",
+                "url": "https://www.fonchim.it/cms/resource/open/4883/manualeoperativoaziende-2026.pdf",
+                "sha256": "943e20d70ddd5dea20fdf5d788e47622a8ed081b2df2891402c4167aed44d02e"
+              },
+              "page": "6",
+              "section": "Iscrivere i dipendenti",
+              "quote": "Il costo dell’iscrizione è di € 16, così ripartiti: 12 € azienda 4€ dipendente [...] Il versamento della quota di iscrizione viene effettuato unitamente alla prima contribuzione utile."
+            },
+            "transformation": "Employer 12.00 and worker 4.00, once, in the month after the worker joined the fund (PensionFundEnrolment.enrolled_on), when the contributions start.",
+            "note": "The same manual, p. 8: 'La contribuzione al Fondo ha cadenza mensile e decorre dal mese successivo a quello dell’iscrizione'; p. 7: a worker already a member of the fund with an earlier employer owes no fee. The scheda 'I costi' in force from 1 December 2026 (sha256 42f1af41a5b67c685589e4336281728b4d2ecc3557b26b82940fcde4949c6528) and the circular 3/2026 for the automatic enrolments give the same 4 and 12. The CCNL (Capitolo III, pp. 20-21) sets the rates and names no enrolment fee. valid_from is the first day of the bundled tax year.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-22T19:48:01Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T19:48:01Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-vetro-meccanizzato-assovetro-fonchim-enrolment-fee"
+            }
+          }
         }
       }
     ],
@@ -19877,6 +19924,39 @@
         "checked": [
           "work_rules.notice"
         ]
+      },
+      {
+        "id": "2026-12-22-ai-vetro-meccanizzato-assovetro-fonchim-enrolment-fee",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Fonchim enrolment fee: the fund's manual for the employers 2026 (pp. 6-8), the scheda 'I costi' in force from 1 December 2026 (p. 1) and the circular 3/2026 (p. 1), against Capitolo III of the CCNL (pp. 20-21, page images).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fonchim.it/cms/resource/open/4883/manualeoperativoaziende-2026.pdf",
+            "sha256": "943e20d70ddd5dea20fdf5d788e47622a8ed081b2df2891402c4167aed44d02e"
+          },
+          {
+            "url": "https://www.fonchim.it/cms/resource/open/47/parte-i-scheda-i-costi-251126.pdf",
+            "sha256": "42f1af41a5b67c685589e4336281728b4d2ecc3557b26b82940fcde4949c6528"
+          },
+          {
+            "url": "https://www.fonchim.it/cms/resource/open/5263/circolare-03-2026-adesioneautomatica-nuovotracciatodistinta.pdf",
+            "sha256": "ac5dc64b5fd1e5c1a12fe7dd4c53eb4d4b325713711145a38de59b7cc734be45"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+            "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
+          }
+        ],
+        "findings": [
+          "The enrolment fee of Fonchim, 12 EUR of the employer and 4 of the worker, was not modelled; the fund charges it with the first contribution, the month after the joining."
+        ]
       }
     ]
   },
@@ -19889,7 +19969,7 @@
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "6fbe747e11ad6050a496fd00173f0b4af69d31297206e539a918b72aceac4166"
+    "source_hash": "99781df7cb8f9c1ffe24694594c04182387d802482c218c81b89e0da09f495c6"
   },
   "work_rules": {
     "parental_hourly": {

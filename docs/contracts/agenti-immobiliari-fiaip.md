@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-05-19 |
-| **Last review** | 2026-12-19 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2027-05-01 |
 
 ## Review history
@@ -78,6 +78,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | The readings of the una tantum of art. 163, the daily quota of art. 160 and the scatti of art. 157 of the official edition of the CCNL of 19 May 2025. | corrected | Una tantum readings: the months of service from art. 163 and art. 152 (p. 93, a fraction of at least 15 days is a month); the part time from art. 64 (p. 61); the covered months, January 2024 to April 2025, as arrears from art. 193 (p. 107) with art. 158 and art. 178 keeping it out of the retribuzione and the TFR base. The una tantum leaves the engine limitation una_tantum_readings.<br>The signed ipotesi of 19 May 2025 published by FIAIP (p. 8, scan) prints other eligibility dates for the una tantum (hire before 1 January 2025; pro rata from 1 January 2023 to 1 September 2025); the official edition of the signatory unions prints 1 January 2024 and 1 May 2025, consistent with the end of the previous contract on 30 April 2025 (art. 193). The file keeps the official edition.<br>Absence: art. 160 (p. 96) sets the daily quota at the monthly pay over 26 for deductions and payments: work_rules.absence_rules by_26.<br>Seniority: art. 157 (p. 95) verified: ten scatti every 36 months, the per-level amounts unchanged; the apprentice is paid the amounts of the level of art. 40 (p. 41). |
 | 2026-12-11 | claude-opus-5-5 (ai) | Ordinary INPS-recognised sickness, arts. 136-137, PDF pp. 84-85. | confirmed | The 180-day calendar-year limit and the 100%, 85%, 100% net target bands were checked with pdftotext against the signed edition. Employer top-up depends on the INPS indemnity being recognised. |
 | 2026-12-19 | claude-opus-5-5 (ai) | The hiring windows of the una tantum in the definitive CCNL text and in the signed ipotesi of 19 May 2025. | confirmed | The definitive text (art. 163, p. 98) pays the whole una tantum to a hire before 1 January 2024 and a share by months to a hire from 1 January 2024 to 1 May 2025. The signed ipotesi (art. 13, p. 8) says a hire before 1 January 2025 takes the whole amount and a hire from 1 January 2023 to 1 September 2025 a share: the two windows overlap for 2023 and 2024, so the ipotesi cannot be applied as written. The bundle keeps the definitive text, which is internally consistent and is the text the bilateral body publishes as the CCNL. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Fon.Te. enrolment fee: art. 15 of the 2025 CCNL (p. 26) against the fund's operating instructions of 28 November 2025 (p. 11). | corrected | The enrolment fee of art. 15, 11.88 EUR of the employer and 3.62 of the worker, was recorded as not modelled: it is now charged in the month of joining. |
 
 ## Salary table
 

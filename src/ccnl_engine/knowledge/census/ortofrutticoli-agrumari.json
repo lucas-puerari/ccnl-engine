@@ -1490,9 +1490,11 @@
       "discriminant": "fon_te",
       "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_fonte_enrolment_fees_text.py::test_ortofrutticoli_art_16"
+      ],
+      "remediation": "Recheck art. 16 at the next renewal: 1% each of the TFR base for a member under any kind of contract. The enrolment fee, 11.88 EUR of the employer and 3.62 of the worker (Fon.Te. instructions of 28 November 2025, p. 11), falls in the month of PensionFundEnrolment.enrolled_on."
     },
     {
       "id": "termination_notice_apprentice",
