@@ -1403,7 +1403,7 @@
       "institute": "termination_notice",
       "variant": "bankruptcy",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
         "section": "Art. 40"
       },
       "discriminant": "bankruptcy",
@@ -1420,7 +1420,7 @@
       "institute": "termination_notice",
       "variant": "dismissal_for_cause_zero",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
         "section": "Art. 36"
       },
       "discriminant": "dismissal_for_cause_zero",
@@ -1437,8 +1437,8 @@
       "institute": "termination_notice",
       "variant": "impiegati_1_2",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 76"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 67"
       },
       "discriminant": "impiegati_1_2",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.notice",
@@ -1448,15 +1448,15 @@
         "tests/knowledge/ccnl_engine/termination/test_metalmeccanico_artigianato_notice_text.py::test_the_impiegati_of_categories_1_and_2[dismissal]",
         "tests/knowledge/ccnl_engine/termination/test_metalmeccanico_artigianato_notice_text.py::test_the_impiegati_of_categories_1_and_2[resignation]"
       ],
-      "remediation": "Art. 76; recheck at the next renewal."
+      "remediation": "Art. 67; recheck at the next renewal."
     },
     {
       "id": "termination_notice_impiegati_3_6",
       "institute": "termination_notice",
       "variant": "impiegati_3_6",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 76"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 67"
       },
       "discriminant": "impiegati_3_6",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.notice",
@@ -1467,15 +1467,15 @@
         "tests/knowledge/ccnl_engine/termination/test_metalmeccanico_artigianato_notice_text.py::test_the_impiegati_of_categories_3_to_6[resignation]",
         "tests/knowledge/ccnl_engine/termination/test_metalmeccanico_artigianato_notice_text.py::test_the_indemnity[impiegato]"
       ],
-      "remediation": "Art. 76; recheck at the next renewal."
+      "remediation": "Art. 67; recheck at the next renewal."
     },
     {
       "id": "termination_notice_operai_meccanica",
       "institute": "termination_notice",
       "variant": "operai_meccanica",
       "source": {
-        "document_id": "ccnl-area-meccanica-rinnovo-2024",
-        "section": "Art. 66"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 62"
       },
       "discriminant": "operai_meccanica",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.notice",
@@ -1486,7 +1486,7 @@
         "tests/knowledge/ccnl_engine/termination/test_metalmeccanico_artigianato_notice_text.py::test_the_days_of_the_operai[resignation]",
         "tests/knowledge/ccnl_engine/termination/test_metalmeccanico_artigianato_notice_text.py::test_the_indemnity[operaio]"
       ],
-      "remediation": "Art. 66; recheck at the next renewal."
+      "remediation": "Art. 62; recheck at the next renewal."
     },
     {
       "id": "termination_tfr_death",

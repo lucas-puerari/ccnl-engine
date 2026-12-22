@@ -109,7 +109,11 @@ def test_the_worker_who_resigns_owes_the_same() -> None:
 
 @pytest.mark.census("telecomunicazioni-asstel")
 def test_the_end_of_an_apprenticeship_takes_fifteen_days() -> None:
-    """Fifteen days from the end of the training, 1 to 15 April."""
+    """Fifteen days from the end of the training, 1 to 15 April.
+
+    By hand: an apprentice for C1 is paid as B2 in the second half, 1841.94,
+    with one increment of 24.38: 1866.32 x 13 / 12 = 2021.8467, half of it.
+    """
     end = date(2026, 3, 31)
     worker = Leaver(_ID, "C1", date(2023, 4, 1), contract=apprentice_until(end))
 
@@ -117,6 +121,7 @@ def test_the_end_of_an_apprenticeship_takes_fifteen_days() -> None:
         terminate(worker, date(2026, 3, 10), ended=end), "notice_indemnity_due"
     )
 
+    assert due.amount == Decimal("1010.92")
     assert due.inputs["unworked_days"] == "15"
     assert due.inputs["notice_first_day"] == "2026-04-01"
     assert due.inputs["notice_last_day"] == "2026-04-15"

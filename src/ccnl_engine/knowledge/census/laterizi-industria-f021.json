@@ -1395,7 +1395,6 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/termination/test_laterizi_notice_text.py::test_the_working_days_of_the_operai[dismissal]",
-        "tests/knowledge/ccnl_engine/termination/test_laterizi_notice_text.py::test_the_working_days_of_the_operai[resignation]",
         "tests/knowledge/ccnl_engine/termination/test_laterizi_notice_text.py::test_the_indemnity[operaio]"
       ],
       "remediation": "Art. 83; recheck at the next renewal."
@@ -1443,13 +1442,11 @@
         "section": "Art. 33"
       },
       "discriminant": "sickness_beyond_comporto",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.notice",
+      "rule": "ccnl/laterizi-industria-f021:termination_notice",
       "calculation": "termination_notice",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_laterizi_notice_text.py::test_the_comporto_and_the_closure_pay_the_indemnity[incapacity]"
-      ],
-      "remediation": "Art. 33; recheck at the next renewal."
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The indemnity of a dismissal past the comporto is paid: tests/knowledge/ccnl_engine/termination/test_laterizi_notice_text.py. Still to model: the worker who resigns past the comporto owes no notice."
     },
     {
       "id": "termination_tfr_included_earnings",

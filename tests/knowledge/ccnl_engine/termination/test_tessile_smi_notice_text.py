@@ -28,6 +28,7 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.inputs import FixedTerm, TerminationCause, WorkerCategory
 from ccnl_engine.sickness.models import SicknessEpisode
 from tests.knowledge.ccnl_engine.termination.builders import (
@@ -102,15 +103,40 @@ def test_the_indemnity_is_in_the_tfr_base() -> None:
 
 
 @pytest.mark.census("tessile-smi")
-def test_the_service_before_the_change_of_category_counts() -> None:
-    """Art. 53: twelve years, first as operaio, give an impiegato 1.5 months."""
-    due = decision(
-        terminate(Leaver(_ID, "4", date(2014, 1, 1), WorkerCategory.IMPIEGATO), _ACT),
-        "notice_indemnity_due",
-    )
+def test_the_half_table_of_the_fixed_terms() -> None:
+    """Each cell halved, a half day dropped, a half month 15 days."""
+    work = load_ccnl(_ID).work_rules
+    assert work is not None
+    assert work.notice is not None
+    early = work.notice.fixed_term_resignation
+    assert early is not None
+    got = {
+        (level, band.up_to_months): (band.months, band.days)
+        for band in early.bands
+        for level in band.levels
+    }
 
-    assert due.inputs["months_of_service"] == "146"
-    assert due.inputs["indemnity_months"] == Decimal("1.5")
+    high, middle = ((1, 0), (1, 15), (2, 0)), ((0, 22), (1, 0), (1, 15))
+    low, last = ((0, 10), (0, 15), (0, 22)), ((0, 7), (0, 10), (0, 15))
+    rows = {
+        "8": high,
+        "7": high,
+        "6": middle,
+        "5": middle,
+        "4": low,
+        "3S": low,
+        "3": low,
+        "2S": last,
+        "2": last,
+    }
+    assert got == {
+        **{
+            (level, ceiling): cell
+            for level, cells in rows.items()
+            for ceiling, cell in zip((60, 120, None), cells, strict=True)
+        },
+        ("1", None): (0, 3),
+    }
 
 
 @pytest.mark.census("tessile-smi")

@@ -2050,13 +2050,11 @@
         "section": "Art. 53"
       },
       "discriminant": "category_transfer_seniority",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.notice",
+      "rule": "ccnl/tessile-smi:termination_notice",
       "calculation": "termination_notice",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_tessile_smi_notice_text.py::test_the_service_before_the_change_of_category_counts"
-      ],
-      "remediation": "Art. 53; recheck at the next renewal."
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The notice counts the recognised service the caller states (Employment.seniority), the same fact the increments read. Still to model: the service as operaio or intermedio counted for the notice alone when the increments restart at the change of category."
     },
     {
       "id": "termination_notice_cotton_spinning_assistants_month",
@@ -2086,6 +2084,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_tessile_smi_notice_text.py::test_the_half_table_of_the_fixed_terms",
         "tests/knowledge/ccnl_engine/termination/test_tessile_smi_notice_text.py::test_an_early_resignation_of_a_fixed_term_owes_half"
       ],
       "remediation": "Art. 29; recheck at the next renewal."
