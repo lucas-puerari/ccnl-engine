@@ -1,0 +1,108 @@
+"""The demo site as assembled: every local asset a page names is served.
+
+The Pages workflow runs on main only, so a file left out of the site would
+pass every check of a pull request and break the published demo.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import TYPE_CHECKING
+
+import pytest
+
+from scripts.distribution.site.build import DEMO, SiteError, assemble, main
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+_WHEEL = "ccnl_engine-9.8.7-py3-none-any.whl"
+
+
+@pytest.fixture
+def inputs(tmp_path: Path) -> tuple[Path, Path]:
+    """Write a stand-in wheel and pdf.js.
+
+    Returns:
+        The directory of the wheel and that of pdf.js.
+    """
+    wheels = tmp_path / "packages"
+    pdfjs = tmp_path / "pdfjs"
+    wheels.mkdir()
+    pdfjs.mkdir()
+    (wheels / _WHEEL).write_bytes(b"wheel")
+    for name in ("pdf.min.mjs", "pdf.worker.min.mjs"):
+        (pdfjs / name).write_text(name, encoding="utf-8")
+    return wheels, pdfjs
+
+
+def test_every_local_asset_a_page_names_is_served(
+    inputs: tuple[Path, Path], tmp_path: Path
+) -> None:
+    """Links, scripts, fetches and the wheel of the pages are in the site."""
+    out = tmp_path / "site"
+    assemble(*inputs, "abc123", out)
+
+    pages = sorted(out.glob("*.html"))
+    assert {page.name for page in pages} == {p.name for p in DEMO.glob("*.html")}
+    named: set[str] = set()
+    for source in [*pages, *out.glob("*.js")]:
+        text = source.read_text(encoding="utf-8")
+        assert "WHEEL_" not in text, source.name
+        if source.suffix == ".html":
+            named |= set(re.findall(r'(?:src|href)="(?!https?:|#|\.\./)([^"]+)"', text))
+        else:
+            named |= set(re.findall(r'"(\./[\w./-]+(?:\?build=\w+)?)"', text))
+    named = {re.sub(r"\?.*", "", name) for name in named}
+    assert {"style.css", "./app.py", "./sample-payslip.pdf"} <= named
+    assert f"./wheels/abc123/{_WHEEL}" in named
+    for name in named - {"./"}:
+        assert (out / name).is_file(), name
+    assert {p.name for p in (out / "i18n").iterdir()} == {"it.json", "en.json"}
+
+
+def test_an_earlier_site_is_replaced(inputs: tuple[Path, Path], tmp_path: Path) -> None:
+    """A page removed from the demo does not linger in the site."""
+    out = tmp_path / "site"
+    out.mkdir()
+    (out / "old.html").write_text("old", encoding="utf-8")
+    wheels, pdfjs = inputs
+    main([
+        *("--wheels", str(wheels), "--pdfjs", str(pdfjs)),
+        *("--build", "local", "--out", str(out)),
+    ])
+    assert not (out / "old.html").exists()
+    assert (out / "index.html").is_file()
+
+
+@pytest.mark.parametrize("wheels_found", [0, 2])
+def test_exactly_one_wheel_is_needed(
+    inputs: tuple[Path, Path], tmp_path: Path, wheels_found: int
+) -> None:
+    """No wheel or two: the page could not tell which one to load."""
+    wheels, pdfjs = inputs
+    if wheels_found:
+        (wheels / "ccnl_engine-1.0.0-py3-none-any.whl").write_bytes(b"old")
+    else:
+        (wheels / _WHEEL).unlink()
+    with pytest.raises(SiteError, match=f"found {wheels_found}"):
+        assemble(wheels, pdfjs, "local", tmp_path / "site")
+
+
+def test_a_missing_pdfjs_and_an_unsafe_build_name_are_refused(
+    inputs: tuple[Path, Path], tmp_path: Path
+) -> None:
+    """Nothing is written, and the command line reports the reason."""
+    wheels, pdfjs = inputs
+    out = tmp_path / "site"
+    with pytest.raises(SiteError, match="build name"):
+        assemble(wheels, pdfjs, "../x", out)
+    (pdfjs / "pdf.min.mjs").unlink()
+    with pytest.raises(SiteError, match=r"pdf\.min\.mjs"):
+        assemble(wheels, pdfjs, "local", out)
+    with pytest.raises(SystemExit):
+        main([
+            *("--wheels", str(wheels), "--pdfjs", str(pdfjs)),
+            *("--build", "local", "--out", str(out)),
+        ])
+    assert not out.exists()

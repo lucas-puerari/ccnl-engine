@@ -41,28 +41,14 @@ jobs:
             demo/payslip.py demo/payslip.js \
             tests/integration/demo/payslip/fixtures/zucchetti_commercio.txt
 
+      # pdf.js reads a payslip in the browser: served from the demo, pinned.
       - name: "Demo: assemble"
         run: |
-          WHEEL_VERSION=$(uv version --short)
-          WHEEL_BUILD=${GITHUB_SHA::12}
-          mkdir -p "docs/_build/demo/wheels/${WHEEL_BUILD}" docs/_build/demo/i18n
-          sed "s/WHEEL_VERSION/${WHEEL_VERSION}/g" demo/index.html > docs/_build/demo/index.html
-          mkdir -p docs/_build/demo/case
-          cp demo/app.py       docs/_build/demo/app.py
-          cp demo/style.css    docs/_build/demo/style.css
-          cp demo/validation.json docs/_build/demo/validation.json
-          sed -e "s/WHEEL_VERSION/${WHEEL_VERSION}/g" -e "s/WHEEL_BUILD/${WHEEL_BUILD}/g" demo/ui.js > docs/_build/demo/ui.js
-          sed -e "s/WHEEL_BUILD/${WHEEL_BUILD}/g" demo/payslip.js > docs/_build/demo/payslip.js
-          cp demo/payslip.py   docs/_build/demo/payslip.py
-          # pdf.js reads a payslip in the browser: served from the demo, pinned.
           npm install --no-save --prefix demo/release pdfjs-dist@4.10.38
-          mkdir -p docs/_build/demo/vendor/pdfjs
-          cp demo/release/node_modules/pdfjs-dist/build/pdf.min.mjs \
-             demo/release/node_modules/pdfjs-dist/build/pdf.worker.min.mjs \
-             docs/_build/demo/vendor/pdfjs/
-          cp demo/release/packages/*.whl "docs/_build/demo/wheels/${WHEEL_BUILD}/"
-          cp demo/localization/*.json  docs/_build/demo/i18n/
-          cp docs/_build/demo/index.html docs/_build/index.html  # root redirect placeholder replaced below
+          python scripts/distribution/site/build.py \
+            --wheels demo/release/packages \
+            --pdfjs demo/release/node_modules/pdfjs-dist/build \
+            --build "${GITHUB_SHA::12}" --out docs/_build/demo
           touch docs/_build/.nojekyll
 
       - name: "Root: create landing page"

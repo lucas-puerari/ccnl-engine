@@ -204,7 +204,10 @@ migration.
 
 ```text
 demo/
-├── app.py  index.html  style.css  ui.js
+├── index.html  simulator.html  payslip.html   the home, and one page per demo
+├── page.js  engine.js                         every page; the pages that calculate
+├── simulator.js  payslip.js                   the script of each demo
+├── app.py  payslip.py  style.css  validation.json  sample-payslip.pdf  smoke.mjs
 ├── localization/en.json  it.json
 └── release/                                   build output, gitignored
     ├── site/                                  the assembled demo site
