@@ -17,6 +17,7 @@ from ccnl_engine.absence.insured.parental.hourly.inputs import (
 )
 from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
 from ccnl_engine.absence.insured.permit.inputs import DisabilityPermitEvent
+from ccnl_engine.absence.insured.recall.inputs import MilitaryRecallEvent
 from ccnl_engine.absence.insured.rest.inputs import NursingRestEvent
 from ccnl_engine.absence.insured.violence.inputs import GenderViolenceLeaveEvent
 from ccnl_engine.compensation.board.inputs import BoardLodgingEvent
@@ -64,6 +65,7 @@ WorkEvent = (
     | MaternityLeaveEvent
     | PaternityLeaveEvent
     | GenderViolenceLeaveEvent
+    | MilitaryRecallEvent
     | ParentalLeaveEvent
     | DisabilityPermitEvent
     | NursingRestEvent
@@ -102,6 +104,7 @@ WORK_EVENT_TYPES: tuple[type[WorkEvent], ...] = (
     MaternityLeaveEvent,
     PaternityLeaveEvent,
     GenderViolenceLeaveEvent,
+    MilitaryRecallEvent,
     ParentalLeaveEvent,
     DisabilityPermitEvent,
     NursingRestEvent,

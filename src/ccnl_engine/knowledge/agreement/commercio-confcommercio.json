@@ -4744,7 +4744,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "ca16054cc12faaf5f6a4681a840ced35c6b9c511bc29da5ea0cfd2805c9757ec",
+    "source_hash": "9c10784c66408cf95fd257361a970c80461feb045ca9150827b53840f350c0dd",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7319,6 +7319,37 @@
             "verified_at": "2026-12-22T15:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-22-ai-commercio-gender-violence-leave"
+          }
+        }
+      },
+      "military_recall": {
+        "inps_pays_directly": [
+          "impiegato"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "confcommercio-tds-2026",
+              "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+              "kind": "associazione",
+              "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+              "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+            },
+            "page": "202",
+            "section": "Art. 182 - Richiamo alle armi",
+            "quote": "Tale periodo va computato nell’anzianità di servizio ai soli effetti dell’indennità di anzianità, in vigore ﬁno alla data del 31 maggio 1982, nonché degli scatti di anzianità e del preavviso. [...] a decorrere dall’1 aprile 1987, durante il periodo di richiamo alle armi deve essere computato nella retribuzione utile ai ﬁni del calcolo del trattamento di ﬁne rapporto l’equivalente della normale retribuzione di cui all’art. 210 alla quale il lavoratore avrebbe avuto diritto in caso di normale svolgimento del rapporto di lavoro. Durante il periodo di richiamo alle armi il personale avrà diritto al trattamento previsto dalla Legge 10 giugno 1940, n. 653"
+          },
+          "transformation": "The recall days are deducted and kept in the TFR base; they accrue no ferie and no extra months, the period counting for the seniority steps and the notice alone (the seniority is the caller's SeniorityFact). The indemnity is that of L. 653/1940. inps_pays_directly ['impiegato']: INPS pays the impiegati of the commerce directly (INPS service page on the indemnity, updated 31 January 2025: 'L’indennità viene pagata in forma diretta da parte dell’INPS alle seguenti categorie di lavoratori: impiegati dei settori del commercio'), the quadri with them (L. 190/1985 art. 2 c. 3); the employer advances it to the operai and offsets it.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-22T18:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-22T18:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-22-ai-commercio-military-recall"
           }
         }
       }
@@ -10079,6 +10110,27 @@
           "Art. 259 leaves the measure of the contribution to separate agreements. The documents of the Confcommercio associations give it: 1.20% of the gross pay at the employer's charge (W020) and 0.10% at the worker's (Covelco, W030); 0.40% each of paga base and contingenza in Bolzano.",
           "Maintainer decision of 22 December 2026: posted only when the employer names it, with a notice otherwise.",
           "Art. 4: the vacancy allowance cannot arise before 1 October 2027 and needs the 2027 forecast of the IPCA net of imported energy: limitation awaiting publication."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-commercio-military-recall",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 182 of the 2026 text (PDF p. 202), the recall to arms, against L. 653/1940 artt. 1-7 and the INPS service page on the indemnity.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.military_recall"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "The recall had no event: art. 182 keeps the post, counts the period for the seniority steps and the notice alone, keeps the normal pay in the TFR base and refers to L. 653/1940, whose indemnity INPS pays the impiegati of the commerce directly and the employer advances to the others."
         ]
       }
     ],

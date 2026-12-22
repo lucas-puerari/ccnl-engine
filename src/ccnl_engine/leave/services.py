@@ -17,12 +17,11 @@ A run closes once: its month is credited and its residual paid once.
 from __future__ import annotations
 
 from dataclasses import replace
-from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.absence.insured.extraordinary.inputs import ExtraordinaryLeaveEvent
+from ccnl_engine.absence.insured.accrual.rules import unaccrued_days
 from ccnl_engine.apprenticeship.progress.rules import request_half
 from ccnl_engine.compensation.element.indemnity import indemnity_allowances
 from ccnl_engine.compensation.presence.rules import ferie_day_rate
@@ -108,15 +107,10 @@ def _accrual_facts(ctx: RunContext) -> AccrualFacts:
     """
     request = ctx.request
     absences = [e for e in request.events if isinstance(e, AbsenceEvent)]
-    # An extraordinary leave accrues no leave (art. 42 c. 5-quinquies).
-    leave = [e for e in request.events if isinstance(e, ExtraordinaryLeaveEvent)]
+    # An extraordinary leave and a recall to arms accrue no leave.
     suspended = frozenset(
         day for event in absences if event.suspends_accrual for day in event.days
-    ) | frozenset(
-        event.started_on + timedelta(days=i)
-        for event in leave
-        for i in range((event.ended_on - event.started_on).days + 1)
-    )
+    ) | unaccrued_days(request.events)
     month, period = request.period_id, request.employment_period
     week = request.full_time_weekly_hours
     known = all(e.suspends_accrual is not None for e in absences)
