@@ -42,12 +42,14 @@ def subsectors_of(ccnl: CCNL) -> frozenset[str]:
     Returns:
         Every sub-sector code of the overtime and supplement bands, of the
         week absorptions and yearly hours of the permits, of the travel
-        allowance and of the pay tables and sub-sector levels, empty when
-        none names one.
+        allowance, of the contractual funds and of the pay tables and
+        sub-sector levels, empty when none names one.
     """
     rules = ccnl.work_rules
     named = set() if rules is None else _work_subsectors(rules)
     named.update(getattr(ccnl.parameters.loyalty_premium, "subsectors", ()))
+    for fund in ccnl.parameters.health_funds:
+        named.update(fund.subsectors, fund.excluded_subsectors)
     tables = {
         code
         for level in ccnl.levels

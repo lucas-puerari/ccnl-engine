@@ -140,13 +140,20 @@ def fund_notices(
     Returns:
         Those of :func:`default_notice`, :func:`statement_notice`,
         :func:`idle_notice` and :func:`province_notice`, the funds of the
-        CCNL ``on_statement`` that cover the work province included.
+        CCNL ``on_statement`` that cover the work province and the level
+        included.
     """
     listed, province = (
         ctx.contract.ccnl.parameters.health_funds,
         ctx.request.work_province,
     )
-    here = tuple(f for f in listed if f.provinces is None or province in f.provinces)
+    level = ctx.contract.level.code
+    here = tuple(
+        f
+        for f in listed
+        if (f.provinces is None or province in f.provinces)
+        and (f.levels is None or level in f.levels)
+    )
     return (
         *default_notice(funds, stated),
         *statement_notice(here, stated),
