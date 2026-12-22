@@ -960,11 +960,16 @@
         "section": "Art. 32"
       },
       "discriminant": "comporto_disability_serious",
-      "rule": "src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.sickness_rules.comporto_windows",
+      "rule": "src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.sickness_rules",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 12/18 months and 15/20 disability and 18/24 serious disease windows; collect a specific pytest node."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_gas_acqua_sickness_text.py::test_a_serious_illness_reaches_18_months[day-548]",
+        "tests/knowledge/ccnl_engine/sickness/test_gas_acqua_sickness_text.py::test_a_serious_illness_reaches_18_months[day-549]",
+        "tests/knowledge/ccnl_engine/sickness/test_gas_acqua_sickness_text.py::test_18_months_over_several_illnesses_in_36[day-248]",
+        "tests/knowledge/ccnl_engine/sickness/test_gas_acqua_sickness_text.py::test_18_months_over_several_illnesses_in_36[day-249]"
+      ],
+      "remediation": "12/18 months (365/548 days) and the serious 18/24 (548/730) are encoded and tested. Open: the 15 and 20 months of a worker with a disability (art. 32 c. 4: a disabled_comporto_days for each count) and the hospital stays left out of the 12 continuous months (only the 36-month count leaves them out)."
     },
     {
       "id": "sickness_full_pay",
@@ -977,9 +982,13 @@
       "discriminant": "full_pay",
       "rule": "src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.sickness_rules",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Verify full pay during sickness and statutory benefit offset; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_gas_acqua_sickness_text.py::test_one_illness_keeps_the_whole_pay_for_12_months[day-181]",
+        "tests/knowledge/ccnl_engine/sickness/test_gas_acqua_sickness_text.py::test_one_illness_keeps_the_whole_pay_for_12_months[day-365]",
+        "tests/knowledge/ccnl_engine/sickness/test_gas_acqua_sickness_text.py::test_one_illness_keeps_the_whole_pay_for_12_months[day-366]"
+      ],
+      "remediation": "Art. 32 c. 12-13: the whole pay for the comporto, INPS integrated by the employer. Recheck at the next renewal."
     },
     {
       "id": "sunday_holiday_coincident",

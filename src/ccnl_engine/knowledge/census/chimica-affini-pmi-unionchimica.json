@@ -109,9 +109,15 @@
       "discriminant": "chimica_concia_2027_tranches",
       "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare each April/December 2027 level against the signed table and collect a dated 2027 salary test for this CCNL."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_minimi_2026_text.py::test_every_tranche_of_every_level",
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_minimi_2026_text.py::test_each_tranche_starts_on_its_date[april-2027]",
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_minimi_2026_text.py::test_each_tranche_starts_on_its_date[december-2027]",
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_minimi_2026_text.py::test_each_tranche_starts_on_its_date[june-2028]",
+        "tests/knowledge/ccnl_engine/compensation/test_unionchimica_minimi_2026_text.py::test_each_tranche_starts_on_its_date[december-2028]"
+      ],
+      "remediation": "Recheck the Chimica - Concia table at the next renewal."
     },
     {
       "id": "base_salary_divisors_175_25",

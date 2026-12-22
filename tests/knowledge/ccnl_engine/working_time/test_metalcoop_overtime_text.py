@@ -76,3 +76,39 @@ def test_two_hours_of_each_kind(
     ]
     assert band.inputs["band_code"] == code
     assert band.amount == Decimal(amount)
+
+
+@pytest.mark.parametrize(
+    ("kind", "amount"),
+    [(OvertimeKind.WEEKDAY, "3.14"), (OvertimeKind.NIGHT, "6.28")],
+    ids=["day-12.5", "night-25"],
+)
+def test_banked_hours_take_half_the_premium(kind: OvertimeKind, amount: str) -> None:
+    """Banca ore (p. 101): "la maggiorazione onnicomprensiva pari al 50%".
+
+    12.5617 x 2 x 25% / 2 = 3.14; night 12.5617 x 2 x 50% / 2 = 6.28.
+    """
+    result = calculate_period(
+        PeriodCalculationRequest(
+            employer=EmployerProfile(headcount=Headcount(50)),
+            period_id=PeriodId(2026, 3),
+            payment_date=date(2026, 3, 27),
+            ccnl_id="metalmeccanica-cooperative",
+            level_code="C3",
+            opening_state=PeriodState.zero(),
+            events=(
+                OvertimeEvent(
+                    date(2026, 3, 10),
+                    Decimal(2),
+                    kind=kind,
+                    in_periodic_shift=False,
+                    banked=True,
+                ),
+            ),
+        ),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+    (bank,) = [d for d in result.decisions if d.reason_code == "overtime_bank_premium"]
+    assert bank.inputs["premium_share"] == Decimal("0.5")
+    assert bank.amount == Decimal(amount)

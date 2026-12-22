@@ -155,12 +155,10 @@ class TimeSupplements(BaseModel):
     ``hourly_base_excluded`` names the allowances a ``gross_incl_allowances``
     base leaves out (Logistica art. 74: EDR 2021 "nessuna incidenza su alcun
     istituto contrattuale"; ``seniority``: Edilizia artigianato art. 57).
-
     ``hourly_base_yearly_payments`` adds to the base of the overtime hour
     the rateo of the further monthly payments, the monthly elements times
     the payments over 12 (Sanità art. 47 c. 7); the maggiorazioni of night,
     holiday and shift work stay on the monthly elements.
-
     ``overtime_bank_share`` is the fraction of the ordinary overtime premium
     paid immediately when the worker elects rest instead of payment; it does
     not value the deferred base hours or track a rest balance. Its provenance
@@ -170,10 +168,11 @@ class TimeSupplements(BaseModel):
     term extended past its term by the rest counts ratei and ferie in 26ths
     (Pubblici esercizi art. 127 c. 3); with ``rest_extension_ratei_only``
     the extension counts for those ratei alone, not the permits nor the TFR.
-    ``overtime_bands`` is an ordered list of :class:`OvertimeBand` entries.
-    All applicable bands accumulate (no "first match wins" truncation) unless
-    a CCNL note says otherwise; ``supplement_bands`` are the supplements of
-    ordinary night, holiday and shift work.
+    ``overtime_bands`` lists the :class:`OvertimeBand` entries, which all
+    accumulate; ``long_week_overtime_bands`` replace those sharing a kind
+    and a category for a worker of a week with a ``pay_share`` (Laterizi
+    art. 68: 27% from the 51st to the 60th hour, 30% beyond);
+    ``supplement_bands`` are those of ordinary night, holiday, shift work.
     ``overtime_exempt_quota`` is the extra premium of the overtime past the
     yearly 'quote esenti' (:class:`OvertimeExemptQuota`);
     ``supplementary_excess`` the rate of the part-time supplementary hours
@@ -195,6 +194,7 @@ class TimeSupplements(BaseModel):
     hourly_base_excluded: tuple[str, ...] = Field(default=())
     hourly_base_yearly_payments: int | None = Field(default=None, ge=13, le=16)
     overtime_bands: tuple[OvertimeBand, ...] = Field(default=())
+    long_week_overtime_bands: tuple[OvertimeBand, ...] = Field(default=())
     overtime_bank_share: Decimal | None = Field(
         default=None, ge=Decimal(0), le=Decimal(1)
     )

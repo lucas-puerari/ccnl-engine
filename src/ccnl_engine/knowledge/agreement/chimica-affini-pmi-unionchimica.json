@@ -385,6 +385,28 @@
           "The bundle had no contractual funds: ENFEA (72 EUR a year, 60 with an RLS) and ENFEA Salute (120 EUR a year) added, with the 25 EUR x 13 element owed by a firm outside either.",
           "ENFEA Salute: the written renunciation and the end of cover are left to the fund's regulation, not modelled."
         ]
+      },
+      {
+        "id": "2026-12-19-ai-chimica-pmi-minimi-2026",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Tabelle retributive Chimica - Concia of the ipotesi of 23 February 2026 (PDF p. 18), every level at the five tranches.",
+        "independence": "same_process",
+        "checked": [
+          "levels.*.base_salary"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/260223_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2026-2028.pdf",
+            "sha256": "eb9c8320d146545d05513d858d6d0afd724e1038aa597e6a6317c313ae313f2b"
+          }
+        ],
+        "findings": [
+          "All 40 values match the minimo of 31/12/2025 plus the tranches of 01/01/2026, 01/04/2027, 01/12/2027, 01/06/2028 and 01/12/2028.",
+          "The 'aumento a regime' column is off by a cent on A, B, F and H against the sum of the tranches: a rounding of the text; the tranches govern."
+        ]
       }
     ]
   },
@@ -2546,7 +2568,7 @@
     "effective_until": "2028-12-31",
     "source": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "b08c30b3ccaece9528d644e9374d79b830855e290bcee8d8b4eaa1ceb5398fc3",
+    "source_hash": "262c371bd78cc47157910bed2e93757aeaee62aaf91373820025802a5651b1dc",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
