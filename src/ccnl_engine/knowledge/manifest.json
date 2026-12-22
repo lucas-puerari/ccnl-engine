@@ -779,7 +779,7 @@
       "valid_to": "2028-09-30",
       "ruleset_id": "ccnl/edilizia-artigianato-cna",
       "ruleset_version": "2026.2",
-      "source_hash": "5c106409e0f775d529841d46996e3a3fd0b5c1471ac1b446037370e9f0669341",
+      "source_hash": "653c662c764e7385a00422dd7690e7089a0eacf9d5f69c0ae0b3997d4e854680",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/edilizia-artigianato-cna.json.gz"
