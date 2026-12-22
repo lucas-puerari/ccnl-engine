@@ -549,6 +549,35 @@
           "Impiegati and quadri had the operai rules: art. 111 pays six months in full and half after, counted over the 30 months with the comporto.",
           "The 50% carenza of a worker with more than 3 events in the previous calendar year is not modelled: the carenza stays at 100%, the worker-favourable reading."
         ]
+      },
+      {
+        "id": "2026-12-22-ai-legno-arredamento-federlegno-arco-fund",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arco: art. 57 of the renewal of 3 September 2026 (pp. 37-38, page image), with the fund's scheda 'I costi' in force from 2 November 2026 (p. 1) and its manual for the employers 02/2026.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+            "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+          },
+          {
+            "url": "https://www.fondoarco.it/uploads/attachments/d3cim8vp9ap9di5nw6l6nuk3-parte-i-le-informazioni-chiave-per-l-aderente-scheda-i-costi.pdf",
+            "sha256": "d55147f04b4e2a04a91d059ccfdfa3586cf57883d7f46e2ab93d807be8a4dbf2"
+          },
+          {
+            "url": "https://www.fondoarco.it/uploads/attachments/fms3ravaongycvs6i729jqy6-arco-manualeaziende-02-2026-def.pdf",
+            "sha256": "de7b1360b14d14f37bea0166c1bc064b9950ff600c4ac785a22b4aa853d51f0b"
+          }
+        ],
+        "findings": [
+          "The fund was not modelled: employer 2.30%, 2.40% from 2027 and 2.60% from 2028, worker 1.30% of the TFR pay, and the one-off fee of 10.33 EUR of the worker."
+        ]
       }
     ]
   },
@@ -885,6 +914,116 @@
         }
       }
     },
+    "employer_funds": [
+      {
+        "code": "ARCO",
+        "description": "Arco - Fondo nazionale pensione complementare per i lavoratori dei settori legno, laterizi e lapidei",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2022-01-01",
+              "valid_until": "2027-01-01",
+              "value": "0.023"
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": "2028-01-01",
+              "value": "0.024"
+            },
+            {
+              "valid_from": "2028-01-01",
+              "valid_until": null,
+              "value": "0.026"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2013-01-01",
+              "valid_until": null,
+              "value": "0.013"
+            }
+          ]
+        },
+        "contribution_base": "tfr_base",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "legno-ipotesi-2026-09-03",
+              "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+              "kind": "associazione",
+              "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+              "published_on": "2026-09-03",
+              "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+            },
+            "page": "37-38",
+            "section": "Art. 57 - Previdenza complementare - Fondo Pensione ARCO",
+            "quote": "Con decorrenza dal 1° gennaio 2022 le aliquote a carico delle aziende saranno del 2,30% rimangono invariate le aliquote a carico degli iscritti. [...] Con decorrenza dal 1° gennaio 2027, l’aliquota a carico delle aziende sarà del 2,40%; rimane invariata l’aliquota a carico degli iscritti. Con decorrenza dal 1° gennaio 2028, l’aliquota a carico delle aziende sarà del 2,60%"
+          },
+          "transformation": "Employer 2.30%, 2.40% from 2027 and 2.60% from 2028, worker at least 1.30% (from 2013), of the pay useful for the TFR.",
+          "note": "The fund's table of the contributions (manual for the employers 02/2026, sha256 de7b1360b14d14f37bea0166c1bc064b9950ff600c4ac785a22b4aa853d51f0b) has the same 1.30% and 2.30% on the 'Retribuzione utile ai fini del calcolo del TFR'.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-22T20:27:24Z",
+            "effective_from": "2022-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-22T20:27:24Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-22-ai-legno-arredamento-federlegno-arco-fund"
+          }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "10.33"
+              }
+            ]
+          },
+          "contributors_only": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "arco-nota-informativa-costi-2026-11",
+                "title": "Arco, Nota informativa, Parte I, Scheda 'I costi', in vigore dal 2 novembre 2026",
+                "kind": "associazione",
+                "url": "https://www.fondoarco.it/uploads/attachments/d3cim8vp9ap9di5nw6l6nuk3-parte-i-le-informazioni-chiave-per-l-aderente-scheda-i-costi.pdf",
+                "published_on": "2026-11-02",
+                "sha256": "d55147f04b4e2a04a91d059ccfdfa3586cf57883d7f46e2ab93d807be8a4dbf2"
+              },
+              "page": "1",
+              "section": "Spese di adesione",
+              "quote": "€ 10,33 solo per gli Associati con contribuzione ordinaria nel corso dell’anno da versare in unica soluzione all’atto dell’adesione."
+            },
+            "transformation": "Worker 10.33, once, in the month the worker joins the fund (PensionFundEnrolment.enrolled_on), nothing of the employer; a worker who confers the TFR alone owes none (contributors_only).",
+            "note": "The fund's manual for the employers (version 02/2026, sha256 de7b1360b14d14f37bea0166c1bc064b9950ff600c4ac785a22b4aa853d51f0b, p. 4) has the fee 'prelevata, dal netto della busta paga'; it is deducted from the taxable income as the worker's contributions are, the worker-favourable reading. Art. 57 names no fee. valid_from is the first day of the bundled tax year.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-22T20:27:24Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T20:27:24Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-legno-arredamento-federlegno-arco-fund"
+            }
+          }
+        }
+      }
+    ],
     "una_tantum": [
       {
         "code": "UT_2026",
@@ -6076,7 +6215,7 @@
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "074fdd1172086b5187505cf84345f16309665d16943e5c7f6a84a94992285b00",
+    "source_hash": "6e0568f56e42f695724cbeb781485c2f7aefe03a0d8d9bd9e171b22c2fb0a109",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

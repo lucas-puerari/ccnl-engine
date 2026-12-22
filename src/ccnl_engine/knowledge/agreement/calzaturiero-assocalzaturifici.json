@@ -458,7 +458,104 @@
           "review_id": "2026-11-28-ai-calzaturiero-arts-23-34-47-83"
         }
       }
-    }
+    },
+    "employer_funds": [
+      {
+        "code": "PREVIMODA",
+        "description": "Previmoda - Fondo pensione complementare per i lavoratori del settore moda",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": null,
+              "value": "0.0224"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": null,
+              "value": "0.015"
+            }
+          ]
+        },
+        "contribution_base": "contractual_minimum",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-2024.pdf",
+              "title": "Art. 83",
+              "kind": "associazione",
+              "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+              "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+            },
+            "page": "150-152 (printed 149-151)",
+            "section": "Protocollo n. 2 - Fondo di previdenza complementare PREVIMODA",
+            "quote": "Fermo restando il contributo a carico del lavoratore pari al 1,5% del minimo contrattuale, il contributo a carico azienda sarà elevato al 2% del minimo contrattuale a far data dal 1 gennaio 2019. [...] Con decorrenza dal 1° aprile 2025, per ogni lavoratore iscritto al Fondo che versi il proprio contributo al Fondo di previdenza complementare le aziende sono tenute a versare un contributo aggiuntivo a quello destinato alla previdenza complementare pari allo 0,24% dell’ERN"
+          },
+          "transformation": "Employer 2.00% plus the insurance for death and disability, 0.24% from April 2025, on the same base: 2.24%; worker at least 1.50%. The base is the minimo contrattuale, which art. 43 defines as the minimo tabellare, for thirteen payments. The text names the ERN for the insurance and defines no ERN: it is read as the same minimo. The insurance is owed for a member who pays the own contribution. The text prints no insurance rate before April 2025: the fund starts there.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-22T20:27:24Z",
+            "effective_from": "2025-04-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-22T20:27:24Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-22-ai-calzaturiero-assocalzaturifici-previmoda-fund"
+          }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "5.00"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "5.00"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "previmoda-nota-informativa-parte-1-2026-07",
+                "title": "Previmoda, Nota informativa, Parte I, in vigore dal 1 luglio 2026",
+                "kind": "associazione",
+                "url": "https://www.previmoda.it/wp-content/uploads/2023/08/Parte-I-Informazioni-chiave-per-laderente.pdf",
+                "published_on": "2026-07-01",
+                "sha256": "5af80222624d151ed3910fc6044f6ba65bdbae6baaea4d55a2a168f481690a0a"
+              },
+              "page": "8",
+              "section": "Scheda 'I costi', Spese di adesione",
+              "quote": "5€ a carico lavoratore e 5€ a carico azienda da versare in unica soluzione all’atto dell’adesione per i CCNL tessile abbigliamento, calzature, pelle cuoio, - spazzole pennelli e scope, articoli per scrittura e affini e settore della concia."
+            },
+            "transformation": "Employer 5.00 and worker 5.00, once, in the month the worker joins the fund (PensionFundEnrolment.enrolled_on).",
+            "note": "The fund's page for the employers (https://www.previmoda.it/aziende/, read on 22 December 2026) names the CCNL and has the fee paid 'con la prima contribuzione utile'. The CCNL sets the same split: Protocollo n. 2 (PDF p. 151), \"€ 5,00 a carico del lavoratore\", \"€ 5,00 a carico dell’azienda\", and the first payment \"con decorrenza dal mese in cui avviene l’iscrizione\". A worker already a member of the fund owes none. valid_from is the first day of the bundled tax year.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-22T20:27:24Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T20:27:24Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-calzaturiero-assocalzaturifici-previmoda-fund"
+            }
+          }
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -1966,7 +2063,7 @@
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/News/news/9409/calzaturieri-industria-e-minimi-retributivi",
     "verification_status": "unverified",
-    "source_hash": "78151b25814ba8ac1ced3630f7e1d8bcbd9dfd3477a6eb0c3121fff4c1cf632f",
+    "source_hash": "03788ade949de94cea7295d3eab16c4fc762ff5b121e773d5d9222d7077ac18f",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3255,6 +3352,31 @@
         "independence": "same_process",
         "checked": [
           "work_rules.sickness_rules_by_category.operaio"
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-calzaturiero-assocalzaturifici-previmoda-fund",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Previmoda: Protocollo n. 2 (PDF pp. 150-152) and art. 43 of the CCNL 2024 text, with the enrolment fee of the fund's nota informativa in force from 1 July 2026 (p. 8).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+            "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+          },
+          {
+            "url": "https://www.previmoda.it/wp-content/uploads/2023/08/Parte-I-Informazioni-chiave-per-laderente.pdf",
+            "sha256": "5af80222624d151ed3910fc6044f6ba65bdbae6baaea4d55a2a168f481690a0a"
+          }
+        ],
+        "findings": [
+          "The fund was not modelled: employer 2.00% plus 0.24% of insurance, worker 1.50%, and the one-off fee of 5 EUR each."
         ]
       }
     ]

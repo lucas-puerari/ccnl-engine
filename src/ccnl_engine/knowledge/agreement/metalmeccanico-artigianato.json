@@ -139,9 +139,9 @@
         "text": "SCHOOL OBJECTIVES NOT MET (accordo interconfederale 1 febbraio 2018, point 9, PDF p. 95): 'nel caso di mancato raggiungimento degli obiettivi formativi scolastici, all'apprendista non spetta, per il successivo anno di apprendistato, l'avanzamento delle percentuali retributive, ma riceverà anche per il successivo anno di apprendistato la percentuale retributiva percepita durante l'anno precedente'. The caller states Apprentice.advancement_held and the engine pays the year at the rate of the year before (dual_apprenticeship.primo_livello.school_objectives_hold)."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: cited Art. 66 is for manual workers only, other categories have separate articles; later renewal not reconciled.",
-        "capability": "termination_notice"
+        "kind": "info",
+        "capability": "termination_notice",
+        "text": "TERMINATION NOTICE, limits: the notice of the impiegati, 'anche se sostituito dalla corrispondente indennità, è computato nell'anzianità agli effetti del trattamento di fine rapporto' (art. 67, p. 202), a sentence the operai article does not have: the indemnity is kept out of the TFR base for all. The restoration of cultural heritage (art. 81, p. 223) and the dental laboratories (arts. 91 and 99, pp. 232, 242) have tables of their own and other pay scales, not in this bundle. Levels 3 to 6 hold operai and impiegati: Employment.category selects the ladder. Notices given to operai before 1 March 2025 had other terms, not encoded."
       }
     ]
   },
@@ -3070,7 +3070,7 @@
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "5eaf7c43fd94be7bf718942ef549100f5fa04d3a20ee832858d2f90fd8aec825",
+    "source_hash": "954a6c666d47d12af8968f407b419280e0c90a84ad007883a3bed0ab243bfb99",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4001,6 +4001,270 @@
           "review_id": "2026-12-04-ai-metalmeccanico-artigianato-travel"
         }
       }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 20,
+          "categories": [
+            "operaio"
+          ],
+          "acts_from": "2025-03-01",
+          "starts": "day_after"
+        },
+        {
+          "levels": [
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 25,
+          "categories": [
+            "operaio"
+          ],
+          "acts_from": "2025-03-01",
+          "starts": "day_after"
+        },
+        {
+          "levels": [
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 30,
+          "categories": [
+            "operaio"
+          ],
+          "acts_from": "2025-03-01",
+          "starts": "day_after"
+        },
+        {
+          "levels": [
+            "2bis",
+            "3",
+            "4"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 25,
+          "categories": [
+            "operaio"
+          ],
+          "acts_from": "2025-03-01",
+          "starts": "day_after"
+        },
+        {
+          "levels": [
+            "2bis",
+            "3",
+            "4"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 30,
+          "categories": [
+            "operaio"
+          ],
+          "acts_from": "2025-03-01",
+          "starts": "day_after"
+        },
+        {
+          "levels": [
+            "2bis",
+            "3",
+            "4"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 35,
+          "categories": [
+            "operaio"
+          ],
+          "acts_from": "2025-03-01",
+          "starts": "day_after"
+        },
+        {
+          "levels": [
+            "1",
+            "1Q"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "1",
+            "1Q"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 2
+        },
+        {
+          "levels": [
+            "1",
+            "1Q"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "days": 15
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 2,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "categories": [
+            "impiegato"
+          ]
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+            "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "kind": "associazione",
+            "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+          },
+          "page": "120, 192, 202",
+          "section": "Art. 62 (operai) e art. 67 (impiegati) - Preavviso di licenziamento e dimissioni",
+          "quote": "potranno aver luogo in qualunque giorno della settimana con un preavviso di: 5° e 6° livello con anzianità fino a 5 anni: 20 giorni di calendario; 3° e 4° livello con anzianità fino a 5 anni: 25 giorni di calendario [...] Per i lavoratori inquadrati nel livello 2 bis (seconda categoria bis) trovano applicazione i medesimi periodi di preavviso previsti per i lavoratori inquadrati nella terza e quarta categoria. [...] I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
+        },
+        "transformation": "Either party, up to 5 years, over 5 and up to 10, over 10. Operai (art. 62, p. 192; art. 75, p. 212, the same for the goldsmiths) in calendar days from any day: levels 6 and 5 20, 25, 30; 4, 3 and 2 bis 25, 30, 35, for the notices given from 1 March 2025 (nota a verbale; acts_from). Impiegati (art. 67, p. 202; art. 80, p. 222, the same for the goldsmiths) in months from the next 1st or 16th: categories 1 and 2 1 1/2, 2, 2 1/2; 3 to 6 1, 1 1/2, 2, a half month 15 days. The quadri of 1Q take the terms of the impiegati of level 1 (p. 120: 'al quadro trovano applicazione quelli previsti per gli impiegati di 1 livello'). No term is set for an operaio of level 2 nor for an impiegato of 2 bis: no band, the run says so. Only the impiegati article counts the notice paid in lieu in the service for the TFR and the rule is one for the CCNL: tfr_base unset.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-22T20:51:20Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T20:51:20Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-22-ai-metalmeccanico-artigianato-notice"
+        }
+      }
     }
   },
   "verification": {
@@ -4599,6 +4863,28 @@
         ],
         "findings": [
           "Art. 22 (p. 84, Settore Metalmeccanica and Settore Orafi; p. 85, Odontotecnica): Saturday overtime 25% 'per le prime 3 ore', 50% for 'tutte le ore successive'. The count is that of the Saturday worked; the engine now places the hours from the events of the day."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-metalmeccanico-artigianato-notice",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 62 and 67 of the CCNL Area Meccanica (EBNA print of 2026, PDF pp. 192, 202), with the quadri (p. 120), the goldsmiths (arts. 75 and 80, pp. 212, 222) and the articles of the other sectors (pp. 223, 232, 242).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+          }
+        ],
+        "findings": [
+          "The earlier reading had only art. 66 of the renewal of 2024 (operai); the 2026 print has the impiegati table in art. 67.",
+          "Art. 62 gives the 2 bis the terms of the third and fourth category by a sentence of its own; an operaio of level 2 and an impiegato of 2 bis have none."
         ]
       }
     ],

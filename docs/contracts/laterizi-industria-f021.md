@@ -32,9 +32,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-0 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -77,6 +77,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 68 of the CCNL of 12 February 2020 (PDF pp. 70-71): the overtime of the discontinuous operai beyond 50 and 60 weekly hours. | corrected | The discontinuous operai were paid the 30% of art. 67 from the 49th weekly hour; art. 68 pays 27% to the 60th and 30% beyond.<br>The 5% for the hours from the 41st to the 50th of the workers linked to the production cycle is not modelled: it needs to know which discontinuous workers are so linked. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 68 of the CCNL of 12 February 2020 (PDF p. 71), the 5% of the discontinuous workers tied to the production cycle. | corrected | The bundle paid the discontinuous long week without the 5% of minimo and contingenza on the hours from 41 to 50 that art. 68 adds for the 'mansioni collegate col ciclo produttivo': now an allowance to the role ciclo_produttivo. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Arco enrolment fee: the fund's scheda 'I costi' in force from 2 November 2026 (p. 1) and its manual for the employers 02/2026 (pp. 4, 11, 21), against art. 55 of the CCNL (pp. 66-67). | corrected | The enrolment fee of Arco, 10.33 EUR withheld from the worker who pays the ordinary contribution, was not modelled; the employer owes no share. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Arts. 83 and 96 of the CCNL of 12 February 2020 (PDF pp. 76, 81-82) with arts. 6, 7, 9 and 54 (pp. 16-17, 25, 64-65); art. 83 as printed again by the renewal of 31 May 2022 (PDF p. 11, page image); the renewal of 2025, which does not touch either article. | corrected | The bundle levels B, C, D and E hold impiegati (first declaratoria) and operai (second): the bands of those levels name the category.<br>The renewal of 2022 strikes out the halving of the resignation notice of the operai; the text of 2020 alone would give 3, 4 and 5 days. |
 
 ## Salary table
 
@@ -320,6 +321,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     APPRENTICE SENIORITY (art. 9, PDF p. 25): during the apprenticeship the pay is the minimum of the level of each period (minimo, ex contingenza, EDR), without increments (apprentice_amount 0); for a worker kept on, the whole apprenticeship counts in the seniority for every institute (apprenticeship_credit_share 1).
     
     TAX SECTOR: industria. Brick and tile makers are classified in the industria, class 11 'Lavorazione dei minerali non metalliferi' (category 08 'Produzione di materiali da costruzione in laterizio'; ATECO 23.32.00 'Fabbricazione di mattoni, tegole ed altri prodotti per l'edilizia in terracotta' takes CSC 11108), and concrete products in category 11, not in the class 13 of the edilizia: INPS, Manuale di classificazione dei datori di lavoro ai fini previdenziali e assistenziali, maggio 2021 (https://www.inps.it/content/dam/inps-site/pdf/allegati/3212KEY-manuale_di_classificazione_dei_datori_di_lavoro_maggio_2021.pdf, sha256 ad8704fbb47ccf22b7f3728a2537351294a12b2aa031a7bb2cce88121d884678), pp. 29 and 96. Their CIGO is the 1.70% / 2.00% of the industrial firms (D.Lgs. 148/2015 art. 13 c. 1 (Normattiva, text in force on 2026-10-14, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-09-14;148~art13!vig=2026-10-14, snapshot sha256 3f7019a244e01d36ac8e7c9e25bcf058c777c8ed758418ba261d83867672c46a), lett. a-b), not the 4.70% of the 'operai delle imprese dell'industria e artigianato edile' (lett. c) the edilizia table carries.
+    
+    TERMINATION NOTICE: operai (art. 83, as amended on 31 May 2022) 6, 8, 10 working days up to 5, 10, over 10 years, the same for resignation, from any day; impiegati and quadri (art. 96) AS and A 2, 3, 4 months, B and C 1.5, 2, 2.5, D and E 1, 1.5, 2, from the next 1st or 16th. Levels B, C, D and E hold operai and impiegati: Employment.category selects the ladder. The notice may not overlap the ferie (arts. 82, 96), which the engine does not move. A worker who resigns past the comporto owes no notice (art. 33): the withholding is asked by the caller.
     
 
 ## Raw data

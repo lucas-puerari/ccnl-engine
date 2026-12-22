@@ -7,7 +7,7 @@
     "effective_until": null,
     "published_at": "2026-09-11",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/concia/240307_CONCIA_RINNOVO%20CCNL%202023-2026.pdf",
-    "source_hash": "51f38973a2fca0e4954e77311062b823e7950c7081212e1ea71b5720b3cd2504",
+    "source_hash": "961259c0a83d5a8128590779546230b0af4fb4c3256a209364f944d7c836fca7",
     "verification_status": "verified",
     "source_type": "contracting_party"
   },
@@ -286,7 +286,105 @@
           "review_id": "2026-10-11-ai"
         }
       }
-    }
+    },
+    "employer_funds": [
+      {
+        "code": "PREVIMODA",
+        "description": "Previmoda - Fondo pensione complementare per i lavoratori del settore moda",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2022-10-01",
+              "valid_until": null,
+              "value": "0.022"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2022-10-01",
+              "valid_until": null,
+              "value": "0.015"
+            }
+          ]
+        },
+        "contribution_base": "contractual_minimum",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-b101-148617",
+              "title": "CCNL per gli addetti delle aziende conciarie, testo definitivo 21 gennaio 2021 (vigenza 1/11/2019-30/6/2023), deposito CNEL B101 n. 148617 (PDF in the fileContent of the archive API response)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+              "published_on": "2021-01-21",
+              "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
+            },
+            "page": "72-73 (printed 70-71)",
+            "section": "Art. 56 - Welfare - Previdenza complementare - Previmoda",
+            "quote": "contributo lavoratore: 1,50% sui minimi tabellari; [...] A decorrere dal 1° ottobre 2022, il contributo a carico dell’azienda, sui minimi tabellari, è pari al 2,00%; - contributo assicurativo: contributo aggiuntivo pari allo 0,20% sui minimi tabellari per finanziare la polizza assicurativa in caso di decesso o invalidità"
+          },
+          "transformation": "Employer 2.00% plus the 0.20% insurance on the same base: 2.20%; worker at least 1.50%. The base is the minimo tabellare alone: the IPO, the EDR and the scatti, other items of art. 46, stay out. The contributions run from the joining.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-22T20:27:24Z",
+            "effective_from": "2022-10-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-22T20:27:24Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-22-ai-concia-unic-previmoda-fund"
+          }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "5.00"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "5.00"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "previmoda-nota-informativa-parte-1-2026-07",
+                "title": "Previmoda, Nota informativa, Parte I, in vigore dal 1 luglio 2026",
+                "kind": "associazione",
+                "url": "https://www.previmoda.it/wp-content/uploads/2023/08/Parte-I-Informazioni-chiave-per-laderente.pdf",
+                "published_on": "2026-07-01",
+                "sha256": "5af80222624d151ed3910fc6044f6ba65bdbae6baaea4d55a2a168f481690a0a"
+              },
+              "page": "8",
+              "section": "Scheda 'I costi', Spese di adesione",
+              "quote": "5€ a carico lavoratore e 5€ a carico azienda da versare in unica soluzione all’atto dell’adesione per i CCNL tessile abbigliamento, calzature, pelle cuoio, - spazzole pennelli e scope, articoli per scrittura e affini e settore della concia."
+            },
+            "transformation": "Employer 5.00 and worker 5.00, once, in the month the worker joins the fund (PensionFundEnrolment.enrolled_on).",
+            "note": "The fund's page for the employers (https://www.previmoda.it/aziende/, read on 22 December 2026) names the CCNL and has the fee paid 'con la prima contribuzione utile'. Art. 56 of the CCNL (PDF pp. 72-73) names no fee and starts the contributions \"dalla data di adesione\". A worker already a member of the fund owes none. valid_from is the first day of the bundled tax year.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-22T20:27:24Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T20:27:24Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-concia-unic-previmoda-fund"
+            }
+          }
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -4549,6 +4647,35 @@
         ],
         "findings": [
           "Art. 35 row 8 (p. 58) pays night overtime 61% '1a ora' and 76% 'ore successive' without saying over what the first hour is counted. The daily count of the review that added the band is kept and the engine now applies it; the possible weekly count is recorded in the provenance as the alternative."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-concia-unic-previmoda-fund",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Previmoda: art. 56 of the CCNL of 21 January 2021 (PDF pp. 72-73), which the renewal of 7 March 2024 does not touch (read by OCR), with the enrolment fee of the fund's nota informativa in force from 1 July 2026 (p. 8).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+            "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/concia/240307_CONCIA_RINNOVO%20CCNL%202023-2026.pdf",
+            "sha256": "4988c9f804760f367b02e333503187e4a89d5e74e8db95ee4a7ffc1ad774a117"
+          },
+          {
+            "url": "https://www.previmoda.it/wp-content/uploads/2023/08/Parte-I-Informazioni-chiave-per-laderente.pdf",
+            "sha256": "5af80222624d151ed3910fc6044f6ba65bdbae6baaea4d55a2a168f481690a0a"
+          }
+        ],
+        "findings": [
+          "The fund was not modelled: employer 2.00% plus 0.20% of insurance, worker 1.50% of the minimi tabellari, and the one-off fee of 5 EUR each."
         ]
       }
     ],

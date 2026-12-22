@@ -1003,7 +1003,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/pension_fund/test_logistica_priamo_text.py::test_the_monthly_pay_pays_one_percent_a_side",
-        "tests/knowledge/ccnl_engine/pension_fund/test_logistica_priamo_text.py::test_a_superminimo_enters_the_base"
+        "tests/knowledge/ccnl_engine/pension_fund/test_logistica_priamo_text.py::test_a_superminimo_enters_the_base",
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_priamo_on_logistics"
       ],
       "remediation": "Recheck the listed elements of art. 50 c. 2 when the text changes. Not modelled: the terzo elemento of the workers with seniority up to 30.9.1981 and the indennità di mensa, which the engine has no input for."
     },
