@@ -105,9 +105,9 @@
         "text": "INPS SECTOR AND FONDO TLC: the employers of the filiera are in the CIGO and CIGS (industria) or were in the FIS and CIGS (terziario): INPS circ. 107/2023 (sha256 20865780…, p. 2) names both, so the CCNL does not settle it and EmployerProfile.inps_sector chooses (meta.inps_sectors). The Fondo di solidarietà bilaterale per la Filiera delle Telecomunicazioni (D.I. 4 agosto 2023) charges every employer 0.45% (0.75% from February 2027) and an employer outside the CIGO also 0.80% in place of the FIS and CIGS: parameters.solidarity_funds, by sector and date, on the permanent workers and apprentices, not the dirigenti."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: art. 50 uses numbered 1–7 levels but the JSON uses A1/A2/B1/B2/C1–C4/D1; no verified mapping of every source level to a JSON code. The notice is from a 2021 PDF, with a later 2023 source in JSON.",
-        "capability": "termination_notice"
+        "kind": "info",
+        "capability": "termination_notice",
+        "text": "TERMINATION NOTICE, special cases not read: the 15 days of a dismissal and the 3 days of a resignation on a change of the CRM/BPO contractor (Parte speciale CRM/BPO, p. 136) and the absence of notice of the worker recalled to arms who ends the employment (art. 35 c. 3, p. 94). The run takes the table of art. 50 in those cases."
       }
     ]
   },
@@ -356,6 +356,28 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-tlc-notice",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 50 of the coordinated text of 29 October 2026 (PDF p. 116), with art. 20 c. 8 (p. 32), the 5S scale (pp. 46-47), the quadri (p. 53) and the table of confluence (p. 203).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+            "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+          }
+        ],
+        "findings": [
+          "Art. 50 now prints two tables, by levels until 30 June 2026 and by areas from 1 July 2026; the table of confluence of the same text settles the mapping the earlier reading could not.",
+          "Only the old level 5 changes (1 1/2, 2, 2 1/2 months before, 2, 3, 4 after); every other column keeps its terms."
         ]
       }
     ]
@@ -2168,7 +2190,7 @@
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
     "verification_status": "unverified",
-    "source_hash": "13e7271741a0449c6b7ee1eceb6951589de754fa01a025316df959b945faf1b6",
+    "source_hash": "a92388734bbac3c476a0c939cef014bf6c09eba24c7e83970af4c9693e7a9354",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2997,6 +3019,195 @@
             "quote": "Al lavoratore inviato dall’azienda, per esigenze di servizio, fuori dal suo normale ambito territoriale di impiego, verranno rimborsate, qualora egli non possa usufruire dei servizi aziendali, le spese effettive di viaggio corrispondenti all’utilizzo dei mezzi normali di trasporto nonché, in relazione alla necessità di consumare uno o più pasti e/o di pernottare fuori dalla abituale residenza, le spese di vitto e alloggio, e/o corrisposta una indennità di trasferta giornaliera (diaria). 2. Gli importi del suddetto rimborso spese o della diaria saranno riferiti ai trattamenti individuati secondo le prassi in atto a livello aziendale."
           },
           "transformation": "The CCNL leaves the amount of the diaria to the company practice (c. 2): it is the employer's fact, TravelAllowanceEvent.daily_amount. The renewal of 11 November 2025 does not change art. 43. C. 3 leaves the indemnities out of every institute."
+        }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "A1",
+            "A2",
+            "B1",
+            "B2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1
+        },
+        {
+          "levels": [
+            "A1",
+            "A2",
+            "B1",
+            "B2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "A1",
+            "A2",
+            "B1",
+            "B2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "C1",
+            "C2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15,
+          "acts_until": "2026-06-30"
+        },
+        {
+          "levels": [
+            "C1",
+            "C2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 2,
+          "acts_until": "2026-06-30"
+        },
+        {
+          "levels": [
+            "C1",
+            "C2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "days": 15,
+          "acts_until": "2026-06-30"
+        },
+        {
+          "levels": [
+            "C1",
+            "C2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 2,
+          "acts_from": "2026-07-01"
+        },
+        {
+          "levels": [
+            "C1",
+            "C2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 3,
+          "acts_from": "2026-07-01"
+        },
+        {
+          "levels": [
+            "C1",
+            "C2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 4,
+          "acts_from": "2026-07-01"
+        },
+        {
+          "levels": [
+            "C3",
+            "C4",
+            "D1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 2
+        },
+        {
+          "levels": [
+            "C3",
+            "C4",
+            "D1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 3
+        },
+        {
+          "levels": [
+            "C3",
+            "C4",
+            "D1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 4
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "apprentice_end_days": 15,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-tlc-2026-coordinato-fistel",
+            "title": "CCNL TLC, testo coordinato, stesura finale 29 ottobre 2026 (Fistel CISL)",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+            "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+          },
+          "page": "32, 53, 116, 203",
+          "section": "Art. 50 - Preavviso di licenziamento e di dimissioni",
+          "quote": "Tabella in vigore fino al 30 giugno 2026: Livelli 1,2,3,4 | Livello 5 | Livelli 6,7 [...] Tabella in vigore dal 1° luglio 2026: Aree Professionali A e B | Aree Professionali C e D [...] I termini della disdetta decorrono dalla metà o dalla fine di ciascun mese."
+        },
+        "transformation": "Either party, up to 5 years, over 5 and up to 10, over 10. From 1 July 2026 areas A and B 1, 1 1/2, 2 months, C and D 2, 3, 4. Until 30 June 2026 levels 1 to 4 1, 1 1/2, 2; level 5 1 1/2, 2, 2 1/2; levels 6 and 7 2, 3, 4. The table of confluence (p. 203) maps 1 and 2 to A1 and A2, 3 and 4 to B1 and B2, 5 and 5S to C1 and C2, 6 and 7 to C3 and C4, Q to D1: only C1 and C2 change, by the day the act is received (acts_until, acts_from). The 5S is a pay scale of the level 5 (p. 47: 'non modifica per il resto l'attribuzione [...] dei trattamenti normativi'); the quadri are paid as 7th level (p. 53) and take its notice before July 2026. A half month is 15 days. Mid or end of the month is the next 1st or 16th. Art. 20 c. 8 (p. 32): 15 days at the end of an apprenticeship. Art. 50 does not say whether the indemnity is in the TFR base: unset, out of it.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-22T20:32:44Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T20:32:44Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-22-ai-tlc-notice"
         }
       }
     }

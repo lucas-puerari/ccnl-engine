@@ -407,11 +407,13 @@
         "section": "Art. 55-56"
       },
       "discriminant": "previmoda_contributions",
-      "rule": "ccnl/concia-unic:bilateral_funds",
-      "calculation": "bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement bilateral_funds/previmoda_contributions from Art. 55-56 and collect variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_previmoda_text.py::test_concia_in_the_month_of_joining"
+      ],
+      "remediation": "Recheck art. 56 at the next renewal."
     },
     {
       "id": "bilateral_funds_previmoda_tfr_cohort",

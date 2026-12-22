@@ -613,6 +613,53 @@
             "verification_status": "verified",
             "review_id": "2026-11-14-ai-autoferrotranvieri-priamo"
           }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "5.16"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "5.16"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "priamo-nota-informativa-2026-10",
+                "title": "Fondo Priamo, Nota informativa integrale, 29 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.fondopriamo.it/cms/resource/1422/fondo-priamo-139-nota-informativa-integrale-cda-29102026(1).pdf",
+                "published_on": "2026-10-29",
+                "sha256": "97d9ae1b88f2d9265ef743fe05c3fd76bd97cc838f40fadb33eee26d1a94f182"
+              },
+              "page": "9",
+              "section": "Scheda 'I costi', Spese di adesione",
+              "quote": "€ 5,16 a carico dell’aderente da versare in unica soluzione all’atto dell’adesione e 5,16 € a carico dell’azienda. Non sono previste spese per le adesioni contrattuali."
+            },
+            "transformation": "Employer 5.16 and worker 5.16, once, in the month the worker joins the fund (PensionFundEnrolment.enrolled_on).",
+            "note": "The contributions run 'dalla data di sottoscrizione del modulo di adesione' (same nota, scheda 'I destinatari e i contributi'). A worker who is a member by contract alone, for the 90 EUR a year of the accordo of 28 November 2015, is not an enrolment here and owes none. A worker already a member of the fund owes none. valid_from is the first day of the bundled tax year.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-22T20:27:24Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T20:27:24Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-autoferrotranvieri-internavigatori-priamo-enrolment-fee"
+            }
+          }
         }
       }
     ],
@@ -11518,7 +11565,7 @@
     "effective_until": null,
     "source": "https://www.uiltrasporti.it/wp-content/uploads/2025/03/TABELLA-AUTOFERRO.pdf",
     "verification_status": "unverified",
-    "source_hash": "60995b9d71891104f7f9a78d3b24bb3b644bbf39452787659ae7242ac6bcbdeb",
+    "source_hash": "dc752ba30c56ef43ebb9f9bd54f20fab0e5765bbf71c0a0ad5314d67a8a3819c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13179,6 +13226,27 @@
           "levels.fixed_allowances.TRATT_INTEGRATIVO_50",
           "levels.fixed_allowances.EDR_2024",
           "parameters.employer_options"
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-autoferrotranvieri-internavigatori-priamo-enrolment-fee",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Priamo enrolment fee: the fund's nota informativa of 29 October 2026, scheda 'I costi' (PDF p. 9).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondopriamo.it/cms/resource/1422/fondo-priamo-139-nota-informativa-integrale-cda-29102026(1).pdf",
+            "sha256": "97d9ae1b88f2d9265ef743fe05c3fd76bd97cc838f40fadb33eee26d1a94f182"
+          }
+        ],
+        "findings": [
+          "The enrolment fee of Priamo, 5.16 EUR of the employer and 5.16 of the worker, was not modelled."
         ]
       }
     ]

@@ -260,12 +260,10 @@ def run_decisions(
     Returns:
         The base stage decisions, the extra-month ratei counted, the
         percentages on the hours worked, the contract decisions, the
-        pension fund, the assistance contribution, the TFR revaluation and
-        the renewal regime on the minimo, then those of the events and of
-        the amounts, and last the caller-supplied values of the events.
+        pension fund, the assistance contribution, the TFR revaluation, the
+        renewal regime, then the events, amounts and caller-supplied values.
     """
-    request, contract = ctx.request, ctx.contract
-    amounts = run.amounts
+    request, contract, amounts = ctx.request, ctx.contract, run.amounts
     year = contract.tctx.competence.year
     pension = pension_decision(
         contract.ccnl, amounts.pension, year, unknown=pension_unresolved(ctx)
@@ -293,6 +291,10 @@ def run_decisions(
         + exemption_decisions(ctx, run.contribution_breakdown)
         + amounts.decisions
         + caller_supplied_decisions(
-            request.events, contract.ccnl, request.level_code, hourly_terms(ctx)
+            request.events,
+            contract.ccnl,
+            request.level_code,
+            hourly_terms(ctx),
+            request.weekly_rest_day,
         )
     )

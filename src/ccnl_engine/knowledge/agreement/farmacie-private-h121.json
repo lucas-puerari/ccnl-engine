@@ -325,6 +325,31 @@
         "checked": [
           "coverage.notes.apprentice_seniority"
         ]
+      },
+      {
+        "id": "2026-12-22-ai-farmacie-private-h121-fonte-fund",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Fon.Te. of art. 81 (PDF p. 29) and Allegato II lettera N (p. 39) of the CCNL of 7 September 2021, with the enrolment fee of the fund's operating instructions of 28 November 2025 (p. 11).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+            "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+          },
+          {
+            "url": "https://fondofonte.it/wp-content/uploads/2025/11/11_2025_ISTRUZIONI-OPERATIVE-PER-LE-AZIENDE_28.11.25.pdf",
+            "sha256": "96d5275f584b7f52ffdcd4dcb883370e51cb1886657789cb584564ac6c54916a"
+          }
+        ],
+        "findings": [
+          "The fund of art. 81 was not modelled: 1.05% and 0.55% of the TFR base after six months of service, and the one-off fee of 8 EUR of the employer and 2 of the worker."
+        ]
       }
     ]
   },
@@ -506,7 +531,106 @@
           "review_id": "2026-10-18-ai-accrual-rule"
         }
       }
-    }
+    },
+    "employer_funds": [
+      {
+        "code": "FONTE",
+        "description": "Fon.Te. - Fondo pensione complementare per i dipendenti da aziende del terziario",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2021-11-01",
+              "valid_until": null,
+              "value": "0.0105"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2021-11-01",
+              "valid_until": null,
+              "value": "0.0055"
+            }
+          ]
+        },
+        "contribution_base": "tfr_base",
+        "minimum_service_months": 6,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "farmacie-private-h121-ccnl-testo",
+              "title": "Federfarma Filcams-Cgil / Fisascat-Cisl / Uiltucs-Uil Contratto Collettivo Nazionale di Lavoro per i dipendenti da farmacia privata - Testo ufficiale",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+              "published_on": "2021-09-07",
+              "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+            },
+            "page": "29",
+            "section": "Titolo XXIV, Art. 81 - Previdenza complementare",
+            "quote": "la contribuzione a FON.TE viene stabilita nella misura fissa pari al 1,05 % a carico del datore di lavoro ed allo 0,55 % a carico del lavoratore che può anche decidere di incrementare la sua quota. [...] Tale contribuzione riguarda i dipendenti che abbiano superato un’anzianità di servizio continuativa di almeno sei mesi. La retribuzione da assumere come riferimento per il calcolo di tale contributo è quella utilizzata per il TFR."
+          },
+          "transformation": "Employer 1.05% and worker at least 0.55% of the TFR base, due from the month in which the worker completes six months of continuous service with the employer; that month is owed whole, the worker-favourable reading. Before it the enrolment confers the TFR alone. A hiring date not stated is a missing fact. An apprentice has the same conditions (Allegato II, lettera N, p. 39).",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-22T20:27:24Z",
+            "effective_from": "2021-11-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-22T20:27:24Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-22-ai-farmacie-private-h121-fonte-fund"
+          }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "8.00"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "2.00"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "farmacie-private-h121-ccnl-testo",
+                "title": "Federfarma Filcams-Cgil / Fisascat-Cisl / Uiltucs-Uil Contratto Collettivo Nazionale di Lavoro per i dipendenti da farmacia privata - Testo ufficiale",
+                "kind": "associazione",
+                "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+                "published_on": "2021-09-07",
+                "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+              },
+              "page": "29",
+              "section": "Titolo XXIV, Art. 81 - Previdenza complementare",
+              "quote": "per quanto riguarda la quota di iscrizione al Fondo, che il datore di lavoro verserà un importo una tantum di € 8,00 ed il dipendente di € 2,00."
+            },
+            "transformation": "Employer 8.00 and worker 2.00, once, in the month the worker joins the fund (PensionFundEnrolment.enrolled_on), or in the first month past the six of service for one who joined before: the clause puts the fee among the contributions due from then.",
+            "note": "The fund's operating instructions of 28 November 2025 (p. 11, sha256 96d5275f584b7f52ffdcd4dcb883370e51cb1886657789cb584564ac6c54916a) set the same split for the farmacie private. A worker already a member of the fund owes none. valid_from is the first day of the bundled tax year.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-22T20:27:24Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T20:27:24Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-farmacie-private-h121-fonte-fund"
+            }
+          }
+        }
+      }
+    ]
   },
   "apprenticeship": [
     {
@@ -1795,7 +1919,7 @@
     "effective_until": null,
     "source": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "9c047d6020f0a4d468503639d9e5c7a1ca61e9054e3f386ad9e90495d0501ae6",
+    "source_hash": "ca872869123b80d5c554215898c99dbb3d532170c0ac3464bcbfddfdc14586e0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
