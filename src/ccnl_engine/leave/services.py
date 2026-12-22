@@ -109,10 +109,10 @@ def _accrual_facts(ctx: RunContext) -> AccrualFacts:
     """
     request = ctx.request
     absences = [e for e in request.events if isinstance(e, AbsenceEvent)]
-    # An extraordinary leave and a recall to arms accrue no leave.
+    # An extraordinary leave, a recall, an unpaid parental leave accrue no leave.
     suspended = frozenset(
         day for event in absences if event.suspends_accrual for day in event.days
-    ) | unaccrued_days(request.events)
+    ) | unaccrued_days(request.events, ctx.contract.ccnl)
     month, period = request.period_id, request.employment_period
     week = request.full_time_weekly_hours
     known = all(e.suspends_accrual is not None for e in absences)

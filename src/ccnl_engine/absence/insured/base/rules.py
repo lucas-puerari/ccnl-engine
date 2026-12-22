@@ -78,8 +78,11 @@ def leave_base(
 
     Returns:
         The base; an issue when it is computable but not stated, the
-        limitation when the engine cannot compute it.
+        limitation when the engine cannot compute it; zero, so that the run
+        posts no indemnity, when INPS pays the worker directly.
     """
+    if terms.inps_direct:
+        return LeaveBase(Decimal(0))
     rmgg, computable = maternity_daily_base(
         base, terms.category, _payments_before(terms, started_on)
     )

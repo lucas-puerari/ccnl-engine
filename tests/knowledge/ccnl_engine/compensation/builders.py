@@ -20,6 +20,8 @@ from ccnl_engine.inputs import (
     EmploymentPeriod,
     Permanent,
     SeniorityFact,
+    ServiceLodging,
+    SharedWeeklyHours,
     WeeklyHours,
 )
 
@@ -47,14 +49,21 @@ def domestic_month(
     seniority: SeniorityFact | None = None,
     roles: frozenset[str] | None = None,
     run: PayrollRun | None = None,
+    job_hours: Decimal | None = None,
+    paid_hours: Decimal | None = None,
+    lodging: ServiceLodging | None = None,
 ) -> PeriodResult:
     """Return the run of ``month`` of a domestic worker, full time by default.
+
+    ``job_hours`` are those of a job the worker shares, ``paid_hours`` the
+    hours of the month the contributions are paid on, all by default.
 
     Returns:
         The period result of ``run``, the regular one by default, with
         ``events``.
     """
     week = weekly_hours or _WEEK[ccnl_id]
+    hours = WeeklyHours(week) if job_hours is None else SharedWeeklyHours(week, job_hours)
     return _ENGINE.calculate_period(
         PeriodInput(
             run=run or PayrollRun.regular(year=year, month=month),
@@ -62,15 +71,18 @@ def domestic_month(
             employment=Employment(
                 ccnl_id=ccnl_id,
                 level_code=level,
-                weekly_hours=WeeklyHours(week),
+                weekly_hours=hours,
                 contract_type=Permanent(),
                 employment_period=period,
                 seniority=seniority,
                 roles=roles,
+                service_lodging=lodging,
             ),
             employer=EmployerProfile(headcount=Headcount(1)),
             facts=PeriodFacts(
-                contributable_hours=ContributableHours(week * 52 / 12),
+                contributable_hours=ContributableHours(
+                    week * 52 / 12 if paid_hours is None else paid_hours
+                ),
                 events=events,
             ),
         )

@@ -15,6 +15,7 @@ from ccnl_engine.employment.inputs import Permanent
 from ccnl_engine.employment.period.causes import NaspiCase, TerminationCause
 from ccnl_engine.termination.notice.absences import notice_absences
 from ccnl_engine.termination.notice.deferral.rules import deferral_absences
+from ccnl_engine.termination.notice.protection.rules import housed_notice
 from ccnl_engine.variable_pay.travel.agreed.services import run_pay_share
 
 if TYPE_CHECKING:
@@ -228,6 +229,7 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
     ccnl, request = ctx.contract.ccnl, ctx.request
     work = ccnl.work_rules
     rules = _seasonal(ctx, None if work is None else work.notice)
+    rules = housed_notice(rules, request.service_lodging)
     resigned = _fixed_term_resigned(ctx, rules)
     chain = ctx.regular_chain
     period = request.employment_period

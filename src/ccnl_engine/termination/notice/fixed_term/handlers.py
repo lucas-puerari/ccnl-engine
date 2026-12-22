@@ -36,7 +36,7 @@ from ccnl_engine.pay_item.services import (
 )
 from ccnl_engine.termination.notice.fixed_term.rules import months_left, owed_share
 from ccnl_engine.termination.notice.selection import NOTICE, _issue
-from ccnl_engine.termination.notice.worker import in_probation
+from ccnl_engine.termination.notice.protection.rules import in_probation
 from ccnl_engine.types import present
 
 if TYPE_CHECKING:

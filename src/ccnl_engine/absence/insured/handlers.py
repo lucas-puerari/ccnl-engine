@@ -229,12 +229,12 @@ def _handle_maternity_leave(
         ),
         ctx,
     )
+    direct = terms.inps_direct
+    modelled = rules is not None or direct
     effect.decisions = [
-        _decision(
-            MATERNITY, terms, span, pay, modelled=rules is not None, advanced=True
-        )
+        _decision(MATERNITY, terms, span, pay, modelled=modelled, advanced=not direct)
     ]
-    effect.issues = [] if rules is not None else [_not_modelled(MATERNITY)]
+    effect.issues = [] if modelled else [_not_modelled(MATERNITY)]
     effect.issues.extend(base.issues)
     effect.limitations = base.limitations
     return effect

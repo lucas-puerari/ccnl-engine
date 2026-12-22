@@ -160,8 +160,8 @@ class Employment:
         elastic_clause_allowance: Yearly allowance agreed in place of the
             clause premiums (Turismo art. 76 c. 2); ``None`` for none.
         tax_returns: The 730-4 statements the payslips settle.
-        service_lodging: The lodging the worker is bound to live in, for its
-            TFR and fringe values (Portieri art. 119); ``None`` not stated.
+        service_lodging: The dwelling of the employer the worker lives in, for its TFR
+            and fringe values (Portieri art. 119) and notice; ``None`` not stated.
         impatriati: The worker's request for the impatriati regime (D.Lgs.
             209/2023 art. 5); ``None`` for none.
         contribution_exemption: The exemption of the employer contributions

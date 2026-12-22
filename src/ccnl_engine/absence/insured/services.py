@@ -99,6 +99,11 @@ class InsuredTerms:
     hourly_chain: MonthlyPayChain | None = None
     contract_hours: Decimal | None = None
 
+    @property
+    def inps_direct(self) -> bool:
+        """Whether INPS pays the indemnities of the leaves to the worker itself."""
+        return self.rules is not None and self.rules.inps_pays_directly is not None
+
 
 def _of_section(
     rules: InsuredAbsenceRules | None, employer: EmployerProfile

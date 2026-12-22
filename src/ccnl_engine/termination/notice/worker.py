@@ -1,9 +1,7 @@
-"""The notice of a termination the employer does not owe an indemnity for.
+"""The notice of a resignation, which the worker owes.
 
-Two cases leave the employer nothing to pay.  An act received within the
-probation the employment states (``EmploymentPeriod.probation_until``) ends
-it without notice (art. 2096 c.c.).  A resignation without just cause owes
-the notice to the employer: worked in full it settles nothing, so only the
+A resignation without just cause owes the notice to the
+employer: worked in full it settles nothing, so only the
 unworked days of the notice of the CCNL band make the worker owe the
 indemnity (art. 2118 c.c.): :mod:`~ccnl_engine.termination.notice.debt`.
 """
@@ -24,18 +22,7 @@ if TYPE_CHECKING:
     from ccnl_engine.termination.notice.rules import NoticePeriod
     from ccnl_engine.termination.notice.services import NoticeTerms
 
-__all__ = ["in_probation", "resignation_period", "resignation_unworked_days"]
-
-
-def in_probation(event: NoticeIndemnityEvent, terms: NoticeTerms) -> bool:
-    """Whether the act was received within the stated probation.
-
-    Returns:
-        ``True`` when ``probation_until`` is stated and the act falls on or
-        before it.
-    """
-    until = terms.probation_until
-    return until is not None and event.received_on <= until
+__all__ = ["resignation_period", "resignation_unworked_days"]
 
 
 def resignation_period(

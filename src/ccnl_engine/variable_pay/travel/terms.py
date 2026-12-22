@@ -61,15 +61,22 @@ class TravelTerms:
     hourly: HourlyTerms | None = None
     events: tuple[TravelAllowanceEvent, ...] = ()
 
-    def monthly(self, base: str, excluded: tuple[str, ...] = ()) -> Decimal:
+    def monthly(
+        self,
+        base: str,
+        excluded: tuple[str, ...] = (),
+        included: tuple[str, ...] = (),
+    ) -> Decimal:
         """Return the monthly pay a share of the daily pay is taken of.
 
         Returns:
-            The minimum, the normale retribuzione or the retribuzione di
-            fatto, less the ``excluded`` elements of the latter.
+            The minimum with the ``included`` elements, the normale
+            retribuzione or the retribuzione di fatto, less the ``excluded``
+            elements of the latter.
         """
         if base == "minimum":
-            return self.monthly_minimum
+            added = (v for code, v in self.pay_parts if code in included)
+            return self.monthly_minimum + sum(added, _ZERO)
         if base == "normal":
             return self.monthly_normal
         left_out = (v for code, v in self.pay_parts if code in excluded)

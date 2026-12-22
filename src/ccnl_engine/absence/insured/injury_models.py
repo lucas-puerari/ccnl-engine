@@ -45,6 +45,25 @@ class InjurySeniorityBands(BaseModel):
     bands: tuple[InjuryIntegrationBand, ...] = Field(min_length=1)
 
 
+class InjuryExtraMonthBand(BaseModel):
+    """Days of a work injury that accrue the extra months, by seniority.
+
+    Lavoro domestico art. 39 c. 3: the tredicesima accrues during the injury
+    "nei limiti del periodo di conservazione del posto", 10, 45 or 180 days
+    by seniority (art. 29 c. 1), counted over the 365 days from the event.
+
+    Attributes:
+        seniority_months_from: Completed months of seniority on the injury
+            day from which the band applies; ``0`` for the first.
+        days: Calendar days of injury that accrue the ratei.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    seniority_months_from: int = Field(ge=0)
+    days: int = Field(ge=1)
+
+
 def seniority_band(
     bands: tuple[InjurySeniorityBands, ...], months: int | None
 ) -> InjurySeniorityBands:
@@ -86,6 +105,8 @@ class InjuryRules(BaseModel):
             months; ``None`` when it accrues them throughout (Commercio art.
             193: "resta esclusa la maturazione [...] di tutti gli istituti
             contrattuali" after the 180th day).
+        extra_month_bands: Those days by the seniority on the injury day,
+            counted over the injuries of 365 days, in place of one limit.
         provenance: Source of the clause.
     """
 
@@ -93,6 +114,7 @@ class InjuryRules(BaseModel):
 
     holiday: SicknessHoliday | None = None
     extra_months_until: int | None = Field(default=None, ge=1)
+    extra_month_bands: tuple[InjuryExtraMonthBand, ...] = ()
     inail_indemnity: bool = True
     carenza_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     integration_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
@@ -125,6 +147,7 @@ class InjuryRules(BaseModel):
                 f"got {starts}"
             )
             raise ValueError(msg)
+        self._check_extra_months()
         for bands in (
             self.integration_bands,
             self.apprentice_bands,
@@ -135,6 +158,19 @@ class InjuryRules(BaseModel):
                 msg = f"injury integration bands must be in day order; got {days}"
                 raise ValueError(msg)
         return self
+
+    def _check_extra_months(self) -> None:
+        starts = [b.seniority_months_from for b in self.extra_month_bands]
+        if starts and (
+            self.extra_months_until is not None
+            or starts != sorted(set(starts))
+            or starts[0] != 0
+        ):
+            msg = (
+                "injury extra-month bands replace extra_months_until, from 0 "
+                f"months up; got {starts}"
+            )
+            raise ValueError(msg)
 
     def for_worker(
         self, *, apprentice: bool, seniority_months: int | None = None
