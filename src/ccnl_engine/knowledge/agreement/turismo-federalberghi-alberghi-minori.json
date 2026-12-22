@@ -4509,7 +4509,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "6a8fd1869b8f00ca2856606de57e685b1198cd80e34a71f407e0d88c987c169d",
+    "source_hash": "6f054edb547b9bc4f63f62822592d34294f67a30e39c769aca0586b87557472e",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -5354,6 +5354,38 @@
             "review_id": "2026-10-20-ai-insured-absence",
             "verification_status": "verified",
             "effective_from": "2010-02-20"
+          }
+        }
+      },
+      "gender_violence": {
+        "employer_days": 90,
+        "employer_rate": "1",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-turismo-2024-07-05",
+              "title": "Ipotesi di accordo 5 luglio 2024 per il rinnovo del CCNL Turismo (Federalberghi, Faita, Confcommercio, Filcams, Fisascat, UILTuCS), scansione firmata, copia Federalberghi",
+              "kind": "associazione",
+              "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+              "published_on": "2024-07-05",
+              "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+            },
+            "page": "50",
+            "section": "Art. 177 bis c. 7 - Congedi per le donne vittime di violenza di genere, inserted by the renewal of 5 July 2024",
+            "quote": "Sussistendo le condizioni di cui al comma 1 dell’articolo 24 del decreto legislativo 15 giugno 2015, n. 80, a richiesta della lavoratrice, il periodo di congedo di cui al comma 2 del presente articolo sarà prorogato di ulteriori tre mesi, con diritto al pagamento di una indennità corrispondente all'ultima retribuzione, con riferimento alle voci fisse e continuative del trattamento."
+          },
+          "transformation": "employer_days 90 after the 90 statutory days INPS pays (cc. 2 and 5, art. 24 D.Lgs. 80/2015): 'ulteriori tre mesi' read in the unit of the 'tre mesi' of c. 2, which INPS circ. 65/2016 par. 1 equates to '90 giornate di prevista attività lavorativa'. employer_rate 1: c. 7 names no payer and does not refer to the INPS offset of c. 5, and the statutory indemnity covers 90 days only, so the extra days are the employer's; 'una indennità corrispondente all'ultima retribuzione, con riferimento alle voci fisse e continuative' is paid as the fixed pay deducted for each day, so the day is paid as worked. The run deducts the current pay, which differs from the pay of the month before only when the pay changes during the leave (the worker's reading). Ordinary pay, in the INPS and TFR bases. The days are given on the worker's request: the caller passes them in the event only when asked. The extended period is the leave of c. 2, which c. 6 counts for seniority, ferie, the 13th, the 14th and the TFR. Art. 177 bis is in the general part of the agreement, which the minor hotels share; only their pay tables differ.",
+          "note": "The 2024 ipotesi is a scan without text layer: quote read by OCR (tesseract ita) and checked on the page image. Art. 177 bis is inserted after art. 177 of the 2010 text by the renewal of 5 July 2024 (p. 50), in force from 1 July 2024 (art. 199 c. 1, p. 57: 'decorre dal 1° luglio 2024'). Cc. 2-6 restate art. 24 D.Lgs. 80/2015, whose 90 days at 100% of the last pay, advanced by the employer and offset with the INPS contributions, are statutory data (knowledge/absence/insured/rates.json).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-22T18:20:00Z",
+            "effective_from": "2024-07-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-22T18:20:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-22-ai-turismo-federalberghi-alberghi-minori-gender-violence-leave"
           }
         }
       }
@@ -6391,6 +6423,27 @@
         ],
         "findings": [
           "Art. 225 c. 1 (p. 183): the days worked of a partial month accrue in 26ths for ferie and permessi as for the 13th and 14th; the month credit was missing, so a partial month accrued nothing."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-turismo-federalberghi-alberghi-minori-gender-violence-leave",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 177 bis c. 7 of the renewal of 5 July 2024, PDF p. 50 read again by OCR for the minor hotels, and art. 199 c. 1, p. 57.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.gender_violence"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          }
+        ],
+        "findings": [
+          "The extension had no data, so a day past the 90 statutory ones was refused: c. 7, in the general part, adds three months on request at the last pay, 90 days paid by the employer."
         ]
       }
     ]
