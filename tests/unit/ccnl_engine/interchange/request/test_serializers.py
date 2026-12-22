@@ -205,6 +205,12 @@ _EVENTS: dict[type, WorkEvent] = {
         BoardLodgingEvent(_DAY, 5),
         MealIndennityEvent(_DAY, 5),
         BoardTakenEvent(_DAY, meals=2, meal_price=Decimal("1.50")),
+        BoardTakenEvent(
+            _DAY,
+            live_in="lodging",
+            live_in_charged=True,
+            live_in_value=Decimal("150.00"),
+        ),
         DisciplinaryFineEvent(_DAY, Decimal("12.50")),
         HardshipWorkEvent(
             _DAY, Decimal(8), ("galleria_fronte",), {"galleria_fronte": Decimal("0.4")}

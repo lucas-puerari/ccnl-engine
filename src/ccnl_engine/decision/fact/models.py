@@ -42,6 +42,7 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "inps_sector": "EmployerProfile.inps_sector",
     "just_cause": "EmploymentPeriod.just_cause",
     "withheld_from_worker": "NoticeIndemnityEvent.withheld_from_worker",
+    "live_in_charged": "BoardTakenEvent.live_in_charged",
     "probation_until": "EmploymentPeriod.probation_until",
     "level_started_on": "Employment.level_started_on",
     "legacy_section_applicable": "EmployerProfile.legacy_section_applicable",

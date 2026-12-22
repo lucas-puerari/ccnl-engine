@@ -289,11 +289,17 @@
         "section": "Art. 233 (PDF p. 237)"
       },
       "discriminant": "the conviventi clauses of the text",
-      "rule": "ccnl/commercio-confcommercio:board_lodging",
+      "rule": "src/ccnl_engine/knowledge/agreement/commercio-confcommercio.json#work_rules.live_in_board",
       "calculation": "board_lodging",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 233 for conviventi and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/board/live_in/test_live_in.py::test_free_board_and_lodging_is_half_the_pay_in_the_tfr_base",
+        "tests/mutation/ccnl_engine/compensation/board/live_in/test_live_in.py::test_board_the_worker_pays_comes_off_the_net_only",
+        "tests/mutation/ccnl_engine/compensation/board/live_in/test_live_in.py::test_the_pay_counts_seniority_allowances_and_individual_elements",
+        "tests/mutation/ccnl_engine/compensation/board/live_in/test_live_in.py::test_a_part_timer_values_the_lodging_on_the_part_time_pay",
+        "tests/mutation/ccnl_engine/compensation/board/live_in/test_live_in.py::test_a_local_value_stands_in_for_the_share"
+      ],
+      "remediation": "Art. 233 (PDF p. 237) is a BoardTakenEvent with live_in: half, a third, a quarter or a fifth of the retribuzione di fatto of art. 212 of the run (work_rules.live_in_board divisors 2, 3, 4, 5), or the value of a provincial rule (live_in_value), else a notice. Paid by the worker (live_in_charged) it is withheld from the net pay; free, it enters the TFR base only (art. 253, PDF p. 247, excludes in-kind benefits only when charged); no tax, INPS or extra-month base moves, and a lodging notes its art. 51 c. 4 lett. c TUIR fringe benefit as a FringeEvent. The article does not say what the value is for: the engine reads it as the amount withheld when the worker pays the board and as the TFR value in kind when free (art. 253). Recheck the shares at the next renewal"
     },
     {
       "id": "bonus_pdr_all",

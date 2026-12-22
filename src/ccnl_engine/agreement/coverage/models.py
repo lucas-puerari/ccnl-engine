@@ -18,6 +18,7 @@ from ccnl_engine.absence.models import AbsenceRules
 from ccnl_engine.agreement.cohort.models import HireCohort
 from ccnl_engine.agreement.coverage.basis import CapabilityBasis
 from ccnl_engine.agreement.types import NoteKind
+from ccnl_engine.compensation.board.live_in.models import LiveInBoardShares
 from ccnl_engine.compensation.board.price.models import BoardPrices
 from ccnl_engine.compensation.legacy_holiday.models import LegacyHolidayPayment
 from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
@@ -144,7 +145,9 @@ class CCNLWorkRules(BaseModel):
     monthly minimum (Commercio art. 217); ``intermittent_availability`` the
     lavoro intermittente allowance; ``capability_basis`` the capabilities
     whose amount the CCNL hands to the employer; ``board_prices`` the price
-    of the meals and lodging the worker takes; ``union_dues`` the share of
+    of the meals and lodging the worker takes, ``live_in_board`` the shares
+    of the pay the board of a live-in worker is valued at (Commercio art.
+    233); ``union_dues`` the share of
     the base salary withheld on a signed delegation; ``hire_cohorts`` the
     rules the workers hired by a day keep (Commercio, agenzie di scommesse
     protocol arts. 5, 6 and 9); ``paid_training`` the training outside the
@@ -182,6 +185,7 @@ class CCNLWorkRules(BaseModel):
     commission_guarantee: CommissionGuarantee | None = None
     intermittent_availability: IntermittentAvailability | None = None
     board_prices: BoardPrices | None = None
+    live_in_board: LiveInBoardShares | None = None
     union_dues: UnionDues | None = None
     paid_training: PaidTraining | None = None
 
