@@ -1391,11 +1391,13 @@
         "section": "Art. 45"
       },
       "discriminant": "apprentice",
-      "rule": "ccnl/lavanderie-industriali-assosistema:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#work_rules.apprentice_sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/apprentice from Art. 45 and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_lavanderie_sickness_text.py::test_quadri_and_apprentices"
+      ],
+      "remediation": "Artt. 84, 112, 122 of 28 March 2023, unchanged in 2026. Recheck at the next renewal."
     },
     {
       "id": "sickness_cig_operai",
@@ -1421,11 +1423,16 @@
         "section": "Art. 84"
       },
       "discriminant": "comporto_395_455",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.sickness_rules.comporto_windows",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has the 395-day window but not the 455-day exception; implement that condition and add a CCNL-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_lavanderie_sickness_text.py::test_operai[day-395]",
+        "tests/knowledge/ccnl_engine/sickness/test_lavanderie_sickness_text.py::test_operai[day-396]",
+        "tests/knowledge/ccnl_engine/sickness/test_lavanderie_sickness_text.py::test_operai_serious_oncological_illness[day-455]",
+        "tests/knowledge/ccnl_engine/sickness/test_lavanderie_sickness_text.py::test_operai_serious_oncological_illness[day-456]"
+      ],
+      "remediation": "The 455 days for a serious illness (SicknessEpisode.serious_illness); the day hospital is not left out of them. Artt. 84, 112, 122 of 28 March 2023, unchanged in 2026. Recheck at the next renewal."
     },
     {
       "id": "sickness_home_flat_0_5",
@@ -1466,11 +1473,15 @@
         "section": "Art. 122"
       },
       "discriminant": "impiegati_four_months_full",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.sickness_rules.full_pay_integration_rate",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#work_rules.sickness_rules_by_category.impiegato",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check work_rules.sickness_rules.full_pay_integration_rate against Art. 122 (including conditions and pay base); add an exact collected CCNL-specific pytest test for sickness_impiegati_four_months_full."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_lavanderie_sickness_text.py::test_impiegati_four_months_of_each_illness[day-1]",
+        "tests/knowledge/ccnl_engine/sickness/test_lavanderie_sickness_text.py::test_impiegati_four_months_of_each_illness[day-122]",
+        "tests/knowledge/ccnl_engine/sickness/test_lavanderie_sickness_text.py::test_impiegati_four_months_of_each_illness[day-123]"
+      ],
+      "remediation": "Artt. 84, 112, 122 of 28 March 2023, unchanged in 2026. Recheck at the next renewal."
     },
     {
       "id": "sickness_operai_after_six_months",
@@ -1481,11 +1492,14 @@
         "section": "Art. 112"
       },
       "discriminant": "operai_after_six_months",
-      "rule": "ccnl/lavanderie-industriali-assosistema:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/operai_after_six_months under Art. 112 with eligibility and amounts; collect variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_lavanderie_sickness_text.py::test_operai[day-181]",
+        "tests/knowledge/ccnl_engine/sickness/test_lavanderie_sickness_text.py::test_operai_serious_oncological_illness[day-181]"
+      ],
+      "remediation": "From day 181 of the illness, the day INPS stops paying a long illness; 100% for a serious illness (SicknessEpisode.serious_illness). Artt. 84, 112, 122 of 28 March 2023, unchanged in 2026. Recheck at the next renewal."
     },
     {
       "id": "sickness_operai_days_1_180",
@@ -1496,11 +1510,14 @@
         "section": "Art. 112"
       },
       "discriminant": "operai_days_1_180",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.sickness_rules.carenza_integration_rate / full_pay_integration_rate",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle pays 100% in days 1–3, contrary to Art. 112 (50%); correct the carenza rate, check days 4–180 and add a CCNL-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_lavanderie_sickness_text.py::test_operai[day-1]",
+        "tests/knowledge/ccnl_engine/sickness/test_lavanderie_sickness_text.py::test_operai[day-180]"
+      ],
+      "remediation": "Artt. 84, 112, 122 of 28 March 2023, unchanged in 2026. Recheck at the next renewal."
     },
     {
       "id": "sickness_scheduled_night_shift",

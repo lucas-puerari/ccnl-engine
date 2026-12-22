@@ -74,8 +74,7 @@ def excluded_days(
     The days of an illness that is not serious count against
     ``hospital_max_days``, those of a serious illness against
     ``serious_max_days``: each day once, the two maxima never summed for the
-    same illness, unless ``serious_stays_apart`` puts its stays under the
-    first and its therapy days alone under the second.
+    same illness.
 
     Returns:
         The days left out from ``first`` to ``last``; zero without
@@ -88,7 +87,7 @@ def excluded_days(
     for episode in episodes:
         stays = _stays(episode, first, last)
         therapy = _therapy(episode, first, last) - stays
-        if episode.serious_illness and not caps.serious_stays_apart:
+        if episode.serious_illness:
             serious += len(stays) + len(therapy)
         else:
             ordinary += len(stays)
