@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | sickness, termination_notice |
+| **Limits of this contract** | termination_notice |
 
-2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -119,17 +119,10 @@ Destination levels: `A`
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "chimica-affini-pmi-unionchimica/disability_days_seniority · sickness · impact yes · open"
-    SICKNESS 2026 (ipotesi of 23 February 2026, art. 45 Chimica - Concia, PDF p. 11, https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf, sha256 25943682585c00199c06bfdc8e6310e32d2d2742e5e61aa766176deca9f5a2c1): 'Per i lavoratori con disabilità certificata ai sensi della Legge n. 68/99 [...] il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni. Durante tale ulteriore periodo [...] non decorrerà la retribuzione e l'anzianità in riferimento ad ogni istituto'. The 90 days are working days as the comporto they lengthen, at rate 0, for a worker with the role certified_disability (cumulation.disability). The engine does not stop the seniority of those days: ratei, TFR and increments go on as on the other sick days. The aspettativa for grave cases (6, from 2026 10 months) is unpaid.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Stop the accrual of every institute on the days of cumulation.disability of this CCNL; meanwhile adjust the ratei of those months by hand.
-
 !!! warning "chimica-affini-pmi-unionchimica/apprentice_notice_during_training · termination_notice · impact yes · open"
-    TERMINATION NOTICE: art. 62 (Chimica - Concia), operai of levels A to D 6 or 15 working days; impiegati and qualifica speciale by area and service; quadri 4 months; the indemnity in the TFR base. Levels B, C and D hold operai and impiegati: the level's category is the default, an impiegato of B or C, or an operaio of D, states Employment.category. From 23 February 2026 a resignation after certified training paid by the company adds one month (EmploymentPeriod.training_hours above 0; 0 for none or when the company waives it). A withdrawal at the end of the apprenticeship gives one month (apprentice_end_days); a withdrawal during it, one month too in the text, still takes the band of the level. The other sectors of the unified CCNL (plastica e gomma, abrasivi, vetro, ceramica) are not distinguished.
+    TERMINATION NOTICE: art. 62 (Chimica - Concia), operai of levels A to D 6 or 15 working days; impiegati and qualifica speciale by area and service; quadri 4 months; the indemnity in the TFR base. Levels B, C and D hold operai and impiegati: the file gives each the category of its level (operaio for B and C, impiegato for D) and the engine admits no other, so the notice of an impiegato of B or C, or of an operaio of D, is not reached. From 23 February 2026 a resignation after certified training paid by the company adds one month (EmploymentPeriod.training_hours above 0; 0 for none or when the company waives it). A withdrawal at the end of the apprenticeship gives one month (apprentice_end_days); a withdrawal during it, one month too in the text, still takes the band of the level. The other sectors of the unified CCNL (plastica e gomma, abrasivi, vetro, ceramica) are not distinguished.
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Applies when:** `termination_notice` applies; contract type in apprentice.
 
     **Remediation:** Give the notice rules a term for an apprentice who leaves before the end of the training (one month, art. 62); meanwhile state the notice given in the event.
 
@@ -322,6 +315,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     APPRENTICESHIP. Apprendistato professionalizzante per sotto-inquadramento (D.Lgs. 81/2015). Durata massima 36 mesi, uniforme per tutti i livelli e sub-settori. Struttura: primo periodo (mesi 1-10) a 2 livelli sotto la destinazione; secondo periodo (mesi 11 a fine contratto) a 1 livello sotto la destinazione; al termine dell'apprendistato l'inquadramento finale è riconosciuto. Tre track modellati: professionalizzante_C_H (C-H, schema standard 2→1), professionalizzante_B (destinazione B: capped ad A per assenza di livelli inferiori, periodo unico), professionalizzante_A (destinazione A: resta ad A per tutta la durata). Fonte primaria: schede CNEL B018 direzionelavoro.it (ottobre 2023), voce (g) art. 1 Cap. I. Confermato invariato dal rinnovo 23/02/2026 (Confapi Padova circolare): apprendistato non oggetto di modifica.
     
     APPRENTICE SENIORITY (Art. 1 Disciplina dell'apprendistato, p. 4 of the renewal of 26 July 2016): the apprenticeship does not count for the institutes tied to seniority; no increment during it (seniority_increments.apprentice_amount 0.00).
+    
+    SICKNESS 2026 (ipotesi of 23 February 2026, art. 45 Chimica - Concia, PDF p. 11, https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf, sha256 25943682585c00199c06bfdc8e6310e32d2d2742e5e61aa766176deca9f5a2c1): 'Per i lavoratori con disabilità certificata ai sensi della Legge n. 68/99 [...] il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni. Durante tale ulteriore periodo [...] non decorrerà la retribuzione e l'anzianità in riferimento ad ogni istituto'. The 90 days are working days as the comporto they lengthen, at rate 0, for a worker with the role certified_disability (cumulation.disability). The engine does not stop the seniority of those days: ratei, TFR and increments go on as on the other sick days, and the run says so (issue sickness_disability_accrual_not_stopped). The aspettativa for grave cases (6, from 2026 10 months) is unpaid.
     
 
 ## Raw data

@@ -55,6 +55,7 @@ __all__ = [
     "daily_hours_before",
     "daily_overtime_before",
     "follows_night_shift",
+    "shift_known",
 ]
 
 _HOURS_IN_A_DAY = Decimal(24)
@@ -169,11 +170,27 @@ def follows_night_shift(
     """
     if hours is None:
         return True
-    dates = {event.event_date, event.event_date - timedelta(days=1)}
     return any(
-        s.kind is ShiftKind.NIGHT and s.hours == hours and s.event_date in dates
-        for s in day.shifts
+        s.kind is ShiftKind.NIGHT and s.hours == hours for s in _shifts_of(event, day)
     )
+
+
+def shift_known(event: OvertimeEvent, day: DayEvents) -> bool:
+    """Whether the run states the shift ``event`` may be added to.
+
+    Returns:
+        ``True`` with a shift of stated kind and hours, at most a day's, on
+        the date of the event or on the day before.
+    """
+    return any(
+        s.kind is not None and s.hours is not None and s.hours <= _HOURS_IN_A_DAY
+        for s in _shifts_of(event, day)
+    )
+
+
+def _shifts_of(event: OvertimeEvent, day: DayEvents) -> tuple[ShiftWorkEvent, ...]:
+    dates = {event.event_date, event.event_date - timedelta(days=1)}
+    return tuple(s for s in day.shifts if s.event_date in dates)
 
 
 def _rest_day_hours(event: OvertimeEvent, day: DayEvents) -> Decimal | None:

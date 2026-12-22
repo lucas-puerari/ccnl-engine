@@ -47,7 +47,6 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_hired_by_1990_text.py::test_the_ferie_of_the_workers_hired_by_july_1990[impiegato]",
         "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_hired_by_1990_text.py::test_the_ferie_of_the_workers_hired_by_july_1990[quadro]",
-        "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_hired_by_1990_text.py::test_the_ferie_of_the_workers_hired_by_july_1990[stated-impiegato]",
         "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_hired_by_1990_text.py::test_the_ferie_of_the_workers_hired_by_july_1990[hired-in-august]",
         "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_hired_by_1990_text.py::test_the_ferie_of_the_workers_hired_by_july_1990[operaio]"
       ],
@@ -92,9 +91,9 @@
     {
       "id": "apprentice_notice_during_training",
       "institute": "termination_notice",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "TERMINATION NOTICE: art. 62 (Chimica - Concia), operai of levels A to D 6 or 15 working days; impiegati and qualifica speciale by area and service; quadri 4 months; the indemnity in the TFR base. Levels B, C and D hold operai and impiegati: the level's category is the default, an impiegato of B or C, or an operaio of D, states Employment.category. From 23 February 2026 a resignation after certified training paid by the company adds one month (EmploymentPeriod.training_hours above 0; 0 for none or when the company waives it). A withdrawal at the end of the apprenticeship gives one month (apprentice_end_days); a withdrawal during it, one month too in the text, still takes the band of the level. The other sectors of the unified CCNL (plastica e gomma, abrasivi, vetro, ceramica) are not distinguished.",
+      "variant": "apprentice",
+      "discriminant": "applies_when.trigger = run",
+      "rule": "TERMINATION NOTICE: art. 62 (Chimica - Concia), operai of levels A to D 6 or 15 working days; impiegati and qualifica speciale by area and service; quadri 4 months; the indemnity in the TFR base. Levels B, C and D hold operai and impiegati: the file gives each the category of its level (operaio for B and C, impiegato for D) and the engine admits no other, so the notice of an impiegato of B or C, or of an operaio of D, is not reached. From 23 February 2026 a resignation after certified training paid by the company adds one month (EmploymentPeriod.training_hours above 0; 0 for none or when the company waives it). A withdrawal at the end of the apprenticeship gives one month (apprentice_end_days); a withdrawal during it, one month too in the text, still takes the band of the level. The other sectors of the unified CCNL (plastica e gomma, abrasivi, vetro, ceramica) are not distinguished.",
       "calculation": "ccnl/chimica-affini-pmi-unionchimica:coverage.notes",
       "state": "absent",
       "remediation": "Give the notice rules a term for an apprentice who leaves before the end of the training (one month, art. 62); meanwhile state the notice given in the event.",
@@ -270,22 +269,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "No clause-specific bundle value and engine calculation found for Art. 35 (monthly_by_parameter; cited: ha diritto ad un'indennità di cassa). Encode the cited conditions and values, wire the engine path, and collect an exact this-CCNL pytest node for 2026–2027."
-    },
-    {
-      "id": "disability_days_seniority",
-      "institute": "sickness",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "SICKNESS 2026 (ipotesi of 23 February 2026, art. 45 Chimica - Concia, PDF p. 11, https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf, sha256 25943682585c00199c06bfdc8e6310e32d2d2742e5e61aa766176deca9f5a2c1): 'Per i lavoratori con disabilità certificata ai sensi della Legge n. 68/99 [...] il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni. Durante tale ulteriore periodo [...] non decorrerà la retribuzione e l'anzianità in riferimento ad ogni istituto'. The 90 days are working days as the comporto they lengthen, at rate 0, for a worker with the role certified_disability (cumulation.disability). The engine does not stop the seniority of those days: ratei, TFR and increments go on as on the other sick days. The aspettativa for grave cases (6, from 2026 10 months) is unpaid.",
-      "calculation": "ccnl/chimica-affini-pmi-unionchimica:coverage.notes",
-      "state": "absent",
-      "remediation": "Stop the accrual of every institute on the days of cumulation.disability of this CCNL; meanwhile adjust the ratei of those months by hand.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "chimica-affini-pmi-unionchimica/disability_days_seniority"
-        ]
-      }
     },
     {
       "id": "fixed_allowances_polyvalence_company",
@@ -815,7 +798,11 @@
       "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
       "state": "unverified",
-      "scenarios": [],
+      "scenarios": [
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_unionchimica_disability.py::test_the_ninety_working_days[first-day]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_unionchimica_disability.py::test_the_ninety_working_days[ninetieth]",
+        "tests/mutation/ccnl_engine/sickness/cumulation/test_unionchimica_disability.py::test_the_ninety_working_days[ninety-first]"
+      ],
       "remediation": "The 90 unpaid working days are encoded (cumulation.disability) and tested in tests/mutation/ccnl_engine/sickness/cumulation/test_unionchimica_disability.py. Still open: the clause stops 'l'anzianità in riferimento ad ogni istituto' on those days, and the engine goes on accruing ratei, TFR and seniority."
     },
     {
@@ -946,7 +933,9 @@
       "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "unverified",
-      "scenarios": [],
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_chimica_pmi.py::test_the_end_of_an_apprenticeship_gives_one_month"
+      ],
       "remediation": "One month (art. 62, PDF p. 261) at the end of the training is encoded (apprentice_end_days). Still open: a withdrawal during the training takes the band of the level, not the month; it needs a term for it in the notice rules."
     },
     {

@@ -71,7 +71,7 @@ E.D.R., eventuali elementi derivanti dalla contrattazione di secondo livello: |
 | 2026-12-10 | claude-opus-5-5 (ai) | The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text. | corrected | OT_DIURNO_EXTRA (30% past 48 hours) had threshold 8 where the engine reads total weekly hours, and OT_DIURNO paid 20% for the 41st to 48th hour. Art. 33 (p. 53) pays all overtime at 30% and the Protocollo of 13 January 2024 (allegato 2, pp. 74-75) brought the 41st-48th hour tier to 30% from 1 February 2024: OT_DIURNO is now 30% and OT_DIURNO_EXTRA, identical to it, is removed. |
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 54 notice against the full 2025 agreement and its level classifications | confirmed | Art. 54 sets calendar days, with distinct clerical and other personnel durations; no service threshold or special start is stated. |
 | 2026-12-22 | claude-opus-5-6 (ai) | The start of the seven national production premiums, art. 50 bis (PDF pp. 64-65). | corrected | The seven amounts were a gap from 1 January 2023 to 31 January 2024; the table dates them from 1 August 1995 in lire and 28 February 2002 in euro: 35.20, 32.54, 30.09, 28.04, 23.55, 20.79 and 17.60 a month apply from the first day of the file. |
-| 2026-12-22 | claude-opus-5-6 (ai) | The notice of art. 54 (PDF p. 66) against the job examples of art. 23 (PDF pp. 38-39). | corrected | The 30 days were kept to levels I and II: an impiegato of IIIA to VI had no notice band. The clause goes by category at every level: 30 calendar days for the impiegati, 15 for the others.<br>No clause sets the day the notice starts from: day_after stays, as a general rule on terms. |
+| 2026-12-22 | claude-opus-5-6 (ai) | The notice of art. 54 (PDF p. 66) against the job examples of art. 23 (PDF pp. 38-39). | corrected | The 30 days were kept to levels I and II: an impiegato of IIIA to VI had no notice band. The clause goes by category at every level: 30 calendar days for the impiegati, 15 for the others.<br>The levels IIIB, IV and V were operaio only and the engine refused an impiegato there: art. 23 lists clerical and manual jobs at each, so their category is left to the caller. IIIA (capo squadra) and VI (manovalanza) stay operaio, I and II impiegato.<br>No clause sets the day the notice starts from: day_after stays, as a general rule on terms. |
 
 ## Salary table
 
@@ -304,7 +304,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     HOURLY RATE: Art. 50 bis defines the official quota oraria as minimo_tabellare/173 (base only). work_rules.time_supplements.hourly_base_method is minimo_tabellare, so a derived hourly base leaves PREMIO_PROD out; while the hourly base provenance is not verified the engine derives none and overtime and absences take the caller's hourly rate. Monthly and annual figures are unaffected. (review of 2026-10-30)
     
-    TERMINATION NOTICE: art. 54 goes by category. The levels IIIA to VI are manual by default (levels[*].category) and give 15 days: an impiegato of these levels states Employment.category and gets 30.
+    TERMINATION NOTICE: art. 54 goes by category. The levels IIIB, IV and V hold clerical and manual jobs (art. 23), so they fix no category: state Employment.category; without it the notice is not computed.
     
 
 ## Raw data

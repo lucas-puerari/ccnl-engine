@@ -169,6 +169,35 @@ def _unpaid(cohort: HireCohort, work: CCNLWorkRules) -> bool:
     )
 
 
+def _unplaced(cohort: HireCohort, hired_on: date | None) -> CalculationIssue:
+    """Return the issue of a fact ``cohort`` needs and the run does not state.
+
+    Returns:
+        An incomplete issue on the hire date, else on the province of work.
+    """
+    what, fact, capability, field = (
+        ("hire date", "seniority", "seniority", "Employment.employment_period")
+        if hired_on is None
+        else (
+            "province of work",
+            "work_province",
+            "sickness",
+            "PeriodFacts.work_province",
+        )
+    )
+    return CalculationIssue(
+        code="hire_cohort_unknown",
+        capability=capability,
+        message=(
+            "the CCNL keeps its own rules for the workers hired by "
+            f"{cohort.hired_until.isoformat()} and the {what} is not "
+            f"stated: the run applies the rules of the CCNL; state {field}"
+        ),
+        status=CalculationStatus.INCOMPLETE,
+        fact=fact,
+    )
+
+
 def cohort_issue(ctx: RunContext) -> CalculationIssue | None:
     """Return the issue of a hire cohort the run cannot place the worker in.
 
@@ -181,33 +210,13 @@ def cohort_issue(ctx: RunContext) -> CalculationIssue | None:
     request = ctx.request
     ccnl = ctx.contract.ccnl
     work = ccnl.work_rules
+    if work is None:
+        return None
     hired_on = hire_date(request.employment_period, request.seniority)
-    for cohort in () if work is None else work.hire_cohorts:
+    for cohort in work.hire_cohorts:
         held = _holds(cohort, ccnl, request, hired_on)
-        if held is None and work is not None and _unpaid(cohort, work):
-            continue
-        if held is None:
-            what, fact = (
-                ("hire date", "seniority")
-                if hired_on is None
-                else ("province of work", "work_province")
-            )
-            return CalculationIssue(
-                code="hire_cohort_unknown",
-                capability="seniority" if hired_on is None else "sickness",
-                message=(
-                    "the CCNL keeps its own rules for the workers hired by "
-                    f"{cohort.hired_until.isoformat()} and the {what} is not "
-                    "stated: the run applies the rules of the CCNL; state "
-                    + (
-                        "Employment.employment_period"
-                        if hired_on is None
-                        else "PeriodFacts.work_province"
-                    )
-                ),
-                status=CalculationStatus.INCOMPLETE,
-                fact=fact,
-            )
         if held:
             return None
+        if held is None and not _unpaid(cohort, work):
+            return _unplaced(cohort, hired_on)
     return None

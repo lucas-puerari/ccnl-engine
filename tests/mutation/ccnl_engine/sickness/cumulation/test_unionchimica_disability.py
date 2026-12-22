@@ -14,6 +14,7 @@ renewal, in force from 1 January 2026 (art. 77): nothing is added.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -21,11 +22,15 @@ import pytest
 
 from ccnl_engine.calendar.holiday.loaders import load_national_holidays
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
+from ccnl_engine.sickness.cumulation.extended import disability_unpaid
+from ccnl_engine.sickness.cumulation.handlers import cumulation_issues
 from ccnl_engine.sickness.cumulation.results import cumulation_report
 from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment
 from ccnl_engine.sickness.cumulation.worker import SicknessWorker
 from ccnl_engine.sickness.models import SicknessEpisode
+from ccnl_engine.sickness.term.rules import SicknessTerms
 
 _START = date(2026, 1, 12)
 _LATE = date(2025, 12, 15)
@@ -91,3 +96,48 @@ def test_an_unstated_disability_is_asked_for() -> None:
     assert cumulation_report(treatment, (_START, _START)).disability_reach
     last = date(2026, 5, 20)
     assert not cumulation_report(treatment, (last, last)).disability_reach
+
+
+@pytest.mark.parametrize(
+    ("first", "last", "disabled", "unpaid"),
+    [
+        (_START, _START, True, True),
+        (date(2026, 5, 19), date(2026, 5, 31), True, True),
+        (date(2026, 5, 20), date(2026, 5, 31), True, False),
+        (_START, _START, False, False),
+        (_START, _START, None, False),
+    ],
+)
+def test_the_days_without_seniority_are_reported(
+    first: date, last: date, disabled: bool | None, unpaid: bool
+) -> None:
+    """The seniority stops "in riferimento ad ogni istituto" on those days.
+
+    The run goes on accruing on those days, and says so.
+    """
+    treatment = _treatment(_START, disabled=disabled)
+    report = cumulation_report(treatment, (first, last))
+    issues = cumulation_issues(treatment.episode, report, SicknessTerms())
+
+    assert report.disability_unpaid is unpaid
+    codes = {i.code: i for i in issues}
+    code = "sickness_disability_accrual_not_stopped"
+    assert (code in codes) is unpaid
+    if unpaid:
+        assert codes[code].status is CalculationStatus.PROVISIONAL
+        assert codes[code].fact is None
+        assert "'now': a certified disability keeps days" in codes[code].message
+
+
+def test_paid_disability_days_are_not_reported() -> None:
+    """At a rate, or without the clause, no seniority stops."""
+    treatment = _treatment(_START, disabled=True)
+    rule = treatment.cumulation.disability
+    assert rule is not None
+    paid = rule.model_copy(update={"rate": Decimal("0.5")})
+    span = (_START, _START)
+
+    for clause in (paid, None):
+        cumulation = treatment.cumulation.model_copy(update={"disability": clause})
+        other = replace(treatment, cumulation=cumulation)
+        assert disability_unpaid(other, span) is False

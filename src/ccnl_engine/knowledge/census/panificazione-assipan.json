@@ -793,7 +793,8 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_assipan_notice_category_text.py::test_the_notice_goes_by_category_at_every_level[impiegati]"
+        "tests/knowledge/ccnl_engine/termination/test_assipan_notice_category_text.py::test_the_notice_goes_by_category_at_every_level[impiegati]",
+        "tests/knowledge/ccnl_engine/termination/test_assipan_notice_category_text.py::test_the_indemnity_of_a_level_iv_worker[impiegato]"
       ],
       "remediation": "Recheck art. 54 at the next renewal."
     },

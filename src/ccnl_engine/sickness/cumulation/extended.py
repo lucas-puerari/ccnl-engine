@@ -27,6 +27,7 @@ if TYPE_CHECKING:
 __all__ = [
     "disability_day",
     "disability_unknown",
+    "disability_unpaid",
     "full_pay_days",
     "pay_count",
     "pay_excluded",
@@ -138,6 +139,20 @@ def disability_day(
         rate=rule.rate,
         carenza_rate=min(ccnl_day.carenza_rate, rule.rate),
     )
+
+
+def disability_unpaid(treatment: CumulativeTreatment, span: tuple[date, date]) -> bool:
+    """Whether a day of ``span`` is kept by a disability without pay.
+
+    Returns:
+        ``True`` with a day of the extension of a disabled worker, when the
+        CCNL pays those days nothing (Unionchimica-Confapi art. 45).
+    """
+    rule = treatment.cumulation.disability
+    if rule is None or rule.rate or treatment.worker.disabled is not True:
+        return False
+    days = range((span[1] - span[0]).days + 1)
+    return any(_extension(treatment, span[0] + timedelta(days=n)) for n in days)
 
 
 def disability_unknown(treatment: CumulativeTreatment, day: date) -> bool:

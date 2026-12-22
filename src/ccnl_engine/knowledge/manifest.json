@@ -286,7 +286,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/aziende-termali-federterme",
       "ruleset_version": "2024.1",
-      "source_hash": "236686a0185dd0ff4c543f96a7aa1da1f69d5fe1b1a4bdea9942db9480aec137",
+      "source_hash": "acffe0c743dffcfece435de2872032929655201c113a58550d239b21bc2c8270",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/aziende-termali-federterme.json.gz"
@@ -439,7 +439,7 @@
       "valid_to": "2028-12-31",
       "ruleset_id": "ccnl/chimica-affini-pmi-unionchimica",
       "ruleset_version": "2026.2",
-      "source_hash": "538d017bcc80e1ce1134a37a4ab846b28a925fe7b09dd7ed562c28305a42923c",
+      "source_hash": "945cdfe14486b1c4ed266af5d3c7da58535f0f74948bcac1eb5b499d268606ff",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/chimica-affini-pmi-unionchimica.json.gz"
@@ -918,7 +918,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/farmacie-municipalizzate-assofarm",
       "ruleset_version": "2026.2",
-      "source_hash": "ed0a6641841f9b4827e1d09f3136d194b2745732c95d84d5bfb610ebfa1b0ec5",
+      "source_hash": "f329c17354978a108b4eb79fed276c909446e26fe662ff266c8871e1132624de",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/farmacie-municipalizzate-assofarm.json.gz"
@@ -1700,7 +1700,7 @@
       "valid_to": "2026-12-31",
       "ruleset_id": "ccnl/panificazione-assipan",
       "ruleset_version": "2026.2",
-      "source_hash": "6889624f552608469343c5d7367e3405238ea374c2fe337b377598641b7d0a69",
+      "source_hash": "39e56733fd74fd226b82c586e6d11f35297ac23998bd3c836771f40c7c19411d",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/panificazione-assipan.json.gz"
@@ -2901,7 +2901,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "04fbfc9a77bd4d097b2052bd73f4d0798880720836914cbc6488fb4360428c80",
+      "source_hash": "f2a2df67d1d5e8c7037b73af3402d1cb3aaf8369394f645fce3d2d3e462d39e7",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/chimica-affini-pmi-unionchimica.json.gz",
@@ -4381,7 +4381,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "a9f02fa0eed1881e1541b834486dbb0e1247c37ecc3af70e1f503edbe28e7012",
+      "source_hash": "449b6d1df201a01c5d2972c22cf7cb9f534d529b07ebc6faebc31829755048f1",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/panificazione-assipan.json.gz",

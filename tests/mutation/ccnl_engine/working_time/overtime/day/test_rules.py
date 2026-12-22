@@ -23,6 +23,7 @@ from ccnl_engine.working_time.overtime.day.rules import (
     daily_hours_before,
     daily_overtime_before,
     follows_night_shift,
+    shift_known,
 )
 
 _DAY = date(2026, 3, 10)
@@ -231,3 +232,24 @@ def test_the_overtime_added_to_a_night_shift(
 def test_no_shift_stated_is_no_night_shift() -> None:
     """Without the shift work of the run the overtime follows none."""
     assert not follows_night_shift(_event("2"), DayEvents(), Decimal(8))
+
+
+@pytest.mark.parametrize(
+    ("shift_day", "hours", "kind", "known"),
+    [
+        (_DAY, "8", ShiftKind.DAY, True),
+        (_DAY - timedelta(days=1), "24", _NIGHT, True),
+        (_DAY, "80", _NIGHT, False),
+        (_DAY, "8", None, False),
+        (_DAY, None, _NIGHT, False),
+        (_DAY - timedelta(days=2), "8", _NIGHT, False),
+    ],
+)
+def test_the_shift_of_the_day_is_known(
+    shift_day: date, hours: str | None, kind: ShiftKind | None, known: bool
+) -> None:
+    """One shift with its kind and hours, not a total of the month."""
+    worked = None if hours is None else Decimal(hours)
+    shift = ShiftWorkEvent(shift_day, Decimal(0), worked, kind)
+
+    assert shift_known(_event("2"), DayEvents(shifts=(shift,))) is known

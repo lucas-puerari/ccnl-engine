@@ -433,7 +433,7 @@
         "scope": "Level 1C from 1 July 2024: Allegato B of the CCNL 2022-2024 (PDF p. 44) and of the renewal of 15 September 2026 (PDF p. 21).",
         "independence": "same_process",
         "checked": [
-          "levels.1C.base_salary"
+          "levels.*.base_salary"
         ],
         "outcome": "corrected",
         "sources": [
@@ -447,7 +447,7 @@
           }
         ],
         "findings": [
-          "The base pay was 2,266.37, the sum of the tranches; both tables print 2,266.38. The other levels of the column match."
+          "The base pay of 1C was 2,266.37, the sum of the tranches; both tables print 2,266.38. The other ten levels match the columns of 1 July 2022, 2023 and 2024 on p. 44."
         ]
       }
     ]
@@ -3838,7 +3838,7 @@
     "effective_from": "2022-07-01",
     "source": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
     "verification_status": "unverified",
-    "source_hash": "ed0a6641841f9b4827e1d09f3136d194b2745732c95d84d5bfb610ebfa1b0ec5",
+    "source_hash": "f329c17354978a108b4eb79fed276c909446e26fe662ff266c8871e1132624de",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

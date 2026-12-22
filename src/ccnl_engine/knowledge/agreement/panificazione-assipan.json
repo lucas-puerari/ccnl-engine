@@ -88,7 +88,7 @@
       {
         "kind": "info",
         "capability": "termination_notice",
-        "text": "TERMINATION NOTICE: art. 54 goes by category. The levels IIIA to VI are manual by default (levels[*].category) and give 15 days: an impiegato of these levels states Employment.category and gets 30."
+        "text": "TERMINATION NOTICE: art. 54 goes by category. The levels IIIB, IV and V hold clerical and manual jobs (art. 23), so they fix no category: state Employment.category; without it the notice is not computed."
       }
     ]
   },
@@ -294,7 +294,8 @@
         "scope": "The notice of art. 54 (PDF p. 66) against the job examples of art. 23 (PDF pp. 38-39).",
         "independence": "same_process",
         "checked": [
-          "work_rules.notice"
+          "work_rules.notice",
+          "levels.*.category"
         ],
         "outcome": "corrected",
         "sources": [
@@ -305,6 +306,7 @@
         ],
         "findings": [
           "The 30 days were kept to levels I and II: an impiegato of IIIA to VI had no notice band. The clause goes by category at every level: 30 calendar days for the impiegati, 15 for the others.",
+          "The levels IIIB, IV and V were operaio only and the engine refused an impiegato there: art. 23 lists clerical and manual jobs at each, so their category is left to the caller. IIIA (capo squadra) and VI (manovalanza) stay operaio, I and II impiegato.",
           "No clause sets the day the notice starts from: day_after stays, as a general rule on terms."
         ]
       }
@@ -922,7 +924,7 @@
           "apprenticeship_pct_relevant": false
         }
       ],
-      "category": "operaio",
+      "category": null,
       "provenance": {
         "status": "derived",
         "location": {
@@ -1160,7 +1162,7 @@
           "apprenticeship_pct_relevant": false
         }
       ],
-      "category": "operaio",
+      "category": null,
       "provenance": {
         "status": "derived",
         "location": {
@@ -1398,7 +1400,7 @@
           "apprenticeship_pct_relevant": false
         }
       ],
-      "category": "operaio",
+      "category": null,
       "provenance": {
         "status": "derived",
         "location": {
@@ -2182,7 +2184,7 @@
     "effective_until": "2026-12-31",
     "source": "https://www.assipan.it/contratto-collettivo-nazionale-lavoro/",
     "verification_status": "unverified",
-    "source_hash": "6889624f552608469343c5d7367e3405238ea374c2fe337b377598641b7d0a69",
+    "source_hash": "39e56733fd74fd226b82c586e6d11f35297ac23998bd3c836771f40c7c19411d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

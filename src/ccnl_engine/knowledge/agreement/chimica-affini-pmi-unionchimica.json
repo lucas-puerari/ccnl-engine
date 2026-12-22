@@ -88,28 +88,22 @@
         "text": "APPRENTICE SENIORITY (Art. 1 Disciplina dell'apprendistato, p. 4 of the renewal of 26 July 2016): the apprenticeship does not count for the institutes tied to seniority; no increment during it (seniority_increments.apprentice_amount 0.00)."
       },
       {
-        "kind": "simplification",
+        "kind": "info",
         "capability": "sickness",
-        "text": "SICKNESS 2026 (ipotesi of 23 February 2026, art. 45 Chimica - Concia, PDF p. 11, https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf, sha256 25943682585c00199c06bfdc8e6310e32d2d2742e5e61aa766176deca9f5a2c1): 'Per i lavoratori con disabilità certificata ai sensi della Legge n. 68/99 [...] il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni. Durante tale ulteriore periodo [...] non decorrerà la retribuzione e l'anzianità in riferimento ad ogni istituto'. The 90 days are working days as the comporto they lengthen, at rate 0, for a worker with the role certified_disability (cumulation.disability). The engine does not stop the seniority of those days: ratei, TFR and increments go on as on the other sick days. The aspettativa for grave cases (6, from 2026 10 months) is unpaid.",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "disability_days_seniority",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Stop the accrual of every institute on the days of cumulation.disability of this CCNL; meanwhile adjust the ratei of those months by hand.",
-          "status": "open"
-        }
+        "text": "SICKNESS 2026 (ipotesi of 23 February 2026, art. 45 Chimica - Concia, PDF p. 11, https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf, sha256 25943682585c00199c06bfdc8e6310e32d2d2742e5e61aa766176deca9f5a2c1): 'Per i lavoratori con disabilità certificata ai sensi della Legge n. 68/99 [...] il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni. Durante tale ulteriore periodo [...] non decorrerà la retribuzione e l'anzianità in riferimento ad ogni istituto'. The 90 days are working days as the comporto they lengthen, at rate 0, for a worker with the role certified_disability (cumulation.disability). The engine does not stop the seniority of those days: ratei, TFR and increments go on as on the other sick days, and the run says so (issue sickness_disability_accrual_not_stopped). The aspettativa for grave cases (6, from 2026 10 months) is unpaid."
       },
       {
         "kind": "simplification",
-        "text": "TERMINATION NOTICE: art. 62 (Chimica - Concia), operai of levels A to D 6 or 15 working days; impiegati and qualifica speciale by area and service; quadri 4 months; the indemnity in the TFR base. Levels B, C and D hold operai and impiegati: the level's category is the default, an impiegato of B or C, or an operaio of D, states Employment.category. From 23 February 2026 a resignation after certified training paid by the company adds one month (EmploymentPeriod.training_hours above 0; 0 for none or when the company waives it). A withdrawal at the end of the apprenticeship gives one month (apprentice_end_days); a withdrawal during it, one month too in the text, still takes the band of the level. The other sectors of the unified CCNL (plastica e gomma, abrasivi, vetro, ceramica) are not distinguished.",
+        "text": "TERMINATION NOTICE: art. 62 (Chimica - Concia), operai of levels A to D 6 or 15 working days; impiegati and qualifica speciale by area and service; quadri 4 months; the indemnity in the TFR base. Levels B, C and D hold operai and impiegati: the file gives each the category of its level (operaio for B and C, impiegato for D) and the engine admits no other, so the notice of an impiegato of B or C, or of an operaio of D, is not reached. From 23 February 2026 a resignation after certified training paid by the company adds one month (EmploymentPeriod.training_hours above 0; 0 for none or when the company waives it). A withdrawal at the end of the apprenticeship gives one month (apprentice_end_days); a withdrawal during it, one month too in the text, still takes the band of the level. The other sectors of the unified CCNL (plastica e gomma, abrasivi, vetro, ceramica) are not distinguished.",
         "capability": "termination_notice",
         "monetary_impact": "yes",
         "limitation": {
           "variant": "apprentice_notice_during_training",
           "applies_when": {
-            "trigger": "outside_input"
+            "trigger": "run",
+            "contract_types": [
+              "apprentice"
+            ]
           },
           "remediation": "Give the notice rules a term for an apprentice who leaves before the end of the training (one month, art. 62); meanwhile state the notice given in the event.",
           "status": "open"
@@ -2654,7 +2648,7 @@
     "effective_until": "2028-12-31",
     "source": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "538d017bcc80e1ce1134a37a4ab846b28a925fe7b09dd7ed562c28305a42923c",
+    "source_hash": "945cdfe14486b1c4ed266af5d3c7da58535f0f74948bcac1eb5b499d268606ff",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -4099,7 +4093,7 @@
             "section": "Art. 21 - Ferie, Chimica - Concia e settori accorpati",
             "quote": "A. fino a 10 anni: 4 settimane. B. da oltre 10 a 18 anni: - lavoratori di cui al gruppo 4) dell'art. 11: 4 settimane + 3 giorni dal 1.1.1997. - lavoratori di cui gruppi 1), 2) e 3) dell'art. 11; 5 settimane; C. oltre i 18 anni: - lavoratori di cui al gruppo 4) dell'art. 11: 5 settimane dal 1.1.1996. - lavoratori di cui ai gruppi 1), 2) e 3) dell'art. 11 assunti fino al 31.7.1990: 5 settimane + 2 giorni. - lavoratori di cui ai gruppi 1), 2) e 3) dell'art. 11 assunti dal 01.8.1990: 5 settimane."
           },
-          "transformation": "Art. 21 C: five weeks of five working days plus two days, 27 days, for the groups 1), 2) and 3) of art. 11 hired by 31 July 1990. The text asks for more than 18 years of service: every worker hired by that day passed them by August 2008, before the first day of this file, so the days are flat. The operai (group 4) keep 25. A worker of group 3 (qualifica speciale) states Employment.category impiegato.",
+          "transformation": "Art. 21 C: five weeks of five working days plus two days, 27 days, for the groups 1), 2) and 3) of art. 11 hired by 31 July 1990. The text asks for more than 18 years of service: every worker hired by that day passed them by August 2008, before the first day of this file, so the days are flat. The operai (group 4) keep 25. The category is that of the level: the levels A, B and C are operai in this file.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
