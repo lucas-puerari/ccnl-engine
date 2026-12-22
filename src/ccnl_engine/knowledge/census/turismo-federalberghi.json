@@ -393,7 +393,7 @@
       "calculation": "contract_increase_modulation",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Collect qualifying signed territorial crisis agreement and model alternative scheduling of contract wage increases."
+      "remediation": "Art. 15 owes no amount: it lets a territorial agreement, signed by the national organisations too, stagger the increases of the CCNL in an area in crisis they have ascertained. Missing: such an agreement in force (none in the sources at hand). With one, model its own dates of the increases of art. 152 for the firms it covers."
     },
     {
       "id": "daily_hourly_divisors_forty_hour_week",
@@ -446,7 +446,7 @@
       "calculation": "equalisation_element",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model continuing level-based result award, six-month enrollment, actual days, part-time and post-July-2024 absorption."
+      "remediation": "Art. 13 cc. 1-9 (2024 pp. 10-11, read on the page images): A and B 296, 1-3 251, 4-5 222, 6S-7 178 EUR, for firms with no integrative agreement, but c. 3 ties the payment to the objectives 'definiti con accordo integrativo' and c. 4 to the dates 'stabilite nei contratti integrativi': without one nothing falls due, and cc. 10-14 then owe the guarantee element of November 2027, which is modelled. Needs a fact of the employer (the month an agreement sets and the share of the objectives reached); the days worked, part time and absorption of cc. 5-8 are those of the guarantee element."
     },
     {
       "id": "equalisation_element_legacy_march_2016",
@@ -921,12 +921,17 @@
         "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
         "section": "Arts. 244–247"
       },
-      "discriminant": "hotel employee and employer joint-commission contribution",
+      "discriminant": "EmployerProfile.contractual_funds",
       "rule": "ccnl/turismo-federalberghi:joint_commission_contribution",
       "calculation": "joint_commission_contribution",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Confirm contribution collection and historical dates; account for 0.10% each party on paid salary, distinct from bilateral 0.20%."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_turismo_covelco_text.py::test_each_party_pays_a_tenth_of_a_percent[june]",
+        "tests/knowledge/ccnl_engine/fund/test_turismo_covelco_text.py::test_each_party_pays_a_tenth_of_a_percent[thirteenth]",
+        "tests/knowledge/ccnl_engine/fund/test_turismo_covelco_text.py::test_a_worker_who_refused_leaves_out_both_shares",
+        "tests/knowledge/ccnl_engine/fund/test_turismo_covelco_text.py::test_unnamed_it_is_a_notice"
+      ],
+      "remediation": "Arts. 246-247 (campeggi 284-285): the fund covelco, 0.10% each of the pay of the run, is posted only when the employer names it in EmployerProfile.contractual_funds, with a notice otherwise: art. 249 c. 2 lets a worker refuse in writing, and art. 247 c. 2 then leaves out the firm's share too. INPS code W551 is in the UniEmens annex of 30 November 2026 with no end date; the convention of circular 105/2021 can last to 31 December 2026 at most: recheck the collection in 2027."
     },
     {
       "id": "joint_commission_contribution_local_hotel_optional",
@@ -941,7 +946,7 @@
       "calculation": "joint_commission_contribution",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Collect territorial agreements and model additional locally set levy; honour employee written opt-out where provided."
+      "remediation": "Art. 248 owes no rate: 'è data facoltà' to the provincial associations to add, by local agreements, rates of their own to the 0.10% of art. 247. Missing: a provincial agreement with its rates (none in the sources at hand). With one, add a fund on_statement of that province beside covelco."
     },
     {
       "id": "leave_accrual_hotel_partial_month",
@@ -971,9 +976,9 @@
       "discriminant": "pre_1986_cohort",
       "rule": "ccnl/turismo-federalberghi:legacy_seniority_award",
       "calculation": "legacy_seniority_award",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Recover Annex G rates; model entitlement of workers in service on 31 May 1986."
+      "remediation": "Owed only for periods before the bundled years. Art. 227 keeps the prize for the workers in service on 31 May 1986; Annex G (Federalberghi copy of the 2010 text, sha256 efa7c43d517c, PDF p. 346) pays one month after ten years, one and a half after 15, two after 20 and three 'dopo il terzo decennio', the last step, with 'ratei ulteriori' towards the next step at the end of the employment. Every worker of that cohort completed 30 years by 31 May 2016 and no step follows, so no rateo either. A service interrupted for years is a rare case the caller posts as a BonusEvent"
     },
     {
       "id": "maternity_mandatory_five_month_net_topup",
@@ -1131,7 +1136,7 @@
       "calculation": "monthly_all_inclusive_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Collect applicable territorial agreement; allocate deferred salary monthly without forfait overtime; exclude TFR."
+      "remediation": "Art. 16 owes no amount: territorial bargaining 'può regolamentare, in via sperimentale' a monthly payment of the deferred pay, the TFR left out. Missing: a territorial agreement that does so (none in the sources at hand); it says which items it spreads."
     },
     {
       "id": "night_work_hotel_ordinary",
@@ -1208,9 +1213,9 @@
       "discriminant": "subsequent_appalto_six_month_floor",
       "rule": "ccnl/turismo-federalberghi:outsourced_hotel_cleaning_pay",
       "calculation": "outsourced_hotel_cleaning_pay",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 97 cc. 6-7 (2024 pp. 37-38): a hotel that contracts out the cleaning of rooms must require the contractor to apply to its former permanent employees a 'trattamento economico e normativo complessivamente non inferiore' to the CCNL Turismo, health fund and board and lodging included; c. 7 extends it to later changes of contractor for workers stably assigned for six months; c. 11 excludes holiday villages and open-air complexes. The duty binds the hotel and is checked in the contractor's payroll under another CCNL by an overall comparison, which a single-CCNL payroll run cannot make. Needs a cross-CCNL comparison of two runs (contractor CCNL vs Turismo level of the worker), out of the engine's scope today; the run of the contractor is already computable under its own CCNL."
+      "remediation": "Art. 97 cc. 6-7 (2024 pp. 37-38, read on the page images) bind the hotel in its choice of contractor: 'l'appaltante utilizzerà solo appaltatori che si impegnino a corrispondere' a treatment 'complessivamente non inferiore' to the CCNL Turismo, also at a later change of contractor after six months of stable assignment. The worker is no longer an employee of the hotel: no payslip under this CCNL owes an amount for it. The contractor's payroll runs under the CCNL it applies, and the overall comparison is a duty of the two firms, not an element of pay"
     },
     {
       "id": "overtime_hotel_ordinary",
@@ -1579,7 +1584,7 @@
       "calculation": "result_bonus",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Load the applicable second-level agreement and its objective/variable award."
+      "remediation": "Art. 11 (2024 pp. 8-9, read on the page images) owes no amount: the prize comes from company or territorial bargaining, its amounts are 'variabili e non predeterminabili' (c. 4), and seasonal firms are left out unless local agreements say otherwise (c. 8). Missing: the second-level agreement of the employer."
     },
     {
       "id": "seasonal_hotel_travel_ticket",
@@ -1786,9 +1791,10 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/pension_fund/test_turismo_fonte_text.py::test_the_fonte_contributions[minimum]",
         "tests/knowledge/ccnl_engine/pension_fund/test_turismo_fonte_text.py::test_the_fonte_contributions[raised-to-2]",
-        "tests/knowledge/ccnl_engine/pension_fund/test_turismo_fonte_text.py::test_a_share_below_the_minimum_is_refused"
+        "tests/knowledge/ccnl_engine/pension_fund/test_turismo_fonte_text.py::test_a_share_below_the_minimum_is_refused",
+        "tests/knowledge/ccnl_engine/pension_fund/test_turismo_fonte_text.py::test_the_enrolment_fee_in_the_month_of_joining[turismo-federalberghi]"
       ],
-      "remediation": "Recheck the linked tests against art. 162 c. 4-6 and the Fon.Te. table when either changes; the one-off enrolment fee (15.50) is not modelled"
+      "remediation": "Recheck the linked tests against art. 162 c. 4-6 and the Fon.Te. table when either changes"
     },
     {
       "id": "termination_notice_ordinary_all_levels",
@@ -1907,7 +1913,7 @@
       "calculation": "training_fund",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Confirm effective date via Quadrifor convention then model annual €50 employer and €25 employee contribution."
+      "remediation": "Art. 146 (2010, PDF p. 135 of the Federalberghi copy) sets 75 EUR a year for a quadro, 50 of the firm and 25 of the worker, but c. 3 leaves the start to the parties, 'previa definizione di apposita convenzione'. Missing: that convention or its date. The renewals of 2014 and 2024 do not name Quadrifor, and Quadrifor's page for the firms (aziende.quadrifor.it, December 2026) names only art. 109 of the CCNL Terziario. With the date, a fund as agenzie-viaggio-fiavet art. 141."
     },
     {
       "id": "union_dues_voluntary_one_percent",
@@ -2018,12 +2024,15 @@
         "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
         "section": "Art. 114 commi 5, 8"
       },
-      "discriminant": "extended 12/24-week flexibility or two-week averaging",
-      "rule": "ccnl/turismo-federalberghi:working_time",
+      "discriminant": "Employment.roles 'flessibilita_estesa'",
+      "rule": "ccnl/turismo-federalberghi:work_rules.leave_rules",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 114 c. 8 (2010) is abrogated by art. 114 bis c. 12 of the 2014 renewal ('Il comma 8 dell'articolo 114 nonché gli articoli 115 e 123 del CCNL Turismo 20 febbraio 2010 sono abrogati'): only c. 5 is left, the paid permits raised to 116 h a year for a worker on the extended 12/24-week flexibility. Needs a per-worker fact that the worker is on the extended programme (none exists: the permit pool of art. 111 is taken from the bundle for all workers) and the 116 h entitlement in LeaveRules keyed on it; then a test of the yearly permit accrual (116 / 12 a month)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_turismo_extended_flexibility_text.py::test_the_pool_of_a_worker_on_the_programme[turismo-federalberghi]",
+        "tests/knowledge/ccnl_engine/leave/test_turismo_extended_flexibility_text.py::test_the_hours_left_are_paid_at_the_end"
+      ],
+      "remediation": "Art. 114 c. 5: the pool of art. 111 is 116 hours a year for a worker whose Employment.roles hold flessibilita_estesa (PermitRules.raises); a worker whose roles are not stated is not on the programme. C. 8 is repealed by art. 114 bis c. 12 of the 2014 renewal. Recheck the linked tests when art. 114 changes."
     }
   ]
 }

@@ -341,6 +341,53 @@
           ]
         },
         "contribution_base": "tfr_base",
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2010-02-20",
+                "valid_until": null,
+                "value": "11.88"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2010-02-20",
+                "valid_until": null,
+                "value": "3.62"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-turismo-federalberghi-2010",
+                "title": "CCNL Turismo 20 febbraio 2010 (Federalberghi)",
+                "kind": "associazione",
+                "url": "https://www.federalberghi.it/ccnl/ccnl-turismo-20-febbraio-2010.aspx",
+                "sha256": "efa7c43d517ca4be8d13c5ec48cd48cb4106a88262231dbabdd92cc54adfb0a5"
+              },
+              "page": "145",
+              "section": "Art. 162 c. 4 - Previdenza complementare",
+              "quote": "una quota una tantum, non utile ai fini pensionistici, da versarsi all’atto dell’iscrizione, pari a euro 15,50 di cui euro 11,88 a carico dell’azienda e euro 3,62 a carico del lavoratore"
+            },
+            "transformation": "Employer 11.88 and worker 3.62, once, in the month the worker joins the fund (PensionFundEnrolment.enrolled_on); the employer share is a fund contribution (10% solidarity, deduction cap), the worker share is withheld.",
+            "note": "In force today: the Fon.Te. instructions for the firms of 28 November 2025, p. 11 (https://fondofonte.it/wp-content/uploads/2025/11/11_2025_ISTRUZIONI-OPERATIVE-PER-LE-AZIENDE_28.11.25.pdf, sha256 96d5275f584b7f52ffdcd4dcb883370e51cb1886657789cb584564ac6c54916a), set the same split, and its exceptions (cleaning firms, ANASTE, farmacie private, small chemical industry) do not concern this CCNL. The renewals of 2014 and 2024 leave art. 162 as it is.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T19:55:00Z",
+              "effective_from": "2010-02-20",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T19:55:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-turismo-federalberghi-commission-fee-permits"
+            }
+          }
+        },
         "provenance": {
           "status": "verified",
           "location": {
@@ -357,7 +404,7 @@
             "quote": "- 0.55% (di cui lo 0,05% costituisce la quota assocì.'uìva) - deUa retribuzione [...] utile pelo il computo del TFR a emico del datore di lavoro;"
           },
           "transformation": "Worker 0.55% and employer 0.55% of the retribuzione utile per il computo del TFR (art. 162 c.4). The quota of TFR is the worker's choice in PensionFundEnrolment.tfr_to_fund.",
-          "note": "valid_from is the date of the Fon.Te. table of the CCNL (https://fondofonte.it/wp-content/uploads/2022/06/Allegato-1-info-tab-contribuzione.pdf, sha256 e1604b50f245d34b4ea04aa53bb91056f55635b39b8c0935f31f2a79b578d40e: '0,55% 0,55% 29 novembre 1996'). The una tantum of enrolment (15.50) is not modelled.",
+          "note": "valid_from is the date of the Fon.Te. table of the CCNL (https://fondofonte.it/wp-content/uploads/2022/06/Allegato-1-info-tab-contribuzione.pdf, sha256 e1604b50f245d34b4ea04aa53bb91056f55635b39b8c0935f31f2a79b578d40e: '0,55% 0,55% 29 novembre 1996'). The una tantum of enrolment is enrolment_fee.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -660,6 +707,52 @@
             "quote": "A decorrere dal 1° gennaio 2025, la relativa quota contributiva annua è fissata in euro 360 a carico del datore di lavoro e in euro 50 a carico del Quadro. A decorrere dal 1° gennaio 2026, la relativa quota contributiva annua è fissata in euro 380 a carico del datore di lavoro e in euro 50 a carico del Quadro."
           },
           "note": "Not in the repo coverage note. Annual amount; payment schedule set by the QuAS regulation (not checked)."
+        }
+      },
+      {
+        "code": "covelco",
+        "description": "CO.VE.L.CO. - Alberghi, contributo di assistenza per la Commissione nazionale, artt. 244-249 (campeggi: artt. 282-287)",
+        "rate_base": "monthly_pay",
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2010-02-20",
+                "valid_until": null,
+                "value": "0.001"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2010-02-20",
+                "valid_until": null,
+                "value": "0.001"
+              }
+            ]
+          }
+        },
+        "extra_months": true,
+        "on_statement": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-turismo-federalberghi-2010",
+              "title": "CCNL Turismo 20 febbraio 2010 (Federalberghi)",
+              "kind": "associazione",
+              "url": "https://www.federalberghi.it/ccnl/ccnl-turismo-20-febbraio-2010.aspx",
+              "sha256": "efa7c43d517ca4be8d13c5ec48cd48cb4106a88262231dbabdd92cc54adfb0a5"
+            },
+            "page": "191-192",
+            "section": "Artt. 246 e 247 - Modalità di calcolo, Aliquota",
+            "quote": "sulle retribuzioni corrisposte ai lavoratori dipendenti. [...] viene complessivamente fissata nella misura dello 0,20 per cento di cui lo 0,10 per cento a carico dei lavoratori e lo 0,10 per cento a carico del datore di lavoro."
+          },
+          "transformation": "0.10% each of the pay of every run, the extra months included ('retribuzioni corrisposte'). The hotels (artt. 244-249) and the campeggi (artt. 282-287) have the same rates. Art. 249 c. 2: withheld from every worker who does not refuse in writing by the next pay period; art. 247 c. 2: the firm pays as much as its workers do. A refusal therefore leaves out both shares, and the fund is posted only when the employer names it in EmployerProfile.contractual_funds. Distinct from the 0.20% each of the bilateral bodies (art. 23).",
+          "note": "Collection today: INPS circular 105 of 14 July 2021 opens the UniEmens code W551 to the firms of Federalberghi for the 'contributi per assistenza contrattuale stabiliti dai contratti di lavoro', under a convention to 31 December 2023 renewable once for three years; the UniEmens technical annex 4.34.0 of 30 November 2026, p. 189 (https://www.inps.it/content/dam/inps-site/pdf/prestazioni-e-servizi/uniemens-aziende-private/UniemensInd_AllegatoTecnico.pdf, sha256 df82a1f7bc00c3bbe54dfba76e4bafb10c3588631e774a7b29dfb7c77fb6a18a) lists W551 with no end date, while it prints one for the codes that ended. The act of renewal was not found, and the circular gives no rate and speaks of what the firms owe. A trade union summary of the 2014 text reads the rate on the paga base; art. 246, on the way to compute it, says the pay. The worker's share is not left out of the IRPEF base: no rule of art. 51 TUIR was found for it."
         }
       }
     ],
@@ -4894,7 +4987,7 @@
       },
       {
         "kind": "source",
-        "text": "LEGACY SENIORITY PRIZE (art. 227 of the CCNL of 20 February 2010, http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf, sha256 47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4, PDF p. 183, read on the page image): '(1) Il premio di anzianità di cui all'articolo 153 del CCNL 8 luglio 1982 con decorrenza dalla data del 31 maggio 1986 viene soppresso. (2) Vengono fatti salvi i diritti acquisiti dai lavoratori in servizio al 31 maggio 1986 per i quali l'istituto continua a produrre i suoi effetti (allegato G).' No new worker accrues it. Annex G, with the amounts of the closed cohort in service on 31 May 1986, is printed in none of the texts at hand (2010, 2014, 2024): a historical cohort whose preserved prize the caller states as an individual element of the worker (Employment.individual_elements) when it is paid monthly, or as a BonusEvent when it is a lump sum, maintainer criterion of 2026-12-07 on rare and historical cases."
+        "text": "LEGACY SENIORITY PRIZE (art. 227 of the CCNL of 20 February 2010, http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf, sha256 47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4, PDF p. 183, read on the page image): '(1) Il premio di anzianità di cui all'articolo 153 del CCNL 8 luglio 1982 con decorrenza dalla data del 31 maggio 1986 viene soppresso. (2) Vengono fatti salvi i diritti acquisiti dai lavoratori in servizio al 31 maggio 1986 per i quali l'istituto continua a produrre i suoi effetti (allegato G).' No new worker accrues it. Annex G is printed in the Federalberghi copy of the 2010 text (sha256 efa7c43d517ca4be8d13c5ec48cd48cb4106a88262231dbabdd92cc54adfb0a5, PDF p. 346): 'una mensilità di retribuzione dopo un decennio di continuato servizio', 'una mensilità e mezza [...] al compimento del quindicesimo anno', 'due mensilità [...] dopo il secondo decennio', 'tre mensilità [...] dopo il terzo decennio', and after the tenth year, at the end of the employment, 'i ratei ulteriori maturati in frazione di anni'. A worker in service on 31 May 1986 completed the third decade by 31 May 2016, and no step follows it: no run of the bundled years owes the prize or a rateo of it. A service interrupted for years, which would move the third decade, is a rare case the caller states as a BonusEvent (maintainer criterion of 2026-12-07 on rare and historical cases)."
       },
       {
         "kind": "source",
@@ -4913,7 +5006,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "0e88a224a27cd9d10c29e37f7671a080fe7094d46112a6a2ab48924c52d5618d",
+    "source_hash": "7909b79bdb2a9893254fea965e06ac5acb15c29fab6c5bb104b9057da8aad6ad",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5687,6 +5780,39 @@
           ],
           "includes_ex_festivita": true,
           "month_credit": "twenty_sixths",
+          "raises": [
+            {
+              "role": "flessibilita_estesa",
+              "hours": "116",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-turismo-federalberghi-2010",
+                    "title": "CCNL Turismo 20 febbraio 2010 (Federalberghi)",
+                    "kind": "associazione",
+                    "url": "https://www.federalberghi.it/ccnl/ccnl-turismo-20-febbraio-2010.aspx",
+                    "sha256": "efa7c43d517ca4be8d13c5ec48cd48cb4106a88262231dbabdd92cc54adfb0a5"
+                  },
+                  "page": "117-118",
+                  "section": "Art. 114 c. 5 - Flessibilità",
+                  "quote": "Qualora, invece, i sistemi di distribuzione dell'orario prevedano l'estensione dei periodi di cui ai precedenti commi 3 e 4, rispettivamente, a dodici e ventiquattro settimane, per i lavoratori cui si applichi tale sistema il monte ore annuo di permessi di cui all'articolo 111 è elevato a 116 ore."
+                },
+                "transformation": "The yearly pool is raised to 116 hours, whatever it was (104, or 108 of the stabilimenti balneari), for a worker whose Employment.roles hold 'flessibilita_estesa'. The programme needs a joint examination and a notice to the workers (c. 6): a worker whose roles are not stated is not on it.",
+                "note": "In force: art. 114 bis c. 12 of the renewal of 18 January 2014 (p. 16) repeals only c. 8 of art. 114, and the renewal of 2024 does not touch the article.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-22T19:55:00Z",
+                  "effective_from": "2010-02-20",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-22T19:55:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-22-ai-turismo-federalberghi-commission-fee-permits"
+                }
+              }
+            }
+          ],
           "provenance": {
             "status": "verified",
             "location": {
@@ -7408,6 +7534,44 @@
         ],
         "findings": [
           "The extension had no data, so a day past the 90 statutory ones was refused: art. 177 bis cc. 2-6 repeat the 90 statutory days, the indemnity INPS pays through the employer and the hourly half day, and c. 7 adds three more months on request 'con diritto al pagamento di una indennità corrispondente all'ultima retribuzione', with no INPS offset: 90 days paid by the employer at the full fixed pay."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-turismo-federalberghi-commission-fee-permits",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 114, 162, 227, 244-249 and 282-287 and Annex G of the 2010 text, read on the clean Federalberghi copy (PDF pp. 117-118, 145, 184, 191-192, 206-207, 346), against the renewals of 2014 and 2024.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds",
+          "parameters.health_funds",
+          "work_rules.leave_rules.permits"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federalberghi.it/ccnl/ccnl-turismo-20-febbraio-2010.aspx",
+            "sha256": "efa7c43d517ca4be8d13c5ec48cd48cb4106a88262231dbabdd92cc54adfb0a5"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/pdf/prestazioni-e-servizi/uniemens-aziende-private/UniemensInd_AllegatoTecnico.pdf",
+            "sha256": "df82a1f7bc00c3bbe54dfba76e4bafb10c3588631e774a7b29dfb7c77fb6a18a"
+          }
+        ],
+        "findings": [
+          "The Fon.Te. enrolment fee of art. 162 c. 4 was not charged: 11.88 EUR of the firm and 3.62 of the worker in the month of joining.",
+          "The contributo di assistenza of the Commissione nazionale had no data: 0.10% each of the pay, posted only when the employer names it, since a worker may refuse it in writing.",
+          "A worker on the flexibility extended to 12 and 24 weeks accrued 104 hours of permits: art. 114 c. 5 raises the pool to 116.",
+          "The note on the premio di anzianità said Annex G is in none of the texts: it is on p. 346 of the Federalberghi copy. Its last step, the third decade, was reached by 31 May 2016 by every worker it protects."
         ]
       }
     ],
