@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
@@ -11,7 +11,7 @@ import pytest
 
 from ccnl_engine.employment.fixed_term.inputs import FixedTerm
 from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.fund.contractual.policies import ends_within
+from ccnl_engine.fund.contractual.policies import falls_short
 from ccnl_engine.fund.health.models import ContractualFund
 from ccnl_engine.fund.health.rules import excluded
 from ccnl_engine.inputs import EmploymentPeriod, WeeklyHours
@@ -59,11 +59,23 @@ def _ctx(
 
 @pytest.mark.parametrize(
     ("ends", "out"),
-    [(date(2027, 1, 14), True), (date(2027, 1, 15), False), (None, False)],
+    [(date(2027, 1, 13), True), (date(2027, 1, 14), False), (None, False)],
 )
 def test_a_fixed_term_must_reach_the_months(ends: date | None, out: bool) -> None:
-    """Twelve months from 15 January end on 15 January of the next year."""
+    """Twelve months from 15 January end on 14 January, the last day of work."""
     fund = _fund(minimum_fixed_term_months=12)
+    assert excluded(fund, _ctx(FixedTerm(renewals=0), ends)) is out
+
+
+@pytest.mark.parametrize(
+    ("ends", "out"),
+    [(date(2027, 1, 14), True), (date(2027, 1, 15), False), (None, False)],
+)
+def test_a_fund_of_more_than_the_months_leaves_out_exactly_those(
+    ends: date | None, out: bool
+) -> None:
+    """'Superiore a 12 mesi': a day more than the twelve months."""
+    fund = _fund(minimum_fixed_term_months=12, fixed_term_over_months=True)
     assert excluded(fund, _ctx(FixedTerm(renewals=0), ends)) is out
 
 
@@ -85,10 +97,32 @@ def test_a_permanent_only_fund_leaves_out_a_fixed_term() -> None:
     assert excluded(_fund(permanent_only=True), _ctx(FixedTerm(renewals=0))) is True
 
 
-def test_ends_within_clamps_to_a_short_month() -> None:
-    """One month from 31 January is 28 February."""
-    assert ends_within(date(2026, 1, 31), date(2026, 2, 27), 1) is True
-    assert ends_within(date(2026, 1, 31), date(2026, 2, 28), 1) is False
+@pytest.mark.parametrize(
+    ("start", "last", "months"),
+    [
+        (date(2026, 1, 1), date(2026, 12, 31), 12),
+        (date(2026, 1, 15), date(2027, 1, 14), 12),
+        (date(2026, 4, 1), date(2026, 12, 31), 9),
+        (date(2026, 1, 28), date(2026, 2, 27), 1),
+        (date(2026, 1, 29), date(2026, 2, 28), 1),
+        (date(2026, 1, 31), date(2026, 2, 28), 1),
+        (date(2028, 1, 31), date(2028, 2, 29), 1),
+        (date(2026, 10, 31), date(2026, 11, 30), 1),
+        (date(2026, 11, 30), date(2027, 2, 28), 3),
+        (date(2026, 12, 1), date(2026, 12, 31), 1),
+    ],
+    ids=str,
+)
+def test_the_months_end_on_the_day_before_that_of_the_start(
+    start: date, last: date, months: int
+) -> None:
+    """A term to ``last`` is exactly the months, a day less is short of them."""
+    day = timedelta(days=1)
+
+    assert falls_short(start, last - day, months, over=False) is True
+    assert falls_short(start, last, months, over=False) is False
+    assert falls_short(start, last, months, over=True) is True
+    assert falls_short(start, last + day, months, over=True) is False
 
 
 @pytest.mark.parametrize(
