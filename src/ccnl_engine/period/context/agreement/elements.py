@@ -81,7 +81,9 @@ def with_pay_elements(
     """
     employer = request.employer
     level_code = request.level_code
-    ccnl = with_rest_extension(ccnl, request.contract_type, request.employment_period)
+    ccnl = with_rest_extension(
+        ccnl, request.contract_type, request.employment_period, employer.options
+    )
     ccnl = with_elastic_allowance(ccnl, request.elastic_clause_allowance)
     ccnl, provincial_unknown = without_replaced_elements(
         ccnl,

@@ -4,8 +4,10 @@ Turismo, art. 155(3) of the CCNL of 20 February 2010: the hourly pay of the
 extra and surroga workers "è comprensivo degli effetti derivanti da tutti
 gli istituti economici diretti ed indiretti [...] ivi compresi i ratei di
 tredicesima e quattordicesima mensilità, nonché di trattamento di fine
-rapporto".  A worker paid by a selected ``HourlyRate`` so accrues no extra
-month, no leave, no paid holiday and no TFR on that pay.
+rapporto" (Pubblici esercizi, art. 164(3) of the CCNL of 8 February 2018,
+the same words).  A worker paid by a selected ``HourlyRate`` so accrues no
+extra month, no leave, no paid holiday and no TFR on that pay, and takes no
+seasonal supplement on it.
 """
 
 from __future__ import annotations
@@ -44,10 +46,11 @@ def with_all_inclusive_rate(
 ) -> CCNL:
     """Return ``ccnl`` for a worker paid by an all-inclusive hourly rate.
 
-    The rate already pays the extra months, the ferie and the festività:
-    the copy pays twelve monthly payments, with no leave rules and no
-    Sunday-holiday clause, each period keeping the dates of the CCNL's
-    ``additional_months`` with the provenance of the selected rate.
+    The rate already pays the extra months, the ferie, the festività and
+    the seasonal supplement: the copy pays twelve monthly payments, with no
+    leave rules, no Sunday-holiday clause and no seasonal supplement.  Each
+    period keeps the dates of the CCNL's ``additional_months`` with the
+    provenance of the selected rate.
 
     Returns:
         ``ccnl`` unchanged, or that copy.
@@ -63,7 +66,9 @@ def with_all_inclusive_rate(
             for p in ccnl.parameters.additional_months.periods
         )
     )
-    parameters = ccnl.parameters.model_copy(update={"additional_months": months})
+    parameters = ccnl.parameters.model_copy(
+        update={"additional_months": months, "seasonal_supplement": None}
+    )
     work = ccnl.work_rules
     return ccnl.model_copy(
         update={
