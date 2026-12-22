@@ -337,7 +337,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/calzaturiero-assocalzaturifici",
       "ruleset_version": "2026.2",
-      "source_hash": "47aa879a53e3a5ff8bbaad99b610ff46dcd3bf0d5b38a214c79efd8fc7971319",
+      "source_hash": "03788ade949de94cea7295d3eab16c4fc762ff5b121e773d5d9222d7077ac18f",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/calzaturiero-assocalzaturifici.json.gz"
@@ -1632,7 +1632,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/orafi-argentieri-industria-federorafi",
       "ruleset_version": "2026.2",
-      "source_hash": "1f645f62086eefbf61581f6a8805edfde9ed6d029673f6e69b9e41959cb83bd4",
+      "source_hash": "9be0cf849b3e2b34c729bc091e1f2b4eb9eb3ec4aeaf0f90edc7fdc165b05970",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/orafi-argentieri-industria-federorafi.json.gz"

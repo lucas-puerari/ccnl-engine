@@ -466,11 +466,6 @@
         "rate": {
           "periods": [
             {
-              "valid_from": "2024-08-01",
-              "valid_until": "2025-04-01",
-              "value": "0.022"
-            },
-            {
               "valid_from": "2025-04-01",
               "valid_until": null,
               "value": "0.0224"
@@ -480,7 +475,7 @@
         "employee_min_rate": {
           "periods": [
             {
-              "valid_from": "2024-08-01",
+              "valid_from": "2025-04-01",
               "valid_until": null,
               "value": "0.015"
             }
@@ -501,11 +496,11 @@
             "section": "Protocollo n. 2 - Fondo di previdenza complementare PREVIMODA",
             "quote": "Fermo restando il contributo a carico del lavoratore pari al 1,5% del minimo contrattuale, il contributo a carico azienda sarà elevato al 2% del minimo contrattuale a far data dal 1 gennaio 2019. [...] Con decorrenza dal 1° aprile 2025, per ogni lavoratore iscritto al Fondo che versi il proprio contributo al Fondo di previdenza complementare le aziende sono tenute a versare un contributo aggiuntivo a quello destinato alla previdenza complementare pari allo 0,24% dell’ERN"
           },
-          "transformation": "Employer 2.00% plus the insurance for death and disability, 0.24% from April 2025 (0.20% before), on the same base: 2.24%; worker at least 1.50%. The base is the minimo contrattuale, which art. 43 defines as the minimo tabellare, for thirteen payments. The text names the ERN for the insurance and defines no ERN: it is read as the same minimo. The insurance is owed for a member who pays the own contribution.",
+          "transformation": "Employer 2.00% plus the insurance for death and disability, 0.24% from April 2025, on the same base: 2.24%; worker at least 1.50%. The base is the minimo contrattuale, which art. 43 defines as the minimo tabellare, for thirteen payments. The text names the ERN for the insurance and defines no ERN: it is read as the same minimo. The insurance is owed for a member who pays the own contribution. The text prints no insurance rate before April 2025: the fund starts there.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-22T20:27:24Z",
-            "effective_from": "2024-08-01",
+            "effective_from": "2025-04-01",
             "verified_by": "claude-opus-5-6",
             "verified_at": "2026-12-22T20:27:24Z",
             "verification_status": "verified",
@@ -2068,7 +2063,7 @@
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/News/news/9409/calzaturieri-industria-e-minimi-retributivi",
     "verification_status": "unverified",
-    "source_hash": "47aa879a53e3a5ff8bbaad99b610ff46dcd3bf0d5b38a214c79efd8fc7971319",
+    "source_hash": "03788ade949de94cea7295d3eab16c4fc762ff5b121e773d5d9222d7077ac18f",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

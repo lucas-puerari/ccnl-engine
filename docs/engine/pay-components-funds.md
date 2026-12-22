@@ -328,6 +328,7 @@ a worker who joined at the hiring has the issue
 | Fon.Te. (farmacie private) | 8.00 | 2.00 | the month of joining, not before the seventh month of service |
 | Previmoda (pelli, calzature, concia, tessile) | 5.00 | 5.00 | the month of joining |
 | Previmoda (occhialeria) | none | 2.58 | the month of joining |
+| Cometa (orafi) | 5.16 | 5.16 | as Cometa below |
 | Previmoda (lavanderie industriali) | none | 2.58 | the month after |
 | Priamo | 5.16 | 5.16 | the month of joining |
 | Previambiente (multiservizi) | 5.16 | 5.16 | the month after |
@@ -403,7 +404,7 @@ Cometa computes on the contractual minimum of the level
 (`contribution_base` `contractual_minimum`, the base salary of the pay
 chain): employer 2%, employee at least 1.2%. A higher employee rate goes on
 the TFR base (`employee_base_above_minimum`). A member enrolled after 5
-February 2021 before turning 35 has an employer rate of 2.2%: state it in
+February 2021 (orafi: after 31 December 2021) before turning 35 has an employer rate of 2.2%: state it in
 `PensionFundEnrolment.young_member`. Left `None`, the run uses 2% and has
 the issue `pension_fund_young_member_unknown`. The 40% TFR quota of a worker
 employed before 28 April 1993 is `tfr_share` 0.4.

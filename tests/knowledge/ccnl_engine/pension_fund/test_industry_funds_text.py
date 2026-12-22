@@ -73,6 +73,18 @@ def test_cometa_on_the_goldsmiths_under_35() -> None:
 
 
 @pytest.mark.census("orafi-argentieri-industria-federorafi")
+def test_cometa_on_an_apprentice_goldsmith() -> None:
+    """The clause names every enrolled worker: 2% and 1.2% of the pay due.
+
+    First year at 85%: 1749.36; 34.99, 20.99, 3.50.
+    """
+    august = member_run(
+        _ORAFI, "5S", _COMETA, 8, _JOINED, young_member=False, apprentice=True
+    )
+    assert posted(august) == shares("34.99", "20.99", "3.50")
+
+
+@pytest.mark.census("orafi-argentieri-industria-federorafi")
 def test_cometa_counts_the_function_allowance() -> None:
     """The 114.00 of a quadro are in the base."""
     august = member_run(_ORAFI, "7Q", _COMETA, 8, _JOINED, young_member=False)

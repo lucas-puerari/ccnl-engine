@@ -43,7 +43,8 @@ YOUNG_MEMBER_UNKNOWN = CalculationIssue(
     capability="pension_fund_contribution",
     message=(
         "the fund has a higher employer rate for members enrolled young "
-        "(Cometa: after 5 February 2021, before turning 35) and the enrolment "
+        "(Cometa: before turning 35, after 5 February 2021, orafi after 31 "
+        "December 2021) and the enrolment "
         "does not state it: the amounts shown use the base rate; state "
         "PensionFundEnrolment.young_member"
     ),

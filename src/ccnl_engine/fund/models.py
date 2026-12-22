@@ -137,7 +137,7 @@ class EmployerFund(BaseModel):
     base of an employee rate the worker chose above the minimum, when the
     fund sets one apart (Cometa: the TFR base).  ``young_member_rate`` is
     the employer rate of a member the CCNL favours for the age at enrolment
-    (Cometa: enrolled after 5 February 2021 before turning 35), stated by
+    (Cometa: enrolled before turning 35), stated by
     ``PensionFundEnrolment.young_member``; ``support_contract_rate`` that
     of a sostegno all'occupazione contract (DMO art. 70 c. 8: 1.05%), stated
     by ``PensionFundEnrolment.support_contract``.  ``employer_rate_tiers`` raise

@@ -635,15 +635,6 @@
           ]
         },
         "contribution_base": "contractual_minimum",
-        "apprentice_rate": {
-          "periods": [
-            {
-              "valid_from": "2024-12-01",
-              "valid_until": null,
-              "value": "0.015"
-            }
-          ]
-        },
         "young_member_rate": {
           "periods": [
             {
@@ -672,8 +663,8 @@
             "section": "Disciplina comune, Art. 44 - Previdenza complementare",
             "quote": "A decorrere dal 1° dicembre 2024, a favore dei lavoratori iscritti la contribuzione a carico azienda sarà elevata al 2% ragguagliata al valore cumulato di minimi tabellari, indennità di funzione quadri ed elemento retributivo per la 7ª categoria. [...] versando una contribuzione almeno pari all’1,2% del minimo contrattuale."
           },
-          "transformation": "Employer 2%, 2.2% for a worker who joined after 31 December 2021 under the age of 35, worker at least 1.2%, on the minimo with the function allowance of the quadri and the elemento retributivo of the 7th category (allowances IND_FUNZIONE_QUADRI and IND_FUNZIONE of the bundle). A worker rate above the minimum is computed on the TFR base.",
-          "note": "The fund's nota informativa, scheda 'I destinatari e i contributi' (p. 3 of 4), confirms 2% and 1.2%, computes a higher worker rate on the TFR pay and sets 1.5% of the employer for an apprentice; the 1.5% it asks of the apprentice is not enforced as a minimum here. Its vademecum for the employers (October 2026, p. 10) still prints the 1.6% in force before December 2024.",
+          "transformation": "Employer 2%, 2.2% for a worker who joined after 31 December 2021 under the age of 35, worker at least 1.2%, on the minimo with the function allowance of the quadri and the elemento retributivo of the 7th category (allowances IND_FUNZIONE_QUADRI and IND_FUNZIONE of the bundle). A worker rate above the minimum is computed on the TFR base. The clause makes no exception for an apprentice, who has the same 2%.",
+          "note": "The fund's nota informativa, scheda 'I destinatari e i contributi' in force from 31 July 2026 (p. 3 of 4, https://www.cometafondo.it/, sha256 d8dd993e6b919b3454448d5aa2db63e184ba56d321d694eb2b632e514b5539d7), confirms 2% and 1.2% and computes a higher worker rate on the TFR pay; for an apprentice it prints 1.5% a side, which no text of the CCNL sets: the 2% of the clause, worker-favourable, is applied. The fund's vademecum for the employers (October 2026, p. 10) still prints the 1.6% in force before December 2024.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-22T20:27:24Z",
@@ -2674,7 +2665,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2022/01/20211223-CCNL-Orafi-ipotesi-di-rinnovo-apprendistato-firmato.pdf",
     "verification_status": "unverified",
-    "source_hash": "1f645f62086eefbf61581f6a8805edfde9ed6d029673f6e69b9e41959cb83bd4",
+    "source_hash": "9be0cf849b3e2b34c729bc091e1f2b4eb9eb3ec4aeaf0f90edc7fdc165b05970",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
