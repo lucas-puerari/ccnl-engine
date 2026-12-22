@@ -231,6 +231,8 @@ class Level(BaseModel):
             effective service from the hire date, pushed later by the days
             not of effective service (:mod:`~ccnl_engine.compensation.entry.service`).
         fixed_allowances, category: Fixed allowances and optional worker category.
+        flat_pay_max_weekly_hours: As the CCNL parameter, for this level alone
+            (lavoro domestico Tabelle D and E).
         ladder: Career ladder of its own the level sits on, apart from the
             ordinary levels (``operatori_vendita``); ``None`` on the ordinary one.
     """
@@ -253,6 +255,7 @@ class Level(BaseModel):
     absent_subsectors: tuple[str, ...] = ()
     fixed_allowances: tuple[Allowance, ...] = Field(default=())
     category: WorkerCategory | None = None
+    flat_pay_max_weekly_hours: int | None = Field(default=None, ge=1)
     ladder: str | None = None
     transition_to: str | None = None
     transition_after_months: int | None = Field(default=None, gt=0)

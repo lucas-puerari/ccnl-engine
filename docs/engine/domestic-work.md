@@ -106,6 +106,44 @@ One case is an open limitation, recorded on every tredicesima run:
   Cas.Sa.Colf on the hours the run states, and a competence year states the
   hours of a regular month.
 
+## Night care and relief carers
+
+Levels of the convivente and non convivente files hold the other tables of the
+CCNL:
+
+| Levels | Work | Table | `weekly_hours` |
+|---|---|---|---|
+| `BS_NOTTE`, `CS_NOTTE`, `DS_NOTTE` | Night assistance between 20 and 8 (art. 10) | D, a month | 48 |
+| `PRESENZA_NOTTE` | Night presence between 21 and 8 (art. 11) | E, a month | 30 |
+| `CS_RIPOSI`, `DS_RIPOSI` | Cover of the rests of the full-time carers (art. 14 c. 9) | G, an hour | The hours worked |
+
+Tables D and E are monthly values whatever the hours. State the conventional
+weekly hours, eight and five a day (arts. 10 c. 3 and 11 c. 3) on six days: more
+raise `InvalidInputError` and fewer change the hourly pay alone. The 20% of
+night work leaves these workers out (art. 14 c. 6). A non convivente on night
+assistance is owed breakfast, dinner and a place for the night, which count in
+the tredicesima and in the TFR as the board and lodging of a convivente do.
+
+The other work asked for during a night of presence (art. 11 c. 2) is paid by
+Tabella C and is not computed.
+
+## Holidays of the hourly worker
+
+A worker paid by the hour is owed every holiday, on a day of work or not, at a
+sixth of the weekly hours (art. 16 c. 2). The pay of the month holds those on
+the days worked; one from Monday to Saturday on a day without hours in
+`Employment.work_pattern` adds 1/26 of the monthly pay: level B super from
+Monday to Friday is paid €49.67 more for Saturday 25 April 2026. Without the
+hours of each day the run adds nothing and raises the notice
+`holiday_weekdays_unknown`.
+
+## Transfer
+
+A `TravelAllowanceEvent` with `relocation` pays 20% of the global pay of the
+first 15 days in the new comune (art. 32 c. 2): €125.32 for a B super
+convivente. State the whole transfer in one event. The refund of the travel and
+transport costs (c. 3) is not pay and is not computed.
+
 ## Usage
 
 Pass `weekly_hours` on `Employment` and the `contributable_hours` of the run

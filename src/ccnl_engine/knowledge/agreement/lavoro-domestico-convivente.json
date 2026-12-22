@@ -303,6 +303,18 @@
       {
         "kind": "info",
         "text": "TERMINATION INDEMNITIES: the notice indemnity (Art. 40 c. 4) and the ferie left (Art. 17 c. 6) are measured on the monthly pay with the conventional value of board and lodging (chiarimento a verbale 5; art. 2121 c. 3 c.c.: 'Fa parte della retribuzione anche l'equivalente del vitto e dell'alloggio dovuto al prestatore di lavoro')."
+      },
+      {
+        "kind": "info",
+        "text": "TRANSFER (Art. 32): TravelAllowanceEvent with relocation pays 20% of the global pay of the first 15 calendar days, once for the whole transfer. The refund of the travel and transport costs is not computed."
+      },
+      {
+        "kind": "info",
+        "text": "NIGHT CARE AND RELIEF (Arts. 10, 11, 14 c. 9; Tabelle D, E, G): levels BS_NOTTE, CS_NOTTE and DS_NOTTE (night assistance, 20-8), PRESENZA_NOTTE (night presence, 21-8) and CS_RIPOSI, DS_RIPOSI (cover of the rests of the full-time carers, paid by the hour). The night levels have monthly values: state the conventional weekly hours, 48 and 30 (eight and five a day on six days); the 20% of night work does not apply to them (Art. 14 c. 6). The work asked for in a night of presence (Art. 11 c. 2, Tabella C) is not computed."
+      },
+      {
+        "kind": "info",
+        "text": "HOLIDAYS OF THE HOURLY WORKER (Art. 16 c. 2): a holiday from Monday to Saturday on a day without hours pays 1/26 of the monthly pay on top of the month, for the relief carers of Tabella G; the days are read from Employment.work_pattern, and a notice says when it is missing."
       }
     ]
   },
@@ -448,6 +460,60 @@
               "valid_from": "2026-01-01",
               "valid_until": null,
               "value": "67.30"
+            }
+          ]
+        },
+        "BS_NOTTE": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "48.46"
+            }
+          ]
+        },
+        "CS_NOTTE": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "54.92"
+            }
+          ]
+        },
+        "DS_NOTTE": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "67.84"
+            }
+          ]
+        },
+        "PRESENZA_NOTTE": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "32.44"
+            }
+          ]
+        },
+        "CS_RIPOSI": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "83.40"
+            }
+          ]
+        },
+        "DS_RIPOSI": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "100.62"
             }
           ]
         }
@@ -1908,6 +1974,1235 @@
           "review_id": "2026-10-12-ai"
         }
       }
+    },
+    {
+      "code": "BS_NOTTE",
+      "order": 9,
+      "description": "Livello B super, assistenza notturna discontinua tra le 20 e le 8 (art. 10, Tabella D)",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "1211.38",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-lavoro-domestico-2025-10-28",
+                  "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+                  "kind": "associazione",
+                  "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                  "published_on": "2025-10-28",
+                  "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+                },
+                "page": "21, 59",
+                "section": "Art. 10 cc. 1 and 3; Tabella D (assistenza notturna, valori mensili), livello BS: 1211.38",
+                "quote": "sarà corrisposta la retribuzione prevista dalla tabella D allegata al presente contratto, relativa al livello di inquadramento"
+              },
+              "transformation": "A monthly value whatever the hours of care within the night. The conventional hours are eight a day (c. 3), 48 a week on six days: state 48 as weekly hours, more are rejected. Art. 10 c. 3 sets them for the contributions of art. 54 alone.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-22T23:05:55Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-22T23:05:55Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-22-ai-domestic-night-tables"
+              }
+            }
+          }
+        ]
+      },
+      "fixed_allowances": [
+        {
+          "code": "vitto_alloggio",
+          "description": "Valore convenzionale di vitto e alloggio del convivente, fornito in natura: Tabella F 2026, pranzo e/o colazione 2,33 + cena 2,33 + alloggio 2,00 al giorno, per 30",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "199.80"
+              }
+            ]
+          },
+          "part_time_proportionable": false,
+          "in_kind": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-lavoro-domestico-2025-10-28",
+                "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+                "kind": "associazione",
+                "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                "published_on": "2025-10-28",
+                "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+              },
+              "page": "44, 59",
+              "section": "Art. 36 c. 3 (valori mensili = giornalieri x 30); Tabella F 2026 (pranzo e/o colazione 2,33, cena 2,33, alloggio 2,00)",
+              "quote": "I valori mensili si ottengo- no moltiplicando per 30 quelli giornalieri."
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-10-07T00:00:00",
+              "verification_status": "verified",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-10-12T07:00:31Z",
+              "review_id": "2026-10-12-ai"
+            },
+            "transformation": "(2.33 + 2.33 + 2.00) x 30 = 199.80"
+          },
+          "in_global_pay": true
+        },
+        {
+          "code": "IND_BABYSITTER",
+          "description": "Indennità del baby sitter B super, bambini sotto i sei anni (art. 34 c. 3)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "138.54",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-lavoro-domestico-2025",
+                      "title": "CCNL sulla disciplina del rapporto di lavoro domestico, testo 2025 (Assindatcolf)",
+                      "kind": "associazione",
+                      "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                      "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+                    },
+                    "page": "44, 59",
+                    "section": "Art. 34 c. 3; Tabella H (minimi dal 1° gennaio 2026)",
+                    "quote": "Sino al compimento del sesto anno di età di ciascun bambino assistito, l’assistente familiare inquadrata nel profilo B Super), lett. b) (baby sitter) avrà diritto a percepire, oltre al minimo retributivo di cui all’art. 35, anche l’indennità mensile di cui alla successiva tabella H). Tale indennità è assorbibile da eventuali superminimi individuali di miglior favore percepiti dal lavoratore."
+                  },
+                  "transformation": "EUR 138.54 a month (Tabella H, live-in workers) with the role 'baby_sitter_under_6', while a child assisted is under six. Absorbable by an individual superminimo: the caller states the superminimo net of the absorbed part. The amount is read on p. 59, Tabella H: 138,54.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-08T09:00:00Z",
+                    "effective_from": "2026-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-08T09:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-08-ai-lavoro-domestico-convivente-art34-allowances"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "baby_sitter_under_6",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-lavoro-domestico-2025",
+                "title": "CCNL sulla disciplina del rapporto di lavoro domestico, testo 2025 (Assindatcolf)",
+                "kind": "associazione",
+                "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+              },
+              "page": "44, 59",
+              "section": "Art. 34 c. 3; Tabella H (minimi dal 1° gennaio 2026)",
+              "quote": "Sino al compimento del sesto anno di età di ciascun bambino assistito, l’assistente familiare inquadrata nel profilo B Super), lett. b) (baby sitter) avrà diritto a percepire, oltre al minimo retributivo di cui all’art. 35, anche l’indennità mensile di cui alla successiva tabella H). Tale indennità è assorbibile da eventuali superminimi individuali di miglior favore percepiti dal lavoratore."
+            },
+            "transformation": "EUR 138.54 a month (Tabella H, live-in workers) with the role 'baby_sitter_under_6', while a child assisted is under six. Absorbable by an individual superminimo: the caller states the superminimo net of the absorbed part. The amount is read on p. 59, Tabella H: 138,54.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-08T09:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-08T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-08-ai-lavoro-domestico-convivente-art34-allowances"
+            }
+          },
+          "absorbed_by_individual_excess": true,
+          "absorbed_by_absorbable_only": true
+        },
+        {
+          "code": "IND_CERTIFICAZIONE_UNI",
+          "description": "Indennità della certificazione UNI 11766:2019 (art. 34 c. 7)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "30.27",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-lavoro-domestico-2025",
+                      "title": "CCNL sulla disciplina del rapporto di lavoro domestico, testo 2025 (Assindatcolf)",
+                      "kind": "associazione",
+                      "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                      "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+                    },
+                    "page": "44, 59",
+                    "section": "Art. 34 c. 7; Tabella L (minimi dal 1° gennaio 2026)",
+                    "quote": "Al lavoratore inquadrato nei livelli B), B super) e C super) in possesso della certificazione di qualità di cui alla norma tecnica UNI 11766:2019 in corso di validità, è dovuta l’indennità mensile di cui alla tabella L). Tale indennità è assorbibile da eventuali trattamenti retributivi di miglior favore complessivamente percepiti dal lavoratore."
+                  },
+                  "transformation": "EUR 30.27 a month (Tabella L) with the role 'certificazione_uni_11766' while the certification is valid and was communicated in writing with a copy handed over. Absorbable by any better treatment the worker receives overall: the caller states that treatment net of the absorbed part. The amount is read on p. 59, Tabella L: 30,27.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-08T09:00:00Z",
+                    "effective_from": "2026-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-08T09:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-08-ai-lavoro-domestico-convivente-art34-allowances"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "certificazione_uni_11766",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-lavoro-domestico-2025",
+                "title": "CCNL sulla disciplina del rapporto di lavoro domestico, testo 2025 (Assindatcolf)",
+                "kind": "associazione",
+                "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+              },
+              "page": "44, 59",
+              "section": "Art. 34 c. 7; Tabella L (minimi dal 1° gennaio 2026)",
+              "quote": "Al lavoratore inquadrato nei livelli B), B super) e C super) in possesso della certificazione di qualità di cui alla norma tecnica UNI 11766:2019 in corso di validità, è dovuta l’indennità mensile di cui alla tabella L). Tale indennità è assorbibile da eventuali trattamenti retributivi di miglior favore complessivamente percepiti dal lavoratore."
+            },
+            "transformation": "EUR 30.27 a month (Tabella L) with the role 'certificazione_uni_11766' while the certification is valid and was communicated in writing with a copy handed over. Absorbable by any better treatment the worker receives overall: the caller states that treatment net of the absorbed part. The amount is read on p. 59, Tabella L: 30,27.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-08T09:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-08T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-08-ai-lavoro-domestico-convivente-art34-allowances"
+            }
+          },
+          "absorbed_by_individual_excess": true
+        }
+      ],
+      "category": null,
+      "flat_pay_max_weekly_hours": 48,
+      "ladder": "assistenza_notturna",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-lavoro-domestico-2025-10-28",
+            "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+            "kind": "associazione",
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "published_on": "2025-10-28",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          },
+          "page": "21, 59",
+          "section": "Art. 10 cc. 1 and 3; Tabella D (assistenza notturna, valori mensili), livello BS: 1211.38",
+          "quote": "sarà corrisposta la retribuzione prevista dalla tabella D allegata al presente contratto, relativa al livello di inquadramento"
+        },
+        "transformation": "A monthly value whatever the hours of care within the night. The conventional hours are eight a day (c. 3), 48 a week on six days: state 48 as weekly hours, more are rejected. Art. 10 c. 3 sets them for the contributions of art. 54 alone.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-22T23:05:55Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T23:05:55Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-22-ai-domestic-night-tables"
+        }
+      }
+    },
+    {
+      "code": "CS_NOTTE",
+      "order": 10,
+      "description": "Livello C super, assistenza notturna discontinua tra le 20 e le 8 (art. 10, Tabella D)",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "1372.91",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-lavoro-domestico-2025-10-28",
+                  "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+                  "kind": "associazione",
+                  "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                  "published_on": "2025-10-28",
+                  "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+                },
+                "page": "21, 59",
+                "section": "Art. 10 cc. 1 and 3; Tabella D (assistenza notturna, valori mensili), livello CS: 1372.91",
+                "quote": "sarà corrisposta la retribuzione prevista dalla tabella D allegata al presente contratto, relativa al livello di inquadramento"
+              },
+              "transformation": "A monthly value whatever the hours of care within the night. The conventional hours are eight a day (c. 3), 48 a week on six days: state 48 as weekly hours, more are rejected. Art. 10 c. 3 sets them for the contributions of art. 54 alone.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-22T23:05:55Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-22T23:05:55Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-22-ai-domestic-night-tables"
+              }
+            }
+          }
+        ]
+      },
+      "fixed_allowances": [
+        {
+          "code": "vitto_alloggio",
+          "description": "Valore convenzionale di vitto e alloggio del convivente, fornito in natura: Tabella F 2026, pranzo e/o colazione 2,33 + cena 2,33 + alloggio 2,00 al giorno, per 30",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "199.80"
+              }
+            ]
+          },
+          "part_time_proportionable": false,
+          "in_kind": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-lavoro-domestico-2025-10-28",
+                "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+                "kind": "associazione",
+                "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                "published_on": "2025-10-28",
+                "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+              },
+              "page": "44, 59",
+              "section": "Art. 36 c. 3 (valori mensili = giornalieri x 30); Tabella F 2026 (pranzo e/o colazione 2,33, cena 2,33, alloggio 2,00)",
+              "quote": "I valori mensili si ottengo- no moltiplicando per 30 quelli giornalieri."
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-10-07T00:00:00",
+              "verification_status": "verified",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-10-12T07:00:31Z",
+              "review_id": "2026-10-12-ai"
+            },
+            "transformation": "(2.33 + 2.33 + 2.00) x 30 = 199.80"
+          },
+          "in_global_pay": true
+        },
+        {
+          "code": "IND_PIU_NON_AUTOSUFFICIENTI",
+          "description": "Indennità per l'assistenza di più persone non autosufficienti (art. 34 c. 4)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "119.66",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-lavoro-domestico-2025",
+                      "title": "CCNL sulla disciplina del rapporto di lavoro domestico, testo 2025 (Assindatcolf)",
+                      "kind": "associazione",
+                      "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                      "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+                    },
+                    "page": "44, 59",
+                    "section": "Art. 34 c. 4; Tabella I (minimi dal 1° gennaio 2026)",
+                    "quote": "Al lavoratore inquadrato nel livello C Super) o D Super) addetto all’assistenza di più di una persona non autosufficiente, è altresì dovuta l’indennità mensile nella misura di cui alla tabella I). Tale indennità è assorbibile da eventuali superminimi individuali di miglior favore percepiti dal lavoratore."
+                  },
+                  "transformation": "EUR 119.66 a month (Tabella I) with the role 'assistenza_piu_non_autosufficienti'. Absorbable by an individual superminimo: the caller states the superminimo net of the absorbed part. The amount is read on p. 59, Tabella I: 119,66.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-08T09:00:00Z",
+                    "effective_from": "2026-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-08T09:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-08-ai-lavoro-domestico-convivente-art34-allowances"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "assistenza_piu_non_autosufficienti",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-lavoro-domestico-2025",
+                "title": "CCNL sulla disciplina del rapporto di lavoro domestico, testo 2025 (Assindatcolf)",
+                "kind": "associazione",
+                "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+              },
+              "page": "44, 59",
+              "section": "Art. 34 c. 4; Tabella I (minimi dal 1° gennaio 2026)",
+              "quote": "Al lavoratore inquadrato nel livello C Super) o D Super) addetto all’assistenza di più di una persona non autosufficiente, è altresì dovuta l’indennità mensile nella misura di cui alla tabella I). Tale indennità è assorbibile da eventuali superminimi individuali di miglior favore percepiti dal lavoratore."
+            },
+            "transformation": "EUR 119.66 a month (Tabella I) with the role 'assistenza_piu_non_autosufficienti'. Absorbable by an individual superminimo: the caller states the superminimo net of the absorbed part. The amount is read on p. 59, Tabella I: 119,66.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-08T09:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-08T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-08-ai-lavoro-domestico-convivente-art34-allowances"
+            }
+          },
+          "absorbed_by_individual_excess": true,
+          "absorbed_by_absorbable_only": true
+        },
+        {
+          "code": "IND_CERTIFICAZIONE_UNI",
+          "description": "Indennità della certificazione UNI 11766:2019 (art. 34 c. 7)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "30.27",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-lavoro-domestico-2025",
+                      "title": "CCNL sulla disciplina del rapporto di lavoro domestico, testo 2025 (Assindatcolf)",
+                      "kind": "associazione",
+                      "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                      "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+                    },
+                    "page": "44, 59",
+                    "section": "Art. 34 c. 7; Tabella L (minimi dal 1° gennaio 2026)",
+                    "quote": "Al lavoratore inquadrato nei livelli B), B super) e C super) in possesso della certificazione di qualità di cui alla norma tecnica UNI 11766:2019 in corso di validità, è dovuta l’indennità mensile di cui alla tabella L). Tale indennità è assorbibile da eventuali trattamenti retributivi di miglior favore complessivamente percepiti dal lavoratore."
+                  },
+                  "transformation": "EUR 30.27 a month (Tabella L) with the role 'certificazione_uni_11766' while the certification is valid and was communicated in writing with a copy handed over. Absorbable by any better treatment the worker receives overall: the caller states that treatment net of the absorbed part. The amount is read on p. 59, Tabella L: 30,27.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-08T09:00:00Z",
+                    "effective_from": "2026-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-08T09:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-08-ai-lavoro-domestico-convivente-art34-allowances"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "certificazione_uni_11766",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-lavoro-domestico-2025",
+                "title": "CCNL sulla disciplina del rapporto di lavoro domestico, testo 2025 (Assindatcolf)",
+                "kind": "associazione",
+                "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+              },
+              "page": "44, 59",
+              "section": "Art. 34 c. 7; Tabella L (minimi dal 1° gennaio 2026)",
+              "quote": "Al lavoratore inquadrato nei livelli B), B super) e C super) in possesso della certificazione di qualità di cui alla norma tecnica UNI 11766:2019 in corso di validità, è dovuta l’indennità mensile di cui alla tabella L). Tale indennità è assorbibile da eventuali trattamenti retributivi di miglior favore complessivamente percepiti dal lavoratore."
+            },
+            "transformation": "EUR 30.27 a month (Tabella L) with the role 'certificazione_uni_11766' while the certification is valid and was communicated in writing with a copy handed over. Absorbable by any better treatment the worker receives overall: the caller states that treatment net of the absorbed part. The amount is read on p. 59, Tabella L: 30,27.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-08T09:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-08T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-08-ai-lavoro-domestico-convivente-art34-allowances"
+            }
+          },
+          "absorbed_by_individual_excess": true
+        }
+      ],
+      "category": null,
+      "flat_pay_max_weekly_hours": 48,
+      "ladder": "assistenza_notturna",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-lavoro-domestico-2025-10-28",
+            "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+            "kind": "associazione",
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "published_on": "2025-10-28",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          },
+          "page": "21, 59",
+          "section": "Art. 10 cc. 1 and 3; Tabella D (assistenza notturna, valori mensili), livello CS: 1372.91",
+          "quote": "sarà corrisposta la retribuzione prevista dalla tabella D allegata al presente contratto, relativa al livello di inquadramento"
+        },
+        "transformation": "A monthly value whatever the hours of care within the night. The conventional hours are eight a day (c. 3), 48 a week on six days: state 48 as weekly hours, more are rejected. Art. 10 c. 3 sets them for the contributions of art. 54 alone.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-22T23:05:55Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T23:05:55Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-22-ai-domestic-night-tables"
+        }
+      }
+    },
+    {
+      "code": "DS_NOTTE",
+      "order": 11,
+      "description": "Livello D super, assistenza notturna discontinua tra le 20 e le 8 (art. 10, Tabella D)",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "1695.99",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-lavoro-domestico-2025-10-28",
+                  "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+                  "kind": "associazione",
+                  "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                  "published_on": "2025-10-28",
+                  "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+                },
+                "page": "21, 59",
+                "section": "Art. 10 cc. 1 and 3; Tabella D (assistenza notturna, valori mensili), livello DS: 1695.99",
+                "quote": "sarà corrisposta la retribuzione prevista dalla tabella D allegata al presente contratto, relativa al livello di inquadramento"
+              },
+              "transformation": "A monthly value whatever the hours of care within the night. The conventional hours are eight a day (c. 3), 48 a week on six days: state 48 as weekly hours, more are rejected. Art. 10 c. 3 sets them for the contributions of art. 54 alone. The table has one value for the level: the function allowance of 207.69 is a column of Tabella A alone.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-22T23:05:55Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-22T23:05:55Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-22-ai-domestic-night-tables"
+              }
+            }
+          }
+        ]
+      },
+      "fixed_allowances": [
+        {
+          "code": "vitto_alloggio",
+          "description": "Valore convenzionale di vitto e alloggio del convivente, fornito in natura: Tabella F 2026, pranzo e/o colazione 2,33 + cena 2,33 + alloggio 2,00 al giorno, per 30",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "199.80"
+              }
+            ]
+          },
+          "part_time_proportionable": false,
+          "in_kind": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-lavoro-domestico-2025-10-28",
+                "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+                "kind": "associazione",
+                "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                "published_on": "2025-10-28",
+                "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+              },
+              "page": "44, 59",
+              "section": "Art. 36 c. 3 (valori mensili = giornalieri x 30); Tabella F 2026 (pranzo e/o colazione 2,33, cena 2,33, alloggio 2,00)",
+              "quote": "I valori mensili si ottengo- no moltiplicando per 30 quelli giornalieri."
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-10-07T00:00:00",
+              "verification_status": "verified",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-10-12T07:00:31Z",
+              "review_id": "2026-10-12-ai"
+            },
+            "transformation": "(2.33 + 2.33 + 2.00) x 30 = 199.80"
+          },
+          "in_global_pay": true
+        },
+        {
+          "code": "IND_PIU_NON_AUTOSUFFICIENTI",
+          "description": "Indennità per l'assistenza di più persone non autosufficienti (art. 34 c. 4)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "119.66",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-lavoro-domestico-2025",
+                      "title": "CCNL sulla disciplina del rapporto di lavoro domestico, testo 2025 (Assindatcolf)",
+                      "kind": "associazione",
+                      "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                      "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+                    },
+                    "page": "44, 59",
+                    "section": "Art. 34 c. 4; Tabella I (minimi dal 1° gennaio 2026)",
+                    "quote": "Al lavoratore inquadrato nel livello C Super) o D Super) addetto all’assistenza di più di una persona non autosufficiente, è altresì dovuta l’indennità mensile nella misura di cui alla tabella I). Tale indennità è assorbibile da eventuali superminimi individuali di miglior favore percepiti dal lavoratore."
+                  },
+                  "transformation": "EUR 119.66 a month (Tabella I) with the role 'assistenza_piu_non_autosufficienti'. Absorbable by an individual superminimo: the caller states the superminimo net of the absorbed part. The amount is read on p. 59, Tabella I: 119,66.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-08T09:00:00Z",
+                    "effective_from": "2026-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-08T09:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-08-ai-lavoro-domestico-convivente-art34-allowances"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "assistenza_piu_non_autosufficienti",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-lavoro-domestico-2025",
+                "title": "CCNL sulla disciplina del rapporto di lavoro domestico, testo 2025 (Assindatcolf)",
+                "kind": "associazione",
+                "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+              },
+              "page": "44, 59",
+              "section": "Art. 34 c. 4; Tabella I (minimi dal 1° gennaio 2026)",
+              "quote": "Al lavoratore inquadrato nel livello C Super) o D Super) addetto all’assistenza di più di una persona non autosufficiente, è altresì dovuta l’indennità mensile nella misura di cui alla tabella I). Tale indennità è assorbibile da eventuali superminimi individuali di miglior favore percepiti dal lavoratore."
+            },
+            "transformation": "EUR 119.66 a month (Tabella I) with the role 'assistenza_piu_non_autosufficienti'. Absorbable by an individual superminimo: the caller states the superminimo net of the absorbed part. The amount is read on p. 59, Tabella I: 119,66.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-08T09:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-08T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-08-ai-lavoro-domestico-convivente-art34-allowances"
+            }
+          },
+          "absorbed_by_individual_excess": true,
+          "absorbed_by_absorbable_only": true
+        }
+      ],
+      "category": null,
+      "flat_pay_max_weekly_hours": 48,
+      "ladder": "assistenza_notturna",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-lavoro-domestico-2025-10-28",
+            "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+            "kind": "associazione",
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "published_on": "2025-10-28",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          },
+          "page": "21, 59",
+          "section": "Art. 10 cc. 1 and 3; Tabella D (assistenza notturna, valori mensili), livello DS: 1695.99",
+          "quote": "sarà corrisposta la retribuzione prevista dalla tabella D allegata al presente contratto, relativa al livello di inquadramento"
+        },
+        "transformation": "A monthly value whatever the hours of care within the night. The conventional hours are eight a day (c. 3), 48 a week on six days: state 48 as weekly hours, more are rejected. Art. 10 c. 3 sets them for the contributions of art. 54 alone. The table has one value for the level: the function allowance of 207.69 is a column of Tabella A alone.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-22T23:05:55Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T23:05:55Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-22-ai-domestic-night-tables"
+        }
+      }
+    },
+    {
+      "code": "PRESENZA_NOTTE",
+      "order": 12,
+      "description": "Livello unico, presenza notturna d'attesa tra le 21 e le 8 (art. 11, Tabella E)",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "811.09",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-lavoro-domestico-2025-10-28",
+                  "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+                  "kind": "associazione",
+                  "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                  "published_on": "2025-10-28",
+                  "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+                },
+                "page": "22, 59",
+                "section": "Art. 11 cc. 1 and 3; Tabella E (livello unico, valori mensili): 811.09",
+                "quote": "Al personale assunto esclusivamente per garantire la presenza notturna, sarà corrisposta la retribuzione prevista dalla tabella E allegata al presente contratto, qualora la durata della presenza stessa sia interamente ricompresa tra le ore 21.00 e le ore 8.00"
+              },
+              "transformation": "A monthly value whatever the nights' hours within the span. The conventional hours are five a day (c. 3), 30 a week on six days: state 30 as weekly hours, more are rejected. Art. 11 c. 3 sets them for the contributions of art. 54 alone. The other work asked for in the night is paid apart by Tabella C (c. 2) and is not computed.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-22T23:05:55Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-22T23:05:55Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-22-ai-domestic-night-tables"
+              }
+            }
+          }
+        ]
+      },
+      "fixed_allowances": [
+        {
+          "code": "vitto_alloggio",
+          "description": "Valore convenzionale di vitto e alloggio del convivente, fornito in natura: Tabella F 2026, pranzo e/o colazione 2,33 + cena 2,33 + alloggio 2,00 al giorno, per 30",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "199.80"
+              }
+            ]
+          },
+          "part_time_proportionable": false,
+          "in_kind": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-lavoro-domestico-2025-10-28",
+                "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+                "kind": "associazione",
+                "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                "published_on": "2025-10-28",
+                "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+              },
+              "page": "44, 59",
+              "section": "Art. 36 c. 3 (valori mensili = giornalieri x 30); Tabella F 2026 (pranzo e/o colazione 2,33, cena 2,33, alloggio 2,00)",
+              "quote": "I valori mensili si ottengo- no moltiplicando per 30 quelli giornalieri."
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-10-07T00:00:00",
+              "verification_status": "verified",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-10-12T07:00:31Z",
+              "review_id": "2026-10-12-ai"
+            },
+            "transformation": "(2.33 + 2.33 + 2.00) x 30 = 199.80"
+          },
+          "in_global_pay": true
+        }
+      ],
+      "category": null,
+      "flat_pay_max_weekly_hours": 30,
+      "ladder": "presenza_notturna",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-lavoro-domestico-2025-10-28",
+            "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+            "kind": "associazione",
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "published_on": "2025-10-28",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          },
+          "page": "22, 59",
+          "section": "Art. 11 cc. 1 and 3; Tabella E (livello unico, valori mensili): 811.09",
+          "quote": "Al personale assunto esclusivamente per garantire la presenza notturna, sarà corrisposta la retribuzione prevista dalla tabella E allegata al presente contratto, qualora la durata della presenza stessa sia interamente ricompresa tra le ore 21.00 e le ore 8.00"
+        },
+        "transformation": "A monthly value whatever the nights' hours within the span. The conventional hours are five a day (c. 3), 30 a week on six days: state 30 as weekly hours, more are rejected. Art. 11 c. 3 sets them for the contributions of art. 54 alone. The other work asked for in the night is paid apart by Tabella C (c. 2) and is not computed.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-22T23:05:55Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T23:05:55Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-22-ai-domestic-night-tables"
+        }
+      }
+    },
+    {
+      "code": "CS_RIPOSI",
+      "order": 13,
+      "description": "Livello C super, sostituto nei riposi dei titolari dell'assistenza (art. 14 c. 9, Tabella G)",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "2084.94",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-lavoro-domestico-2025-10-28",
+                  "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+                  "kind": "associazione",
+                  "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                  "published_on": "2025-10-28",
+                  "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+                },
+                "page": "26, 59",
+                "section": "Art. 14 c. 9; Tabella G (valori orari), livello CS: 8.91",
+                "quote": "Tali prestazioni saranno retribuite sulla base della tabella “G” e della tabella “F” inerente le indennità di vitto e alloggio di cui all’art. 36, qualora spettanti."
+              },
+              "transformation": "EUR 8.91 an hour x 54 weekly hours x 52 / 12 = 2084.94, the pay of a full week of this file, so that the hourly pay over the divisor 234 is the table's (chiarimento a verbale 1). Board and lodging of Tabella F are of the live-in worker.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-22T23:05:55Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-22T23:05:55Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-22-ai-domestic-night-tables"
+              }
+            }
+          }
+        ]
+      },
+      "fixed_allowances": [
+        {
+          "code": "vitto_alloggio",
+          "description": "Valore convenzionale di vitto e alloggio del convivente, fornito in natura: Tabella F 2026, pranzo e/o colazione 2,33 + cena 2,33 + alloggio 2,00 al giorno, per 30",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "199.80"
+              }
+            ]
+          },
+          "part_time_proportionable": false,
+          "in_kind": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-lavoro-domestico-2025-10-28",
+                "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+                "kind": "associazione",
+                "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                "published_on": "2025-10-28",
+                "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+              },
+              "page": "44, 59",
+              "section": "Art. 36 c. 3 (valori mensili = giornalieri x 30); Tabella F 2026 (pranzo e/o colazione 2,33, cena 2,33, alloggio 2,00)",
+              "quote": "I valori mensili si ottengo- no moltiplicando per 30 quelli giornalieri."
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-10-07T00:00:00",
+              "verification_status": "verified",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-10-12T07:00:31Z",
+              "review_id": "2026-10-12-ai"
+            },
+            "transformation": "(2.33 + 2.33 + 2.00) x 30 = 199.80"
+          },
+          "in_global_pay": true
+        },
+        {
+          "code": "IND_PIU_NON_AUTOSUFFICIENTI",
+          "description": "Indennità per l'assistenza di più persone non autosufficienti (art. 34 c. 4)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "119.66",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-lavoro-domestico-2025",
+                      "title": "CCNL sulla disciplina del rapporto di lavoro domestico, testo 2025 (Assindatcolf)",
+                      "kind": "associazione",
+                      "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                      "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+                    },
+                    "page": "44, 59",
+                    "section": "Art. 34 c. 4; Tabella I (minimi dal 1° gennaio 2026)",
+                    "quote": "Al lavoratore inquadrato nel livello C Super) o D Super) addetto all’assistenza di più di una persona non autosufficiente, è altresì dovuta l’indennità mensile nella misura di cui alla tabella I). Tale indennità è assorbibile da eventuali superminimi individuali di miglior favore percepiti dal lavoratore."
+                  },
+                  "transformation": "EUR 119.66 a month (Tabella I) with the role 'assistenza_piu_non_autosufficienti'. Absorbable by an individual superminimo: the caller states the superminimo net of the absorbed part. The amount is read on p. 59, Tabella I: 119,66.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-08T09:00:00Z",
+                    "effective_from": "2026-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-08T09:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-08-ai-lavoro-domestico-convivente-art34-allowances"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "assistenza_piu_non_autosufficienti",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-lavoro-domestico-2025",
+                "title": "CCNL sulla disciplina del rapporto di lavoro domestico, testo 2025 (Assindatcolf)",
+                "kind": "associazione",
+                "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+              },
+              "page": "44, 59",
+              "section": "Art. 34 c. 4; Tabella I (minimi dal 1° gennaio 2026)",
+              "quote": "Al lavoratore inquadrato nel livello C Super) o D Super) addetto all’assistenza di più di una persona non autosufficiente, è altresì dovuta l’indennità mensile nella misura di cui alla tabella I). Tale indennità è assorbibile da eventuali superminimi individuali di miglior favore percepiti dal lavoratore."
+            },
+            "transformation": "EUR 119.66 a month (Tabella I) with the role 'assistenza_piu_non_autosufficienti'. Absorbable by an individual superminimo: the caller states the superminimo net of the absorbed part. The amount is read on p. 59, Tabella I: 119,66.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-08T09:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-08T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-08-ai-lavoro-domestico-convivente-art34-allowances"
+            }
+          },
+          "absorbed_by_individual_excess": true,
+          "absorbed_by_absorbable_only": true
+        },
+        {
+          "code": "IND_CERTIFICAZIONE_UNI",
+          "description": "Indennità della certificazione UNI 11766:2019 (art. 34 c. 7)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "30.27",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-lavoro-domestico-2025",
+                      "title": "CCNL sulla disciplina del rapporto di lavoro domestico, testo 2025 (Assindatcolf)",
+                      "kind": "associazione",
+                      "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                      "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+                    },
+                    "page": "44, 59",
+                    "section": "Art. 34 c. 7; Tabella L (minimi dal 1° gennaio 2026)",
+                    "quote": "Al lavoratore inquadrato nei livelli B), B super) e C super) in possesso della certificazione di qualità di cui alla norma tecnica UNI 11766:2019 in corso di validità, è dovuta l’indennità mensile di cui alla tabella L). Tale indennità è assorbibile da eventuali trattamenti retributivi di miglior favore complessivamente percepiti dal lavoratore."
+                  },
+                  "transformation": "EUR 30.27 a month (Tabella L) with the role 'certificazione_uni_11766' while the certification is valid and was communicated in writing with a copy handed over. Absorbable by any better treatment the worker receives overall: the caller states that treatment net of the absorbed part. The amount is read on p. 59, Tabella L: 30,27.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-08T09:00:00Z",
+                    "effective_from": "2026-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-08T09:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-08-ai-lavoro-domestico-convivente-art34-allowances"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "certificazione_uni_11766",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-lavoro-domestico-2025",
+                "title": "CCNL sulla disciplina del rapporto di lavoro domestico, testo 2025 (Assindatcolf)",
+                "kind": "associazione",
+                "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+              },
+              "page": "44, 59",
+              "section": "Art. 34 c. 7; Tabella L (minimi dal 1° gennaio 2026)",
+              "quote": "Al lavoratore inquadrato nei livelli B), B super) e C super) in possesso della certificazione di qualità di cui alla norma tecnica UNI 11766:2019 in corso di validità, è dovuta l’indennità mensile di cui alla tabella L). Tale indennità è assorbibile da eventuali trattamenti retributivi di miglior favore complessivamente percepiti dal lavoratore."
+            },
+            "transformation": "EUR 30.27 a month (Tabella L) with the role 'certificazione_uni_11766' while the certification is valid and was communicated in writing with a copy handed over. Absorbable by any better treatment the worker receives overall: the caller states that treatment net of the absorbed part. The amount is read on p. 59, Tabella L: 30,27.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-08T09:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-08T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-08-ai-lavoro-domestico-convivente-art34-allowances"
+            }
+          },
+          "absorbed_by_individual_excess": true
+        }
+      ],
+      "category": null,
+      "ladder": "sostituti_riposi",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-lavoro-domestico-2025-10-28",
+            "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+            "kind": "associazione",
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "published_on": "2025-10-28",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          },
+          "page": "26, 59",
+          "section": "Art. 14 c. 9; Tabella G (valori orari), livello CS: 8.91",
+          "quote": "Tali prestazioni saranno retribuite sulla base della tabella “G” e della tabella “F” inerente le indennità di vitto e alloggio di cui all’art. 36, qualora spettanti."
+        },
+        "transformation": "EUR 8.91 an hour x 54 weekly hours x 52 / 12 = 2084.94, the pay of a full week of this file, so that the hourly pay over the divisor 234 is the table's (chiarimento a verbale 1). Board and lodging of Tabella F are of the live-in worker.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-22T23:05:55Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T23:05:55Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-22-ai-domestic-night-tables"
+        }
+      }
+    },
+    {
+      "code": "DS_RIPOSI",
+      "order": 14,
+      "description": "Livello D super, sostituto nei riposi dei titolari dell'assistenza (art. 14 c. 9, Tabella G)",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "2515.50",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-lavoro-domestico-2025-10-28",
+                  "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+                  "kind": "associazione",
+                  "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                  "published_on": "2025-10-28",
+                  "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+                },
+                "page": "26, 59",
+                "section": "Art. 14 c. 9; Tabella G (valori orari), livello DS: 10.75",
+                "quote": "Tali prestazioni saranno retribuite sulla base della tabella “G” e della tabella “F” inerente le indennità di vitto e alloggio di cui all’art. 36, qualora spettanti."
+              },
+              "transformation": "EUR 10.75 an hour x 54 weekly hours x 52 / 12 = 2515.50, the pay of a full week of this file, so that the hourly pay over the divisor 234 is the table's (chiarimento a verbale 1). Board and lodging of Tabella F are of the live-in worker.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-22T23:05:55Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-22T23:05:55Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-22-ai-domestic-night-tables"
+              }
+            }
+          }
+        ]
+      },
+      "fixed_allowances": [
+        {
+          "code": "vitto_alloggio",
+          "description": "Valore convenzionale di vitto e alloggio del convivente, fornito in natura: Tabella F 2026, pranzo e/o colazione 2,33 + cena 2,33 + alloggio 2,00 al giorno, per 30",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "199.80"
+              }
+            ]
+          },
+          "part_time_proportionable": false,
+          "in_kind": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-lavoro-domestico-2025-10-28",
+                "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+                "kind": "associazione",
+                "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                "published_on": "2025-10-28",
+                "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+              },
+              "page": "44, 59",
+              "section": "Art. 36 c. 3 (valori mensili = giornalieri x 30); Tabella F 2026 (pranzo e/o colazione 2,33, cena 2,33, alloggio 2,00)",
+              "quote": "I valori mensili si ottengo- no moltiplicando per 30 quelli giornalieri."
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-10-07T00:00:00",
+              "verification_status": "verified",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-10-12T07:00:31Z",
+              "review_id": "2026-10-12-ai"
+            },
+            "transformation": "(2.33 + 2.33 + 2.00) x 30 = 199.80"
+          },
+          "in_global_pay": true
+        },
+        {
+          "code": "IND_PIU_NON_AUTOSUFFICIENTI",
+          "description": "Indennità per l'assistenza di più persone non autosufficienti (art. 34 c. 4)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "119.66",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-lavoro-domestico-2025",
+                      "title": "CCNL sulla disciplina del rapporto di lavoro domestico, testo 2025 (Assindatcolf)",
+                      "kind": "associazione",
+                      "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                      "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+                    },
+                    "page": "44, 59",
+                    "section": "Art. 34 c. 4; Tabella I (minimi dal 1° gennaio 2026)",
+                    "quote": "Al lavoratore inquadrato nel livello C Super) o D Super) addetto all’assistenza di più di una persona non autosufficiente, è altresì dovuta l’indennità mensile nella misura di cui alla tabella I). Tale indennità è assorbibile da eventuali superminimi individuali di miglior favore percepiti dal lavoratore."
+                  },
+                  "transformation": "EUR 119.66 a month (Tabella I) with the role 'assistenza_piu_non_autosufficienti'. Absorbable by an individual superminimo: the caller states the superminimo net of the absorbed part. The amount is read on p. 59, Tabella I: 119,66.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-08T09:00:00Z",
+                    "effective_from": "2026-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-08T09:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-08-ai-lavoro-domestico-convivente-art34-allowances"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "assistenza_piu_non_autosufficienti",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-lavoro-domestico-2025",
+                "title": "CCNL sulla disciplina del rapporto di lavoro domestico, testo 2025 (Assindatcolf)",
+                "kind": "associazione",
+                "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+              },
+              "page": "44, 59",
+              "section": "Art. 34 c. 4; Tabella I (minimi dal 1° gennaio 2026)",
+              "quote": "Al lavoratore inquadrato nel livello C Super) o D Super) addetto all’assistenza di più di una persona non autosufficiente, è altresì dovuta l’indennità mensile nella misura di cui alla tabella I). Tale indennità è assorbibile da eventuali superminimi individuali di miglior favore percepiti dal lavoratore."
+            },
+            "transformation": "EUR 119.66 a month (Tabella I) with the role 'assistenza_piu_non_autosufficienti'. Absorbable by an individual superminimo: the caller states the superminimo net of the absorbed part. The amount is read on p. 59, Tabella I: 119,66.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-08T09:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-08T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-08-ai-lavoro-domestico-convivente-art34-allowances"
+            }
+          },
+          "absorbed_by_individual_excess": true,
+          "absorbed_by_absorbable_only": true
+        }
+      ],
+      "category": null,
+      "ladder": "sostituti_riposi",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-lavoro-domestico-2025-10-28",
+            "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+            "kind": "associazione",
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "published_on": "2025-10-28",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          },
+          "page": "26, 59",
+          "section": "Art. 14 c. 9; Tabella G (valori orari), livello DS: 10.75",
+          "quote": "Tali prestazioni saranno retribuite sulla base della tabella “G” e della tabella “F” inerente le indennità di vitto e alloggio di cui all’art. 36, qualora spettanti."
+        },
+        "transformation": "EUR 10.75 an hour x 54 weekly hours x 52 / 12 = 2515.50, the pay of a full week of this file, so that the hourly pay over the divisor 234 is the table's (chiarimento a verbale 1). Board and lodging of Tabella F are of the live-in worker.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-22T23:05:55Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T23:05:55Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-22-ai-domestic-night-tables"
+        }
+      }
     }
   ],
   "apprenticeship": [],
@@ -1918,7 +3213,7 @@
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "917dd35c580737f5652952d5d6600e4bad74701709981dace965c1d8b08d133c",
+    "source_hash": "2c916a3040b3262ccc5d60563de6c664ad216f4b7bfae43b31928471b8cda003",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },
@@ -2141,7 +3436,19 @@
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-lavoro-domestico-supplements"
             }
-          }
+          },
+          "levels": [
+            "A",
+            "AS",
+            "B",
+            "BS",
+            "C",
+            "CS",
+            "D",
+            "DS",
+            "CS_RIPOSI",
+            "DS_RIPOSI"
+          ]
         },
         {
           "code": "FESTIVO_LAVORATO",
@@ -2516,7 +3823,7 @@
           "section": "Art. 16 cc. 1, 4, 5",
           "quote": "In caso di festività infrasettimanale coincidente con la domenica, il lavoratore avrà diritto al recupero del riposo in altra giornata o, in alternativa, al pagamento di 1/26 della retribuzione globale di fatto mensile."
         },
-        "transformation": "Each holiday of the art. 16 c. 1 list falling on a Sunday is paid 1/26 of the monthly pay. The ex holidays of L. 54/1977, 4 November among them, are already compensated by the whole holidays of c. 1 (c. 5), so 11-04 is not listed. The rest recovered on another day in place of the pay is an agreement of the parties the run does not see: the engine pays the quota. For the worker paid by the hour (c. 2: 1/6 of the weekly hours at the hourly pay) the amount is the same, the monthly pay being the hourly pay times the weekly hours x 52 / 12 (chiarimento a verbale 1): weekly hours / 6 x monthly / (weekly hours x 52 / 12) = monthly / 26 (Assindatcolf, vademecum of 21 September 2026 on 4 October and 1 November 2026).",
+        "transformation": "Each holiday of the art. 16 c. 1 list falling on a Sunday is paid 1/26 of the monthly pay. The ex holidays of L. 54/1977, 4 November among them, are already compensated by the whole holidays of c. 1 (c. 5), so 11-04 is not listed. The rest recovered on another day in place of the pay is an agreement of the parties the run does not see: the engine pays the quota. For the worker paid by the hour (c. 2: 1/6 of the weekly hours at the hourly pay) the amount is the same, the monthly pay being the hourly pay times the weekly hours x 52 / 12 (chiarimento a verbale 1): weekly hours / 6 x monthly / (weekly hours x 52 / 12) = monthly / 26 (Assindatcolf, vademecum of 21 September 2026 on 4 October and 1 November 2026). Art. 16 c. 2 (work paid by the hour): 'Le festività da retribuire sono tutte quelle cadenti nel periodo interessato, indipendentemente dal fatto che in tali giornate fosse prevista, o meno, la prestazione lavorativa', at 1/6 of the weekly hours: weekly hours / 6 x the hourly pay = 1/26 of the monthly pay (x 52 / 12). The pay of the month holds the holidays on the days worked; one from Monday to Saturday on a day without hours in Employment.work_pattern adds its 26th.",
         "extraction": {
           "method": "ai",
           "extraction_timestamp": "2026-11-15T20:00:00Z",
@@ -2527,7 +3834,11 @@
           "verification_status": "verified",
           "review_id": "2026-11-15-ai-lavoro-domestico-supplements"
         }
-      }
+      },
+      "unworked_day_levels": [
+        "CS_RIPOSI",
+        "DS_RIPOSI"
+      ]
     },
     "travel_allowance": {
       "tfr_base": "whole",
@@ -2552,7 +3863,7 @@
           "section": "Art. 33 c. 2; art. 41 c. 1; chiarimento a verbale 1",
           "quote": "Sarà inoltre corrisposta al lavoratore una diaria giornaliera, pari al 20% della retribuzione minima tabellare giornaliera, di cui alla tabella A, per tutti i giorni nei quali egli sia stato in trasferta ovvero si sia recato in soggiorni temporanei, come indicato al comma 1, salvo il caso in cui il relativo obbligo fosse stato contrattualmente previsto nella lettera di assunzione."
         },
-        "transformation": "Each day of trasferta is paid 20% of the daily minimum of the level, the monthly minimum of Tabella A over 26 (chiarimento a verbale 1: \"Il calcolo della retribuzione giornaliera si ottiene determinando 1/26 della retribuzione mensile\"); none when the hiring letter provides for the duty to travel, which the event states. Travel expenses refunded are not pay. The TFR of art. 41 c. 1 is computed \"sull’ammontare delle retribuzioni percepite nell’anno\": the diaria enters it whole.",
+        "transformation": "Each day of trasferta is paid 20% of the daily minimum of the level, the monthly minimum of Tabella A over 26 (chiarimento a verbale 1: \"Il calcolo della retribuzione giornaliera si ottiene determinando 1/26 della retribuzione mensile\"); none when the hiring letter provides for the duty to travel, which the event states. Travel expenses refunded are not pay. The TFR of art. 41 c. 1 is computed \"sull’ammontare delle retribuzioni percepite nell’anno\": the diaria enters it whole. Art. 32 c. 2 (transfer): 20% of the global pay of the first 15 calendar days, monthly pay x 20% / 30 a day, with the relocation of the event.",
         "extraction": {
           "method": "ai",
           "extraction_timestamp": "2026-11-15T20:00:00Z",
@@ -2563,6 +3874,11 @@
           "verification_status": "verified",
           "review_id": "2026-11-15-ai-lavoro-domestico-supplements"
         }
+      },
+      "relocation_share": {
+        "rate": "0.20",
+        "divisor": "30",
+        "max_days": 15
       }
     },
     "notice": {
@@ -2576,7 +3892,13 @@
             "C",
             "CS",
             "D",
-            "DS"
+            "DS",
+            "BS_NOTTE",
+            "CS_NOTTE",
+            "DS_NOTTE",
+            "PRESENZA_NOTTE",
+            "CS_RIPOSI",
+            "DS_RIPOSI"
           ],
           "causes": [
             "dismissal"
@@ -2594,7 +3916,13 @@
             "C",
             "CS",
             "D",
-            "DS"
+            "DS",
+            "BS_NOTTE",
+            "CS_NOTTE",
+            "DS_NOTTE",
+            "PRESENZA_NOTTE",
+            "CS_RIPOSI",
+            "DS_RIPOSI"
           ],
           "causes": [
             "dismissal"
@@ -2611,7 +3939,13 @@
             "C",
             "CS",
             "D",
-            "DS"
+            "DS",
+            "BS_NOTTE",
+            "CS_NOTTE",
+            "DS_NOTTE",
+            "PRESENZA_NOTTE",
+            "CS_RIPOSI",
+            "DS_RIPOSI"
           ],
           "causes": [
             "resignation"
@@ -2629,7 +3963,13 @@
             "C",
             "CS",
             "D",
-            "DS"
+            "DS",
+            "BS_NOTTE",
+            "CS_NOTTE",
+            "DS_NOTTE",
+            "PRESENZA_NOTTE",
+            "CS_RIPOSI",
+            "DS_RIPOSI"
           ],
           "causes": [
             "resignation"
@@ -2646,7 +3986,13 @@
             "C",
             "CS",
             "D",
-            "DS"
+            "DS",
+            "BS_NOTTE",
+            "CS_NOTTE",
+            "DS_NOTTE",
+            "PRESENZA_NOTTE",
+            "CS_RIPOSI",
+            "DS_RIPOSI"
           ],
           "causes": [
             "dismissal",
@@ -2665,7 +4011,13 @@
             "C",
             "CS",
             "D",
-            "DS"
+            "DS",
+            "BS_NOTTE",
+            "CS_NOTTE",
+            "DS_NOTTE",
+            "PRESENZA_NOTTE",
+            "CS_RIPOSI",
+            "DS_RIPOSI"
           ],
           "causes": [
             "dismissal",
@@ -3100,6 +4452,36 @@
           "work_rules.insured_absence",
           "coverage.notes",
           "work_rules.leave_rules"
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-domestic-night-tables",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The night assistance, the night presence, the relief carers, the transfer and the holidays of the hourly worker (arts. 10, 11, 14, 16 and 32, Tabelle D, E and G) against the signed CCNL of 28 October 2025.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          }
+        ],
+        "findings": [
+          "Arts. 10, 11 and 14 c. 9 with Tabelle D, E and G (PDF pp. 21, 22, 26, 59): the night assistance, the night presence and the relief carers had no level.",
+          "Art. 14 c. 6 (PDF p. 26): the 20% of night work leaves out the workers of arts. 10 and 11.",
+          "Art. 16 c. 2 (PDF p. 28): the worker by the hour is paid a holiday on a day without hours too.",
+          "Art. 32 c. 2 (PDF p. 41): the diaria of a transfer, 20% of the global pay of the first 15 days, was not held."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "levels",
+          "parameters.seniority_increments",
+          "work_rules.notice",
+          "work_rules.time_supplements",
+          "work_rules.sunday_holidays",
+          "work_rules.travel_allowance",
+          "coverage.notes"
         ]
       }
     ],

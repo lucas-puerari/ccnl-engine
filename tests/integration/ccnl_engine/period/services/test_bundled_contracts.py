@@ -280,6 +280,8 @@ def test_every_level_computes_sane_totals(slug: str) -> None:
         category = pricing_category(increments, level.code) or _table_category(
             ccnl, level.category
         )
+        ceiling = level.flat_pay_max_weekly_hours
+        week = _DOMESTIC.get(slug) if ceiling is None else WeeklyHours(Decimal(ceiling))
         result = _ENGINE.calculate_period(
             PeriodInput(
                 run=PayrollRun.regular(year=run_day.year, month=run_day.month),
@@ -287,8 +289,8 @@ def test_every_level_computes_sane_totals(slug: str) -> None:
                 employment=Employment(
                     ccnl_id=slug,
                     level_code=level.code,
-                    weekly_hours=_DOMESTIC.get(slug),
-                    full_time_weekly_hours=_DOMESTIC.get(slug),
+                    weekly_hours=week,
+                    full_time_weekly_hours=week,
                     seniority=new_hire(),
                     category=category,
                     employment_period=hired,

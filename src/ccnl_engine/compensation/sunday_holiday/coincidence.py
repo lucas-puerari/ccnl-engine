@@ -15,6 +15,28 @@ if TYPE_CHECKING:
     from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
     from ccnl_engine.employer.inputs import EmployerProfile
     from ccnl_engine.employer.option.models import EmployerOption
+    from ccnl_engine.period.requests import PeriodCalculationRequest
+
+
+def unworked_weekdays(
+    clause: SundayHolidayPay | None, request: PeriodCalculationRequest
+) -> frozenset[int]:
+    """Return the weekdays a holiday is paid on because no hours fall on them.
+
+    Lavoro domestico art. 16 c. 2 pays a worker by the hour every holiday,
+    "indipendentemente dal fatto che in tali giornate fosse prevista, o meno,
+    la prestazione lavorativa".
+
+    Returns:
+        The days from Monday (0) to Saturday (5) without hours in the
+        pattern, for a level of :attr:`SundayHolidayPay.unworked_day_levels`;
+        empty when the hours of each day are not stated.
+    """
+    if clause is None or request.level_code not in clause.unworked_day_levels:
+        return frozenset()
+    pattern = request.work_pattern
+    hours = None if pattern is None else pattern.weekday_hours
+    return frozenset(i for i, h in enumerate((hours or ())[:6]) if not h)
 
 
 def extra_day(
@@ -23,13 +45,14 @@ def extra_day(
     day: date,
     dated: list[tuple[NationalHoliday, date | None]],
     rest_day: int,
+    unworked: frozenset[int] = frozenset(),
 ) -> bool:
     """Return whether a clause additionally pays this Saturday or overlap.
 
     Returns:
         False on a non-Sunday compensatory rest day when the clause excludes
-        it; otherwise whether a listed holiday falls on a Saturday or on
-        another national-calendar holiday.
+        it; otherwise whether a listed holiday falls on a Saturday, on
+        another national-calendar holiday or on an ``unworked`` weekday.
     """
     if clause is None or holiday.day not in clause.holidays:
         return False
@@ -39,9 +62,15 @@ def extra_day(
         and day.weekday() == rest_day
     ):
         return False
-    return (clause.on_saturday and day.weekday() == 5) or (
-        clause.on_coincident_holiday
-        and any(other_day == day and other is not holiday for other, other_day in dated)
+    return (
+        day.weekday() in unworked
+        or (clause.on_saturday and day.weekday() == 5)
+        or (
+            clause.on_coincident_holiday
+            and any(
+                other_day == day and other is not holiday for other, other_day in dated
+            )
+        )
     )
 
 
@@ -76,6 +105,7 @@ def patron_day(
     year: int,
     dated: list[tuple[NationalHoliday, date | None]],
     rest_day: int,
+    unworked: frozenset[int] = frozenset(),
 ) -> date | None:
     """Return the patron saint holiday when the clause pays its coincidence.
 
@@ -85,7 +115,8 @@ def patron_day(
 
     Returns:
         The date of ``EmployerProfile.patron_saint_day`` in ``year`` when the
-        clause lists ``patron`` and the day falls on the rest day, or on a
+        clause lists ``patron`` and the day falls on the rest day, on an
+        ``unworked`` weekday, or on a
         Saturday or another national holiday under the clause's triggers;
         ``None`` otherwise or when the patron day is not stated.
     """
@@ -93,7 +124,7 @@ def patron_day(
         return None
     month, day_of_month = (int(part) for part in patron.split("-"))
     day = date(year, month, day_of_month)
-    if day.weekday() == rest_day:
+    if day.weekday() == rest_day or day.weekday() in unworked:
         return day
     on_saturday = clause.on_saturday and day.weekday() == 5
     coincident = clause.on_coincident_holiday and any(
