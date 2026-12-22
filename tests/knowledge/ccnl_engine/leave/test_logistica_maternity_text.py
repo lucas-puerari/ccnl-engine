@@ -40,7 +40,7 @@ from ccnl_engine import (
     PeriodInput,
 )
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import MaternityLeaveEvent
+from ccnl_engine.events import InpsSicknessBase, MaternityLeaveEvent
 from ccnl_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
@@ -73,7 +73,12 @@ def test_five_months_in_full_and_half_the_sixth(ccnl: str) -> None:
     assert rules.normal_pay_indemnity is True
 
 
-def _march(ccnl: str, level: str) -> dict[str, Decimal]:
+def _march(
+    ccnl: str, level: str, stated: InpsSicknessBase | None = None
+) -> dict[str, Decimal]:
+    leave = MaternityLeaveEvent(
+        date(2026, 1, 1), date(2026, 5, 31), maternity_base_pay=stated
+    )
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 3),
@@ -88,9 +93,7 @@ def _march(ccnl: str, level: str) -> dict[str, Decimal]:
                 tfr_treasury_fund=False,
             ),
             employer=EmployerProfile(headcount=Headcount(20)),
-            facts=PeriodFacts(
-                events=(MaternityLeaveEvent(date(2026, 1, 1), date(2026, 5, 31)),)
-            ),
+            facts=PeriodFacts(events=(leave,)),
         )
     )
     return {i.item_id.rsplit("_", 1)[1]: i.amount for i in result.pay_items}
@@ -110,3 +113,16 @@ def test_the_travelling_top_up_counts_the_indemnity_of_the_normal_pay() -> None:
     items = _march(_TRAVEL, "C3")
 
     assert (items["inps"], items["intg"]) == (Decimal("1973.64"), Decimal("223.00"))
+
+
+def test_the_pay_stated_for_the_month_before_is_the_one_counted() -> None:
+    """Level C3, December paid 1900 over 25 days, an operaia.
+
+    INPS (1900 + 1900 / 6) / 25 * 31 * 80% = 2198.93.  Counted 1900 * 1996.40 /
+    2046.40 / 25 * 31 * 80% = 1838.75, over 0.9051 = 2031.54: top-up 14.86.
+    """
+    items = _march(
+        _TRAVEL, "C3", InpsSicknessBase(Decimal(1900), Decimal(0), paid_days=25)
+    )
+
+    assert (items["inps"], items["intg"]) == (Decimal("2198.93"), Decimal("14.86"))

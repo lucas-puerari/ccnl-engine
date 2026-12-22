@@ -220,6 +220,11 @@ def maternity_pay(
         daily = rmgg
     indemnity = money(rates.indemnity_rate * daily * days)
     integration = _ZERO
+    offset = (
+        _ZERO
+        if rules is None
+        else maternity_offset(indemnity, rules, pay, base_pay, rmgg)
+    )
     covered = 0
     end = leave_started_on - timedelta(days=1)
     if (
@@ -233,8 +238,7 @@ def maternity_pay(
         if covered:
             share = Decimal(covered) / Decimal(days)
             target = rules.integration_rate * (deduction + variable) * share
-            insurer = maternity_offset(indemnity * share, rules, pay, base_pay, rmgg)
-            integration = money(max(target - insurer, _ZERO))
+            integration = money(max(target - offset * share, _ZERO))
         if (
             rules.next_integration_rate is not None
             and rules.next_integration_days is not None
@@ -244,10 +248,7 @@ def maternity_pay(
             if next_days:
                 share = Decimal(next_days) / Decimal(days)
                 target = rules.next_integration_rate * (deduction + variable) * share
-                insurer = maternity_offset(
-                    indemnity * share, rules, pay, base_pay, rmgg
-                )
-                integration += money(max(target - insurer, _ZERO))
+                integration += money(max(target - offset * share, _ZERO))
     if rules is not None and rules.holiday is not None and days:
         integration += holiday_top_up(
             rules.holiday.rate,

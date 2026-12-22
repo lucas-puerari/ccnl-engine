@@ -1436,6 +1436,21 @@
       "remediation": "Implement workplace_injury/cooperative per Cooperazione art. 63 (text 0 p. 101), including eligibility, formula and a collected variant-specific test."
     },
     {
+      "id": "workplace_injury_inail_above_treatment",
+      "institute": "workplace_injury",
+      "variant": "inail_above_treatment",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 63 B c. 9"
+      },
+      "discriminant": "inail_above_treatment",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Art. 63 B c. 9 (p. 89): 'qualora la parte d'indennità dovuta dall'INAIL utilizzata per determinare le quote d'integrazione sia maggiore del trattamento previsto dal presente articolo [...] l'intera indennità risulterà acquisita dal lavoratore'. The INAIL indemnity of the engine is of the monthly pay, without the ratei of the 13th and 14th, the leave and the rests: in the months the treatment is below it (half pay, or 75% after day 90) the worker keeps a part that is not computed. Implement when the INAIL daily pay holds them (D.P.R. 1124/1965 artt. 116-117)."
+    },
+    {
       "id": "workplace_injury_legacy_warehouse",
       "institute": "workplace_injury",
       "variant": "legacy_warehouse",
@@ -1469,7 +1484,7 @@
         "tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py::test_the_elements_outside_the_normal_pay_are_not_set_against_it",
         "tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py::test_the_staff_injury_takes_the_treatment_of_the_sickness"
       ],
-      "remediation": "Recheck art. 63 A cc. 12-14, B cc. 5 bis, 8 and 9 and art. 64 c. 1 b) at the next renewal; the INAIL daily pay has no ratei, so the part B c. 9 leaves to the worker above the treatment is not computed."
+      "remediation": "Recheck art. 63 A cc. 12-14, B cc. 5 bis, 8 and 9 and art. 64 c. 1 b) at the next renewal."
     }
   ]
 }
