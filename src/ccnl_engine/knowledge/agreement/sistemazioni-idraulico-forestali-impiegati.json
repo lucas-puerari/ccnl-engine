@@ -371,6 +371,28 @@
           "coverage.notes.apprentice_inps_rates_unsourced",
           "meta.inps_sectors"
         ]
+      },
+      {
+        "id": "2026-12-19-ai-idraulico-forestali-impiegati-sick-pay",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 44 A of the CCNL 2021-2024 (PDF pp. 75-76, printed 74-75), unchanged by the renewal of 4 December 2025: sick pay and comporto of the impiegati.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+            "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
+          }
+        ],
+        "findings": [
+          "The bundle paid the whole pay for 180 days to every impiegato: the CCNL pays 3, 5 or 6 months in full and as many at half pay by seniority, over the sickness of the last 12 months.",
+          "The comporto of 12 months in 24 is confirmed."
+        ]
       }
     ]
   },
@@ -1547,7 +1569,7 @@
     "source": "https://www.lavoro-economia.it/?c=9",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "c90a0a04f4caed619b764f832fdea49b283dd67ade88d9d82b8ac8a75b12500b",
+    "source_hash": "7f1ea528895ce62465d02a98a17b77710598094d3bf2a84b6b396e0d162dd548",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -1876,32 +1898,79 @@
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
-      "max_duration_days": 180,
+      "cumulation": {
+        "window_years": 2,
+        "reduced_integration_rate": "0",
+        "bands": [
+          {
+            "seniority_months_from": 0,
+            "full_pay_days": 91,
+            "comporto_days": 365,
+            "pay_window_months": 12,
+            "steps": [
+              {
+                "day_from": 92,
+                "day_until": 184,
+                "integration_rate": "0.50"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 60,
+            "full_pay_days": 152,
+            "comporto_days": 365,
+            "pay_window_months": 12,
+            "steps": [
+              {
+                "day_from": 153,
+                "day_until": 305,
+                "integration_rate": "0.50"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 120,
+            "full_pay_days": 183,
+            "comporto_days": 365,
+            "pay_window_months": 12,
+            "steps": [
+              {
+                "day_from": 184,
+                "day_until": 366,
+                "integration_rate": "0.50"
+              }
+            ]
+          }
+        ]
+      },
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "sistemazioni-idraulico-forestali-impiegati",
-            "title": "CCNL Sistemazioni Idraulico-Forestali e Idraulico-Agraria (Impiegati)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.lavoro-economia.it/?c=9"
+            "document_id": "sistemazioni-idraulico-forestali-impiegati-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro per gli addetti ai lavori di sistemazione idraulico-forestale e idraulico-agraria, 1 gennaio 2021 - 31 dicembre 2024",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+            "published_on": "2021-12-09",
+            "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
           },
-          "section": "Art. 44 -- Malattia ed infortunio (fino a 6 mesi stipendio intero per anzianita' oltre 10 anni)"
+          "page": "74-75",
+          "section": "Art. 44 A (malattia ed infortunio, impiegati)",
+          "quote": "Nei casi di infortunio o di malattia l'impiegato ha diritto alla conservazione del posto per un periodo massimo di 12 mesi, anche per più eventi, nell'arco degli ultimi 24 mesi. [...] Anni di anzianità presso l'azienda / Corresponsione stipendio mensile fino a mesi / Corresponsione mezzo stipendio mensile fino a mesi: a) inferiore a 5 anni 3 3; b) da 5 a 10 anni 5 5; c) oltre i 10 anni 6 6. Agli effetti del trattamento economico previsto dalla tabella precedente, i periodi di sospensione per malattia si sommano quando si verificano nell'arco di tempo di 12 mesi; mentre non si calcolano nella sommatoria i periodi di assenza per malattia verificatisi anteriormente ai 12 mesi considerati."
         },
+        "transformation": "The sick days of the last 12 months (pay_window_months) are paid in full up to 3, 5 or 6 months by seniority (91, 152, 183 days, months of 365/12 rounded half up), then at half pay up to 6, 10 or 12 months (183, 304, 365 days); the later days unpaid (reduced_integration_rate 0). The job is kept for 365 days of sickness in the last 24 months (window_years 2). The carenza is in the 'stipendio' paid from the first day. The band of more than 10 years from 120 months of seniority (worker-favourable).",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-11T00:00:00",
-          "verification_status": "unverified",
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-idraulico-forestali-impiegati-sick-pay",
           "effective_from": "2021-01-01"
-        }
-      },
-      "comporto_windows": [
-        {
-          "seniority_months_from": 0,
-          "window_months": 24,
-          "comporto_days": 365
-        }
-      ]
+        },
+        "note": "The renewal of 4 December 2025 leaves art. 44 unchanged. Not modelled: the 12 more months of comporto of a work injury or an occupational disease."
+      }
     },
     "parental_hourly": {
       "provenance": {

@@ -359,7 +359,7 @@ class CumulativeTreatment:
             uncovered_only=self.cumulation.reduced_uncovered_only
             and rate < self.rules.full_pay_integration_rate,
         )
-        return ext.disability_day(self, day, treated)
+        return term.therapy_day(self, day, ext.disability_day(self, day, treated))
 
     def paid_rate(self, day: date) -> Decimal:
         """Return the integration rate of ``day`` by the treatment chain.

@@ -1176,11 +1176,14 @@
         "section": "Art. 7"
       },
       "discriminant": "banca_ore_50",
-      "rule": "ccnl/metalmeccanica-cooperative:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.time_supplements.overtime_bank_share",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/banca_ore_50 from Art. 7 with applicable inputs and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metalcoop_overtime_text.py::test_banked_hours_take_half_the_premium[day-12.5]",
+        "tests/knowledge/ccnl_engine/working_time/test_metalcoop_overtime_text.py::test_banked_hours_take_half_the_premium[night-25]"
+      ],
+      "remediation": "Art. 7 Banca ore (CCNL 22 July 2025, PDF p. 101): the banked hours (OvertimeEvent.banked) take 50% of the premium of their band, tested on day and night overtime. The rest of the hour is the Conto ore, not modelled as a balance. Recheck when the text changes."
     },
     {
       "id": "overtime_discontinui",
@@ -1287,7 +1290,7 @@
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "A 30% night overtime band is not the 30% for subsequent weekday hours; encode the hour threshold and collect an exact CCNL test."
+      "remediation": "The band OT_DIURNO_EXTRA (30% past the first 2 hours of the day, art. 7 p. 100) is in the bundle, but the engine does not split an event's hours at a daily threshold: three hours on a day are paid at 25% with the issue overtime_tier_not_applied. Remediation: the daily split of the overtime hours (engine gap shared by the 11 bundles with hour_threshold_per_day), then a 3-hour test (12.5617 x (2 x 1.25 + 1.30) = 47.73)."
     },
     {
       "id": "paid_break_turnisti_30",
