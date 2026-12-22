@@ -17,7 +17,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.fixed_term.inputs import FixedTerm
-from ccnl_engine.fund.contractual.policies import ends_within
+from ccnl_engine.fund.contractual.policies import falls_short
 
 if TYPE_CHECKING:
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
@@ -48,8 +48,8 @@ def opted_in_fixed_term(
     if period is None:
         return True
     end = contract_type.term_ends_on or period.ended_on
-    return end is None or not ends_within(
-        period.started_on, end, rule.initial_months_over
+    return end is None or not falls_short(
+        period.started_on, end, rule.initial_months_over, over=True
     )
 
 

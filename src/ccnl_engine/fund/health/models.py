@@ -21,6 +21,7 @@ from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.inputs import FixedTerm, Permanent
 from ccnl_engine.fund.health.enrolment.models import EnrolmentFee
 from ccnl_engine.fund.health.fixed_term.models import FixedTermOptIn
+from ccnl_engine.fund.health.subsector.models import EmployerSubsectors
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = [
@@ -79,7 +80,7 @@ class FundAmount(BaseModel):
         return self
 
 
-class ContractualFund(BaseModel):
+class ContractualFund(EmployerSubsectors):
     """A fund the CCNL owes for every worker it covers.
 
     Attributes:
@@ -97,16 +98,15 @@ class ContractualFund(BaseModel):
             rate of their own (Operai agricoli art. 7: EBAN 0.60%).
         minimum_fixed_term_months: Months a stated fixed term must reach to
             be covered (FASDA: "almeno pari a 12 mesi").
-        fixed_term_months_in_year: Whether ``minimum_fixed_term_months``
-            counts only the months of the fixed term within the calendar
-            year of the run (Alimentari art. 74 quater: FASA for the fixed
-            terms of at least nine months "nell'anno solare").
+        fixed_term_over_months: Whether to exceed them (EASI: "superiore a 12").
+        fixed_term_months_in_year: Whether those months count only within the
+            calendar year of the run (FASA: nine months "nell'anno solare").
         minimum_weekly_hours: Weekly hours below which a part-timer is not
             covered (FASDA: 50% of the 38-hour week).
         excludes_probation: Whether a month that starts within the periodo
             di prova (``EmploymentPeriod.probation_until``) is not covered.
-        provinces: Work provinces the fund covers alone, ISO 3166-2:IT codes
-            (Commercio, Sanimpresa: Lazio); ``None`` for every province.
+        provinces: ISO 3166-2:IT work provinces the fund covers alone
+            (Commercio, Sanimpresa: Lazio), ``None`` for all.
         group: Funds that are alternative ways to meet one obligation (the
             EBM contribution of a firm with or without an internal RLS): the
             employer names the one it pays; none owes the first's element.
@@ -115,8 +115,7 @@ class ContractualFund(BaseModel):
             table lists it apart from the paga base (Commercio Art. 23,
             "paga base e contingenza").
         rate_base: ``minimum`` reads the rate on the base salary and the
-            ``rate_allowances``; ``monthly_pay`` on the whole pay of the run
-            (Agenti immobiliari: the EBNAIP QSC on the "retribuzione").
+            ``rate_allowances``, ``monthly_pay`` on the whole pay of the run.
         employer: Employer share a month.
         reduced_employer: Employer share of a part-timer working at most
             ``reduced_up_to_weekly_hours`` a week, when the fund sets one.
@@ -194,6 +193,7 @@ class ContractualFund(BaseModel):
     fixed_term_opt_in: FixedTermOptIn | None = None
     fixed_term_only: bool = False
     minimum_fixed_term_months: int | None = Field(default=None, ge=1)
+    fixed_term_over_months: bool = False
     fixed_term_months_in_year: bool = False
     minimum_weekly_hours: Decimal | None = Field(default=None, gt=0)
     excludes_probation: bool = False

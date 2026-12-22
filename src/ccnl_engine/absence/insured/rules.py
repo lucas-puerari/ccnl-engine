@@ -19,6 +19,8 @@ up by the worker's INPS rate before the employer tops it up, as a sick day
 on a net basis is.  The pay of the month before is the monthly pay of the
 run; a CCNL whose maternity top-up counts some variable pay adds the
 monthly amounts of those kinds the leave states (``MaternityVariablePay``).
+The pay share of an agreed diaria (:attr:`MonthPay.agreed_share`) enters what
+the employer tops up to, not the indemnity.
 """
 
 from __future__ import annotations
@@ -65,10 +67,10 @@ class MonthPay:
         quota: Daily quota of the CCNL the days are deducted with.
         extra_months: Months paid beyond the twelve (13th, 14th).
         employee_rate: The worker's INPS rate, for a net top-up.
-        agreed_share: Monthly pay of the CCNL treatment of an injury beyond
-            ``chain``: the pay share of an agreed diaria, which no day of the
-            inability is paid (Commercio, operatori di vendita arts. 11 and
-            12).  Neither the deduction nor the insurer's base holds it.
+        agreed_share: Monthly pay of the CCNL treatment beyond ``chain``: the
+            pay share of an agreed diaria, which no day of the absence is paid
+            (Commercio, operatori di vendita art. 11).  Neither the deduction
+            nor the insurer's base holds it.
     """
 
     chain: MonthlyPayChain
@@ -184,7 +186,8 @@ def maternity_pay(
     units, deduction = pay.deducted(first, last)
     days = _days(first, last)
     monthly = pay.monthly
-    variable = variable_target(variable_pay, rules, units, pay.quota.divisor)
+    owed = pay.owed(first, last)
+    owed += variable_target(variable_pay, rules, units, pay.quota.divisor)
     divisor = Decimal(rates.daily_divisor)
     if rmgg is None:
         daily = monthly / divisor + monthly * pay.extra_months / (_MONTHS * divisor)
@@ -204,7 +207,7 @@ def maternity_pay(
         covered = _days(first, min(last, end))
         if covered:
             share = Decimal(covered) / Decimal(days)
-            target = rules.integration_rate * (deduction + variable) * share
+            target = rules.integration_rate * owed * share
             insurer = pay.grossed(indemnity * share, net_basis=rules.net_basis)
             integration = money(max(target - insurer, _ZERO))
         if (
@@ -215,7 +218,7 @@ def maternity_pay(
             next_days = _days(max(first, end + timedelta(days=1)), min(last, next_end))
             if next_days:
                 share = Decimal(next_days) / Decimal(days)
-                target = rules.next_integration_rate * (deduction + variable) * share
+                target = rules.next_integration_rate * owed * share
                 insurer = pay.grossed(indemnity * share, net_basis=rules.net_basis)
                 integration += money(max(target - insurer, _ZERO))
     if rules is not None and rules.holiday is not None and days:

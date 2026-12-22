@@ -111,7 +111,7 @@
       },
       {
         "kind": "simplification",
-        "text": "SUB-SECTORS (verbale integrativo of 22 July 2024, pp. 2-6): EmployerProfile.subsector chooses the table: none for tessile abbigliamento, calzaturiero, lavorazioni_a_mano (a mano e su misura), pulitintolavanderie and occhialeria (levels 1-6, the 6S of the first three with the quadri indennità of 20.66 conglobated), chimica (chimica, concia, gomma and plastica: levels 1-7 and 5s), vetro (the same table, its own trasferta and 5s increment) and ceramica (levels A-G). A level the sector's table does not print is rejected (Level.absent_subsectors: no 6S for chimica, vetro, ceramica and occhialeria, no 1-6 for ceramica). Chimica, vetro and ceramica take their own increments and apprenticeship groups; the other sectors keep the tessile ones.",
+        "text": "SUB-SECTORS (verbale integrativo of 22 July 2024, pp. 2-6): EmployerProfile.subsector chooses the table: none or tessile_abbigliamento for tessile abbigliamento, calzaturiero, lavorazioni_a_mano (a mano e su misura), pulitintolavanderie and occhialeria (levels 1-6, the 6S of the first three with the quadri indennità of 20.66 conglobated), chimica (chimica, concia, gomma and plastica: levels 1-7 and 5s), vetro (the same table, its own trasferta and 5s increment) and ceramica (levels A-G). A level the sector's table does not print is rejected (Level.absent_subsectors: no 6S for chimica, vetro, ceramica and occhialeria, no 1-6 for ceramica). Chimica, vetro and ceramica take their own increments and apprenticeship groups; the other sectors keep the tessile ones.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -178,9 +178,9 @@
         "text": "TRASFERTA (art. 85, stesura 16 July 2024, https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf, sha256 a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310, PDF pp. 112-113, read on the page images): chimica, concia, gomma and plastica 50% of the monthly pay over 25 per day of a mission over 12 hours (35% after the first month, 20% after the second and for habitual travel); vetro operai 20% of the minimo over 25 past 24 hours (15% after the first month and for habitual travel); vetro impiegati 40% over 12 hours up to day 6, 25% from day 7 to day 30, 20% from day 31 or for habitual travel (work_rules.travel_allowance, by_subsector vetro). Tessile/moda and ceramica leave the diaria to company or territorial agreement: the caller states it as TravelAllowanceEvent.daily_amount, and a trasferta without it is paid none with a notice that does not block. The second month starts on day 31, the day after the 7-30 band ends: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading: a calendar month may run past day 30, and the 25% then lasts no longer than the text's band). Vetro is its own sub-sector (maintainer decision of 2026-12-07): it takes the chimica tables, increments and apprenticeship, and its own trasferta and 5s increment. Art. 67 prints '5° S 16,01 solo settore vetro' and no amount for the 5s of chimica, concia, gomma and plastica, which the minimi of the verbale of 22 July 2024 (p. 5) still list: the 5s of vetro takes 16.01, the 5s of chimica the 15.49 of level 5, maintainer decision of 2026-12-07 (general criterion: worker-favourable reading: an increment rather than none for a level the table prints)."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the printed table gives some operai notice in weeks rather than expressly in calendar days, with distinct impiegato/intermedio and sector branches; a safe calendar-day mapping of all branches was not established.",
-        "capability": "termination_notice"
+        "kind": "info",
+        "capability": "termination_notice",
+        "text": "TERMINATION NOTICE (art. 103 of the text of 16 July 2024), by sector: EmployerProfile.subsector selects the table and a run that states none is asked (tessile_abbigliamento for the textile and clothing companies). Not read: the notice may not overlap the ferie and, in the textile area, the marriage leave; in the chemical, glass and ceramics sectors the impiegato who leaves for age limits has a notice only past 20 years of service, the indemnity of piecework is on the mean of three months and that of a continuous shift takes a third of its percentage (pp. 122-123); the 10 days of the apprentices of occhialeria hold for a withdrawal during the training too, where the run takes the days of the level; a sickness does not interrupt the notice at the end of an apprenticeship (p. 97), which the run of the textile area suspends; an operaio of level 5 of the textile area has no term in the table."
       }
     ]
   },
@@ -571,6 +571,28 @@
         ],
         "checked": [
           "work_rules.time_supplements.overtime_bands"
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-moda-artigianato-notice",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 103 of the text of 16 July 2024 (PDF pp. 121-123), with art. 97 on sickness (p. 116) and the end of the apprenticeship (p. 97), all on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+            "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+          }
+        ],
+        "findings": [
+          "The tables are all in calendar days: the weeks of the earlier note are not in this text.",
+          "The article has five tables by sector, two of them by service; the sentence that counts the notice for the TFR closes the textile area, occhialeria included, and is not in the chemical and ceramics sectors."
         ]
       }
     ]
@@ -9747,7 +9769,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
     "verification_status": "unverified",
-    "source_hash": "533a6bdbaa3d8d6d28bb685e37f541620679ac54fe143a6620636891b9be29b4",
+    "source_hash": "ddfb1da6c388ee7668923baad1b9ebce9fb8b7e020901dded5a0ce2160d216a8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11427,6 +11449,1097 @@
           "review_id": "2026-12-07-ai-tessile-moda-artigianato-trasferta"
         },
         "transformation": "50% of the monthly pay over 25 ('Ai fini del presente articolo, la retribuzione giornaliera si ottiene dividendo per 25 quella mensile') for each day of a mission of more than 12 hours; 35% after the first month, 20% after the second and for habitual travel; 'non fa parte della retribuzione a nessun effetto': TFR base none. Area Tessile/Moda (p. 112): 'dovrà essere corrisposta una diaria giornaliera da determinarsi direttamente o, in difetto, dalle Organizzazioni territoriali competenti'; ceramica (p. 113): refunds, or daily allowances 'da stabilirsi d'accordo fra le parti': their diaria is the caller's TravelAllowanceEvent.daily_amount, a trasferta without it paid none with the notice travel_diaria_agreed (others_agreed)."
+      }
+    },
+    "subsector_rules": {
+      "tessile_abbigliamento": {},
+      "occhialeria": {
+        "notice": {
+          "bands": [
+            {
+              "levels": [
+                "6",
+                "6S"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 180
+            },
+            {
+              "levels": [
+                "5"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 105,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "4"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 75,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "4"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 60,
+              "categories": [
+                "operaio"
+              ]
+            },
+            {
+              "levels": [
+                "3"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 60,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "3"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 45,
+              "categories": [
+                "operaio"
+              ]
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 45
+            },
+            {
+              "levels": [
+                "1"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 10
+            }
+          ],
+          "starts": "day_after",
+          "suspended_by": [
+            "sickness",
+            "injury"
+          ],
+          "tfr_base": true,
+          "apprentice_end_days": 10,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "97, 116, 121-122",
+              "section": "Art. 103 - Settore occhialeria",
+              "quote": "6° livello Impiegati/quadri 180 giorni di calendario; 5° livello Impiegati 105; 4° livello Impiegati 75, Operai 60; 3° livello Impiegati 60, Operai 45; 2° livello 45; 1° livello 10; Apprendisti 10 giorni di calendario [...] Il periodo di preavviso sarà computato agli effetti t.f.r."
+            },
+            "transformation": "Read on the page images: calendar days by level and category, either party, any service, from the day after the act. The 10 days of the apprendisti are applied to the withdrawal at the end of the training (apprentice_end_days). Same rules on sickness, injury and TFR as the rest of the area.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T21:45:01Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T21:45:01Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-moda-artigianato-notice"
+            }
+          }
+        }
+      },
+      "chimica": {
+        "notice": {
+          "bands": [
+            {
+              "levels": [
+                "1"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 10,
+              "categories": [
+                "operaio"
+              ]
+            },
+            {
+              "levels": [
+                "2",
+                "3",
+                "4",
+                "5",
+                "5s",
+                "6",
+                "7"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 59,
+              "days": 10,
+              "categories": [
+                "operaio"
+              ],
+              "completed_months": true
+            },
+            {
+              "levels": [
+                "2",
+                "3",
+                "4",
+                "5",
+                "5s",
+                "6",
+                "7"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 119,
+              "days": 15,
+              "categories": [
+                "operaio"
+              ],
+              "completed_months": true
+            },
+            {
+              "levels": [
+                "2",
+                "3",
+                "4",
+                "5",
+                "5s",
+                "6",
+                "7"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 20,
+              "categories": [
+                "operaio"
+              ]
+            },
+            {
+              "levels": [
+                "1",
+                "2",
+                "3"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 59,
+              "days": 30,
+              "categories": [
+                "impiegato"
+              ],
+              "completed_months": true
+            },
+            {
+              "levels": [
+                "1",
+                "2",
+                "3"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 119,
+              "days": 45,
+              "categories": [
+                "impiegato"
+              ],
+              "completed_months": true
+            },
+            {
+              "levels": [
+                "1",
+                "2",
+                "3"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 60,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "4"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 59,
+              "days": 45,
+              "categories": [
+                "impiegato"
+              ],
+              "completed_months": true
+            },
+            {
+              "levels": [
+                "4"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 119,
+              "days": 75,
+              "categories": [
+                "impiegato"
+              ],
+              "completed_months": true
+            },
+            {
+              "levels": [
+                "4"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 90,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "5",
+                "5s",
+                "6"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 59,
+              "days": 90,
+              "categories": [
+                "impiegato"
+              ],
+              "completed_months": true
+            },
+            {
+              "levels": [
+                "5",
+                "5s",
+                "6"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 119,
+              "days": 120,
+              "categories": [
+                "impiegato"
+              ],
+              "completed_months": true
+            },
+            {
+              "levels": [
+                "5",
+                "5s",
+                "6"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 150,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "7"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 59,
+              "days": 120,
+              "categories": [
+                "impiegato"
+              ],
+              "completed_months": true
+            },
+            {
+              "levels": [
+                "7"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 119,
+              "days": 150,
+              "categories": [
+                "impiegato"
+              ],
+              "completed_months": true
+            },
+            {
+              "levels": [
+                "7"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 180,
+              "categories": [
+                "impiegato"
+              ]
+            }
+          ],
+          "starts": "day_after",
+          "apprentice_end_by_level": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "97, 122-123",
+              "section": "Art. 103 - Settore chimica, concia, gomma plastica, vetro",
+              "quote": "Operai: Fino a 5 anni non compiuti 10 giorni di calendario; Da 5 a 10 anni non compiuti 15; Oltre 10 anni 20 [...] operaio inquadrato al primo livello [...] 10 giorni di calendario. [...] Impiegati: Livv. 1°, 2°, 3° 30, 45, 60 giorni di calendario; Livv. 3° S, 4° 45, 75, 90; Livv. 5°, 5°S, 6° 90, 120, 150; Liv. 7° 120, 150, 180"
+            },
+            "transformation": "Read on the page images: calendar days, either party, changing on the day 5 and 10 years are completed ('non compiuti': 59 and 119 completed months). Operai of levels 2 to 7 10, 15, 20, level 1 always 10; impiegati by level. Any day of the week for the operai; no start is set for the impiegati: the day after the act. No sentence puts the notice in the TFR: tfr_base unset, out of it. End of an apprenticeship: p. 97, as for the textile area.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T21:45:01Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T21:45:01Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-moda-artigianato-notice"
+            }
+          }
+        }
+      },
+      "vetro": {
+        "notice": {
+          "bands": [
+            {
+              "levels": [
+                "1"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 10,
+              "categories": [
+                "operaio"
+              ]
+            },
+            {
+              "levels": [
+                "2",
+                "3",
+                "4",
+                "5",
+                "5s",
+                "6",
+                "7"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 59,
+              "days": 10,
+              "categories": [
+                "operaio"
+              ],
+              "completed_months": true
+            },
+            {
+              "levels": [
+                "2",
+                "3",
+                "4",
+                "5",
+                "5s",
+                "6",
+                "7"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 119,
+              "days": 15,
+              "categories": [
+                "operaio"
+              ],
+              "completed_months": true
+            },
+            {
+              "levels": [
+                "2",
+                "3",
+                "4",
+                "5",
+                "5s",
+                "6",
+                "7"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 20,
+              "categories": [
+                "operaio"
+              ]
+            },
+            {
+              "levels": [
+                "1",
+                "2",
+                "3"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 59,
+              "days": 30,
+              "categories": [
+                "impiegato"
+              ],
+              "completed_months": true
+            },
+            {
+              "levels": [
+                "1",
+                "2",
+                "3"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 119,
+              "days": 45,
+              "categories": [
+                "impiegato"
+              ],
+              "completed_months": true
+            },
+            {
+              "levels": [
+                "1",
+                "2",
+                "3"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 60,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "4"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 59,
+              "days": 45,
+              "categories": [
+                "impiegato"
+              ],
+              "completed_months": true
+            },
+            {
+              "levels": [
+                "4"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 119,
+              "days": 75,
+              "categories": [
+                "impiegato"
+              ],
+              "completed_months": true
+            },
+            {
+              "levels": [
+                "4"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 90,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "5",
+                "5s",
+                "6"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 59,
+              "days": 90,
+              "categories": [
+                "impiegato"
+              ],
+              "completed_months": true
+            },
+            {
+              "levels": [
+                "5",
+                "5s",
+                "6"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 119,
+              "days": 120,
+              "categories": [
+                "impiegato"
+              ],
+              "completed_months": true
+            },
+            {
+              "levels": [
+                "5",
+                "5s",
+                "6"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 150,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "7"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 59,
+              "days": 120,
+              "categories": [
+                "impiegato"
+              ],
+              "completed_months": true
+            },
+            {
+              "levels": [
+                "7"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 119,
+              "days": 150,
+              "categories": [
+                "impiegato"
+              ],
+              "completed_months": true
+            },
+            {
+              "levels": [
+                "7"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 180,
+              "categories": [
+                "impiegato"
+              ]
+            }
+          ],
+          "starts": "day_after",
+          "apprentice_end_by_level": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "97, 122-123",
+              "section": "Art. 103 - Settore chimica, concia, gomma plastica, vetro",
+              "quote": "Operai: Fino a 5 anni non compiuti 10 giorni di calendario; Da 5 a 10 anni non compiuti 15; Oltre 10 anni 20 [...] operaio inquadrato al primo livello [...] 10 giorni di calendario. [...] Impiegati: Livv. 1°, 2°, 3° 30, 45, 60 giorni di calendario; Livv. 3° S, 4° 45, 75, 90; Livv. 5°, 5°S, 6° 90, 120, 150; Liv. 7° 120, 150, 180"
+            },
+            "transformation": "Read on the page images: calendar days, either party, changing on the day 5 and 10 years are completed ('non compiuti': 59 and 119 completed months). Operai of levels 2 to 7 10, 15, 20, level 1 always 10; impiegati by level. Any day of the week for the operai; no start is set for the impiegati: the day after the act. No sentence puts the notice in the TFR: tfr_base unset, out of it. End of an apprenticeship: p. 97, as for the textile area.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T21:45:01Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T21:45:01Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-moda-artigianato-notice"
+            }
+          }
+        }
+      },
+      "ceramica": {
+        "notice": {
+          "bands": [
+            {
+              "levels": [
+                "G"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 10,
+              "categories": [
+                "operaio"
+              ]
+            },
+            {
+              "levels": [
+                "F",
+                "E",
+                "D",
+                "C",
+                "B",
+                "A"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 59,
+              "days": 10,
+              "categories": [
+                "operaio"
+              ],
+              "completed_months": true
+            },
+            {
+              "levels": [
+                "F",
+                "E",
+                "D",
+                "C",
+                "B",
+                "A"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 119,
+              "days": 15,
+              "categories": [
+                "operaio"
+              ],
+              "completed_months": true
+            },
+            {
+              "levels": [
+                "F",
+                "E",
+                "D",
+                "C",
+                "B",
+                "A"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 20,
+              "categories": [
+                "operaio"
+              ]
+            },
+            {
+              "levels": [
+                "G",
+                "F",
+                "E"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 59,
+              "days": 30,
+              "categories": [
+                "impiegato"
+              ],
+              "completed_months": true
+            },
+            {
+              "levels": [
+                "G",
+                "F",
+                "E"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 119,
+              "days": 45,
+              "categories": [
+                "impiegato"
+              ],
+              "completed_months": true
+            },
+            {
+              "levels": [
+                "G",
+                "F",
+                "E"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 60,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "D"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 59,
+              "days": 45,
+              "categories": [
+                "impiegato"
+              ],
+              "completed_months": true
+            },
+            {
+              "levels": [
+                "D"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 119,
+              "days": 75,
+              "categories": [
+                "impiegato"
+              ],
+              "completed_months": true
+            },
+            {
+              "levels": [
+                "D"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 90,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "C",
+                "B",
+                "A"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 59,
+              "days": 90,
+              "categories": [
+                "impiegato"
+              ],
+              "completed_months": true
+            },
+            {
+              "levels": [
+                "C",
+                "B",
+                "A"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 119,
+              "days": 120,
+              "categories": [
+                "impiegato"
+              ],
+              "completed_months": true
+            },
+            {
+              "levels": [
+                "C",
+                "B",
+                "A"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 150,
+              "categories": [
+                "impiegato"
+              ]
+            }
+          ],
+          "starts": "day_after",
+          "apprentice_end_by_level": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "97, 123",
+              "section": "Art. 103 - Settore ceramica, terracotta, gres e decorazione di piastrelle",
+              "quote": "Lavoratori ai quali si applica la normativa operai: Fino a 5 anni non compiuti 10 giorni di calendario; Da 5 a 10 anni non compiuti 15; Oltre 10 anni 20 [...] categoria G [...] 10 giorni di calendario. Lavoratori ai quali si applica la normativa impiegati: Cat. G - F - E 30, 45, 60 giorni di calendario; Cat. D 45, 75, 90; Cat. C - B - A 90, 120, 150"
+            },
+            "transformation": "Read on the page image: as the chemical sector, by the letters of the ceramics. No sentence puts the notice in the TFR: tfr_base unset, out of it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T21:45:01Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T21:45:01Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-moda-artigianato-notice"
+            }
+          }
+        }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "6S"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 135
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 120
+        },
+        {
+          "levels": [
+            "5"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 90,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "5"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 75,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "4"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 60
+        },
+        {
+          "levels": [
+            "3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 45
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 30
+        },
+        {
+          "levels": [
+            "1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 10
+        }
+      ],
+      "starts": "day_after",
+      "suspended_by": [
+        "sickness",
+        "injury"
+      ],
+      "tfr_base": true,
+      "apprentice_end_by_level": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+            "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+            "kind": "associazione",
+            "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+            "published_on": "2024-07-16",
+            "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+          },
+          "page": "97, 116, 121-122",
+          "section": "Art. 103 - Preavviso di licenziamento o dimissioni, Area Tessile/Moda",
+          "quote": "Il licenziamento e le dimissioni del lavoratore non in prova e non determinate da giusta causa, potranno aver luogo in qualunque giorno del mese con preavviso di: 6° livello super Quadri 135 giorni di calendario; 6° livello Impiegati 120; 5° livello Impiegati 90, Intermedi 75; 4° livello 60; 3° livello 45; 2° livello 30; 1° livello Operai 10 [...] Il periodo di preavviso sarà computato agli effetti t.f.r."
+        },
+        "transformation": "Read on the page images: calendar days by level, either party, any service, from the day after the act, for tessile, abbigliamento, calzaturiero and pulitintolavanderia; the lavorazioni a mano, which the article does not name, are read with the clothing they belong to. Level 5 holds impiegati (90) and intermedi (75, role intermedio); from 4 down the days are the same for impiegati and operai. The sick or injured worker 'non può essere considerato [...] in preavviso' (art. 97, p. 116): both suspend it. The notice counts 'agli effetti t.f.r.': the indemnity in the TFR base. At the end of an apprenticeship the notice runs 'dal termine del suddetto periodo' (p. 97), its days not named: those of the level.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-22T21:45:01Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T21:45:01Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-22-ai-moda-artigianato-notice"
+        }
       }
     }
   }

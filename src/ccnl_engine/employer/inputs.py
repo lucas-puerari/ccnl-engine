@@ -95,10 +95,11 @@ class EmployerProfile:
             has a ``missing_fact`` blocker.
         subsector: Sub-sector of the CCNL the employer belongs to, by the
             code its time-supplement bands name (Alimentari art. 31:
-            ``"vini_liquori"``, ``"conserve_vegetali"``...).  ``None`` means
-            not known: on a CCNL whose bands differ by sub-sector the
-            overtime is priced with its first table and the run has a
-            ``missing_fact`` blocker.
+            ``"vini_liquori"``, ``"conserve_vegetali"``...) or its funds do
+            (Logistica: ``"artigianato"``).  ``None`` means not known: on a
+            CCNL whose bands differ by sub-sector the overtime is priced
+            with its first table and the run has a ``missing_fact`` blocker;
+            the funds are those of the main sector.
         agricultural_zone: Zone of the land of an agricultural employer,
             which cuts its INPS contributions by 68% in a zona svantaggiata
             and 75% in a zona particolarmente svantaggiata (INPS circ.

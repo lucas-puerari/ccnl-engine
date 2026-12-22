@@ -11,12 +11,18 @@ import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.events import LeaveTakenEvent
+from ccnl_engine.employment.fact.inputs import WeeklyHours
+from ccnl_engine.events import (
+    LeaveTakenEvent,
+    PollingDutyEvent,
+    StudyPermitEvent,
+)
 from ccnl_engine.leave.inputs import ferie_days_taken
+from ccnl_engine.leave.study.models import StudyPermitKind
 from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.variable_pay.travel.agreed.services import (
-    ferie_pay,
+    absence_pay,
     month_pay,
     request_pay_share,
     run_month_pay,
@@ -40,12 +46,16 @@ def _taken(days: str, bucket: LeaveBucket = LeaveBucket.FERIE) -> LeaveTakenEven
 
 
 def _request(
-    *events: LeaveTakenEvent, average: str = "1000.01"
+    *events: object, average: str = "1000.01", half_time: bool = False
 ) -> PeriodCalculationRequest:
     return cast(
         "PeriodCalculationRequest",
         SimpleNamespace(
-            level_code="OV1", agreed_diaria_average=Decimal(average), events=events
+            level_code="OV1",
+            agreed_diaria_average=Decimal(average),
+            events=events,
+            weekly_hours=WeeklyHours(Decimal(20)) if half_time else None,
+            full_time_weekly_hours=WeeklyHours(Decimal(40)) if half_time else None,
         ),
     )
 
@@ -93,19 +103,45 @@ def test_only_the_extra_months_pay_a_month_of_it(kind: RunKind) -> None:
         assert chain is _CHAIN
 
 
-def test_a_day_of_ferie_is_a_26th() -> None:
-    """Three days: 3 x 500.005 / 26 = 57.69; none without days or divisor."""
+def _pay(ccnl: CCNL, request: PeriodCalculationRequest) -> MonthlyPayChain:
+    return absence_pay(_CHAIN, ccnl, request, _DAY)
+
+
+def test_a_day_is_a_26th_and_an_hour_a_168th() -> None:
+    """The days and the hours of the month are paid together, rounded once.
+
+    500.005 a month: 3 days of ferie, one of permit and two of rest after a
+    poll are 6 / 26 = 115.3858; 8 hours of ROL and 4 of study 12 / 168 =
+    35.7146; 151.1004 in all.  A half-time hour is an 84th: 186.8150.
+    """
+    events = (
+        _taken("3"),
+        _taken("1", LeaveBucket.GIORNATE_PERMESSO),
+        PollingDutyEvent((_DAY, date(2026, 3, 10)), compensatory_rest=True),
+        PollingDutyEvent((date(2026, 3, 22),), compensatory_rest=False),
+        _taken("8", LeaveBucket.ROL),
+        StudyPermitEvent(_DAY, StudyPermitKind.EXAM_PREPARATION, Decimal(4)),
+        object(),
+    )
+
+    assert _added(_pay(_CCNL, _request(*events))) == [Decimal("151.10")]
+    assert _added(_pay(_CCNL, _request(*events, half_time=True))) == [Decimal("186.82")]
+    assert _added(_pay(_CCNL, _request(_taken("3")))) == [Decimal("57.69")]
+
+
+def test_no_day_no_share_or_no_divisor_adds_nothing() -> None:
+    """The chain itself: no event, a zero average, a CCNL without the basis."""
     request = _request(_taken("3"))
     work = _CCNL.work_rules
     assert work is not None
     assert work.leave_rules is not None
     no_basis = work.leave_rules.model_copy(update={"termination": None})
 
-    assert _added(ferie_pay(_CHAIN, _CCNL, request)) == [Decimal("57.69")]
-    assert ferie_pay(_CHAIN, _CCNL, _request()) is _CHAIN
+    assert _pay(_CCNL, _request()) is _CHAIN
+    assert _pay(_CCNL, _request(_taken("3"), average="0")) is _CHAIN
     for ccnl in (
         _CCNL.model_copy(update={"work_rules": None}),
         _leave(_CCNL, leave_rules=None),
         _leave(_CCNL, leave_rules=no_basis),
     ):
-        assert ferie_pay(_CHAIN, ccnl, request) is _CHAIN
+        assert _pay(ccnl, request) is _CHAIN

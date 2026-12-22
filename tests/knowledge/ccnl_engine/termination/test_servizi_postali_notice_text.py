@@ -51,7 +51,7 @@ def test_the_six_days_of_the_operai(cause: TerminationCause) -> None:
 
 @_BOTH
 def test_the_months_of_the_impiegati(cause: TerminationCause) -> None:
-    """Each cell of the table; the 4 Super with the 4."""
+    """Each cell of the table; the 4 Super holds autisti only (art. 5, p. 17)."""
     low = ((1, 0), (1, 15), (2, 0))
 
     assert {
@@ -61,7 +61,7 @@ def test_the_months_of_the_impiegati(cause: TerminationCause) -> None:
         "1": ((2, 15), (3, 15), (4, 15)),
         "2": ((1, 15), (2, 0), (2, 15)),
         "3": low,
-        "4S": low,
+        "4S": (None, None, None),
         "4": low,
     }
 

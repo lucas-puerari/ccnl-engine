@@ -967,6 +967,17 @@
       ]
     },
     {
+      "id": "injury_insurance",
+      "variant": "operatori_vendita",
+      "clause": "Protocollo aggiuntivo 1 – Operatori di vendita – Art. 12",
+      "text": 0,
+      "page": 499,
+      "quote": "A decorrere dal 1° giugno 2011 gli importi di cui al precedente comma saranno i seguenti: - € 27.500,00 per morte; - € 37.500,00 per invalidità permanente totale.",
+      "requirement_ids": [
+        "injury_insurance_operatori_vendita"
+      ]
+    },
+    {
       "id": "seniority",
       "variant": "operatori_vendita",
       "clause": "Protocollo aggiuntivo 1 – Operatori di vendita – Art. 14",
