@@ -66,6 +66,7 @@ def test_bundled_engine_limitations_are_path_triggered() -> None:
         "tfr_compensation_apprentice_guarantee_fund",
         "maternity_daily_base",
         "paternity_daily_base",
+        "gender_violence_daily_base",
         "parental_daily_base",
         "notice_indemnity_day_measure",
         "disability_permit_tfr",
