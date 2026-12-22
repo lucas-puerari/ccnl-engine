@@ -7,6 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.errors import InvalidInputError, MissingRuleError
+from ccnl_engine.variable_pay.travel.agreed.rules import at_level
 
 if TYPE_CHECKING:
     from datetime import date
@@ -162,14 +163,15 @@ class TravelTerms:
             the employer's sub-sector and the worker's category are among
             them and the worker holds one of the roles; ``False`` for a
             worker holding a role whose allowance absorbs the diaria or of a
-            level whose diaria is agreed (``agreed_levels``).
+            level whose diaria is agreed (``agreed_diaria``).
 
         Raises:
             MissingRuleError: When the allowance is of some sub-sectors,
                 categories or roles and the employer's or worker's is unknown.
         """
         level = None if self.hourly is None else self.hourly.level_code
-        if not self.in_subsector(rules, day) or level in rules.agreed_levels:
+        agreed = at_level(rules.agreed_diaria, level) is not None
+        if not self.in_subsector(rules, day) or agreed:
             return False
         if rules.categories and self.category is None:
             msg = "the CCNL pays the trasferta to some categories only: state it"

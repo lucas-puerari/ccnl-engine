@@ -65,12 +65,17 @@ class MonthPay:
         quota: Daily quota of the CCNL the days are deducted with.
         extra_months: Months paid beyond the twelve (13th, 14th).
         employee_rate: The worker's INPS rate, for a net top-up.
+        agreed_share: Monthly pay of the CCNL treatment of an injury beyond
+            ``chain``: the pay share of an agreed diaria, which no day of the
+            inability is paid (Commercio, operatori di vendita arts. 11 and
+            12).  Neither the deduction nor the insurer's base holds it.
     """
 
     chain: MonthlyPayChain
     quota: DailyQuota
     extra_months: int
     employee_rate: Decimal
+    agreed_share: Decimal = _ZERO
 
     @property
     def monthly(self) -> Decimal:
@@ -99,6 +104,15 @@ class MonthPay:
         units = divisor if whole else min(days * per_day, divisor)
         part = self.chain.prorated(units, divisor)
         return units, part.base + part.seniority + part.absence_total
+
+    def owed(self, first: date, last: date) -> Decimal:
+        """Return the pay the CCNL treatment of ``first``-``last`` is of.
+
+        Returns:
+            The pay :meth:`deducted` with the agreed share of its units.
+        """
+        units, pay = self.deducted(first, last)
+        return pay + self.agreed_share * units / self.quota.divisor
 
     def grossed(self, insurer: Decimal, *, net_basis: bool) -> Decimal:
         """Return the insurer share as the gross pay it stands for.

@@ -3,16 +3,17 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.validators import parse_enum, require_date, require_decimal
 
 if TYPE_CHECKING:
+    from collections.abc import Iterable
     from datetime import date
-    from decimal import Decimal
 
-__all__ = ["LeaveTakenEvent"]
+__all__ = ["LeaveTakenEvent", "ferie_days_taken"]
 
 _FEATURE = "leave"
 
@@ -49,3 +50,19 @@ class LeaveTakenEvent:
         require_decimal(
             self.quantity, "LeaveTakenEvent.quantity", feature=_FEATURE, positive=True
         )
+
+
+def ferie_days_taken(events: Iterable[object]) -> Decimal:
+    """Return the working days of ferie taken in the events of a run.
+
+    Returns:
+        The sum of the quantities taken from the ferie, zero without any.
+    """
+    return sum(
+        (
+            event.quantity
+            for event in events
+            if isinstance(event, LeaveTakenEvent) and event.bucket is LeaveBucket.FERIE
+        ),
+        Decimal(0),
+    )

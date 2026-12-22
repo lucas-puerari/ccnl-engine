@@ -94,6 +94,10 @@ class SicknessTerms:
             is of, derived from the pay of the worker
             (:func:`~ccnl_engine.sickness.wage.rules.derived_wages`); a wage
             the episode states takes precedence.
+        agreed_share: Monthly pay of the CCNL treatment beyond ``chain``: the
+            pay share of an agreed diaria, which no sick day is paid
+            (Commercio, operatori di vendita arts. 11 and 12).  It enters
+            neither the deduction nor the INPS indemnity.
     """
 
     employed: tuple[date, date] | None = None
@@ -120,3 +124,4 @@ class SicknessTerms:
     fund_unstated: bool = False
     section_unstated: bool = False
     reference_wages: dict[int, Decimal] = field(default_factory=dict)
+    agreed_share: Decimal = Decimal(0)

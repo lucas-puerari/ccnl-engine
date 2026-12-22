@@ -15,6 +15,7 @@ from ccnl_engine.employment.inputs import Permanent
 from ccnl_engine.employment.period.causes import NaspiCase, TerminationCause
 from ccnl_engine.termination.notice.absences import notice_absences
 from ccnl_engine.termination.notice.deferral.rules import deferral_absences
+from ccnl_engine.variable_pay.travel.agreed.services import run_pay_share
 
 if TYPE_CHECKING:
     from datetime import date
@@ -75,8 +76,8 @@ class NoticeTerms:
         regime_unknown: Whether the CCNL sets the notice by the employer's
             sub-sector (Servizi ambientali art. 69 c. 4) and the run states
             none.
-        monthly: Monthly pay of art. 2121 c.c.: base salary, seniority and
-            cash allowances of the worker's month.
+        monthly: Monthly pay of art. 2121 c.c.: base salary, seniority,
+            cash allowances and the pay share of an agreed diaria.
         yearly_payments: Monthly payments of a year (13 with the 13th, 14
             with the 14th).
         rule: Identifier of the CCNL rule.
@@ -244,7 +245,10 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
             isinstance(request.contract_type, Apprentice)
             and not request.contract_type.fixed_term
         ),
-        monthly=chain.base + chain.seniority + indemnity_allowances(chain),
+        monthly=chain.base
+        + chain.seniority
+        + indemnity_allowances(chain)
+        + run_pay_share(ctx),
         yearly_payments=ccnl.parameters.additional_months.value_at(
             ctx.contract.tctx.competence
         ),
