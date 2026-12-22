@@ -39,6 +39,7 @@ from ccnl_engine.decision.models import (
 from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.working_time.event_kinds import PREMIUM_ONLY
 from ccnl_engine.working_time.models import TimeSupplementKind, WorkKind
+from ccnl_engine.working_time.overtime.day.rules import follows_night_shift
 from ccnl_engine.working_time.overtime.decisions import CCNL_BAND_APPLIED, band_decision
 from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
 from ccnl_engine.working_time.overtime.tier.rules import tier_position, tier_rate
@@ -46,6 +47,7 @@ from ccnl_engine.working_time.overtime.tier.rules import tier_position, tier_rat
 if TYPE_CHECKING:
     from ccnl_engine.event.facade import OvertimeEvent
     from ccnl_engine.working_time.models import OvertimeBand
+    from ccnl_engine.working_time.overtime.day.rules import DayEvents
     from ccnl_engine.working_time.overtime.tier.rules import Slice
 
 __all__ = [
@@ -172,19 +174,22 @@ def _bands_of(
             and band.kind is paid_as
             and kind in band.applies_to_kinds
             and not band.required_context_kinds
-            and _for_worker(band, event)
+            and _for_worker(band, event, bands.day)
         ):
             found.append((band, rate))
     return found
 
 
-def _for_worker(band: OvertimeBand, event: OvertimeEvent) -> bool:
+def _for_worker(band: OvertimeBand, event: OvertimeEvent, day: DayEvents) -> bool:
     """Whether the band pays the event's shift column and occasional kind.
 
     Returns:
         True when its ``shift_workers`` is ``None`` or the turnista status,
-        and its ``occasional`` is ``None`` or the event's.
+        its ``occasional`` is ``None`` or the event's, and the event follows
+        the night shift of its ``after_night_shift``, if any.
     """
+    if not follows_night_shift(event, day, band.after_night_shift):
+        return False
     return band.shift_workers in {None, bool(event.in_periodic_shift)} and (
         band.occasional in {None, not event.non_occasional}
     )
@@ -223,7 +228,7 @@ def resolve_overtime_rate(
     if event.multiplier is not None:
         return OvertimeRate(event.multiplier, False, band, supplement, tiers)
     paid = Decimal(event.kind not in PREMIUM_ONLY and (band is None or band.hour_paid))
-    position = tier_position(event, matching, bands.events)
+    position = tier_position(event, matching, bands.day)
     if position is not None:
         multiplier, slices = tier_rate(event, matching, position)
         return OvertimeRate(

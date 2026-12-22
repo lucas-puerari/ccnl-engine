@@ -1196,11 +1196,19 @@
         "section": "Art. 71 PREAVVISO DI LICENZIAMENTO E DI DIMISSIONI"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Notice period or pay in lieu by category and service.; Notice ranges one to four months, half on resignation; pay in lieu.; Office dismissal/resignation notice varies by category and service; absent notice requires substitute indemnity.; Employer can deduct missing resignation notice indemnity from sums owed to office employee.; Office dismissal requires category- and service-specific notice or pay in lieu.; Office employee resignation/dismissal without notice triggers substitute indemnity.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model termination_notice (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_ance_impiegati_notice_text.py::test_the_two_tables[76-dismissal0-resignation0]",
+        "tests/knowledge/ccnl_engine/termination/test_ance_impiegati_notice_text.py::test_the_two_tables[54-dismissal1-resignation1]",
+        "tests/knowledge/ccnl_engine/termination/test_ance_impiegati_notice_text.py::test_the_two_tables[321-dismissal2-resignation2]",
+        "tests/knowledge/ccnl_engine/termination/test_ance_impiegati_notice_text.py::test_the_days_before_the_sixteenth_add_to_the_indemnity",
+        "tests/knowledge/ccnl_engine/termination/test_ance_impiegati_notice_text.py::test_a_resignation_owes_its_own_term",
+        "tests/knowledge/ccnl_engine/termination/test_ance_impiegati_notice_text.py::test_the_end_of_an_apprenticeship[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_ance_impiegati_notice_text.py::test_the_end_of_an_apprenticeship[resignation]"
+      ],
+      "remediation": "Art. 71 PREAVVISO DI LICENZIAMENTO E DI DIMISSIONI; recheck at the next renewal."
     },
     {
       "id": "trained_worker_adaptation_all",

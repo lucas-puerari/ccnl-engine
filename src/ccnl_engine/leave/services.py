@@ -17,7 +17,6 @@ A run closes once: its month is credited and its residual paid once.
 from __future__ import annotations
 
 from dataclasses import replace
-from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.inputs import AbsenceEvent
@@ -32,11 +31,13 @@ from ccnl_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
 )
+from ccnl_engine.employment.full_time.rules import part_time_ratio
 from ccnl_engine.employment.inputs import FixedTerm, Permanent
 from ccnl_engine.leave.accrual.banked import accrue_banked
 from ccnl_engine.leave.accrual.patron import patron_permit_day
 from ccnl_engine.leave.accrual.rules import AccrualFacts, accrue_month, month_service
 from ccnl_engine.leave.balance.models import LeaveAccount
+from ccnl_engine.leave.deadline.rules import carries_permits, lapsing_year
 from ccnl_engine.leave.flexibility.services import (
     accrue_weeks,
     flexibility_payout,
@@ -63,7 +64,7 @@ if TYPE_CHECKING:
     from ccnl_engine.leave.models import LeaveRules
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["RunLeave", "leave_terms", "part_time_ratio", "run_leave"]
+__all__ = ["RunLeave", "leave_terms", "run_leave"]
 
 
 def leave_rules(ctx: RunContext) -> LeaveRules | None:
@@ -83,25 +84,11 @@ def leave_terms(ctx: RunContext) -> LeaveTerms:
         The terms the leave handler and the settlement read.
     """
     bands = CCNLOvertimeBands.of(ctx.contract.ccnl, ctx.contract.tctx.competence.year)
-    ratio = part_time_ratio(ctx)
+    ratio = part_time_ratio(ctx.request)
     request = ctx.request
     spec = service_percentage(ctx.contract.ccnl, request.roles, request.level_code)
     apart = frozenset() if spec is None else frozenset({LeaveBucket.GIORNATE_PERMESSO})
     return LeaveTerms(leave_rules(ctx), bands.ruleset, bands.version, ratio, apart)
-
-
-def part_time_ratio(ctx: RunContext) -> Decimal | None:
-    """Return the weekly over the full-time hours of a part-time worker.
-
-    Returns:
-        The ratio below one, ``None`` for a full-time worker or when either
-        hours are not stated.
-    """
-    request = ctx.request
-    weekly, full = request.weekly_hours, request.full_time_weekly_hours
-    if weekly is None or full is None or weekly.value >= full.value:
-        return None
-    return Decimal(weekly.value) / Decimal(full.value)
 
 
 def _accrual_facts(ctx: RunContext) -> AccrualFacts:
@@ -134,7 +121,7 @@ def _accrual_facts(ctx: RunContext) -> AccrualFacts:
         seniority_months=seniority_months_at(
             request.seniority, ctx.contract.tctx.competence
         ),
-        part_time_ratio=part_time_ratio(ctx),
+        part_time_ratio=part_time_ratio(ctx.request),
         full_time_week=None if week is None else week.value,
         subsector=request.employer.subsector,
         qualifying_shifts=request.qualifying_shifts,
@@ -167,7 +154,7 @@ def _settlement_terms(ctx: RunContext, terms: LeaveTerms) -> SettlementTerms:
         monthly_pay=money(monthly + run_pay_share(ctx)),
         hourly_divisor=None if divisor is None else divisor.value,
         hourly_pay_elements=ctx.request.hourly_pay_elements,
-        part_time_ratio=part_time_ratio(ctx),
+        part_time_ratio=part_time_ratio(ctx.request),
         competence_period=ctx.cp,
         payment_date=ctx.contract.tctx.payment,
         tag=ctx.run_id,
@@ -247,7 +234,7 @@ def _deadline_payout(
     if deadline is None or ctx.run_kind is not RunKind.REGULAR:
         return None
     period = ctx.request.period_id
-    carry = True if deadline.carry_fixed else ctx.request.employer.permit_carryover
+    carry = carries_permits(deadline, ctx.request.employer)
     if carry is None:
         if period.month not in {12, deadline.carry_until_month}:
             return None
@@ -265,9 +252,9 @@ def _deadline_payout(
             ),
             issues=(PERMIT_CARRYOVER_UNKNOWN,),
         )
-    if period.month != (deadline.carry_until_month if carry else 12):
+    year = lapsing_year(deadline, period, ctx.request.employer)
+    if year is None:
         return None
-    year = period.year - deadline.carry_years if carry else period.year
     lapsing = tuple(
         b
         for b in account.unsettled()

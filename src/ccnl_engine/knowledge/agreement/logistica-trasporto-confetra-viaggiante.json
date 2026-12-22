@@ -447,6 +447,110 @@
         "note": "Quote taken verbatim from the text layer or the OCR of the cited PDF; no human review recorded."
       }
     },
+    "employer_funds": [
+      {
+        "code": "PRIAMO",
+        "description": "Priamo - Fondo pensione complementare per i lavoratori addetti ai servizi di trasporto pubblico e dei settori affini",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "value": "0.0100"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "value": "0.0100"
+            }
+          ]
+        },
+        "contribution_base": "contractual_minimum",
+        "extra_months": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "63-64",
+            "section": "Art. 50 (Previdenza complementare)",
+            "quote": "1% a carico dell'azienda, calcolato sugli elementi della retribuzione mensile composta da minimo tabellare conglobato, EPA, scatti di anzianità, superminimi"
+          },
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-22T20:27:24Z",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-22T20:27:24Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-22-ai-logistica-trasporto-confetra-viaggiante-priamo-fund"
+          },
+          "transformation": "1% of the employer and 1% of the worker on the monthly pay of minimo conglobato, EPA, scatti, superminimi, terzo elemento, indennità di mensa and indennità di funzione, for the workers not paying the FASC. The engine sums the elements the clause lists: the base salary (the minimo), the allowance EPA, the seniority increments and the individual elements of the worker (superminimi); the EDRs of 2011 and 2021, not listed, stay out. No contribution on the tredicesima and the quattordicesima, which are not part of the 'retribuzione mensile'. The terzo elemento (workers with seniority up to 30.9.1981) and the indennità di mensa are not modelled: a worker who has them is short of their 1%."
+        },
+        "minimum_allowances": [
+          "EPA"
+        ],
+        "minimum_seniority": true,
+        "minimum_individual": true,
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "5.16"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "5.16"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "priamo-nota-informativa-2026-10",
+                "title": "Fondo Priamo, Nota informativa integrale, 29 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.fondopriamo.it/cms/resource/1422/fondo-priamo-139-nota-informativa-integrale-cda-29102026(1).pdf",
+                "published_on": "2026-10-29",
+                "sha256": "97d9ae1b88f2d9265ef743fe05c3fd76bd97cc838f40fadb33eee26d1a94f182"
+              },
+              "page": "9",
+              "section": "Scheda 'I costi', Spese di adesione",
+              "quote": "€ 5,16 a carico dell’aderente da versare in unica soluzione all’atto dell’adesione e 5,16 € a carico dell’azienda. Non sono previste spese per le adesioni contrattuali."
+            },
+            "transformation": "Employer 5.16 and worker 5.16, once, in the month the worker joins the fund (PensionFundEnrolment.enrolled_on).",
+            "note": "The contributions run 'dalla data di sottoscrizione del modulo di adesione' (same nota, scheda 'I destinatari e i contributi'). Art. 50 of the CCNL (pp. 63-64) names no fee. A worker already a member of the fund owes none. valid_from is the first day of the bundled tax year.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-22T20:27:24Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T20:27:24Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-logistica-trasporto-confetra-viaggiante-priamo-fund"
+            }
+          }
+        }
+      }
+    ],
     "health_funds": [
       {
         "code": "sanilog",
@@ -912,6 +1016,7 @@
             ]
           },
           "months_per_year": 13,
+          "indemnity_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1282,6 +1387,7 @@
             ]
           },
           "months_per_year": 13,
+          "indemnity_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1649,6 +1755,7 @@
             ]
           },
           "months_per_year": 13,
+          "indemnity_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2019,6 +2126,7 @@
             ]
           },
           "months_per_year": 13,
+          "indemnity_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2386,6 +2494,7 @@
             ]
           },
           "months_per_year": 13,
+          "indemnity_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2753,6 +2862,7 @@
             ]
           },
           "months_per_year": 13,
+          "indemnity_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3159,6 +3269,7 @@
             ]
           },
           "months_per_year": 13,
+          "indemnity_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3565,6 +3676,7 @@
             ]
           },
           "months_per_year": 13,
+          "indemnity_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3971,6 +4083,7 @@
             ]
           },
           "months_per_year": 13,
+          "indemnity_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4364,6 +4477,7 @@
             ]
           },
           "months_per_year": 13,
+          "indemnity_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4770,6 +4884,7 @@
             ]
           },
           "months_per_year": 13,
+          "indemnity_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5176,6 +5291,7 @@
             ]
           },
           "months_per_year": 13,
+          "indemnity_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5582,6 +5698,7 @@
             ]
           },
           "months_per_year": 13,
+          "indemnity_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5755,7 +5872,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "dd49c6a33f7a4b9924acb31b633c84cee9af489289764ffbf68d31ce787bc981",
+    "source_hash": "0e3240d01b81e47484e19d2bb4216221eb57bf90e6032bba527b7f67e83d780a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7939,6 +8056,52 @@
         ],
         "findings": [
           "The base salary summed the minimo and the EPA, so the apprentice percentage reduced the EPA too; art. 57 c. 8 applies it 'sul minimo contrattuale' and the tables print the EPA apart: the EPA is now an allowance paid whole to the apprentices (maintainer decision of 2026-12-19)."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-logistica-trasporto-confetra-viaggiante-priamo-fund",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Priamo: art. 50 of the testo unico of 6 December 2024 (pp. 63-64), with the enrolment fee of the fund's nota informativa of 29 October 2026, scheda 'I costi' (PDF p. 9).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          {
+            "url": "https://www.fondopriamo.it/cms/resource/1422/fondo-priamo-139-nota-informativa-integrale-cda-29102026(1).pdf",
+            "sha256": "97d9ae1b88f2d9265ef743fe05c3fd76bd97cc838f40fadb33eee26d1a94f182"
+          }
+        ],
+        "findings": [
+          "The fund of art. 50 was not modelled for the travelling staff: 1% each of minimo, EPA, scatti and superminimi, and the one-off fee of 5.16 EUR each."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-logistica-viaggiante-edr-2021-indemnities",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The EDR of 18 May 2021 of the travelling staff in the indemnities of the termination: the table and the clause of PDF pp. 82-83, read in the text layer of the signed consolidated text of 25 September 2025.",
+        "independence": "same_process",
+        "checked": [
+          "levels[].fixed_allowances[EDR_2021].indemnity_relevant"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The EDR of the 'Personale viaggiante' column (C3 10,04 to L 8,27) entered the notice indemnity and the residual leave; p. 83: 'sarà erogato da gennaio 2022 per 13 mensilità e non avrà incidenza su alcun istituto contrattuale'. It is now left out of both (indemnity_relevant false)."
         ]
       }
     ],

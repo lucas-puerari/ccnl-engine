@@ -37,6 +37,7 @@ from ccnl_engine.pension_fund.services import (
     CONVENTIONAL_BASE_UNKNOWN,
     ENROLLED_ON_UNKNOWN,
     ERC_UNKNOWN,
+    SERVICE_UNKNOWN,
     SUPPORT_CONTRACT_UNKNOWN,
     YOUNG_MEMBER_UNKNOWN,
     conventional_base_unknown,
@@ -100,6 +101,7 @@ def _pension_flags(inp: _AmountsInput) -> tuple[tuple[CalculationIssue, bool], .
         (SUPPORT_CONTRACT_UNKNOWN, pension.support_contract_unknown),
         (ERC_UNKNOWN, pension.erc_unknown),
         (ENROLLED_ON_UNKNOWN, pension.fee.unknown),
+        (SERVICE_UNKNOWN, pension.service_unknown),
     )
 
 

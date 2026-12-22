@@ -1215,9 +1215,9 @@
       "discriminant": "general",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Encode this distinct payroll clause and value in the SF bundle and engine, then collect a CCNL-specific test; no matching executable bundle value was found."
+      "remediation": "Arts. 137-139 are displaced for the SF employees by SF art. 29 (A 40, B 30, C-E 15 calendar days, PDF p. 119), as the three rows of the tiers of art. 139 record."
     },
     {
       "id": "termination_notice_maternal_resignation",
@@ -1225,14 +1225,16 @@
       "variant": "maternal_resignation",
       "source": {
         "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-        "section": "arts. 128-129"
+        "section": "Art. 136 (PDF p. 95)"
       },
       "discriminant": "maternal_resignation",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode this distinct payroll clause and value in the SF bundle and engine, then collect a CCNL-specific test; no matching executable bundle value was found."
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_assiv_sf_notice_text.py::test_a_protected_resignation_is_paid_the_notice"
+      ],
+      "remediation": "Art. 136 (PDF p. 95); recheck at the next renewal."
     },
     {
       "id": "termination_notice_over_ten_quadri",
@@ -1258,11 +1260,19 @@
         "section": "SF art. 29"
       },
       "discriminant": "sf_a_b_c_to_e",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#coverage.notes[8] (missing capability; no notice durations encoded)",
-      "calculation": "src/ccnl_engine: termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode A 40/B 30/C–E 15 calendar days and notice start dates in the bundle and engine; collect an SF-specific notice test."
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_assiv_sf_notice_text.py::test_the_days_of_every_level[1-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_assiv_sf_notice_text.py::test_the_days_of_every_level[1-resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_assiv_sf_notice_text.py::test_the_days_of_every_level[200-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_assiv_sf_notice_text.py::test_the_days_of_every_level[200-resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_assiv_sf_notice_text.py::test_the_indemnity_of_a_dismissal[A-3070.46-2026-04-24]",
+        "tests/knowledge/ccnl_engine/termination/test_assiv_sf_notice_text.py::test_the_indemnity_of_a_dismissal[B-2095.47-2026-04-14]",
+        "tests/knowledge/ccnl_engine/termination/test_assiv_sf_notice_text.py::test_the_indemnity_of_a_dismissal[D-736.67-2026-03-30]"
+      ],
+      "remediation": "SF art. 29; recheck at the next renewal."
     },
     {
       "id": "termination_notice_substitute_payment",
@@ -1270,14 +1280,19 @@
       "variant": "substitute_payment",
       "source": {
         "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-        "section": "arts. 139-141"
+        "section": "SF art. 29 (PDF p. 119)"
       },
       "discriminant": "substitute_payment",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode this distinct payroll clause and value in the SF bundle and engine, then collect a CCNL-specific test; no matching executable bundle value was found."
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_assiv_sf_notice_text.py::test_the_indemnity_of_a_dismissal[A-3070.46-2026-04-24]",
+        "tests/knowledge/ccnl_engine/termination/test_assiv_sf_notice_text.py::test_the_indemnity_of_a_dismissal[B-2095.47-2026-04-14]",
+        "tests/knowledge/ccnl_engine/termination/test_assiv_sf_notice_text.py::test_the_indemnity_of_a_dismissal[D-736.67-2026-03-30]",
+        "tests/knowledge/ccnl_engine/termination/test_assiv_sf_notice_text.py::test_the_worker_who_resigns_owes_the_same"
+      ],
+      "remediation": "SF art. 29 (PDF p. 119); recheck at the next renewal."
     },
     {
       "id": "termination_notice_under_five_years",

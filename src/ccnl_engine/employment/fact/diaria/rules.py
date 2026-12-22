@@ -5,8 +5,16 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.event.facade import SicknessEpisode, WorkInjuryEvent
-from ccnl_engine.leave.inputs import ferie_days_taken
+from ccnl_engine.event.facade import (
+    GenderViolenceLeaveEvent,
+    LeaveTakenEvent,
+    MaternityLeaveEvent,
+    PollingDutyEvent,
+    SicknessEpisode,
+    StudyPermitEvent,
+    WorkInjuryEvent,
+)
+from ccnl_engine.leave.deadline.rules import lapsing_year
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.variable_pay.travel.agreed.rules import clause_of
 
@@ -17,6 +25,32 @@ __all__ = ["DIARIA_FACT", "diaria_issue"]
 
 DIARIA_FACT = "agreed_diaria_average"
 _EXTRA_MONTHS = frozenset({RunKind.THIRTEENTH, RunKind.FOURTEENTH})
+#: Absences whose CCNL pay holds the share.  Not the recall to arms: its
+#: indemnity is that of the law.
+_ABSENCES = (
+    GenderViolenceLeaveEvent,
+    LeaveTakenEvent,
+    MaternityLeaveEvent,
+    PollingDutyEvent,
+    SicknessEpisode,
+    StudyPermitEvent,
+    WorkInjuryEvent,
+)
+
+
+def _pays_lapsed_permits(ctx: RunContext) -> bool:
+    """Return whether the run is one that pays the permits past their deadline.
+
+    Returns:
+        ``True`` on the regular run of the deadline the employer chose.
+    """
+    work = ctx.contract.ccnl.work_rules
+    leave = None if work is None else work.leave_rules
+    deadline = None if leave is None else leave.permit_deadline
+    if deadline is None or ctx.run_kind is not RunKind.REGULAR:
+        return False
+    request = ctx.request
+    return lapsing_year(deadline, request.period_id, request.employer) is not None
 
 
 def diaria_issue(ctx: RunContext) -> CalculationIssue | None:
@@ -24,27 +58,30 @@ def diaria_issue(ctx: RunContext) -> CalculationIssue | None:
 
     Returns:
         A provisional notice that does not block the payment, on an extra
-        month, a month with ferie, sickness or injury or the run that closes the
-        employment of a level whose agreed diaria is pay in part; else
-        ``None``.
+        month, a month with a paid absence, the month that pays the permits
+        past their deadline or the run that closes the employment of a level
+        whose agreed diaria is pay in part; else ``None``.
     """
     request = ctx.request
-    ill = (SicknessEpisode, WorkInjuryEvent)
+    clause = clause_of(ctx.contract.ccnl, request.level_code)
+    if clause is None or request.agreed_diaria_average is not None:
+        return None
     reads = (
         ctx.run_kind in _EXTRA_MONTHS
         or ctx.closes_employment
-        or ferie_days_taken(request.events) > 0
-        or any(isinstance(event, ill) for event in request.events)
+        or any(isinstance(event, _ABSENCES) for event in request.events)
+        or _pays_lapsed_permits(ctx)
     )
-    clause = clause_of(ctx.contract.ccnl, request.level_code)
-    if not reads or clause is None or request.agreed_diaria_average is not None:
+    if not reads:
         return None
     return CalculationIssue(
         code="agreed_diaria_average_unknown",
         capability="base_salary",
         message=(
             f"{clause.pay_share:.0%} of a diaria fissa agreed with the worker is "
-            "pay for the extra months, the ferie, the sickness and injury and "
+            "pay for the extra months, the ferie, the paid permits, the sickness, "
+            "injury, maternity and gender-violence leave (in the last at the "
+            "employer's charge, as the law does not say that INPS refunds it) and "
             "the indemnities of the termination, and its monthly average is not "
             "stated: the run pays none; state PeriodFacts.agreed_diaria_average, zero "
             "for a worker without a diaria fissa"

@@ -1536,10 +1536,10 @@
     {
       "id": "termination_notice",
       "variant": "operai",
-      "clause": "Art. 96",
-      "text": 0,
-      "page": 99,
-      "quote": "Il termine di preavviso per il licenziamento o le dimissioni",
+      "clause": "Risoluzione del rapporto e preavviso",
+      "text": 1,
+      "page": 34,
+      "quote": "senza preavviso, i cui termini sono stabiliti come segue per il lavoratore che abbia superato",
       "requirement_ids": [
         "termination_notice_operai"
       ]

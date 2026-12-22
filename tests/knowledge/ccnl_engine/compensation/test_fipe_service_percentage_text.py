@@ -37,6 +37,9 @@ CCNL of 8 February 2018 (PDF pages).  Level 4 in June 2026: 1,692.69 a month
   1,692.69 x 70% = 1,184.88.
 - Art. 179 c. 2: the notice indemnity on the average of art. 2121 c.c., on
   the table pay "ove ciò non sia in alcun modo possibile" (c. 3).
+- Art. 98 (p. 88): the sums of arts. 95-97 "saranno ragguagliati alla
+  retribuzione di cui all'articolo179": on a season of four months 8% of the
+  table pay, 1,692.69 x 8% = 135.42, on top of the percentage.
 - Art. 182 c. 1 (p. 126): scatti "a tutto il personale": two of 33.05.
 - Art. 124 (p. 99): six night hours, 9.84122 x 6 x 25% = 14.76; art. 270
   c. 2: in the night venues the percentages "sono comprensive della
@@ -61,6 +64,7 @@ from ccnl_engine import (
     PeriodInput,
 )
 from ccnl_engine.compensation.individual.inputs import IndividualElement
+from ccnl_engine.compensation.seasonal.rules import SEASONAL_SUPPLEMENT
 from ccnl_engine.compensation.service_percentage.validators import INDEMNITY_ON_TABLE
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.events import (
@@ -76,6 +80,8 @@ from ccnl_engine.events import (
 )
 from ccnl_engine.inputs import (
     EmploymentPeriod,
+    FixedTerm,
+    NaspiExclusion,
     NoPensionFund,
     PaidHolidayDays,
     Permanent,
@@ -103,6 +109,7 @@ def _pay(
     run: PayrollRun = _JUNE,
     period: EmploymentPeriod | None = None,
     elements: tuple[IndividualElement, ...] = (),
+    contract: Permanent | FixedTerm | None = None,
 ) -> PeriodResult:
     employed = period or EmploymentPeriod(date(2025, 1, 1))
     return PayrollEngine.bundled().calculate_period(
@@ -113,7 +120,7 @@ def _pay(
                 ccnl_id=_CCNL,
                 level_code="4",
                 roles=frozenset({role}),
-                contract_type=Permanent(),
+                contract_type=contract or Permanent(),
                 employment_period=employed,
                 seniority=SeniorityFact.since(
                     employed.started_on, SenioritySource.EMPLOYER_RECORDS
@@ -122,7 +129,9 @@ def _pay(
                 tfr_treasury_fund=False,
                 individual_elements=elements,
             ),
-            employer=EmployerProfile(headcount=Headcount(20)),
+            employer=EmployerProfile(
+                headcount=Headcount(20), options={"seasonal_business": "seasonal"}
+            ),
             facts=PeriodFacts(
                 events=events,
                 service_percentage_pay=received,
@@ -291,3 +300,20 @@ def test_the_scatti_are_paid_on_top_of_the_percentage() -> None:
 
     assert _of(result, _BASE) == [_RECEIVED]
     assert result.period_gross == Decimal("2066.10")
+
+
+@pytest.mark.census("pubblici-esercizi-fipe-angem")
+def test_the_seasonal_supplement_is_measured_on_the_table() -> None:
+    """Art. 98: 8% of 1,692.69, 135.42, beside the 2,000.00 received."""
+    season = FixedTerm(
+        naspi_exclusion=NaspiExclusion.SEASONAL, term_ends_on=date(2026, 9, 30)
+    )
+    result = _pay(contract=season, period=EmploymentPeriod(date(2026, 6, 1)))
+    supplement = [
+        i.amount
+        for i in result.pay_items
+        if getattr(i, "allowance_code", None) == SEASONAL_SUPPLEMENT
+    ]
+
+    assert _of(result, _BASE) == [_RECEIVED]
+    assert supplement == [Decimal("135.42")]

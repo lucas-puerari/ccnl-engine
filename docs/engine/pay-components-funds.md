@@ -283,7 +283,8 @@ an operaio qualificato of the industria with 160 hours owes 0.0801 x 160 =
 12.82, 13 EUR. Without the hours the run has the issue
 `contractual_fund_hours_unknown`; a level the table has no row for,
 `contractual_fund_not_computed`; a level that leaves the category open,
-`contractual_fund_category_unknown`.
+`contractual_fund_category_unknown`, or `pay_category_unknown` where the CCNL
+sets the pay itself by category.
 
 A worker enrolled in a compulsory scheme before 29 April 1993 may pay the
 fund only part of the TFR maturando (D.Lgs. 252/2005 art. 8 c. 7 lett. c),
@@ -325,10 +326,25 @@ a worker who joined at the hiring has the issue
 | Fund | Employer | Worker | Month of the pay |
 |---|---|---|---|
 | Fon.Te. | 11.88 | 3.62 | the month of joining |
-| Previmoda (pelli) | 5.00 | 5.00 | the month of joining |
+| Fon.Te. (farmacie private) | 8.00 | 2.00 | the month of joining, not before the seventh month of service |
+| Previmoda (pelli, calzature, concia, tessile) | 5.00 | 5.00 | the month of joining |
+| Previmoda (occhialeria) | none | 2.58 | the month of joining |
+| Cometa (orafi) | 5.16 | 5.16 | as Cometa below |
+| Previmoda (lavanderie industriali) | none | 2.58 | the month after |
+| Priamo | 5.16 | 5.16 | the month of joining |
+| Previambiente (multiservizi) | 5.16 | 5.16 | the month after |
+| Fondo Gomma Plastica | none | 3.62 | the month after |
 | Arco | none | 10.33 | the month of joining; none for a worker who confers the TFR alone |
 | Fonchim | 12.00 | 4.00 | the month after |
 | Cometa | 5.16 | 5.16 | the month after for a worker who joins in the month of the hiring; else April, July, October or January, at least two months later |
+
+A fund can owe its contributions after months of continuous service with the
+employer (`EmployerFund.minimum_service_months`): Fon.Te. on the farmacie
+private after six (art. 81). Before them the run confers the TFR alone; the
+month in which they are completed is owed whole, with the fee of a worker who
+had already joined. The service starts at
+`EmploymentPeriod.uninterrupted_service_started_on`, else at the hiring; an
+employment that states neither has the issue `pension_fund_service_unknown`.
 
 A fund due on the twelve monthly payments alone has
 `EmployerFund.extra_months` false: an extra-month run of an enrolled worker
@@ -389,7 +405,7 @@ Cometa computes on the contractual minimum of the level
 (`contribution_base` `contractual_minimum`, the base salary of the pay
 chain): employer 2%, employee at least 1.2%. A higher employee rate goes on
 the TFR base (`employee_base_above_minimum`). A member enrolled after 5
-February 2021 before turning 35 has an employer rate of 2.2%: state it in
+February 2021 (orafi: after 31 December 2021) before turning 35 has an employer rate of 2.2%: state it in
 `PensionFundEnrolment.young_member`. Left `None`, the run uses 2% and has
 the issue `pension_fund_young_member_unknown`. The 40% TFR quota of a worker
 employed before 28 April 1993 is `tfr_share` 0.4.

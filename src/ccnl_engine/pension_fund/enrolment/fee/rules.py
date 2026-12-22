@@ -7,6 +7,9 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.fund.models import EnrolmentFeeTiming
+from ccnl_engine.pension_fund.enrolment.service.rules import (
+    month_number,
+)
 
 if TYPE_CHECKING:
     from datetime import date
@@ -17,7 +20,6 @@ if TYPE_CHECKING:
 __all__ = ["NO_FEE", "EnrolmentFeeDue", "enrolment_fee_due"]
 
 _ZERO = Decimal(0)
-_MONTHS = 12
 _QUARTER = 3
 
 #: Months between the joining of a worker in service and the window, at least.
@@ -49,12 +51,14 @@ def enrolment_fee_due(
     enrolment: PensionFundEnrolment,
     hired: date | None,
     competence: date,
+    first_due: int,
 ) -> EnrolmentFeeDue:
     """Return the fee of the enrolment the run of ``competence`` charges.
 
     The fee falls in the month the fund sets from the day of joining
     (:class:`~ccnl_engine.fund.models.EnrolmentFeeTiming`); a member who
-    joined before the hiring, with an earlier employer, owes none.  Without
+    joined before the hiring, with an earlier employer, owes none.  A fund
+    with a minimum service charges it no earlier than the contributions.  Without
     the day of joining, the run that would carry the fee of a worker who
     joined at the hiring cannot tell.
 
@@ -63,6 +67,7 @@ def enrolment_fee_due(
         enrolment: The enrolment of the worker.
         hired: First day of the employment, ``None`` when not stated.
         competence: A day of the month of the run.
+        first_due: First month that owes the contributions of the fund.
 
     Returns:
         The shares due, at the amounts of the month of the run; nothing for
@@ -72,13 +77,16 @@ def enrolment_fee_due(
     if fee is None or (fee.contributors_only and enrolment.tfr_only):
         return EnrolmentFeeDue()
     joined = enrolment.enrolled_on
-    run = _month(competence)
+    run = month_number(competence)
     if joined is None:
-        at_hiring = hired is not None and _charged_in(fee.timing, hired, hired) == run
+        at_hiring = (
+            hired is not None
+            and max(_charged_in(fee.timing, hired, hired), first_due) == run
+        )
         return EnrolmentFeeDue(unknown=at_hiring)
     if hired is not None and joined < hired:
         return EnrolmentFeeDue()
-    charged = _charged_in(fee.timing, joined, hired)
+    charged = max(_charged_in(fee.timing, joined, hired), first_due)
     if charged != run or fee.employer.period_at(competence) is None:
         return EnrolmentFeeDue()
     employee = (
@@ -91,25 +99,16 @@ def enrolment_fee_due(
     )
 
 
-def _month(day: date) -> int:
-    """Return the number of the month of ``day``.
-
-    Returns:
-        The months since year zero: January of every year is a multiple of 12.
-    """
-    return day.year * _MONTHS + day.month - 1
-
-
 def _charged_in(timing: EnrolmentFeeTiming, joined: date, hired: date | None) -> int:
     """Return the month whose pay carries the fee of a worker who joined.
 
     Returns:
-        The month, numbered by :func:`_month`.
+        The month, numbered as :func:`.month_number` does.
     """
-    month = _month(joined)
+    month = month_number(joined)
     if timing is EnrolmentFeeTiming.JOINING_MONTH:
         return month
-    in_service = hired is None or _month(hired) != month
+    in_service = hired is None or month_number(hired) != month
     if timing is EnrolmentFeeTiming.QUARTERLY_WINDOW and in_service:
         earliest = month + _NOTICE_MONTHS
         return earliest + -earliest % _QUARTER

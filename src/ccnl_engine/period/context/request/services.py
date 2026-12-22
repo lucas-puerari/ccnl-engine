@@ -50,7 +50,7 @@ from ccnl_engine.period.context.request.month.services import month_chains
 from ccnl_engine.period.context.services import RunContext
 from ccnl_engine.period.payslip.services import resolve_payment
 from ccnl_engine.variable_pay.travel.agreed.services import (
-    ferie_pay,
+    absence_pay,
     month_pay,
     run_month_pay,
 )
@@ -223,7 +223,7 @@ def build_context(
         )
     if payment.run_id.kind == "regular":
         chain = add_daily_presence(
-            ferie_pay(chain, contract.ccnl, request),
+            absence_pay(chain, contract.ccnl, request, competence),
             contract.ccnl.parameters.daily_presence_allowances,
             competence,
             request.roles or frozenset(),

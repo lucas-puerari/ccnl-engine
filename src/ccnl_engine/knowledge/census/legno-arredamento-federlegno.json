@@ -328,11 +328,11 @@
         "section": "Art. 57"
       },
       "discriminant": "Employer 2.10% from 2019 on TFR base; worker remains 1.30% from 2013.",
-      "rule": "ccnl/legno-arredamento-federlegno:arco_contribution_employer_2_1pct",
-      "calculation": "arco_contribution_employer_2_1pct",
-      "state": "absent",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Employer 2.10% from 2019 on TFR base; worker remains 1.30% from 2013. and collect specific test."
+      "remediation": "Superseded: the clause in force is the row pension_fund_employer_2026_2_30pct (ipotesi of 3 September 2026, p. 37: 'Con decorrenza dal 1° gennaio 2022 le aliquote a carico delle aziende saranno del 2,30%')"
     },
     {
       "id": "arco_employer_2_3pct_from_2022_2020",
@@ -343,11 +343,13 @@
         "section": "Art. 57"
       },
       "discriminant": "Employer Arco 2.30% TFR base since Jan 2022, employee 1.30% unchanged.",
-      "rule": "ccnl/legno-arredamento-federlegno:2020_arco_employer_2_3pct_from",
-      "calculation": "2020_arco_employer_2_3pct_from",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Employer Arco 2.30% TFR base since Jan 2022, employee 1.30% unchanged. and collect specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_arco_on_the_wood_industry"
+      ],
+      "remediation": "In force until 31 December 2026: the row pension_fund_employer_2027_2_40pct is the one after it."
     },
     {
       "id": "banked_hours_settlement_2016",
@@ -1900,11 +1902,13 @@
         "section": "Art. 57"
       },
       "discriminant": "arco_1_30pct",
-      "rule": "ccnl/legno-arredamento-federlegno:pension_fund",
-      "calculation": "pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pension_fund/arco_1_30pct per Art. 57 and collect a variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_arco_on_the_wood_industry"
+      ],
+      "remediation": "Recheck art. 57 at the next renewal."
     },
     {
       "id": "pension_fund_employer_2026_2_30pct",
@@ -1915,11 +1919,13 @@
         "section": "Art. 57"
       },
       "discriminant": "employer_2026_2_30pct",
-      "rule": "ccnl/legno-arredamento-federlegno:pension_fund",
-      "calculation": "pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pension_fund/employer_2026_2_30pct per Art. 57 and collect a variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_arco_on_the_wood_industry"
+      ],
+      "remediation": "In force until 31 December 2026: the row pension_fund_employer_2027_2_40pct is the one after it."
     },
     {
       "id": "pension_fund_employer_2027_2_40pct",
@@ -1930,11 +1936,13 @@
         "section": "Art. 57"
       },
       "discriminant": "employer_2027_2_40pct",
-      "rule": "ccnl/legno-arredamento-federlegno:pension_fund",
-      "calculation": "pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pension_fund/employer_2027_2_40pct per Art. 57 and collect a variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_arco_on_the_wood_industry_in_2027"
+      ],
+      "remediation": "In force until 31 December 2027: 2.60% from January 2028, in the bundle."
     },
     {
       "id": "pension_fund_employer_2028_2_60pct",
@@ -1945,11 +1953,11 @@
         "section": "Art. 57"
       },
       "discriminant": "employer_2028_2_60pct",
-      "rule": "ccnl/legno-arredamento-federlegno:pension_fund",
-      "calculation": "pension_fund",
-      "state": "absent",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement pension_fund/employer_2028_2_60pct per Art. 57 and collect a variant-specific pytest node."
+      "remediation": "The 2.60% employer rate begins on 1 January 2028 and cannot apply in the 2026-2027 survey period (ipotesi of 3 September 2026, p. 38); the bundle holds it. Reassess for 2028."
     },
     {
       "id": "pension_fund_parental_leave_contributions_100pct",

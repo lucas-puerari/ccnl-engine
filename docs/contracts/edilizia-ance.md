@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-02-21 |
-| **Last review** | 2026-12-17 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2027-03-01 |
 
 ## Review history
@@ -116,6 +116,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-16 | gpt-6-sol (ai) | The provincial tables of the edilizia-industria family (30 provinces) and the separately sourced national items (premio di ingresso, riduzione contributiva, APE, EVR company verification, hardship, meal and transport conditions), read again against the provincial agreements and Cassa Edile tables by a model of another family than the one that extracted them. | corrected | Premio di ingresso: an open-ended entitlement from 1 March 2022 (first entry into the sector, 12 months with the same firm, paid at their end), kept in art. 39-bis of 2025; the note called it a closed cohort hired in a window.<br>Brescia mensa: 1/8 of the daily amount for each hour below 4, not zero; the Brescia table description was already right, the note was not.<br>Firenze: mensa and trasporto of the 2026 tables and the operai ITS from September 2026, encoded in the territorial table.<br>Udine and Parma EVR: paid as arrears in June or in instalments, already carried as not_applicable and missing gaps (note 8); no amount to change. |
 | 2026-12-17 | claude-opus-5-5 (ai) | The operai discontinui of art. 6 (tables b and c): minimums of the ANCE table of 21 February 2025, divisor 208 of art. 11, 9.6 holiday hours of art. 17. | confirmed | ANCE table p. 1: b) 5,55, 5,81, 6,07 and c) 4,94, 5,17, 5,40 EUR an hour from 1 February 2025, 1 March 2026, 1 March 2027.<br>2010 text p. 28 art. 6: 48 weekly hours on average, rows b) and c); p. 31 art. 11: contingenza at 1/208, at 1/173 for the discontinuous paid on the row a); p. 37 art. 17: 9,6 holiday hours.<br>Cassa Edile tables of Bari (1 March 2026), Brescia and Vicenza print the same hourly minimums and contingenza 2,47 (512,87/208). |
 | 2026-12-17 | nemotron-3.5-super-vl (ai) | The minimums of the rows b) and c), the 48 hours of art. 6, the 1/208 of art. 11 and the 9.6 holiday hours of art. 17, read again by a model of another family than the one of the entry 2026-12-17-ai-edilizia-ance-discontinuous (claude-opus-5-5). | confirmed | sha256 of both documents match.<br>ANCE table: b) 5,55 5,81 6,07 and c) 4,94 5,17 5,40 under 01/02/2025, 01/03/2026, 01/03/2027, verbatim.<br>2010 text p. 28 '48 ore settimanali medie annue', p. 31 'a 1/208 dell'ex indennità di contingenza mensile', p. 37 '9,6 ore', verbatim.<br>5,81 x 208 = 1208,48; 5,17 x 208 = 1075,36; 512,87 / 208 = 2,4657. |
+| 2026-12-22 | claude-opus-5-6 (ai) | The apprenticeship annex of the coordinated text of the CCNL of 21 February 2025 (PDF p. 84, page image) with art. 32 (p. 35): the withdrawal of an operaio at the end of the training. | corrected | The annex starts the seven or ten working days of art. 32 from the end of the training; the run started them from the act. |
 
 ## Salary table
 

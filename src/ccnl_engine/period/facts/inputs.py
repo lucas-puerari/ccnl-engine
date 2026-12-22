@@ -56,8 +56,10 @@ class PeriodFacts:
             twelve months before (or of the shorter service), of a level
             whose agreed diaria is pay in part (Commercio protocollo
             operatori di vendita art. 11: half).  The engine pays that part
-            in the extra months, on the days of ferie, in the CCNL pay of
-            sickness and injury, in the residual leave and in the notice.
+            in the extra months, on the ferie and the paid permits, taken or
+            paid at their deadline, in the CCNL pay of sickness, injury,
+            maternity and gender-violence leave, in the residual leave and in
+            the notice.
             Leave it out of ``commission_average``; zero states no diaria
             fissa, or one still paid on the days of absence.  ``None`` is unknown:
             those runs pay none of it, with a notice.

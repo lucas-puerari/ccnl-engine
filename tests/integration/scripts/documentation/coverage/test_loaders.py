@@ -43,7 +43,7 @@ def test_ccnl_limits_and_sources() -> None:
     assert (
         rows["autoferrotranvieri-internavigatori"].cells.limits == "termination_notice"
     )
-    assert rows["laterizi-industria-f021"].cells.limits == "termination_notice"
+    assert rows["lapidei-industria"].cells.limits == "termination_notice"
     assert len(rows["anas"].sources.split(" / ")) == 4
 
 

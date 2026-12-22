@@ -17,6 +17,7 @@ import pytest
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.decision.models import DecisionOrigin
+from ccnl_engine.employment.rest_day.inputs import Weekday
 from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.event.facade import BonusEvent, OvertimeEvent, OvertimeKind
 from ccnl_engine.working_time.models import (
@@ -261,6 +262,51 @@ def test_a_tier_on_the_hours_worked_stays_out(week: str | None) -> None:
     rate = resolve_overtime_rate(event, CCNLOvertimeBands((_BASE, worked)))
     assert rate.multiplier == Decimal("1.10")
     assert _left_out(event, _BASE, worked) == ["WORKED"]
+
+
+def test_each_tier_of_the_day_counts_its_own_hours() -> None:
+    """One hour of overtime done, nine worked: 15% past two, 20% past nine.
+
+    The third hour of overtime is the twelfth of the day: 20% pays more than
+    15% from the first.  At 7.5 hours worked the 20% waits for one hour and a
+    half, the 15% for one.
+    """
+    overtime = _band("SECOND", "0.15", day=2)
+    worked = _band("NINTH", "0.20", day=9, count=DailyCount.WORKED)
+    bands = CCNLOvertimeBands((_BASE, overtime, worked))
+    first = _event("1")
+    for before, expected in (
+        ("9", [("OT_NINTH", Decimal(1)), ("OT_NINTH", Decimal(2))]),
+        (
+            "7.5",
+            [
+                ("OT_BASE", 1),
+                ("OT_SECOND", Decimal("0.5")),
+                ("OT_NINTH", Decimal("1.5")),
+            ],
+        ),
+    ):
+        event = replace(_event("3"), daily_hours_before=Decimal(before))
+        placed = bands.placing((first, event), Weekday.SUNDAY)
+        rate = resolve_overtime_rate(event, placed)
+        assert [(b.code, h) for b, _, h in rate.slices] == expected
+        assert rate.tiers == ()
+
+
+def test_the_hours_worked_place_a_tier_next_to_the_year() -> None:
+    """20% past nine hours worked, 25% past 100 of the year; 3 h after 98."""
+    bands = CCNLOvertimeBands((
+        _BASE,
+        _band("YEAR", "0.25", year=100),
+        _band("NINTH", "0.20", day=9, count=DailyCount.WORKED),
+    ))
+    event = replace(_event("3", year="98"), daily_hours_before=Decimal(8))
+    rate = resolve_overtime_rate(event, bands)
+    assert [(b.code, h) for b, _, h in rate.slices] == [
+        ("OT_BASE", Decimal(1)),
+        ("OT_NINTH", Decimal(1)),
+        ("OT_YEAR", Decimal(1)),
+    ]
 
 
 def test_the_day_splits_next_to_the_year() -> None:

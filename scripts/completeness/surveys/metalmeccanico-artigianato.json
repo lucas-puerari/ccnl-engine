@@ -12,6 +12,12 @@
       "sha256": "6f8424cb05c74d81e1a9e58f2b6c972f6f3d61a9639ded36b4c316e13a4e00e1",
       "version": "Rinnovo 19 novembre 2024",
       "signed_on": "2024-11-19"
+    },
+    {
+      "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+      "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936",
+      "version": "CCNL 19 novembre 2024, stampa EBNA 2026",
+      "signed_on": "2024-11-19"
     }
   ],
   "institutes": [
@@ -1031,9 +1037,9 @@
       "id": "termination_notice",
       "variant": "bankruptcy",
       "clause": "Art. 40",
-      "text": 0,
-      "page": 127,
-      "quote": "Se il licenziamento è causato da fallimento o",
+      "text": 2,
+      "page": 172,
+      "quote": "Se il licenziamento è causato da fallimento o cessazione dell’azienda il la-",
       "requirement_ids": [
         "termination_notice_bankruptcy"
       ]
@@ -1042,9 +1048,9 @@
       "id": "termination_notice",
       "variant": "dismissal_for_cause_zero",
       "clause": "Art. 36",
-      "text": 0,
-      "page": 124,
-      "quote": "L'azienda potrà procedere al licenziamento",
+      "text": 2,
+      "page": 170,
+      "quote": "L’azienda potrà procedere al licenziamento senza preavviso del lavora-",
       "requirement_ids": [
         "termination_notice_dismissal_for_cause_zero"
       ]
@@ -1052,10 +1058,10 @@
     {
       "id": "termination_notice",
       "variant": "impiegati_1_2",
-      "clause": "Art. 76",
-      "text": 0,
-      "page": 149,
-      "quote": "1° e 2° cat.   3°, 4°, 5°, 6° cat",
+      "clause": "Art. 67",
+      "text": 2,
+      "page": 202,
+      "quote": "I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese.",
       "requirement_ids": [
         "termination_notice_impiegati_1_2"
       ]
@@ -1063,10 +1069,10 @@
     {
       "id": "termination_notice",
       "variant": "impiegati_3_6",
-      "clause": "Art. 76",
-      "text": 0,
-      "page": 149,
-      "quote": "Fino a 5               1 e 1/2        1",
+      "clause": "Art. 67",
+      "text": 2,
+      "page": 202,
+      "quote": "I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese.",
       "requirement_ids": [
         "termination_notice_impiegati_3_6"
       ]
@@ -1074,10 +1080,10 @@
     {
       "id": "termination_notice",
       "variant": "operai_meccanica",
-      "clause": "Art. 66",
-      "text": 1,
-      "page": 11,
-      "quote": "La parte che risolve il rapporto di lavoro senza rispettare i predetti termini di preavviso, deve",
+      "clause": "Art. 62",
+      "text": 2,
+      "page": 192,
+      "quote": "tranno aver luogo in qualunque giorno della settimana con un preavviso di:",
       "requirement_ids": [
         "termination_notice_operai_meccanica"
       ]

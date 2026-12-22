@@ -85,8 +85,8 @@ class PensionFundTerms:
         paid_share: Share of the pay of its month the run pays, which a fund
             due on the pay of the month (``paid_month_only``) applies to
             ``conventional_base`` and ``enrolled_monthly``; one otherwise.
-        fee: The enrolment fee the run charges, or whether it may fall in
-            the run with the day of joining unknown.
+        fee: The enrolment fee the run charges, or its unknown day.
+        service_unknown: Whether the fund asks for a service not stated.
     """
 
     fund: EmployerFund
@@ -108,6 +108,7 @@ class PensionFundTerms:
     extra_deduction: Decimal | None = None
     paid_share: Decimal = Decimal(1)
     fee: EnrolmentFeeDue = NO_FEE
+    service_unknown: bool = False
 
 
 @dataclass(frozen=True)
