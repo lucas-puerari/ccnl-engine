@@ -187,7 +187,9 @@ gave (`training_extensions`; CED art. 194: by level, the hours of training in
 the 36 months before the resignation, up to 16 or beyond, and the service).
 The hours are `EmploymentPeriod.training_hours` (0 for none, or when the
 employer waives the longer notice); without them a resignation at a level
-the training lengthens raises `notice_training_unknown`.
+the training lengthens raises `notice_training_unknown`. An extension may name
+the categories it is for (Tessile PMI art. 12: at the second level the
+impiegati alone).
 
 A band may be for some contractual weekly hours (`weekly_hours_from`,
 `weekly_hours_below`; Lavoro domestico art. 40: 15 and 30 days from 25

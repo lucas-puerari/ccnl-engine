@@ -121,7 +121,10 @@ def _unstated(
         (
             cause is TerminationCause.RESIGNATION
             and terms.training_hours is None
-            and any(terms.level in e.levels for e in rules.training_extensions),
+            and any(
+                e.concerns(terms.level, terms.category)
+                for e in rules.training_extensions
+            ),
             "notice_training_unknown",
             (
                 "the CCNL lengthens the resignation notice after the training "

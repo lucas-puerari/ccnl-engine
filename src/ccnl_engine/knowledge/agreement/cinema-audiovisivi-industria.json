@@ -91,7 +91,7 @@
       {
         "kind": "info",
         "capability": "termination_notice",
-        "text": "TERMINATION NOTICE, special cases not read: the notice of the operai may not overlap the ferie (art. 2, p. 49), which the engine moves for a whole CCNL and not for a category; the service as operaio counts in full after the passage to impiegato (art. 4, p. 50): it is in the recognised service the caller states (Employment.seniority). Levels 5 and 5S ask whether the worker is a fonico (Employment.roles, with fonico or empty)."
+        "text": "TERMINATION NOTICE, special cases not read: the notice of the operai may not overlap the ferie (art. 2, p. 49), which the engine moves for a whole CCNL and not for a category; the service as operaio counts in full after the passage to impiegato (art. 4, p. 50): it is in the recognised service the caller states (Employment.seniority); the party that receives the notice of an impiegato may end the employment at once and owe nothing for the days left (p. 50): the run is not told so and counts them as not worked. Levels 5 and 5S ask whether the worker is a fonico (Employment.roles, with fonico or empty)."
       }
     ]
   },
@@ -328,7 +328,7 @@
         "date": "2026-12-22",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "Art. 2 of the Testo unificato of the CCNL of 23 July 2025, definitive signed text (PDF pp. 49-50, page images), with the classification (pp. 5-9, OCR) for the levels of the operai and of the fonici.",
+        "scope": "Art. 2 of the Testo unificato of the CCNL of 23 July 2025, definitive signed text (PDF pp. 49-50, page images), with the classification for the levels of the fonici and capisquadra (pp. 6-8, page images).",
         "independence": "same_process",
         "checked": [
           "work_rules.notice"
@@ -2628,7 +2628,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/contratti-collettivi/ccnl.aspx?c=153",
     "verification_status": "unverified",
-    "source_hash": "386b7a23912aeb9c3c8cc723a5f1d0eb869d36805ceb489614ff6b323056f66c",
+    "source_hash": "1cb8f68cbc1d9be744b36bb35585393135f59213741d6111784ce588207abe60",
     "published_at": "2026-09-18",
     "source_type": "commercial_secondary"
   },
@@ -3924,9 +3924,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-22T21:45:01Z",
+          "extraction_timestamp": "2026-12-22T21:58:02Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-22T21:45:01Z",
+          "verified_at": "2026-12-22T21:58:02Z",
           "verification_status": "verified",
           "review_id": "2026-12-22-ai-cinema-notice"
         }

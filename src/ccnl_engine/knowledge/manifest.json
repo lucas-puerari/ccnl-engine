@@ -473,7 +473,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/cinema-audiovisivi-industria",
       "ruleset_version": "2025.1",
-      "source_hash": "386b7a23912aeb9c3c8cc723a5f1d0eb869d36805ceb489614ff6b323056f66c",
+      "source_hash": "1cb8f68cbc1d9be744b36bb35585393135f59213741d6111784ce588207abe60",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/cinema-audiovisivi-industria.json.gz"
@@ -2108,7 +2108,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-pmi-uniontessile",
       "ruleset_version": "2026.2",
-      "source_hash": "5b52e422cacdebc9f3f0183a30a68af0d7d414cedcdc93ea892d46ef0b162add",
+      "source_hash": "4d0716162b8e76bb90eb1abb0263c8004cc1038fc168c2392b4ffd927ab78fdc",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tessile-pmi-uniontessile.json.gz"

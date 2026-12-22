@@ -44,6 +44,9 @@ class FixedTermResignation(BaseModel):
             contract (Alimentari PMI art. 58: the terms "comunque non
             potranno superare il periodo intercorrente tra la data delle
             dimissioni e la scadenza del contratto").
+        training_extensions: The extensions of this notice in place of
+            those of the CCNL (Tessile PMI art. 30: "sono ridotte alla
+            metà"); ``None`` when the clause leaves them as they are.
         provenance: Source of the clause.
     """
 
@@ -51,6 +54,7 @@ class FixedTermResignation(BaseModel):
 
     bands: tuple[NoticeBand, ...] = ()
     within_term: bool = False
+    training_extensions: tuple[TrainingExtension, ...] | None = None
     provenance: RuleProvenance
 
 

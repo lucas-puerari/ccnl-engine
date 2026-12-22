@@ -10,8 +10,8 @@ Read on the page images, either party:
   the month;
 - one month more for a resignation after a certified training;
 - fixed term (art. 30, p. 5): half for a resignation before the term, the
-  operai at their whole weeks, "entro il limite massimo di durata del
-  rapporto".
+  month of a training included, the operai at their whole weeks and no more,
+  "entro il limite massimo di durata del rapporto".
 
 By hand, hired on 1 June 2025, act of 10 March 2026, minimo x 13 / 12:
 
@@ -128,6 +128,8 @@ def test_the_indemnity(worker: Leaver, amount: str, first: str, last: str) -> No
         (_OPERAIO, "8", "2973.03"),
         (Leaver(_ID, "1", _HIRED, _OP), "8", "393.83"),
         (Leaver(_ID, "5", _HIRED, _IM, roles=_INTERMEDIO), "8", "4494.53"),
+        (Leaver(_ID, "2", _HIRED, _OP), "8", "445.43"),
+        (Leaver(_ID, "2", _HIRED, _IM), "8", "3817.97"),
         (_IMPIEGATO, "0", "2126.11"),
         (_IMPIEGATO, "8", "4252.21"),
     ],
@@ -136,6 +138,8 @@ def test_the_indemnity(worker: Leaver, amount: str, first: str, last: str) -> No
         "operaio",
         "operaio-first-level",
         "intermedio",
+        "operaio-second-level",
+        "impiegato-second-level",
         "impiegato-untrained",
         "impiegato",
     ],
@@ -188,6 +192,28 @@ def test_an_early_resignation_of_a_fixed_term(
 
     assert owed.amount == Decimal(amount)
     assert owed.inputs["unworked_days"] == days
+
+
+@pytest.mark.parametrize(
+    ("worker", "amount"),
+    [
+        (_OPERAIO, "945.97"),
+        (_IMPIEGATO, "2126.11"),
+        (Leaver(_ID, "5", _HIRED, _IM, roles=_INTERMEDIO), "2247.27"),
+    ],
+    ids=["operaio", "impiegato", "intermedio"],
+)
+def test_the_training_month_is_halved_on_a_fixed_term(
+    worker: Leaver, amount: str
+) -> None:
+    """15 days and 15 more, a whole monthly pay; none for the operaio."""
+    leaver = worker._replace(contract=FixedTerm(term_ends_on=date(2026, 9, 30)))
+    owed = decision(
+        terminate(leaver, _ACT, _R, training_hours=Decimal(8)),
+        "notice_withheld_from_worker",
+    )
+
+    assert owed.amount == Decimal(amount)
 
 
 def test_a_term_not_stated_is_asked() -> None:

@@ -149,8 +149,9 @@ def _fixed_term_resigned(
 
     Returns:
         ``rules`` with the bands of its ``fixed_term_resignation`` before
-        its own, for a fixed term ended by the worker's resignation;
-        ``None`` for any other run or without the clause.
+        its own, and its training extensions if it states them, for a fixed
+        term ended by the worker's resignation; ``None`` for any other run
+        or without the clause.
     """
     clause = None if rules is None else rules.fixed_term_resignation
     period = ctx.request.employment_period
@@ -162,7 +163,15 @@ def _fixed_term_resigned(
         or period.ended_by is not TerminationCause.RESIGNATION
     ):
         return None
-    return rules.model_copy(update={"bands": (*clause.bands, *rules.bands)})
+    extensions = clause.training_extensions
+    return rules.model_copy(
+        update={
+            "bands": (*clause.bands, *rules.bands),
+            "training_extensions": (
+                rules.training_extensions if extensions is None else extensions
+            ),
+        }
+    )
 
 
 def _training_end(ctx: RunContext) -> date | None:
