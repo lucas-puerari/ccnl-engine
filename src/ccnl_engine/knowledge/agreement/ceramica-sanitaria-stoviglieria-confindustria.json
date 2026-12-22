@@ -3779,6 +3779,72 @@
             }
           },
           "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "EAR_QUADRI",
+          "description": "Elemento Aggiuntivo della Retribuzione dei quadri (Cap. VII art. 65)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2014-07-28",
+                "valid_until": null,
+                "value": "172.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-accordi-68",
+                      "title": "CCNL ceramica sanitaria, stoviglieria, testo depositato al CNEL (2014)",
+                      "kind": "cnel",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+                      "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+                    },
+                    "page": "123",
+                    "section": "Capitolo VII (ceramica sanitaria), Art. 65 - Minimi e indennità di posizione organizzativa",
+                    "quote": "Ai lavoratori con la qualifica di quadro sarà corrisposto sotto la voce “Elemento Aggiuntivo della Retribuzione” un importo mensile pari ad euro 172,00."
+                  },
+                  "transformation": "Every worker of categoria A: the sistema classificatorio of the ceramica sanitaria (PDF p. 112) gives them all the qualifica di quadro ('Ai suddetti lavoratori, ai sensi della legge 13/5/1985, n. 190, è attribuita la qualifica di quadro'), so no role is needed. 172 EUR a month on the 13 monthly pays of the CCNL, from the CCNL of 28 July 2014; the renewals of 26 November 2020 and 22 July 2024 leave it untouched.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-19T17:00:00Z",
+                    "effective_from": "2014-07-28",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-19T17:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-19-ai-ceramica-sanitaria-quadri-ear"
+                  }
+                }
+              }
+            ]
+          },
+          "apprenticeship_pct_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-68",
+                "title": "CCNL ceramica sanitaria, stoviglieria, testo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+                "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+              },
+              "page": "123",
+              "section": "Capitolo VII (ceramica sanitaria), Art. 65 - Minimi e indennità di posizione organizzativa",
+              "quote": "Ai lavoratori con la qualifica di quadro sarà corrisposto sotto la voce “Elemento Aggiuntivo della Retribuzione” un importo mensile pari ad euro 172,00."
+            },
+            "transformation": "Every worker of categoria A: the sistema classificatorio of the ceramica sanitaria (PDF p. 112) gives them all the qualifica di quadro ('Ai suddetti lavoratori, ai sensi della legge 13/5/1985, n. 190, è attribuita la qualifica di quadro'), so no role is needed. 172 EUR a month on the 13 monthly pays of the CCNL, from the CCNL of 28 July 2014; the renewals of 26 November 2020 and 22 July 2024 leave it untouched.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T17:00:00Z",
+              "effective_from": "2014-07-28",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T17:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-ceramica-sanitaria-quadri-ear"
+            }
+          }
         }
       ],
       "base_salary": {
@@ -4347,7 +4413,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
     "verification_status": "unverified",
-    "source_hash": "88ecd10fbb0640046561ef6197be4e830f7a6dc8f71577536900bc5cdfe6ad59",
+    "source_hash": "649626bf1c03355ff303da3741293c27f626d7452f88d5c0ad73db7da52b0959",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -6085,6 +6151,27 @@
         ],
         "findings": [
           "The comporto counted every sick day: the hospital stays up to 60 days and the life-saving therapy days of a serious illness up to the comporto of the band are now left out."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-ceramica-sanitaria-quadri-ear",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Capitolo VII art. 65 of the CCNL of 28 July 2014 (PDF p. 123): the EAR of the quadri; the renewals of 2020 and 2024 checked for changes.",
+        "independence": "same_process",
+        "checked": [
+          "levels[A].fixed_allowances"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+            "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+          }
+        ],
+        "findings": [
+          "The bundle had no EAR for the quadri: 172 EUR a month added on level A, every worker of which is a quadro (p. 112)."
         ]
       }
     ]

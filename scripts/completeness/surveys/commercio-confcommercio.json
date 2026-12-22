@@ -230,6 +230,17 @@
       ]
     },
     {
+      "id": "sickness",
+      "variant": "part_time_vertical",
+      "clause": "Art. 89",
+      "text": 0,
+      "page": 95,
+      "quote": "Nel rapporto di lavoro a tempo parziale di tipo verticale o misto il lavoratore ha diritto alla conservazione del posto per un periodo massimo non superiore alla metà delle giornate lavorative",
+      "requirement_ids": [
+        "sickness_part_time_vertical"
+      ]
+    },
+    {
       "id": "workplace_injury",
       "variant": "part_time",
       "clause": "Art. 89",
