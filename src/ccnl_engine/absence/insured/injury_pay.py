@@ -13,7 +13,6 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.injury_integration import (
     holiday_extra,
-    injury_offset,
     integration_target,
     tops_up,
 )
@@ -96,7 +95,7 @@ def injury_pay(
             pay.owed(after, last) - owed_waiting,
         )
         if target is not None:
-            insurer = injury_offset(money(covered), rules, pay)
+            insurer = pay.grossed(money(covered), net_basis=rules.net_basis)
             integration = money(max(target - insurer, _ZERO))
     if rules is not None and rules.holiday is not None:
         integration += holiday_extra(

@@ -35,14 +35,14 @@ and 585.06; June over five years (74.37) 1610.95 and 598.22, serious disease
 1610.95 and 525.20.
 
 A worker injured from 9 January 2026 is on days 51-81 in March, on days
-113-143 in May.  Staff, level 3, in March: INAIL 1946.84 / 168 * 40 / 6 * 31 *
-60% = 1436.95, without ratei; counted 1436.95 * 1916.84 / 1946.84 = 1414.81,
-over 0.9051 = 1563.15; top-up 383.69 (509.89 before).  In May the junior one
-gets half, below the 75% of INAIL: no top-up.  A quadro of 2010 (scatti
-154.95, EPA 46.67, function allowance 51.65, EDR 12.89, monthly 2794.47) gets
-INAIL 2578.23, counted 2475.63, over 0.9051 = 2735.20: top-up 59.27.
-Travelling, level C3, in March: INAIL on 2021.61, 1492.14, not advanced on the
-payslip; counted 1455.24, over 0.9051 = 1607.82: top-up 413.79 (529.47 before).
+113-143 in May.  B c. 5 bis recalls c. 12 and not c. 14: the whole INAIL
+indemnity is set against the gross pay, the reading that favours the worker.
+Staff, level 3, in March: INAIL 1946.84 / 168 * 40 / 6 * 31 * 60% = 1436.95;
+top-up 1946.84 - 1436.95 = 509.89 (383.69 under c. 14).  In May the junior one
+gets half, below the 75% of INAIL: no top-up; over five years, 2019.65 /
+168 * 40 / 6 * 31 * 75% = 1863.37 and 156.28.  Travelling, level C3, in March:
+INAIL on 2021.61, 1492.14, not advanced on the payslip; top-up 529.47 (413.79
+under c. 14).
 """
 
 from __future__ import annotations
@@ -179,7 +179,7 @@ def test_the_travelling_serious_disease() -> None:
 @pytest.mark.census("logistica-trasporto-confetra")
 def test_the_staff_injury_takes_the_treatment_of_the_sickness() -> None:
     """B c. 5 bis: in full to day 90, then half up to five years of service."""
-    assert _paid(_STAFF, "3", 3, _JUNIOR, _INJURY) == _amounts("1436.95", "383.69")
+    assert _paid(_STAFF, "3", 3, _JUNIOR, _INJURY) == _amounts("1436.95", "509.89")
     assert _paid(_STAFF, "3", 5, _JUNIOR, _INJURY)[1] == 0
 
 
@@ -188,15 +188,15 @@ def test_the_travelling_injury_takes_the_treatment_of_the_sickness() -> None:
     """B c. 5 bis, March: the top-up on the INAIL indemnity INAIL pays."""
     top_up = _paid(_TRAVEL, "C3", 3, _JUNIOR, _INJURY)[1]
 
-    assert top_up == Decimal("413.79")
+    assert top_up == Decimal("529.47")
 
 
 @pytest.mark.census("logistica-trasporto-confetra")
-def test_the_elements_outside_the_normal_pay_are_not_set_against_it() -> None:
-    """A quadro of 2010 in May: EPA, function allowance and EDR left out."""
-    paid = _paid(_STAFF, "Q", 5, date(2010, 1, 1), _INJURY)
+def test_the_staff_injury_over_five_years_is_in_full_to_day_150() -> None:
+    """A c. 12 n. 2, May: 2019.65 less INAIL at 75%."""
+    paid = _paid(_STAFF, "3", 5, _SENIOR, _INJURY)
 
-    assert paid == _amounts("2578.23", "59.27")
+    assert paid == _amounts("1863.37", "156.28")
 
 
 @pytest.mark.parametrize("ccnl", [_STAFF, _TRAVEL], ids=[_STAFF, _TRAVEL])

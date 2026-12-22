@@ -9,7 +9,6 @@ from typing import TYPE_CHECKING
 from ccnl_engine.calendar.holiday.loaders import load_national_holidays
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.sickness.base.normal.rules import normal_share
 from ccnl_engine.sickness.holiday.rules import legacy_section_issue
 
 if TYPE_CHECKING:
@@ -68,19 +67,6 @@ def integration_target(
     return target
 
 
-def injury_offset(insurer: Decimal, rules: InjuryRules, pay: MonthPay) -> Decimal:
-    """Return the INAIL share as set against the top-up.
-
-    The INAIL indemnity is computed on the monthly pay, without the ratei of
-    the extra months: only the elements outside the normal pay leave it.
-
-    Returns:
-        The share the CCNL counts, grossed up on a net basis.
-    """
-    counted = normal_share(pay.chain) if rules.normal_pay_indemnity else Decimal(1)
-    return pay.grossed(insurer * counted, net_basis=rules.net_basis)
-
-
 def tops_up(rules: InjuryRules, injury_on: date, day: date) -> bool:
     """Return whether the top-up runs on ``day``.
 
@@ -130,7 +116,9 @@ def holiday_extra(
             integration = (
                 _ZERO
                 if ordinary is None
-                else max(ordinary - injury_offset(insurer, rules, pay), _ZERO)
+                else max(
+                    ordinary - pay.grossed(insurer, net_basis=rules.net_basis), _ZERO
+                )
             )
             already = insurer + integration
         extra += max(target.rate * quota - already, _ZERO)

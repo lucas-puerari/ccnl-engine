@@ -1525,10 +1525,10 @@
       "calculation": "src/ccnl_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py::test_the_elements_outside_the_normal_pay_are_not_set_against_it",
+        "tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py::test_the_staff_injury_over_five_years_is_in_full_to_day_150",
         "tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py::test_the_staff_injury_takes_the_treatment_of_the_sickness"
       ],
-      "remediation": "Recheck art. 63 A cc. 12-14, B cc. 5 bis, 8 and 9 and art. 64 c. 1 b) at the next renewal."
+      "remediation": "Recheck art. 63 B cc. 5 bis, 8 and 9 at the next renewal."
     }
   ]
 }

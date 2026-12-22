@@ -230,10 +230,11 @@ def test_confapi_april_injury_month_excludes_liberation_day() -> None:
 def test_confetra_legacy_injury_holiday_reaches_daily_pay(name: str) -> None:
     """Jan 6, 2026: INAIL 60; the CCNL tops it up to the daily 100.
 
-    Section one, art. 63 B 5 bis with A 12 and 14, for staff and travelling
-    staff alike: 100 less the INAIL share grossed up, 60 / 0.9081 = 66.07,
-    is 33.93.  Section two (art. 77) tops up to the net pay, 33.93 too, and
-    the covered holiday adds only 6.07, reaching 100, not 133.93.
+    Section one, art. 63 B 5 bis with A 12, for staff and travelling staff
+    alike: 100% of the gross daily pay in the first three months, 40 on top
+    of INAIL, the holiday adding nothing.  Section two (art. 77) tops the
+    travelling staff up to the net pay, 33.93, and the covered holiday adds
+    only 6.07, reaching 100, not 133.93.
     """
     day = date(2026, 1, 6)
     ineligible = _paid(
@@ -250,8 +251,7 @@ def test_confetra_legacy_injury_holiday_reaches_daily_pay(name: str) -> None:
         date(2026, 1, 2),
         EmployerProfile(headcount=Headcount(50), legacy_section_applicable=True),
     )
-    assert ineligible.indemnity == Decimal(60)
-    assert ineligible.integration == Decimal("33.93")
+    assert (ineligible.indemnity, ineligible.integration) == (Decimal(60), Decimal(40))
     assert (eligible.indemnity, eligible.integration) == (Decimal(60), Decimal(40))
 
 

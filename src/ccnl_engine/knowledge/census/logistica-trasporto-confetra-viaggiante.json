@@ -2173,7 +2173,7 @@
         "tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py::test_the_travelling_injury_takes_the_treatment_of_the_sickness",
         "tests/mutation/ccnl_engine/absence/insured/test_viaggiante_injury_section.py::test_section_one_tops_up_to_the_gross_section_two_to_the_net"
       ],
-      "remediation": "Recheck art. 63 A cc. 12-14, B cc. 5 bis, 8 and 9 and art. 64 c. 1 b) at the next renewal."
+      "remediation": "Recheck art. 63 B cc. 5 bis, 8 and 9 at the next renewal."
     }
   ]
 }

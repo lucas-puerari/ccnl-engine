@@ -1,4 +1,4 @@
-"""The part of an insurer indemnity a CCNL sets against the top-up.
+"""The part of an INPS indemnity a CCNL sets against the top-up.
 
 Logistica art. 63 A c. 14: "si prende in considerazione unicamente la parte
 di indennità afferente la normale retribuzione globale mensile di cui
