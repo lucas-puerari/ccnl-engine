@@ -89,19 +89,19 @@ as the allowance `vitto_alloggio`, flagged `in_kind`:
 | Regular | Not paid in cash; counted in the TFR base: (1,193.84 + 199.80) / 13.5 = €103.23 for level CS | art. 41 c. 1 |
 | Tredicesima | Paid in cash: 1,193.84 + 199.80 = €1,393.64 for a full year | art. 39 c. 1, chiarimento a verbale 5 |
 | Ratei at termination | Included in the tredicesima ratei | art. 39 c. 2 |
+| Notice indemnity and ferie left | Included in the monthly pay they are measured on | arts. 17 c. 6 and 40 c. 4, chiarimento a verbale 5, art. 2121 c. 3 c.c. |
 | Reduced hours | Not reduced | art. 14 c. 2 |
 
-Three cases are open limitations.  The first two are recorded on every
-regular and termination run of the CCNL, because the request has no fact for
-them; the third on every tredicesima run of both files:
+Two values are paid in cash on the days the request states:
 
-- `lavoro-domestico-convivente/board_lodging_substitute`: the cash indennità
-  sostitutiva for the days a convivente does not take board and lodging
+- `BoardLodgingEvent`: the days a convivente does not take board and lodging
   (ferie art. 17 c. 7, sospensioni art. 18 c. 1, matrimonio art. 24 c. 2,
   malattia and infortunio outside hospital art. 27 c. 9 and art. 29 c. 7);
-- `lavoro-domestico-non-convivente/meal_indennity`: the meal, or its
-  valore convenzionale, owed to a non convivente on six or more hours a day
-  with continuous presence (art. 14 c. 8);
+- `MealIndennityEvent`: the meal owed and not given to a non convivente on
+  six or more hours a day with continuous presence (art. 14 c. 8).
+
+One case is an open limitation, recorded on every tredicesima run:
+
 - `<ccnl>/extra_month_hours`: no source in the bundle says whether a
   tredicesima carries contributable hours; the engine charges INPS and
   Cas.Sa.Colf on the hours the run states, and a competence year states the

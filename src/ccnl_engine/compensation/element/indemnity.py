@@ -3,9 +3,13 @@
 The indemnity of the leave left at the termination (D.Lgs. 66/2003 art. 10
 c. 2) and the notice indemnity (art. 2118 c.c., on the pay of art. 2121)
 read the monthly pay of the chain: its base, seniority and the cash
-allowances, but an allowance whose CCNL already includes its incidence on
-every institute (``Allowance.indemnity_relevant`` false: Autoferrotranvieri
-EDR 2024, "comprensivo dell'incidenza su tutti gli istituti diretti,
+allowances, with the value of a benefit in kind the CCNL counts in the
+"retribuzione globale di fatto" (``Allowance.in_global_pay``; art. 2121 c. 3
+c.c.: "Fa parte della retribuzione anche l'equivalente del vitto e
+dell'alloggio dovuto al prestatore di lavoro"), but an allowance whose
+CCNL already includes its incidence on every institute
+(``Allowance.indemnity_relevant`` false: Autoferrotranvieri EDR 2024,
+"comprensivo dell'incidenza su tutti gli istituti diretti,
 indiretti e differiti di legge e di contratto").
 """
 
@@ -23,12 +27,15 @@ __all__ = ["indemnity_allowances"]
 
 
 def indemnity_allowances(chain: MonthlyPayChain) -> Decimal:
-    """Return the cash allowances of ``chain`` the termination indemnities read.
+    """Return the allowances of ``chain`` the termination indemnities read.
 
     Returns:
-        The rounded sum of the cash allowances, less those not
-        ``indemnity_relevant``: :attr:`MonthlyPayChain.allowances_total`
-        when every allowance is.
+        The rounded sum of the cash allowances and of the benefits in kind
+        ``in_global_pay``, less those not ``indemnity_relevant``.
     """
-    cash = (v for a, v in chain.allowances if not a.in_kind and a.indemnity_relevant)
-    return money(sum(cash, Decimal(0)))
+    read = (
+        v
+        for a, v in chain.allowances
+        if (not a.in_kind or a.in_global_pay) and a.indemnity_relevant
+    )
+    return money(sum(read, Decimal(0)))
