@@ -1,0 +1,94 @@
+"""Handler of a paid study permit: its hours against the CCNL allowance.
+
+Hours within the allowance keep the month whole.  Hours past it are not
+owed as paid permit, and what they are instead (ferie, ROL, an unpaid
+absence) is a choice of the worker and the employer: the event is refused.
+"""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
+from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
+from ccnl_engine.leave.handlers import LEAVE, PAID_IN_MONTHLY_PAY
+
+if TYPE_CHECKING:
+    from ccnl_engine.leave.study.inputs import StudyPermitEvent
+    from ccnl_engine.leave.study.models import StudyPermitAllowance
+
+__all__ = ["_handle_study_permit"]
+
+_PATH = "work_rules.study_permits"
+
+
+def _allowance(event: StudyPermitEvent, ctx: _EventHandlerCtx) -> StudyPermitAllowance:
+    """Return the CCNL allowance of the permit.
+
+    Returns:
+        The allowance of the event's kind.
+
+    Raises:
+        InvalidInputError: When the CCNL file holds none.
+    """
+    ccnl = ctx.hourly.ccnl
+    work = None if ccnl is None else ccnl.work_rules
+    permits = None if work is None else work.study_permits
+    allowance = None if permits is None else permits.of(event.kind)
+    if allowance is None:
+        msg = (
+            f"StudyPermitEvent: the CCNL ({ctx.hourly.ruleset}) has no "
+            f"{event.kind} allowance in the engine"
+        )
+        raise InvalidInputError(msg, field="StudyPermitEvent.kind", feature=LEAVE)
+    return allowance
+
+
+def _handle_study_permit(event: StudyPermitEvent, ctx: _EventHandlerCtx) -> EventEffect:
+    """Check the hours of the permit: no pay of their own, none deducted.
+
+    Returns:
+        Handler result with the ``leave`` decision only.
+
+    Raises:
+        InvalidInputError: When the hours, with those taken before, are more
+            than the CCNL grants the worker.
+    """
+    allowance = _allowance(event, ctx)
+    ratio = None if ctx.leave is None else ctx.leave.part_time_ratio
+    granted = allowance.hours_for(ratio)
+    left = max(granted - event.hours_taken_before, Decimal(0))
+    if event.hours > left:
+        msg = (
+            f"StudyPermitEvent of {event.event_date}: {event.hours} hours of "
+            f"{event.kind} against {left:f} left of the {granted:f} the CCNL pays the "
+            f"worker in {allowance.years} year(s)"
+        )
+        raise InvalidInputError(
+            msg,
+            field="StudyPermitEvent.hours",
+            feature=LEAVE,
+            remediation=(
+                "State the hours past the allowance as a LeaveTakenEvent or an "
+                "AbsenceEvent."
+            ),
+        )
+    decision = CalculationDecision(
+        capability=LEAVE,
+        status=CalculationStatus.FINAL,
+        reason_code=PAID_IN_MONTHLY_PAY,
+        rule=ctx.hourly.rule_of(f"{_PATH}.{event.kind}"),
+        rule_version=ctx.hourly.version,
+        inputs={
+            "kind": str(event.kind),
+            "hours": event.hours,
+            "hours_taken_before": event.hours_taken_before,
+            "hours_granted": granted,
+            "years": Decimal(allowance.years),
+        },
+        source=allowance.provenance.location,
+        amount=Decimal(0),
+    )
+    return EventEffect(decisions=[decision])

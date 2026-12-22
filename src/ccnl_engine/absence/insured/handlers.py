@@ -60,6 +60,7 @@ if TYPE_CHECKING:
     )
     from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
     from ccnl_engine.absence.insured.permit.inputs import DisabilityPermitEvent
+    from ccnl_engine.absence.insured.recall.inputs import MilitaryRecallEvent
     from ccnl_engine.absence.insured.rest.inputs import NursingRestEvent
     from ccnl_engine.absence.insured.services import InsuredTerms
     from ccnl_engine.absence.insured.violence.inputs import (
@@ -91,6 +92,7 @@ def _span(
     event: MaternityLeaveEvent
     | PaternityLeaveEvent
     | GenderViolenceLeaveEvent
+    | MilitaryRecallEvent
     | ParentalLeaveEvent
     | HourlyParentalLeaveEvent
     | DisabilityPermitEvent

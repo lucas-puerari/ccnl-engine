@@ -81,10 +81,10 @@ ENROLLED_ON_UNKNOWN = CalculationIssue(
     code="pension_fund_enrolled_on_unknown",
     capability="pension_fund_contribution",
     message=(
-        "the fund charges a fee once at the enrolment (Fon.Te.: 11.88 EUR of "
-        "the employer, 3.62 of the worker, in the first contribution after "
-        "joining) and the enrolment does not state when the worker joined: "
-        "in the month of hiring the amounts shown leave the fee out; state "
+        "the fund charges a fee once at the enrolment, with the first "
+        "contribution, and the enrolment does not state when the worker "
+        "joined: one who joined at the hiring owes it in this run, whose "
+        "amounts leave the fee out; state "
         "PensionFundEnrolment.enrolled_on"
     ),
     status=CalculationStatus.INCOMPLETE,

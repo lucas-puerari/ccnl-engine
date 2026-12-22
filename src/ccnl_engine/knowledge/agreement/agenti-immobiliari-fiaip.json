@@ -586,6 +586,31 @@
         "findings": [
           "The definitive text (art. 163, p. 98) pays the whole una tantum to a hire before 1 January 2024 and a share by months to a hire from 1 January 2024 to 1 May 2025. The signed ipotesi (art. 13, p. 8) says a hire before 1 January 2025 takes the whole amount and a hire from 1 January 2023 to 1 September 2025 a share: the two windows overlap for 2023 and 2024, so the ipotesi cannot be applied as written. The bundle keeps the definitive text, which is internally consistent and is the text the bilateral body publishes as the CCNL."
         ]
+      },
+      {
+        "id": "2026-12-22-ai-agenti-immobiliari-fiaip-fonte-enrolment-fee",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Fon.Te. enrolment fee: art. 15 of the 2025 CCNL (p. 26) against the fund's operating instructions of 28 November 2025 (p. 11).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ebnaip.it/download.aspx?file=/public/ccnl/1_CCNL_CONTRATTO_COLLETTIVO_NAZIONALE_LAVORO_2025.pdf",
+            "sha256": "560d16410d3e41dc0bfb00bfe2a40ef65f2cd900234aeaee92018ed9fa21ead5"
+          },
+          {
+            "url": "https://fondofonte.it/wp-content/uploads/2025/11/11_2025_ISTRUZIONI-OPERATIVE-PER-LE-AZIENDE_28.11.25.pdf",
+            "sha256": "96d5275f584b7f52ffdcd4dcb883370e51cb1886657789cb584564ac6c54916a"
+          }
+        ],
+        "findings": [
+          "The enrolment fee of art. 15, 11.88 EUR of the employer and 3.62 of the worker, was recorded as not modelled: it is now charged in the month of joining."
+        ]
       }
     ]
   },
@@ -1047,7 +1072,7 @@
             "section": "Art. 15 - Previdenza complementare Fon.Te.",
             "quote": "- 0,55% (di cui lo 0,05 costituisce la quota associativa) della retribuzione utile per il computo del TFR, a carico del lavoratore; - 1,55% (di cui lo 0,05 costituisce la quota associativa) della retribuzione utile per il computo del TFR, a carico del datore di lavoro; - A scelta del lavoratore, il 50% o il 100% del TFR maturato dal momento dell’adesione al Fondo Fon.Te."
           },
-          "transformation": "Employer 1.55% and worker minimum 0.55% of the TFR base, the quota associativa of 0.05 included in each; the share of the TFR is the worker's choice (PensionFundEnrolment). From the CCNL of 1 May 2025. Not modelled: the una tantum of 15.50 EUR at enrolment (11.88 employer, 3.62 worker).",
+          "transformation": "Employer 1.55% and worker minimum 0.55% of the TFR base, the quota associativa of 0.05 included in each; the share of the TFR is the worker's choice (PensionFundEnrolment). From the CCNL of 1 May 2025. The una tantum at the enrolment is enrolment_fee.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -1057,6 +1082,53 @@
             "verified_at": "2026-11-08T09:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-11-08-ai-fiaip-fonte"
+          }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "11.88"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "3.62"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ebnaip-ccnl-fiaip-2025",
+                "title": "CCNL FIAIP 2025, testo definitivo (EBNAIP)",
+                "kind": "associazione",
+                "url": "https://www.ebnaip.it/download.aspx?file=/public/ccnl/1_CCNL_CONTRATTO_COLLETTIVO_NAZIONALE_LAVORO_2025.pdf",
+                "published_on": "2025-05-01",
+                "sha256": "560d16410d3e41dc0bfb00bfe2a40ef65f2cd900234aeaee92018ed9fa21ead5"
+              },
+              "page": "26",
+              "section": "Art. 15 - Previdenza complementare",
+              "quote": "una quota una tantum, non utile ai fini pensionistici, da versarsi all'atto dell'iscrizione, pari a € 15,50 di cui € 11,88 a carico del datore di lavoro e € 3,62 a carico del lavoratore."
+            },
+            "transformation": "Employer 11.88 and worker 3.62, once, in the month the worker joins the fund (PensionFundEnrolment.enrolled_on); the employer share is a fund contribution (10% solidarity, deduction cap), the worker share is withheld.",
+            "note": "The fund's operating instructions of 28 November 2025 (p. 11, sha256 96d5275f584b7f52ffdcd4dcb883370e51cb1886657789cb584564ac6c54916a) set the same split. The clause calls the fee not useful for the pension (it pays the costs of the fund): it is still charged with the contributions and treated as they are. The other splits of the page (cleaning firms, ANASTE, farmacie private, small chemical industry) do not concern this CCNL. valid_from is the first day of the bundled tax year.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-22T19:48:01Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T19:48:01Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-agenti-immobiliari-fiaip-fonte-enrolment-fee"
+            }
           }
         }
       }
@@ -2311,7 +2383,7 @@
     "source": "https://www.fiaip.it/wp-content/uploads/2025/06/250519-Ipotesi-di-accordo-Fiaip-OOSS-firmata-1.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "1cd503d0ced085d59d0c19181218f2def2ea14a227c8c1ccfc13460b52cefb95"
+    "source_hash": "4c52a5856d763d55e3e1bccd522a8c2590d2b052183b54a3af2d62f32d245120"
   },
   "work_rules": {
     "sickness_rules": {

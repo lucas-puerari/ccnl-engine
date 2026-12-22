@@ -25,11 +25,13 @@ from ccnl_engine.events import (
     InpsSicknessBase,
     LeaveHours,
     MaternityLeaveEvent,
+    MilitaryRecallEvent,
     NoticeIndemnityEvent,
     OvertimeEvent,
     ParentalLeaveEvent,
     ParentalLeaveTaken,
     PaternityLeaveEvent,
+    PollingDutyEvent,
     SicknessEpisode,
 )
 from ccnl_engine.inputs import (
@@ -809,6 +811,19 @@ def _violence(base: InpsSicknessBase | None) -> PeriodInput:
     return replace(run, employment=employment, facts=PeriodFacts(events=(leave,)))
 
 
+def _recall(military_pay: Decimal | None) -> PeriodInput:
+    """Return March, the third month of a Commercio operaio's recall.
+
+    Returns:
+        The March run; past the two months at the whole pay the advanced
+        indemnity needs the military treatment.
+    """
+    recall = MilitaryRecallEvent(date(2026, 1, 2), date(2026, 3, 31), military_pay)
+    run = _march(PeriodState.zero())
+    employment = replace(_EMPLOYMENT, ccnl_id="commercio-confcommercio", level_code="4")
+    return replace(run, employment=employment, facts=PeriodFacts(events=(recall,)))
+
+
 _FEBRUARY_PAY = InpsSicknessBase(Decimal("2158.26"), Decimal(0))
 _MATERNITY_END = date(2023, 1, 1)
 
@@ -937,6 +952,18 @@ def _live_in(charged: bool | None) -> PeriodInput:
         date(2026, 3, 1), live_in="lodging", live_in_charged=charged
     )
     return replace(run, employment=employment, facts=PeriodFacts(events=(board,)))
+
+
+def _polling_duty(rest: bool | None) -> PeriodInput:
+    """Return the March run of a Commercio level 4 at a polling station.
+
+    Returns:
+        The March run with a Sunday of electoral duty, paid, rested or
+        neither stated.
+    """
+    run = _live_in(None)
+    duty = PollingDutyEvent((date(2026, 3, 22),), compensatory_rest=rest)
+    return replace(run, facts=PeriodFacts(events=(duty,)))
 
 
 def _bank_dismissal(ground: DismissalGround | None) -> PeriodInput:
@@ -1210,6 +1237,9 @@ def sickness_cases[C](
                 "violence_base_pay",
             ),
         ),
+        "MilitaryRecallEvent.military_pay": (
+            case(_recall(Decimal(1000)), _recall(None), "military_pay"),
+        ),
         "ParentalLeaveEvent.parental_base_pay": (
             case(
                 _parental(_FEBRUARY_PAY, _MATERNITY_END),
@@ -1276,6 +1306,10 @@ def sickness_cases[C](
         "BoardTakenEvent.live_in_charged": tuple(
             case(_live_in(charged), _live_in(None), "live_in_charged")
             for charged in (False, True)
+        ),
+        "PollingDutyEvent.compensatory_rest": tuple(
+            case(_polling_duty(rest), _polling_duty(None), "compensatory_rest")
+            for rest in (False, True)
         ),
         "EmploymentPeriod.just_cause": (
             case(

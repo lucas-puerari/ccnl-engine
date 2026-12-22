@@ -4744,7 +4744,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "ca16054cc12faaf5f6a4681a840ced35c6b9c511bc29da5ea0cfd2805c9757ec",
+    "source_hash": "7603d60a10de872d01a3d98b4123158f059e41db59c831e8d691f3025cab393d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7321,6 +7321,37 @@
             "review_id": "2026-12-22-ai-commercio-gender-violence-leave"
           }
         }
+      },
+      "military_recall": {
+        "inps_pays_directly": [
+          "impiegato"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "confcommercio-tds-2026",
+              "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+              "kind": "associazione",
+              "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+              "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+            },
+            "page": "202",
+            "section": "Art. 182 - Richiamo alle armi",
+            "quote": "Tale periodo va computato nell’anzianità di servizio ai soli effetti dell’indennità di anzianità, in vigore ﬁno alla data del 31 maggio 1982, nonché degli scatti di anzianità e del preavviso. [...] a decorrere dall’1 aprile 1987, durante il periodo di richiamo alle armi deve essere computato nella retribuzione utile ai ﬁni del calcolo del trattamento di ﬁne rapporto l’equivalente della normale retribuzione di cui all’art. 210 alla quale il lavoratore avrebbe avuto diritto in caso di normale svolgimento del rapporto di lavoro. Durante il periodo di richiamo alle armi il personale avrà diritto al trattamento previsto dalla Legge 10 giugno 1940, n. 653"
+          },
+          "transformation": "The recall days are deducted and kept in the TFR base; they accrue no ferie and no extra months, the period counting for the seniority steps and the notice alone (the seniority is the caller's SeniorityFact). The indemnity is that of L. 653/1940. inps_pays_directly ['impiegato']: INPS pays the impiegati of the commerce directly (INPS service page on the indemnity, updated 31 January 2025: 'L’indennità viene pagata in forma diretta da parte dell’INPS alle seguenti categorie di lavoratori: impiegati dei settori del commercio'), the quadri with them (L. 190/1985 art. 2 c. 3); the employer advances it to the operai and offsets it.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-22T18:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-22T18:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-22-ai-commercio-military-recall"
+          }
+        }
       }
     },
     "parental_hourly": {
@@ -7970,6 +8001,7 @@
               "minutes": "70"
             }
           ],
+          "by_programme": true,
           "payout_months_after": 6,
           "premium_band": "OT_DIURNO_FIMAA",
           "provenance": {
@@ -7986,16 +8018,16 @@
               "section": "Protocollo aggiuntivo 4 - Agenti immobiliari FIMAA - Art. 5 - Flessibilità dell'orario",
               "quote": "Ai lavoratori cui si applicherà il criterio previsto al punto 1) verrà riconosciuto un incremento del monte ore annuo dei permessi retribuiti di cui all’art.161 del CCNL Terziario pari a 45 (quarantacinque) minuti per ciascuna settimana di superamento dell’orario settimanale contrattuale."
             },
-            "transformation": "For the employers of the agenti immobiliari FIMAA (EmployerProfile.subsector agenti_immobiliari): a week of the programme of flexibility (FlexibilityWeekEvent) over the 40 hours of art. 2 earns 45 minutes of paid permit up to 44 hours (point 1) and 70 minutes up to 48 (point 2: 'pari a 70 (settanta) minuti per ciascuna settimana'); the week is paid as the normal one ('percepiranno la retribuzione relativa all'orario settimanale contrattuale'). The hours not taken are paid 'con la maggiorazione prevista per le ore di straordinario' (the 15% of art. 8, band OT_DIURNO_FIMAA) 'entro e non oltre il sesto mese successivo a quello corrispondente al termine del programma annuale di flessibilità' (payout_months_after 6), the programme year starting in EmployerProfile.flexibility_programme_month. A week over 48 hours is beyond the regime and earns nothing. Simplification: the clause sets the permit by the regime of the programme (point 1, up to 44 hours: 45 minutes for each week over the contractual hours; point 2, up to 48: 70 minutes), not by the hours of the week; no input states the regime, so the engine reads it from the hours worked, and a week of 41 to 44 hours under a programme of point 2 is credited 45 minutes where the clause owes 70.",
+            "transformation": "For the employers of the agenti immobiliari FIMAA (EmployerProfile.subsector agenti_immobiliari): a week of the programme of flexibility (FlexibilityWeekEvent) over the 40 hours of art. 2 earns 45 minutes of paid permit in a programme up to 44 hours (point 1) and 70 minutes in one up to 48 (point 2: 'pari a 70 (settanta) minuti per ciascuna settimana'); the week is paid as the normal one ('percepiranno la retribuzione relativa all'orario settimanale contrattuale'). The hours not taken are paid 'con la maggiorazione prevista per le ore di straordinario' (the 15% of art. 8, band OT_DIURNO_FIMAA) 'entro e non oltre il sesto mese successivo a quello corrispondente al termine del programma annuale di flessibilità' (payout_months_after 6), the programme year starting in EmployerProfile.flexibility_programme_month. A week over 48 hours is beyond the regime and earns nothing. The permit is the one of the programme agreed (by_programme), whatever the hours of the week: 42 hours in a programme of point 2 earn 70 minutes. The caller states the limit (FlexibilityWeekEvent.programme_hours); unstated, a week up to 44 hours is credited 45 minutes with a notice, and one over 44 can only be of point 2.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-19T09:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T19:46:00Z",
               "effective_from": "2026-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-19T09:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T19:46:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-19-ai-commercio-confcommercio-fimaa-flexibility"
+              "review_id": "2026-12-22-ai-commercio-fimaa-programme"
             }
           }
         }
@@ -8688,6 +8720,70 @@
             }
           }
         ]
+      }
+    },
+    "study_permits": {
+      "exam_preparation": {
+        "hours": "40",
+        "years": 1,
+        "part_time_proportional": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "confcommercio-tds-2026",
+              "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+              "kind": "associazione",
+              "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+              "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+            },
+            "page": "191, 96",
+            "section": "Art. 169 - Congedi retribuiti; Art. 95 - Permessi per studio",
+            "quote": "le aziende concederanno altri 5 giorni retribuiti, pari a 40 ore lavorative all’anno, per la relativa preparazione. [Art. 95] Per i lavoratori occupati a tempo parziale il numero di ore di permesso retribuito di cui agli artt. 169 e 174, è determinato utilizzando i criteri previsti dal precedente art. 88."
+          },
+          "transformation": "40 hours a calendar year to prepare the exams, on top of the days of the exams themselves (art. 10 L. 300/1970). A part-time worker has them in the proportion of art. 88, 'rapporto fra orario settimanale o mensile ridotto ed il corrispondente orario intero', not rounded. The caller states the hours (StudyPermitEvent); the certificate of the exam sat, the condition of the pay, is the caller's.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-22T19:10:00Z",
+            "effective_from": "2024-04-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-22T19:10:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-22-ai-commercio-study-permits"
+          }
+        }
+      },
+      "right_to_study": {
+        "hours": "150",
+        "years": 3,
+        "part_time_proportional": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "confcommercio-tds-2026",
+              "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+              "kind": "associazione",
+              "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+              "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+            },
+            "page": "195, 96",
+            "section": "Art. 174 - Diritto allo studio; Art. 95 - Permessi per studio",
+            "quote": "I lavoratori potranno richiedere permessi retribuiti per un massimo di 150 ore pro capite in un triennio [Art. 95] Per i lavoratori occupati a tempo parziale il numero di ore di permesso retribuito di cui agli artt. 169 e 174, è determinato utilizzando i criteri previsti dal precedente art. 88."
+          },
+          "transformation": "150 hours a head in the three years, usable in one year alone; the three-year periods run from 1 October 1976. A part-time worker has them in the proportion of art. 88, not rounded, at the hours of the month of the permit. The pool of hours of the workplace, the 2% present at once, the probation and the certificates of attendance are the employer's checks, not modelled.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-22T19:10:00Z",
+            "effective_from": "2024-04-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-22T19:10:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-22-ai-commercio-study-permits"
+          }
+        }
       }
     }
   },
@@ -10079,6 +10175,82 @@
           "Art. 259 leaves the measure of the contribution to separate agreements. The documents of the Confcommercio associations give it: 1.20% of the gross pay at the employer's charge (W020) and 0.10% at the worker's (Covelco, W030); 0.40% each of paga base and contingenza in Bolzano.",
           "Maintainer decision of 22 December 2026: posted only when the employer names it, with a notice otherwise.",
           "Art. 4: the vacancy allowance cannot arise before 1 October 2027 and needs the 2027 forecast of the IPCA net of imported energy: limitation awaiting publication."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-commercio-military-recall",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 182 of the 2026 text (PDF p. 202), the recall to arms, against L. 653/1940 artt. 1-7 and the INPS service page on the indemnity.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.military_recall"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "The recall had no event: art. 182 keeps the post, counts the period for the seniority steps and the notice alone, keeps the normal pay in the TFR base and refers to L. 653/1940, whose indemnity INPS pays the impiegati of the commerce directly and the employer advances to the others."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-commercio-study-permits",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 169 c. 2, 174 and 95 of the 2026 text (PDF pp. 191, 195, 96), the hours of the study permits; art. 170 c. 2 (PDF p. 191), the days at a polling station, against art. 119 D.P.R. 361/1957 and art. 1 L. 69/1992.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.study_permits"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1992-01-29;69~art1",
+            "sha256": "f2aa6216671136ca91ec5b132b011be4d6ad2b381d5b710e75e74b0822c14e5a"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1990-03-21;53~art11",
+            "sha256": "54943e2a66b8593d336baa72032b921705b1bb6bb538023d5b773c58017201ee"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1957-03-30;361:1~art119",
+            "sha256": "86796d5b661de3a1ceebe1c58635f093a5a851eb291d38bf275241e1e1635f08"
+          }
+        ],
+        "findings": [
+          "The study permits had no allowance, so the proportion of art. 95 had nothing to apply to: 40 hours a year for the exams and 150 in three years for the right to study, both reduced for a part-time worker by the hours of art. 88.",
+          "The days at a polling station on a rest day or a holiday had no input: L. 69/1992 owes a daily quota on top of the monthly pay or a compensatory rest, one 26th by art. 214."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-commercio-fimaa-programme",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "FIMAA protocol art. 5 of the 2026 text (PDF pp. 528-529), the permit of a week of flexibility by the programme agreed.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.subsector_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "The permit was read from the hours of the week: a week of 41 to 44 hours in a programme up to 48 hours was credited 45 minutes where point 2 owes 70."
         ]
       }
     ],

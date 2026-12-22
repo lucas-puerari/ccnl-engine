@@ -311,6 +311,25 @@ A fund can raise the employer rate with the rate the worker chooses
 1.66% on the TFR base, 2.00% once the worker contributes at least 1.60%
 (minimum 1.06%).
 
+A fund can charge a fee once at the enrolment (`EmployerFund.enrolment_fee`,
+an employer and a worker share), with the first contribution. The engine posts
+the contributions of every run that states the enrolment: leave
+`pension_fund` out of the runs before the first contribution the fund
+collects (Fonchim the month after the joining, Cometa the window below).
+State the day
+the worker joined in `PensionFundEnrolment.enrolled_on`; a member who joined
+before the hiring owes none. Left `None`, the run that would carry the fee of
+a worker who joined at the hiring has the issue
+`pension_fund_enrolled_on_unknown`.
+
+| Fund | Employer | Worker | Month of the pay |
+|---|---|---|---|
+| Fon.Te. | 11.88 | 3.62 | the month of joining |
+| Previmoda (pelli) | 5.00 | 5.00 | the month of joining |
+| Arco | none | 10.33 | the month of joining; none for a worker who confers the TFR alone |
+| Fonchim | 12.00 | 4.00 | the month after |
+| Cometa | 5.16 | 5.16 | the month after for a worker who joins in the month of the hiring; else April, July, October or January, at least two months later |
+
 A fund due on the twelve monthly payments alone has
 `EmployerFund.extra_months` false: an extra-month run of an enrolled worker
 has a zero base. Byblos on the CCNL Esercizi cinematografici (art. 43: 1%

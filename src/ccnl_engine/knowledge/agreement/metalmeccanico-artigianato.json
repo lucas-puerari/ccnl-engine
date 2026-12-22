@@ -3070,7 +3070,7 @@
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "feceb96043c3d5f4fae02f282a5d95305ae261617ebf84f0e5034728278ff40b",
+    "source_hash": "d59548ecddd7713c1740b2739c2288d3fd3eab352aa5e5268dee0ccc90dbc588",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3662,7 +3662,7 @@
               ]
             },
             {
-              "seniority_months_from": 61,
+              "seniority_months_from": 60,
               "full_pay_days": 90,
               "comporto_days": 300,
               "single_comporto_days": 240,
@@ -3691,15 +3691,15 @@
             "section": "Art. 73 Trattamento di malattia ed infortunio (impiegati)",
             "quote": "In caso di interruzione del servizio, dovuto a malattia, l'impiegato non in prova ha diritto alla conservazione del posto per un periodo di: a) 6 mesi per anzianità di servizio fino a 5 anni compiuti; b) 8 mesi di anzianità di servizio oltre i 5 anni compiuti. Per le anzianità di cui al punto a): intera retribuzione globale per i primi 2 mesi, metà per i 4 mesi successivi; per le anzianità di cui al punto b): intera retribuzione globale per i primi 3 mesi, metà retribuzione globale per i 5 mesi successivi. In caso di più malattie l'impiegato avrà diritto alla conservazione del posto per 10 mesi nell'arco dei 24 mesi precedenti."
           },
-          "transformation": "Months of 30 days. Each illness (an episode after at least a day of work) pays the whole gross pay for 60 days, then half up to day 180, nothing after (up to 5 years of seniority); 90 days, then half up to day 240 (above 5 years, from 61 completed months). The job is kept for 180 or 240 days of one illness and 300 days (10 months) of sickness in the 24 months before. The 'non in prova' condition is not modelled.",
+          "transformation": "Months of 30 days. Each illness (an episode after at least a day of work) pays the whole gross pay for 60 days, then half up to day 180, nothing after (up to 5 years of seniority); 90 days, then half up to day 240 (above 5 years, from 60 completed months). The job is kept for 180 or 240 days of one illness and 300 days (10 months) of sickness in the 24 months before. The 'non in prova' condition is not modelled. 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
             "extraction_timestamp": "2026-11-08T00:40:00Z",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-08T00:40:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-22T20:00:12Z",
             "verification_status": "verified",
-            "review_id": "2026-11-08-ai-metalmeccanico-artigianato-impiegati-sickness"
+            "review_id": "2026-12-22-ai-metalmeccanico-artigianato-seniority-threshold"
           }
         }
       },
@@ -3726,7 +3726,7 @@
               ]
             },
             {
-              "seniority_months_from": 61,
+              "seniority_months_from": 60,
               "full_pay_days": 90,
               "comporto_days": 300,
               "single_comporto_days": 240,
@@ -3755,15 +3755,15 @@
             "section": "Art. 73 Trattamento di malattia ed infortunio (impiegati)",
             "quote": "In caso di interruzione del servizio, dovuto a malattia, l'impiegato non in prova ha diritto alla conservazione del posto per un periodo di: a) 6 mesi per anzianità di servizio fino a 5 anni compiuti; b) 8 mesi di anzianità di servizio oltre i 5 anni compiuti. Per le anzianità di cui al punto a): intera retribuzione globale per i primi 2 mesi, metà per i 4 mesi successivi; per le anzianità di cui al punto b): intera retribuzione globale per i primi 3 mesi, metà retribuzione globale per i 5 mesi successivi. In caso di più malattie l'impiegato avrà diritto alla conservazione del posto per 10 mesi nell'arco dei 24 mesi precedenti."
           },
-          "transformation": "Months of 30 days. Each illness (an episode after at least a day of work) pays the whole gross pay for 60 days, then half up to day 180, nothing after (up to 5 years of seniority); 90 days, then half up to day 240 (above 5 years, from 61 completed months). The job is kept for 180 or 240 days of one illness and 300 days (10 months) of sickness in the 24 months before. The 'non in prova' condition is not modelled.",
+          "transformation": "Months of 30 days. Each illness (an episode after at least a day of work) pays the whole gross pay for 60 days, then half up to day 180, nothing after (up to 5 years of seniority); 90 days, then half up to day 240 (above 5 years, from 60 completed months). The job is kept for 180 or 240 days of one illness and 300 days (10 months) of sickness in the 24 months before. The 'non in prova' condition is not modelled. 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
             "extraction_timestamp": "2026-11-08T00:40:00Z",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-08T00:40:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-22T20:00:12Z",
             "verification_status": "verified",
-            "review_id": "2026-11-08-ai-metalmeccanico-artigianato-impiegati-sickness"
+            "review_id": "2026-12-22-ai-metalmeccanico-artigianato-seniority-threshold"
           }
         }
       }
@@ -4554,6 +4554,29 @@
           "levels.1Q.fixed_allowances",
           "levels.1.fixed_allowances",
           "coverage.notes.0.text"
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-metalmeccanico-artigianato-seniority-threshold",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 73 (PDF p. 147): the seniority of the two treatments of the impiegati.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules_by_category.impiegato",
+          "work_rules.sickness_rules_by_category.quadro"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ebat.tn.it/wp-content/uploads/2024/02/EBNA-Contratto-CCNL-Area-Meccanica_web_LR_compressed-1.pdf",
+            "sha256": "f8cd3c42582324aa4484bb2bb9465a5a0a442467aae64e3ea3a1c57e089f3151"
+          }
+        ],
+        "findings": [
+          "Corrected: 'fino a 5 anni compiuti' and 'oltre i 5 anni compiuti': 61 to 60 months.",
+          "The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N."
         ]
       }
     ],
