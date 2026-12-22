@@ -1453,11 +1453,11 @@
         "section": "art. 14, disciplina generale"
       },
       "discriminant": "apprentice_end_fifteen_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-pmi-unionalimentari.json#",
+      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-pmi-unionalimentari.json#work_rules.notice.apprentice_end_days",
       "calculation": "termination_notice",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Add the signed-text termination notice apprentice end fifteen days eligibility, values and calculation to this bundle and the corresponding engine path; add a collected pytest test for this CCNL and clause."
+      "remediation": "The 15 days of art. 14 letter e (PDF p. 62) are encoded. No run can test them yet: the bundle has no apprenticeship track, so an apprentice of this CCNL is out of scope."
     },
     {
       "id": "termination_notice_impiegati_levels_and_seniority",
@@ -1468,11 +1468,15 @@
         "section": "art. 58"
       },
       "discriminant": "impiegati_levels_and_seniority",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-pmi-unionalimentari.json#work_rules.notice.bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-pmi-unionalimentari.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Notice bands exist for impiegati; verify each level, tenure boundary and category. Compare all cited amounts, percentages, days and hours with the signed text; correct any mismatch and add a collected pytest test exercising exactly alimentari-pmi-unionalimentari and this clause (including its boundaries)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_alimentari_pmi_notice_text.py::test_the_table_of_quadri_and_impiegati[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_alimentari_pmi_notice_text.py::test_the_table_of_quadri_and_impiegati[resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_alimentari_pmi_notice_text.py::test_the_indemnity[impiegato]"
+      ],
+      "remediation": "art. 58; recheck at the next renewal."
     },
     {
       "id": "termination_notice_operai_five_and_ten_year_bands",
@@ -1483,11 +1487,15 @@
         "section": "art. 58"
       },
       "discriminant": "operai_five_and_ten_year_bands",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-pmi-unionalimentari.json#work_rules.notice.bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-pmi-unionalimentari.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Notice bands include operai 6/9/12 working days; verify both tenure boundaries. Compare all cited amounts, percentages, days and hours with the signed text; correct any mismatch and add a collected pytest test exercising exactly alimentari-pmi-unionalimentari and this clause (including its boundaries)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_alimentari_pmi_notice_text.py::test_the_table_of_the_operai[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_alimentari_pmi_notice_text.py::test_the_table_of_the_operai[resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_alimentari_pmi_notice_text.py::test_the_indemnity[operaio]"
+      ],
+      "remediation": "art. 58; recheck at the next renewal."
     },
     {
       "id": "termination_notice_probation_no_notice",
@@ -1498,11 +1506,14 @@
         "section": "art. 7, probation"
       },
       "discriminant": "probation_no_notice",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-pmi-unionalimentari.json#",
+      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-pmi-unionalimentari.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the signed-text termination notice probation no notice eligibility, values and calculation to this bundle and the corresponding engine path; add a collected pytest test for this CCNL and clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_alimentari_pmi_notice_text.py::test_the_probation_owes_none[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_alimentari_pmi_notice_text.py::test_the_probation_owes_none[resignation]"
+      ],
+      "remediation": "art. 7, probation; recheck at the next renewal."
     },
     {
       "id": "termination_tfr_advance_70_percent",

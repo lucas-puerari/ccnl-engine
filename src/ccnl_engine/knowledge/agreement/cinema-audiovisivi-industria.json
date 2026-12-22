@@ -89,9 +89,9 @@
         "text": "SICKNESS INPS REGIME: the employees insured with the Fondo pensioni lavoratori dello spettacolo, operai and impiegati alike, have their own INPS sickness indemnity (INPS circ. 132/2021): from the fourth day, 60% up to the 20th day and 80% from the 21st to the 180th (regime 'spettacolo'), with 40 daily contributions from 1 January of the year before (SicknessEpisode.daily_contributions)."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: no verified data model proposal: source URL, PDF page, category, notice start or full dismissal/resignation bands require additional checking.",
-        "capability": "termination_notice"
+        "kind": "info",
+        "capability": "termination_notice",
+        "text": "TERMINATION NOTICE, special cases not read: the notice of the operai may not overlap the ferie (art. 2, p. 49), which the engine moves for a whole CCNL and not for a category; the service as operaio counts in full after the passage to impiegato (art. 4, p. 50): it is in the recognised service the caller states (Employment.seniority). Levels 5 and 5S ask whether the worker is a fonico (Employment.roles, with fonico or empty)."
       }
     ]
   },
@@ -321,6 +321,28 @@
           "parameters.fpls_discontinuity",
           "coverage.notes.fpls_fixed_term_rates",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-cinema-notice",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 2 of the Testo unificato of the CCNL of 23 July 2025, definitive signed text (PDF pp. 49-50, page images), with the classification (pp. 5-9, OCR) for the levels of the operai and of the fonici.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+            "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+          }
+        ],
+        "findings": [
+          "Both terms of the operai are working days and the Saturday of a short week is one of them: a day is a sixth of the week on any week.",
+          "The earlier note left the clause out for want of a start and of the resignation terms: the page has both."
         ]
       }
     ]
@@ -2606,7 +2628,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/contratti-collettivi/ccnl.aspx?c=153",
     "verification_status": "unverified",
-    "source_hash": "4753c755a828d5af099387e179ccd32df74853cf28aae21133902bf36c0ccdb9",
+    "source_hash": "386b7a23912aeb9c3c8cc723a5f1d0eb869d36805ceb489614ff6b323056f66c",
     "published_at": "2026-09-18",
     "source_type": "commercial_secondary"
   },
@@ -3463,6 +3485,450 @@
           "verified_at": "2026-11-28T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-28-ai-cinema-audiovisivi-industria-time-supplements"
+        }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "4S",
+            "5",
+            "5S"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 15,
+          "working_days": true,
+          "saturday_counts": true,
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "4S",
+            "5",
+            "5S"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 30,
+          "working_days": true,
+          "saturday_counts": true,
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "levels": [
+            "6",
+            "6S",
+            "7",
+            "7S"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 2,
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "6",
+            "6S",
+            "7",
+            "7S"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 4,
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "6",
+            "6S",
+            "7",
+            "7S"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 5,
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "5",
+            "5S"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 2,
+          "roles": [
+            "fonico"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "5",
+            "5S"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 4,
+          "roles": [
+            "fonico"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "5",
+            "5S"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 5,
+          "roles": [
+            "fonico"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "5",
+            "5S"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "5",
+            "5S"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 2,
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "5",
+            "5S"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4,
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "4S"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "4S"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 2,
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "4S"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 3,
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "6",
+            "6S",
+            "7",
+            "7S"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "6",
+            "6S",
+            "7",
+            "7S"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 2,
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "6",
+            "6S",
+            "7",
+            "7S"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2,
+          "days": 15,
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "5",
+            "5S"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "roles": [
+            "fonico"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "5",
+            "5S"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 2,
+          "roles": [
+            "fonico"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "5",
+            "5S"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2,
+          "days": 15,
+          "roles": [
+            "fonico"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "5",
+            "5S"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 22,
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "5",
+            "5S"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 7,
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "5",
+            "5S"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2,
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "4S"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "4S"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "4S"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "first_or_sixteenth"
+        }
+      ],
+      "starts": "day_after",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "anica-ccnl-cineaudiovisivo-2025",
+            "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+            "kind": "associazione",
+            "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+            "published_on": "2025-07-23",
+            "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+          },
+          "page": "49-50",
+          "section": "Art. 2 - Preavviso",
+          "quote": "Operai [...] può aver luogo in qualsiasi giorno della settimana con un preavviso, da notificarsi per iscritto, della durata di 15 giorni lavorativi. Per gli operai con anzianità di servizio superiore a 5 anni, la durata del preavviso sarà pari a 30 giorni lavorativi. [...] in caso di adozione della settimana corta, il sabato o l'eventuale seconda giornata non lavorati saranno considerati giorni lavorativi. [...] Impiegati [...] I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. In caso di dimissioni i termini di preavviso qui di seguito Indicati sono ridotti alla metà. [...] In via eccezionale ai soli fonici è riconosciuto un preavviso pari a quello fissato per il 6° livello."
+        },
+        "transformation": "Read on the page images. Operai, either party, any day: 15 working days up to 5 years, 30 over, Monday to Saturday on any week, each a sixth of the weekly hours (saturday_counts), so 15 and 30 twenty-sixths of the month. Impiegati from the next 1st or 16th, up to 5 years, 5 to 10, over 10: 6 to 7S 2, 4, 5 months; 5 and 5S 1 1/2, 2 1/2, 4; 1 to 4S 1, 2, 3; a resignation owes half, a month of 30 days and a half day dropped (22 days, 1 month and 7 days). The fonici (role fonico) of levels 5 and 5S, the only ones below the 6th the classification places them in (pp. 7-8), take the terms of the 6th, halved too on a resignation. Quadri follow the impiegati (p. 9). Levels 1 to 5S hold operai and impiegati (capisquadra at the 5th, p. 7): the category selects the table. The article does not say whether the indemnity enters the TFR base: tfr_base unset, out of it.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-22T21:45:01Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T21:45:01Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-22-ai-cinema-notice"
         }
       }
     }

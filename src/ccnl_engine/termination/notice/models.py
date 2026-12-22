@@ -181,11 +181,6 @@ class NoticeRules(BaseModel):
         return said is True
 
     @property
-    def roles(self) -> frozenset[str]:
-        """The worker roles some band is for."""
-        return frozenset(r for b in self.bands for r in b.roles)
-
-    @property
     def by_hours(self) -> bool:
         """Whether some band applies only to some weekly hours."""
         return any(b.hours != (None, None) for b in self.bands)
@@ -212,10 +207,10 @@ class NoticeRules(BaseModel):
         """Return the band of ``level``, ``cause`` and ``category`` for a service.
 
         ``part_month`` tells whether the service runs some days past
-        ``months_of_service``; a worker with ``roles`` some band is for takes
-        only those bands; a band of some weekly hours is for a worker of
-        ``weekly_hours`` within them; a band of some days of receipt is for
-        an act ``received_on`` within them.
+        ``months_of_service``; a worker with ``roles`` some band of the
+        level is for takes only those bands; a band of some weekly hours is
+        for a worker of ``weekly_hours`` within them; a band of some days of
+        receipt is for an act ``received_on`` within them.
 
         Returns:
             The first band whose ceiling the service does not exceed;
@@ -223,7 +218,12 @@ class NoticeRules(BaseModel):
             the category (an unknown category matches only the bands that
             name none).
         """
-        mine = roles & self.roles
+        mine = roles.intersection(
+            r
+            for b in self.bands
+            if applies(b, level, cause, category, hired_on, ground)
+            for r in b.roles
+        )
         return next(
             (
                 b
