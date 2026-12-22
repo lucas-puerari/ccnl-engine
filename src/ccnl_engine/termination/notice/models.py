@@ -41,12 +41,21 @@ class FixedTermResignation(BaseModel):
     Attributes:
         bands: Bands taken before those of the CCNL (the operai week);
             empty when the CCNL bands hold for every worker.
+        within_term: Whether the notice never runs past the term of the
+            contract (Alimentari PMI art. 58: the terms "comunque non
+            potranno superare il periodo intercorrente tra la data delle
+            dimissioni e la scadenza del contratto").
+        training_extensions: The extensions of this notice in place of
+            those of the CCNL (Tessile PMI art. 30: "sono ridotte alla
+            metà"); ``None`` when the clause leaves them as they are.
         provenance: Source of the clause.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     bands: tuple[NoticeBand, ...] = ()
+    within_term: bool = False
+    training_extensions: tuple[TrainingExtension, ...] | None = None
     provenance: RuleProvenance
 
 
@@ -72,7 +81,8 @@ class NoticeRules(BaseModel):
             starts after them instead (FIAVET art. 190 c. 4).
         tfr_base: Whether the indemnity is in the TFR base by the CCNL;
             ``None`` when the CCNL does not say, and then it is out of it
-            (Cass. 19 January 2023 n. 1581).
+            (Cass. 19 January 2023 n. 1581).  A band may say otherwise
+            (:attr:`.NoticeBand.tfr_base`).
         seasonal_bands: The bands of a seasonal business, in place of
             ``bands`` when the employer chooses ``seasonal`` for the option
             ``seasonal_business`` (Industria turistica art. 331: fifteen
@@ -87,6 +97,11 @@ class NoticeRules(BaseModel):
             level, the most hours first, then by service.
         apprentice_end_days: Calendar days of notice of a withdrawal at the
             end of an apprenticeship, from its term (FIPE art. 60 c. 4).
+        apprentice_end_by_level: Whether that notice is instead the one of
+            the level and the service, from the same term (Edilizia
+            industria, apprenticeship annex: "con preavviso decorrente dal
+            medesimo termine", its length by arts. 32 and 71 "con
+            riferimento al livello di inquadramento dell'apprendista").
         fixed_term_end: The indemnity of a fixed-term contract ended before
             its term (Turismo art. 211, Pubblici esercizi arts. 96-97);
             ``None`` when the CCNL sets none.
@@ -123,6 +138,7 @@ class NoticeRules(BaseModel):
     part_month_from_days: int | None = Field(default=None, ge=1, le=30)
     training_extensions: tuple[TrainingExtension, ...] = ()
     apprentice_end_days: int | None = Field(default=None, ge=1)
+    apprentice_end_by_level: bool = False
     fixed_term_end: FixedTermEnd | None = None
     fixed_term_resignation: FixedTermResignation | None = None
     protected_resignation_indemnity: bool = True
@@ -133,6 +149,9 @@ class NoticeRules(BaseModel):
 
     @model_validator(mode="after")
     def _ordered(self) -> Self:
+        if self.apprentice_end_by_level and self.apprentice_end_days is not None:
+            msg = "the notice at the end of the training is in days or by level"
+            raise ValueError(msg)
         for name in ("seasonal_bands", "housed_bands"):
             if apart := getattr(self, name):
                 type(self).model_validate({
@@ -173,10 +192,15 @@ class NoticeRules(BaseModel):
             return NoticeStart.DAY_AFTER
         return band.starts or self.starts
 
-    @property
-    def roles(self) -> frozenset[str]:
-        """The worker roles some band is for."""
-        return frozenset(r for b in self.bands for r in b.roles)
+    def in_tfr_base(self, band: NoticeBand) -> bool:
+        """Return whether the indemnity of ``band`` is in the TFR base.
+
+        Returns:
+            What the band says, else what the CCNL does; ``False`` when
+            neither says.
+        """
+        said = self.tfr_base if band.tfr_base is None else band.tfr_base
+        return said is True
 
     @property
     def by_hours(self) -> bool:
@@ -205,10 +229,10 @@ class NoticeRules(BaseModel):
         """Return the band of ``level``, ``cause`` and ``category`` for a service.
 
         ``part_month`` tells whether the service runs some days past
-        ``months_of_service``; a worker with ``roles`` some band is for takes
-        only those bands; a band of some weekly hours is for a worker of
-        ``weekly_hours`` within them; a band of some days of receipt is for
-        an act ``received_on`` within them.
+        ``months_of_service``; a worker with ``roles`` some band of the
+        level is for takes only those bands; a band of some weekly hours is
+        for a worker of ``weekly_hours`` within them; a band of some days of
+        receipt is for an act ``received_on`` within them.
 
         Returns:
             The first band whose ceiling the service does not exceed;
@@ -216,7 +240,12 @@ class NoticeRules(BaseModel):
             the category (an unknown category matches only the bands that
             name none).
         """
-        mine = roles & self.roles
+        mine = roles.intersection(
+            r
+            for b in self.bands
+            if applies(b, level, cause, category, hired_on, ground)
+            for r in b.roles
+        )
         return next(
             (
                 b

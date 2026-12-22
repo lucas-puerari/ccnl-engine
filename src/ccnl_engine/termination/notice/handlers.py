@@ -60,7 +60,6 @@ _KIND = "notice_indemnity_item"
 _FEATURE = "termination_notice"
 _ZERO = Decimal(0)
 _WITH_JUST_CAUSE = frozenset({TerminationCause.DISMISSAL, TerminationCause.RESIGNATION})
-_MONTHS = Decimal(12)
 type _Inputs = dict[str, Decimal | str]
 
 
@@ -238,7 +237,7 @@ def _handle_notice_indemnity(
     rules, band = present(terms.rules), period.band  # a period has a CCNL notice
     unworked = period.unworked_days(ended)
     pays = period_months(period, terms.week_days)
-    monthly = terms.monthly * terms.yearly_payments / _MONTHS
+    monthly = terms.monthly_with_ratei
     inputs |= {
         "months_of_service": str(months),
         "notice_first_day": period.first_day.isoformat(),
@@ -254,7 +253,7 @@ def _handle_notice_indemnity(
         )
     else:
         amount = money(monthly * pays * unworked / Decimal(period.counted))
-        effect = _post(amount, terms, inputs, ctx, (), tfr=rules.tfr_base is True)
+        effect = _post(amount, terms, inputs, ctx, (), tfr=rules.in_tfr_base(band))
     effect.issues = [*effect.issues, *_week_issues(band, terms)]
     return effect
 

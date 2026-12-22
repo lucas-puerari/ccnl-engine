@@ -13,6 +13,7 @@ from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.event.handlers import EventEffect
 from ccnl_engine.termination.notice.apprentice.rules import apprentice_end_period
 from ccnl_engine.termination.notice.deferral.rules import deferred
+from ccnl_engine.termination.notice.fixed_term.rules import held_to_term
 from ccnl_engine.termination.notice.protection.rules import (
     after_maternity,
     probation_period,
@@ -67,7 +68,8 @@ def _unstated(
     The role is asked when a band of the level for ``cause`` is for roles;
     the weekly hours when some band is for some hours; the category when
     every band of the level for ``cause`` is for some; the training hours on
-    a resignation the training of the level lengthens.
+    a resignation the training of the level lengthens; the term of a
+    fixed-term contract the notice may not run past.
 
     Returns:
         The ``incomplete`` issue of a CCNL without notice, or of an unstated
@@ -124,7 +126,10 @@ def _unstated(
         (
             cause is TerminationCause.RESIGNATION
             and terms.training_hours is None
-            and any(terms.level in e.levels for e in rules.training_extensions),
+            and any(
+                e.concerns(terms.level, terms.category)
+                for e in rules.training_extensions
+            ),
             "notice_training_unknown",
             (
                 "the CCNL lengthens the resignation notice after the training "
@@ -132,6 +137,17 @@ def _unstated(
                 "not stated"
             ),
             "training_hours",
+        ),
+        (
+            cause is TerminationCause.RESIGNATION
+            and held_to_term(rules, terms.fixed_term)
+            and present(terms.fixed_term).term_ends_on is None,
+            "notice_term_unknown",
+            (
+                "the notice of a fixed-term worker who resigns may not run past "
+                "the agreed term (FixedTerm.term_ends_on), which is not stated"
+            ),
+            "term_ends_on",
         ),
         (
             terms.category is None and _by_category(rules, terms.level, cause),

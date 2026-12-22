@@ -8,12 +8,15 @@ indemnity (art. 2118 c.c.): :mod:`~ccnl_engine.termination.notice.debt`.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.termination.notice.apprentice.rules import apprentice_end_period
+from ccnl_engine.termination.notice.fixed_term.rules import held_to_term
 from ccnl_engine.termination.notice.service.rules import service_band
 from ccnl_engine.termination.notice.workdays import period_of
+from ccnl_engine.types import present
 
 if TYPE_CHECKING:
     from datetime import date
@@ -33,7 +36,8 @@ def resignation_period(
     The caller has checked that the bands do not depend on an unstated role.
 
     Returns:
-        The period, ``None`` when the CCNL or the seniority does not give
+        The period, owed up to the term of a fixed-term contract when the
+        CCNL says so; ``None`` when the CCNL or the seniority does not give
         the band.
     """
     special = apprentice_end_period(
@@ -48,9 +52,12 @@ def resignation_period(
     if band is None:
         return None
     starts = rules.start_of(band, event.received_on)
-    return period_of(
+    period = period_of(
         band, event.received_on, starts, terms.week_days, terms.holidays, terms.absences
     )
+    if held_to_term(rules, terms.fixed_term):
+        return replace(period, ends_by=present(terms.fixed_term).term_ends_on)
+    return period
 
 
 def resignation_unworked_days(

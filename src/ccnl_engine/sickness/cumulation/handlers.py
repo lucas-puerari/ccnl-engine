@@ -44,6 +44,7 @@ if TYPE_CHECKING:
 
 __all__ = [
     "BAND_CHANGES",
+    "DISABILITY_ACCRUAL",
     "DISABILITY_UNKNOWN",
     "EXEMPTION_UNKNOWN",
     "FIXED_TERM",
@@ -69,6 +70,7 @@ BAND_CHANGES = "sickness_seniority_band_changes"
 SERIOUS_ILLNESS_UNKNOWN = "sickness_serious_illness_unknown"
 #: A day past the comporto a certified disability would extend.
 DISABILITY_UNKNOWN = "sickness_disability_unknown"
+DISABILITY_ACCRUAL = "sickness_disability_accrual_not_stopped"
 #: The full-pay and comporto days of a fixed-term contract are not scaled.
 FIXED_TERM = "sickness_fixed_term_proportion"
 
@@ -126,6 +128,17 @@ def _messages(
                 "Employment.roles (certified_disability)"
             ),
             "roles",
+        ),
+        (
+            report.disability_unpaid,
+            DISABILITY_ACCRUAL,
+            (
+                f"{name}: a certified disability keeps days past the comporto "
+                "without pay, and the CCNL stops the seniority of those days "
+                "for every institute; the run goes on accruing ratei, ferie, "
+                "TFR and seniority on them"
+            ),
+            None,
         ),
         (
             report.band_changes,

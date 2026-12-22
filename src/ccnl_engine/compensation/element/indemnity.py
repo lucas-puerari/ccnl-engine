@@ -11,6 +11,10 @@ CCNL already includes its incidence on every institute
 (``Allowance.indemnity_relevant`` false: Autoferrotranvieri EDR 2024,
 "comprensivo dell'incidenza su tutti gli istituti diretti,
 indiretti e differiti di legge e di contratto").
+
+The notice indemnity adds the ratei of the extra months: only those that pay
+the element.  An element paid twelve times a year, or an EDR paid in the
+13th and not in the 14th, has no rateo of the months it is left out of.
 """
 
 from __future__ import annotations
@@ -21,9 +25,10 @@ from typing import TYPE_CHECKING
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
+    from ccnl_engine.compensation.allowance.models import Allowance
     from ccnl_engine.compensation.element.types import MonthlyPayChain
 
-__all__ = ["indemnity_allowances"]
+__all__ = ["extra_months_unpaid", "indemnity_allowances"]
 
 
 def indemnity_allowances(chain: MonthlyPayChain) -> Decimal:
@@ -33,9 +38,35 @@ def indemnity_allowances(chain: MonthlyPayChain) -> Decimal:
         The rounded sum of the cash allowances and of the benefits in kind
         ``in_global_pay``, less those not ``indemnity_relevant``.
     """
-    read = (
-        v
-        for a, v in chain.allowances
-        if (not a.in_kind or a.in_global_pay) and a.indemnity_relevant
+    return money(sum((v for a, v in chain.allowances if _read(a)), Decimal(0)))
+
+
+def _read(allowance: Allowance) -> bool:
+    return allowance.indemnity_relevant and (
+        not allowance.in_kind or allowance.in_global_pay
     )
-    return money(sum(read, Decimal(0)))
+
+
+def extra_months_unpaid(chain: MonthlyPayChain, payments: Decimal) -> Decimal:
+    """Return the pay of ``chain`` the extra months of a year leave out.
+
+    Args:
+        chain: The pay chain of the worker's month.
+        payments: Monthly payments of a year of the CCNL (13.5: half a 14th).
+
+    Returns:
+        For each element of the indemnity base, its month times the payments
+        of the year that do not pay it: those beyond the allowance's own
+        ``months_per_year``, and the extra months the seniority does not
+        enter.
+    """
+    unpaid = (
+        v * (payments - min(Decimal(a.months_per_year), payments))
+        for a, v in chain.allowances
+        if a.months_per_year is not None and _read(a)
+    )
+    seniority = (
+        chain.seniority * min(max(payments - (month - 1), Decimal(0)), Decimal(1))
+        for month in chain.seniority_excluded_from
+    )
+    return sum(unpaid, sum(seniority, Decimal(0)))
