@@ -79,13 +79,32 @@ from the public holidays (Logistica travelling staff, art. 13 c. 6: 30% on
 Saturday and Sunday, 65% on the festività); a CCNL without a `rest_day` band
 pays it with its `HOLIDAY` band. The band used is the
 first tier: the percentage band with code `OT_*` that has no hour threshold
-and no context condition. When the CCNL also has bands that start beyond a
-daily or weekly hour threshold (commercio: 15% up to 48 weekly hours, 20%
-beyond; metalmeccanico: 25% for the first two hours, 30% beyond), the event does not carry the hours of the week, so the first tier
-is applied to every hour and the run is `provisional` with issue
-`overtime_tier_not_applied`: pass an explicit multiplier for the hours
-beyond the threshold (a multiplier equal to a higher tier raises no
-difference issue). A CCNL whose bands for the kind all start beyond a
+and no context condition. When the CCNL also has bands that start beyond an
+hour threshold, the hours of the event are split between them and paid at
+the weighted multiplier (`hour_tiers` in the decision):
+
+- a weekly threshold (commercio: 15% up to 48 weekly hours, 20% beyond) from
+  `weekly_hours_before`;
+- a daily threshold (metalmeccanico: 25% for the first two hours, 30% beyond)
+  from the overtime events of the same `event_date`, counted in the order of
+  the request. Every hour of overtime counts, by day or at night, on Saturday,
+  a rest day or a holiday, banked or with a caller multiplier; supplementary,
+  elastic and multi-week hours do not. State each day as its own event and
+  the hours of one day in the order they were worked;
+- with both, an hour takes the higher of the two tiers it reached; a single
+  band with a daily and a weekly threshold needs both.
+
+A tier that cannot be placed leaves its hours at the lower one and the run is
+`provisional` with issue `overtime_tier_not_applied`: a weekly tier without
+`weekly_hours_before`; a daily tier on a date holding more than 24 overtime
+hours, a total and not a day; a daily tier on the hours *worked* in the day,
+the ordinary ones included (`daily_count: worked`: portieri from the 10th hour
+of the day, terme past 8 hours on the rest day). Pass an explicit multiplier
+for the hours beyond the threshold (a multiplier equal to a higher tier raises
+no difference issue). A tier paid although its clause leaves out a case no
+event states (metalmeccanico: 50% past two Saturday hours, repair and
+maintenance excepted) carries the notice `overtime_tier_exception_not_checked`,
+which does not block the run. A CCNL whose bands for the kind all start beyond a
 threshold, or are not in force on the event date gives no multiplier. A
 kind with no percentage band but a band in EUR per hour (`indennita_per_hour`:
 the PA tables of fixed hourly amounts, e.g. the scuola ATA Tabella E1.7) is

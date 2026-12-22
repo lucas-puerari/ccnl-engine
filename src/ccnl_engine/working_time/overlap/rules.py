@@ -112,6 +112,7 @@ def overtime_terms(band: OvertimeBand) -> Hashable:
     return (
         frozenset(band.applies_to_kinds),
         band.hour_threshold_per_day,
+        band.daily_count,
         band.hour_threshold_per_week,
         frozenset(band.required_context_kinds),
         band.role,

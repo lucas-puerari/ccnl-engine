@@ -28,14 +28,14 @@ def test_weekly_excess_and_overtime_crossing_40() -> None:
         weekly_hours_before=Decimal("37.75"),
     )
     rate = resolve_overtime_rate(event, bands)
-    assert [(band.code, hours) for band, _, hours in rate.weekly_slices] == [
+    assert [(band.code, hours) for band, _, hours in rate.slices] == [
         ("OT_ECCEDENTE", Decimal("2.25")),
         ("OT_DIURNO_WEEKLY", Decimal(2)),
     ]
     assert sum(
         (
             hours * (1 + supplement) * Decimal(10)
-            for _, supplement, hours in rate.weekly_slices
+            for _, supplement, hours in rate.slices
         ),
         Decimal(0),
     ) == Decimal("45.625")
@@ -53,7 +53,7 @@ def test_full_weekly_tiers_and_legacy_first_tier() -> None:
         weekly_hours_before=Decimal("37.75"),
     )
     rate = resolve_overtime_rate(event, bands)
-    assert [(band.code, hours) for band, _, hours in rate.weekly_slices] == [
+    assert [(band.code, hours) for band, _, hours in rate.slices] == [
         ("OT_ECCEDENTE", Decimal("2.25")),
         ("OT_DIURNO_WEEKLY", Decimal(4)),
         ("OT_DIURNO_EXTRA", Decimal(1)),
@@ -61,7 +61,7 @@ def test_full_weekly_tiers_and_legacy_first_tier() -> None:
     assert sum(
         (
             hours * (1 + supplement) * Decimal(10)
-            for _, supplement, hours in rate.weekly_slices
+            for _, supplement, hours in rate.slices
         ),
         Decimal(0),
     ) == Decimal("80.125")

@@ -286,7 +286,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/aziende-termali-federterme",
       "ruleset_version": "2024.1",
-      "source_hash": "b39534cda3c38eb08572ec76e39cc3dc3b258dd37a7e3c0b3461cbde725b879a",
+      "source_hash": "cd052540d66dbd60ff9ecd823fd1458e45b4cb8122f1bd5f95d5815b3d46100c",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/aziende-termali-federterme.json.gz"
@@ -524,7 +524,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/concia-unic",
       "ruleset_version": "2026.1",
-      "source_hash": "4c70ca328f52e5bad14dd5052e8061c283a1d3619cbcda61ae2701e96ca40986",
+      "source_hash": "51f38973a2fca0e4954e77311062b823e7950c7081212e1ea71b5720b3cd2504",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/concia-unic.json.gz"
@@ -1462,7 +1462,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanica-cooperative",
       "ruleset_version": "2026.2",
-      "source_hash": "f5d8aecae45c587210606fdff97825f37c1c619e504ef41860d82fe64e6908c0",
+      "source_hash": "53540085c82b7192a585b4862b7286f3387e909f5f6ff68a850176e7b4f512b8",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/metalmeccanica-cooperative.json.gz"
@@ -1479,7 +1479,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-artigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "d59548ecddd7713c1740b2739c2288d3fd3eab352aa5e5268dee0ccc90dbc588",
+      "source_hash": "5eaf7c43fd94be7bf718942ef549100f5fa04d3a20ee832858d2f90fd8aec825",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-artigianato.json.gz"
@@ -1496,7 +1496,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-confapi",
       "ruleset_version": "2026.2",
-      "source_hash": "9490dcbe19216c798d6b42a2b9a15dc2822c30c89152dca4701fcdbc9ef2bc08",
+      "source_hash": "c299ad30473f579d05513c58fb2b45f99bbe280ef062692f58cb83562f210e05",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-confapi.json.gz"
@@ -1513,7 +1513,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-confimi-pmi",
       "ruleset_version": "2025.1",
-      "source_hash": "d5aefbdbb8ed21e97d5d6c49312c499e7a1727219205383d3d00b717987bd2a5",
+      "source_hash": "2a2c2694a9bf77c860ef521c118fffd5ba204f5fe7fe05af53d36d87a4f7f25b",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/metalmeccanico-confimi-pmi.json.gz"
@@ -1530,7 +1530,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-federmeccanica",
       "ruleset_version": "2026.3",
-      "source_hash": "cb5c5ddd4c06703bc7d06018e449672d07ac6cc8249aaa936471e1a1ccea4055",
+      "source_hash": "a1a117d45be5d6e91b7a29aa13edf56d46da3fcb51e20eafbdef6cdd2786be9b",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-federmeccanica.json.gz"
@@ -1632,7 +1632,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/orafi-argentieri-industria-federorafi",
       "ruleset_version": "2026.2",
-      "source_hash": "01de8653e9b5b1c70245bc99c528bf013fd51843ca6a83638f6aca0969764e80",
+      "source_hash": "301cb5396ce7307d779f88cae8a36a66ac7a3d211111280d1434ed1c317804dd",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/orafi-argentieri-industria-federorafi.json.gz"
@@ -1734,7 +1734,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/portieri-fabbricati-confedilizia",
       "ruleset_version": "2026.2",
-      "source_hash": "1e71bfeb958d0b337898d1cf6b8e33e26a9f925d4612ac626506a05ad65fc855",
+      "source_hash": "65f95bdffef99f8e033052f7f3c55255f6db82390d25384cb70a56e38b93343d",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/portieri-fabbricati-confedilizia.json.gz"
@@ -1819,7 +1819,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/radiotelevisive-radiofonico",
       "ruleset_version": "2026.2",
-      "source_hash": "5f0342ad1a84ff114af2824e3be7972402fb20afcdf94dc3ab4cc27b429cd809",
+      "source_hash": "d0399877b8b1900eba2b937b2e47e2e1bd0d4f3c89a27befbb315dde6832d2aa",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/radiotelevisive-radiofonico.json.gz"
@@ -1836,7 +1836,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/radiotelevisive-televisivo",
       "ruleset_version": "2026.2",
-      "source_hash": "bdb51b977f768d3cd1b33380e81cfa5b032f392e991fee61bce81c3c9f30ae35",
+      "source_hash": "96de478c7c44b7f5ff9619e6344de27f3028f8bcab65063d712e4697d58a62a7",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/radiotelevisive-televisivo.json.gz"
@@ -3021,7 +3021,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "0fc55d2c73bed1ceaf79d8ffead33d3e32d9bf0e605620382d01c4bb2b7a197f",
+      "source_hash": "cdacd3fb73214b01b70a8ddd3c028ef3c34b83fa51f194058847d1511493dc9c",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/concia-unic.json.gz",
@@ -4101,7 +4101,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "09604312e02aafc4741b74b028d11da3a619d0e1e9fbb688e6fb4815d8bbe115",
+      "source_hash": "40ec9b14ab255d7f96ad0606fc7f9198ddb969ed91da52bd23d79c8e630523d1",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/metalmeccanica-cooperative.json.gz",
@@ -4301,7 +4301,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "d5fd4ac18e418ae62c4351fca50605691e54e66961e36baf9b35388b4a4a401c",
+      "source_hash": "b3b28c2691978ff737c81b4347cf957a5160bad6350b5ea9ee014a9be46c429a",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/orafi-argentieri-industria-federorafi.json.gz",

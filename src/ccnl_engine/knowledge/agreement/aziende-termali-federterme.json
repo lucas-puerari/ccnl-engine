@@ -2917,7 +2917,7 @@
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "b39534cda3c38eb08572ec76e39cc3dc3b258dd37a7e3c0b3461cbde725b879a",
+    "source_hash": "cd052540d66dbd60ff9ecd823fd1458e45b4cb8122f1bd5f95d5815b3d46100c",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -3718,6 +3718,7 @@
             "rest_day"
           ],
           "hour_threshold_per_day": 8,
+          "daily_count": "worked",
           "categories": [
             "operaio"
           ],
@@ -3735,16 +3736,16 @@
               "section": "Art. 24, tabella (operai e intermedi | impiegati) e comma XII",
               "quote": "1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
             },
-            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The overtime of the turnisti after a night shift (50%) is not modelled.",
+            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The overtime of the turnisti after a night shift (50%) is not modelled. The 8 hours are the hours worked on the rest day (row 2 of the table, 'Lavoro festivo'), not overtime hours (daily_count worked): they may be stated as holiday work or as overtime, so the engine pays the first tier and reports this one (overtime_tier_not_applied).",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-04T00:00:00Z",
               "effective_from": "2024-10-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T19:50:05Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-termali-overtime-absence"
+              "review_id": "2026-12-22-ai-aziende-termali-federterme-daily-overtime"
             }
           }
         },
@@ -3766,6 +3767,7 @@
             "rest_day"
           ],
           "hour_threshold_per_day": 8,
+          "daily_count": "worked",
           "categories": [
             "impiegato",
             "quadro"
@@ -3784,16 +3786,16 @@
               "section": "Art. 24, tabella (operai e intermedi | impiegati) e comma XII",
               "quote": "1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
             },
-            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The overtime of the turnisti after a night shift (50%) is not modelled.",
+            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The overtime of the turnisti after a night shift (50%) is not modelled. The 8 hours are the hours worked on the rest day (row 2 of the table, 'Lavoro festivo'), not overtime hours (daily_count worked): they may be stated as holiday work or as overtime, so the engine pays the first tier and reports this one (overtime_tier_not_applied).",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-04T00:00:00Z",
               "effective_from": "2024-10-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T19:50:05Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-termali-overtime-absence"
+              "review_id": "2026-12-22-ai-aziende-termali-federterme-daily-overtime"
             }
           }
         },
@@ -4607,6 +4609,28 @@
         "findings": [
           "Comma V hands the periodicity to the fund regulation: 120 and 24 EUR a year, the 10 and 2 of comma IV a month; confirmed.",
           "Added the fixed terms over three months enrolled by request (comma VI), and the 10% INPS solidarity on the employer share of a health fund, which was missing."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-aziende-termali-federterme-daily-overtime",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The daily hour threshold of the overtime bands: which hours of the day it counts.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands[OT_FESTIVO_OLTRE_8_OPERAI]",
+          "work_rules.time_supplements.overtime_bands[OT_FESTIVO_OLTRE_8_IMPIEGATI]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "Art. 24 table (p. 40, read on the page), rows 2 and 3: 'Lavoro festivo' 50% / 65% and 'Lavoro straordinario festivo oltre le 8 ore' 65% / 90%. The count is of the hours worked on the rest day, not of the overtime ones: the bands say it (daily_count) and stay unresolved."
         ]
       }
     ]
