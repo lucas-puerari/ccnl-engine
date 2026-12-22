@@ -24,23 +24,38 @@ ordinary hours too.  They are:
   overtime are different hours, each paid with its own premium;
 - not known otherwise, since the contracted hours do not say the hours worked
   (a permit, another schedule): the tier has no position.
+
+A band of the overtime added to a night shift (Terme art. 24, row 9: "in
+aggiunta al lavoro notturno di 8 ore iniziato alle 22") reads the night shifts
+of the run (:func:`follows_night_shift`).
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import timedelta
 from decimal import Decimal
 from enum import StrEnum
 from itertools import takewhile
 from typing import TYPE_CHECKING
 
-from ccnl_engine.working_time.event_kinds import OvertimeKind
+from ccnl_engine.working_time.event_kinds import OvertimeKind, ShiftKind
 
 if TYPE_CHECKING:
     from ccnl_engine.employment.rest_day.inputs import Weekday
-    from ccnl_engine.event.facade import HolidayWorkEvent, OvertimeEvent
+    from ccnl_engine.event.facade import (
+        HolidayWorkEvent,
+        OvertimeEvent,
+        ShiftWorkEvent,
+    )
 
-__all__ = ["DailyCount", "DayEvents", "daily_hours_before", "daily_overtime_before"]
+__all__ = [
+    "DailyCount",
+    "DayEvents",
+    "daily_hours_before",
+    "daily_overtime_before",
+    "follows_night_shift",
+]
 
 _HOURS_IN_A_DAY = Decimal(24)
 _COUNTED = frozenset({
@@ -76,11 +91,13 @@ class DayEvents:
         overtime: The overtime events, in the order the run lists them.
         holiday_work: The holiday and rest-day work.
         rest_day: Day of the weekly rest; ``None`` when not known.
+        shifts: The shift work.
     """
 
     overtime: tuple[OvertimeEvent, ...] = ()
     holiday_work: tuple[HolidayWorkEvent, ...] = ()
     rest_day: Weekday | None = None
+    shifts: tuple[ShiftWorkEvent, ...] = ()
 
 
 def daily_overtime_before(
@@ -135,6 +152,28 @@ def daily_hours_before(event: OvertimeEvent, day: DayEvents) -> Decimal | None:
     if worked is None or worked + event.hours > _HOURS_IN_A_DAY:
         return None
     return worked
+
+
+def follows_night_shift(
+    event: OvertimeEvent, day: DayEvents, hours: Decimal | None
+) -> bool:
+    """Whether ``event`` is overtime added to a night shift of ``hours``.
+
+    A night shift ends in the morning after its date: the overtime that
+    continues it has either date.
+
+    Returns:
+        ``True`` with a night shift of exactly ``hours`` on the date of the
+        event or on the day before, and for ``hours`` of ``None``; a total
+        of several shifts is none.
+    """
+    if hours is None:
+        return True
+    dates = {event.event_date, event.event_date - timedelta(days=1)}
+    return any(
+        s.kind is ShiftKind.NIGHT and s.hours == hours and s.event_date in dates
+        for s in day.shifts
+    )
 
 
 def _rest_day_hours(event: OvertimeEvent, day: DayEvents) -> Decimal | None:

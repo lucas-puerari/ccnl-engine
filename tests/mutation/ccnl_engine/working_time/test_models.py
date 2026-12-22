@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from decimal import Decimal
+
 import pytest
 
 from ccnl_engine.agreement.validity.rules import TimeSeries
@@ -118,3 +120,21 @@ class TestSubsectorOverride:
             for code, rate, subsectors in (("G", "0.20", ()), ("A", "0.40", ("x",)))
         )
         assert len(TimeSupplements(supplement_bands=bands).supplement_bands) == 2
+
+
+def test_a_band_after_a_night_shift_does_not_collide() -> None:
+    """Terme rows 6 and 9 share the kind: the night shift tells them apart."""
+    general = _band("G", (WorkKind.NIGHT,))
+    added = general.model_copy(update={"code": "N", "after_night_shift": Decimal(8)})
+
+    bands = TimeSupplements(overtime_bands=(added, general)).overtime_bands
+
+    assert bands == (added, general)
+
+
+def test_the_hours_of_that_night_shift_are_positive() -> None:
+    """A night shift of no hours is no condition."""
+    data = _band("N", (WorkKind.NIGHT,)).model_dump() | {"after_night_shift": 0}
+
+    with pytest.raises(ValueError, match="greater than 0"):
+        OvertimeBand.model_validate(data)
