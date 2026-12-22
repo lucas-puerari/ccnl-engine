@@ -15,7 +15,13 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.inputs import ContributableHours, Permanent, WeeklyHours
+from ccnl_engine.inputs import (
+    ContributableHours,
+    EmploymentPeriod,
+    Permanent,
+    SeniorityFact,
+    WeeklyHours,
+)
 
 if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
@@ -31,23 +37,36 @@ _WEEK = {
 
 
 def domestic_month(
-    ccnl_id: str, level: str, month: int, *events: WorkEvent, year: int = 2026
+    ccnl_id: str,
+    level: str,
+    month: int,
+    *events: WorkEvent,
+    year: int = 2026,
+    weekly_hours: Decimal | None = None,
+    period: EmploymentPeriod | None = None,
+    seniority: SeniorityFact | None = None,
+    roles: frozenset[str] | None = None,
+    run: PayrollRun | None = None,
 ) -> PeriodResult:
-    """Return the run of ``month`` of a full-time domestic worker.
+    """Return the run of ``month`` of a domestic worker, full time by default.
 
     Returns:
-        The period result of the regular run with ``events``.
+        The period result of ``run``, the regular one by default, with
+        ``events``.
     """
-    week = _WEEK[ccnl_id]
+    week = weekly_hours or _WEEK[ccnl_id]
     return _ENGINE.calculate_period(
         PeriodInput(
-            run=PayrollRun.regular(year=year, month=month),
+            run=run or PayrollRun.regular(year=year, month=month),
             payment_date=date(year, month, 27),
             employment=Employment(
                 ccnl_id=ccnl_id,
                 level_code=level,
                 weekly_hours=WeeklyHours(week),
                 contract_type=Permanent(),
+                employment_period=period,
+                seniority=seniority,
+                roles=roles,
             ),
             employer=EmployerProfile(headcount=Headcount(1)),
             facts=PeriodFacts(

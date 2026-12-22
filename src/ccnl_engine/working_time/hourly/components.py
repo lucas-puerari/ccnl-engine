@@ -9,6 +9,8 @@ from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
 from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
 
 if TYPE_CHECKING:
+    from datetime import date
+
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.compensation.models import Level
@@ -84,6 +86,19 @@ def week_mismatch(
         and stated is not None
         and stated != expected
     )
+
+
+def premium_divisor(level: Level | None, day: date) -> Decimal | None:
+    """Return the divisor of the maggiorazioni of ``level`` on ``day``.
+
+    Returns:
+        ``Level.premium_hourly_divisor`` in force on ``day``; ``None`` when
+        the maggiorazioni take the divisor of the hour.
+    """
+    if level is None or level.premium_hourly_divisor is None:
+        return None
+    period = level.premium_hourly_divisor.period_at(day)
+    return None if period is None else period.value
 
 
 def components(

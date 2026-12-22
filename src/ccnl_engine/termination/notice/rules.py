@@ -53,6 +53,10 @@ class NoticePeriod:
         absences: The documented absences the notice is moved past.
         added_days: Days before the start of the band that the CCNL adds to
             the notice (:attr:`.NoticeStart.FIRST_OR_SIXTEENTH_WITH_GAP`).
+        ends_by: Last day the notice may be owed for, the term of a
+            fixed-term contract (:attr:`.FixedTermResignation.within_term`);
+            ``None`` without a limit.  The days after it are not owed; the
+            whole notice stays the measure of a day.
     """
 
     first_day: date
@@ -63,6 +67,7 @@ class NoticePeriod:
     holidays: NationalHolidays | None = None
     absences: tuple[tuple[date, date], ...] = ()
     added_days: int = 0
+    ends_by: date | None = None
 
     @property
     def days(self) -> int:
@@ -84,10 +89,10 @@ class NoticePeriod:
             self.holidays is not None and self.holidays.is_holiday(day)
         )
 
-    def _counted_from(self, start: date) -> int:
+    def _counted(self, start: date, last: date) -> int:
         return sum(
             self.counts(start + timedelta(days=n))
-            for n in range(max((self.last_day - start).days + 1, 0))
+            for n in range(max((last - start).days + 1, 0))
         )
 
     @property
@@ -95,7 +100,7 @@ class NoticePeriod:
         """Days of notice counted, in the unit of the band, less the absent ones."""
         if self.week_days is None and not self.absences:
             return self.days - self.absent_days
-        return self._counted_from(self.first_day)
+        return self._counted(self.first_day, self.last_day)
 
     def unworked_days(self, ended_on: date) -> int:
         """Return the days of notice after the last day of employment.
@@ -103,12 +108,14 @@ class NoticePeriod:
         Returns:
             The days counted after it, in the unit of the band (working days
             for a band in working days, so that a Friday and the Sunday after
-            leave the same notice); zero when the employment lasts it all.
+            leave the same notice), none past :attr:`ends_by`; zero when
+            the employment lasts it all.
         """
         start = max(ended_on + _DAY, self.first_day)
+        last = min(self.last_day, self.ends_by or self.last_day)
         if self.week_days is None:
-            return max((self.last_day - start).days + 1, 0)
-        return self._counted_from(start)
+            return max((last - start).days + 1, 0)
+        return self._counted(start, last)
 
 
 def half_or_end(day: date) -> date:

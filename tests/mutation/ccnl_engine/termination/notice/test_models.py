@@ -332,11 +332,23 @@ def test_a_role_takes_its_own_bands() -> None:
     )
     rules = NoticeRules(bands=bands, provenance=RULES.provenance)
 
-    assert rules.roles == frozenset({"intermedio"})
     assert rules.band("A", _D, 40) is bands[1]
     assert rules.band("A", _D, 40, roles=frozenset({"intermedio"})) is bands[2]
     assert rules.band("A", _D, 49, roles=frozenset({"intermedio", "x"})) is bands[3]
     assert rules.band("A", _D, 40, roles=frozenset({"x"})) is bands[1]
+
+
+def test_a_role_without_bands_at_the_level_takes_the_common_ones() -> None:
+    """The bands of a role at one level say nothing of another level."""
+    apart = _role_band(None, 45, ("intermedio",)).model_copy(update={"levels": ("B",)})
+    rules = NoticeRules(
+        bands=(_role_band(None, 60), apart), provenance=RULES.provenance
+    )
+    role = frozenset({"intermedio"})
+
+    assert rules.band("A", _D, 40, roles=role) is rules.bands[0]
+    assert rules.band("B", _D, 40, roles=role) is apart
+    assert rules.band("B", _D, 40) is None
 
 
 def test_each_role_grows_to_an_open_end() -> None:

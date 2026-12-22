@@ -9,7 +9,8 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
@@ -22,11 +23,13 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
+from ccnl_engine.employment.full_time.rules import part_time_ratio
 from ccnl_engine.inputs import ContributableHours, Permanent, WeeklyHours
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
+    from ccnl_engine.period.requests import PeriodCalculationRequest
 
 _ENGINE = PayrollEngine.bundled()
 
@@ -88,3 +91,19 @@ def test_the_fact_stays_missing_where_the_ccnl_week_does_not_decide(
 ) -> None:
     """Hours past the 40 of the CCNL; a convivente, whose table is monthly."""
     assert "full_time_weekly_hours" in _missing(_march(ccnl, weekly, None))
+
+
+@pytest.mark.parametrize(
+    ("weekly", "full", "ratio"),
+    [(20, 40, Decimal("0.5")), (None, 40, None), (20, None, None), (40, 40, None)],
+)
+def test_the_part_time_ratio(
+    weekly: int | None, full: int | None, ratio: Decimal | None
+) -> None:
+    """Weekly over full-time hours, only below one and with both stated."""
+    request = SimpleNamespace(
+        weekly_hours=None if weekly is None else SimpleNamespace(value=weekly),
+        full_time_weekly_hours=None if full is None else SimpleNamespace(value=full),
+    )
+
+    assert part_time_ratio(cast("PeriodCalculationRequest", request)) == ratio

@@ -25,9 +25,14 @@ def _terms(
     return cast(
         "NoticeTerms",
         SimpleNamespace(
-            rules=SimpleNamespace(apprentice_end_days=days) if rules else None,
+            rules=SimpleNamespace(
+                apprentice_end_days=days, apprentice_end_by_level=False
+            )
+            if rules
+            else None,
             training_ended_on=end,
             level="4",
+            week_days=None,
             holidays=None,
             absences=(),
         ),

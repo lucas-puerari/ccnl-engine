@@ -66,6 +66,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-29 | claude-opus-5-5 (ai) | Art. 20 (PDF pp. 36-37) of the printed text of 24 June 2025, text layer. | corrected | Art. 20 c. 3: the holidays of points b) and c) on the weekly rest day owe a 26th of the monthly pay; 4 November is worked. Recorded as work_rules.sunday_holidays. |
 | 2026-11-29 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:night], bands[2:night_shift], bands[3:holiday], bands[4:rest_day], bands[5:sunday].<br>Left out: travel: kind bands applied by hand. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 42 of the CCNL of 21 December 2023 (PDF pp. 57-58) with the classification of art. 5 (pp. 16-19). | corrected | The clause is complete for the operai and for the impiegati of levels 1 to 4; the impiegati of level 5 have no term and are left without a band.<br>The start from the middle or the end of the month is a comma of its own after both categories, not a part of the impiegati paragraph. |
+| 2026-12-22 | claude-opus-5-6 (ai) | The classification of art. 5 (PDF p. 17, page image) against the bands of art. 42 (pp. 57-58) of the CCNL of 21 December 2023. | corrected | The 4 Super lists two profiles, both autisti: the bands of the impiegati no longer name it.<br>The provenance now says what the run does with the start 'in qualunque giorno' at the end of the appalto. |
 
 ## Salary table
 
@@ -301,7 +302,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     APPRENTICE SENIORITY (Accordo apprendistato, Trattamento economico/normativo, punto 7, p. 133): no increment during the apprenticeship: 'La retribuzione degli apprendisti è composta da: retribuzione tabellare, indennità di contingenza ed EDR ex Accordo Interconfederale 31 luglio 1992.' seniority_increments.apprentice_amount 0. The apprentice pay lists no seniority element; the past service counts on confirmation for the last comma of art. 35 (the clerks' increments after 4 years).
     
-    TERMINATION NOTICE, special cases: the notice of an operaio at the end of the contract (cessazione dell'appalto) may start on any day (art. 42 c. 1, p. 57) and the run starts it from the next 1st or 16th; art. 42 sets no term for the impiegati of level 5, whose termination reports notice_band_missing.
+    TERMINATION NOTICE, special cases: the notice of an operaio at the end of the contract (cessazione dell'appalto) may start on any day (art. 42 c. 1, p. 57) and the run starts it from the next 1st or 16th: the six working days and their pay are the same, only the dates move; art. 42 sets no term for the impiegati of level 5, whose termination reports notice_band_missing, nor for an impiegato of level 4 Super, which holds autisti only (art. 5, p. 17).
     
 
 ## Raw data

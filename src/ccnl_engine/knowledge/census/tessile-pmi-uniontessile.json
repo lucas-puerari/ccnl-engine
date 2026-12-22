@@ -2514,11 +2514,19 @@
         "section": "Art. 30"
       },
       "discriminant": "fixed_term_early",
-      "rule": "ccnl/tessile-pmi-uniontessile:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement half indefinite-term notice on early resignation except 1 week for operai levels 1-2, 2 weeks for levels 3-5; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_half_table_of_the_fixed_terms",
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_an_early_resignation_of_a_fixed_term[impiegato]",
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_an_early_resignation_of_a_fixed_term[impiegato-near-the-term]",
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_an_early_resignation_of_a_fixed_term[operaio]",
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_an_early_resignation_of_a_fixed_term[operaio-near-the-term]",
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_an_early_resignation_of_a_fixed_term[operaio-first-level]",
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_an_early_resignation_of_a_fixed_term[intermedio]"
+      ],
+      "remediation": "Art. 30; recheck at the next renewal."
     },
     {
       "id": "termination_notice_impiegati_quadri",
@@ -2529,11 +2537,17 @@
         "section": "Art. 12 impiegati"
       },
       "discriminant": "impiegati_quadri",
-      "rule": "ccnl/tessile-pmi-uniontessile:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement level/tenure notice grid of 1–4 months, mid-/end-month commencement, and 1 month certified training extension; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_months_of_the_impiegati[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_months_of_the_impiegati[resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_indemnity[impiegato]",
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_a_certified_training_adds_a_month_to_a_resignation[impiegato-untrained]",
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_a_certified_training_adds_a_month_to_a_resignation[impiegato]"
+      ],
+      "remediation": "Art. 12 impiegati; recheck at the next renewal."
     },
     {
       "id": "termination_notice_intermedi",
@@ -2544,11 +2558,16 @@
         "section": "Art. 8 intermedi"
       },
       "discriminant": "intermedi",
-      "rule": "ccnl/tessile-pmi-uniontessile:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 1, 1.5 or 2 months for service <=5, <=10, >10 years, mid-/end-month commencement and training extension; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_months_of_the_intermedi[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_months_of_the_intermedi[resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_indemnity[intermedio]",
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_a_certified_training_adds_a_month_to_a_resignation[intermedio]"
+      ],
+      "remediation": "Art. 8 intermedi; recheck at the next renewal."
     },
     {
       "id": "termination_notice_operai_training",
@@ -2559,11 +2578,19 @@
         "section": "Art. 16 operai"
       },
       "discriminant": "operai_training",
-      "rule": "ccnl/tessile-pmi-uniontessile:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement operai 1 or 2 working weeks plus 1 month for qualifying employer-paid certified training; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_weeks_of_the_operai[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_weeks_of_the_operai[resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_indemnity[operaio]",
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_indemnity[operaio-first-level]",
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_a_certified_training_adds_a_month_to_a_resignation[operaio-untrained]",
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_a_certified_training_adds_a_month_to_a_resignation[operaio]",
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_a_certified_training_adds_a_month_to_a_resignation[operaio-first-level]"
+      ],
+      "remediation": "Art. 16 operai; recheck at the next renewal."
     },
     {
       "id": "termination_notice_qualification_transition",
@@ -2578,7 +2605,7 @@
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Preserve prior service across operai, intermedi and impiegati qualification changes when computing notice; test."
+      "remediation": "Art. 57 (PDF p. 85) keeps the service of the earlier qualification for the notice. The run reads the recognised service the caller states (Employment.seniority) and does not ask for it: add an input for the change of qualification, or a notice."
     },
     {
       "id": "termination_tfr_death_beneficiaries",

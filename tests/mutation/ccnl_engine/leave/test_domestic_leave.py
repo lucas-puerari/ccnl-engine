@@ -3,15 +3,16 @@
 CCNL lavoro domestico of 28 October 2025: 26 days of ferie a year (Art. 17
 c. 1), a twelfth for each month of service (c. 9), a month of 15 days or
 more counted whole (Chiarimenti a verbale, point 4), a day of ferie paid
-1/26 of the monthly pay (c. 6).
+1/26 of the monthly retribuzione globale di fatto (c. 6), which holds the
+board and lodging value (point 5).
 
-Level B convivente, 983.16 a month, hired 1 January 2026, 5 days of ferie
-taken in July:
+Level B convivente, 983.16 + 199.80 = 1182.96 a month, hired 1 January 2026,
+5 days of ferie taken in July:
 
 - ended 15 October: 10 months, 26 x 10 / 12 = 21.6667 days, 16.6667 left,
-  16.6667 x 983.16 / 26 = 630.23;
+  16.6667 x 1182.96 / 26 = 758.31;
 - ended 14 October: 9 months, 26 x 9 / 12 = 19.5 days, 14.5 left,
-  14.5 x 983.16 / 26 = 548.30.
+  14.5 x 1182.96 / 26 = 659.73.
 """
 
 from __future__ import annotations
@@ -56,8 +57,8 @@ _FACTS = PeriodFacts(
 @pytest.mark.parametrize(
     ("ended_on", "accrued", "paid"),
     [
-        (date(2026, 10, 15), Decimal(26) * 10 / 12, Decimal("630.23")),
-        (date(2026, 10, 14), Decimal("19.5"), Decimal("548.30")),
+        (date(2026, 10, 15), Decimal(26) * 10 / 12, Decimal("758.31")),
+        (date(2026, 10, 14), Decimal("19.5"), Decimal("659.73")),
     ],
     ids=["fifteen-days-count", "fourteen-do-not"],
 )
