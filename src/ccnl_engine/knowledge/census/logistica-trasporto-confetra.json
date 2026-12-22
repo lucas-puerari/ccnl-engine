@@ -214,11 +214,13 @@
         "section": "Art. 61 nota"
       },
       "discriminant": "third_element_pre_1981",
-      "rule": "ccnl/logistica-trasporto-confetra:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/third_element_pre_1981 per Art. 61 nota (text 0 p. 86), including eligibility, formula and a collected variant-specific test."
+      "rule": "src/ccnl_engine/compensation/individual/inputs.py#IndividualElement",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_personal_elements_text.py::test_a_personal_element_enters_every_institute[terzo-elemento]"
+      ],
+      "remediation": "Recheck art. 61 c. 1 point 6 and its note at the next renewal"
     },
     {
       "id": "bilateral_funds_artisan_ebna_fsba",
@@ -233,7 +235,7 @@
       "calculation": "bilateral_funds",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement bilateral_funds/artisan_ebna_fsba per Sezione artigiana art. 1 (text 0 p. 106), including eligibility, formula and a collected variant-specific test."
+      "remediation": "EBNA (11.65 a month, whole for a part-timer) is in parameters.health_funds and tested. Open: the FSBA (0.45% of the firm and 0.15% of the worker, p. 106), which needs the craft INPS sector among the sectors of the CCNL"
     },
     {
       "id": "bilateral_funds_ebilog",
@@ -263,9 +265,9 @@
       "discriminant": "free_employer_required",
       "rule": "ccnl/logistica-trasporto-confetra:board_lodging",
       "calculation": "board_lodging",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement board_lodging/free_employer_required per Art. 28 (text 0 p. 47), including eligibility, formula and a collected variant-specific test."
+      "remediation": "Art. 28 (p. 47): 'la concessione dell'alloggio sarà gratuita' to the staff the firm asks to stay at its disposal: nothing is charged and nothing is paid. The taxable value of a lodging given in kind is a FringeEvent the caller states"
     },
     {
       "id": "bonus_pdr_cooperative_optional",
@@ -351,11 +353,15 @@
         "section": "Sezione artigiana art. 1"
       },
       "discriminant": "artisan_non_bilateral",
-      "rule": "ccnl/logistica-trasporto-confetra:fixed_allowance",
-      "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fixed_allowance/artisan_non_bilateral per Sezione artigiana art. 1 (text 0 p. 106), including eligibility, formula and a collected variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fixed_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_a_firm_outside_the_bilateral_system_owes_thirteen_payments",
+        "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_the_elements_of_a_part_timer_follow_the_hours",
+        "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_the_elements_stay_out_of_the_tfr"
+      ],
+      "remediation": "Recheck art. 1 point 4 of the artisan section at the next renewal"
     },
     {
       "id": "fixed_allowance_artisan_sanarti_failure",
@@ -370,7 +376,7 @@
       "calculation": "fixed_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement fixed_allowance/artisan_sanarti_failure per Sezione artigiana art. 2 (text 0 p. 107), including eligibility, formula and a collected variant-specific test."
+      "remediation": "The fund, its shares and its element are in parameters.health_funds and tested. Open: the engine counts a fixed term from 1 January to 31 December as shorter than 12 months (fund/contractual/policies.py ends_within reads the end as a day not worked), while art. 2 (p. 107) covers a contract 'di durata almeno pari a 12 mesi'. The element of 25 euros follows the same coverage"
     },
     {
       "id": "fixed_allowance_changed_schedule_week",
@@ -477,11 +483,13 @@
         "section": "Allegato ex fondo"
       },
       "discriminant": "legacy_warehouse_ad_personam",
-      "rule": "ccnl/logistica-trasporto-confetra:fixed_allowance",
-      "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fixed_allowance/legacy_warehouse_ad_personam per Allegato ex fondo (text 0 p. 123), including eligibility, formula and a collected variant-specific test."
+      "rule": "src/ccnl_engine/compensation/individual/inputs.py#IndividualElement",
+      "calculation": "src/ccnl_engine: fixed_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_personal_elements_text.py::test_a_personal_element_enters_every_institute[assegno-ex-fondo]"
+      ],
+      "remediation": "Recheck the annex on the former fund of the magazzini generali (p. 123) at the next renewal"
     },
     {
       "id": "fixed_allowance_quadri_function",
@@ -547,7 +555,7 @@
       "calculation": "healthcare_fund",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement healthcare_fund/artisan_sanarti per Sezione artigiana art. 2 (text 0 p. 107), including eligibility, formula and a collected variant-specific test."
+      "remediation": "The fund, its shares and its element are in parameters.health_funds and tested. Open: the engine counts a fixed term from 1 January to 31 December as shorter than 12 months (fund/contractual/policies.py ends_within reads the end as a day not worked), while art. 2 (p. 107) covers a contract 'di durata almeno pari a 12 mesi'. Correct the boundary for every CCNL with minimum_fixed_term_months, then add the scenario of the exact year"
     },
     {
       "id": "healthcare_fund_sanilog",
@@ -625,11 +633,15 @@
         "section": "Art. 12"
       },
       "discriminant": "port_warehouse_hours",
-      "rule": "ccnl/logistica-trasporto-confetra:night_work",
-      "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement night_work/port_warehouse_hours per Art. 12 (text 0 p. 38), including eligibility, formula and a collected variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_flexibility_text.py::test_the_night_of_a_port_warehouse_takes_the_night_rates[outside-shifts]",
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_flexibility_text.py::test_the_night_of_a_port_warehouse_takes_the_night_rates[in-shifts]",
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_flexibility_text.py::test_the_night_of_a_port_warehouse_takes_the_night_rates[guardiano]"
+      ],
+      "remediation": "Recheck art. 12 cc. 2 and 4 at the next renewal"
     },
     {
       "id": "on_call_section_one_company_rate",
@@ -642,9 +654,9 @@
       "discriminant": "section_one_company_rate",
       "rule": "ccnl/logistica-trasporto-confetra:on_call",
       "calculation": "on_call",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement on_call/section_one_company_rate per Art. 67 (text 0 p. 91), including eligibility, formula and a collected variant-specific test."
+      "remediation": "Art. 67 c. 1 (p. 91): 'A livello aziendale saranno altresì individuati i periodi massimi di reperibilità, il compenso specifico spettante al lavoratore': the clause only lets a company agreement set the pay, so it owes no amount by itself. Art. 76 sets one for the section two (on_call_warehouse_monthly_and_callout)"
     },
     {
       "id": "on_call_warehouse_monthly_and_callout",
@@ -670,11 +682,13 @@
         "section": "Cooperazione art. 9"
       },
       "discriminant": "cooperative_quarter",
-      "rule": "ccnl/logistica-trasporto-confetra:overtime",
-      "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/cooperative_quarter per Cooperazione art. 9 (text 0 p. 98), including eligibility, formula and a collected variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_flexibility_text.py::test_the_hours_over_504_a_quarter_pay_one_hundred_and_thirty_percent"
+      ],
+      "remediation": "Recheck art. 9 c. 4 of the cooperative section at the next renewal"
     },
     {
       "id": "overtime_flexible_hours",
@@ -685,11 +699,14 @@
         "section": "Art. 9"
       },
       "discriminant": "flexible_hours",
-      "rule": "ccnl/logistica-trasporto-confetra:overtime",
-      "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/flexible_hours per Art. 9 (text 0 p. 29), including eligibility, formula and a collected variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_flexibility_text.py::test_the_four_month_calendars_pay_twenty_percent",
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_flexibility_text.py::test_the_flexible_hours_ask_for_the_roles"
+      ],
+      "remediation": "Recheck art. 9 c. 16 at the next renewal"
     },
     {
       "id": "overtime_legacy_warehouse_flex",
@@ -700,11 +717,13 @@
         "section": "Art. 69"
       },
       "discriminant": "legacy_warehouse_flex",
-      "rule": "ccnl/logistica-trasporto-confetra:overtime",
-      "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/legacy_warehouse_flex per Art. 69 (text 0 p. 92), including eligibility, formula and a collected variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_flexibility_text.py::test_the_flexibility_of_section_two_pays_twenty_five_percent"
+      ],
+      "remediation": "Recheck art. 69 c. 4 at the next renewal"
     },
     {
       "id": "overtime_normal_bands",
@@ -739,7 +758,7 @@
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement overtime/section_one_flex per Art. 59 (text 0 p. 84), including eligibility, formula and a collected variant-specific test."
+      "remediation": "Art. 59 c. 4 (p. 84): the 17% is the band OT_FLESSIBILITA_SEZIONE_PRIMA, tested. Open: c. 6, the hours not recovered at the end of the employment"
     },
     {
       "id": "overtime_sixth_day",
@@ -782,11 +801,15 @@
         "section": "Art. 14"
       },
       "discriminant": "abolished_holidays",
-      "rule": "ccnl/logistica-trasporto-confetra:paid_leave",
-      "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid_leave/abolished_holidays per Art. 14 (text 0 p. 40), including eligibility, formula and a collected variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.leave_rules.permits",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_logistica_permits_text.py::test_a_year_matures_the_hours_of_the_clause[ex-festivita]",
+        "tests/knowledge/ccnl_engine/leave/test_logistica_permits_text.py::test_a_group_of_eight_hours_leaves_the_pay_whole[ex-festivita]",
+        "tests/knowledge/ccnl_engine/leave/test_logistica_permits_text.py::test_april_pays_the_hours_left_of_the_year_before"
+      ],
+      "remediation": "Recheck art. 14 at the next renewal"
     },
     {
       "id": "paid_leave_birth_and_marriage",
@@ -801,7 +824,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/birth_and_marriage per Art. 20 (text 0 p. 43), including eligibility, formula and a collected variant-specific test."
+      "remediation": "Art. 20 cc. 7-8 (p. 43): two paid days for a birth beyond those of the law and 15 calendar days for the marriage, 'con decorrenza della retribuzione': the pay of the month runs on whole. Open: the assegno per congedo matrimoniale of INPS to the operai of the industry and craft employers, seven days of pay the employer advances and offsets (INPS message 2951 of 14 August 2023, UniEmens codes L051 and L052), which the engine does not split from the pay"
     },
     {
       "id": "paid_leave_gender_violence",
@@ -812,11 +835,15 @@
         "section": "Art. 48"
       },
       "discriminant": "gender_violence",
-      "rule": "ccnl/logistica-trasporto-confetra:paid_leave",
-      "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid_leave/gender_violence per Art. 48 (text 0 p. 63), including eligibility, formula and a collected variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence.gender_violence",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_logistica_gender_violence_text.py::test_the_fourth_and_fifth_month_are_paid_as_worked",
+        "tests/knowledge/ccnl_engine/absence/test_logistica_gender_violence_text.py::test_the_first_three_months_are_of_inps",
+        "tests/knowledge/ccnl_engine/absence/test_logistica_gender_violence_text.py::test_the_leave_ends_with_the_fifth_month"
+      ],
+      "remediation": "Recheck art. 48 cc. 5-9 at the next renewal"
     },
     {
       "id": "paid_leave_medical_bereavement_care",
@@ -831,7 +858,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/medical_bereavement_care per Art. 20 (text 0 p. 42), including eligibility, formula and a collected variant-specific test."
+      "remediation": "Art. 20 cc. 3-6 (pp. 42-43): the paid days and the ten paid hours of medical visits leave the pay of the month whole. Open: the unpaid hours of c. 3, because the CCNL deducts an absence by 1/22 a day and an AbsenceEvent of hours alone is refused without the hourly_rate, while art. 61 c. 3 gives it (1/168)"
     },
     {
       "id": "paid_leave_new_hire_cohort",
@@ -857,11 +884,15 @@
         "section": "Art. 9"
       },
       "discriminant": "rol_annual",
-      "rule": "ccnl/logistica-trasporto-confetra:paid_leave",
-      "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid_leave/rol_annual per Art. 9 (text 0 p. 28), including eligibility, formula and a collected variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.leave_rules.permits",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_logistica_permits_text.py::test_a_year_matures_the_hours_of_the_clause[rol]",
+        "tests/knowledge/ccnl_engine/leave/test_logistica_permits_text.py::test_a_group_of_eight_hours_leaves_the_pay_whole[rol]",
+        "tests/knowledge/ccnl_engine/leave/test_logistica_permits_text.py::test_april_pays_the_hours_left_of_the_year_before"
+      ],
+      "remediation": "Recheck art. 9 c. 14 at the next renewal"
     },
     {
       "id": "paid_leave_study_and_training",
@@ -872,11 +903,14 @@
         "section": "Art. 22"
       },
       "discriminant": "study_and_training",
-      "rule": "ccnl/logistica-trasporto-confetra:paid_leave",
-      "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid_leave/study_and_training per Art. 22 (text 0 p. 44), including eligibility, formula and a collected variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.study_permits",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_logistica_permits_text.py::test_the_study_permits_leave_the_pay_whole[thirty-a-year]",
+        "tests/knowledge/ccnl_engine/leave/test_logistica_permits_text.py::test_the_study_permits_leave_the_pay_whole[two-hundred-in-three-years]"
+      ],
+      "remediation": "Recheck art. 22 cc. 2-3 and 6 at the next renewal"
     },
     {
       "id": "paid_leave_union_meeting_small_employer",
@@ -904,9 +938,9 @@
       "discriminant": "union_officers",
       "rule": "ccnl/logistica-trasporto-confetra:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid_leave/union_officers per Art. 41 (text 0 p. 57), including eligibility, formula and a collected variant-specific test."
+      "remediation": "Art. 41 part I cc. 1 and 3-6 (pp. 57-58): up to 24 days a year and an hour and a half per employee of 'permessi retribuiti': union time paid as normal hours, which the run pays as worked hours: no amount or rate of its own (as FIPE arts. 45-49). The aspettativa of c. 5 is unpaid, an AbsenceEvent"
     },
     {
       "id": "part_time_elastic",
@@ -939,7 +973,7 @@
       "calculation": "part_time",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement part_time/prorated_months per Art. 56 (text 0 p. 71), including eligibility, formula and a collected variant-specific test."
+      "remediation": "Art. 56 c. 22 (p. 71): ROL and ex festività mature at the hours of each period, tested, and the extra months weigh their ratei. Open: the ferie, whose balance is in days without the hours of the period, so days matured at full time and paid or taken at half time take the half-time pay"
     },
     {
       "id": "part_time_supplementary",
@@ -970,9 +1004,13 @@
       "discriminant": "employer cooperative status and worker enrollment",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.employer_funds",
       "calculation": "src/ccnl_engine: pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model cooperative employer selection of Fondo Pensione Previdenza Cooperativa rather than PRIAMO, confirm contribution amounts under article 50 and collect a cooperative-specific pytest node. The collected tests/mutation/ccnl_engine/fund/test_p1_funds.py::test_logistica_priamo covers only PRIAMO, not cooperatives."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_logistica_cooperative_text.py::test_the_monthly_pay_pays_one_percent_a_side",
+        "tests/knowledge/ccnl_engine/pension_fund/test_logistica_cooperative_text.py::test_a_higher_rate_of_the_worker_leaves_the_firm_at_one_percent",
+        "tests/knowledge/ccnl_engine/pension_fund/test_logistica_cooperative_text.py::test_the_tredicesima_pays_nothing"
+      ],
+      "remediation": "Recheck art. 50 c. 2 at the next renewal"
     },
     {
       "id": "pension_fund_fasc_tertiary_staff",
@@ -1159,11 +1197,13 @@
         "section": "Art. 10"
       },
       "discriminant": "changed_rest_no_notice",
-      "rule": "ccnl/logistica-trasporto-confetra:sunday_holiday",
-      "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sunday_holiday/changed_rest_no_notice per Art. 10 (text 0 p. 30), including eligibility, formula and a collected variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_flexibility_text.py::test_a_rest_moved_without_notice_pays_forty_percent"
+      ],
+      "remediation": "Recheck art. 10 c. 3 at the next renewal"
     },
     {
       "id": "sunday_holiday_coincident_holiday",
@@ -1227,11 +1267,15 @@
         "section": "Art. 9"
       },
       "discriminant": "six_day_saturday_and_sunday",
-      "rule": "ccnl/logistica-trasporto-confetra:sunday_holiday",
-      "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sunday_holiday/six_day_saturday_and_sunday per Art. 9 (text 0 p. 27), including eligibility, formula and a collected variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_flexibility_text.py::test_the_saturday_of_a_six_day_week_pays_twenty_percent",
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_flexibility_text.py::test_the_sunday_of_a_six_day_week_pays_thirty_five_percent[six-days]",
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_flexibility_text.py::test_the_sunday_of_a_six_day_week_pays_thirty_five_percent[five-days]"
+      ],
+      "remediation": "Recheck art. 9 c. 2 at the next renewal"
     },
     {
       "id": "sunday_holiday_warehouse_sickness_holiday",
@@ -1316,7 +1360,7 @@
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement termination_tfr/included_elements per Art. 37 (text 0 p. 54), including eligibility, formula and a collected variant-specific test."
+      "remediation": "Art. 37 c. 2 (p. 54): the monthly elements, the 13th and the 14th are in the TFR and the overtime is out, tested. Open: 'erogazioni di cui all'art. 38, salvo che l'esclusione dal T.F.R. sia prevista dagli accordi di secondo livello', while a BonusEvent of kind productivity_bonus never enters the TFR"
     },
     {
       "id": "termination_tfr_pre_1982_legacy",
@@ -1329,9 +1373,9 @@
       "discriminant": "pre_1982_legacy",
       "rule": "ccnl/logistica-trasporto-confetra:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement termination_tfr/pre_1982_legacy per Art. 37 norma transitoria (text 0 p. 54), including eligibility, formula and a collected variant-specific test."
+      "remediation": "Art. 37, norme transitorie (pp. 54-55): the indennità di anzianità matured 'fino al 31 maggio 1982'. L. 297/1982 art. 5 c. 1 computes it on that day and cumulates it with the TFR, revalued with it: it is part of the TFR fund at 31 December the caller states (Employment.tfr_fund), and no run computes it again (as Commercio)"
     },
     {
       "id": "termination_tfr_warehouse_pre_1990",
@@ -1344,9 +1388,9 @@
       "discriminant": "warehouse_pre_1990",
       "rule": "ccnl/logistica-trasporto-confetra:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement termination_tfr/warehouse_pre_1990 per Allegato indennità (text 0 p. 129), including eligibility, formula and a collected variant-specific test."
+      "remediation": "'Precedente normativa sull'indennità di anzianità', magazzini generali and industria del freddo (pp. 129-131): thirtieths of the pay for each year of service. L. 297/1982 art. 5 c. 1 computes the indemnity on the day the law came into force and cumulates it with the TFR, and c. 5 let the reduced measures of the collective agreements scale the yearly quota until 31 December 1989: both are inside the TFR fund at 31 December the caller states (Employment.tfr_fund), and no run computes them again"
     },
     {
       "id": "thirteenth_month_november_and_prorated",
@@ -1378,9 +1422,9 @@
       "discriminant": "mission_meal_lodging",
       "rule": "ccnl/logistica-trasporto-confetra:travel_expenses",
       "calculation": "travel_expenses",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement travel_expenses/mission_meal_lodging per Art. 62 (text 0 p. 86), including eligibility, formula and a collected variant-specific test."
+      "remediation": "Art. 62 cc. 1-2 (pp. 86-87): 'il rimborso delle normali spese di vitto e alloggio nei seguenti limiti massimi' (2.04, 25.47, 25.47 and 59.37): a refund of a cost the worker bore, within a cap, not pay: no run posts it (as Commercio arts. 183 and 187 and FIPE arts. 97 and 110). The daily trasferta of c. 3 is of the travelling staff and of those beside them"
     },
     {
       "id": "travel_expenses_warehouse_mission_per_diem",
