@@ -1,22 +1,26 @@
-"""The enrolment fee a run charges, in the terms of the fund."""
+"""The service and the enrolment fee of a run, in the terms of the fund."""
 
 from __future__ import annotations
 
 from dataclasses import replace
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.pension_fund.enrolment.fee.rules import enrolment_fee_due
+from ccnl_engine.pension_fund.enrolment.service.rules import (
+    first_due_month,
+    month_number,
+)
 from ccnl_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from decimal import Decimal
-
     from ccnl_engine.pension_fund.inputs import PensionFundEnrolment
     from ccnl_engine.pension_fund.rules import PensionFundTerms
     from ccnl_engine.period.context.services import RunContext
 
 __all__ = ["fee_inputs", "with_fee"]
 
+_ZERO = Decimal(0)
 _FEE_KINDS = frozenset({RunKind.REGULAR, RunKind.TERMINATION})
 
 
@@ -26,19 +30,31 @@ def with_fee(
     """Return ``terms`` with the enrolment fee a regular run charges.
 
     The fee falls in the pay of a month, its regular or termination run;
-    an extra-month or adjustment run charges none.
+    an extra-month or adjustment run charges none.  A run before the
+    minimum service of the fund owes the TFR alone; a hiring not stated
+    is a missing fact and the service is taken as completed.
 
     Returns:
-        ``terms`` unchanged in a run that charges no fee.
+        ``terms`` with the rates at zero before the minimum service,
+        with no fee in another run that charges none.
     """
+    period = ctx.request.employment_period
+    hired = None if period is None else period.started_on
+    competence = ctx.contract.tctx.competence
+    service = None if period is None else period.uninterrupted_service_started_on
+    first_due = first_due_month(terms.fund, service or hired)
+    if month_number(competence) < first_due:
+        return replace(terms, employer_rate=_ZERO, employee_rate=_ZERO)
+    if hired is None and terms.fund.minimum_service_months is not None:
+        terms = replace(terms, service_unknown=True)
     if ctx.run_kind not in _FEE_KINDS:
         return terms
-    period = ctx.request.employment_period
     due = enrolment_fee_due(
         terms.fund,
         enrolment,
-        None if period is None else period.started_on,
-        ctx.contract.tctx.competence,
+        hired,
+        competence,
+        first_due,
     )
     return replace(terms, fee=due)
 

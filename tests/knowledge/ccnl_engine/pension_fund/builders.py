@@ -6,7 +6,7 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine import Employment
+from ccnl_engine import Employment, PayrollRun, PeriodInput
 from ccnl_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
@@ -14,7 +14,7 @@ from ccnl_engine.inputs import (
     Permanent,
 )
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.ccnl_engine.support import EMPLOYER, ENGINE, regular_period
 
 if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
@@ -34,27 +34,42 @@ def member_run(
     *,
     apprentice: bool = False,
     hired: date = HIRED,
+    young_member: bool | None = None,
+    year: int = 2026,
+    thirteenth: bool = False,
 ) -> PeriodResult:
-    """Return the regular run of ``month`` 2026 of a member of ``fund``.
+    """Return the regular run of ``month`` of a member of ``fund``.
 
     ``fund`` is the code and the worker's rate; the TFR goes to the fund.
+    ``thirteenth`` asks for the run of the thirteenth paid in the month.
 
     Returns:
         The result of the run.
     """
     code, rate = fund
-    return regular_period(
-        month=month,
-        employment=Employment(
-            ccnl_id=ccnl_id,
-            level_code=level_code,
-            seniority=new_hire(),
-            contract_type=Apprentice(0) if apprentice else Permanent(),
-            employment_period=EmploymentPeriod(hired),
-            pension_fund=PensionFundEnrolment(
-                code, Decimal(rate), tfr_to_fund=True, enrolled_on=enrolled_on
-            ),
+    member = Employment(
+        ccnl_id=ccnl_id,
+        level_code=level_code,
+        seniority=new_hire(),
+        contract_type=Apprentice(0) if apprentice else Permanent(),
+        employment_period=EmploymentPeriod(hired),
+        pension_fund=PensionFundEnrolment(
+            code,
+            Decimal(rate),
+            tfr_to_fund=True,
+            enrolled_on=enrolled_on,
+            young_member=young_member,
         ),
+    )
+    if not thirteenth:
+        return regular_period(year=year, month=month, employment=member)
+    return ENGINE.calculate_period(
+        PeriodInput(
+            run=PayrollRun.thirteenth(year, month),
+            payment_date=date(year, month, 16),
+            employment=member,
+            employer=EMPLOYER,
+        )
     )
 
 

@@ -412,6 +412,35 @@
         "findings": [
           "Overtime is the work 'eseguito dopo l'orario giornaliero' and row a) pays 25% for the 'prime due ore' and 30% for the 'ore successive' (2017 text, p. 81; art. 5 ter of the 2026 renewal, p. 19, read on the page): the hours of a day. The engine now places them from the events of the day; the notes that called the tier unpaid are corrected."
         ]
+      },
+      {
+        "id": "2026-12-22-ai-orafi-argentieri-industria-federorafi-cometa-fund",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Cometa: art. 44 of the renewal of 23 December 2021 (p. 8, page image) and of the 2017 text (PDF pp. 69-70), with the fund's nota informativa Parte I and its vademecum for the employers, October 2026 (pp. 10-12).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2022/01/20211223-CCNL-Orafi-ipotesi-di-rinnovo-apprendistato-firmato.pdf",
+            "sha256": "4a1fd4cf94a8f21c9b15e6661dee94a3e8935da676911860c4582bf157a245f4"
+          },
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-orafi-argentieri-18-5-2017.pdf",
+            "sha256": "093a8610fb069f16df77cee5fec9e858568f2f3776bcf14013eb4673869dc45b"
+          },
+          {
+            "url": "https://www.cometafondo.it/wp-content/uploads/2026/10/Vademecum-Aziende.pdf",
+            "sha256": "ed597a09cf72a65a446fca5961de830f31def2c9a6851b82771e0d919cfc9ebd"
+          }
+        ],
+        "findings": [
+          "The fund was not modelled: employer 2% (2.2% under 35), worker 1.2%, and the one-off fee of 5.16 EUR each of art. 44."
+        ]
       }
     ]
   },
@@ -609,7 +638,119 @@
           "review_id": "2026-10-18-ai-accrual-rule"
         }
       }
-    }
+    },
+    "employer_funds": [
+      {
+        "code": "COMETA",
+        "description": "Cometa - Fondo nazionale pensione complementare per i lavoratori dell'industria metalmeccanica, della installazione di impianti e dei settori affini",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": null,
+              "value": "0.02"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2018-04-01",
+              "valid_until": null,
+              "value": "0.012"
+            }
+          ]
+        },
+        "contribution_base": "contractual_minimum",
+        "young_member_rate": {
+          "periods": [
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": null,
+              "value": "0.022"
+            }
+          ]
+        },
+        "minimum_allowances": [
+          "IND_FUNZIONE",
+          "IND_FUNZIONE_QUADRI"
+        ],
+        "employee_base_above_minimum": "tfr_base",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "uploads-2022-01-20211223-ccnl-orafi-ipotesi-di-rinnovo-apprendistato-firmato-pdf",
+              "title": "https://www.uilmnazionale.it/wp-content/uploads/2022/01/20211223-CCNL-Orafi-ipotesi-di-rinnovo-apprendistato-firmato.pdf",
+              "kind": "associazione",
+              "url": "https://www.uilmnazionale.it/wp-content/uploads/2022/01/20211223-CCNL-Orafi-ipotesi-di-rinnovo-apprendistato-firmato.pdf",
+              "sha256": "4a1fd4cf94a8f21c9b15e6661dee94a3e8935da676911860c4582bf157a245f4"
+            },
+            "page": "8",
+            "section": "Disciplina comune, Art. 44 - Previdenza complementare",
+            "quote": "A decorrere dal 1° dicembre 2024, a favore dei lavoratori iscritti la contribuzione a carico azienda sarà elevata al 2% ragguagliata al valore cumulato di minimi tabellari, indennità di funzione quadri ed elemento retributivo per la 7ª categoria. [...] versando una contribuzione almeno pari all’1,2% del minimo contrattuale."
+          },
+          "transformation": "Employer 2%, 2.2% for a worker who joined after 31 December 2021 under the age of 35, worker at least 1.2%, on the minimo with the function allowance of the quadri and the elemento retributivo of the 7th category (allowances IND_FUNZIONE_QUADRI and IND_FUNZIONE of the bundle). A worker rate above the minimum is computed on the TFR base. The clause makes no exception for an apprentice, who has the same 2%.",
+          "note": "The fund's nota informativa, scheda 'I destinatari e i contributi' in force from 31 July 2026 (p. 3 of 4, https://www.cometafondo.it/, sha256 d8dd993e6b919b3454448d5aa2db63e184ba56d321d694eb2b632e514b5539d7), confirms 2% and 1.2% and computes a higher worker rate on the TFR pay; for an apprentice it prints 1.5% a side, which no text of the CCNL sets: the 2% of the clause, worker-favourable, is applied. The fund's vademecum for the employers (October 2026, p. 10) still prints the 1.6% in force before December 2024.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-22T20:27:24Z",
+            "effective_from": "2024-12-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-22T20:27:24Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-22-ai-orafi-argentieri-industria-federorafi-cometa-fund"
+          }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "5.16"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "5.16"
+              }
+            ]
+          },
+          "timing": "quarterly_window",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-orafi-argentieri-industria-2017",
+                "title": "CCNL Orafi, Argentieri e Orologiai - Industria (Federorafi), testo del 18 maggio 2017",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-orafi-argentieri-18-5-2017.pdf",
+                "sha256": "093a8610fb069f16df77cee5fec9e858568f2f3776bcf14013eb4673869dc45b"
+              },
+              "page": "69 (printed 67)",
+              "section": "Disciplina comune, Art. 44 - Previdenza complementare",
+              "quote": "All’atto dell’iscrizione del singolo lavoratore a Cometa si procederà al versamento di un importo di 5,16 euro a carico azienda e di 5,16 euro a carico lavoratore a titolo di quota di iscrizione."
+            },
+            "transformation": "Employer 5.16 and worker 5.16, once, with the first contribution: the month after the joining for a worker who joins in the month of the hiring; for one already in service April, July, October or January, at least two months later.",
+            "note": "The month is the one of the fund's vademecum for the employers (October 2026, sha256 ed597a09cf72a65a446fca5961de830f31def2c9a6851b82771e0d919cfc9ebd, pp. 10-12), which covers the orafi: the fee is paid 'contestualmente al primo versamento'. A new hire is read as one who joins in the month of the hiring. A worker already a member of the fund owes none. valid_from is the first day of the bundled tax year.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-22T20:27:24Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T20:27:24Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-orafi-argentieri-industria-federorafi-cometa-fund"
+            }
+          }
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -2551,7 +2692,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2022/01/20211223-CCNL-Orafi-ipotesi-di-rinnovo-apprendistato-firmato.pdf",
     "verification_status": "unverified",
-    "source_hash": "301cb5396ce7307d779f88cae8a36a66ac7a3d211111280d1434ed1c317804dd",
+    "source_hash": "264babb40127869d98e4b17a7bb45d124fc3d5b1d28876c3a88f3b0376fa5c8f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

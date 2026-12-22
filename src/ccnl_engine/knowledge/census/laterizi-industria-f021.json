@@ -857,7 +857,8 @@
       "calculation": "pension_contribution",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_laterizi_arco_altea_text.py::test_arco_on_the_minimum_contingenza_and_edr[march-2026]"
+        "tests/knowledge/ccnl_engine/fund/test_laterizi_arco_altea_text.py::test_arco_on_the_minimum_contingenza_and_edr[march-2026]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_enrolment_fees_text.py::test_arco_of_the_worker_alone"
       ],
       "remediation": "Recheck art. 55 at the next renewal."
     },

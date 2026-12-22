@@ -1738,11 +1738,13 @@
         "section": "Art. 104"
       },
       "discriminant": "life_cover_0_24",
-      "rule": "ccnl/lavanderie-industriali-assosistema:supplementary_pension",
-      "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement employer Previmoda death/disability insurance contribution of 0.24% of ERN from May 2025 per signed renewal Art. 104; collect variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_previmoda_text.py::test_lavanderie_in_the_month_after_the_joining"
+      ],
+      "remediation": "Recheck art. 104 at the next renewal. The employer rate of the bundle, 2.24%, holds the 0.24%; the exemption of an employer with an insurance of its own is not modelled."
     },
     {
       "id": "supplementary_pension_matched_2",
@@ -1753,11 +1755,13 @@
         "section": "Art. 102"
       },
       "discriminant": "matched_2",
-      "rule": "ccnl/lavanderie-industriali-assosistema:supplementary_pension",
-      "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement supplementary_pension/matched_2 from Art. 102 including conditions and values; collect a variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_previmoda_text.py::test_lavanderie_in_the_month_after_the_joining"
+      ],
+      "remediation": "Recheck art. 102 at the next renewal: the ERN is read as the retribuzione di modulo; 2.10% of the employer from January 2028."
     },
     {
       "id": "supplementary_pension_tfr_post1993_full",
