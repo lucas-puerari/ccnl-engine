@@ -229,6 +229,23 @@ def test_a_local_value_stands_in_for_the_share() -> None:
     assert decision.inputs == {"live_in": "lodging", "stated_value": Decimal("150.00")}
 
 
+@pytest.mark.parametrize("second", ["lodging", "one_meal"])
+def test_a_run_values_one_live_in_board(second: str) -> None:
+    """Each event is worth the whole month: a second one would count twice."""
+    first = BoardTakenEvent(_DAY, live_in="lodging", live_in_charged=True)
+    other = BoardTakenEvent(_DAY, live_in=second, live_in_charged=True)
+    with pytest.raises(InvalidInputError, match=rf"^.*\(lodging, {second}\)"):
+        _run(first, other)
+
+
+def test_counted_meals_go_with_a_live_in_board() -> None:
+    """Meals paid one by one are a different board: two events, both withheld."""
+    lodging = BoardTakenEvent(_DAY, live_in="lodging", live_in_charged=True)
+    meals = BoardTakenEvent(_DAY, meals=2, meal_price=Decimal(5))
+
+    assert _run(lodging, meals).period_net == _run(lodging).period_net - 10
+
+
 def test_an_unstated_charge_blocks_and_moves_nothing() -> None:
     """Neither withheld nor in the TFR base, with a missing_fact blocker."""
     plain = _run()
