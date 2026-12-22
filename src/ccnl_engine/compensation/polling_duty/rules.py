@@ -5,7 +5,9 @@ The quota is the monthly pay of a full month at the worker's hours
 the daily divisor of the CCNL: the one of its absence rule (Commercio art.
 214: 26 "in tutti i casi") or, for a CCNL that deducts absences by the hour,
 the one of its clause on the holidays on a Sunday, which pays the same
-further day.  A CCNL without either and a worker paid by the hour have no
+further day.  The monthly pay holds the pay share of an agreed diaria (Commercio,
+operatori di vendita art. 11): the day is one of work "a tutti gli effetti"
+(art. 170).  A CCNL without either and a worker paid by the hour have no
 daily quota.
 """
 
@@ -17,6 +19,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.policies import DAILY_DIVISORS
 from ccnl_engine.compensation.sunday_holiday.rules import clause_of, monthly_pay
+from ccnl_engine.variable_pay.travel.agreed.services import run_pay_share
 
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
@@ -29,7 +32,8 @@ class PollingDutyTerms:
     """What a day of electoral duty is paid on.
 
     Attributes:
-        monthly: Monthly pay of a full month at the worker's hours.
+        monthly: Monthly pay of a full month at the worker's hours, with the
+            pay share of an agreed diaria.
         divisor: Daily divisor of the CCNL; ``None`` without a daily quota.
     """
 
@@ -55,4 +59,5 @@ def polling_duty_terms(ctx: RunContext) -> PollingDutyTerms:
         The monthly pay of a full month, whatever part of the month is
         employed, and the daily divisor of the CCNL.
     """
-    return PollingDutyTerms(monthly_pay(ctx.regular_chain, frozenset()), _divisor(ctx))
+    monthly = monthly_pay(ctx.regular_chain, frozenset()) + run_pay_share(ctx)
+    return PollingDutyTerms(monthly, _divisor(ctx))

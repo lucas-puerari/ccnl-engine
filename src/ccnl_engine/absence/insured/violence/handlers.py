@@ -11,7 +11,8 @@ the days covered by figurative contributions).  The deducted days keep the
 TFR base, and the leave counts for the seniority, the ferie, the 13th and
 the TFR (art. 24 c. 4): the days do not suspend the accruals.  The days a
 CCNL adds after the statutory 90 are the employer's, paid back at its rate
-of the deduction (``absence_integration_item``: ordinary pay).
+of the deduction (``absence_integration_item``: ordinary pay).  The pay share
+of an agreed diaria is a line of its own, the employer's on every day.
 
 The daily base holds the daily share of the extra months of the CCNL, as
 the maternity base of art. 23 c. 2 does, while the employer still pays the
@@ -34,7 +35,7 @@ from ccnl_engine.absence.insured.hours.rules import hours_pay
 from ccnl_engine.absence.insured.posting.services import post_lines
 from ccnl_engine.absence.insured.rules import InsuredPay
 from ccnl_engine.absence.insured.violence.inputs import FEATURE
-from ccnl_engine.absence.insured.violence.rules import split_leave
+from ccnl_engine.absence.insured.violence.rules import agreed_pay, split_leave
 from ccnl_engine.decision.models import CalculationIssue
 from ccnl_engine.pay_item.rounding.policies import money
 
@@ -138,22 +139,22 @@ def _handle_gender_violence_leave(
         hourly, hour_units = _ZERO, _ZERO
     inps_days = sum((s.inps for s in shares), _ZERO)
     indemnity = money(rates.indemnity_rate * daily * inps_days)
-    own = (
-        _ZERO
-        if rules is None
-        else _employer_pay(shares, event, terms.pay, ctx, rules.employer_rate)
-    )
+    rate = _ZERO if rules is None else rules.employer_rate
+    own = _employer_pay(shares, event, terms.pay, ctx, rate)
+    monthly_hours = terms.hourly_divisor * (terms.part_time or Decimal(1))
+    diaria = money(agreed_pay(shares, hours, terms.pay, monthly_hours, rate))
     effect = post_lines(
         (
             ("abs", -deduction, _INTEGRATION, units),
             ("habs", -hourly, _INTEGRATION, hour_units),
             ("inps", indemnity, "maternity_item", inps_days),
             ("own", own, _INTEGRATION, sum((s.employer for s in shares), _ZERO)),
+            ("diaria", diaria, _INTEGRATION, sum((s.leave for s in shares), _ZERO)),
         ),
         ctx,
     )
     pay = InsuredPay(
-        units + hour_units, deduction + hourly, indemnity, len(shares), own
+        units + hour_units, deduction + hourly, indemnity, len(shares), own + diaria
     )
     effect.decisions = [
         _decision(

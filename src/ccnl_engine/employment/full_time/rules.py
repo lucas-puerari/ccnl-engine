@@ -1,4 +1,4 @@
-"""The full-time week of an hourly-paid domestic employment, when not stated.
+"""The full-time week of an employment, and the part-time ratio it gives.
 
 The non-convivente is paid by the hour (table C of the CCNL of 28 October
 2025, "valori orari"); the bundle states the minimum as the pay of its full
@@ -17,6 +17,7 @@ time is kept; contracted hours above the CCNL week keep the missing full time
 from __future__ import annotations
 
 from dataclasses import replace
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.fact.inputs import WeeklyHours
@@ -25,7 +26,20 @@ if TYPE_CHECKING:
     from ccnl_engine.period.context.agreement.services import RunContract
     from ccnl_engine.period.requests import PeriodCalculationRequest
 
-__all__ = ["with_contract_full_time"]
+__all__ = ["part_time_ratio", "with_contract_full_time"]
+
+
+def part_time_ratio(request: PeriodCalculationRequest) -> Decimal | None:
+    """Return the weekly over the full-time hours of a part-time worker.
+
+    Returns:
+        The ratio below one, ``None`` for a full-time worker or when either
+        hours are not stated.
+    """
+    weekly, full = request.weekly_hours, request.full_time_weekly_hours
+    if weekly is None or full is None or weekly.value >= full.value:
+        return None
+    return Decimal(weekly.value) / Decimal(full.value)
 
 
 def with_contract_full_time(

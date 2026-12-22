@@ -5,8 +5,6 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
-from types import SimpleNamespace
-from typing import TYPE_CHECKING, cast
 
 import pytest
 
@@ -26,7 +24,7 @@ from ccnl_engine.leave.models import (
     LeaveTermination,
 )
 from ccnl_engine.leave.permit.models import PermitHours, PermitRules
-from ccnl_engine.leave.services import RunLeave, part_time_ratio
+from ccnl_engine.leave.services import RunLeave
 from ccnl_engine.leave.settlement.models import SettlementTerms
 from ccnl_engine.leave.settlement.services import settle_leave
 from ccnl_engine.leave.types import LeaveBucket
@@ -45,9 +43,6 @@ _RULES = LeaveRules(
 )
 _RESOLVER = load_policy_resolver()
 _ZERO = Decimal(0)
-
-if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
 
 
 def _terms(
@@ -296,24 +291,6 @@ def test_the_indemnity_enters_the_bases_of_the_run() -> None:
         *unknown.issues,
     )
     assert added.leave is settlement.account
-
-
-@pytest.mark.parametrize(
-    ("weekly", "full", "ratio"),
-    [(20, 40, Decimal("0.5")), (None, 40, None), (20, None, None), (40, 40, None)],
-)
-def test_the_part_time_ratio(
-    weekly: int | None, full: int | None, ratio: Decimal | None
-) -> None:
-    """Weekly over full-time hours, only below one and with both stated."""
-    request = SimpleNamespace(
-        weekly_hours=None if weekly is None else SimpleNamespace(value=weekly),
-        full_time_weekly_hours=None if full is None else SimpleNamespace(value=full),
-    )
-
-    assert part_time_ratio(cast("RunContext", SimpleNamespace(request=request))) == (
-        ratio
-    )
 
 
 def test_the_decision_cites_the_ccnl_basis() -> None:

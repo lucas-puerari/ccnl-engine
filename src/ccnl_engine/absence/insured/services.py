@@ -8,8 +8,8 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.rules import MonthPay
 from ccnl_engine.compensation.hourly.absence.rules import absence_terms
+from ccnl_engine.employment.full_time.rules import part_time_ratio
 from ccnl_engine.employment.inputs import Apprentice, Permanent
-from ccnl_engine.leave.services import part_time_ratio
 from ccnl_engine.sickness.services import sickness_terms
 
 if TYPE_CHECKING:
@@ -164,7 +164,7 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
         permanent=isinstance(ctx.request.contract_type, Permanent),
         apprentice=isinstance(ctx.request.contract_type, Apprentice),
         hourly_clause=None if work is None else work.parental_hourly,
-        part_time=part_time_ratio(ctx),
+        part_time=part_time_ratio(ctx.request),
         rule=f"{name}:work_rules.insured_absence",
         rule_version=(
             str(competence.year) if ccnl.ruleset is None else ccnl.ruleset.version
