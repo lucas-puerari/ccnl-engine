@@ -332,6 +332,17 @@
       "description": "Prezzo del vitto e dell'alloggio forniti dal datore e trattenuto sul netto (CCNL Turismo Allegato 1 lett. d, FIPE Allegato C): non valutabile ai fini contrattuali ed assicurativi"
     },
     {
+      "feature": "disciplinary_fine",
+      "layer": "net",
+      "implementation": "native",
+      "applies_when": "event",
+      "handler": "event",
+      "evidence": "derived",
+      "variants": [],
+      "required_facts": [],
+      "description": "Multa disciplinare trattenuta sul netto, entro quattro ore di retribuzione base (art. 7 c. 4 L. 300/1970; Commercio art. 242): non riduce l'imponibile IRPEF né la base INPS"
+    },
+    {
       "feature": "union_dues",
       "layer": "net",
       "implementation": "native",

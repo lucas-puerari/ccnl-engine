@@ -35,6 +35,7 @@ from ccnl_engine.event.facade import (
     BoardTakenEvent,
     BonusEvent,
     DisabilityPermitEvent,
+    DisciplinaryFineEvent,
     ExtraordinaryLeaveEvent,
     FlexibilityWeekEvent,
     FringeEvent,
@@ -67,6 +68,7 @@ from ccnl_engine.event.handlers import (
 )
 from ccnl_engine.leave.flexibility.handlers import _handle_flexibility_week
 from ccnl_engine.leave.handlers import _handle_leave_taken
+from ccnl_engine.personal_withholding.fine.handlers import _handle_disciplinary_fine
 from ccnl_engine.sickness.handlers import (
     _handle_sickness_episode,
 )
@@ -120,6 +122,7 @@ _HANDLER_REGISTRY: dict[type, _EventHandlerFn] = {
     WorkInjuryEvent: _handle_work_injury,
     BoardLodgingEvent: _handle_board_lodging,
     BoardTakenEvent: _handle_board_taken,
+    DisciplinaryFineEvent: _handle_disciplinary_fine,
     MealIndennityEvent: _handle_meal_indennity,
     HardshipWorkEvent: _handle_hardship_work,
     TrainingHoursEvent: _handle_training_hours,

@@ -106,6 +106,7 @@ from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.pension_fund.inputs import NoPensionFund, PensionFundEnrolment
 from ccnl_engine.period.facts.holiday import PaidHolidayDays
 from ccnl_engine.period.inputs import PeriodFacts, PeriodInput
+from ccnl_engine.personal_withholding.fine.inputs import DisciplinaryFineEvent
 from ccnl_engine.personal_withholding.inputs import (
     PersonalWithholding,
     PersonalWithholdingKind,
@@ -200,6 +201,7 @@ _EVENTS: dict[type, WorkEvent] = {
         BoardLodgingEvent(_DAY, 5),
         MealIndennityEvent(_DAY, 5),
         BoardTakenEvent(_DAY, meals=2, meal_price=Decimal("1.50")),
+        DisciplinaryFineEvent(_DAY, Decimal("12.50")),
         HardshipWorkEvent(
             _DAY, Decimal(8), ("galleria_fronte",), {"galleria_fronte": Decimal("0.4")}
         ),

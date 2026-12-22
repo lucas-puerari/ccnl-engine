@@ -37,6 +37,7 @@ from ccnl_engine.event.types import WORK_EVENT_TYPES, WorkEvent
 from ccnl_engine.leave.flexibility.inputs import FlexibilityWeekEvent
 from ccnl_engine.leave.inputs import LeaveTakenEvent
 from ccnl_engine.leave.types import LeaveBucket
+from ccnl_engine.personal_withholding.fine.inputs import DisciplinaryFineEvent
 from ccnl_engine.sickness.models import SicknessEpisode
 from ccnl_engine.termination.inputs import TerminationTFREvent
 from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
@@ -72,6 +73,7 @@ __all__ = [
     "BoardTakenEvent",
     "BonusEvent",
     "DisabilityPermitEvent",
+    "DisciplinaryFineEvent",
     "ExtraordinaryLeaveEvent",
     "FlexibilityWeekEvent",
     "FringeEvent",

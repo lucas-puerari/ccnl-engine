@@ -67,7 +67,7 @@ on unverified sources, or be well sourced and not cleared for production.
 - ✅ `pension_fund_contribution` (native)
 - ✅ `assistance_contribution` (native)
 
-**Scenario features: computed when the request declares the event, the fact or the termination** (31):
+**Scenario features: computed when the request declares the event, the fact or the termination** (32):
 
 - ✅ `maternity_leave` (native)
 - ✅ `paternity_leave` (native)
@@ -86,6 +86,7 @@ on unverified sources, or be well sourced and not cleared for production.
 - ✅ `termination_tfr` (native)
 - 📝 `contract_renewal_arrears` (caller_supplied)
 - 📝 `board_price` (caller_supplied)
+- ✅ `disciplinary_fine` (native)
 - 📝 `territorial_supplement` (caller_supplied)
 - 📝 `company_supplement` (caller_supplied)
 - 📝 `overtime` (caller_supplied)

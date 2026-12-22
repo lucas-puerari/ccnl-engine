@@ -24,6 +24,7 @@ from ccnl_engine.compensation.hardship.inputs import HardshipWorkEvent
 from ccnl_engine.compensation.meal.inputs import MealIndennityEvent
 from ccnl_engine.leave.flexibility.inputs import FlexibilityWeekEvent
 from ccnl_engine.leave.inputs import LeaveTakenEvent
+from ccnl_engine.personal_withholding.fine.inputs import DisciplinaryFineEvent
 from ccnl_engine.sickness.models import SicknessEpisode
 from ccnl_engine.termination.inputs import TerminationTFREvent
 from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
@@ -79,6 +80,7 @@ WorkEvent = (
     | FlexibilityWeekEvent
     | BoardLodgingEvent
     | BoardTakenEvent
+    | DisciplinaryFineEvent
     | MealIndennityEvent
     | HardshipWorkEvent
     | TrainingHoursEvent
@@ -115,6 +117,7 @@ WORK_EVENT_TYPES: tuple[type[WorkEvent], ...] = (
     FlexibilityWeekEvent,
     BoardLodgingEvent,
     BoardTakenEvent,
+    DisciplinaryFineEvent,
     MealIndennityEvent,
     HardshipWorkEvent,
     TrainingHoursEvent,
