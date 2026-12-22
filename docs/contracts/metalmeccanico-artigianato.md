@@ -34,9 +34,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-0 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-11-19 |
-| **Last review** | 2026-12-11 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2026-11-01 |
 
 ## Review history
@@ -87,6 +87,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | The INPS rates of the artigianato employees against the INPS tables of 2007 and 2013 and circ. 70/2023. | corrected | The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). |
 | 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | The note named the engine limitation dual_apprenticeship_contributions, resolved: it now states the INPS contributions the engine applies to first- and third-level apprentices (INPS circ. 108/2018 par. 3.4). |
 | 2026-12-11 | coding-agent (ai) | Level 1Q and level 1 monthly allowances, checked against the EBNA 2021 and 2026 sector tables using pdftotext. | corrected | 2021 PDF p. 107 and 2026 PDF p. 149 both state EUR 70 monthly for 1Q and EUR 50 monthly only for level 1 with funzioni direttive; neither supplies an original start date or separate incidence rules. The 2022-01-01 start follows the earliest modelled table. The level-1 allowance is explicitly not scaled by apprenticeship percentage; apprentice entitlement remains a provisional reading. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Arts. 62 and 67 of the CCNL Area Meccanica (EBNA print of 2026, PDF pp. 192, 202), with the quadri (p. 120), the goldsmiths (arts. 75 and 80, pp. 212, 222) and the articles of the other sectors (pp. 223, 232, 242). | corrected | The earlier reading had only art. 66 of the renewal of 2024 (operai); the 2026 print has the impiegati table in art. 67.<br>Art. 62 gives the 2 bis the terms of the third and fourth category by a sentence of its own; an operaio of level 2 and an impiegato of 2 bis have none. |
 
 ## Salary table
 
@@ -351,6 +352,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     FIRST- AND THIRD-LEVEL APPRENTICES (Art. 26, accordo interconfederale 1 febbraio 2018): modelled in dual_apprenticeship (first level 45/55/60/70% by year at the conventional level, third level 70% then 80% of the tabellare by half, or 80%; training at the employer 10% of the work pay, school hours unpaid). The INPS contributions of these apprentices are those of D.Lgs. 81/2015 artt. 43 and 45: a third-level apprentice pays those of the professionalising one, a first-level one the employer rate of INPS circ. 108/2018 par. 3.4 (5%, or the 1.5% and 3% of a firm with up to nine employees in the first two years), without NASpI, the 0.30% and the dismissal contribution.
     
     SICKNESS OF THE IMPIEGATI (Art. 73, PDF p. 147): the whole gross pay for 2 months and half for the next 4 up to 5 years of seniority, the whole for 3 months and half for the next 5 above, per illness; job kept 6 or 8 months for one illness and 10 months in the 24 before (work_rules.sickness_rules_by_category). The operai keep the rule of Art. 61.
+    
+    TERMINATION NOTICE, limits: the notice of the impiegati, 'anche se sostituito dalla corrispondente indennità, è computato nell'anzianità agli effetti del trattamento di fine rapporto' (art. 67, p. 202), a sentence the operai article does not have: the indemnity is kept out of the TFR base for all. The restoration of cultural heritage (art. 81, p. 223) and the dental laboratories (arts. 91 and 99, pp. 232, 242) have tables of their own and other pay scales, not in this bundle. Levels 3 to 6 hold operai and impiegati: Employment.category selects the ladder. Notices given to operai before 1 March 2025 had other terms, not encoded.
     
     INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them. The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json).
     
