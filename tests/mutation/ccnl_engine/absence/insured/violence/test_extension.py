@@ -173,3 +173,71 @@ def test_split_events_without_common_days_are_accepted() -> None:
         Decimal("138.58"),
         Decimal("138.58"),
     ]
+
+
+class _NoHourlyBase(BundledKnowledgeRepository):
+    """Commercio without the source of its hourly base."""
+
+    def load_ccnl(self, ccnl_id: str) -> CCNL:
+        ccnl = load_ccnl(ccnl_id)
+        work = ccnl.work_rules
+        assert work is not None
+        assert work.time_supplements is not None
+        supplements = work.time_supplements.model_copy(
+            update={"hourly_base_provenance": None}
+        )
+        work = work.model_copy(update={"time_supplements": supplements})
+        return ccnl.model_copy(update={"work_rules": work})
+
+
+class _NoAbsenceRules(BundledKnowledgeRepository):
+    """Commercio with no absence rule, so no daily quota."""
+
+    def load_ccnl(self, ccnl_id: str) -> CCNL:
+        ccnl = load_ccnl(ccnl_id)
+        assert ccnl.work_rules is not None
+        rules = ccnl.work_rules.model_copy(update={"absence_rules": None})
+        return ccnl.model_copy(update={"work_rules": rules})
+
+
+def test_hours_without_an_hourly_base_post_only_the_days() -> None:
+    """No hourly base: the whole days are paid, the hours raise an issue."""
+    hours = (LeaveHours(date(2026, 3, 9), Decimal(4)),)
+    result = _run(
+        _leave(days=_WEEK, hours=hours),
+        engine=PayrollEngine(repository=_NoHourlyBase()),
+    )
+
+    assert _items(result, "absence_deduction") == [Decimal("342.63")]
+    assert _items(result, "maternity_item") == [Decimal("381.08")]
+    (issue,) = (i for i in result.issues if i.capability == "gender_violence_leave")
+    assert (issue.code, issue.status) == (
+        "gender_violence_hours_underived",
+        "incomplete",
+    )
+
+
+def test_employer_hours_without_an_hourly_base_pay_nothing() -> None:
+    """Past the 90 days an hourly day without a base is neither deducted nor paid."""
+    hours = (LeaveHours(date(2026, 3, 9), Decimal(4)),)
+    result = _run(
+        _leave(hours=hours, days_taken_before=Decimal(90)),
+        engine=PayrollEngine(repository=_NoHourlyBase()),
+    )
+
+    assert _items(result, "absence_deduction") == []
+    assert _items(result, "absence_integration_item") == []
+    assert "gender_violence_hours_underived" in {i.code for i in result.issues}
+
+
+def test_without_a_daily_quota_the_leave_posts_nothing() -> None:
+    """No absence rule: the days cannot be deducted, the run is incomplete."""
+    result = _run(
+        _leave(days=_WEEK), engine=PayrollEngine(repository=_NoAbsenceRules())
+    )
+
+    issue = next(
+        i for i in result.issues if i.code == "insured_absence_without_daily_quota"
+    )
+    assert issue.capability == "gender_violence_leave"
+    assert not any(d.capability == "gender_violence_leave" for d in result.decisions)
