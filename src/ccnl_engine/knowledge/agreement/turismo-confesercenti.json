@@ -7397,7 +7397,7 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=257",
     "verification_status": "unverified",
-    "source_hash": "3e2216b369f54473c5820987881ececd374ae3a27acace19373c8dc6f99ef084",
+    "source_hash": "265f7644fa189717df9a27b7579f0a5297f29b5361adacdfd10e18c2cad2e24c",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -7450,7 +7450,95 @@
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Straordinario festivo e domenicale",
+          "description": "Straordinario festivo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-246905",
+                "title": "CCNL Turismo (Confesercenti), testo firmato, CNEL accordo 246905, scansione",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+                "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+              },
+              "page": "163",
+              "section": "Art. 226 cc. 1-2 (straordinario); art. 227 c. 1 (festività) - aziende alberghiere",
+              "quote": "[Art. 226] 1. Il lavoro straordinario diurno è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento. 2. Il lavoro straordinario notturno è compensato con la retribuzione ragguagliata ad ore maggiorata del 60 per cento. [...] [Art. 227] 1. Al personale che presta la propria opera nelle festività di cui all'art. 134 è dovuta, oltre alla normale retribuzione, quella per le ore di servizio effettivamente prestate, con la maggiorazione del 20 per cento per lavoro festivo."
+            },
+            "transformation": "The 30% by day of art. 226 plus the 20% of art. 227 for the overtime of a festività: 50%, by maintainer decision of 2026-12-23. The clause keeps from adding up only the overtime at night and the ordinary work at night. The same words for the campsites (arts. 272 and 273, pp. 186-187), the public establishments (arts. 298 and 299, pp. 205-206), the beaches (arts. 357 and 358, p. 233) and the day hotels (arts. 381 and 382, pp. 247-248). The travel agencies have bands of their own.",
+            "note": "The reading not taken: the overtime premium absorbs the 20%, 30% by day and 60% at night. Ten hours of a level 4 on 15 August 2026 would be 128.16 by day and 157.74 at night, in place of 147.88 and 177.46.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:30:30Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:30:30Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-turismo-confesercenti-holiday-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO",
+          "description": "Straordinario notturno festivo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.80"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-246905",
+                "title": "CCNL Turismo (Confesercenti), testo firmato, CNEL accordo 246905, scansione",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+                "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+              },
+              "page": "163",
+              "section": "Art. 226 cc. 1-2 (straordinario); art. 227 c. 1 (festività) - aziende alberghiere",
+              "quote": "[Art. 226] 1. Il lavoro straordinario diurno è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento. 2. Il lavoro straordinario notturno è compensato con la retribuzione ragguagliata ad ore maggiorata del 60 per cento. [...] [Art. 227] 1. Al personale che presta la propria opera nelle festività di cui all'art. 134 è dovuta, oltre alla normale retribuzione, quella per le ore di servizio effettivamente prestate, con la maggiorazione del 20 per cento per lavoro festivo."
+            },
+            "transformation": "The 60% at night of art. 226 plus the 20% of art. 227 for the overtime of a festività: 80%, by maintainer decision of 2026-12-23. The clause keeps from adding up only the overtime at night and the ordinary work at night. The same words for the campsites (arts. 272 and 273, pp. 186-187), the public establishments (arts. 298 and 299, pp. 205-206), the beaches (arts. 357 and 358, p. 233) and the day hotels (arts. 381 and 382, pp. 247-248). The travel agencies have bands of their own.",
+            "note": "The reading not taken: the overtime premium absorbs the 20%, 30% by day and 60% at night. Ten hours of a level 4 on 15 August 2026 would be 128.16 by day and 157.74 at night, in place of 147.88 and 177.46.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:30:30Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:30:30Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-turismo-confesercenti-holiday-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_RIPOSO",
+          "description": "Straordinario diurno nel giorno di riposo settimanale",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -7462,7 +7550,7 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "rest_day"
           ],
           "provenance": {
             "status": "verified",
@@ -7478,16 +7566,16 @@
               "section": "Art. 226 cc. 1-2 (alberghi); art. 298 c. 1 (pubblici esercizi)",
               "quote": "Art. 226 (Lavoro straordinario) 1. Il lavoro straordinario diurno è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento. 2. Il lavoro straordinario notturno è compensato con la retribuzione ragguagliata ad ore maggiorata del 60 per cento. [...] Art. 298 (Maggiorazione per lavoro straordinario) 1. Il lavoro straordinario è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento se diurno o 60 per cento se notturno."
             },
-            "transformation": "No festivo overtime rate outside the agenzie di viaggio (40%, art. 394 c. 2): the daytime overtime 30% applies; the ordinary festivo 20% is a separate band.",
+            "transformation": "Overtime of the weekly rest day: the 30% of the overtime by day. The 20% of art. 227 is for the festività of art. 134 alone.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-04T00:00:00Z",
-              "effective_from": "2024-07-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:30:30Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:30:30Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-turismo-confesercenti-overtime"
+              "review_id": "2026-12-23-ai-turismo-confesercenti-holiday-overtime"
             }
           }
         },
@@ -7623,6 +7711,98 @@
               "verified_at": "2026-12-05T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-05-ai-turismo-confesercenti-comparti"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO_AGENZIE",
+          "description": "Agenzie di viaggio: straordinario notturno festivo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "subsectors": [
+            "agenzie_viaggio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-246905",
+                "title": "CCNL Turismo (Confesercenti), testo firmato, CNEL accordo 246905, scansione",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+                "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+              },
+              "page": "257-258",
+              "section": "Art. 394 cc. 1-3, 5 (agenzie di viaggio)",
+              "quote": "1. Il lavoro straordinario è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento. 2. Salvo quanto disposto dal successivo articolo le ore straordinarie di lavoro prestato nei giorni festivi verranno retribuite con la retribuzione ragguagliata ad ore maggiorata del 40 per cento. 3. Le ore straordinarie di lavoro prestate la notte - intendendosi per tali quelle effettuate dalle ore ventidue alle ore sei del mattino, sempre che non si tratti di turni regolari di servizio - verranno retribuite con la retribuzione ragguagliata ad ore maggiorata del 50 per cento. [...] 5. Le varie maggiorazioni previste dal presente articolo non sono cumulabili fra loro."
+            },
+            "transformation": "Night overtime on a festività in a travel agency: the 50% of the night alone. C. 5: \"Le varie maggiorazioni previste dal presente articolo non sono cumulabili fra loro\", so the higher one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:30:30Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:30:30Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-turismo-confesercenti-holiday-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_RIPOSO_AGENZIE",
+          "description": "Agenzie di viaggio: straordinario nel giorno di riposo settimanale",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "rest_day"
+          ],
+          "subsectors": [
+            "agenzie_viaggio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-246905",
+                "title": "CCNL Turismo (Confesercenti), testo firmato, CNEL accordo 246905, scansione",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+                "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+              },
+              "page": "257-258",
+              "section": "Art. 394 cc. 1-3, 5 (agenzie di viaggio)",
+              "quote": "1. Il lavoro straordinario è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento. 2. Salvo quanto disposto dal successivo articolo le ore straordinarie di lavoro prestato nei giorni festivi verranno retribuite con la retribuzione ragguagliata ad ore maggiorata del 40 per cento. 3. Le ore straordinarie di lavoro prestate la notte - intendendosi per tali quelle effettuate dalle ore ventidue alle ore sei del mattino, sempre che non si tratti di turni regolari di servizio - verranno retribuite con la retribuzione ragguagliata ad ore maggiorata del 50 per cento. [...] 5. Le varie maggiorazioni previste dal presente articolo non sono cumulabili fra loro."
+            },
+            "transformation": "Overtime of the weekly rest day in a travel agency: 40%, read as work \"nei giorni festivi\" (art. 394 c. 2), which the article does not limit to the festività (general criterion). The reading not taken: the 30% of c. 1.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:30:30Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:30:30Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-turismo-confesercenti-holiday-overtime"
             }
           }
         }
@@ -8743,6 +8923,29 @@
         ],
         "findings": [
           "Art. 117 c. 1 and c. 4, art. 142: the list of the festività holds the 'S. Patrono della città', and 'a tutto il personale assente nelle giornate di festività, per riposo settimanale' a day of pay is owed: the weekly rest day, whatever day it is, over 26."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-turismo-confesercenti-holiday-overtime",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime on a holiday, at night on a holiday and on the weekly rest day: arts. 226-227 (p. 163), 272-273, 298-299, 357-358, 381-382 and, for the travel agencies, 394-395 (pp. 257-258), page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+            "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+          }
+        ],
+        "findings": [
+          "Overtime on a festività was paid 30%: 50% by day and 80% at night, by maintainer decision of 2026-12-23.",
+          "Night overtime on a festività had no band and stopped the run, in the travel agencies too (50%).",
+          "The rest day took the holiday band: it has its own, at the rate it had, 30% and 40% in the travel agencies."
         ]
       }
     ]
