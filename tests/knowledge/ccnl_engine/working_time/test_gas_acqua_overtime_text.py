@@ -4,7 +4,8 @@ CCNL 2025-2027, PDF p. 105, c. 12: "feriale diurno: 30%; feriale notturno: 35%;
 festivo diurno: 38%; festivo notturno: 45%"; c. 11: festivo is a festività "dai
 lavoratori non addetti a turni ovvero nel giorno stabilito di riposo per i
 lavoratori addetti a turni"; c. 16: it "non trova applicazione nei confronti dei
-lavoratori inquadrati nei livelli superiori al 6°".
+lavoratori inquadrati nei livelli superiori al 6°".  Art. 29 c. 2, p. 108: with the
+rest on another day "la domenica viene ad essere considerata giorno lavorativo".
 
 Level 4, March 2026: 2,287.08 / 167 = 13.6951 an hour, 54.7804 for four hours.
 """
@@ -76,8 +77,8 @@ def _paid(kind: OvertimeKind, level: str, shift: bool) -> Decimal:
         (_K.HOLIDAY, "4", False, "75.60"),
         (_K.NIGHT_HOLIDAY, "4", False, "79.43"),
         (_K.REST_DAY, "4", False, "75.60"),
-        (_K.SUNDAY, "4", False, "75.60"),
-        (_K.NIGHT_SUNDAY, "4", False, "79.43"),
+        (_K.SUNDAY, "4", False, "71.21"),
+        (_K.NIGHT_SUNDAY, "4", False, "73.95"),
         (_K.HOLIDAY, "4", True, "71.21"),
         (_K.SUNDAY, "4", True, "71.21"),
         (_K.REST_DAY, "4", True, "75.60"),

@@ -2374,7 +2374,7 @@
     "effective_until": null,
     "source": "https://sosvavsrl.it/media/attachments/2024/05/24/ccnl.pdf",
     "verification_status": "unverified",
-    "source_hash": "74bd1d2ad0831fc4a7cda0221fbeb44093b173243854de2242c45619358d0095",
+    "source_hash": "11c9f0d1aca67a3afe3ec19fa427e401e05daae80876de5b2b73a210fce6c935",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2413,7 +2413,7 @@
               "section": "Art. 27 c. 12",
               "quote": "lavoro straordinario feriale diurno: 30%"
             },
-            "transformation": "Weekday overtime by day: 30%.",
+            "transformation": "Weekday overtime by day: 30%. A Sunday with the rest on another day 'viene ad essere considerata giorno lavorativo' (art. 29 c. 2, p. 108), so it takes the weekday rate, 30%.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2465,7 +2465,7 @@
               "section": "Art. 27 c. 12",
               "quote": "lavoro straordinario feriale notturno: 35%"
             },
-            "transformation": "Weekday overtime at night: 35%.",
+            "transformation": "Weekday overtime at night: 35%. A Sunday with the rest on another day 'viene ad essere considerata giorno lavorativo' (art. 29 c. 2, p. 108), so it takes the weekday rate, 35% at night.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2501,11 +2501,10 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday",
-            "sunday"
+            "holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-gas-acqua-2025",
@@ -2518,7 +2517,7 @@
               "section": "Art. 27 cc. 11-12",
               "quote": "È considerato lavoro straordinario festivo quello compiuto in uno dei giorni riconosciuti festivi a norma dell’Art. 29 del presente CCNL dai lavoratori non addetti a turni ovvero nel giorno stabilito di riposo per i lavoratori addetti a turni. [...] lavoro straordinario festivo diurno: 38%"
             },
-            "transformation": "Overtime on a holiday by day: 38%. Art. 29 (p. 107) lists 'Tutte le domeniche (o i giorni destinati al riposo settimanale)': read so that a Sunday stays festivo with the rest on another day. The other reading, the rest day in its place, is 30%.",
+            "transformation": "Overtime on a holiday by day: 38%.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2555,11 +2554,10 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday",
-            "night_sunday"
+            "night_holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-gas-acqua-2025",
@@ -2572,7 +2570,7 @@
               "section": "Art. 27 cc. 11-12",
               "quote": "È considerato lavoro straordinario festivo quello compiuto in uno dei giorni riconosciuti festivi a norma dell’Art. 29 del presente CCNL dai lavoratori non addetti a turni ovvero nel giorno stabilito di riposo per i lavoratori addetti a turni. [...] lavoro straordinario festivo notturno: 45%"
             },
-            "transformation": "Overtime on a holiday at night: 45%. Art. 29 (p. 107) lists 'Tutte le domeniche (o i giorni destinati al riposo settimanale)': read so that a Sunday stays festivo with the rest on another day. The other reading, the rest day in its place, is 35%.",
+            "transformation": "Overtime on a holiday at night: 45%.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2648,7 +2646,7 @@
         },
         {
           "code": "OT_FESTIVITA_TURNISTI",
-          "description": "Straordinario diurno dei turnisti in una festività o di domenica",
+          "description": "Straordinario diurno dei turnisti in una festività",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -2660,8 +2658,7 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday",
-            "sunday"
+            "holiday"
           ],
           "provenance": {
             "status": "verified",
@@ -2677,60 +2674,7 @@
               "section": "Art. 27 cc. 11-12",
               "quote": "È considerato lavoro straordinario festivo quello compiuto in uno dei giorni riconosciuti festivi a norma dell’Art. 29 del presente CCNL dai lavoratori non addetti a turni ovvero nel giorno stabilito di riposo per i lavoratori addetti a turni. [...] lavoro straordinario feriale diurno: 30%"
             },
-            "transformation": "For a worker on shifts the overtime is festivo on the rest day alone: a holiday or a Sunday of the turn is feriale, 30%.",
-            "extraction": {
-              "method": "ai",
-              "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T14:24:08Z",
-              "effective_from": "2022-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T14:24:08Z",
-              "verification_status": "verified",
-              "review_id": "2026-12-23-ai-overtime-rates"
-            }
-          },
-          "hour_paid": true,
-          "shift_workers": true,
-          "levels": [
-            "1",
-            "2",
-            "3",
-            "4",
-            "5",
-            "6"
-          ]
-        },
-        {
-          "code": "OT_DOMENICA_NOTTE_TURNISTI",
-          "description": "Straordinario notturno dei turnisti di domenica",
-          "kind": "percentage",
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2022-01-01",
-                "valid_until": null,
-                "value": "0.35"
-              }
-            ]
-          },
-          "applies_to_kinds": [
-            "night_sunday"
-          ],
-          "provenance": {
-            "status": "verified",
-            "location": {
-              "source_document": {
-                "document_id": "ccnl-gas-acqua-2025",
-                "title": "CCNL Gas Acqua 2025-2027, testo coordinato",
-                "kind": "associazione",
-                "url": "https://www.smatorino.it/wp-content/uploads/2026/08/CCNL-GAS-ACQUA-2025.pdf",
-                "sha256": "a9bfe082f2d84f22b016c2423c6c041179ca9494b8f5d8dd57449d04b01c3292"
-              },
-              "page": "105",
-              "section": "Art. 27 cc. 11-12",
-              "quote": "È considerato lavoro straordinario festivo quello compiuto in uno dei giorni riconosciuti festivi a norma dell’Art. 29 del presente CCNL dai lavoratori non addetti a turni ovvero nel giorno stabilito di riposo per i lavoratori addetti a turni. [...] lavoro straordinario feriale notturno: 35%"
-            },
-            "transformation": "For a worker on shifts a Sunday of the turn is feriale: 35% at night.",
+            "transformation": "For a worker on shifts the overtime is festivo on the rest day alone: a holiday of the turn is feriale, 30%.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3978,7 +3922,7 @@
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "Overtime: art. 27, PDF p. 104 and 105 (p. 105 as a page image); art. 29, p. 107 (text layer).",
+        "scope": "Overtime: art. 27, PDF p. 104 and 105 (p. 105 as a page image); art. 29, p. 107 and 108 (page images).",
         "independence": "same_process",
         "checked": [
           "work_rules.time_supplements.overtime_bands"
@@ -3993,7 +3937,7 @@
         "findings": [
           "Levels 7, 8 and Q were paid every hour of overtime: art. 27 c. 16 leaves out the levels above the 6th.",
           "Overtime of a worker on shifts on a holiday of the turn was 38%: it is feriale, 30%, and the rest day is festivo.",
-          "Overtime on a Sunday with the rest on another day took the weekday rate: 38% and 45% off shifts.",
+          "Overtime on a Sunday with the rest on another day keeps the weekday rate, 30% and 35% at night: art. 29 c. 2 makes it a working day.",
           "30%, 35%, 38% and 45% match the text; the source was a company summary."
         ]
       }
