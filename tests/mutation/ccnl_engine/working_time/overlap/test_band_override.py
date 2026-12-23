@@ -191,6 +191,7 @@ class TestTerms:
             subsectors=("agenzie",),
             role="driver",
             shift_workers=True,
+            after_night_shift=Decimal(8),
             occasional=False,
         )
         assert overlap.overtime_terms(band) == (
@@ -201,6 +202,7 @@ class TestTerms:
             frozenset({WorkKind.WEEKDAY}),
             "driver",
             True,
+            Decimal(8),
             False,
         )
 

@@ -424,6 +424,31 @@
         "findings": [
           "Three service bands per level group, the same for a dismissal and a resignation; start on the 16th or the 1st; sickness and injury suspend the notice; indemnity out of the TFR."
         ]
+      },
+      {
+        "id": "2026-12-22-ai-assofarm-1c-2024",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Level 1C from 1 July 2024: Allegato B of the CCNL 2022-2024 (PDF p. 44) and of the renewal of 15 September 2026 (PDF p. 21).",
+        "independence": "same_process",
+        "checked": [
+          "levels.*.base_salary"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+            "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365"
+          },
+          {
+            "url": "https://www.assofarm.it/wp-content/uploads/2026/09/CCNL-Assofarm-2027-2029-firmato.pdf",
+            "sha256": "063a3548487866acce38f2771d8b29271b07a993c954294288b244854be1aae5"
+          }
+        ],
+        "findings": [
+          "The base pay of 1C was 2,266.37, the sum of the tranches; both tables print 2,266.38. The other ten levels match the columns of 1 July 2022, 2023 and 2024 on p. 44."
+        ]
       }
     ]
   },
@@ -1521,24 +1546,32 @@
           {
             "valid_from": "2024-07-01",
             "valid_until": "2026-10-01",
-            "value": "2266.37",
+            "value": "2266.38",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl2022-2024-signedcorrect-pdf",
-                  "title": "ccnl2022-2024-signedcorrect-pdf",
+                  "document_id": "farmacie-municipalizzate-assofarm-src-31dbf30a",
+                  "title": "farmacie-municipalizzate-assofarm: signed-2022.pdf",
                   "kind": "associazione",
-                  "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf"
+                  "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+                  "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365"
                 },
-                "section": "Tabella retributiva"
+                "page": "44",
+                "section": "Allegato B) - Tabella incrementi retribuzione base",
+                "quote": "1° livello C | 2.145,00 | 85,93 | 2.230,93 | 19,33 | 2.250.26 | 16,11 | 2.266,38 | 121,38"
               },
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
-              }
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-22T21:40:00Z",
+                "effective_from": "2024-07-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-22T21:40:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-22-ai-assofarm-1c-2024"
+              },
+              "transformation": "Column 'Retribuzione Base al 01.07.2024' of Allegato B, read on the page image. The printed 2,266.38 is a cent above 2,250.26 + 16.11; the printed pay governs, and the renewal of 15 September 2026 starts from it ('Retr. Base al 31.12.2024' 2.266,38, Allegato B, p. 21)."
             }
           },
           {
@@ -3805,7 +3838,7 @@
     "effective_from": "2022-07-01",
     "source": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
     "verification_status": "unverified",
-    "source_hash": "451540a889817300179d473973b858d748c80764eddd8325917bcafab8b31db2",
+    "source_hash": "f329c17354978a108b4eb79fed276c909446e26fe662ff266c8871e1132624de",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
