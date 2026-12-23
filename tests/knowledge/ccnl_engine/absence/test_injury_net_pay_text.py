@@ -110,10 +110,14 @@ def test_lavanderie() -> None:
 
 @pytest.mark.census("calzaturiero-assocalzaturifici")
 def test_calzaturiero() -> None:
-    """1,851.93 a month: 3 days 213.68; 5 days 356.14 less 263.00 / 0.9051."""
+    """1,851.93 a month: 3 days 213.68; 5 days 356.14 less 256.42 / 0.9051.
+
+    INAIL: 1,851.93 / 169 x 39 / 6 = 71.23 a day, x 60% x 6 = 256.42: 169 is
+    the divisor of the 39-hour week of art. 29 (p. 83).
+    """
     paid = _injury(_CALZATURIERO, "3", _MARCH)
     assert (paid["deduction"], paid["carenza"]) == ("569.83", "213.68")
-    assert (paid["indemnity"], paid["integration"]) == ("263.00", "65.57")
+    assert (paid["indemnity"], paid["integration"]) == ("256.42", "72.83")
     assert paid["indemnity_advanced"] == "no"
 
 

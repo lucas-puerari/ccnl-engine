@@ -37,7 +37,7 @@ if TYPE_CHECKING:
 
 __all__ = ["InsuredTerms", "insured_terms"]
 
-#: Full-time weekly hours of an employment that states none.
+#: Full-time weekly hours when neither the employment nor the CCNL states them.
 _DEFAULT_WEEKLY_HOURS = Decimal(40)
 _MONTHS = 12
 
@@ -53,7 +53,8 @@ class InsuredTerms:
         rates: The statutory indemnities.
         rules: The CCNL treatment, ``None`` when the CCNL states none.
         hourly_divisor: CCNL monthly hours, for the INAIL daily base.
-        weekly_hours: Full-time weekly hours, for the INAIL daily base.
+        weekly_hours: Full-time weekly hours, for the INAIL daily base: those
+            stated, else those of the CCNL divisor.
         permanent: Whether the contract is permanent.
         apprentice: Whether the contract is an apprenticeship.
         period: The employment, with its hire and its probation, when stated.
@@ -169,6 +170,23 @@ def _injury_by_category(work: CCNLWorkRules | None) -> bool:
     return work is not None and bool(work.injury_rules_by_category)
 
 
+def _normal_week(ctx: RunContext, work: CCNLWorkRules | None) -> Decimal:
+    """Return the weekly hours the INAIL daily base takes.
+
+    The divisor of the CCNL is of its own week (Calzaturiero: 169 for 39
+    hours): a week of 40 hours over it would raise the indemnity.
+
+    Returns:
+        The full-time week stated, else that of the CCNL divisor, else 40.
+    """
+    stated = ctx.request.full_time_weekly_hours
+    if stated is not None:
+        return Decimal(stated.value)
+    supplements = None if work is None else work.time_supplements
+    week = None if supplements is None else supplements.hourly_divisor_weekly_hours
+    return _DEFAULT_WEEKLY_HOURS if week is None else week
+
+
 def insured_terms(ctx: RunContext) -> InsuredTerms:
     """Return the terms of the run for the absences an insurer pays.
 
@@ -194,7 +212,6 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
             employee_rate=sick.employee_rate,
             agreed_share=sick.agreed_share,
         )
-    stated = ctx.request.full_time_weekly_hours
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
     record = None
     if rules is not None:
@@ -206,7 +223,7 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
         rates=ctx.repo.load_insured_absence_rates(),
         rules=rules,
         hourly_divisor=ccnl.parameters.hourly_divisor.value_at(competence),
-        weekly_hours=_DEFAULT_WEEKLY_HOURS if stated is None else stated.value,
+        weekly_hours=_normal_week(ctx, work),
         permanent=isinstance(ctx.request.contract_type, Permanent),
         seasonal_direct=paid_by_inps(
             ctx.request.contract_type,
