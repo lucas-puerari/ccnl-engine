@@ -12,7 +12,7 @@ if TYPE_CHECKING:
     from ccnl_engine.run.types import PeriodId
     from ccnl_engine.seniority.inputs import SeniorityFact
 
-__all__ = ["hire_date", "with_hire_cohort"]
+__all__ = ["hire_date", "in_service_on", "with_hire_cohort"]
 
 
 def with_hire_cohort(
@@ -66,12 +66,7 @@ def _with_in_service_cohort(ccnl: CCNL, period: EmploymentPeriod | None) -> CCNL
     """
     increments = ccnl.parameters.seniority_increments
     cohort = increments.in_service_cohort
-    if cohort is None or period is None:
-        return ccnl
-    day = cohort.in_service_on
-    if period.started_on > day or (
-        period.ended_on is not None and period.ended_on < day
-    ):
+    if cohort is None or not in_service_on(period, cohort.in_service_on):
         return ccnl
     increments = increments.model_copy(
         update={
@@ -85,6 +80,19 @@ def _with_in_service_cohort(ccnl: CCNL, period: EmploymentPeriod | None) -> CCNL
                 update={"seniority_increments": increments}
             )
         }
+    )
+
+
+def in_service_on(period: EmploymentPeriod | None, day: date) -> bool:
+    """Return whether the stated employment was in force on ``day``.
+
+    Returns:
+        ``False`` too when the employment period is not stated.
+    """
+    return (
+        period is not None
+        and period.started_on <= day
+        and (period.ended_on is None or period.ended_on >= day)
     )
 
 
