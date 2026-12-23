@@ -79,8 +79,7 @@ def variable_events(
     Returns:
         The event totals, and the items and entries of the events.
     """
-    request, opening = ctx.request, ctx.opening
-    var_pay = ctx.var_pay_rules
+    request, opening, var_pay = ctx.request, ctx.opening, ctx.var_pay_rules
     return _process_events(
         (*request.events, *meal_benefit(ctx)),
         ctx.cp,
@@ -117,6 +116,7 @@ def variable_events(
         notice=notice_terms(ctx),
         polling_duty=polling_duty_terms(ctx),
         cassa_edile_share=event_cassa_share(ctx),
+        substitute_room=ctx.substitute_room,
     )
 
 
