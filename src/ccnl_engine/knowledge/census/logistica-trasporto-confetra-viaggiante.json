@@ -1590,11 +1590,13 @@
         "section": "Art. 45 c. 2"
       },
       "discriminant": "substitute_9_8 (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for special_transport_substitute_9_8 in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#levels[*].fixed_allowances[INDENNITA_TRASPORTI_SPECIALI]",
+      "calculation": "src/ccnl_engine: fixed_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_special_transport_text.py::test_a_special_transport_firm_owes_the_substitute_allowance[logistica-trasporto-confetra-viaggiante]"
+      ],
+      "remediation": "Recheck arts. 37, 45 and 61 at the next renewal. Read here: 14 payments a year, and out of the TFR; the other readings and their amounts are in the provenance of the allowance"
     },
     {
       "id": "sunday_holiday_changed_rest",

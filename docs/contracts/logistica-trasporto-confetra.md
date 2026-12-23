@@ -49,7 +49,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 153 verified / 3 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 163 verified / 3 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -136,6 +136,7 @@ minimo contrattuale.
 | 2026-12-23 | claude-opus-5-6 (ai) | 4 October in the sickness and the injury of the non-travelling staff of Sezione seconda: art. 71 (p. 93) and art. 73 c. 1 (p. 94) against L. 90/1954 art. 2. | confirmed | L. 260/1949 art. 5, extended to sickness and injury by L. 90/1954 art. 2, owes the whole holiday to workers paid by the hours they work. Both sections pay by the month (art. 61 cc. 1 and 4, art. 73 c. 1): leaving out 4 October stands. No amount changes.<br>Only Sezione seconda leaves out 4 October: art. 60 c. 1 b) takes into Sezione prima any holiday the authority adds.<br>Not covered: the cooperative section (art. 9 c. 3, p. 98) speaks of 'cooperative che utilizzano il sistema della retribuzione mensilizzata', so one may pay by the hour. The law would then owe the whole holiday in sickness and injury, and the engine does not model that pay. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 33 cc. 3-5 (p. 52) with art. 37 c. 2 (p. 54): the diaria of a transfer, in both sections. | corrected | The diaria of a transfer was missing: one month of retribuzione globale and a quarter for each member of the family who moves along, added.<br>The quarter is read on the same monthly pay as the worker's diaria: the clause says 'retribuzione mensile' for the family and 'retribuzione globale mensile' for the worker, and defines no second pay.<br>It is left out of the TFR base, whose list in art. 37 c. 2 is closed. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 5 (p. 16), cc. 1 and 4-6: the pay of an employment that ends in the probation. | corrected | The pay to the half or to the end of the month of an impiegato dismissed in the probation past the first month was missing: the run paid the days served. Added.<br>The quadri are read with the impiegati: c. 5 names their term of two months, which has no other use. The reading without them is declared in the provenance. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 45 (p. 61) with arts. 37 c. 2, 38 c. 5 and 61 c. 1: the substitute allowance of the special transports. | corrected | The 9.80% of the minimo owed by the firms of the special transports was missing: added on every level, paid on the employer's choice.<br>The declaration limits the base to the minimo, so the EPA is out.<br>Two readings are declared in the provenance with their amounts: the 14 payments a year, and the TFR base that leaves it out. |
 
 ## Salary table
 
