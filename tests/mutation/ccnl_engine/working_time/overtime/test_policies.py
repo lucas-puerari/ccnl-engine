@@ -108,6 +108,7 @@ def _run(
             ccnl_id=slug,
             level_code=level,
             category=WorkerCategory.IMPIEGATO if slug == _METAL else None,
+            roles=frozenset() if slug == _METAL else None,
             seniority=new_hire(),
             tfr_treasury_fund=False,
             pension_fund=NoPensionFund(),

@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 97 verified / 18 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 106 verified / 18 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -107,6 +107,11 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | Definitive text: the pay of the first-level apprentices (pp. 229-230, the table on the page image) and of the third-level ones (p. 234). | corrected | Both apprenticeships were missing: the run refused them. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The permits for the sickness of a child of the definitive text (Title VI art. 5, pp. 163-164). | corrected | An absence for the sickness of a child lost the whole pay. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The recall to arms of the definitive text (Title VI art. 6, p. 164) with L. 653/1940 art. 1 and the INPS service page. | corrected | A stated recall posted nothing and the month was paid whole by the employer. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The ferie and the PAR of the first-level apprentice (first-level annex, art. 7, p. 231). | corrected | The first-level apprentice accrued the 104 hours of the other workers in place of 40. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The union dues of the definitive text (Section two art. 7, p. 36). | corrected | The dues of a worker with a delegation were not withheld and the run did not say so. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The standby of the definitive text (Title III art. 6, pp. 118-119): the travel after a call and the managers. | corrected | The travel after a call was neither paid nor asked for, and a manager was paid the standby of the level without a notice. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The yearly element of the monthly pay of the definitive text (Title IV art. 3, transitional rule, p. 132). | corrected | The 11 hours and 10 minutes of December of the workers in force at the end of 2008 were neither paid nor asked for. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The allowance for handling cash of the definitive text (Title IV art. 11, p. 136). | corrected | The allowance was neither paid nor asked for. |
 
 ## Salary table
 

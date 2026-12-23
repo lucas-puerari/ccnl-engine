@@ -32,19 +32,38 @@
       "remediation": "Recheck the table of p. 230 on the page image at the next renewal."
     },
     {
-      "id": "apprenticeship_first_level_ferie_and_permits",
+      "id": "apprenticeship_first_level_ferie_under_16",
       "institute": "apprenticeship",
-      "variant": "first_level_ferie_and_permits",
+      "variant": "first_level_ferie_under_16",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Apprenticeship annex of the first level, art. 7, p. 231"
+      },
+      "discriminant": "the role apprendista_primo_livello_fino_16_anni",
+      "rule": "work_rules.leave_rules.entitlement_tiers",
+      "calculation": "leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_first_level_permits_text.py::test_the_ferie_up_to_sixteen_years"
+      ],
+      "remediation": "Recheck 30 working days of ferie a year up to 16 years of age, 20 later."
+    },
+    {
+      "id": "apprenticeship_first_level_permits",
+      "institute": "apprenticeship",
+      "variant": "first_level_permits",
       "source": {
         "document_id": "fim-ccnl-federmeccanica-2025-11-22",
         "section": "Apprenticeship annex of the first level, art. 7, p. 231"
       },
       "discriminant": "Apprentice.programme",
-      "rule": "work_rules.leave_rules",
+      "rule": "work_rules.leave_rules.permits[rol].first_level_hours",
       "calculation": "leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The first-level apprentice has 40 hours of PAR and 30 working days of ferie up to 16 years of age. The run accrues the 104 hours of the other workers and the ferie of all."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_first_level_permits_text.py::test_the_permits_of_a_first_level_apprentice"
+      ],
+      "remediation": "Recheck 40 hours of PAR a year for the first-level apprentice."
     },
     {
       "id": "apprenticeship_notice_at_training_end",
@@ -129,18 +148,21 @@
     },
     {
       "id": "cash_handling_allowance",
-      "institute": "cash_handling",
-      "variant": "allowance",
+      "institute": "allowance",
+      "variant": "cash_handling",
       "source": {
         "document_id": "fim-ccnl-federmeccanica-2025-11-22",
         "section": "Sez. IV Tit. IV art. 11, p. 136"
       },
-      "discriminant": "Employment.roles",
-      "rule": "work_rules",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Who handles cash and answers for the errors has 6% of the minimo a month: 2,211.43 x 6% = 132.69 for a C3. No role asks for it and the run does not say so; the caller can add an individual element."
+      "discriminant": "the role maneggio_denaro",
+      "rule": "levels[*].fixed_allowances[MANEGGIO_DENARO]",
+      "calculation": "allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_cash_handling_text.py::test_the_cash_handling_allowance",
+        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_cash_handling_text.py::test_a_run_without_the_roles_has_a_notice"
+      ],
+      "remediation": "Recheck 6% of the minimo, in the thirteenth and in the TFR."
     },
     {
       "id": "child_sickness_permits",
@@ -941,12 +963,14 @@
         "document_id": "fim-ccnl-federmeccanica-2025-11-22",
         "section": "Sez. IV Tit. III art. 6, p. 119"
       },
-      "discriminant": "StandbyEvent",
-      "rule": "work_rules.standby_rules",
+      "discriminant": "StandbyEvent.travel_hours",
+      "rule": "work_rules.standby_rules.travel_share",
       "calculation": "standby",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The time from the call to the place and back is paid 85% of the hour, without premiums: 11.01 an hour for a C3 with one scatto. The standby event takes no travel hours and the run says nothing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_standby_text.py::test_the_travel_of_a_call"
+      ],
+      "remediation": "Recheck 85% of the hour, without premiums and out of the TFR."
     },
     {
       "id": "standby_direttivi",
@@ -956,12 +980,15 @@
         "document_id": "fim-ccnl-federmeccanica-2025-11-22",
         "section": "Sez. IV Tit. III art. 6, p. 119"
       },
-      "discriminant": "Employment.roles",
-      "rule": "work_rules.standby_rules",
+      "discriminant": "the role personale_direttivo",
+      "rule": "work_rules.standby_rules.managers",
       "calculation": "standby",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Managers with directive duties have no standby pay. The engine pays the band of the level to an A1 too, up to 59.27 for a week, and gives no notice: the caller must not send the event."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_standby_text.py::test_a_manager_has_no_standby",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_standby_text.py::test_the_run_asks_when_the_worker_may_be_a_manager"
+      ],
+      "remediation": "Recheck the exclusion of the personale direttivo and the levels whose declaratoria names it."
     },
     {
       "id": "standby_table",
@@ -1237,17 +1264,21 @@
     {
       "id": "union_dues_share",
       "institute": "union_dues",
-      "variant": "share",
+      "variant": "one_percent",
       "source": {
         "document_id": "fim-ccnl-federmeccanica-2025-11-22",
         "section": "Sez. II art. 7, p. 36"
       },
-      "discriminant": "the authorisation of the worker",
-      "rule": "work_rules",
-      "calculation": "net_deductions",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "A member has 1% of the June minimo withheld for thirteen months, from July: 22.11 a month for a C3 from July 2026. The engine takes the amount from the caller and does not check it."
+      "discriminant": "Employment.union_dues_from",
+      "rule": "work_rules.union_dues",
+      "calculation": "union_dues",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_federmeccanica_union_dues_text.py::test_the_dues[july]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_federmeccanica_union_dues_text.py::test_the_dues[june]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_federmeccanica_union_dues_text.py::test_the_dues[thirteenth]"
+      ],
+      "remediation": "Recheck 1% of the June minimo from July, on thirteen payments."
     },
     {
       "id": "union_quota_non_members",
@@ -1444,12 +1475,16 @@
         "document_id": "fim-ccnl-federmeccanica-2025-11-22",
         "section": "Sez. IV Tit. IV art. 3, p. 132"
       },
-      "discriminant": "EmploymentPeriod.start and the operaio of 2008",
-      "rule": "work_rules",
+      "discriminant": "EmploymentPeriod.started_on, the category and the role disciplina_speciale_parte_prima_2008",
+      "rule": "parameters.holiday_bonus",
       "calculation": "special_supplement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The operai in force on 31 December 2008 have each December the pay of 11 hours and 10 minutes, by twelfths at the end. A C3 with five scatti: 2,359.63 / 173 x 11.1667 = 152.31. The run does not ask for the fact."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_yearly_element_text.py::test_december_pays_the_yearly_element",
+        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_yearly_element_text.py::test_the_end_of_the_employment_pays_the_twelfths",
+        "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_yearly_element_text.py::test_who_was_an_operaio_in_2008_states_the_role"
+      ],
+      "remediation": "Recheck 11 hours and 10 minutes of the hour of December, in twelfths at the end."
     }
   ]
 }

@@ -48,6 +48,8 @@ class LeaveEntitlementTier(BaseModel):
     ``valid_from`` and ``valid_until`` (exclusive) bound the dates a tier is
     in force (Funzioni Centrali: the 26 days of the first three years end
     on 31 December 2026); ``None`` leaves that side open.
+    A ``role`` keeps a tier for its holders, before the others (Metalmeccanica,
+    first-level annex art. 7: "30 giorni lavorativi fino a 16 anni compiuti").
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -56,6 +58,7 @@ class LeaveEntitlementTier(BaseModel):
     annual_days: Decimal = Field(gt=Decimal(0))
     valid_from: date | None = None
     valid_until: date | None = None
+    role: str | None = None
 
     def in_force(self, day: date) -> bool:
         """Return whether the tier applies on ``day``.
@@ -247,21 +250,28 @@ class LeaveRules(BaseModel):
         flex = {LeaveBucket.FLESSIBILITA} if self.flexibility is not None else set()
         return frozenset(ferie | flex | {p.bucket for p in self.permits})
 
-    def annual_days(self, service_months: int | None, day: date) -> Decimal:
+    def annual_days(
+        self,
+        service_months: int | None,
+        day: date,
+        roles: frozenset[str] | None = None,
+    ) -> Decimal:
         """Return the leave days of a year for a worker on ``day``.
 
         Returns:
-            The days of the tier in force on ``day`` with the highest
+            The days of the tier of a role among ``roles``, else those of
+            the tier in force on ``day`` with the highest
             ``service_months_min`` the worker reached, else
             ``default_annual_days``.
         """
+        current = [t for t in self.entitlement_tiers if t.in_force(day)]
+        held = [t.annual_days for t in current if roles and t.role in roles]
+        if held:
+            return max(held)
         if service_months is None:
             return self.default_annual_days
-        tiers = [
-            t
-            for t in self.entitlement_tiers
-            if t.in_force(day) and t.service_months_min <= service_months
-        ]
+        general = [t for t in current if t.role is None]
+        tiers = [t for t in general if t.service_months_min <= service_months]
         if not tiers:
             return self.default_annual_days
         return max(tiers, key=lambda t: t.service_months_min).annual_days
@@ -273,7 +283,8 @@ class LeaveRules(BaseModel):
             ``True`` when two tiers in force, or a tier and the default,
             grant different days.
         """
-        days = {t.annual_days for t in self.entitlement_tiers if t.in_force(day)}
+        tiers = [t for t in self.entitlement_tiers if t.role is None]
+        days = {t.annual_days for t in tiers if t.in_force(day)}
         return len(days | {self.default_annual_days}) > 1
 
     def settlement_in_tfr(self, bucket: LeaveBucket, *, policy: bool) -> bool:

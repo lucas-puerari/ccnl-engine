@@ -50,6 +50,28 @@
     },
     {
       "id": "apprenticeship",
+      "variant": "first_level_ferie_under_16",
+      "clause": "Apprenticeship annex of the first level, art. 7, p. 231",
+      "text": 1,
+      "page": 231,
+      "quote": "4 settimane di ferie (30 giorni lavorativi fino a 16 anni",
+      "requirement_ids": [
+        "apprenticeship_first_level_ferie_under_16"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "first_level_permits",
+      "clause": "Apprenticeship annex of the first level, art. 7, p. 231",
+      "text": 1,
+      "page": 231,
+      "quote": "40 ore a titolo di PAR",
+      "requirement_ids": [
+        "apprenticeship_first_level_permits"
+      ]
+    },
+    {
+      "id": "apprenticeship",
       "variant": "notice_at_training_end",
       "clause": "Apprenticeship annex art. 13, p. 227",
       "text": 1,

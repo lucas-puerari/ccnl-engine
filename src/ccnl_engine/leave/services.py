@@ -30,6 +30,7 @@ from ccnl_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
 )
+from ccnl_engine.employment.apprentice.inputs import Apprentice, ApprenticeshipProgramme
 from ccnl_engine.employment.full_time.rules import part_time_ratio
 from ccnl_engine.employment.inputs import FixedTerm, Permanent
 from ccnl_engine.leave.accrual.abolished.rules import festivities_served
@@ -139,6 +140,8 @@ def _accrual_facts(ctx: RunContext) -> AccrualFacts:
         else False,
         apprentice_half=request_half(ctx.contract.ccnl, request),
         apprenticeship_over=ctx.completed_apprentice is not None,
+        first_level=isinstance(request.contract_type, Apprentice)
+        and request.contract_type.programme is ApprenticeshipProgramme.FIRST_LEVEL,
         patron=patron_permit_day(
             ctx.contract.ccnl.parameters.employer_options,
             request.employer,

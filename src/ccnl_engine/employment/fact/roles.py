@@ -4,12 +4,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+from ccnl_engine.compensation.element.supplement.rules import role_supplements
+from ccnl_engine.compensation.holiday_bonus.services import bonus_needs_roles
+from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
 
 ROLES_FACT = "roles"
+#: Notice of an allowance of a role few workers hold, the roles not stated.
+UNCOMMON_ROLE_UNSTATED = "uncommon_role_unstated"
 
 
 def roles_issue(ctx: RunContext) -> CalculationIssue | None:
@@ -21,6 +25,7 @@ def roles_issue(ctx: RunContext) -> CalculationIssue | None:
         competence date, else ``None``.  An allowance of the workers in
         service on a day (``in_service_on``) does not need the roles of a
         worker hired after it: the run leaves it out whatever the roles.
+        One of an ``uncommon_role`` has :func:`uncommon_role_issue` instead.
     """
     if ctx.request.roles is not None:
         return None
@@ -32,6 +37,7 @@ def roles_issue(ctx: RunContext) -> CalculationIssue | None:
             a.code
             for a in ctx.contract.level.fixed_allowances
             if a.role_gated
+            and not a.uncommon_role
             and a.monthly.applies_on(competence)
             and (
                 a.in_service_on is None
@@ -54,6 +60,9 @@ def roles_issue(ctx: RunContext) -> CalculationIssue | None:
             if ctx.contract.level.code in amounts
             and amounts[ctx.contract.level.code].applies_on(competence)
         )
+    bonus = ctx.contract.ccnl.parameters.holiday_bonus
+    if bonus is not None and bonus_needs_roles(ctx):
+        gated.append(bonus.code)
     if not gated:
         return None
     return CalculationIssue(
@@ -66,4 +75,50 @@ def roles_issue(ctx: RunContext) -> CalculationIssue | None:
         ),
         status=CalculationStatus.INCOMPLETE,
         fact=ROLES_FACT,
+    )
+
+
+def uncommon_role_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Return the notice of the allowances of roles few workers hold.
+
+    Returns:
+        A provisional, non-blocking notice naming each role and the amount a
+        whole month at full time is worth, when the roles are not stated;
+        ``None`` when they are, even as an empty set.
+    """
+    if ctx.request.roles is not None:
+        return None
+    level, day = ctx.contract.level, ctx.contract.tctx.competence
+    common = tuple(
+        (a, a.monthly.value_at(day))
+        for a in level.fixed_allowances
+        if not a.role_gated and a.monthly.applies_on(day)
+    )
+    due = []
+    for allowance in level.fixed_allowances:
+        if not allowance.uncommon_role or not allowance.monthly.applies_on(day):
+            continue
+        elements = (*common, (allowance, allowance.monthly.value_at(day)))
+        priced = role_supplements(
+            ctx.contract.ccnl,
+            elements,
+            level.base_salary.value_at(day),
+            ctx.chain.seniority,
+            day,
+        )
+        due.append(f"{allowance.role} ({allowance.code}, {priced[-1][1]} a month)")
+    if not due:
+        return None
+    return CalculationIssue(
+        code=UNCOMMON_ROLE_UNSTATED,
+        capability="base_salary",
+        message=(
+            f"an allowance is due to a worker with the role {', '.join(due)}, "
+            "at full time, and the roles are not stated: it is not paid; state "
+            "the role in Employment.roles, or an empty set for none"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        cause=IssueCause.CONDITION,
+        fact=ROLES_FACT,
+        blocks=False,
     )
