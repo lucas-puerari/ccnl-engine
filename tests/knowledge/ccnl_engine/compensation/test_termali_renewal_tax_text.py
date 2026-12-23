@@ -17,6 +17,11 @@ March 2026, hired on 1 January 2025, 30,000 in 2025, by hand:
   (84.93 for 31 days) ends and the somma esente of c. 4 (66.03) begins.
   IRPEF 349.10 - 214.76 - 84.93 = 49.41 before, 316.40 - 230.24 = 86.16 after.
   Net: -36.75 - 7.11 + 66.03 = 22.17 more, less than at level 5.
+
+An apprentice towards level 5 is paid as a level 6 for nine months (art. 13):
+825.28 - 723.72 = 101.56, tax 5.08; then halfway to level 5, 882.87 less the
+half of 723.72 and 824.69: 108.67, tax 5.43.  The run takes the increase of
+level 5 in proportion to the minimo paid, 101.60 and 108.69: the same tax.
 """
 
 from __future__ import annotations
@@ -37,6 +42,7 @@ from ccnl_engine import (
     PeriodInput,
 )
 from ccnl_engine.inputs import (
+    Apprentice,
     EmploymentPeriod,
     EmploymentSector,
     FamilyComposition,
@@ -64,7 +70,12 @@ _WAIVED = PriorYearTaxFacts(
 _ABOVE = PriorYearTaxFacts(employment_income=Decimal("33000.01"))
 
 
-def _run(level: str, prior: PriorYearTaxFacts, month: int = 3) -> PeriodResult:
+def _run(
+    level: str,
+    prior: PriorYearTaxFacts,
+    month: int = 3,
+    contract: Permanent | Apprentice | None = None,
+) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, month),
@@ -74,7 +85,7 @@ def _run(level: str, prior: PriorYearTaxFacts, month: int = 3) -> PeriodResult:
                 level_code=level,
                 category=WorkerCategory.IMPIEGATO,
                 roles=frozenset(),
-                contract_type=Permanent(),
+                contract_type=contract or Permanent(),
                 employment_period=EmploymentPeriod(_HIRED),
                 seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=NoPensionFund(),
@@ -148,3 +159,20 @@ def test_the_others_pay_the_ordinary_tax(prior: PriorYearTaxFacts, reason: str) 
     assert _tax(result).reason_code == reason
     assert _tax(result).amount == Decimal(0)
     assert asked == (["employment_income"] if reason == "prior_income_unknown" else [])
+
+
+@pytest.mark.parametrize(
+    ("months", "tax", "more"),
+    [(3, "5.08", "24.47"), (12, "5.43", "26.18")],
+    ids=["level-below", "halfway"],
+)
+def test_an_apprentice_pays_on_the_increase_of_the_pay_received(
+    months: int, tax: str, more: str
+) -> None:
+    """The increase follows the lower minimo, not the one of the destination."""
+    apprentice = Apprentice(months_elapsed=months)
+    result = _run("5", _ELIGIBLE, contract=apprentice)
+    waived = _run("5", _WAIVED, contract=apprentice)
+
+    assert _tax(result).amount == Decimal(tax)
+    assert result.period_net - waived.period_net == Decimal(more)

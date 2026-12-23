@@ -8,8 +8,8 @@ normale che l'operaio avrebbe percepito".  Level 5 with four increments,
 
 - waiting day of the third event of the year, at 66%: 34% more, 23.68;
 - past the sixth month from 8 September 2025 INPS pays 66.66% of the day in the
-  180 days of the new year, 46.45, worth 46.45 / 0.9024 = 51.47 gross, and
-  the employer the other 18.21;
+  180 days of the new year, 46.45, and the employer the other 23.23 (18.21 on
+  the net pay, where the 46.45 are worth 46.45 / 0.9024 = 51.47 gross);
 - maternity: INPS pays 80% of the day with the ratei of the 13th and 14th,
   46.96, and the employer the other 22.72;
 - within six months the sickness is whole on the net pay ("retribuzione netta",
@@ -110,7 +110,7 @@ def _run(
     ("events", "added"),
     [
         (_THIRD, "23.68"),
-        (_LONG, "18.21"),
+        (_LONG, "23.23"),
         (_LEAVE, "22.72"),
         (_WHOLE, "3.76"),
         (_INJURY, "3.78"),
