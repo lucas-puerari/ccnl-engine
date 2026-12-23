@@ -6,7 +6,8 @@ protected period of a parent has the indemnities of a dismissal (D.Lgs.
 151/2001 art. 55 c. 1), unless the CCNL's workers are outside that article
 (``NoticeRules.protected_resignation_indemnity``).  A dismissal soon after the
 maternity leave may have a longer notice (``doubled_after_maternity_days``), and
-so may a worker who has a dwelling of the employer (``housed_bands``).
+so may a worker who has a dwelling of the employer (``housed_bands``,
+:func:`housed_notice`).
 """
 
 from __future__ import annotations

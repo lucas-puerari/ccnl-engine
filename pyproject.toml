@@ -277,6 +277,7 @@ source_paths = [
     "src/ccnl_engine/irpef/separate/rules.py",
     "src/ccnl_engine/extra_month/settlement/services.py",
     "src/ccnl_engine/extra_month/liquidation/services.py",
+    "src/ccnl_engine/extra_month/injury/rules.py",
     "src/ccnl_engine/severance/revaluation/services.py",
     "src/ccnl_engine/severance/provision/services.py",
     # The year-end conguaglio and the recoveries carried into the next year.
@@ -288,6 +289,7 @@ source_paths = [
     "src/ccnl_engine/termination/notice/rules.py",
     "src/ccnl_engine/termination/notice/handlers.py",
     "src/ccnl_engine/termination/notice/deferral/rules.py",
+    "src/ccnl_engine/termination/notice/protection/rules.py",
     "src/ccnl_engine/termination/notice/settlement/services.py",
     "src/ccnl_engine/termination/naspi/rules.py",
     "src/ccnl_engine/termination/naspi/services.py",
