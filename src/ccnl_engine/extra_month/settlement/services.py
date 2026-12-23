@@ -29,7 +29,7 @@ if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.decision.models import CalculationIssue
+    from ccnl_engine.decision.models import CalculationDecision, CalculationIssue
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
     from ccnl_engine.event.total.handlers import _EventTotals
     from ccnl_engine.extra_month.models import ExtraMonthAccrual
@@ -55,6 +55,7 @@ class ExtraMonthSettlement:
         issues: Facts missing to settle an amount.
         renewal_taxed: Renewal increment taken out of the ordinary base and
             taxed at 5%.
+        renewal: Decision of the renewal regime on the minimo.
     """
 
     items: tuple[PayItem, ...] = ()
@@ -64,6 +65,7 @@ class ExtraMonthSettlement:
     irpef_base: Decimal = _ZERO
     issues: tuple[CalculationIssue, ...] = ()
     renewal_taxed: Decimal = _ZERO
+    renewal: CalculationDecision | None = None
 
     def added_to(self, totals: _EventTotals) -> _EventTotals:
         """Return ``totals`` with the settled amounts added to its bases.
@@ -79,6 +81,7 @@ class ExtraMonthSettlement:
             irpef_base=totals.irpef_base + self.irpef_base,
             issues=totals.issues + self.issues,
             renewal_taxed=totals.renewal_taxed + self.renewal_taxed,
+            renewal=self.renewal or totals.renewal,
         )
 
 
