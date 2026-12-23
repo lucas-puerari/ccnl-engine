@@ -7,7 +7,7 @@
     "effective_until": null,
     "published_at": "2026-09-11",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/concia/240307_CONCIA_RINNOVO%20CCNL%202023-2026.pdf",
-    "source_hash": "ac80e2d072d90aee3c6bd76b69a2fc5ae19eb2f3a680992344e9045358c49bca",
+    "source_hash": "b3d618fdfde2018d4b429bad466864224108bbd898f6640c375653274d425596",
     "verification_status": "verified",
     "source_type": "contracting_party"
   },
@@ -4010,6 +4010,7 @@
     "sickness_rules": {
       "carenza_integration_rate": "1.0",
       "full_pay_integration_rate": "1.0",
+      "daily_divisor_method": "by_26",
       "net_basis": true,
       "cumulation": {
         "window_years": 3,
@@ -4068,7 +4069,7 @@
           "verification_status": "unverified",
           "effective_from": "2024-03-01"
         },
-        "transformation": "Comporto 8, 10, 12 months (240, 300, 360 days of 30-day months) within 36 months (renewal p. 8: 'si intendono riferiti ad un arco temporale di 36 mesi'); pay (CNEL p. 77, art. 60 C): 'intera retribuzione netta' for 3, 4, 5 months and half for 5, 6, 7 more, so the half runs to the end of the comporto; on the net pay (net_basis). The treatment restarts after 'un periodo di quattro mesi senza alcuna assenza per malattia' (reset_after_days 120). Bands from 36 and 72 completed months for 'fino a 3 anni' and 'fino a 6 anni'. Malattie invalidanti (renewal p. 7): 'I termini sopra indicati sono aumentati rispettivamente di 2 mesi, 3 mesi e 4 mesi' (300, 390, 480 days, SicknessEpisode.serious_illness); hospital stays: 'non saranno tenuti in considerazione i periodi di ricovero ospedaliero di durata superiore a 5 giorni [...] continuativi di calendario fino ad un massimo di 60 complessivi' (SicknessEpisode.hospital_stays), counted over the 36-month window. Restart: 'Il trattamento economico suindicato ricomincia ex novo [...] dal 16° giorno di ricovero ospedaliero' (CNEL text p. 88, art. 60 C): from the 16th day of a stay the days count from one again (hospital_restart_day), within the episode. Restart also for an 'assenza per malattia iniziata dopo dodici mesi dal giorno in cui è cessato il diritto al trattamento economico del 100%' (art. 60 C, restart_after_full_pay_months 12); the 'giorni di controlli periodici rivolti ai lavoratori che hanno avuto esperienza oncologica' of a malattia invalidante are left out of the comporto (renewal p. 7, SicknessEpisode.periodic_check).",
+        "transformation": "Comporto 8, 10, 12 months (240, 300, 360 days of 30-day months) within 36 months (renewal p. 8: 'si intendono riferiti ad un arco temporale di 36 mesi'); pay (CNEL p. 77, art. 60 C): 'intera retribuzione netta' for 3, 4, 5 months and half for 5, 6, 7 more, so the half runs to the end of the comporto; on the net pay (net_basis). The treatment restarts after 'un periodo di quattro mesi senza alcuna assenza per malattia' (reset_after_days 120). Bands from 36 and 72 completed months for 'fino a 3 anni' and 'fino a 6 anni'. Malattie invalidanti (renewal p. 7): 'I termini sopra indicati sono aumentati rispettivamente di 2 mesi, 3 mesi e 4 mesi' (300, 390, 480 days, SicknessEpisode.serious_illness); hospital stays: 'non saranno tenuti in considerazione i periodi di ricovero ospedaliero di durata superiore a 5 giorni [...] continuativi di calendario fino ad un massimo di 60 complessivi' (SicknessEpisode.hospital_stays), counted over the 36-month window. Restart: 'Il trattamento economico suindicato ricomincia ex novo [...] dal 16° giorno di ricovero ospedaliero' (CNEL text p. 88, art. 60 C): from the 16th day of a stay the days count from one again (hospital_restart_day), within the episode. Restart also for an 'assenza per malattia iniziata dopo dodici mesi dal giorno in cui è cessato il diritto al trattamento economico del 100%' (art. 60 C, restart_after_full_pay_months 12); the 'giorni di controlli periodici rivolti ai lavoratori che hanno avuto esperienza oncologica' of a malattia invalidante are left out of the comporto (renewal p. 7, SicknessEpisode.periodic_check). Art. 60 states no daily quota for a sick or injured day. The 1/25 of art. 50 is, in its own note, only for a holiday on a Sunday and where the contract names it, and the hours of the month of art. 51 b) are for the hours not worked: the day is 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level D1, injured 4-13 March 2026, would have 1,612.58 instead of 1,667.72. In a month partly employed the day is one of its working days, as its pay is.",
         "note": "Scanned renewal, read by OCR and checked on the page images. Group 3 (operai) receive the INPS indemnity topped up to the net pay of group 1."
       }
     },
@@ -4848,6 +4849,28 @@
         ],
         "findings": [
           "Art. 38 letter c) item 8) lists the 'giorno del Santo Patrono del luogo ove ha sede lo stabilimento' and pays 'una delle festività di cui alle lettere b) e c)' on a Sunday; art. 50, divisor 25 on the pay of art. 46 c. 1."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-concia-daily-quota",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 50, 51 b) and 60 (PDF pp. 69, 70 and 75-78, page images of pp. 69 and 77, the rest in the text of the PDF), on the daily quota of a sick or injured day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+            "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
+          }
+        ],
+        "findings": [
+          "The sick day followed the hours of the month, which no clause gives it: it goes to 1/26, declared.",
+          "Art. 60 is silent on the quota of a sick, injured, maternity or paternity day, so the reading is ours. The other one is the working hours of the month: at level D1 in 2026 the maternity leave of 10-31 March leaves 1,989.08 instead of 1,981.42, and the injury of 4-13 March 1,612.58 instead of 1,667.72."
         ]
       }
     ],
