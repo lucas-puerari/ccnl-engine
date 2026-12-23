@@ -7,8 +7,8 @@ December "un'erogazione annua ragguagliata a 11 ore e 10 minuti", and at the
 end of the employment "il pagamento ... in proporzione dei dodicesimi
 maturati".
 
-An operaio C3 hired in 2000 has the minimo of 2,211.53 and five scatti of
-29.62: 2,359.63 a month, 13.6395 an hour, by 173.
+An operaio C3 hired in 2000 has the minimo of 2,211.43 and five scatti of
+29.64: 2,359.63 a month, 13.6395 an hour, by 173.
 """
 
 from __future__ import annotations
