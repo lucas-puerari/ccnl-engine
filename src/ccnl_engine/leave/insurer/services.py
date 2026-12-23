@@ -114,10 +114,12 @@ def withheld_ferie(
     Returns:
         At the end of the employment all that is kept; else the share of the
         ferie taken; a notice when the part before the run is not known.
+        A CCNL without the clause has no such part: ``None`` and no notice,
+        the same account an import gives.
     """
     kept = ctx.opening.accrual.leave.insurer_ferie
     if not _withholds(ctx.contract.ccnl):
-        return WithheldFerie(kept)
+        return WithheldFerie(kept or None)
     taken = ferie_days_taken(ctx.request.events)
     closes = ctx.closes_employment
     if kept is None:

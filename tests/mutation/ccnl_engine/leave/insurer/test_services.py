@@ -9,7 +9,8 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
@@ -19,13 +20,15 @@ from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.events import LeaveTakenEvent
+from ccnl_engine.extra_month.insurer.results import WithheldRatei
 from ccnl_engine.inputs import OpeningBalances
 from ccnl_engine.leave.balance.models import LeaveAccount
-from ccnl_engine.leave.insurer.services import _withholds
+from ccnl_engine.leave.insurer.services import _withholds, withheld_ferie
 from ccnl_engine.leave.types import LeaveBucket
 from tests.knowledge.ccnl_engine.builders_autoscuole import autoscuole_run
 
 if TYPE_CHECKING:
+    from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.period.results import PeriodResult
 
 _AUGUST = PayrollRun.regular(2026, 8)
@@ -159,3 +162,25 @@ def test_imported_balances_carry_the_part(stated: Decimal | None, known: bool) -
     state = PayrollEngine.bundled().import_opening_balances(balances)
     assert state.accrual.leave.known is known
     assert state.accrual.leave.insurer_ferie == stated
+
+
+@pytest.mark.parametrize(
+    ("before", "after"),
+    [(None, None), (Decimal(0), None), (Decimal(80), Decimal(80))],
+    ids=["imported", "zero", "of-another-ccnl"],
+)
+def test_a_ccnl_without_the_clause_keeps_no_part(
+    before: Decimal | None, after: Decimal | None
+) -> None:
+    """Ferie taken and the employment over: no deduction and no notice."""
+    ctx = SimpleNamespace(
+        contract=SimpleNamespace(ccnl=load_ccnl("commercio-confcommercio")),
+        opening=SimpleNamespace(
+            accrual=SimpleNamespace(leave=LeaveAccount(insurer_ferie=before))
+        ),
+        request=SimpleNamespace(events=(_taken("3"),)),
+        closes_employment=True,
+    )
+    result = withheld_ferie(cast("RunContext", ctx), Decimal(0), LeaveAccount())
+    assert result.kept == after
+    assert result.withheld == WithheldRatei()
