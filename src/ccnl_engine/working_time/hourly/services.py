@@ -8,7 +8,11 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.apprentice.inputs import Apprentice
+from ccnl_engine.employment.fact.inputs import PublicEndOfService
+from ccnl_engine.employment.full_time.rules import part_time_ratio
 from ccnl_engine.types import present
+from ccnl_engine.variable_pay.commission.window.rules import Window
+from ccnl_engine.variable_pay.reflection.services import run_commission
 from ccnl_engine.working_time.category.models import CategoryPremiums
 from ccnl_engine.working_time.hourly.policies import HourlyTerms
 from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
@@ -45,8 +49,8 @@ def hourly_terms(ctx: RunContext) -> HourlyTerms:
         The CCNL with its ruleset identity, the full-time chain and the
         chain of the run, the level, the roles, the full-time week, whether
         the employment is part time or an apprenticeship, the province of
-        work, the premiums by category when it is not known, and the
-        employed days of the month.
+        work, the premiums by category when it is not known, the employed
+        days of the month, and whether the worker is under the TFS.
     """
     ccnl, request = ctx.contract.ccnl, ctx.request
     weekly = _hours(request.weekly_hours)
@@ -69,6 +73,9 @@ def hourly_terms(ctx: RunContext) -> HourlyTerms:
             else ruleset.version
         ),
         by_category=_by_category(ctx),
+        tfs=request.public_end_of_service is PublicEndOfService.TFS,
+        commission=run_commission(ctx, Window.OVERTIME)
+        / (part_time_ratio(request) or 1),
         full_time_week_days=request.full_time_week_days,
         employed=_employed(ctx),
     )

@@ -30,6 +30,7 @@ from ccnl_engine.decision.models import (
 from ccnl_engine.employment.fact.inputs import PublicEndOfService
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.run.models import RunKind
+from ccnl_engine.severance.advance.rules import advances_of_year
 from ccnl_engine.severance.revaluation.rules import (
     TERMINATION,
     YEAR_END,
@@ -101,7 +102,9 @@ def run_tfr_revaluation(ctx: RunContext) -> TfrRevaluation | None:
 
     The fund revalued is the one at 31 December of the year before
     (``Employment.tfr_fund``); an employment that starts in the year of
-    the run has none.
+    the run has none.  An advance of the year, the run's own included, is
+    revalued up to its payment and not after
+    (:func:`~ccnl_engine.severance.revaluation.rules.revalue`).
 
     Returns:
         ``None`` on a run that does not revalue the fund; otherwise the
@@ -137,7 +140,13 @@ def run_tfr_revaluation(ctx: RunContext) -> TfrRevaluation | None:
     if moment == TERMINATION:
         ended = None if period is None else period.ended_on
     return revalue(
-        moment, stated.amount, rules, year, ended, taxed=ctx.withholding_agent
+        moment,
+        stated.amount,
+        rules,
+        year,
+        ended,
+        taxed=ctx.withholding_agent,
+        advances=advances_of_year(ctx),
     )
 
 

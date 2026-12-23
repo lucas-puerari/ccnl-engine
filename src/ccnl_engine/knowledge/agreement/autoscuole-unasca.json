@@ -554,6 +554,157 @@
         "findings": [
           "The 18% was paid from the first supplementary hour: the opening sentence of art. 42 starts it from the second of the week."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-autoscuole-fixed-term",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 41 of the CCNL of 28 February 2023, every comma, page images 42 to 45.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules.cumulation"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "The comporto and the sick pay of a fixed-term worker were not modelled: art. 41 c. 14 ends both at a third of the contract, at least 60 days."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-autoscuole-blind-reading",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading by a separate model of the CCNL of 28 February 2023, its correction and the renewal of 18 November 2026: pay, absences, funds, part time, apprentices, and every sentence of arts. 41 and 42. The model was asked what the clauses say and leave open, without this file; its answers were then compared with the paths checked, and the differences read on the page images.",
+        "independence": "separate_model",
+        "checked": [
+          "levels[*].base_salary",
+          "levels[*].fixed_allowances",
+          "parameters.additional_months",
+          "parameters.seniority_increments",
+          "parameters.hourly_divisor",
+          "parameters.health_funds",
+          "parameters.employer_funds",
+          "parameters.una_tantum",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.sunday_holidays",
+          "work_rules.notice",
+          "work_rules.probation_exit",
+          "work_rules.union_dues",
+          "work_rules.sickness_rules",
+          "work_rules.leave_rules",
+          "work_rules.study_permits",
+          "apprenticeship",
+          "parameters.renewals",
+          "work_rules.insured_absence",
+          "work_rules.absence_rules.daily_divisor_method"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          },
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+            "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
+          },
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL%20AUT-STU%20IPOTESI%20DI%20ACCORDO%2018-11-2026.pdf",
+            "sha256": "d71199d26a8c1fb4f847a6a4ee980ce9fa59b110ab5a60efd7319366b3dc16de"
+          }
+        ],
+        "findings": [
+          "Corrected: the opening sentence of art. 42 starts the 18% from the second supplementary hour of the week; the file paid it from the first.",
+          "Corrected: art. 41 c. 14 ends the comporto and the sick pay of a fixed-term worker at a third of the contract, at least 60 days; the file and the census did not have it.",
+          "Confirmed: the una tantum of 2027 names no recipients, no reduction for a hire or a part time, and dates for level 4 alone.",
+          "Not taken: the model added contingenza and EDR to the 'Nuovo minimo tabellare' of 1 November 2026. The table prints its increases, and 1509.81, the total of 2022 with both elements, plus 140.00 is 1649.81: the new figure is the total.",
+          "Open: the model reads the monthly element for the 4 November as owed to who was in service at the signature of the 2023 text; the file keeps 3 July 2013, the renewal whose August 2013 start the clause carries.",
+          "Open: art. 23 D c. 6 bars withholdings when the INPS indemnity passes the target, and may bar those of c. 5 too."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-autoscuole-fine-meetings",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 28 c. 2 and 39 c. 1 of the CCNL of 28 February 2023.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.fine_caps",
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "A fine of a fourth hour of pay passed: art. 28 c. 2 c stops at three.",
+          "The hours of a union meeting had no band: art. 39 c. 1 pays them without a premium."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-autoscuole-welfare-limits",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 22 c. 7, 41 c. 15, 42 cc. 17 and 23 and 51 of the CCNL of 28 February 2023.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.welfare_credit",
+          "work_rules.leave_rules.termination",
+          "work_rules.fixed_term_probation",
+          "work_rules.time_supplements.annual_limits"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "Ferie taken beyond the accrual left the whole settlement unpaid: art. 22 c. 7 lets the employer withhold them.",
+          "The welfare of art. 51, the probation of art. 41 c. 15 and the two yearly limits of art. 42 gave no notice.",
+          "Art. 41 c. 15 allows a probation longer than D.Lgs. 104/2022 art. 7 c. 2 does from 12 January 2025: written in the provenance, not checked by the run."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-autoscuole-tfr-element",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Every pay element of the file against the TFR base of art. 33 c. 8 (p. 35) of the CCNL of 28 February 2023, after a comparison with an independent payroll program.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds",
+          "parameters.una_tantum",
+          "levels[*].fixed_allowances",
+          "work_rules.sunday_holidays",
+          "work_rules.leave_rules.termination"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "The element of 3 euro of an employer that does not pay the Ente bilaterale was out of the TFR base. Art. 33 c. 8 takes in 'qualsiasi importo erogato in maniera fissa e continuativa'.",
+          "Confirmed in the base: minimo, contingenza, EDR, scatti, function allowance of the quadri, 13th and 14th, the element for the 4 November (p. 16, 'incide su tutti gli istituti legali e contrattuali'), the 16 euro in place of Fondo EST.",
+          "Confirmed out: the cash allowance, which art. 14 c. 3 (p. 17) excludes by name; the premiums of overtime, night, Sunday, holiday and supplementary work and the una tantum, neither listed nor fixed and continuous.",
+          "Open to two readings: the day paid for a holiday on a Saturday or a Sunday (art. 11 c. 4) and the indemnity of ferie and permits not taken. They stay in the base, the reading more favourable to the worker."
+        ]
       }
     ],
     "owner": "maintainer",
@@ -858,6 +1009,7 @@
             ]
           }
         },
+        "alternative_tfr": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -873,15 +1025,15 @@
             "section": "Costituzione dell'Ente Bilaterale, punti 2, 3, 4 e 8",
             "quote": "2) Le attività dell'Ente saranno finanziate da un contributo a carico delle aziende, avente decorrenza dal 1° gennaio 2012, pari a 1 euro mensile per 12 mensilità per ciascun dipendente a tempo indeterminato non in prova. [...] 4) Conseguentemente, con la medesima decorrenza, l'azienda che ometta il versamento delle suddette quote è tenuta a corrispondere al lavoratore un elemento distinto della retribuzione non assorbibile di importo pari a euro 3 lordi mensili per 12 mensilità direttamente in busta paga. [...] 8) A far data dal 01 settembre 2021 si conviene di adeguare la quota da versare in favore di ciascun dipendente a 2 euro."
           },
-          "transformation": "1 EUR a month on 12 months from 1 January 2012, 2 EUR from 1 September 2021, from the employer for each permanent worker; a firm that does not pay owes an element of 3 EUR a month on 12 months from 1 January 2017 (punto 4, 'con la medesima decorrenza' of punto 3), out of the TFR base as the clause does not put it there. A month that starts within the probation owes neither (punto 2: 'non in prova').",
+          "transformation": "1 EUR a month on 12 months from 1 January 2012, 2 EUR from 1 September 2021, from the employer for each permanent worker; a firm that does not pay owes an element of 3 EUR a month on 12 months from 1 January 2017 (punto 4, 'con la medesima decorrenza' of punto 3), in the TFR base: the closed list of art. 33 c. 8 (p. 35) ends with 'qualsiasi importo erogato in maniera fissa e continuativa', and the element is the same every month. A month that starts within the probation owes neither (punto 2: 'non in prova').",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T02:21:19Z",
+            "extraction_timestamp": "2026-12-23T05:43:00Z",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T02:21:19Z",
-            "review_id": "2026-12-23-ai-autoscuole-tables",
+            "verified_at": "2026-12-23T05:43:00Z",
+            "review_id": "2026-12-23-ai-autoscuole-tfr-element",
             "effective_from": "2023-02-28"
           }
         },
@@ -1165,7 +1317,46 @@
           }
         }
       }
-    ]
+    ],
+    "welfare_credit": {
+      "yearly": {
+        "periods": [
+          {
+            "valid_from": "2022-01-01",
+            "valid_until": null,
+            "value": "200.00"
+          }
+        ]
+      },
+      "fixed_term_months": 3,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-autoscuole-2023",
+            "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "published_on": "2023-02-28",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          },
+          "page": "60",
+          "section": "Art. 51",
+          "quote": "a decorrere dal 1° gennaio 2022 le autoscuole dovranno mettere a disposizione dei lavoratori strumenti di welfare per un valore di 200,00 euro. Tali strumenti di welfare devono essere utilizzati entro il 31 dicembre di ogni anno e spettano ai lavoratori, superato il periodo di prova, in forza alla data del 1° gennaio di ogni anno, con contratto a tempo indeterminato o con contratto a tempo determinato purché abbiano maturato almeno tre mesi di anzianità di servizio nel corso di ciascun anno."
+        },
+        "transformation": "Made available in kind, not paid: the January run names it and posts nothing. The clause does not name part time: the whole value (general criterion, the reading more favourable to the worker; the other one takes it by the hours, art. 42 c. 14). A worker on probation on 1 January gets it once the probation is over; the other reading asks the probation to be over on that day. The renewal of 18 November 2026 does not name the article nor repeal it: read as still in force.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T04:15:21Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T04:15:21Z",
+          "review_id": "2026-12-23-ai-autoscuole-welfare-limits",
+          "effective_from": "2022-01-01"
+        }
+      }
+    }
   },
   "levels": [
     {
@@ -1513,7 +1704,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1861,7 +2052,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2209,7 +2400,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2557,7 +2748,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2905,7 +3096,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3253,7 +3444,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3406,12 +3597,12 @@
   ],
   "ruleset": {
     "id": "ccnl/autoscuole-unasca",
-    "version": "2026.10",
+    "version": "2026.12",
     "effective_from": "2022-02-01",
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "30d01c29ea857d9a8d1b769e2a722d0f8da02eaedefe539c5e5cc6d8dcde7650",
+    "source_hash": "a1e9e4a5e05ea60568926d5d3626edc228899b73bbacb69482f7aed364face02",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
@@ -3462,6 +3653,37 @@
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-23T02:00:02Z",
               "review_id": "2026-12-23-ai-autoscuole-sickness",
+              "effective_from": "2023-02-28"
+            }
+          }
+        },
+        "fixed_term_comporto_share": {
+          "divisor": 3,
+          "minimum_days": 60,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "44",
+              "section": "Art. 41 c. 14",
+              "quote": "Il periodo di comporto in caso di malattia e di infortunio non sul lavoro è complessivamente pari ad un terzo della durata del contratto a termine con un minimo di 60 giorni; a tal fine si computano le assenze dovute ad un unico evento o a più eventi. Il trattamento economico di malattia a carico dell'azienda cessa alla scadenza del periodo di comporto."
+            },
+            "transformation": "A third of the planned months of 30 days, at least 60 days, over the illnesses of the contract. The company's pay stops with it. Within it the pay is that of art. 23 D c. 1: 90 days in full, then half. The clause gives no amount of its own.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T03:56:27Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T03:56:27Z",
+              "review_id": "2026-12-23-ai-autoscuole-fixed-term",
               "effective_from": "2023-02-28"
             }
           }
@@ -4373,6 +4595,50 @@
               "effective_from": "2023-02-28"
             }
           }
+        },
+        {
+          "code": "OT_ASSEMBLEA",
+          "description": "Assemblea sindacale fuori dall'orario di lavoro, unità fino a quindici dipendenti: ore retribuite senza maggiorazione",
+          "kind": "percentage",
+          "applies_to_kinds": [
+            "assemblea"
+          ],
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-02-28",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "39",
+              "section": "Art. 39 c. 1",
+              "quote": "Nelle unità produttive che occupano fino a quindici dipendenti saranno concessi a ciascun dipendente otto ore annue retribuite per assemblee da tenersi fuori dall'orario di lavoro per le quali le imprese forniranno l'uso dei locali, compatibilmente con le disponibilità aziendali."
+            },
+            "transformation": "Paid hours outside the working hours: the hourly quota on top of the month, without a premium, which the clause does not name. Two readings of the unit of exactly fifteen: the opening of the article says 'imprese con meno di 15 dipendenti', the comma 'fino a quindici'. The comma holds: it grants the right in its own words and is the reading more favourable to the worker (general criterion). The caller states the hours owed: the run counts neither the eight of the year nor the employees of the unit.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T03:58:10Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T03:58:10Z",
+              "review_id": "2026-12-23-ai-autoscuole-fine-meetings",
+              "effective_from": "2023-02-28"
+            }
+          }
         }
       ],
       "hourly_base_excluded": [
@@ -4404,6 +4670,38 @@
           "verified_at": "2026-12-23T02:21:19Z",
           "review_id": "2026-12-23-ai-autoscuole-tables",
           "effective_from": "2023-02-28"
+        }
+      },
+      "annual_limits": {
+        "elastic_share": "0.20",
+        "elastic_patterned_only": true,
+        "supplementary_share": "0.30",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-autoscuole-2023",
+              "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+              "published_on": "2023-02-28",
+              "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+            },
+            "page": "46, 47",
+            "section": "Art. 42 cc. 17 e 23",
+            "quote": "ll numero massimo di ore di lavoro supplementare, effettuabili in ragione d'anno è pari al 30% della prestazione concordata [...] Nel rapporto di lavoro a tempo parziale di tipo verticale o misto le prestazioni lavorative rese secondo modalità elastiche non possono superare, in ogni anno solare, il limite massimo complessivo di ore pro-capite pari al 20% della prestazione già concordata."
+          },
+          "transformation": "Shares of the agreed annual hours. The hours are paid as worked: a limit passed is a notice, no amount changes.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T04:15:21Z",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T04:15:21Z",
+            "review_id": "2026-12-23-ai-autoscuole-welfare-limits",
+            "effective_from": "2023-02-28"
+          }
         }
       }
     },
@@ -4500,7 +4798,7 @@
           "section": "Art. 11 cc. 1, 2 e 4; art. 13 c. 3",
           "quote": "2. Fermo restando il minimo di 12 festività, qualsiasi variazione in aumento, stabilita dall'autorità nell'elenco dei giorni festivi, si intenderà riportata nell'elenco di cui al punto b) di cui sopra. [...] 4. Per le festività di cui al punto b) cadenti di sabato o di domenica o in altre festività è dovuta, in aggiunta alla retribuzione mensile, la retribuzione globale di una giornata"
         },
-        "transformation": "The twelve holidays of c. 1 b), the patron saint among them, on a Saturday, on a Sunday or on another holiday: one day of the monthly pay, over 22 on a five-day week and over 26 on a six-day week (art. 13 c. 3; c. 4 recalls art. 12 c. 1 by a number of an earlier edition). C. 2 brings into the list any holiday the law adds: 4 October, a national holiday from 1 January 2026 (L. 151/2025). 4 November is not in the list: art. 12 pays the workers of 2013 a monthly element instead.",
+        "transformation": "The twelve holidays of c. 1 b), the patron saint among them, on a Saturday, on a Sunday or on another holiday: one day of the monthly pay, over 22 on a five-day week and over 26 on a six-day week (art. 13 c. 3; c. 4 recalls art. 12 c. 1 by a number of an earlier edition). C. 2 brings into the list any holiday the law adds: 4 October, a national holiday from 1 January 2026 (L. 151/2025). 4 November is not in the list: art. 12 pays the workers of 2013 a monthly element instead. In the TFR base: the list of art. 33 c. 8 (p. 35) is closed and does not name this day, but it is paid with the minimo and the contingenza, which the list names. The other reading, that only sums paid every month count, would leave it out; the one more favourable to the worker is taken (general criterion).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -5022,7 +5320,7 @@
             "section": "Art. 22 c. 6; art. 13 c. 3",
             "quote": "La risoluzione del rapporto di lavoro, per qualsiasi motivo, non pregiudica il diritto alle ferie e il lavoratore avrà diritto alle stesse od alla indennità sostitutiva per i giorni maturati e non goduti. [...] La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 22 [...] La retribuzione oraria si ottiene dividendo la retribuzione mensile per 170."
           },
-          "transformation": "The ferie left are paid at a day of the monthly pay, the hours of the abolished holidays at the monthly pay over 170. Art. 22 speaks of the ferie alone: art. 12 c. 3 pays the permits not taken in full, so those left at the end are paid at the same measure.",
+          "transformation": "The ferie left are paid at a day of the monthly pay, the hours of the abolished holidays at the monthly pay over 170. Art. 22 speaks of the ferie alone: art. 12 c. 3 pays the permits not taken in full, so those left at the end are paid at the same measure. In the TFR base: the list of art. 33 c. 8 (p. 35) is closed and does not name the indemnity, but it is paid with the minimo and the contingenza, which the list names. The other reading, that only sums paid every month count, would leave it out; the one more favourable to the worker is taken (general criterion).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -5031,6 +5329,33 @@
             "verified_by": "claude-opus-5-6",
             "verified_at": "2026-12-23T02:21:19Z",
             "review_id": "2026-12-23-ai-autoscuole-tables",
+            "effective_from": "2023-02-28"
+          }
+        },
+        "excess_recovery": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-autoscuole-2023",
+              "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+              "published_on": "2023-02-28",
+              "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+            },
+            "page": "22",
+            "section": "Art. 22 c. 7",
+            "quote": "Qualora il lavoratore abbia invece goduto un numero di giorni di ferie superiori a quelli maturati, il datore di lavoro avrà diritto di trattenere in sede di liquidazione l'importo corrispondente ai giorni di ferie goduti e non maturati."
+          },
+          "transformation": "A faculty of the employer: the caller states it. The day is that of the ferie paid at the end, the monthly pay of the settlement over 22 (art. 13 c. 3); the clause does not say at which pay. The ferie alone: the permits of art. 12 taken in excess are not named.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T04:15:21Z",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T04:15:21Z",
+            "review_id": "2026-12-23-ai-autoscuole-welfare-limits",
             "effective_from": "2023-02-28"
           }
         }
@@ -5175,6 +5500,76 @@
           "verified_by": "claude-opus-5-6",
           "verified_at": "2026-12-23T02:21:19Z",
           "review_id": "2026-12-23-ai-autoscuole-tables",
+          "effective_from": "2023-02-28"
+        }
+      }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "Q",
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ],
+        "hours": "3",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-autoscuole-2023",
+              "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+              "published_on": "2023-02-28",
+              "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+            },
+            "page": "32",
+            "section": "Art. 28 c. 2 lett. c",
+            "quote": "c) multa in misura non superiore a 3 ore di retribuzione da versarsi all'Istituto Nazionale di Previdenza Sociale;"
+          },
+          "transformation": "Three hours at the hourly quota of the retribuzione globale (art. 13 c. 3), below the four of art. 7 c. 4 L. 300/1970.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T03:58:10Z",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T03:58:10Z",
+            "review_id": "2026-12-23-ai-autoscuole-fine-meetings",
+            "effective_from": "2023-02-28"
+          }
+        }
+      }
+    ],
+    "fixed_term_probation": {
+      "divisor": 3,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-autoscuole-2023",
+            "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "published_on": "2023-02-28",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          },
+          "page": "44",
+          "section": "Art. 41 c. 15",
+          "quote": "La durata dell'eventuale periodo di prova è pari a 1/3 della durata prevista per il rapporto di lavoro a tempo determinato e sarà considerato assolto in caso di trasformazione a tempo indeterminato."
+        },
+        "transformation": "A third of the planned months: whole months by the calendar, the rest as days of a month of thirty, rounded up. A longer probation stated is only noticed. D.Lgs. 104/2022 art. 7 c. 2, as amended from 12 January 2025, sets one day of work every fifteen calendar days, at most fifteen for a term up to six months and thirty for one under twelve, unless the CCNL is more favourable: not checked.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T04:15:21Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T04:15:21Z",
+          "review_id": "2026-12-23-ai-autoscuole-welfare-limits",
           "effective_from": "2023-02-28"
         }
       }

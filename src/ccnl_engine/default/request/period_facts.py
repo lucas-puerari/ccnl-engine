@@ -29,21 +29,63 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "missing_fact ordinary_hours_worked blocker in a month with hours; "
         "other workers do not read it",
     ),
-    "PeriodFacts.commission_average": requires_fact(
-        "base_salary",
-        "facts.commission_average",
-        _PERIOD_REPORTED,
-        "an extra month of a level paid by commission raises "
-        "MissingRequiredFactError without it; zero confirms a fixed-only "
-        "worker; other levels and runs do not read it",
+    "PeriodFacts.commission": absence_is_fact(
+        "no sign that the worker is paid by commission; a month with "
+        "commissions or an operatore di vendita is checked field by field"
     ),
-    "PeriodFacts.commission_fixed_part": requires_fact(
+    "CommissionFacts.fixed_part": requires_fact(
         "base_salary",
-        "facts.commission_fixed_part",
+        "facts.commission.fixed_part",
         _PERIOD_REPORTED,
         "a month with commissions of a CCNL with a commission minimum (Commercio "
-        "art. 217) raises MissingRequiredFactError without it; other CCNLs "
-        "reject it",
+        "art. 221) raises MissingRequiredFactError without it; a CCNL without "
+        "one rejects it",
+    ),
+    "CommissionFacts.twelve_month_average": requires_fact(
+        "base_salary",
+        "twelve_month_average",
+        _PERIOD_REPORTED,
+        "an institute on the average of twelve months (quattordicesima, "
+        "paid absences, a holiday on a Sunday, residual leave; for an "
+        "operatore di vendita every one) of a worker paid by commission "
+        "pays the fixed part only, with a missing_fact "
+        "twelve_month_average blocker; zero is none; a CCNL without the "
+        "clause rejects it",
+    ),
+    "CommissionFacts.year_average": requires_fact(
+        "base_salary",
+        "year_average",
+        _PERIOD_REPORTED,
+        "the tredicesima and its ratei of a worker paid by commission "
+        "pays the fixed part only, with a missing_fact "
+        "year_average blocker; zero is none; a CCNL without "
+        "the clause rejects it",
+    ),
+    "CommissionFacts.leave_amount": requires_fact(
+        "leave",
+        "leave_amount",
+        _PERIOD_REPORTED,
+        "a month with ferie of a worker paid by commission pays the "
+        "fixed part only, with a missing_fact leave_amount "
+        "blocker; zero is none; a CCNL without the clause rejects it",
+    ),
+    "CommissionFacts.notice_average": requires_fact(
+        "termination_notice",
+        "notice_average",
+        _PERIOD_REPORTED,
+        "the indemnity in place of the notice of a worker paid by "
+        "commission pays the fixed part only, with a missing_fact "
+        "notice_average blocker; zero is none; a CCNL "
+        "without the clause rejects it",
+    ),
+    "CommissionFacts.half_year_average": requires_fact(
+        "overtime",
+        "half_year_average",
+        _PERIOD_REPORTED,
+        "overtime or night hours of a worker paid by "
+        "commission pays the fixed part only, with a missing_fact "
+        "half_year_average blocker; zero is none; a CCNL "
+        "without the clause rejects it",
     ),
     "PeriodFacts.agreed_diaria_average": requires_fact(
         "base_salary",

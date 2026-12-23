@@ -1,6 +1,6 @@
 {
-  "commit": "dd2d1a1f250db6fdf7e1d3605980f3ac5a26a00d",
-  "date": "2026-12-14",
+  "commit": "f41f1e7eaebf21e50ae4fd7e56c9edde397297f9",
+  "date": "2026-12-23",
   "min_score": 93.0,
   "perimeter": [
     "src/ccnl_engine/contribution/rules.py",
@@ -16,6 +16,8 @@
     "src/ccnl_engine/contribution/minimum_base/rules.py",
     "src/ccnl_engine/withholding/rules.py",
     "src/ccnl_engine/working_time/handlers.py",
+    "src/ccnl_engine/working_time/category/services.py",
+    "src/ccnl_engine/period/context/agreement/category/services.py",
     "src/ccnl_engine/sickness/pay/handlers.py",
     "src/ccnl_engine/variable_pay/travel/handlers.py",
     "src/ccnl_engine/variable_pay/arrears/handlers.py",
@@ -23,12 +25,16 @@
     "src/ccnl_engine/compensation/element/rules.py",
     "src/ccnl_engine/compensation/element/supplement/rules.py",
     "src/ccnl_engine/compensation/proration/rules.py",
+    "src/ccnl_engine/compensation/proration/policies.py",
+    "src/ccnl_engine/compensation/proration/results.py",
     "src/ccnl_engine/contribution/services.py",
     "src/ccnl_engine/irpef/taxable/services.py",
     "src/ccnl_engine/irpef/computation/services.py",
     "src/ccnl_engine/irpef/separate/rules.py",
     "src/ccnl_engine/extra_month/settlement/services.py",
     "src/ccnl_engine/extra_month/liquidation/services.py",
+    "src/ccnl_engine/extra_month/injury/rules.py",
+    "src/ccnl_engine/extra_month/offset/services.py",
     "src/ccnl_engine/severance/revaluation/services.py",
     "src/ccnl_engine/severance/provision/services.py",
     "src/ccnl_engine/surtax/conguaglio/rules.py",
@@ -37,6 +43,7 @@
     "src/ccnl_engine/termination/notice/rules.py",
     "src/ccnl_engine/termination/notice/handlers.py",
     "src/ccnl_engine/termination/notice/deferral/rules.py",
+    "src/ccnl_engine/termination/notice/protection/rules.py",
     "src/ccnl_engine/termination/notice/settlement/services.py",
     "src/ccnl_engine/termination/naspi/rules.py",
     "src/ccnl_engine/termination/naspi/services.py",
@@ -54,6 +61,7 @@
     "src/ccnl_engine/sickness/cumulation/rules.py",
     "src/ccnl_engine/sickness/cumulation/year/rules.py",
     "src/ccnl_engine/sickness/window/rules.py",
+    "src/ccnl_engine/sickness/variant/rules.py",
     "src/ccnl_engine/sickness/counting/rules.py",
     "src/ccnl_engine/sickness/cumulation/handlers.py",
     "src/ccnl_engine/absence/insured/rules.py",
@@ -134,6 +142,7 @@
     "src/ccnl_engine/extra_month/progress/services.py",
     "src/ccnl_engine/extra_month/qualification/services.py",
     "src/ccnl_engine/extra_month/services.py",
+    "src/ccnl_engine/apprenticeship/progress/rules.py",
     "src/ccnl_engine/compensation/element/services.py",
     "src/ccnl_engine/seniority/age/rules.py",
     "src/ccnl_engine/compensation/entry/rules.py",
@@ -153,6 +162,7 @@
     "src/ccnl_engine/working_time/hourly/policies.py",
     "src/ccnl_engine/working_time/hourly/services.py",
     "src/ccnl_engine/working_time/overtime/policies.py",
+    "src/ccnl_engine/working_time/overtime/week/rules.py",
     "src/ccnl_engine/working_time/overlap/rules.py",
     "src/ccnl_engine/working_time/subsector/rules.py",
     "src/ccnl_engine/working_time/services.py",
@@ -162,13 +172,13 @@
   ],
   "scores": {
     "core": {
-      "killed": 13304,
-      "survived": 561,
-      "other": 11,
+      "killed": 14704,
+      "survived": 564,
+      "other": 10,
       "not_checked": 0,
-      "equivalent": 18,
-      "total": 13876,
-      "score": 95.9,
+      "equivalent": 16,
+      "total": 15278,
+      "score": 96.2,
       "minimum": 93.0
     },
     "src/ccnl_engine/contribution/rules.py": {
@@ -282,33 +292,53 @@
       "minimum": 93.0
     },
     "src/ccnl_engine/working_time/handlers.py": {
-      "killed": 187,
-      "survived": 14,
+      "killed": 195,
+      "survived": 12,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 201,
-      "score": 93.0,
+      "total": 207,
+      "score": 94.2,
+      "minimum": 93.0
+    },
+    "src/ccnl_engine/working_time/category/services.py": {
+      "killed": 179,
+      "survived": 5,
+      "other": 0,
+      "not_checked": 0,
+      "equivalent": 0,
+      "total": 184,
+      "score": 97.3,
+      "minimum": 93.0
+    },
+    "src/ccnl_engine/period/context/agreement/category/services.py": {
+      "killed": 35,
+      "survived": 0,
+      "other": 0,
+      "not_checked": 0,
+      "equivalent": 0,
+      "total": 35,
+      "score": 100.0,
       "minimum": 93.0
     },
     "src/ccnl_engine/sickness/pay/handlers.py": {
-      "killed": 258,
-      "survived": 11,
+      "killed": 274,
+      "survived": 13,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 269,
-      "score": 95.9,
+      "total": 287,
+      "score": 95.5,
       "minimum": 93.0
     },
     "src/ccnl_engine/variable_pay/travel/handlers.py": {
-      "killed": 361,
-      "survived": 8,
+      "killed": 358,
+      "survived": 6,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 369,
-      "score": 97.8,
+      "total": 364,
+      "score": 98.4,
       "minimum": 93.0
     },
     "src/ccnl_engine/variable_pay/arrears/handlers.py": {
@@ -342,13 +372,13 @@
       "minimum": 93.0
     },
     "src/ccnl_engine/compensation/element/supplement/rules.py": {
-      "killed": 113,
+      "killed": 139,
       "survived": 2,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 115,
-      "score": 98.3,
+      "total": 141,
+      "score": 98.6,
       "minimum": 93.0
     },
     "src/ccnl_engine/compensation/proration/rules.py": {
@@ -359,6 +389,26 @@
       "equivalent": 0,
       "total": 125,
       "score": 97.6,
+      "minimum": 93.0
+    },
+    "src/ccnl_engine/compensation/proration/policies.py": {
+      "killed": 51,
+      "survived": 0,
+      "other": 0,
+      "not_checked": 0,
+      "equivalent": 0,
+      "total": 51,
+      "score": 100.0,
+      "minimum": 93.0
+    },
+    "src/ccnl_engine/compensation/proration/results.py": {
+      "killed": 71,
+      "survived": 0,
+      "other": 0,
+      "not_checked": 0,
+      "equivalent": 0,
+      "total": 71,
+      "score": 100.0,
       "minimum": 93.0
     },
     "src/ccnl_engine/contribution/services.py": {
@@ -372,13 +422,13 @@
       "minimum": 93.0
     },
     "src/ccnl_engine/irpef/taxable/services.py": {
-      "killed": 120,
-      "survived": 6,
+      "killed": 148,
+      "survived": 8,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 126,
-      "score": 95.2,
+      "total": 156,
+      "score": 94.9,
       "minimum": 93.0
     },
     "src/ccnl_engine/irpef/computation/services.py": {
@@ -412,13 +462,33 @@
       "minimum": 93.0
     },
     "src/ccnl_engine/extra_month/liquidation/services.py": {
-      "killed": 283,
-      "survived": 20,
+      "killed": 303,
+      "survived": 12,
       "other": 0,
       "not_checked": 0,
-      "equivalent": 4,
-      "total": 303,
-      "score": 93.4,
+      "equivalent": 2,
+      "total": 315,
+      "score": 96.2,
+      "minimum": 93.0
+    },
+    "src/ccnl_engine/extra_month/injury/rules.py": {
+      "killed": 59,
+      "survived": 0,
+      "other": 0,
+      "not_checked": 0,
+      "equivalent": 0,
+      "total": 59,
+      "score": 100.0,
+      "minimum": 93.0
+    },
+    "src/ccnl_engine/extra_month/offset/services.py": {
+      "killed": 84,
+      "survived": 2,
+      "other": 0,
+      "not_checked": 0,
+      "equivalent": 0,
+      "total": 86,
+      "score": 97.7,
       "minimum": 93.0
     },
     "src/ccnl_engine/severance/revaluation/services.py": {
@@ -472,63 +542,73 @@
       "minimum": 87.4
     },
     "src/ccnl_engine/termination/notice/rules.py": {
-      "killed": 139,
-      "survived": 4,
+      "killed": 184,
+      "survived": 1,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 143,
-      "score": 97.2,
+      "total": 185,
+      "score": 99.5,
       "minimum": 93.0
     },
     "src/ccnl_engine/termination/notice/handlers.py": {
-      "killed": 347,
+      "killed": 365,
       "survived": 20,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 367,
-      "score": 94.6,
+      "total": 385,
+      "score": 94.8,
       "minimum": 93.0
     },
     "src/ccnl_engine/termination/notice/deferral/rules.py": {
-      "killed": 59,
-      "survived": 0,
+      "killed": 75,
+      "survived": 3,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 59,
-      "score": 100.0,
+      "total": 78,
+      "score": 96.2,
+      "minimum": 93.0
+    },
+    "src/ccnl_engine/termination/notice/protection/rules.py": {
+      "killed": 106,
+      "survived": 7,
+      "other": 0,
+      "not_checked": 0,
+      "equivalent": 0,
+      "total": 113,
+      "score": 93.8,
       "minimum": 93.0
     },
     "src/ccnl_engine/termination/notice/settlement/services.py": {
-      "killed": 123,
+      "killed": 134,
       "survived": 6,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 129,
-      "score": 95.3,
+      "total": 140,
+      "score": 95.7,
       "minimum": 93.0
     },
     "src/ccnl_engine/termination/naspi/rules.py": {
-      "killed": 130,
-      "survived": 1,
+      "killed": 155,
+      "survived": 2,
       "other": 1,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 132,
-      "score": 98.5,
+      "total": 158,
+      "score": 98.1,
       "minimum": 93.0
     },
     "src/ccnl_engine/termination/naspi/services.py": {
-      "killed": 283,
-      "survived": 20,
+      "killed": 278,
+      "survived": 19,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 303,
-      "score": 93.4,
+      "total": 297,
+      "score": 93.6,
       "minimum": 93.0
     },
     "src/ccnl_engine/personal_withholding/rules.py": {
@@ -562,63 +642,63 @@
       "minimum": 93.0
     },
     "src/ccnl_engine/leave/accrual/rules.py": {
-      "killed": 216,
-      "survived": 13,
-      "other": 0,
-      "not_checked": 0,
-      "equivalent": 0,
-      "total": 229,
-      "score": 94.3,
-      "minimum": 93.0
-    },
-    "src/ccnl_engine/leave/services.py": {
-      "killed": 322,
-      "survived": 21,
-      "other": 0,
-      "not_checked": 0,
-      "equivalent": 0,
-      "total": 343,
-      "score": 93.9,
-      "minimum": 93.0
-    },
-    "src/ccnl_engine/leave/handlers.py": {
-      "killed": 57,
-      "survived": 0,
-      "other": 0,
-      "not_checked": 0,
-      "equivalent": 0,
-      "total": 57,
-      "score": 100.0,
-      "minimum": 93.0
-    },
-    "src/ccnl_engine/leave/settlement/services.py": {
-      "killed": 284,
+      "killed": 213,
       "survived": 12,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 296,
-      "score": 95.9,
+      "total": 225,
+      "score": 94.7,
+      "minimum": 93.0
+    },
+    "src/ccnl_engine/leave/services.py": {
+      "killed": 354,
+      "survived": 25,
+      "other": 0,
+      "not_checked": 0,
+      "equivalent": 0,
+      "total": 379,
+      "score": 93.4,
+      "minimum": 93.0
+    },
+    "src/ccnl_engine/leave/handlers.py": {
+      "killed": 63,
+      "survived": 0,
+      "other": 0,
+      "not_checked": 0,
+      "equivalent": 0,
+      "total": 63,
+      "score": 100.0,
+      "minimum": 93.0
+    },
+    "src/ccnl_engine/leave/settlement/services.py": {
+      "killed": 290,
+      "survived": 11,
+      "other": 0,
+      "not_checked": 0,
+      "equivalent": 0,
+      "total": 301,
+      "score": 96.3,
       "minimum": 93.0
     },
     "src/ccnl_engine/sickness/base/rules.py": {
-      "killed": 116,
+      "killed": 117,
       "survived": 0,
-      "other": 2,
+      "other": 1,
       "not_checked": 0,
       "equivalent": 0,
       "total": 118,
-      "score": 98.3,
+      "score": 99.2,
       "minimum": 93.0
     },
     "src/ccnl_engine/sickness/day/rules.py": {
-      "killed": 355,
-      "survived": 26,
+      "killed": 356,
+      "survived": 25,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
       "total": 381,
-      "score": 93.2,
+      "score": 93.4,
       "minimum": 93.0
     },
     "src/ccnl_engine/sickness/agricultural/rules.py": {
@@ -642,23 +722,23 @@
       "minimum": 93.0
     },
     "src/ccnl_engine/sickness/cumulation/rules.py": {
-      "killed": 414,
-      "survived": 16,
+      "killed": 421,
+      "survived": 18,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 430,
-      "score": 96.3,
+      "total": 439,
+      "score": 95.9,
       "minimum": 93.0
     },
     "src/ccnl_engine/sickness/cumulation/year/rules.py": {
-      "killed": 161,
-      "survived": 8,
+      "killed": 174,
+      "survived": 11,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 169,
-      "score": 95.3,
+      "total": 185,
+      "score": 94.1,
       "minimum": 93.0
     },
     "src/ccnl_engine/sickness/window/rules.py": {
@@ -669,6 +749,16 @@
       "equivalent": 0,
       "total": 67,
       "score": 95.5,
+      "minimum": 93.0
+    },
+    "src/ccnl_engine/sickness/variant/rules.py": {
+      "killed": 153,
+      "survived": 4,
+      "other": 0,
+      "not_checked": 0,
+      "equivalent": 0,
+      "total": 157,
+      "score": 97.5,
       "minimum": 93.0
     },
     "src/ccnl_engine/sickness/counting/rules.py": {
@@ -682,33 +772,33 @@
       "minimum": 93.0
     },
     "src/ccnl_engine/sickness/cumulation/handlers.py": {
-      "killed": 124,
-      "survived": 8,
+      "killed": 129,
+      "survived": 4,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 132,
-      "score": 93.9,
+      "total": 133,
+      "score": 97.0,
       "minimum": 93.0
     },
     "src/ccnl_engine/absence/insured/rules.py": {
-      "killed": 206,
-      "survived": 8,
+      "killed": 241,
+      "survived": 7,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 214,
-      "score": 96.3,
+      "total": 248,
+      "score": 97.2,
       "minimum": 93.0
     },
     "src/ccnl_engine/absence/insured/base/rules.py": {
-      "killed": 60,
-      "survived": 1,
+      "killed": 61,
+      "survived": 3,
       "other": 0,
       "not_checked": 0,
       "equivalent": 4,
-      "total": 61,
-      "score": 98.4,
+      "total": 64,
+      "score": 95.3,
       "minimum": 93.0
     },
     "src/ccnl_engine/absence/insured/days/rules.py": {
@@ -722,13 +812,13 @@
       "minimum": 93.0
     },
     "src/ccnl_engine/absence/insured/hours/rules.py": {
-      "killed": 28,
-      "survived": 0,
+      "killed": 30,
+      "survived": 1,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 28,
-      "score": 100.0,
+      "total": 31,
+      "score": 96.8,
       "minimum": 93.0
     },
     "src/ccnl_engine/absence/insured/paternity/rules.py": {
@@ -752,33 +842,33 @@
       "minimum": 93.0
     },
     "src/ccnl_engine/absence/insured/parental/hourly/rules.py": {
-      "killed": 185,
+      "killed": 182,
       "survived": 0,
       "other": 3,
       "not_checked": 0,
       "equivalent": 4,
-      "total": 188,
+      "total": 185,
       "score": 98.4,
       "minimum": 93.0
     },
     "src/ccnl_engine/absence/insured/services.py": {
-      "killed": 114,
+      "killed": 116,
       "survived": 5,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 119,
-      "score": 95.8,
+      "total": 121,
+      "score": 95.9,
       "minimum": 93.0
     },
     "src/ccnl_engine/absence/insured/handlers.py": {
-      "killed": 325,
-      "survived": 21,
+      "killed": 332,
+      "survived": 16,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 346,
-      "score": 93.9,
+      "total": 348,
+      "score": 95.4,
       "minimum": 93.0
     },
     "src/ccnl_engine/absence/insured/posting/services.py": {
@@ -802,23 +892,23 @@
       "minimum": 93.0
     },
     "src/ccnl_engine/absence/insured/parental/handlers.py": {
-      "killed": 320,
-      "survived": 18,
+      "killed": 333,
+      "survived": 20,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 338,
-      "score": 94.7,
+      "total": 353,
+      "score": 94.3,
       "minimum": 93.0
     },
     "src/ccnl_engine/absence/insured/parental/hourly/handlers.py": {
-      "killed": 222,
-      "survived": 16,
+      "killed": 229,
+      "survived": 14,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 238,
-      "score": 93.3,
+      "total": 243,
+      "score": 94.2,
       "minimum": 93.0
     },
     "src/ccnl_engine/absence/insured/extraordinary/handlers.py": {
@@ -872,43 +962,43 @@
       "minimum": 77.2
     },
     "src/ccnl_engine/fund/contractual/policies.py": {
-      "killed": 102,
-      "survived": 14,
+      "killed": 115,
+      "survived": 12,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 116,
-      "score": 87.9,
+      "total": 127,
+      "score": 90.6,
       "minimum": 79.2
     },
     "src/ccnl_engine/fund/contractual/rules.py": {
-      "killed": 191,
-      "survived": 24,
+      "killed": 227,
+      "survived": 20,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 215,
-      "score": 88.8,
+      "total": 247,
+      "score": 91.9,
       "minimum": 77.4
     },
     "src/ccnl_engine/fund/health/rules.py": {
-      "killed": 271,
-      "survived": 19,
+      "killed": 290,
+      "survived": 20,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 290,
-      "score": 93.4,
+      "total": 310,
+      "score": 93.5,
       "minimum": 93.0
     },
     "src/ccnl_engine/fund/health/services.py": {
-      "killed": 467,
-      "survived": 46,
+      "killed": 481,
+      "survived": 43,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 513,
-      "score": 91.0,
+      "total": 524,
+      "score": 91.8,
       "minimum": 89.4
     },
     "src/ccnl_engine/fund/solidarity/services.py": {
@@ -932,13 +1022,13 @@
       "minimum": 85.0
     },
     "src/ccnl_engine/pension_fund/decision/services.py": {
-      "killed": 218,
-      "survived": 57,
+      "killed": 226,
+      "survived": 56,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 275,
-      "score": 79.3,
+      "total": 282,
+      "score": 80.1,
       "minimum": 75.0
     },
     "src/ccnl_engine/pension_fund/enrolment/rules.py": {
@@ -952,23 +1042,23 @@
       "minimum": 80.0
     },
     "src/ccnl_engine/pension_fund/rules.py": {
-      "killed": 172,
+      "killed": 174,
       "survived": 8,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 180,
+      "total": 182,
       "score": 95.6,
       "minimum": 92.4
     },
     "src/ccnl_engine/pension_fund/services.py": {
-      "killed": 73,
+      "killed": 76,
       "survived": 5,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 78,
-      "score": 93.6,
+      "total": 81,
+      "score": 93.8,
       "minimum": 93.0
     },
     "src/ccnl_engine/contribution/additional_ivs/services.py": {
@@ -1062,13 +1152,13 @@
       "minimum": 86.0
     },
     "src/ccnl_engine/contribution/minimum_base/services.py": {
-      "killed": 94,
+      "killed": 98,
       "survived": 10,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 104,
-      "score": 90.4,
+      "total": 108,
+      "score": 90.7,
       "minimum": 83.1
     },
     "src/ccnl_engine/contribution/naspi/rules.py": {
@@ -1352,13 +1442,13 @@
       "minimum": 93.0
     },
     "src/ccnl_engine/withholding/agent/services.py": {
-      "killed": 53,
-      "survived": 14,
+      "killed": 54,
+      "survived": 13,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
       "total": 67,
-      "score": 79.1,
+      "score": 80.6,
       "minimum": 79.1
     },
     "src/ccnl_engine/withholding/cap/services.py": {
@@ -1452,13 +1542,13 @@
       "minimum": 93.0
     },
     "src/ccnl_engine/extra_month/qualification/services.py": {
-      "killed": 169,
+      "killed": 173,
       "survived": 17,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 186,
-      "score": 90.9,
+      "total": 190,
+      "score": 91.1,
       "minimum": 75.4
     },
     "src/ccnl_engine/extra_month/services.py": {
@@ -1471,14 +1561,24 @@
       "score": 95.8,
       "minimum": 93.0
     },
-    "src/ccnl_engine/compensation/element/services.py": {
-      "killed": 277,
-      "survived": 38,
+    "src/ccnl_engine/apprenticeship/progress/rules.py": {
+      "killed": 28,
+      "survived": 0,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 315,
-      "score": 87.9,
+      "total": 28,
+      "score": 100.0,
+      "minimum": 93.0
+    },
+    "src/ccnl_engine/compensation/element/services.py": {
+      "killed": 288,
+      "survived": 43,
+      "other": 0,
+      "not_checked": 0,
+      "equivalent": 0,
+      "total": 331,
+      "score": 87.0,
       "minimum": 80.1
     },
     "src/ccnl_engine/seniority/age/rules.py": {
@@ -1522,13 +1622,13 @@
       "minimum": 80.5
     },
     "src/ccnl_engine/compensation/proration/services.py": {
-      "killed": 296,
-      "survived": 32,
+      "killed": 299,
+      "survived": 5,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 328,
-      "score": 90.2,
+      "total": 304,
+      "score": 98.4,
       "minimum": 88.5
     },
     "src/ccnl_engine/compensation/provincial_element/services.py": {
@@ -1552,23 +1652,23 @@
       "minimum": 67.9
     },
     "src/ccnl_engine/compensation/sunday_holiday/rules.py": {
-      "killed": 225,
-      "survived": 9,
+      "killed": 246,
+      "survived": 8,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 234,
-      "score": 96.2,
+      "total": 254,
+      "score": 96.9,
       "minimum": 93.0
     },
     "src/ccnl_engine/compensation/sunday_holiday/services.py": {
-      "killed": 278,
+      "killed": 281,
       "survived": 14,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 292,
-      "score": 95.2,
+      "total": 295,
+      "score": 95.3,
       "minimum": 93.0
     },
     "src/ccnl_engine/compensation/renewal_minimum/rules.py": {
@@ -1612,54 +1712,64 @@
       "minimum": 93.0
     },
     "src/ccnl_engine/compensation/change/rules.py": {
-      "killed": 260,
+      "killed": 302,
       "survived": 15,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 275,
-      "score": 94.5,
+      "total": 317,
+      "score": 95.3,
       "minimum": 93.0
     },
     "src/ccnl_engine/compensation/una_tantum/rules.py": {
-      "killed": 230,
-      "survived": 13,
+      "killed": 279,
+      "survived": 9,
       "other": 1,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 244,
-      "score": 94.3,
+      "total": 289,
+      "score": 96.5,
       "minimum": 93.0
     },
     "src/ccnl_engine/working_time/hourly/policies.py": {
-      "killed": 148,
+      "killed": 156,
       "survived": 14,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 162,
-      "score": 91.4,
+      "total": 170,
+      "score": 91.8,
       "minimum": 82.6
     },
     "src/ccnl_engine/working_time/hourly/services.py": {
-      "killed": 30,
-      "survived": 10,
+      "killed": 70,
+      "survived": 8,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 40,
-      "score": 75.0,
+      "total": 78,
+      "score": 89.7,
       "minimum": 50.0
     },
     "src/ccnl_engine/working_time/overtime/policies.py": {
-      "killed": 241,
-      "survived": 17,
+      "killed": 259,
+      "survived": 14,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 258,
-      "score": 93.4,
+      "total": 273,
+      "score": 94.9,
       "minimum": 87.1
+    },
+    "src/ccnl_engine/working_time/overtime/week/rules.py": {
+      "killed": 52,
+      "survived": 0,
+      "other": 0,
+      "not_checked": 0,
+      "equivalent": 0,
+      "total": 52,
+      "score": 100.0,
+      "minimum": 93.0
     },
     "src/ccnl_engine/working_time/overlap/rules.py": {
       "killed": 69,
@@ -1672,33 +1782,33 @@
       "minimum": 93.0
     },
     "src/ccnl_engine/working_time/subsector/rules.py": {
-      "killed": 306,
-      "survived": 21,
+      "killed": 314,
+      "survived": 16,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 327,
-      "score": 93.6,
+      "total": 330,
+      "score": 95.2,
       "minimum": 93.0
     },
     "src/ccnl_engine/working_time/services.py": {
-      "killed": 323,
-      "survived": 33,
+      "killed": 332,
+      "survived": 32,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 356,
-      "score": 90.7,
+      "total": 364,
+      "score": 91.2,
       "minimum": 84.0
     },
     "src/ccnl_engine/working_time/standby/handlers.py": {
-      "killed": 193,
+      "killed": 205,
       "survived": 84,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 277,
-      "score": 69.7,
+      "total": 289,
+      "score": 70.9,
       "minimum": 65.7
     },
     "src/ccnl_engine/working_time/supplement/policies.py": {
@@ -1712,14 +1822,15 @@
       "minimum": 76.6
     },
     "src/ccnl_engine/working_time/week/rules.py": {
-      "killed": 139,
-      "survived": 0,
+      "killed": 239,
+      "survived": 3,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 139,
-      "score": 100.0,
+      "total": 242,
+      "score": 98.8,
       "minimum": 93.0
     }
-  }
+  },
+  "scope": "full"
 }

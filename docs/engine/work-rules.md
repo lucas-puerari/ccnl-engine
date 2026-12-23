@@ -50,6 +50,7 @@ amounts are `Decimal` values in EUR, validated on construction.
 | `BilateralFundEvent` | `employee_amount`, `employer_amount` | Bilateral or health fund contribution; see [Pay components](pay-components-funds.md#bilateral-funds-fondi-bilaterali) |
 | `ArrearsEvent` | `amount`, `separate_tax_rate` (optional), `reference_period` | Renewal arrears; see [Renewal arrears](work-rules-events.md#renewal-arrears) |
 | `TerminationTFREvent` | `amount`, `separate_tax_rate` (both optional) | TFR settlement at cessazione (art. 19 TUIR); see [TFR settlement](pay-components.md#settlement-at-the-termination) |
+| `TfrAdvanceEvent` | `amount` | TFR paid in advance by an employer that withholds no tax; see [TFR advance](pay-components.md#advance-during-the-employment) |
 | `LeaveTakenEvent` | `bucket` (`LeaveBucket`: `ferie`, `rol`, `ex_festivita`), `quantity` (days of ferie, hours of a permit) | Paid leave taken: no pay of its own (the monthly pay holds it), it consumes the balance of its bucket; see [Paid leave](#paid-leave-ferie-rol-and-ex-festivita) |
 | `StudyPermitEvent` | `kind` (`StudyPermitKind`: `exam_preparation`, `right_to_study`), `hours`, `hours_taken_before` | Paid study permit: the monthly pay holds it; hours past the CCNL allowance, in proportion for a part-time worker when the CCNL says so, are refused |
 | `PollingDutyEvent` | `days`, `compensatory_rest` | Electoral duty on rest days, non-working days or holidays (L. 69/1992 art. 1): one daily quota of the monthly pay each, on top of it, or a compensatory rest that changes nothing |
@@ -186,6 +187,12 @@ settle it (`null`, chimica and metalmeccanici) makes the run `provisional`
 with issue `supplement_hours_not_posted`: those hours are ordinary pay the
 engine does not post.
 
+A night or shift event dated on a Sunday is paid as an ordinary night. Where
+the CCNL counts the Sundays among the festive days and prints a row of their
+own for those hours (`sunday_apart` on the band), the run adds the
+provisional issue `sunday_night_paid_as_ordinary_night`, which names the
+kinds of `HolidayWorkEvent` to send instead.
+
 The 8 pilot CCNLs carry the data; each lists in its coverage note "HOURLY
 RATE AND SUPPLEMENTS" what is derived and what stays the caller's:
 
@@ -240,7 +247,8 @@ others, when not stated, stay out and the run has the notice
 
 A CCNL without the rule has not been read on this point: its supplements stay
 out of the base, with the notice `supplement_tfr_not_read`. Neither notice
-blocks the payslip.
+blocks the payslip. A public employee under the TFS accrues no TFR and has
+neither.
 
 ### Sickness
 
@@ -267,13 +275,15 @@ dependants two fifths of the band until the day before the discharge (INPS circ.
 132/2021 point 2.3). `has_dependants=False` states it; not stated, the band is
 paid whole with a `sickness_dependants_unknown` notice. The CCNL makes up the
 reduction, unless its integration follows the indemnity
-(`integration_follows_indemnity`, Turismo art. 228 c. 4).
+(`integration_follows_indemnity`, Turismo art. 228 c. 4). A day hospital is a day
+of a stay for INPS (same circular), but a stay of a single day is read as its own
+discharge and is paid whole, for every CCNL: a known limit.
 
 INPS pays the sickness and the maternity, paternity, parental and gender-violence
 leave of a seasonal worker itself, unless the CCNL has the employer advance them
 (D.L. 663/1979 art. 1 c. 6). A contract is seasonal when `FixedTerm` states
 `naspi_exclusion` `SEASONAL` or `peak_period`. Where the clause of the CCNL was
-read (`seasonal_advanced`, today the two Turismo files) the payslip leaves the
+read (`seasonal_advanced`, today the Turismo and the Pubblici Esercizi files) the payslip leaves the
 indemnity out and keeps the integration; elsewhere the employer advances it with
 an `inps_seasonal_payer_unknown` notice.
 
@@ -504,6 +514,14 @@ inexact; incomplete with nothing paid when the CCNL accrues no leave
 (`termination_basis_not_sourced`, `permit_basis_not_sourced`), a bucket is
 overdrawn (`leave_taken_beyond_accrual`: the recovery is not sourced) or
 imported balances miss the leave (`missing_fact leave_balances`).
+
+A CCNL may let the employer withhold the ferie taken beyond the accrual
+(`leave_rules.termination.excess_recovery`, Autoscuole art. 22 c. 7). The
+employer states the choice in `EmploymentPeriod.recover_excess_ferie`: `True`
+withholds the days at the same day of pay, a negative item of the INPS, IRPEF
+and TFR base; `False` leaves them to the worker; not stated, the run settles no
+leave and has a `missing_fact recover_excess_ferie` blocker. A withholding above
+the pay of the run raises `OutOfScopeError` (`negative_net`).
 
 | CCNL | Ferie | Permits | Residual at termination |
 |---|---|---|---|

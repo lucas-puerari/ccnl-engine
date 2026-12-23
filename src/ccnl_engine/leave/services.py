@@ -24,7 +24,6 @@ from ccnl_engine.absence.insured.accrual.rules import unaccrued_days
 from ccnl_engine.apprenticeship.progress.rules import request_half
 from ccnl_engine.compensation.element.indemnity import indemnity_allowances
 from ccnl_engine.compensation.presence.rules import ferie_day_rate
-from ccnl_engine.compensation.rest_extension.ratei.rules import permit_service
 from ccnl_engine.compensation.service_percentage.policies import service_percentage
 from ccnl_engine.decision.models import (
     CalculationDecision,
@@ -60,7 +59,7 @@ from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.seniority.services import seniority_months_at
-from ccnl_engine.variable_pay.travel.agreed.services import run_pay_share
+from ccnl_engine.variable_pay.reflection.services import run_pay_share
 from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
 
 if TYPE_CHECKING:
@@ -111,15 +110,12 @@ def _accrual_facts(ctx: RunContext) -> AccrualFacts:
     month, period = request.period_id, request.employment_period
     week = request.full_time_weekly_hours
     known = all(e.suspends_accrual is not None for e in absences)
-    competence, ccnl = ctx.contract.tctx.competence, ctx.contract.ccnl
+    competence = ctx.contract.tctx.competence
     unpaid = month_absences(ctx, suspended)
     return AccrualFacts(
         year=month.year,
         month=month.month,
         service=month_service(month.year, month.month, period, suspended, known=known),
-        permit_service=permit_service(
-            ccnl, request.contract_type, period, competence, suspended, known=known
-        ),
         employment=month_service(
             month.year, month.month, period, frozenset(), known=True
         ),
@@ -155,6 +151,7 @@ def _accrual_facts(ctx: RunContext) -> AccrualFacts:
 
 def _settlement_terms(ctx: RunContext, terms: LeaveTerms) -> SettlementTerms:
     ccnl, competence = ctx.contract.ccnl, ctx.contract.tctx.competence
+    period = ctx.request.employment_period
     divisor = ccnl.parameters.hourly_divisor.period_at(competence)
     chain = ctx.regular_chain
     monthly = chain.base + chain.seniority + indemnity_allowances(chain)
@@ -175,6 +172,7 @@ def _settlement_terms(ctx: RunContext, terms: LeaveTerms) -> SettlementTerms:
             competence,
             ctx.request.roles or frozenset(),
         ),
+        recover_excess=None if period is None else period.recover_excess_ferie,
     )
 
 

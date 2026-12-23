@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     from ccnl_engine.event.facade import OvertimeEvent
     from ccnl_engine.working_time.hourly.base import HourlyBase
     from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from ccnl_engine.working_time.models import OvertimeBand
     from ccnl_engine.working_time.overtime.policies import OvertimeRate
 
 
@@ -41,16 +42,37 @@ def _restated(multiplier: Decimal, day: date, hourly: HourlyTerms) -> Decimal:
     return 1 + (multiplier - 1) * normale.rate / hour.rate
 
 
-def _premium_apart(base: HourlyBase, day: date, hourly: HourlyTerms) -> bool:
+def _premium_apart(
+    base: HourlyBase, day: date, hourly: HourlyTerms, band: OvertimeBand | None
+) -> bool:
     """Return whether the maggiorazione is measured on another rate than the hour.
 
     Returns:
         ``True`` with a divisor of the maggiorazioni for the level, or with
-        individual elements the CCNL counts in the hour only.
+        individual elements the CCNL counts in the hour only; ``False`` when
+        ``band`` puts the maggiorazione on the pay of the hour.
     """
+    if band is not None and band.premium_on_actual_pay:
+        return False
     if premium_divisor(hourly.level, day) is not None:
         return True
     return base.individual == "included" and hourly.hour_only
+
+
+def _by_commission(hourly: HourlyTerms, band: OvertimeBand | None) -> bool:
+    """Return whether the hour and its maggiorazione hold the commissions.
+
+    Commercio art. 152: the hour is paid at the retribuzione di fatto of art.
+    212, which holds the commissions, and for a worker paid by them so is the
+    maggiorazione, "tenendo conto, per il calcolo delle provvigioni, della
+    media dell'ultimo semestre solare"; art. 96 says the same of the
+    supplementary hours.  The quadri, whose hour is not paid, keep the normale
+    retribuzione (art. 149).
+
+    Returns:
+        ``True`` for a worker with an average, on a band that pays the hour.
+    """
+    return bool(hourly.commission) and (band is None or band.hour_paid)
 
 
 def hourly_paid(
@@ -72,10 +94,13 @@ def hourly_paid(
             None if band is None else band.hour_base,
             overtime=True,
         )
+        by_commission = _by_commission(hourly, band)
+        if by_commission:
+            base = base.plus("commission_average", hourly.commission)
         paid = replace(paid, hourly_rate=base.rate)
         inputs = {"hours": event.hours, **base.inputs()}
         multiplier = paid.multiplier
-        premium_method = None if band is None else band.premium_base
+        premium_method = None if band is None or by_commission else band.premium_base
         if multiplier and premium_method is not None:
             premium = hourly.base(
                 event.event_date,
@@ -90,8 +115,8 @@ def hourly_paid(
             inputs["premium_monthly_base"] = premium.monthly
         elif (
             multiplier
-            and not (band is not None and band.premium_on_actual_pay)
-            and _premium_apart(base, event.event_date, hourly)
+            and not by_commission
+            and _premium_apart(base, event.event_date, hourly, band)
         ):
             restated = _restated(multiplier, event.event_date, hourly)
             paid = replace(paid, multiplier=restated)

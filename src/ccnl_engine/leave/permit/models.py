@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.leave.permit.absorption import WeekAbsorption
 from ccnl_engine.leave.permit.ramp import NewHireRamp, RampStep, check_steps
+from ccnl_engine.leave.permit.seniority.rules import SeniorityHours
 from ccnl_engine.leave.permit.supplements import PermitExtraHours, PermitRaise
 from ccnl_engine.leave.types import LeaveBucket, MonthCredit
 from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
@@ -19,6 +20,7 @@ __all__ = [
     "PermitHours",
     "PermitRaise",
     "PermitRules",
+    "SeniorityHours",
     "WeekAbsorption",
 ]
 
@@ -84,6 +86,8 @@ class PermitRules(BaseModel):
         week_absorption: Hours a shorter full-time week absorbs, by week.
         extra_hours: Dated, sector- or worker-shift-specific hours added to
             the base entitlement, never replacing it.
+        seniority_hours: Hours added from a length of service, by tier (the
+            highest reached applies).
         raises: Figures the base entitlement is raised to for the holders of
             a role (Turismo art. 114 c. 5: 116 hours).
         patron_day: Whether the yearly hours accrue whole on the patron
@@ -118,6 +122,7 @@ class PermitRules(BaseModel):
     day_hours: Decimal | None = Field(default=None, gt=_ZERO)
     week_absorption: tuple[WeekAbsorption, ...] = ()
     extra_hours: tuple[PermitExtraHours, ...] = ()
+    seniority_hours: tuple[SeniorityHours, ...] = ()
     raises: tuple[PermitRaise, ...] = ()
     patron_day: bool = False
     abolished_festivities: bool = False

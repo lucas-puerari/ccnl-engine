@@ -154,7 +154,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Operatori di vendita paid also by commission (protocollo aggiuntivo, artt. 15-16): the commissions of the month are BonusEvent of kind 'commission', pay of the period in the TFR base; the tredicesima and quattordicesima hold the monthly average of the commissions stated as PeriodFacts.commission_average (artt. 220-221, protocol art. 15). The minimum of art. 217 (105% of the paga base, for an operatore of its fixed monthly) is paid as work_rules.commission_guarantee: a month with commissions states PeriodFacts.commission_fixed_part (the table for an operatore paid the table), and the run tops the fixed part and the commissions up to it. The contingenza does not count towards the minimum.",
+        "text": "Operatori di vendita paid also by commission (protocollo aggiuntivo, artt. 15-16): the commissions of the month are BonusEvent of kind 'commission', pay of the period in the TFR base. Every institute on the retribuzione di fatto holds their average of twelve months, stated as CommissionFacts.twelve_month_average (protocol art. 15 and nota a verbale, PDF pp. 503 and 491): the extra months, the ferie, the permits, the sickness, the injury, the holidays on a Sunday, the notice and the premiums on the hour. The minimum of art. 221 (105% of the paga base, for an operatore of its fixed monthly) is paid as work_rules.commission_guarantee: a month with commissions states CommissionFacts.fixed_part (the table for an operatore paid the table). The contingenza does not count towards the minimum.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -166,7 +166,7 @@
               "OV2"
             ]
           },
-          "remediation": "Resolved: commissions as BonusEvent kind 'commission'; the commission average in the extra months; the art. 217 minimum as work_rules.commission_guarantee with PeriodFacts.commission_fixed_part (review of 2026-11-28).",
+          "remediation": "Resolved: commissions as BonusEvent kind 'commission'; work_rules.commission_pay with the averages of CommissionFacts (review of 2026-12-23); the art. 221 minimum as work_rules.commission_guarantee with CommissionFacts.fixed_part.",
           "status": "resolved"
         }
       },
@@ -190,7 +190,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Art. 217 c. 1: the fixed part of the staff paid by commission is set by the employer case by case and communicated in writing. The caller states it as PeriodFacts.commission_fixed_part (full time); it replaces the paga base of the level, and a regular run pays the shortfall to 105% of the paga base between it and the commissions of the month (work_rules.commission_guarantee). The year-end conguaglio is not modelled.",
+        "text": "Art. 221 c. 1: the fixed part of the staff paid by commission is set by the employer case by case and communicated in writing. The caller states it as CommissionFacts.fixed_part (full time); it replaces the paga base of the level, and a regular run pays the shortfall to 105% of the paga base between it and the commissions of the month (work_rules.commission_guarantee). The year-end conguaglio is not modelled.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -198,9 +198,19 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Resolved: PeriodFacts.commission_fixed_part and work_rules.commission_guarantee (review of 2026-11-28).",
+          "remediation": "Resolved: CommissionFacts.fixed_part and work_rules.commission_guarantee (review of 2026-11-28).",
           "status": "resolved"
         }
+      },
+      {
+        "kind": "info",
+        "capability": "base_salary",
+        "text": "COMMISSIONS, WHAT THE CALLER STATES AND WHAT STAYS OUT (arts. 152, 164, 212, 221, 224, 225, protocol art. 15): each average is a field of CommissionFacts; on a worker with a commission in the month, with the object stated or at level OV1 or OV2, a run that pays an institute without its average pays the fixed part and is incomplete (a missing_fact that names the field), zero being none. (1) Art. 225 averages 'gli elementi fissi e variabili' of the twelve months before the quattordicesima: the engine averages the commissions and pays the fixed part in force. After an increase inside the twelve months it pays more than the clause: at level 4 in June 2026, with 35.00 more from 1 November 2025, 4 months of 12, 11.67 more. (2) Art. 152 pays the overtime hour at the 'quota oraria della retribuzione di fatto di cui all’art. 212', which holds the commissions, and for this worker the maggiorazione on the same: both take the average of the last half-year the article names. The other reading, the sales of the hour being paid by their own commission, would leave the hour without it: 800 / 168 = 4.76 an hour less at an average of 800. The half-year is also taken for the supplementary hours (art. 96, hour and 35% on art. 212), the elastic clauses (art. 97) and the premium of the ordinary night hours (art. 154), which name no window (general criterion); the Sunday, holiday and rest-day premiums on the normale retribuzione hold no commissions. (3) UNDERPAYMENT WITH NO WARNING: the year to date does not keep the commissions by kind, so a commission posted only in an earlier month is not seen, and a tredicesima without CommissionFacts is paid on the fixed pay alone. State the object in every run of a worker paid by commission, zero included."
+      },
+      {
+        "kind": "info",
+        "capability": "sunday_holiday",
+        "text": "PATRON SAINT DAY ON 4 OCTOBER (art. 157, PDF p. 185): where the patron is celebrated on 4 October, a Sunday in 2026, the day is in the list twice, as San Francesco and as the patron. The engine pays two quotas, 140.23 at level 4 in October 2026; the other reading, one day off lost and one quota, pays 70.12. The text does not name the case and the reading more favourable to the worker is taken (general criterion)."
       },
       {
         "kind": "simplification",
@@ -4400,7 +4410,7 @@
           "section": "Accordo integrativo 28/03/2024, table 'Paga base dal 1/4/2024', section 'Operatori di vendita', row I categoria (scanned page read on the image)",
           "quote": "I categoria 1125,64 530,04 1655,68"
         },
-        "transformation": "The operatori di vendita of I and II categoria are paid by their own rows of the tables of the accordo integrativo of 28 March 2024, on a career ladder of their own (ladder operatori_vendita): base_salary is the paga base column, CONTINGENZA_EDR the 'Contingenza + EDR' one, 'Altri el.' is empty. Their commissions are BonusEvent of kind 'commission', topped up to the art. 217 minimum (work_rules.commission_guarantee, PeriodFacts.commission_fixed_part); the travel reimbursements of the protocollo aggiuntivo are not modelled.",
+        "transformation": "The operatori di vendita of I and II categoria are paid by their own rows of the tables of the accordo integrativo of 28 March 2024, on a career ladder of their own (ladder operatori_vendita): base_salary is the paga base column, CONTINGENZA_EDR the 'Contingenza + EDR' one, 'Altri el.' is empty. Their commissions are BonusEvent of kind 'commission', topped up to the art. 217 minimum (work_rules.commission_guarantee, CommissionFacts.fixed_part); the travel reimbursements of the protocollo aggiuntivo are not modelled.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4674,7 +4684,7 @@
           "section": "Accordo integrativo 28/03/2024, table 'Paga base dal 1/4/2024', section 'Operatori di vendita', row II categoria (scanned page read on the image)",
           "quote": "II categoria 943,44 526,11 1469,55"
         },
-        "transformation": "The operatori di vendita of I and II categoria are paid by their own rows of the tables of the accordo integrativo of 28 March 2024, on a career ladder of their own (ladder operatori_vendita): base_salary is the paga base column, CONTINGENZA_EDR the 'Contingenza + EDR' one, 'Altri el.' is empty. Their commissions are BonusEvent of kind 'commission', topped up to the art. 217 minimum (work_rules.commission_guarantee, PeriodFacts.commission_fixed_part); the travel reimbursements of the protocollo aggiuntivo are not modelled.",
+        "transformation": "The operatori di vendita of I and II categoria are paid by their own rows of the tables of the accordo integrativo of 28 March 2024, on a career ladder of their own (ladder operatori_vendita): base_salary is the paga base column, CONTINGENZA_EDR the 'Contingenza + EDR' one, 'Altri el.' is empty. Their commissions are BonusEvent of kind 'commission', topped up to the art. 217 minimum (work_rules.commission_guarantee, CommissionFacts.fixed_part); the travel reimbursements of the protocollo aggiuntivo are not modelled.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -5006,7 +5016,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "c68bf5514e11817fac396fe5c35dffee391870f06ea68775b6e5563c2c40a484",
+    "source_hash": "1af1944993da99b77d1eaac21beade195ae320d949128537ae739e8acd8c7ea2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5509,7 +5519,7 @@
               "section": "Art. 96",
               "quote": "Le ore di lavoro supplementare [...] riamente e convenzionalmente determinata nella misura del 35%, comprensiva di tutti gli istituti differiti, ivi compreso il trattamento di fine rapporto, da calcolare sulla quota oraria della retribuzione di fatto di cui all’art. 212."
             },
-            "transformation": "Part-time supplementary hours paid with 35% on the hourly retribuzione di fatto of art. 212, inclusive of every deferred institute and the TFR. The 35% is on the retribuzione di fatto like the hour, so it holds the individual elements (premium_on_actual_pay), where art. 152 keeps its percentages on the normale retribuzione.",
+            "transformation": "Part-time supplementary hours paid with 35% on the hourly retribuzione di fatto of art. 212, inclusive of every deferred institute and the TFR. The 35% is on the retribuzione di fatto like the hour, so it holds the individual elements (premium_on_actual_pay), where art. 152 keeps its percentages on the normale retribuzione. Out of the TFR base: the 35% is 'comprensiva di tutti gli istituti differiti, ivi compreso il trattamento di fine rapporto', so the hours in the base would pay it twice.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -5520,7 +5530,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-04-ai-commercio-confcommercio-supplementare"
             }
-          }
+          },
+          "tfr": "excluded"
         },
         {
           "code": "OT_DIURNO_FIMAA",
@@ -5819,7 +5830,7 @@
               "section": "Art. 97 - Clausole elastiche",
               "quote": "Le ore di lavoro ordinarie, richieste a seguito dell’applicazione di tali clausole verranno retribuite, per le sole ore in cui la variazione stessa viene effettuata, in misura non inferiore alla sola maggiorazione dell’1,5% da calcolare sulla quota di retribuzione di fatto di cui all’art. 212."
             },
-            "transformation": "The hours moved are already in the pay (OvertimeKind.ELASTIC_PLACEMENT, premium only): 1.5% of the hourly retribuzione di fatto, individual elements included. 'Le maggiorazioni previste dal presente articolo non rientrano nella retribuzione di fatto di cui all’art. 212 ed escludono il computo del compenso [...] su ogni altro istituto'.",
+            "transformation": "The hours moved are already in the pay (OvertimeKind.ELASTIC_PLACEMENT, premium only): 1.5% of the hourly retribuzione di fatto, individual elements included. 'Le maggiorazioni previste dal presente articolo non rientrano nella retribuzione di fatto di cui all’art. 212 ed escludono il computo del compenso [...] su ogni altro istituto'. Out of the TFR base by art. 97 (p. 97): the premiums 'escludono il computo del compenso per la prestazione del lavoro a seguito dell’applicazione di clausole elastiche su ogni altro istituto'.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5830,7 +5841,8 @@
               "verified_at": "2026-12-23T04:22:17Z",
               "review_id": "2026-12-23-ai-commercio-whole-text"
             }
-          }
+          },
+          "tfr": "excluded"
         },
         {
           "code": "OT_CLAUSOLA_AUMENTO",
@@ -5863,7 +5875,7 @@
               "section": "Art. 97 - Clausole elastiche",
               "quote": "verranno retribuite con la quota oraria della retribuzione di fatto di cui all’art. 212 del CCNL secondo le modalità previste dall’art. 215 lett. a), e la maggiorazione forfetariamente e convenzionalmente determinata almeno nella misura del 36,5% (35%+ 1,5%) da calcolare sulla quota oraria della retribuzione di fatto di cui all’art. 212."
             },
-            "transformation": "Added hours paid at the hourly retribuzione di fatto plus 36.5% of it (OvertimeKind.ELASTIC_INCREASE). 'Le maggiorazioni previste dal presente articolo non rientrano nella retribuzione di fatto di cui all’art. 212 ed escludono il computo del compenso [...] su ogni altro istituto'.",
+            "transformation": "Added hours paid at the hourly retribuzione di fatto plus 36.5% of it (OvertimeKind.ELASTIC_INCREASE). 'Le maggiorazioni previste dal presente articolo non rientrano nella retribuzione di fatto di cui all’art. 212 ed escludono il computo del compenso [...] su ogni altro istituto'. Out of the TFR base by art. 97 (p. 97): the premiums 'escludono il computo del compenso per la prestazione del lavoro a seguito dell’applicazione di clausole elastiche su ogni altro istituto'.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5874,7 +5886,8 @@
               "verified_at": "2026-12-23T04:22:17Z",
               "review_id": "2026-12-23-ai-commercio-whole-text"
             }
-          }
+          },
+          "tfr": "excluded"
         }
       ],
       "supplement_bands": [
@@ -5952,7 +5965,7 @@
               "section": "Art. 155 - Lavoro nelle festività",
               "quote": "Le ore di lavoro, a qualsiasi titolo richieste, prestate nei giorni festivi indicati nel precedente art. 154, dovranno essere compensate come lavoro straordinario festivo nella misura e con le modalità previste dagli artt. 149 e 211 di questo stesso contratto."
             },
-            "transformation": "Art. 149 (p. 149) pays the straordinario festivo with the hourly retribuzione di fatto and 30% on the hourly normale retribuzione: the band is the 30%; the hour itself is paid apart.",
+            "transformation": "Art. 149 (p. 149) pays the straordinario festivo with the hourly retribuzione di fatto and 30% on the hourly normale retribuzione: the band is the 30%; the hour itself is paid apart. Out of the TFR base by art. 253 (p. 245): 'i compensi [...] per lavoro festivo'.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -5963,7 +5976,8 @@
               "verified_at": "2026-10-19T09:00:00Z",
               "review_id": "2026-10-19-ai-hourly-rates"
             }
-          }
+          },
+          "tfr": "excluded"
         },
         {
           "code": "TDS_DOMENICA",
@@ -8060,54 +8074,32 @@
         }
       }
     },
-    "commission_levels": {
-      "levels": [
-        "OV1",
-        "OV2"
-      ],
-      "provenance": {
-        "status": "derived",
-        "location": {
-          "source_document": {
-            "document_id": "ccnl-tds-confcommercio-testo-unico-2019",
-            "title": "CCNL Terziario Distribuzione e Servizi, Testo Unico 30 luglio 2019",
-            "kind": "associazione",
-            "url": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
-            "sha256": "76420e3a21e002e2cb37b71db515356ee260a239c7cf38e7df94f68b8f730016"
-          },
-          "page": "456",
-          "section": "Protocollo aggiuntivo operatori di vendita, art. 15",
-          "quote": "Per l’Operatore di Vendita retribuito anche con provvigione, o con altre forme di incentivo, per retribuzione si intende la media mensile dei guadagni globali percepiti nei dodici mesi precedenti la data di scadenza dell’ultima liquidazione periodica."
-        },
-        "transformation": "The tredicesima and quattordicesima of an operatore di vendita paid also by commission hold the monthly average of the commissions (artt. 220 c. 3 and 221: \"sulla base della media delle provvigioni\"), stated on the run; the engine pays its twelfths with those of the fixed part."
-      }
-    },
     "commission_guarantee": {
       "share": "1.05",
       "provenance": {
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-tds-confcommercio-testo-unico-2019",
-            "title": "CCNL Terziario Distribuzione e Servizi, Testo Unico 30 luglio 2019",
+            "document_id": "confcommercio-tds-2026",
+            "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
             "kind": "associazione",
-            "url": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
-            "sha256": "76420e3a21e002e2cb37b71db515356ee260a239c7cf38e7df94f68b8f730016"
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
           },
-          "page": "199",
-          "section": "Art. 217 c. 2",
-          "quote": "Con tale sistema dovrà essere assicurata al personale una media mensile riferita al periodo non eccedente l’anno, che sia superiore almeno del 5% (cinque per cento) alla paga base nazionale conglobata di cui all’art. 212 del presente contratto."
+          "page": "231",
+          "section": "Art. 221",
+          "quote": "Con tale sistema dovrà essere assicurata al personale una media mensile riferita al periodo non eccedente l’anno, che sia superiore almeno del 5% (cinque per cento) alla paga base nazionale conglobata di cui all’art. 216 del presente contratto."
         },
-        "transformation": "The minimum is 105% of the paga base of art. 212 of the level (for an operatore di vendita, of its fixed monthly: protocol, nota a verbale on the articles applicable). Art. 217 c. 3 (PDF p. 200): the minimum is paid 'mensilmente [...] tutte le volte che tale minimo, tra stipendio e provvigione, non sia raggiunto, fermo restando il conguaglio alla fine del periodo'. The engine compares the fixed part and the commissions of the month with the minimum and pays the shortfall; contingenza, terzo elemento and scatti stay owed apart and do not count towards it (art. 206 lists them beside the paga base). The year-end conguaglio is not modelled: the clause states no recovery of the monthly sums already paid.",
+        "transformation": "The minimum is 105% of the paga base of art. 216 of the level (for an operatore di vendita, of its fixed monthly: protocol, nota a verbale, PDF p. 491). Art. 221 c. 3: it is paid 'mensilmente [...] tutte le volte che tale minimo, tra stipendio e provvigione, non sia raggiunto, fermo restando il conguaglio alla fine del periodo'. The engine compares with it the fixed part, the commissions of the month and the average commissions the ferie, the permits, the sickness, the injury and the maternity of the month are paid with, and pays the shortfall: a day off is not paid once on the average and again up to the minimum. Contingenza, terzo elemento and scatti stay owed apart and do not count (art. 210 lists them beside the paga base). The year-end conguaglio is not modelled: the clause states no recovery of the monthly sums already paid. Art. 217 of the 2019 text (PDF pp. 199-200) says the same.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-28T00:00:00Z",
-          "effective_from": "2019-07-30",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-28T00:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T06:37:00Z",
+          "effective_from": "2024-04-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T06:37:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-28-ai-commercio-confcommercio-commission-guarantee"
+          "review_id": "2026-12-23-ai-commercio-commission-averages"
         }
       }
     },
@@ -9361,6 +9353,71 @@
             "verification_status": "verified",
             "review_id": "2026-12-22-ai-commercio-study-permits"
           }
+        }
+      }
+    },
+    "supplement_tfr": {
+      "overtime": "excluded",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "confcommercio-tds-2026",
+            "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+            "kind": "associazione",
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "pages": [],
+            "jurisdiction": "it",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          },
+          "page": "245-246",
+          "section": "Art. 253 - Trattamento di fine rapporto",
+          "quote": "Ai sensi e per gli effetti del 2° comma dell’art. 2120 c.c., come modificato dalla Legge 29 maggio 1982, n. 297, sono escluse dalla quota annua della retribuzione utile ai fini del calcolo del trattamento di fine rapporto le seguenti somme: [...] - i compensi per lavoro straordinario e per lavoro festivo"
+        },
+        "transformation": "Overtime is out. Of the premiums on ordinary hours the list names the 'lavoro festivo' alone, so the holiday band (art. 158) is out by its own value; night work (art. 154), Sunday work (art. 156) and the weekly rest day (art. 159) are not in the list, and art. 2120 c. 2 c.c. puts them in when regular.",
+        "note": "Two readings of 'lavoro festivo': the holidays of art. 157, or the Sundays too. Taken the first, the worker-favourable one: the contract keeps 'Lavoro domenicale' and 'Lavoro nelle festività' in two articles, and a list that departs from the law is read narrowly. The Sunday premium is 'onnicomprensiva e non cumulabile' (art. 156), like that of other CCNLs: general criterion, the word alone does not keep a pay out of the TFR.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T09:13:36Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T09:13:36Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-commercio-confcommercio-supplement-tfr"
+        }
+      }
+    },
+    "commission_pay": {
+      "average_levels": [
+        "OV1",
+        "OV2"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "confcommercio-tds-2026",
+            "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+            "kind": "associazione",
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          },
+          "page": "503",
+          "section": "Protocollo aggiuntivo operatori di vendita, art. 15",
+          "quote": "Per l’Operatore di Vendita retribuito anche con provvigione, o con altre forme di incentivo, per retribuzione si intende la media mensile dei guadagni globali percepiti nei dodici mesi precedenti la data di scadenza dell’ultima liquidazione periodica."
+        },
+        "transformation": "The retribuzione di fatto of art. 212 (PDF p. 226) holds the commissions, each institute on the average of its window, stated by the caller. Levels 1-7: tredicesima on 'la media delle provvigioni o delle percentuali maturate nell'anno corrente o comunque nel periodo di minore servizio' (art. 224, p. 232); quattordicesima on the elements 'percepiti nei dodici mesi precedenti la maturazione del diritto' (art. 225, p. 233); ferie on 'una quota pari alla media delle provvigioni percepite dagli altri colleghi del negozio o del reparto', the worker's own twelve months when alone or when all are on leave, the share of a substitute from outside (art. 164, p. 190), one amount the caller states; the overtime hour and its premium on 'la quota oraria della retribuzione di fatto [...] tenendo conto, per il calcolo delle provvigioni, della media dell'ultimo semestre solare' (art. 152, pp. 181-182; the other reading leaves the hour without them: 800 / 168 = 4.76 an hour less at an average of 800), and with them the supplementary hour and its 35% (art. 96, p. 97); notice on 'la media degli emolumenti degli ultimi tre anni di servizio o del minor tempo di servizio prestato' (art. 2121 c.c.; art. 252, p. 246, gives no window). Silent window: arts. 157, 161, 194, 195, 204 and 165 pay the holiday on a Sunday, the permits, the sickness, the injury, the maternity and the residual ferie on the retribuzione di fatto and say nothing of the months the commissions are averaged on; the engine takes the twelve months of arts. 164 and 225 (general criterion, open point of the text). Operatori di vendita (average_levels): the nota a verbale of the protocol (p. 491) applies the articles on the 'retribuzione di fatto' and those on 'il trattamento dei lavoratori retribuiti in tutto o in parte con provvigioni o percentuali' to them 'con riferimento alla retribuzione' of this clause, so every institute reads the twelve months, the ferie and the notice too. Other readings, not taken: for the ferie the average of the colleagues of art. 164; for the notice the three years of art. 2121 c.c. The commissions of the paid absences count towards the monthly minimum of art. 221, so no day is paid twice. The fixed part of an extra month is the one in force, not its average of the twelve months.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T06:37:00Z",
+          "effective_from": "2024-04-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T06:37:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-commercio-commission-averages"
         }
       }
     }
@@ -11301,6 +11358,57 @@
           "OPEN: a patron on a Sunday that is another holiday of the list is paid as a second holiday, the reading more favourable to the worker; the text does not name the case.",
           "OPEN: the text does not say whether the halfway step of the apprenticeship moves with its end; the file moves the end alone.",
           "OPEN, not in the file: the permits of a flexible week under arts. 141 and 142 depend on the programme the second-level agreement set."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-commercio-commission-averages",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The commissions in the institutes on the retribuzione di fatto and in the minimum of the staff paid by commission.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.commission_pay",
+          "work_rules.commission_guarantee"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Corrected: an average stated for a worker of levels 1 to 7 was dropped with no message; art. 224 puts it in the tredicesima and art. 225 in the quattordicesima.",
+          "Corrected: the ratei of the extra months paid at the end to an operatore di vendita left the average out.",
+          "Added: the average in the ferie (art. 164), the premiums on the hour (art. 152), the notice (art. 252 with art. 2121 c.c.), the sickness, the injury, the maternity, the permits, the holidays on a Sunday and the residual leave (art. 212).",
+          "Corrected: the minimum of art. 221 did not count the commissions the days off are paid with.",
+          "OPEN: arts. 157, 161, 165, 194, 195 and 204 name no window for the average; twelve months are taken.",
+          "OPEN: the quattordicesima holds the fixed part in force, not its average of twelve months (art. 225)."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-commercio-confcommercio-supplement-tfr",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime and premiums in the TFR base: Art. 253 - Trattamento di fine rapporto (p. 245-246).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Every overtime and premium stayed out of the TFR base, with a notice that the clause was not read.",
+          "Overtime is out. Of the premiums on ordinary hours the list names the 'lavoro festivo' alone, so the holiday band (art. 158) is out by its own value; night work (art. 154), Sunday work (art. 156) and the weekly rest day (art. 159) are not in the list, and art. 2120 c. 2 c.c. puts them in when regular."
         ]
       }
     ],
