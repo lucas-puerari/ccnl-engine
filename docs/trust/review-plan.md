@@ -144,9 +144,9 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 
 | CCNL | Workers | Readiness | Weak | Derived | Verified | Source | Owner | Next review |
 |---|---:|---|---:|---:|---:|---|---|---|
-| [`lavoro-domestico-convivente`](../contracts/lavoro-domestico-convivente.md) | 900 000 | reviewed | 0 | 16 | 47 | party or official | maintainer | 2027-01-31 |
-| [`lavoro-domestico-non-convivente`](../contracts/lavoro-domestico-non-convivente.md) (anchor) | 900 000 | reviewed | 0 | 2 | 48 | party or official | maintainer | 2027-01-31 |
-| [`lavoro-domestico-convivente-orario-ridotto`](../contracts/lavoro-domestico-convivente-orario-ridotto.md) | none | reviewed | 0 | 5 | 24 | party or official | maintainer | 2027-01-31 |
+| [`lavoro-domestico-convivente`](../contracts/lavoro-domestico-convivente.md) | 900 000 | production | 0 | 16 | 47 | party or official | maintainer | 2027-01-31 |
+| [`lavoro-domestico-non-convivente`](../contracts/lavoro-domestico-non-convivente.md) (anchor) | 900 000 | production | 0 | 2 | 48 | party or official | maintainer | 2027-01-31 |
+| [`lavoro-domestico-convivente-orario-ridotto`](../contracts/lavoro-domestico-convivente-orario-ridotto.md) | none | production | 0 | 5 | 24 | party or official | maintainer | 2027-01-31 |
 
 ## artigianato
 

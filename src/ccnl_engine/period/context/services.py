@@ -37,6 +37,7 @@ if TYPE_CHECKING:
     from ccnl_engine.period.context.agreement.services import RunContract
     from ccnl_engine.period.ports import KnowledgeRepository
     from ccnl_engine.period.requests import PeriodCalculationRequest
+    from ccnl_engine.regime.room.rules import SubstituteRoom
     from ccnl_engine.variable_pay.models import VariablePayRules
     from ccnl_engine.withholding.schedule.models import (
         WithholdingPosition,
@@ -81,6 +82,7 @@ class RunContext:
         completed_apprentice: The apprentice of a run after the training;
             ``contribution_apprentice`` the one whose rates the run charges.
         funds: Contractual funds, then ``renewal`` regime on the minimo, of the run.
+        substitute_room: Bound of the pay taxed apart, ``None`` when none binds.
     """
 
     request: PeriodCalculationRequest
@@ -107,6 +109,7 @@ class RunContext:
     contribution_apprentice: Apprentice | None = None
     funds: FundOutcome | None = None
     renewal: RenewalMinimumAssessment | None = None
+    substitute_room: SubstituteRoom | None = None
 
     @property
     def fiscal_year(self) -> int:
