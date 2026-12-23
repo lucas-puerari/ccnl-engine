@@ -128,10 +128,10 @@ def test_december_charges_a_year_above_the_band_paid_below_the_month() -> None:
     rises to 2,211.43 in June and is lower before); November also pays two
     Sunday quotas of 1/26 (CCNL art. 9), 170.11, so its bonus is 2,280:
     2,381.54 + 2,280 = 4,661.54; October pays one, 85.06, for 4 October, and
-    its bonus is 2,360: 2,296.49 + 2,360 = 4,656.49.  No month charges the 1%.  The year, read
-    from the INPS bases of the runs, ends above 56,224 with the
-    tredicesima; the December runs charge 1% of the excess, the whole 1% of
-    the year (msg. 5327/2015 par. 2.3).
+    its bonus is 2,360: 2,296.49 + 2,360 = 4,656.49.  No month charges the
+    1%.  The year, read from the INPS bases of the runs, ends above 56,224
+    with the tredicesima; the December runs charge 1% of the excess, the whole
+    1% of the year (msg. 5327/2015 par. 2.3).
     """
     sunday_quotas = {10: 2360, 11: 2280}
     periods = {m: _bonus(m, Decimal(sunday_quotas.get(m, 2450))) for m in range(1, 13)}
