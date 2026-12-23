@@ -1491,6 +1491,23 @@
       "remediation": "Implement overtime/qualifying_absences per Art. 18 and collect a variant-specific pytest node."
     },
     {
+      "id": "overtime_sunday_rest_on_another_day",
+      "institute": "overtime",
+      "variant": "sunday_rest_on_another_day",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 27, PDF pp. 18-20"
+      },
+      "discriminant": "OvertimeEvent.kind",
+      "rule": "work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_sunday[legno-arredamento-federlegno]"
+      ],
+      "remediation": "Recheck: not festive for who rests on another day, so the rates of a weekday, 30% and at night 50%."
+    },
+    {
       "id": "paid_break_continuous_8h",
       "institute": "paid_break",
       "variant": "continuous_8h",
@@ -2933,6 +2950,23 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement sunday_holiday/worked_holiday per Art. 23 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sunday_work_ordinary_hours_with_rest",
+      "institute": "sunday_work",
+      "variant": "ordinary_hours_with_rest",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 27, PDF p. 18"
+      },
+      "discriminant": "HolidayWorkEvent.kind",
+      "rule": "work_rules.time_supplements.supplement_bands",
+      "calculation": "holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_ordinary_hours_of_a_sunday[legno-arredamento-federlegno]"
+      ],
+      "remediation": "Recheck: no premium on the ordinary hours."
     },
     {
       "id": "telework_expense_reimbursement_2020",
