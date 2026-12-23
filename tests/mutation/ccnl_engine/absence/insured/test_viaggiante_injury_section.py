@@ -45,6 +45,7 @@ def _run(month: int, *, legacy: bool | None) -> PeriodResult:
             payment_date=date(2026, month, 27),
             employment=Employment(
                 ccnl_id="logistica-trasporto-confetra-viaggiante",
+                roles=frozenset(),
                 level_code="C3",
                 contract_type=Permanent(),
                 employment_period=EmploymentPeriod(_HIRED, None),

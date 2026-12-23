@@ -48,6 +48,7 @@ def _base(level: str, year: int, month: int, started: date | None = _HIRED) -> D
             payment_date=date(year, month, 27),
             employment=Employment(
                 ccnl_id=_CCNL,
+                roles=frozenset(),
                 level_code=level,
                 contract_type=Permanent(),
                 employment_period=EmploymentPeriod(_HIRED, None),

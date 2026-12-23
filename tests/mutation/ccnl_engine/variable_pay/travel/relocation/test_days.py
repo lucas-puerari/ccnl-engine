@@ -32,7 +32,11 @@ def _terms(
     hourly: bool = True,
     resolved: bool = True,
 ) -> TravelTerms:
-    rules = SimpleNamespace(relocation_days=clause) if resolved else None
+    rules = (
+        SimpleNamespace(relocation_days=clause, relocation_share=None)
+        if resolved
+        else None
+    )
     return cast(
         "TravelTerms",
         SimpleNamespace(

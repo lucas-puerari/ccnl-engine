@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from datetime import date
-
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
@@ -13,14 +11,9 @@ from ccnl_engine.employment.category.models import (
 )
 from ccnl_engine.employment.category.rules import resolve_worker_category
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.seniority.inputs import (
-    SeniorityFact,
-    SenioritySource,
-)
 
 _FISE = load_ccnl("servizi-postali-appalto-fise")
 _COMMERCIO = load_ccnl("commercio-confcommercio")
-_SIXTY_MONTHS = SeniorityFact(60, date(2026, 1, 1), SenioritySource.PAYSLIP)
 
 
 class TestParseWorkerCategory:
@@ -60,46 +53,36 @@ class TestResolveWorkerCategory:
     def test_declared_category_is_used_on_open_level(self) -> None:
         """A level open to several categories uses the declared one."""
         level = _FISE.level_by_code("2")
-        resolved = resolve_worker_category(
-            _FISE, level, WorkerCategory.IMPIEGATO, seniority=_SIXTY_MONTHS
-        )
+        resolved = resolve_worker_category(_FISE, level, WorkerCategory.IMPIEGATO)
         assert resolved is WorkerCategory.IMPIEGATO
 
-    def test_missing_category_rejected_when_seniority_needs_it(self) -> None:
-        """FISE increments cannot be priced without a category."""
+    def test_an_unknown_category_stays_unknown(self) -> None:
+        """FISE pays by category: the run names the fact, nothing is refused."""
         level = _FISE.level_by_code("2")
-        with pytest.raises(InvalidInputError, match="worker category is required"):
-            resolve_worker_category(_FISE, level, None, seniority=_SIXTY_MONTHS)
-
-    def test_missing_category_accepted_without_seniority(self) -> None:
-        """Without months of service no increment needs a category."""
-        level = _FISE.level_by_code("2")
-        assert resolve_worker_category(_FISE, level, None, seniority=None) is None
-
-    def test_missing_category_accepted_when_seniority_ignores_it(self) -> None:
-        """Category-independent increments need no category."""
-        level = _COMMERCIO.level_by_code("4")
-        resolved = resolve_worker_category(
-            _COMMERCIO, level, None, seniority=_SIXTY_MONTHS
-        )
-        assert resolved is None
+        assert resolve_worker_category(_FISE, level, None) is None
 
     def test_level_fixes_category_when_none_declared(self) -> None:
         """A single-category level supplies its category."""
         level = _COMMERCIO.level_by_code("Q")
-        resolved = resolve_worker_category(_COMMERCIO, level, None, seniority=None)
+        resolved = resolve_worker_category(_COMMERCIO, level, None)
         assert resolved is WorkerCategory.QUADRO
 
     def test_declared_category_matching_level_is_accepted(self) -> None:
         """Declaring the level category is accepted."""
         level = _COMMERCIO.level_by_code("Q")
-        resolved = resolve_worker_category(_COMMERCIO, level, "quadro", seniority=None)
+        resolved = resolve_worker_category(_COMMERCIO, level, "quadro")
         assert resolved is WorkerCategory.QUADRO
 
     def test_declared_category_conflicting_with_level_raises(self) -> None:
         """A category the level does not admit is rejected."""
         level = _COMMERCIO.level_by_code("Q")
         with pytest.raises(InvalidInputError, match="not admitted by level 'Q'"):
-            resolve_worker_category(
-                _COMMERCIO, level, WorkerCategory.IMPIEGATO, seniority=None
-            )
+            resolve_worker_category(_COMMERCIO, level, WorkerCategory.IMPIEGATO)
+
+    def test_the_refusal_names_what_to_state(self) -> None:
+        """The category of the level alone, when no level has the declared one."""
+        level = _COMMERCIO.level_by_code("Q")
+        alone = _COMMERCIO.model_copy(update={"levels": (level,)})
+        with pytest.raises(InvalidInputError) as refused:
+            resolve_worker_category(alone, level, WorkerCategory.IMPIEGATO)
+        assert str(refused.value).endswith("to category 'quadro': state 'quadro'")

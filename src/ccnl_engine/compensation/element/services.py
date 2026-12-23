@@ -16,6 +16,7 @@ from ccnl_engine.compensation.element.seniority_helpers import (
     _reprices_on_promotion,
     _seniority_count,
 )
+from ccnl_engine.compensation.element.supplement.rules import apprentice_supplements
 from ccnl_engine.compensation.element.types import ApprenticeshipScaling
 from ccnl_engine.compensation.entry.rules import entry_level
 from ccnl_engine.compensation.entry.transition import (
@@ -265,6 +266,10 @@ def _contract_chain(
             scaled = ccnl.parameters.seniority_increments.apprentice_pct_scaled
             scaling = ApprenticeshipScaling.of(chain, pct, seniority_scaled=scaled)
             chain = chain.scaled_for_apprenticeship(pct, seniority_scaled=scaled)
+            own = apprentice_supplements(
+                ccnl, chain.allowances, chain.base, chain.seniority, as_of
+            )
+            chain = replace(chain, allowances=own)
     else:
         chosen = isinstance(contract_type, Permanent) and contract_type.entry_pay
         chain = _level_chain(

@@ -329,7 +329,7 @@ def _alimentari_employer(
 def _logistica_employer(
     january: Callable[[Employment], PeriodInput], sector: TaxSector | None
 ) -> PeriodInput:
-    """Return a Logistica run, a CCNL of the industria and of the terziario.
+    """Return a Logistica run, a CCNL whose employers are in several INPS sectors.
 
     Returns:
         The January request with ``inps_sector`` set to ``sector``.

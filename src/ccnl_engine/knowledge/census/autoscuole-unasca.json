@@ -11,11 +11,28 @@
         "section": "Art. 12"
       },
       "discriminant": "abolished_festivals",
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.leave_rules.permits",
+      "calculation": "src/ccnl_engine/leave/deadline/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_leave_text.py::test_january_pays_the_abolished_holidays_left"
+      ],
+      "remediation": "Recheck art. 12 on a renewal."
+    },
+    {
+      "id": "annual_leave_excess_recovery",
+      "institute": "annual_leave",
+      "variant": "excess_recovery",
+      "source": {
+        "document_id": "autoscuole-unasca-ccnl-2023",
+        "section": "Art. 22 c. 7"
+      },
+      "discriminant": "excess_recovery",
       "rule": "not represented by autoscuole-unasca bundle",
       "calculation": "not computed",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Accrue 4 × 8 paid hours yearly; pay unspent hours at expiry in January; add balance and cessation tests. Implement calculation and collect a focused pytest node."
+      "remediation": "At the end of the employment withhold the ferie taken beyond the accrual, at a day of the monthly pay (art. 22 c. 7, 'avrà diritto di trattenere'). leave/settlement/services.py answers leave_taken_beyond_accrual and pays nothing: it needs a rule on LeaveTermination and a negative settlement item."
     },
     {
       "id": "annual_leave_five_six_day",
@@ -26,11 +43,16 @@
         "section": "Art. 22"
       },
       "discriminant": "five_six_day",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue 22/26 paid workdays by 5/6-day week with >15-day monthly proration; test both. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine/leave/accrual",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_leave_text.py::test_the_ferie_of_the_year[five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_leave_text.py::test_the_ferie_of_the_year[six-days]",
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_leave_text.py::test_the_ferie_of_the_year[16-days]",
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_leave_text.py::test_the_ferie_of_the_year[15-days]"
+      ],
+      "remediation": "Recheck art. 22 on a renewal."
     },
     {
       "id": "annual_leave_termination_payment",
@@ -41,11 +63,14 @@
         "section": "Art. 22 c. 6"
       },
       "discriminant": "termination_payment",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Settle accrued unused vacation and recover vacation taken in excess; test end-of-contract balances. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.leave_rules.termination",
+      "calculation": "src/ccnl_engine/leave/settlement/services.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_leave_text.py::test_the_leave_left_at_the_end[five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_leave_text.py::test_the_leave_left_at_the_end[six-days]"
+      ],
+      "remediation": "Recheck arts. 12 and 22 on a renewal."
     },
     {
       "id": "base_salary_contingency",
@@ -57,10 +82,17 @@
       },
       "discriminant": "contingency",
       "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add exact collected text-value regression test for base_salary_contingency."
+      "calculation": "src/ccnl_engine: allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_month_of_each_level[Q]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_month_of_each_level[5]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_month_of_each_level[4]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_month_of_each_level[3]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_month_of_each_level[2]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_month_of_each_level[1]"
+      ],
+      "remediation": "Recheck art. 13 c. 4 on a renewal."
     },
     {
       "id": "base_salary_corrected_levels",
@@ -73,9 +105,16 @@
       "discriminant": "corrected_levels",
       "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#levels[*].base_salary",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add exact collected text-value regression test for base_salary_corrected_levels."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_month_of_each_level[Q]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_month_of_each_level[5]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_month_of_each_level[4]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_month_of_each_level[3]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_month_of_each_level[2]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_month_of_each_level[1]"
+      ],
+      "remediation": "Recheck the tables of the rectification on a renewal."
     },
     {
       "id": "base_salary_daily_divisor",
@@ -86,11 +125,14 @@
         "section": "Art. 13 c. 3"
       },
       "discriminant": "daily_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.absence_rules.daily_divisor_method,work_rules.absence_rules.week_days_methods",
-      "calculation": "not computed",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle specifies 22 for five-day and 26 for six-day weeks; src/ccnl_engine/compensation/proration/services.py and absence/policies.py read these fields. Collect a CCNL-specific pytest node computing both daily rates (22/26) against Art. 13 c. 3; no exact clause test collected."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.absence_rules.week_days_methods",
+      "calculation": "src/ccnl_engine/compensation/sunday_holiday/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_monthly_clauses_text.py::test_a_holiday_on_a_saturday_or_a_sunday[fourth-october]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_monthly_clauses_text.py::test_a_holiday_on_a_saturday_or_a_sunday[six-day-week]"
+      ],
+      "remediation": "Recheck art. 13 c. 3 on a renewal."
     },
     {
       "id": "base_salary_fourth_november_cohort",
@@ -101,11 +143,14 @@
         "section": "Art. 12"
       },
       "discriminant": "fourth_november_cohort",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay nonabsorbable €4.44/Q, €3.47/5, €3/4, €2.78/3, €2.64/2, €2.22/1 monthly for eligible incumbent cohort; test eligibility and per-level amounts. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine/compensation/allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_monthly_clauses_text.py::test_the_element_of_the_fourth_of_november[in-service]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_monthly_clauses_text.py::test_the_element_of_the_fourth_of_november[hired-later]"
+      ],
+      "remediation": "Recheck art. 12 on a renewal."
     },
     {
       "id": "base_salary_hourly_divisor",
@@ -135,9 +180,11 @@
       "discriminant": "part_time_proportion",
       "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#levels[*].base_salary",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add exact collected text-value regression test for base_salary_part_time_proportion."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_a_part_time_month"
+      ],
+      "remediation": "Recheck art. 42 c. 13 on a renewal."
     },
     {
       "id": "base_salary_quadri_function",
@@ -149,10 +196,34 @@
       },
       "discriminant": "quadri_function",
       "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine: allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_function_allowance_of_the_quadri"
+      ],
+      "remediation": "Recheck art. 6 on a renewal."
+    },
+    {
+      "id": "base_salary_renewal_2026",
+      "institute": "base_salary",
+      "variant": "renewal_2026",
+      "source": {
+        "document_id": "autoscuole-rinnovo-2026-11-18",
+        "section": "Art. 52"
+      },
+      "discriminant": "renewal_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#levels[*].base_salary",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add exact collected text-value regression test for base_salary_quadri_function."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_totals_of_art_52[Q-2066.16-2273.57]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_totals_of_art_52[5-1684.04-1845.82]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_totals_of_art_52[4-1509.81-1649.81]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_totals_of_art_52[3-1437.20-1566.83]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_totals_of_art_52[2-1388.57-1511.98]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_totals_of_art_52[1-1236.50-1340.20]"
+      ],
+      "remediation": "Recheck the linked test against art. 52 at the next renewal (expiry 31 December 2026)."
     },
     {
       "id": "base_salary_withdrawn_license_reassignment",
@@ -163,11 +234,13 @@
         "section": "Art. 30"
       },
       "discriminant": "withdrawn_license_reassignment",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "When instructor is reassigned after licence withdrawal pay the replacement job level; test no-work unpaid and reassigned scenarios. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine/compensation/change/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_a_licence_withdrawn"
+      ],
+      "remediation": "Art. 30 c. 1: the caller states the level of the other work, or the unpaid days. The TFR of c. 2, on the pay of the level held before, is the one accrued on it."
     },
     {
       "id": "bilateral_funds_employer_contribution",
@@ -179,12 +252,13 @@
       },
       "discriminant": "employer_contribution",
       "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#parameters.health_funds",
-      "calculation": "src/ccnl_engine: bilateral_funds",
-      "state": "unverified",
+      "calculation": "src/ccnl_engine/fund/health/rules.py",
+      "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/test_autoscuole_funds.py::test_both_funds_paid_post_their_shares"
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_ente_bilaterale[confirmed]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_ente_bilaterale[on-probation]"
       ],
-      "remediation": "Add exact collected text-value regression test for bilateral_funds_employer_contribution."
+      "remediation": "Recheck art. 2 on a renewal."
     },
     {
       "id": "bilateral_funds_nonpayment_edr",
@@ -212,11 +286,11 @@
         "section": "Art. 36"
       },
       "discriminant": "company_territorial",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
+      "rule": "ccnl/autoscuole-unasca:bonus_pdr",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Accept actual company/territorial performance agreement parameters and variable results; calculate only when applicable and exclude from TFR. Implement calculation and collect a focused pytest node."
+      "remediation": "Art. 36 (p. 37): 'Gli importi di tali erogazioni sono variabili e non predeterminabili': the national text only lets a company or territorial agreement create the premium and sets no amount. One agreed there is a BonusEvent the caller states"
     },
     {
       "id": "cash_allowance_cashier",
@@ -227,11 +301,15 @@
         "section": "Art. 14"
       },
       "discriminant": "cashier",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 5% monthly tabular minimum to responsible cash handlers unless written waiver; exclude from TFR/13th/14th; test both statuses. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#levels[*].fixed_allowances[IND_CASSA]",
+      "calculation": "src/ccnl_engine/compensation/allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_cash_allowance[before]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_cash_allowance[renewal]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_cash_allowance_enters_nothing_else"
+      ],
+      "remediation": "Recheck art. 14 on a renewal: the amounts follow the minimi. A worker exempted in writing from the shortfalls has no role cassiere."
     },
     {
       "id": "fourteenth_month_all",
@@ -243,10 +321,14 @@
       },
       "discriminant": "all",
       "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: fourteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add exact collected text-value regression test for fourteenth_month_all."
+      "calculation": "src/ccnl_engine/extra_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_extra_months[14th-full]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_extra_months[14th-16-days]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_extra_months[14th-15-days]"
+      ],
+      "remediation": "Recheck art. 19 on a renewal."
     },
     {
       "id": "healthcare_contribution_fund_est",
@@ -292,11 +374,13 @@
         "section": "Artt. 7-8"
       },
       "discriminant": "promotion",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Upgrade level after 3 months for Q/5 or 2 months for other levels (subject to replacement exception); test effective day and payroll. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine/compensation/change/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_level_after_the_promotion"
+      ],
+      "remediation": "Art. 7 c. 3 and art. 8 c. 2: after two months, three for the quadri and level 5, or a year of mixed duties, the new level is the one the caller states from that day."
     },
     {
       "id": "higher_duties_temporary",
@@ -307,11 +391,13 @@
         "section": "Art. 7"
       },
       "discriminant": "temporary",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay difference between levels in tabular minimum and contingency for higher duties or substitutions; test qualifying intervals. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine/compensation/change/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_nine_days_of_higher_duties"
+      ],
+      "remediation": "Recheck art. 7 c. 2 (the difference between the minimi and the contingenza of the two levels) on a renewal."
     },
     {
       "id": "maternity_leave_obligatory",
@@ -322,11 +408,13 @@
         "section": "Art. 24 c. 2"
       },
       "discriminant": "obligatory",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Top up INPS 80% to 100% of counterfactual net monthly remuneration, except if INPS exceeds target; test offset. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.insured_absence.maternity",
+      "calculation": "src/ccnl_engine/absence/insured/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_leave_text.py::test_the_maternity_leave"
+      ],
+      "remediation": "Recheck art. 24 on a renewal."
     },
     {
       "id": "night_work_driving_instructor",
@@ -337,11 +425,13 @@
         "section": "Art. 15"
       },
       "discriminant": "driving_instructor",
-      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add exact collected text-value regression test for night_work_driving_instructor."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine/working_time/supplement",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_supplements[night-instructor]"
+      ],
+      "remediation": "Recheck art. 15 on a renewal."
     },
     {
       "id": "night_work_ordinary",
@@ -352,11 +442,13 @@
         "section": "Art. 15"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add exact collected text-value regression test for night_work_ordinary."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine/working_time/supplement",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_supplements[night]"
+      ],
+      "remediation": "Recheck art. 15 on a renewal."
     },
     {
       "id": "overtime_compensatory_bank",
@@ -367,11 +459,13 @@
         "section": "Art. 16"
       },
       "discriminant": "compensatory_bank",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue eligible 20h/month for recovery in six months, settle unconsumed hours yearly and pay premiums in month worked. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.time_supplements.overtime_bank_share; src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.leave_rules.banked_overtime",
+      "calculation": "src/ccnl_engine/leave/accrual/banked.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_exit_text.py::test_banked_hours_pay_the_premium_then_the_hours_left"
+      ],
+      "remediation": "Recheck art. 16 cc. 8-15 on a renewal."
     },
     {
       "id": "overtime_holiday_night",
@@ -382,11 +476,16 @@
         "section": "Art. 16 c. 6"
       },
       "discriminant": "holiday_night",
-      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add exact collected text-value regression test for overtime_holiday_night."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine/working_time/overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_supplements[overtime-holiday]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_supplements[overtime-holiday-night]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_supplements[overtime-sunday]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_supplements[overtime-sunday-night]"
+      ],
+      "remediation": "Recheck art. 16 on a renewal."
     },
     {
       "id": "overtime_instructor_weekday_night",
@@ -414,11 +513,14 @@
         "section": "Art. 42 c. 25"
       },
       "discriminant": "part_time_elastic",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 15% on hours moved beyond agreed schedule under elastic/flexible clause and preserve contractual accruals. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.time_supplements.overtime_bands[OT_ELASTICA_AUMENTO]",
+      "calculation": "src/ccnl_engine/working_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_extra_hours_of_a_part_time[added]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_extra_hours_of_a_part_time[moved]"
+      ],
+      "remediation": "Recheck art. 42 c. 25 on a renewal."
     },
     {
       "id": "overtime_part_time_supplemental",
@@ -426,14 +528,23 @@
       "variant": "part_time_supplemental",
       "source": {
         "document_id": "autoscuole-unasca-ccnl-2023",
-        "section": "Art. 42 c. 17"
+        "section": "Art. 42, opening sentence and c. 17"
       },
       "discriminant": "part_time_supplemental",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay hourly base plus inclusive 18% from second weekly supplemental hour up to 30% annual agreed hours; test first-hour distinction. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.time_supplements.overtime_bands[OT_SUPPLEMENTARE_PT_2]",
+      "calculation": "src/ccnl_engine/working_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_extra_hours_of_a_part_time[supplementary]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_premium_starts_from_the_second_hour_of_the_week[one-hour]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_premium_starts_from_the_second_hour_of_the_week[one-week]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_premium_starts_from_the_second_hour_of_the_week[two-weeks]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_premium_starts_from_the_second_hour_of_the_week[stated]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_a_week_across_two_months[None-19.36-True]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_a_week_across_two_months[1-20.96-False]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_hours_of_several_weeks_have_no_place"
+      ],
+      "remediation": "Recheck the opening of art. 42 and c. 17: 18% from the second hour of the week. An event is the work of one week."
     },
     {
       "id": "overtime_saturday_five_day",
@@ -444,11 +555,13 @@
         "section": "Art. 16 c. 9"
       },
       "discriminant": "saturday_five_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add exact collected text-value regression test for overtime_saturday_five_day."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine/working_time/overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_monthly_clauses_text.py::test_saturday_of_a_five_day_week"
+      ],
+      "remediation": "Recheck art. 16 c. 9 on a renewal."
     },
     {
       "id": "overtime_weekday_tiers",
@@ -476,11 +589,11 @@
         "section": "Art. 20 c. 3"
       },
       "discriminant": "bereavement",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
+      "rule": "ccnl/autoscuole-unasca:paid_leave",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Pay 3 workdays annually, or 4 if travel outside home province; test eligibility and limits. Implement calculation and collect a focused pytest node."
+      "remediation": "Art. 20 c. 3 (p. 20): 'retribuirli per il minimo di 3 giorni lavorativi all'anno ovvero 4 giorni' with a journey out of the province: a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "paid_leave_disability",
@@ -491,11 +604,13 @@
         "section": "Art. 26 cc. 2-3"
       },
       "discriminant": "disability",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Account for paid two hours per day up to age three or three paid days per month afterward; test beneficiary. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules",
+      "calculation": "src/ccnl_engine/absence/insured/permit",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_permits_for_a_disabled_relative"
+      ],
+      "remediation": "Art. 26 c. 3 repeats art. 33 L. 104/1992: INPS pays the days and the employer advances them."
     },
     {
       "id": "paid_leave_marriage",
@@ -506,11 +621,11 @@
         "section": "Art. 20 c. 4"
       },
       "discriminant": "marriage",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
+      "rule": "ccnl/autoscuole-unasca:paid_leave",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Pay 15 calendar days for marriage/civil union, outside annual vacation balance; test. Implement calculation and collect a focused pytest node."
+      "remediation": "Art. 20 c. 4 (p. 21): 'un permesso di giorni 15 di calendario, con decorrenza della retribuzione', out of the ferie: a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "paid_leave_student",
@@ -521,11 +636,13 @@
         "section": "Art. 21"
       },
       "discriminant": "student",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay exam days and 30 annual exam-preparation hours for enrolled students; test balance. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.study_permits",
+      "calculation": "src/ccnl_engine/leave/study/handlers.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_leave_text.py::test_the_hours_to_prepare_an_exam"
+      ],
+      "remediation": "Recheck art. 21 on a renewal."
     },
     {
       "id": "paid_leave_union_meetings_small_company",
@@ -540,7 +657,7 @@
       "calculation": "not computed",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay 8 annual meeting hours for workers in units up to 15 staff; test headcount. Implement calculation and collect a focused pytest node."
+      "remediation": "Art. 39 c. 1 (p. 39): in a unit of up to fifteen employees each has eight hours a year paid for meetings held outside the working hours, so an extra pay at the hourly quota (71.05 at level 4 in 2026). The run needs an event of paid hours without a premium: OvertimeEvent with multiplier 1 gives the amount and an issue on the multiplier."
     },
     {
       "id": "parental_leave_first_thirty_days",
@@ -551,11 +668,13 @@
         "section": "Art. 24 c. 6"
       },
       "discriminant": "first_thirty_days",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Integrate statutory INPS 30% up to 40% of monthly remuneration for first 30 parental days; test offset. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.insured_absence.parental",
+      "calculation": "src/ccnl_engine/absence/insured/parental/top_up.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_leave_text.py::test_the_parental_leave_reaches_forty_percent"
+      ],
+      "remediation": "Recheck arts. 24 and 26 on a renewal."
     },
     {
       "id": "pension_contribution_priamo",
@@ -566,11 +685,16 @@
         "section": "Art. 35"
       },
       "discriminant": "priamo",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement universal 1% contractual PRIAMO employer quota and conditional PREVILOG rates after employee election, with correct contribution base. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#parameters.employer_funds[PRIAMO]",
+      "calculation": "src/ccnl_engine/fund/universal/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_priamo_owes_one_percent_for_every_worker[4]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_priamo_owes_one_percent_for_every_worker[Q]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_a_member_of_priamo_adds_the_enrolled_rate",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_no_priamo_on_the_fourteenth"
+      ],
+      "remediation": "Recheck art. 35 and the Nota informativa of the fund, which lists 1% and 1.5% for this CCNL and not the 1% for every worker."
     },
     {
       "id": "probation_termination_pay",
@@ -581,11 +705,16 @@
         "section": "Art. 5 c. 5"
       },
       "discriminant": "termination_pay",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Settle salary through mid-month or month end according to whether probation ends in first or second half; no substitute notice. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.probation_exit",
+      "calculation": "src/ccnl_engine/compensation/probation_exit/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_exit_text.py::test_an_exit_in_probation[first-half]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_exit_text.py::test_an_exit_in_probation[second-half]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_exit_text.py::test_an_exit_in_probation[february]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_exit_text.py::test_an_exit_in_probation[after-it]"
+      ],
+      "remediation": "Recheck art. 5 on a renewal."
     },
     {
       "id": "seniority_apprentice",
@@ -605,6 +734,25 @@
       "remediation": "Recheck the cited collected test against the signed clause on renewal."
     },
     {
+      "id": "seniority_level_change",
+      "institute": "seniority",
+      "variant": "level_change",
+      "source": {
+        "document_id": "autoscuole-unasca-ccnl-2023",
+        "section": "Art. 17 cc. 5-6"
+      },
+      "discriminant": "level_change",
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#parameters.seniority_increments.on_promotion",
+      "calculation": "src/ccnl_engine/seniority/repricing/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_exit_text.py::test_a_promotion_keeps_the_increments[three]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_exit_text.py::test_a_promotion_keeps_the_increments[five]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_exit_text.py::test_a_promotion_keeps_the_increments[five-and-the-rest]"
+      ],
+      "remediation": "Recheck art. 17 c. 5 on a renewal."
+    },
+    {
       "id": "seniority_levels",
       "institute": "seniority",
       "variant": "levels",
@@ -614,10 +762,17 @@
       },
       "discriminant": "levels",
       "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine: seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add exact collected text-value regression test for seniority_levels."
+      "calculation": "src/ccnl_engine/seniority/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_increments_of_art_17[Q-max]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_increments_of_art_17[5-three]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_increments_of_art_17[4-three]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_increments_of_art_17[3-three]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_increments_of_art_17[2-three]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_increments_of_art_17[1-three]"
+      ],
+      "remediation": "Recheck art. 17 on a renewal."
     },
     {
       "id": "sickness_ordinary_seniority_bands",
@@ -632,9 +787,27 @@
       "calculation": "src/ccnl_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_autoscuole_ordinary.py::test_level_one_first_episode_and_earlier_illness_in_window"
+        "tests/knowledge/ccnl_engine/sickness/test_autoscuole_ordinary.py::test_level_one_first_episode_and_earlier_illness_in_window",
+        "tests/knowledge/ccnl_engine/sickness/test_autoscuole_ordinary.py::test_a_month_of_sickness",
+        "tests/knowledge/ccnl_engine/sickness/test_autoscuole_ordinary.py::test_the_overtime_of_the_month_before_stays_with_the_worker"
       ],
       "remediation": "Recheck the cited collected test against the signed clause on renewal."
+    },
+    {
+      "id": "sickness_ratei_withheld_early",
+      "institute": "sickness",
+      "variant": "all",
+      "discriminant": "applies_when.trigger = run",
+      "rule": "SICKNESS, art. 23: a contractual month is 30 days. The part of the INPS indemnity for the ratei of the 13th and 14th is withheld in the month of the sickness, not when those months are paid (D c. 5): the yearly pay is the same. The indemnity INPS pays for tuberculosis is not computed.",
+      "calculation": "ccnl/autoscuole-unasca:coverage.notes",
+      "state": "absent",
+      "remediation": "Art. 23 D c. 5: carry the part of the INPS indemnity for the ratei of the 13th and 14th in the period state and withhold it in the run that pays those months, or at the end of the employment. Today the run of the sickness withholds it.",
+      "origin": "seeded",
+      "links": {
+        "limitations": [
+          "autoscuole-unasca/sickness_ratei_withheld_early"
+        ]
+      }
     },
     {
       "id": "sickness_tbc_exclusion",
@@ -645,11 +818,13 @@
         "section": "Art. 23 A c. 8"
       },
       "discriminant": "tbc_exclusion",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Exclude tuberculosis episodes from rolling 24/30-month sickness total; test carried-forward episodes. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.sickness_rules.cumulation.excluded_from_counts",
+      "calculation": "src/ccnl_engine/sickness/cumulation/exclusions.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_autoscuole_ordinary.py::test_the_days_of_tuberculosis_stay_out_of_the_counts"
+      ],
+      "remediation": "Recheck art. 23 A c. 8 on a renewal. The caller states the days in SicknessEpisode.excluded_comporto_days."
     },
     {
       "id": "sunday_holiday_compensatory_sunday",
@@ -660,11 +835,14 @@
         "section": "Art. 15"
       },
       "discriminant": "compensatory_sunday",
-      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add exact collected text-value regression test for sunday_holiday_compensatory_sunday."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine/working_time/supplement",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_supplements[sunday-rest]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_supplements[sunday-night]"
+      ],
+      "remediation": "Recheck art. 15 on a renewal."
     },
     {
       "id": "sunday_holiday_holiday_normal",
@@ -675,11 +853,14 @@
         "section": "Art. 15"
       },
       "discriminant": "holiday_normal",
-      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add exact collected text-value regression test for sunday_holiday_holiday_normal."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine/working_time/supplement",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_supplements[holiday]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_supplements[holiday-night]"
+      ],
+      "remediation": "Recheck art. 15 on a renewal."
     },
     {
       "id": "sunday_holiday_overlapping_festivity",
@@ -691,10 +872,15 @@
       },
       "discriminant": "overlapping_festivity",
       "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.sunday_holidays",
-      "calculation": "not computed",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle lists Art. 11 b holidays and enables Saturday and coincident-holiday payments; src/ccnl_engine/compensation/sunday_holiday/coincidence.py and rules.py read these fields. Collect an exact autoscuole-unasca pytest node for one additional daily remuneration on Saturday, Sunday and overlapping holidays, checking five/six-day divisors; none collected."
+      "calculation": "src/ccnl_engine/compensation/sunday_holiday/services.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_monthly_clauses_text.py::test_a_holiday_on_a_saturday_or_a_sunday[saturday]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_monthly_clauses_text.py::test_a_holiday_on_a_saturday_or_a_sunday[fourth-october]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_monthly_clauses_text.py::test_a_holiday_on_a_saturday_or_a_sunday[six-day-week]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_monthly_clauses_text.py::test_a_holiday_on_a_saturday_or_a_sunday[no-holiday]"
+      ],
+      "remediation": "Recheck arts. 11 and 13 on a renewal."
     },
     {
       "id": "termination_notice_impiegati_resignation",
@@ -773,11 +959,13 @@
         "section": "Art. 33 c. 8"
       },
       "discriminant": "annual_basis",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute statutory TFR from enumerated minimum, scatti, supplements, contingency, 13th, 14th, quadro function and fixed continuous pay; test inclusion/exclusion. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine/severance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_tfr_base_of_a_quadro"
+      ],
+      "remediation": "Recheck art. 33 c. 8 on a renewal."
     },
     {
       "id": "thirteenth_month_all",
@@ -789,10 +977,39 @@
       },
       "discriminant": "all",
       "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add exact collected text-value regression test for thirteenth_month_all."
+      "calculation": "src/ccnl_engine/extra_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_extra_months[13th-full]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_extra_months[13th-16-days]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_extra_months[13th-15-days]"
+      ],
+      "remediation": "Recheck art. 18 on a renewal."
+    },
+    {
+      "id": "una_tantum_renewal_2026",
+      "institute": "una_tantum",
+      "variant": "renewal_2026",
+      "source": {
+        "document_id": "autoscuole-rinnovo-2026-11-18",
+        "section": "Art. 50 una tantum (pp. 8-9)"
+      },
+      "discriminant": "renewal_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#parameters.una_tantum",
+      "calculation": "src/ccnl_engine/compensation/una_tantum/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_two_installments_make_the_table[4-900.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_whole_amount_to_the_worker_in_service[hired-2025]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_whole_amount_to_the_worker_in_service[half-time]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_whole_amount_to_the_worker_in_service[after-the-vacancy]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_whole_amount_to_the_worker_in_service[last-day]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_whole_amount_to_the_worker_in_service[leaves-in-january]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_whole_amount_to_the_worker_in_service[hired-later]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_whole_amount_to_the_worker_in_service[gone-before]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_a_run_warns_of_a_hire_within_the_vacancy"
+      ],
+      "remediation": "Recheck the linked tests if the parties publish who is owed the una tantum: the clause is silent on the hires of the vacancy."
     },
     {
       "id": "union_dues_voluntary",
@@ -803,11 +1020,14 @@
         "section": "Art. 39"
       },
       "discriminant": "voluntary",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Withhold only on written delegation, minimum 1% of tabular minimum plus contingency; remit and revoke at specified month. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.union_dues",
+      "calculation": "src/ccnl_engine/personal_withholding/union/services.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_union_dues[before]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_union_dues[renewal]"
+      ],
+      "remediation": "Recheck art. 39. A higher amount written in the delegation is not modelled."
     },
     {
       "id": "violence_leave_three_months",
@@ -818,11 +1038,13 @@
         "section": "Art. 48"
       },
       "discriminant": "three_months",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay last remuneration for up to three months of certified protective leave, accruing holidays, 13th, seniority and TFR. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/absence",
+      "calculation": "src/ccnl_engine/absence/insured/violence/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_leave_text.py::test_the_leave_for_gender_violence"
+      ],
+      "remediation": "Recheck art. 48 on a renewal."
     },
     {
       "id": "welfare_benefits_annual",
@@ -837,7 +1059,7 @@
       "calculation": "not computed",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Provide €200 annual welfare credit from 2022 to eligible employees in force Jan 1 after probation (fixed-term ≥3 months); expire by Dec 31. Implement calculation and collect a focused pytest node."
+      "remediation": "Art. 51 (p. 60): 200 euro of welfare a year, from 1 January 2022, to the worker in service on 1 January after the probation, permanent or with a fixed term and three months of service in the year; to use by 31 December. The engine takes a WelfareEvent with the amount and exempts it, but does not say who is owed the 200 euro: it needs a yearly entitlement in the parameters and a notice on the January run. Other CCNLs have the same clause, so one shared mechanism."
     },
     {
       "id": "worker_category_apprentice_levels",
@@ -849,10 +1071,20 @@
       },
       "discriminant": "apprentice_levels",
       "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#apprenticeship",
-      "calculation": "src/ccnl_engine: worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add exact collected text-value regression test for worker_category_apprentice_levels."
+      "calculation": "src/ccnl_engine/apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_level_of_an_apprentice[1-0]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_level_of_an_apprentice[2-0]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_level_of_an_apprentice[2-24]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_level_of_an_apprentice[3-0]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_level_of_an_apprentice[3-16]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_level_of_an_apprentice[3-32]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_level_of_an_apprentice[4-16]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_level_of_an_apprentice[5-0]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_pay_text.py::test_the_level_of_an_apprentice[5-32]"
+      ],
+      "remediation": "Recheck art. 43 c. 5 g) on a renewal."
     },
     {
       "id": "worker_category_instructor_2017_cohort",
@@ -863,11 +1095,11 @@
         "section": "Art. 6"
       },
       "discriminant": "instructor_2017_cohort",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
+      "rule": "ccnl/autoscuole-unasca:worker_category",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Assign post-2017 professional instructor-teacher hires to level 4 for first 18 months before higher profile level; test threshold. Implement calculation and collect a focused pytest node."
+      "remediation": "Art. 6 (p. 12): the teacher-instructor for professional drivers hired from 1 January 2017 is 'inquadrat[o] per i primi 18 mesi al 4° livello'. A rule on the level, which the caller states, with no amount of its own: level 4 and the level after it are paid by base_salary. The renewal of 18 November 2026 drops the clause"
     },
     {
       "id": "workplace_injury_integration",
@@ -878,11 +1110,15 @@
         "section": "Art. 23 D"
       },
       "discriminant": "integration",
-      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add exact collected text-value regression test for workplace_injury_integration."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine/absence/insured/injury_pay.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_monthly_clauses_text.py::test_a_work_injury[first-month]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_monthly_clauses_text.py::test_a_work_injury[fifth-month]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_monthly_clauses_text.py::test_a_work_injury[fifth-month-senior]"
+      ],
+      "remediation": "Withhold the ratei and the ferie in the INAIL indemnity (art. 23 D c. 5) when the engine counts them in the INAIL base."
     },
     {
       "id": "workplace_injury_outside_office_uninsured",
@@ -893,11 +1129,11 @@
         "section": "Art. 23 B c. 7"
       },
       "discriminant": "outside_office_uninsured",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
+      "rule": "ccnl/autoscuole-unasca:workplace_injury",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Provide employer-financed insurance for outside-office impiegati not INAIL insured: death 5 annual global salaries, permanent disability 6. Implement calculation and collect a focused pytest node."
+      "remediation": "Art. 23 B c. 7 (p. 24): an insurance the employer takes out for the impiegati who work outside and are not insured with INAIL, five annual pays for death and six for a permanent disability. The insurer pays it on the event: no run posts it, and the clause sets no premium"
     }
   ]
 }

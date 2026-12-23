@@ -50,12 +50,15 @@ def _cohort(ccnl: CCNL) -> object:
 def test_the_allowances_of_the_other_section_are_left_out(
     legacy: bool | None, kept: str, left: str
 ) -> None:
-    """Every level loses the other EDR and nothing else."""
+    """Every level loses the EDR and cash indemnities of the other section."""
     ccnl = load_ccnl(_SLUG)
     chosen = with_section_elements(ccnl, legacy)
+    cash = {"INDENNITA_CASSA", "MANEGGIO_DENARO"}
+    lost = cash if legacy else {f"{code}_SEZIONE_SECONDA" for code in cash}
 
     for level in ccnl.levels:
-        assert _codes(chosen, level.code) == _codes(ccnl, level.code) - {left}
+        expected = _codes(ccnl, level.code) - {left} - lost
+        assert _codes(chosen, level.code) == expected
     assert kept in _codes(chosen)
 
 

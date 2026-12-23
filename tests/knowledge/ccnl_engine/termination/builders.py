@@ -40,7 +40,7 @@ __all__ = ["Leaver", "apprentice_until", "decision", "length", "terminate", "tfr
 
 
 class Leaver(NamedTuple):
-    """The worker who leaves: CCNL, level, category, first day and roles."""
+    """The worker who leaves: CCNL, level, category, first day, roles and firm."""
 
     ccnl_id: str
     level: str
@@ -49,6 +49,7 @@ class Leaver(NamedTuple):
     contract: Contract | None = None
     roles: frozenset[str] = frozenset()
     subsector: str | None = None
+    legacy_section: bool | None = None
 
 
 def apprentice_until(training_end: date) -> Apprentice:
@@ -114,7 +115,9 @@ def terminate(
                 roles=worker.roles,
             ),
             employer=EmployerProfile(
-                headcount=Headcount(20), subsector=worker.subsector
+                headcount=Headcount(20),
+                subsector=worker.subsector,
+                legacy_section_applicable=worker.legacy_section,
             ),
             facts=PeriodFacts(
                 events=(

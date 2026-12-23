@@ -72,6 +72,7 @@ def _run(month: int, first: date, last: date, legacy: bool | None) -> PeriodResu
             period_id=PeriodId(2026, month),
             payment_date=date(2026, month, 27),
             ccnl_id="logistica-trasporto-confetra",
+            roles=frozenset(),
             level_code="4",
             seniority=SeniorityFact(24, date(2026, month, 1), SenioritySource.PAYSLIP),
             opening_state=PeriodState.zero(),

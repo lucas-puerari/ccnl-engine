@@ -37,6 +37,7 @@ from ccnl_engine import (
 from ccnl_engine.employment.fact.inputs import WeeklyHours
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.inputs import (
+    Apprentice,
     EmploymentPeriod,
     FixedTerm,
     NoPensionFund,
@@ -46,6 +47,10 @@ from ccnl_engine.inputs import (
 )
 
 _LOGISTICA = "logistica-trasporto-confetra"
+_TRAVEL = "logistica-trasporto-confetra-viaggiante"
+_LEVEL = {_LOGISTICA: "3", _TRAVEL: "C3"}
+_TRAINED = {_LOGISTICA: "4", _TRAVEL: "G1"}
+_BOTH = pytest.mark.parametrize("ccnl", [_LOGISTICA, _TRAVEL], ids=["staff", "drivers"])
 
 _HIRED = date(2026, 1, 1)
 _PAID = frozenset({"ebna", "sanarti"})
@@ -56,20 +61,28 @@ _JUNE = (PayrollRun.regular(2026, 6), date(2026, 6, 26))
 def _items(
     funds: frozenset[str] | None,
     *,
+    ccnl: str = _LOGISTICA,
     subsector: str | None = "artigianato",
     run: tuple[PayrollRun, date] = _JUNE,
     ended: date | None = None,
     weekly_hours: int | None = None,
+    track: str | None = None,
 ) -> dict[str, Decimal]:
     hours = None if weekly_hours is None else WeeklyHours(Decimal(weekly_hours))
+    contract: Apprentice | FixedTerm | Permanent
+    if track is not None:
+        contract = Apprentice(months_elapsed=5, track=track)
+    else:
+        contract = Permanent() if ended is None else FixedTerm()
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=run[0],
             payment_date=run[1],
             employment=Employment(
-                ccnl_id=_LOGISTICA,
-                level_code="3",
-                contract_type=Permanent() if ended is None else FixedTerm(),
+                ccnl_id=ccnl,
+                roles=frozenset(),
+                level_code=_LEVEL[ccnl] if track is None else _TRAINED[ccnl],
+                contract_type=contract,
                 employment_period=EmploymentPeriod(_HIRED, ended),
                 seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=NoPensionFund(),
@@ -116,6 +129,7 @@ def test_the_firm_pays_ebna_and_sanarti_in_place_of_the_general_funds() -> None:
     }
 
 
+@pytest.mark.census("logistica-trasporto-confetra")
 def test_ebna_is_whole_for_a_part_timer() -> None:
     """'dovuta per intero anche per i lavoratori con contratto part-time'."""
     assert _items(_PAID, weekly_hours=20)["ebna_er"] == Decimal("11.65")
@@ -184,16 +198,91 @@ def test_sanarti_covers_the_fixed_terms_of_twelve_months(
     assert items["ebna_er"] == Decimal("11.65")
 
 
-def test_the_other_firms_keep_sanilog_and_ebilog() -> None:
+@_BOTH
+def test_the_other_firms_keep_sanilog_and_ebilog(ccnl: str) -> None:
     """No sub-sector stated: the main sector, 12.50 to Sanilog, 3.50 to Ebilog."""
-    items = _items(frozenset({"ebilog"}), subsector=None)
+    items = _items(frozenset({"ebilog"}), ccnl=ccnl, subsector=None)
 
     assert items["sanilog_er"] == Decimal("12.50")
     assert items["ebilog_er"] == Decimal("3.50")
     assert not [k for k in items if k.startswith(("ebna", "sanarti"))]
 
 
-def test_an_unknown_sub_sector_is_refused() -> None:
+@_BOTH
+def test_an_unknown_sub_sector_is_refused(ccnl: str) -> None:
     """The CCNL names one sub-sector: another code raises."""
     with pytest.raises(InvalidInputError, match=r"expected one of \['artigianato'\]"):
-        _items(_PAID, subsector="cooperazione")
+        _items(_PAID, ccnl=ccnl, subsector="cooperazione")
+
+
+@pytest.mark.census("logistica-trasporto-confetra-viaggiante")
+def test_the_drivers_of_an_artisan_firm_are_in_ebna() -> None:
+    """The section covers "tutte le imprese artigiane": 11.65, no Ebilog."""
+    enrolled = _shares(_items(_PAID, ccnl=_TRAVEL))
+    part_timer = _items(_PAID, ccnl=_TRAVEL, weekly_hours=20)
+
+    assert enrolled["ebna_er"] == Decimal("11.65")
+    assert part_timer["ebna_er"] == Decimal("11.65")
+    assert not [k for k in enrolled if k.startswith("ebilog")]
+
+
+@pytest.mark.census("logistica-trasporto-confetra-viaggiante")
+def test_the_drivers_of_a_firm_outside_ebna() -> None:
+    """30.00 on 13 payments: 32.50 a month, 16.66 at 20 of 39 hours, no TFR."""
+    funds = frozenset({"sanarti"})
+    whole = _items(funds, ccnl=_TRAVEL)
+    part_timer = _items(funds, ccnl=_TRAVEL, weekly_hours=20)
+    thirteenth = _items(
+        funds, ccnl=_TRAVEL, run=(PayrollRun.thirteenth(2026, 12), date(2026, 12, 16))
+    )
+
+    assert whole["ebna_element"] == Decimal("32.50")
+    assert part_timer["ebna_element"] == Decimal("16.66")
+    assert "ebna_element" not in thirteenth
+    moved = whole["tfr"] - _items(_PAID, ccnl=_TRAVEL)["tfr"]
+    assert moved in {Decimal("-0.16"), Decimal("-0.17")}
+
+
+@pytest.mark.census("logistica-trasporto-confetra-viaggiante")
+def test_the_drivers_of_an_artisan_firm_are_in_sanarti() -> None:
+    """10.42 and 1.04 for a fixed term of 12 months, nothing a day short."""
+    year = _shares(_items(_PAID, ccnl=_TRAVEL, ended=date(2026, 12, 31)))
+    short = _shares(_items(_PAID, ccnl=_TRAVEL, ended=date(2026, 12, 30)))
+
+    assert year == {
+        "ebna_er": Decimal("11.65"),
+        "sanarti_er": Decimal("10.42"),
+        "sanarti_solidarity": Decimal("1.04"),
+    }
+    assert short == {"ebna_er": Decimal("11.65")}
+
+
+@pytest.mark.census("logistica-trasporto-confetra-viaggiante")
+def test_the_drivers_not_enrolled_in_sanarti() -> None:
+    """25.00 a month and on the tredicesima, 12.82 at 20 of 39 hours."""
+    funds = frozenset({"ebna"})
+    monthly = _shares(_items(funds, ccnl=_TRAVEL))
+    part_timer = _items(funds, ccnl=_TRAVEL, weekly_hours=20)
+    thirteenth = _items(
+        funds, ccnl=_TRAVEL, run=(PayrollRun.thirteenth(2026, 12), date(2026, 12, 16))
+    )
+
+    assert monthly["sanarti_element"] == Decimal("25.00")
+    assert "sanarti_er" not in monthly
+    assert part_timer["sanarti_element"] == Decimal("12.82")
+    assert thirteenth["sanarti_element"] == Decimal("25.00")
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "track"),
+    [(_LOGISTICA, "standard"), (_TRAVEL, "drivers_g_h")],
+    ids=["staff", "drivers"],
+)
+def test_the_elements_of_an_apprentice_follow_the_percentage(
+    ccnl: str, track: str
+) -> None:
+    """75% in the first year: 32.50 x 0.75 = 24.375 and 25 x 0.75 = 18.75."""
+    items = _items(_NONE, ccnl=ccnl, track=track)
+
+    assert items["ebna_element"] == Decimal("24.37")
+    assert items["sanarti_element"] == Decimal("18.75")

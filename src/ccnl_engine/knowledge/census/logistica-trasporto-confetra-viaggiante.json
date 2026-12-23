@@ -64,11 +64,13 @@
         "section": "Artigiana Accordo 17 dicembre 2021"
       },
       "discriminant": "artisan_nonmember_2022 (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for base_salary_artisan_nonmember_2022 in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.health_funds[ebna]",
+      "calculation": "src/ccnl_engine/fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_the_drivers_of_a_firm_outside_ebna"
+      ],
+      "remediation": "Recheck art. 1 point 4 of the artisan section at the next renewal"
     },
     {
       "id": "base_salary_artisan_reinsertion_over_29",
@@ -397,11 +399,13 @@
         "section": "Artigiana Art. 2"
       },
       "discriminant": "sanarti_nonregistration (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for base_salary_sanarti_nonregistration in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.health_funds[sanarti]",
+      "calculation": "src/ccnl_engine/fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_the_drivers_not_enrolled_in_sanarti"
+      ],
+      "remediation": "Recheck the interconfederal agreement on SAN.ARTI. at the next renewal of the section"
     },
     {
       "id": "base_salary_third_element_1981",
@@ -427,11 +431,13 @@
         "section": "Artigiana Accordo 17 dicembre 2021"
       },
       "discriminant": "artisan_2022 (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for bilateral_funds_artisan_2022 in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.health_funds[ebna]",
+      "calculation": "src/ccnl_engine/fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_the_drivers_of_an_artisan_firm_are_in_ebna"
+      ],
+      "remediation": "Recheck the interconfederal agreement of 17 December 2021 at the next renewal of the section"
     },
     {
       "id": "bilateral_funds_artisan_fsba",
@@ -442,11 +448,13 @@
         "section": "Artigiana Art. 1"
       },
       "discriminant": "artisan_fsba (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for bilateral_funds_artisan_fsba in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.solidarity_funds",
+      "calculation": "src/ccnl_engine/fund/solidarity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_logistica_fsba_text.py::test_the_drivers_of_an_artisan_firm"
+      ],
+      "remediation": "Recheck the Regolamento FSBA art. 3 and art. 1 of the artisan section at the next renewal"
     },
     {
       "id": "bilateral_funds_ebilog",
@@ -519,11 +527,14 @@
         "section": "Art. 15 c. 2"
       },
       "discriminant": "other_workers (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for cash_handling_other_workers in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#levels.fixed_allowances[MANEGGIO_DENARO]",
+      "calculation": "src/ccnl_engine/compensation/element/supplement",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_cash_handling_text.py::test_the_others_take_four_per_cent[section-one-logistica-trasporto-confetra-viaggiante]",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_cash_handling_text.py::test_only_section_two_pays_it_in_the_extra_months[13th-logistica-trasporto-confetra-viaggiante]"
+      ],
+      "remediation": "Recheck arts. 15, 61 and 74 at the next renewal"
     },
     {
       "id": "damage_deduction_agreed_75",
@@ -615,11 +626,13 @@
         "section": "Artigiana Art. 2"
       },
       "discriminant": "sanarti (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for health_fund_sanarti in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.health_funds[sanarti]",
+      "calculation": "src/ccnl_engine/fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_the_drivers_of_an_artisan_firm_are_in_sanarti"
+      ],
+      "remediation": "Recheck the interconfederal agreement on SAN.ARTI. at the next renewal of the section"
     },
     {
       "id": "health_fund_sanilog",
@@ -1594,7 +1607,9 @@
       "calculation": "src/ccnl_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_coincident.py::test_coincident_days_not_weekday[logistica-trasporto-confetra-viaggiante-C3-monthly1-sunday-2027-12-25,2027-12-26-quota1]"
+        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_coincident.py::test_coincident_days_not_weekday[logistica-trasporto-confetra-viaggiante-C3-monthly1-sunday-2027-12-25,2027-12-26-quota1]",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_section_holidays_text.py::test_section_two_owes_nothing_for_a_saturday[april-logistica-trasporto-confetra-viaggiante]",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_section_holidays_text.py::test_section_two_pays_a_sunday_at_a_26th[logistica-trasporto-confetra-viaggiante]"
       ],
       "remediation": "Recheck the linked test against the signed text after a renewal."
     },

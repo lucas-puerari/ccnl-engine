@@ -130,9 +130,14 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
         "inexact where the clause can grant them, and hours paid with the "
         "thirteenth wait for the rotation and the sub-sector",
     ),
-    "Employment.work_pattern": absence_is_fact(
+    "Employment.work_pattern": requires_fact(
+        "sunday_holiday",
+        "employment.work_pattern",
+        FactEnforcement.REPORTED,
         "a horizontal part time or a full time: every month is worked and "
-        "weekly_hours alone sets the part-time ratio"
+        "weekly_hours alone sets the part-time ratio; a holiday of an hourly "
+        "domestic worker counts as a day worked, with a non-blocking "
+        "work_pattern notice",
     ),
     "Employment.weekly_rest_day": absence_is_fact(
         "the rest on Sunday, the day of L. 370/1934 art. 3"
@@ -153,7 +158,13 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
     "IndividualElement.as_of": absence_is_fact("read only when absorbable"),
     "IndividualElement.extra_months": absence_is_fact("paid on the extra months"),
     "IndividualElement.tfr_relevant": absence_is_fact("in the TFR base"),
-    "SeniorityFact.earned": absence_is_fact("the table prices every increment"),
+    "SeniorityFact.earned": requires_fact(
+        "seniority",
+        "seniority.earned",
+        _REPORTED,
+        "the table prices every increment; the staff whose matured increments "
+        "a CCNL froze has a missing_fact earned blocker",
+    ),
     "SeniorityFact.promotion": absence_is_fact("no promotion since the last increment"),
     "Permanent.entry_pay": absence_is_fact("the pay of the level, no entry pay"),
     "Employment.elastic_clause_allowance": absence_is_fact(

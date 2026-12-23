@@ -104,6 +104,11 @@ class UnaTantum(BaseModel):
             the covered period: the months the worker lost to them are
             :attr:`~ccnl_engine.employment.inputs.Employment.una_tantum_reduced_months`,
             and the hours of the run do not reduce it.
+        whole_in_service: Whether every worker in service in the month of an
+            installment is owed it whole, whatever the hire (Autoscuole 18
+            November 2026, art. 50: amounts by level, no period and no
+            reduction).  The covered period sets the taxation alone; the
+            part time still reduces it.
         installments: Its payments, in date order.
         provenance: The clause.
         readings: The clauses of the readings the engine pays it with.
@@ -121,6 +126,7 @@ class UnaTantum(BaseModel):
     permanent_only: bool = False
     apprentice_pay_level: bool = False
     period_reductions: bool = False
+    whole_in_service: bool = False
     installments: tuple[UnaTantumInstallment, ...] = Field(min_length=1)
     provenance: RuleProvenance
     readings: UnaTantumReadings
@@ -129,6 +135,16 @@ class UnaTantum(BaseModel):
     def _check(self) -> Self:
         if self.covers_until < self.covers_from:
             msg = "covers_until precedes covers_from"
+            raise ValueError(msg)
+        conditions = (
+            self.period_reductions,
+            self.permanent_only,
+            self.in_service_on,
+            self.hired_by_day,
+            self.accrual_denominator,
+        )
+        if self.whole_in_service and any(conditions):
+            msg = "whole_in_service takes no other condition or reduction"
             raise ValueError(msg)
         days = [i.paid_in for i in self.installments]
         if days != sorted(set(days)) or days[0] <= self.covers_from:

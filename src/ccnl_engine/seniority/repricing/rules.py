@@ -129,7 +129,8 @@ def promoted_seniority(
         ``from_level`` while no increment matured since, else every
         increment at the amounts of ``level_code`` or, when the CCNL keeps
         them fixed, the matured ones at ``from_level`` and the later ones
-        at ``level_code``.
+        at ``level_code``, up to the maximum of ``level_code`` when the
+        CCNL counts the amount kept in fractions of its increment.
     """
     then = _resolve_seniority_count(
         increments,
@@ -161,6 +162,14 @@ def promoted_seniority(
         )
 
     rule = increments.on_promotion
+    if rule is not None and rule.up_to_maximum:
+        cadence = increments.cadence_months
+        later = months_now // cadence - months_then // cadence
+        most = seniority_maximum(increments, level_code, worker_category)
+        kept = priced(from_level, then)
+        return max(
+            kept, min(kept + priced(level_code, 1) * later, priced(level_code, most))
+        )
     if now <= then:
         return priced(from_level, then)
     if rule is not None and rule.kept_fixed:

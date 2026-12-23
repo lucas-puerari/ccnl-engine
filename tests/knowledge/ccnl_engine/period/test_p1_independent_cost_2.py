@@ -51,6 +51,7 @@ def test_logistica_impiegato_3s_january_2026() -> None:
     result = regular_period(
         employment=Employment(
             ccnl_id="logistica-trasporto-confetra",
+            roles=frozenset(),
             level_code="3S",
             seniority=SeniorityFact.since(
                 date(2020, 1, 1), SenioritySource.EMPLOYER_RECORDS

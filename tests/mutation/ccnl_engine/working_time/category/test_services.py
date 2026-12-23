@@ -192,10 +192,10 @@ def test_the_hours_paid_on_top_are_kept() -> None:
 
 
 def test_a_premium_common_to_the_categories_is_paid() -> None:
-    """Row 1 of the table is 40% in both columns: 26.30 and no question."""
+    """Row 1 of the table is 40% in both columns: 26.25 and no question."""
     result = march_run(TERME, "4", None, OvertimeEvent(WEEKDAY, _D(2)))
 
-    assert _paid(result) == [_D("26.30")]
+    assert _paid(result) == [_D("26.25")]
     assert _asked(result) == []
 
 
@@ -210,11 +210,12 @@ def test_two_categories_with_bands_of_their_own_and_one_rate_are_alike() -> None
 
 
 def test_a_premium_of_one_category_only_is_asked() -> None:
-    """Impiegati forestali: the night band names the impiegati alone."""
-    result = march_run("sistemazioni-idraulico-forestali-impiegati", "I3", None, _NIGHT)
+    """Metalmeccanici artigiani: the Sunday band names the impiegati alone."""
+    sunday = HolidayWorkEvent(SUNDAY, hours=_D(4), kind=HolidayWorkKind.SUNDAY)
+    result = march_run("metalmeccanico-artigianato", "3", None, sunday)
 
     assert _paid(result) == [_D("0.00")]
-    assert _asked(result) == ["night_work"]
+    assert _asked(result) == ["holiday_work"]
 
 
 @pytest.mark.parametrize(

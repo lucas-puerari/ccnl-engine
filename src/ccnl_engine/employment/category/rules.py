@@ -11,9 +11,6 @@ if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.compensation.models import Level
     from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.seniority.inputs import (
-        SeniorityFact,
-    )
 
 _FEATURE = "worker_category"
 
@@ -22,8 +19,6 @@ def resolve_worker_category(
     ccnl: CCNL,
     level: Level,
     declared: WorkerCategory | str | None,
-    *,
-    seniority: SeniorityFact | None,
 ) -> WorkerCategory | None:
     """Return the worker category used for pay and contributions.
 
@@ -31,39 +26,31 @@ def resolve_worker_category(
         ccnl: The applicable CCNL.
         level: The worker's level within ``ccnl``.
         declared: Category declared on the employment, or ``None``.
-        seniority: Recognised seniority; seniority increments are resolved
-            only when given, so only then can they require a category.
 
     Returns:
         The declared category, or the level's category when the level fixes
-        it; ``None`` when neither gives one and none is needed.
+        it; ``None`` when neither gives one: what goes by the category is
+        then left out of the run, with an issue that names it.
 
     Raises:
         InvalidInputError: When the declared category is unknown or differs
-            from the one the level fixes, or when the category is needed to
-            price seniority increments and none is available.
+            from the one the level fixes.
     """
     category = parse_worker_category(declared)
     if level.category is not None:
         if category is not None and category != level.category:
+            fixed = level.category.value
+            others = ", ".join(
+                lv.code for lv in ccnl.levels if lv.category in {None, category}
+            )
+            other = f", or a level of {category.value!r} ({others})" if others else ""
             msg = (
                 f"category {category.value!r} is not admitted by level "
                 f"{level.code!r} of {ccnl.meta.ccnl_id}, which is reserved to "
-                f"category {level.category.value!r}"
+                f"category {fixed!r}: state {fixed!r}{other}"
             )
             raise InvalidInputError(msg, feature=_FEATURE)
         # The level admits a single category, so it fixes the category
         # unambiguously even when the employment does not declare it.
         return level.category
-    if (
-        category is None
-        and seniority is not None
-        and ccnl.parameters.seniority_increments.requires_category(level.code)
-    ):
-        msg = (
-            f"worker category is required for level {level.code!r} of "
-            f"{ccnl.meta.ccnl_id}: seniority increments differ by category"
-        )
-        remediation = "Set Employment.category (e.g. operaio or impiegato)."
-        raise InvalidInputError(msg, feature=_FEATURE, remediation=remediation)
     return category

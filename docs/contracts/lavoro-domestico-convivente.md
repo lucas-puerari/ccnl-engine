@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 33 verified / 7 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 45 verified / 15 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-01-01 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2026-01-01 |
 
 ## Review history
@@ -75,6 +75,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-16 | claude-opus-5-5 (ai) | The notice of art. 40 c. 1 by weekly hours and service, its halving on resignation, and the suspension by sickness (art. 27 c. 10) and work injury (art. 29 c. 8), against the signed CCNL of 28 October 2025. | confirmed | Art. 40 c. 1 (PDF pp. 45-46): 15/30 days from 25 weekly hours, halved on resignation; 8/15 days below 25 hours.<br>Art. 27 c. 10: 'La malattia in periodo di prova o di preavviso sospende la decorrenza degli stessi'; art. 29 c. 8: 'L'infortunio e la malattia professionale in periodo di prova o di preavviso sospendono la decorrenza degli stessi'.<br>Chiarimento a verbale 4 (PDF p. 56): a part month of 15 calendar days or more counts as a whole month in the service that selects the band. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Weekly rest and Sunday work (art. 13), the first three days of a work injury (art. 29), the ferie left at the end of the employment (art. 17) and the board and lodging in the termination indemnities, against the signed CCNL of 28 October 2025. | corrected | Art. 13 c. 4 (PDF p. 23): Sunday work at 60% with an equal unpaid rest the next day; no band held it before.<br>Art. 13 c. 2 (PDF p. 23): work in the 12 hours of non-Sunday rest at 40%. A rest_day OvertimeEvent took the 60% of the holiday band until now.<br>Art. 29 c. 6 (PDF p. 40): the first three days of an injury in full; the bundle held no injury rule and paid 60%.<br>Art. 17 c. 6 with chiarimento a verbale 5 (PDF pp. 29, 56) and art. 2121 c. 3 c.c.: the ferie left and the notice indemnity left out the EUR 199.80 of board and lodging; the engine now counts a benefit in kind of the retribuzione globale di fatto.<br>The coverage note on the notice cited art. 24 c. 5 for the resignation in the protected period: the clause is art. 25 c. 5. |
 | 2026-12-22 | claude-opus-5-6 (ai) | The leaves INPS pays (arts. 21 and 25), the unpaid parental leave, the tredicesima of a work injury (arts. 29 and 39), the notice of new parents, of the probation and of housed workers (arts. 12, 25 and 40), the diaria (art. 33), against the signed CCNL of 28 October 2025 and Normattiva. | corrected | D.L. 663/1979 art. 1 c. 6, D.P.R. 1403/1971 art. 4 and CCNL art. 21 c. 4: INPS pays domestic workers the maternity, paternity and gender-violence indemnities itself. The run posted them as advanced by the family until now.<br>Art. 25 c. 7 (PDF p. 36): the leave of four months after the maternity leave is unpaid and accrues nothing; the run paid the INPS parental indemnity of 30%, which does not reach domestic work.<br>Art. 39 c. 3 with art. 29 cc. 1-2 (PDF pp. 40, 45): the tredicesima of a work injury stops after 10, 45 or 180 days by seniority.<br>Art. 25 c. 5 (PDF p. 36) with D.Lgs. 151/2001 arts. 55 and 62: a resignation in the protected period owes no notice either way; the run charged the family the indemnity of a dismissal.<br>Art. 40 c. 2 (PDF p. 46) and art. 12 c. 4 (PDF p. 23): the doubled notice after the maternity leave and the three days within the probation were not held.<br>Art. 40 c. 3 (PDF p. 46): 30 and 60 days of notice for a worker housed with the family in an independent dwelling.<br>Art. 33 c. 2 with art. 34 c. 2 a) (PDF p. 42): the diaria of the levels D and D super left out the indennità di funzione, which their minimum comprises. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The night assistance, the night presence, the relief carers, the transfer and the holidays of the hourly worker (arts. 10, 11, 14, 16 and 32, Tabelle D, E and G) against the signed CCNL of 28 October 2025. | corrected | Arts. 10, 11 and 14 c. 9 with Tabelle D, E and G (PDF pp. 21, 22, 26, 59): the night assistance, the night presence and the relief carers had no level.<br>Art. 14 c. 6 (PDF p. 26): the 20% of night work leaves out the workers of arts. 10 and 11.<br>Art. 16 c. 2 (PDF p. 28): the worker by the hour is paid a holiday on a day without hours too.<br>Art. 32 c. 2 (PDF p. 41): the diaria of a transfer, 20% of the global pay of the first 15 days, was not held. |
+| 2026-12-23 | gpt-6-sol (ai) | Blind reading by a separate model of the tables on the page image (p. 59) and of arts. 10, 11, 12 c. 4, 14, 16, 25, 29, 32 to 34, 39, 40 and 41, with D.Lgs. 151/2001 arts. 55 and 62 and D.L. 663/1979 art. 1 on Normattiva. The model was asked what each says and leaves open, without the reading of this file; every difference was then looked up on the page. | flagged | Confirmed cell by cell on the image of p. 59: Tabelle A, D, E, F, G, H, I and L.<br>Confirmed: the five or eight hours a day of arts. 10 c. 3 and 11 c. 3 are set for the contributions alone; the articles name no weekly hours nor an hourly pay, so 48 and 30 hours stay an open reading.<br>Open: art. 40 c. 3 does not say whether its 30 and 60 days hold for a resignation, nor whether c. 2 doubles them after a maternity leave; the 50% of c. 1 may reach the table under 25 hours.<br>Open: art. 32 c. 2 says 'giorni' alone, not calendar or working days, and no clause puts its diaria in the TFR or leaves it out. Its 15 days are those of the assignment: a transfer stated in two events does not have them twice.<br>Open: D.Lgs. 151/2001 art. 62 c. 1 lists the articles for domestic work without art. 55 and does not exclude the others, so the indemnity of a dismissal on a protected resignation is not settled by the text. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The corrections of the independent recheck: the unpaid absence of a worker with board and lodging, the notice of a housed worker, and the readings the text leaves open (arts. 19, 32 and 40), against the signed CCNL of 28 October 2025. | corrected | The unpaid absence (art. 19 c. 6, PDF p. 32; chiarimento a verbale 1, PDF p. 56): the deduction took the value of board and lodging in kind from the cash pay.<br>Art. 32 c. 2 (PDF p. 41): the provenance gave 'calendar days' as the text of chiarimento 2, which explains another phrase of the contract; it is a reading. |
 
 ## Salary table
 
@@ -82,6 +85,12 @@ Latest effective values per level (monthly gross, EUR).
 
 | Level | Description | Base salary (monthly) | Effective from |
 |---|---|---:|:---:|
+| `DS_RIPOSI` | Livello D super, sostituto nei riposi dei titolari dell'assistenza (art. 14 c. 9, Tabella G) | € 2,515.50 | 2026-01-01 |
+| `CS_RIPOSI` | Livello C super, sostituto nei riposi dei titolari dell'assistenza (art. 14 c. 9, Tabella G) | € 2,084.94 | 2026-01-01 |
+| `PRESENZA_NOTTE` | Livello unico, presenza notturna d'attesa tra le 21 e le 8 (art. 11, Tabella E) | € 811.09 | 2026-01-01 |
+| `DS_NOTTE` | Livello D super, assistenza notturna discontinua tra le 20 e le 8 (art. 10, Tabella D) | € 1,695.99 | 2026-01-01 |
+| `CS_NOTTE` | Livello C super, assistenza notturna discontinua tra le 20 e le 8 (art. 10, Tabella D) | € 1,372.91 | 2026-01-01 |
+| `BS_NOTTE` | Livello B super, assistenza notturna discontinua tra le 20 e le 8 (art. 10, Tabella D) | € 1,211.38 | 2026-01-01 |
 | `DS` | Level DS — senior caregiver / household manager with seniority | € 1,474.73 | 2026-01-01 |
 | `D` | Level D — senior caregiver / household manager | € 1,404.51 | 2026-01-01 |
 | `CS` | Level CS — specialised domestic worker with seniority | € 1,193.84 | 2026-01-01 |
@@ -106,6 +115,12 @@ Latest effective values per level (monthly gross, EUR).
 | `CS` | € 47.75 |
 | `D` | € 64.49 |
 | `DS` | € 67.30 |
+| `BS_NOTTE` | € 48.46 |
+| `CS_NOTTE` | € 54.92 |
+| `DS_NOTTE` | € 67.84 |
+| `PRESENZA_NOTTE` | € 32.44 |
+| `CS_RIPOSI` | € 83.40 |
+| `DS_RIPOSI` | € 100.62 |
 
 ## Known simplifications
 
@@ -365,6 +380,14 @@ Each simplification below is a model limitation of the registry. An open limitat
     LEAVES PAID BY INPS: maternity, paternity (ten working days) and gender-violence leave are paid to the worker by INPS (D.L. 663/1979 art. 1 c. 6; Art. 21 c. 4): the payslip deducts the days and advances nothing, while the tredicesima, the ferie and the TFR accrue. The leave of up to four months after them (Art. 25 c. 7) is a ParentalLeaveEvent without pay or accrual.
     
     TREDICESIMA IN MATERNITY AND INJURY (Art. 39 c. 3): it is due 'per la parte non liquidata dagli enti preposti'. The part in the INPS and INAIL indemnities is not known to the family, so the engine pays the tredicesima whole: an upper bound of what is owed.
+    
+    TRANSFER (Art. 32): TravelAllowanceEvent with relocation pays 20% of the global pay of the first 15 calendar days, once for the whole transfer. The refund of the travel and transport costs is not computed.
+    
+    NIGHT CARE AND RELIEF (Arts. 10, 11, 14 c. 9; Tabelle D, E, G): levels BS_NOTTE, CS_NOTTE and DS_NOTTE (night assistance, 20-8), PRESENZA_NOTTE (night presence, 21-8) and CS_RIPOSI, DS_RIPOSI (cover of the rests of the full-time carers, paid by the hour). The night levels have monthly values: state the conventional weekly hours, 48 and 30 (eight and five a day on six days); the 20% of night work does not apply to them (Art. 14 c. 6). The work asked for in a night of presence (Art. 11 c. 2, Tabella C) is not computed.
+    
+    HOLIDAYS OF THE HOURLY WORKER (Art. 16 c. 2): a holiday from Monday to Saturday on a day without hours pays 1/26 of the monthly pay on top of the month, for the relief carers of Tabella G; the days are read from Employment.work_pattern, and a notice says when it is missing.
+    
+    UNPAID ABSENCE (Art. 19 c. 6): AbsenceEvent with working_days deducts 1/26 of the cash pay a day, and the value of board and lodging in kind leaves the TFR base for those days.
     
     REDUCED HOURS UNDER ART. 14 C. 1: a convivente may agree fewer than 54 weekly hours (art. 14 c. 1: 'La durata normale dell'orario di lavoro è quella concordata fra le parti e comunque [...] con un massimo di [...] 54 ore settimanali'). The CCNL gives Tabella A as monthly values and no rule to proportion them to the agreed hours, and since the agreed hours are the normal ones, art. 7 c. 2 D.Lgs. 81/2015 does not settle whether such a convivente is part time against a 54-hour comparator. The engine scales the pay linearly on the full time the employment states. The art. 14 c. 2 regime (levels C, B, B super up to 30 hours, Tabella B) is the separate file lavoro-domestico-convivente-orario-ridotto. Fewer agreed weekly hours than 54 proportion Tabella A linearly on the hours, as a part time against the 54-hour full time (maintainer decision of 2026-12-05).
     

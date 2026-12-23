@@ -110,7 +110,7 @@ def _handle_hourly_parental(
     indemnity = hours_indemnity(days, *span, daily)
     missing_counter = rule is not None and event.topped_up_days_before is None
     integration, topped_up = hourly_top_up(
-        event, days, span, daily, rule, rates.indemnity_rate
+        event, days, span, daily, rule, rates.indemnity_rate, terms.pay
     )
     effect = post_lines(
         (

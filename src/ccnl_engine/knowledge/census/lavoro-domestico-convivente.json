@@ -254,9 +254,13 @@
       "discriminant": "night_assistance",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check Tabella D 1211,38/1372,91/1695,99 and regime in the bundle; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_night_text.py::test_the_night_care_is_paid_by_the_month[lavoro-domestico-convivente-BS_NOTTE-48-1211.38-48.46-1411.18-104.53]",
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_night_text.py::test_the_night_care_is_paid_by_the_month[lavoro-domestico-convivente-CS_NOTTE-48-1372.91-54.92-1572.71-116.50]",
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_night_text.py::test_the_night_care_is_paid_by_the_month[lavoro-domestico-convivente-DS_NOTTE-48-1695.99-67.84-1895.79-140.43]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 10 cc. 1 and 3 and 14 c. 6 and Tabella D. The 48 conventional weekly hours of art. 10 c. 3 are set for the contributions of art. 54 alone when the text changes"
     },
     {
       "id": "base_salary_night_presence",
@@ -269,9 +273,11 @@
       "discriminant": "night_presence",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check 811,09, 21-8 and exclusive presence; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_night_text.py::test_the_night_care_is_paid_by_the_month[lavoro-domestico-convivente-PRESENZA_NOTTE-30-811.09-32.44-1010.89-74.88]"
+      ],
+      "remediation": "Recheck the linked tests against art. 11 cc. 1 and 3 and Tabella E. The 30 conventional weekly hours of art. 11 c. 3 are set for the contributions of art. 54 alone when the text changes"
     },
     {
       "id": "base_salary_night_presence_extra",
@@ -286,7 +292,7 @@
       "calculation": "base_salary (not computed)",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Compute actual extra work using table C and applicable increments."
+      "remediation": "Art. 11 c. 2: the other work asked for in a night of presence is paid by Tabella C at the level of that work, with the increments of the contract, on top of Tabella E. No event states hours at the rate of another level: add one (hours and level), then test it"
     },
     {
       "id": "base_salary_relief_carer",
@@ -299,9 +305,12 @@
       "discriminant": "relief_carer",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check CS/DS 8,91/10,75 and board where due; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_night_text.py::test_the_relief_carer_is_paid_by_the_hour[lavoro-domestico-convivente-CS_RIPOSI-16-617.76]",
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_night_text.py::test_the_relief_carer_is_paid_by_the_hour[lavoro-domestico-convivente-DS_RIPOSI-16-745.33]"
+      ],
+      "remediation": "Recheck the linked tests against art. 14 c. 9 and Tabella G when the text changes"
     },
     {
       "id": "base_salary_uni_certificate",
@@ -402,6 +411,24 @@
         "tests/knowledge/ccnl_engine/absence/test_domestic_injury_sickness_text.py::test_the_days_outside_hospital_and_the_household_add_the_board[sickness-lavoro-domestico-convivente]"
       ],
       "remediation": "Recheck the linked tests against art. 27 c. 9 when the text changes"
+    },
+    {
+      "id": "board_lodging_unpaid_absence",
+      "institute": "board_lodging",
+      "variant": "unpaid_absence",
+      "source": {
+        "document_id": "ccnl-lavoro-domestico-2025-10-28",
+        "section": "Art. 19 c. 6"
+      },
+      "discriminant": "unpaid_absence",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente.json#work_rules.absence_rules",
+      "calculation": "board_lodging",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_domestic_unpaid_absence_text.py::test_the_days_off_leave_the_cash_and_the_board[lavoro-domestico-convivente-BS-1-40.52-89.26-1012.87]",
+        "tests/knowledge/ccnl_engine/absence/test_domestic_unpaid_absence_text.py::test_the_days_off_leave_the_cash_and_the_board[lavoro-domestico-convivente-BS-26-1053.39-0.00-0.00]"
+      ],
+      "remediation": "Recheck the linked tests against art. 19 c. 6 when the text changes"
     },
     {
       "id": "leave_bereavement",
@@ -956,7 +983,7 @@
       "calculation": "termination_tfr (not computed)",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement requested annual advance (maximum 70%) and test."
+      "remediation": "Art. 41 c. 2: on request, once a year, at most 70% of the TFR accrued. An advance paid in the year must reduce the year-end fund and the settlement, and the run holds only the advances the caller states at the year end (TfrFundBalance.advances): add an event with its amount, carry the advances paid in the state, take them off the settlement and check the 70%"
     },
     {
       "id": "termination_tfr_annual",
@@ -1019,11 +1046,14 @@
         "section": "Art. 32 cc. 2-3"
       },
       "discriminant": "transfer",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente.json",
-      "calculation": "travel_reimbursement (not computed)",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement transfer first-15-days diaria and travel/transport reimbursement; collect test."
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente.json#work_rules.travel_allowance.relocation_share",
+      "calculation": "travel_reimbursement",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_night_text.py::test_a_transfer_pays_a_fifth_of_its_first_fifteen_days[lavoro-domestico-convivente-15-125.32]",
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_night_text.py::test_a_transfer_pays_a_fifth_of_its_first_fifteen_days[lavoro-domestico-convivente-16-125.32]"
+      ],
+      "remediation": "Recheck the linked tests against art. 32 cc. 2-3. The refund of the travel and transport costs of c. 3 is the documented cost, not pay: no amount is posted when the text changes"
     },
     {
       "id": "union_leave_officials",

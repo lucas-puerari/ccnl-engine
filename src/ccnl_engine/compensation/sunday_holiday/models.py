@@ -133,9 +133,17 @@ class SundayHolidayPay(BaseModel):
             holidays (Unionchimica art. 19: the holidays on a Sunday are in
             the minimum since 1994, the civil holidays of the law stay paid);
             ``None`` for ``holidays`` on every day.
+        unworked_day_levels: Levels paid by the hour whose worker is paid a
+            holiday on a weekday without hours in ``Employment.work_pattern``
+            too (Lavoro domestico art. 16 c. 2: "indipendentemente dal fatto
+            che in tali giornate fosse prevista, o meno, la prestazione
+            lavorativa"); the pay of the month holds the others.
         by_category: The clause of a worker category in place of this one
             (operai paid in hours, impiegati a 26th); on a CCNL that has it
             an unknown category reads no clause.
+        legacy_section: The clause of an employer of the legacy section
+            (``EmployerProfile.legacy_section_applicable``) in place of this
+            one (Logistica art. 71: the holidays on a Sunday only, a 26th).
         provenance: The CCNL clause.
     """
 
@@ -160,7 +168,9 @@ class SundayHolidayPay(BaseModel):
     hours: Decimal | None = Field(default=None, gt=0)
     week_hours_divisor: Decimal | None = Field(default=None, gt=0)
     sunday_paid: tuple[str, ...] | None = None
+    unworked_day_levels: tuple[str, ...] = ()
     by_category: dict[WorkerCategory, SundayHolidayPay] = Field(default_factory=dict)
+    legacy_section: SundayHolidayPay | None = None
     provenance: RuleProvenance
 
     def holidays_on(self, day: date) -> frozenset[str]:
