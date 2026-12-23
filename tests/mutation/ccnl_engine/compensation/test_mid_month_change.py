@@ -31,6 +31,7 @@ from ccnl_engine.compensation.change.rules import (
     month_change,
     segment_shares,
 )
+from ccnl_engine.employment.rest_day.inputs import Weekday
 from ccnl_engine.inputs import (
     EmploymentChange,
     EmploymentPeriod,
@@ -133,6 +134,7 @@ def _request(
             level_code="4",
             roles=None,
             category=None,
+            weekly_rest_day=Weekday.SUNDAY,
         ),
     )
 
@@ -243,6 +245,7 @@ def test_segments_of_a_month_without_a_payable_day_are_rejected() -> None:
             period_id=PeriodId(year=2026, month=7),
             employment_period=EmploymentPeriod(date(2026, 7, 26), date(2026, 7, 26)),
             month_segments=(MonthSegment(date(2026, 7, 26), "4"),),
+            weekly_rest_day=Weekday.SUNDAY,
         ),
     )
     with pytest.raises(InvalidInputError, match="no payable day"):

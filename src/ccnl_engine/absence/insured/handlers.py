@@ -289,9 +289,7 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
         ctx,
     )
     effect.decisions = [
-        _decision(
-            INJURY, terms, span, pay, modelled=rules is not None, advanced=advanced
-        )
+        _decision(INJURY, terms, span, pay, modelled=bool(rules), advanced=advanced)
     ]
     effect.issues = [] if rules is not None else [_not_modelled(INJURY)]
     effect.issues.extend(section_issues(rules, terms, span))
