@@ -139,7 +139,9 @@ class EmployerProfile:
         legacy_section_applicable: Whether the employer belongs to a legacy
             section of the CCNL carried forward from a previous agreement.
             ``None`` means unknown; a rule restricted to that section is
-            withheld with a ``missing_fact`` blocker.
+            withheld with a ``missing_fact`` blocker, and an element it pays
+            at another amount (Logistica EDR 2011, arts. 60 and 71) is paid
+            as outside it, with the same blocker.
         permit_carryover: How the employer settles the permits not taken
             within their year, on a CCNL that leaves the choice
             (``LeaveRules.permit_deadline``, Commercio Art. 158): ``True``

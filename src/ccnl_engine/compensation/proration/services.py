@@ -34,18 +34,22 @@ run has the same ``missing_fact`` blocker as the Prevedi amount per hour.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.agreement.validity.rules import rule_scope
-from ccnl_engine.compensation.proration.hourly import HourlyBasis
+from ccnl_engine.compensation.proration.hourly import (
+    HOURS_UNKNOWN,
+    PAID_BY_THE_HOUR,
+    HourlyBasis,
+)
 from ccnl_engine.compensation.proration.hourly_rules import (
     hourly_ratio,
     paid_holiday_hours,
-    reject_hourly_absences,
+    reject_deducted_absences,
     selected_hourly_rate,
     service_hours,
 )
@@ -53,6 +57,7 @@ from ccnl_engine.compensation.proration.hourly_rules import (
     hourly_rule as _hourly_rule,
 )
 from ccnl_engine.compensation.proration.rules import MonthProration
+from ccnl_engine.compensation.service_percentage.policies import percentage_basis
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.run.models import PayrollRun, RunKind
 from ccnl_engine.types import present
@@ -85,10 +90,6 @@ PRORATED = "pay_chain_prorated"
 RULE_MISSING = "partial_month_rule_missing"
 #: Reason of a ``base_salary`` decision of a run that posts no monthly pay.
 POSTED_BY_ANOTHER_RUN = "monthly_pay_posted_by_another_run"
-#: Reason of a ``base_salary`` decision paid on the ordinary hours worked.
-PAID_BY_THE_HOUR = "pay_chain_paid_by_the_hour"
-#: Reason of a ``base_salary`` decision paid by the hour without the hours.
-HOURS_UNKNOWN = "hourly_pay_hours_unknown"
 #: Reason of a ``base_salary`` decision of a month a vertical part time
 #: does not work.
 MONTH_NOT_WORKED = "vertical_part_time_month_not_worked"
@@ -96,32 +97,6 @@ MONTH_NOT_WORKED = "vertical_part_time_month_not_worked"
 _CORRECTED_RUN = "corrected_run"
 _ZERO = Decimal(0)
 _NONE = "none"
-_HOURS_ISSUE = CalculationIssue(
-    code=HOURS_UNKNOWN,
-    capability="base_salary",
-    message=(
-        "the CCNL pays the worker by the ordinary hour worked, which the run "
-        "does not state: the pay of the month is undetermined, the amounts "
-        "shown leave it out; state PeriodFacts.ordinary_hours_worked, with the "
-        "hours of each service (ContributableHours.services) where the CCNL "
-        "pays a minimum per service"
-    ),
-    status=CalculationStatus.INCOMPLETE,
-    fact="ordinary_hours_worked",
-)
-_ELEMENTS_NOTICE = CalculationIssue(
-    code="hourly_rate_elements_unknown",
-    capability="base_salary",
-    message=(
-        "the worker is paid by the national hourly rate of the CCNL, which "
-        "applies where no territorial agreement or better condition sets "
-        "another; the run pays the national rate: state the hourly amount "
-        "they add as PeriodFacts.hourly_pay_elements, zero for none"
-    ),
-    status=CalculationStatus.PROVISIONAL,
-    fact="hourly_pay_elements",
-    blocks=False,
-)
 
 
 @dataclass(frozen=True)
@@ -170,7 +145,7 @@ class RunProration:
         CCNL rule to prorate with.
         """
         if self.hourly is not None:
-            return self.hourly.hours is None
+            return self.hourly.missing
         return self.partial and self.proration is None
 
     @property
@@ -181,7 +156,7 @@ class RunProration:
         if self.idle:
             return MONTH_NOT_WORKED
         if self.hourly is not None:
-            return HOURS_UNKNOWN if self.missing else PAID_BY_THE_HOUR
+            return self.hourly.reason
         if not self.partial:
             return None
         return RULE_MISSING if self.missing else PRORATED
@@ -222,13 +197,8 @@ class RunProration:
             return {"monthly_pay_posted_by": self.posted_by}
         if self.idle:
             return {"month_worked": "false"}
-        hourly = self.hourly
-        if hourly is not None:
-            hours = _NONE if hourly.hours is None else hourly.hours
-            inputs = {"ordinary_hours_worked": hours, "hourly_divisor": hourly.divisor}
-            if hourly.holiday_hours is not None:
-                inputs["paid_holiday_hours"] = hourly.holiday_hours
-            return inputs
+        if self.hourly is not None:
+            return self.hourly.inputs()
         if self.span is None:
             return {}
         first, last = self.span
@@ -249,9 +219,7 @@ class RunProration:
             run paid by the hour without the hours.
         """
         if self.hourly is not None:
-            if self.missing:
-                return _HOURS_ISSUE
-            return _ELEMENTS_NOTICE if self.hourly.elements_unknown else None
+            return self.hourly.issue()
         if not self.missing or self.span is None:
             return None
         first, last = self.span
@@ -367,7 +335,7 @@ def _hourly_basis(
     )
     if selected is None and worker_category not in spec.categories:
         return None
-    reject_hourly_absences(request)
+    reject_deducted_absences(request, "PeriodFacts.ordinary_hours_worked")
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
     month = request.period_id
     day = date(month.year, month.month, 1)
@@ -412,6 +380,38 @@ def run_proration(
     worker_category: WorkerCategory | None = None,
 ) -> RunProration:
     """Return the proration of the run of ``request``.
+
+    Returns:
+        That of :func:`_table_proration`; on a run that posts the monthly
+        pay of a worker paid by the service percentage, with the percentage
+        received in place of the base of the table.
+    """
+    table = _table_proration(request, ccnl, run_kind, worker_category)
+    if run_kind not in _PAYING_KINDS or not table.posts_pay:
+        return table
+    month = request.period_id
+    basis = percentage_basis(
+        request, ccnl, date(month.year, month.month, 1), table.apply
+    )
+    if basis is None:
+        return table
+    name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
+    provenance = present(ccnl.parameters.service_percentage).provenance
+    return replace(
+        table,
+        rules=((f"{name}:service_percentage", provenance), *table.rules),
+        source=provenance.location,
+        hourly=basis,
+    )
+
+
+def _table_proration(
+    request: PeriodCalculationRequest,
+    ccnl: CCNL,
+    run_kind: RunKind,
+    worker_category: WorkerCategory | None,
+) -> RunProration:
+    """Return the proration of a worker paid by the table or by the hour.
 
     Returns:
         A proration that posts no monthly pay when another run posts it or

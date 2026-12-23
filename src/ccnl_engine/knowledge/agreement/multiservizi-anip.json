@@ -235,6 +235,10 @@
       {
         "kind": "info",
         "text": "TERMINATION NOTICE (art. 57 of the CCNL of 31 May 2011, CNEL 105782, kept by the ANIP renewal of 8 June 2021): operai 15 days on dismissal, 7 on resignation; impiegati and quadri by level and service (up to 5, up to 10, over 10 years), resignation half of the dismissal term, a half day rounded down (maintainer criterion of 2026-12-06); from the middle or the end of the month. The recipient's right to end the notice early, its counting in the seniority and the job-search leave are not modelled."
+      },
+      {
+        "kind": "info",
+        "text": "CATEGORIES (art. 10, PDF pp. 22-33): levels II to VI name 'Impiegati' and 'Operai', so Employment.category states the worker's: notice, sickness and seniority go by it. Level I, 2par115 and 4par125 are operai only, VII impiegati. A run with a seniority and no category is refused: the scatti differ by category."
       }
     ]
   },
@@ -314,151 +318,6 @@
       "cadence_months": 24,
       "maximum_count": 8,
       "amount_by_level": {
-        "2": {
-          "periods": [
-            {
-              "valid_from": "2021-07-01",
-              "valid_until": "2022-07-01",
-              "value": "61.18"
-            },
-            {
-              "valid_from": "2022-07-01",
-              "valid_until": "2023-07-01",
-              "value": "62.43"
-            },
-            {
-              "valid_from": "2023-07-01",
-              "valid_until": "2024-07-01",
-              "value": "64.30"
-            },
-            {
-              "valid_from": "2024-07-01",
-              "valid_until": "2025-07-01",
-              "value": "65.55"
-            },
-            {
-              "valid_from": "2025-07-01",
-              "valid_until": null,
-              "value": "66.18"
-            }
-          ]
-        },
-        "3": {
-          "periods": [
-            {
-              "valid_from": "2021-07-01",
-              "valid_until": "2022-07-01",
-              "value": "64.78"
-            },
-            {
-              "valid_from": "2022-07-01",
-              "valid_until": "2023-07-01",
-              "value": "66.14"
-            },
-            {
-              "valid_from": "2023-07-01",
-              "valid_until": "2024-07-01",
-              "value": "68.17"
-            },
-            {
-              "valid_from": "2024-07-01",
-              "valid_until": "2025-07-01",
-              "value": "69.52"
-            },
-            {
-              "valid_from": "2025-07-01",
-              "valid_until": null,
-              "value": "70.20"
-            }
-          ]
-        },
-        "4": {
-          "periods": [
-            {
-              "valid_from": "2021-07-01",
-              "valid_until": "2022-07-01",
-              "value": "68.79"
-            },
-            {
-              "valid_from": "2022-07-01",
-              "valid_until": "2023-07-01",
-              "value": "70.26"
-            },
-            {
-              "valid_from": "2023-07-01",
-              "valid_until": "2024-07-01",
-              "value": "72.46"
-            },
-            {
-              "valid_from": "2024-07-01",
-              "valid_until": "2025-07-01",
-              "value": "73.93"
-            },
-            {
-              "valid_from": "2025-07-01",
-              "valid_until": null,
-              "value": "74.66"
-            }
-          ]
-        },
-        "5": {
-          "periods": [
-            {
-              "valid_from": "2021-07-01",
-              "valid_until": "2022-07-01",
-              "value": "73.60"
-            },
-            {
-              "valid_from": "2022-07-01",
-              "valid_until": "2023-07-01",
-              "value": "75.21"
-            },
-            {
-              "valid_from": "2023-07-01",
-              "valid_until": "2024-07-01",
-              "value": "77.62"
-            },
-            {
-              "valid_from": "2024-07-01",
-              "valid_until": "2025-07-01",
-              "value": "79.22"
-            },
-            {
-              "valid_from": "2025-07-01",
-              "valid_until": null,
-              "value": "80.03"
-            }
-          ]
-        },
-        "6": {
-          "periods": [
-            {
-              "valid_from": "2021-07-01",
-              "valid_until": "2022-07-01",
-              "value": "87.23"
-            },
-            {
-              "valid_from": "2022-07-01",
-              "valid_until": "2023-07-01",
-              "value": "89.23"
-            },
-            {
-              "valid_from": "2023-07-01",
-              "valid_until": "2024-07-01",
-              "value": "92.22"
-            },
-            {
-              "valid_from": "2024-07-01",
-              "valid_until": "2025-07-01",
-              "value": "94.22"
-            },
-            {
-              "valid_from": "2025-07-01",
-              "valid_until": null,
-              "value": "95.22"
-            }
-          ]
-        },
         "7": {
           "periods": [
             {
@@ -589,6 +448,153 @@
                 "valid_from": "2021-07-01",
                 "valid_until": null,
                 "value": "82.99"
+              }
+            ]
+          }
+        },
+        "impiegato": {
+          "2": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": "2022-07-01",
+                "value": "61.18"
+              },
+              {
+                "valid_from": "2022-07-01",
+                "valid_until": "2023-07-01",
+                "value": "62.43"
+              },
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": "2024-07-01",
+                "value": "64.30"
+              },
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": "2025-07-01",
+                "value": "65.55"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "66.18"
+              }
+            ]
+          },
+          "3": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": "2022-07-01",
+                "value": "64.78"
+              },
+              {
+                "valid_from": "2022-07-01",
+                "valid_until": "2023-07-01",
+                "value": "66.14"
+              },
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": "2024-07-01",
+                "value": "68.17"
+              },
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": "2025-07-01",
+                "value": "69.52"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "70.20"
+              }
+            ]
+          },
+          "4": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": "2022-07-01",
+                "value": "68.79"
+              },
+              {
+                "valid_from": "2022-07-01",
+                "valid_until": "2023-07-01",
+                "value": "70.26"
+              },
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": "2024-07-01",
+                "value": "72.46"
+              },
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": "2025-07-01",
+                "value": "73.93"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "74.66"
+              }
+            ]
+          },
+          "5": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": "2022-07-01",
+                "value": "73.60"
+              },
+              {
+                "valid_from": "2022-07-01",
+                "valid_until": "2023-07-01",
+                "value": "75.21"
+              },
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": "2024-07-01",
+                "value": "77.62"
+              },
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": "2025-07-01",
+                "value": "79.22"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "80.03"
+              }
+            ]
+          },
+          "6": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": "2022-07-01",
+                "value": "87.23"
+              },
+              {
+                "valid_from": "2022-07-01",
+                "valid_until": "2023-07-01",
+                "value": "89.23"
+              },
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": "2024-07-01",
+                "value": "92.22"
+              },
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": "2025-07-01",
+                "value": "94.22"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "95.22"
               }
             ]
           }
@@ -3310,7 +3316,7 @@
           }
         }
       ],
-      "category": "operaio",
+      "category": null,
       "provenance": {
         "status": "derived",
         "location": {
@@ -4341,7 +4347,7 @@
           }
         }
       ],
-      "category": "operaio",
+      "category": null,
       "provenance": {
         "status": "derived",
         "location": {
@@ -5372,7 +5378,7 @@
           }
         }
       ],
-      "category": "operaio",
+      "category": null,
       "provenance": {
         "status": "derived",
         "location": {
@@ -5889,7 +5895,7 @@
           }
         }
       ],
-      "category": "impiegato",
+      "category": null,
       "provenance": {
         "status": "derived",
         "location": {
@@ -6406,7 +6412,7 @@
           }
         }
       ],
-      "category": "impiegato",
+      "category": null,
       "provenance": {
         "status": "derived",
         "location": {
@@ -7826,7 +7832,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
     "verification_status": "unverified",
-    "source_hash": "8de7dfc44d2219247b7363bcae3f946546344ce96373960546fb75f68f051f96",
+    "source_hash": "57e07f5a0fe957cd250305dbff48059e1cda85d92bcc999754265d41de023d10",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -9940,6 +9946,33 @@
         ],
         "findings": [
           "The enrolment fee of Previambiente, 5.16 EUR of the employer and 5.16 of the worker, was not modelled."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-multiservizi-anip-mixed-levels",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 10 of the CCNL of 8 June 2021 (PDF pp. 22-34), the categories named under each level.",
+        "independence": "same_process",
+        "checked": [
+          "levels.2.category",
+          "levels.3.category",
+          "levels.4.category",
+          "levels.5.category",
+          "levels.6.category",
+          "parameters.seniority_increments"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=7bef7b20933046cdac04bba6babe5cc5&s=0",
+            "sha256": "ca01d1213d006e18f2955501a333393f548b4398fac85ff37837510ae664593f"
+          }
+        ],
+        "findings": [
+          "Art. 10 names impiegati and operai at each level from II to VI; the file reserved 2, 3 and 4 to operai and 5 and 6 to impiegati, so the other category was refused.",
+          "The scatti of the impiegati of levels 2 to 6 moved from the default to the impiegato amounts: a run without the category would have been paid them without a word."
         ]
       }
     ]

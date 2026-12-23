@@ -20,9 +20,16 @@ from ccnl_engine.employment.fixed_term.inputs import FixedTerm, NaspiExclusion
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["SEASONAL_UNSTATED", "seasonal_business_issue"]
+__all__ = [
+    "SEASONAL_RATE_EXCLUDED",
+    "SEASONAL_UNSTATED",
+    "seasonal_business_issue",
+    "seasonal_rate_excluded_issue",
+]
 
-#: Code of the notice.
+#: Code of the notice of a rate stated in a sub-sector without the supplement.
+SEASONAL_RATE_EXCLUDED = "seasonal_rate_excluded"
+#: Code of the notice of an option not stated.
 SEASONAL_UNSTATED = f"option_{SEASONAL}_unstated"
 
 
@@ -83,5 +90,36 @@ def seasonal_business_issue(ctx: RunContext) -> CalculationIssue | None:
         ),
         status=CalculationStatus.PROVISIONAL,
         fact=OPTIONS_FACT,
+        blocks=False,
+    )
+
+
+def seasonal_rate_excluded_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Return the notice of a seasonal rate the sub-sector is not paid.
+
+    Returns:
+        A provisional notice that does not block, when the employer states a
+        rate above zero in a sub-sector the supplement excludes (Pubblici
+        esercizi art. 240 c. 3: the balneari); ``None`` otherwise.
+    """
+    employer = ctx.request.employer
+    supplement = ctx.contract.ccnl.parameters.seasonal_supplement
+    if (
+        supplement is None
+        or not employer.seasonal_rate
+        or employer.subsector not in supplement.excluded_subsectors
+    ):
+        return None
+    return CalculationIssue(
+        code=SEASONAL_RATE_EXCLUDED,
+        capability="base_salary",
+        message=(
+            "the CCNL leaves the seasonal supplement out of the sub-sector "
+            f"{employer.subsector}: the EmployerProfile.seasonal_rate stated is "
+            "not paid; state a supplement a territorial agreement owes to this "
+            "sub-sector as a second-level element"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        fact="seasonal_rate",
         blocks=False,
     )

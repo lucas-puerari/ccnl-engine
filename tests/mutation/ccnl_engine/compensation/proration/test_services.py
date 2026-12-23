@@ -67,6 +67,9 @@ def _request(
         period_id=SimpleNamespace(year=year, month=month),
         opening_state=SimpleNamespace(accrual=SimpleNamespace(competence_runs=closed)),
         work_pattern=pattern,
+        roles=None,
+        level_code="1",
+        service_percentage_pay=None,
     )
     return cast("PeriodCalculationRequest", fake)
 
@@ -136,6 +139,9 @@ def test_untracked_employment_is_a_full_month() -> None:
         employment_period=None,
         period_id=SimpleNamespace(year=2026, month=3),
         work_pattern=None,
+        roles=None,
+        level_code="1",
+        service_percentage_pay=None,
     )
     proration = run_proration(
         cast("PeriodCalculationRequest", fake),
@@ -246,6 +252,9 @@ def _hourly_request(
         hourly_pay_elements=None,
         events=(),
         work_pattern=None,
+        roles=None,
+        level_code="1",
+        service_percentage_pay=None,
     )
     return cast("PeriodCalculationRequest", fake)
 
@@ -375,3 +384,51 @@ def test_an_extra_month_run_is_not_idle() -> None:
     request = _request(date(2026, 1, 1), month=12, pattern=_JANUARY_TO_JUNE)
     proration = run_proration(request, load_ccnl(_FEDERMECCANICA), RunKind.THIRTEENTH)
     assert proration == FULL_MONTH
+
+
+def _waiter_request(started_on: date) -> PeriodCalculationRequest:
+    """Return a March 2026 request of a waiter paid 1,000.00 of percentage.
+
+    Returns:
+        The hourly request with the role and the amount received.
+    """
+    request = _hourly_request(started_on, None)
+    fake = SimpleNamespace(**{
+        **vars(request),
+        "roles": frozenset({"percentualista"}),
+        "level_code": "4",
+        "service_percentage_pay": Decimal(1000),
+        "paid_holiday_days": None,
+    })
+    return cast("PeriodCalculationRequest", fake)
+
+
+def test_the_service_percentage_cites_its_clause_and_keeps_the_month() -> None:
+    """Hired on 16 March 2026: the rule of the part month stays after it."""
+    ccnl = load_ccnl("pubblici-esercizi-fipe-angem")
+    request = _waiter_request(date(2026, 3, 16))
+    paid = run_proration(request, ccnl, RunKind.REGULAR)
+    clause = ccnl.parameters.service_percentage
+
+    assert clause is not None
+    assert paid.span == (date(2026, 3, 16), date(2026, 3, 31))
+    assert ccnl.ruleset is not None
+    assert [name for name, _ in paid.rules] == [
+        f"{ccnl.ruleset.id}:service_percentage",
+        f"{ccnl.ruleset.id}:work_rules.absence_rules",
+    ]
+    assert paid.rules[0][1] == clause.provenance
+    assert paid.source == clause.provenance.location
+    assert paid.reason == "pay_chain_paid_by_service_percentage"
+    bare = run_proration(
+        request, ccnl.model_copy(update={"ruleset": None}), RunKind.REGULAR
+    )
+    assert bare.rules[0][0] == "ccnl/pubblici-esercizi-fipe-angem:service_percentage"
+
+
+def test_an_extra_month_does_not_read_the_service_percentage() -> None:
+    """The run of an extra month pays the table."""
+    ccnl = load_ccnl("pubblici-esercizi-fipe-angem")
+    request = _waiter_request(date(2020, 1, 1))
+
+    assert run_proration(request, ccnl, RunKind.THIRTEENTH) is FULL_MONTH
