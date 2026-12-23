@@ -1198,7 +1198,7 @@
     "effective_until": null,
     "source": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
     "verification_status": "unverified",
-    "source_hash": "143579d91265aa4aedf80de626217f80b3a1b0503e944ef2aeea5a5a089829f3",
+    "source_hash": "a9c45bfd107301b1a9caa296c7cc0c5587c9ab736081939860d808f9c09537fe",
     "published_at": "2026-10-08",
     "source_type": "commercial_secondary"
   },
@@ -2912,6 +2912,70 @@
           "work_rules.notice",
           "parameters.employer_funds",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-domestic-blind-recheck",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Recheck by a separate model in eleven parts, each with its pages of the CCNL and the laws, and no value of this file: hours; night and special work; holidays and leave; absences; end of the job; pay and allowances; contributions; pension fund and 2027; sickness and notice; other readings; the sum on joining the fund. Each difference was then read on the page image by the process that keeps this file.",
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes",
+          "levels[B].base_salary",
+          "parameters.employer_funds",
+          "work_rules.absence_rules",
+          "work_rules.insured_absence",
+          "work_rules.leave_rules",
+          "work_rules.notice",
+          "work_rules.sickness_rules",
+          "work_rules.supplement_tfr",
+          "work_rules.tfr_advance",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.travel_allowance"
+        ],
+        "outcome": "corrected",
+        "rechecks": [
+          "2026-12-16-ai-domestic-notice",
+          "2026-12-22-ai-domestic-rest-injury-leave",
+          "2026-12-22-ai-domestic-direct-benefits",
+          "2026-12-23-ai-domestic-night-tables",
+          "2026-12-23-ai-domestic-recheck",
+          "2026-12-23-ai-domestic-tfr-tax",
+          "2026-12-23-ai-domestic-tfr-advance",
+          "2026-12-23-ai-domestic-supplement-tfr",
+          "2026-12-23-ai-domestic-open-rows",
+          "2026-12-23-ai-domestic-recheck-fixes"
+        ],
+        "sources": [
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          },
+          {
+            "url": "https://www.laborfonds.it/images/pdf/documenti-del-fondo/documenti-da-consultare-prima-dell-adesione/IT_03ParteI_InfoChiaveAderente_DestinatariEContributi.pdf",
+            "sha256": "b7fa402283e2ffb032ac9362eba967a249027fe33103ee8a4601d7a1e46a40dd"
+          },
+          {
+            "url": "https://web.archive.org/web/20250717092613id_/https://www.laborfonds.it/images/pdf/documenti-del-fondo/documenti-da-consultare-prima-dell-adesione/IT_02ParteI_InfoChiaveAderente_SchedaCosti.pdf",
+            "sha256": "e5f285762886dc9db2994fac1d3539848e44589af4d4e05ed719644bc86536e2"
+          },
+          {
+            "url": "https://www.laborfonds.it/images/pdf/documenti-del-fondo/documenti-da-consultare-prima-dell-adesione/IT_02ParteI_InfoChiaveAderente_SchedaCosti.pdf",
+            "sha256": "7d1db1f68c0d6ca97988cd260a71c3dddd5ff473df76d2cc498286cc15ad99d9"
+          },
+          {
+            "url": "https://www.laborfonds.it/images/pdf/bilanci/IT_Bilancio2025.pdf",
+            "sha256": "22a1f91953633c3a39b1c5d89e05166da69c31ed9680b65846ef9d3eabd11909"
+          }
+        ],
+        "findings": [
+          "The first eight parts found the tredicesima of a sickness past the job protection, and the source of the fund fee, in force only from November 2026: corrected in 2026-12-23-ai-domestic-recheck-fixes. The last three read those points again and give the same amounts.",
+          "Same amounts: pay tables (Tabella B, level B: 702,35 on the signed page and 702,25 on the later tables, the dispute the reduced-week file records), overtime and night bands, leave, sickness, injury, notice, TFR and its advance, INPS and Cassacolf contributions, 1% and 0.55% to the fund, 2.58 each on joining.",
+          "The reader prefers, on a text that leaves it open: no 10% on the fee of the employer; days of 1/26 for the transfer; the baby-sitter allowance once for each child; two payments for a holiday on a Sunday of an hourly worker, which its first reading paid once. The notes declare them with their amounts. Fifteen days of transfer at 1/26 are more than the pay of the period, of which art. 32 c. 2 takes the 20%; for the Sunday of the hourly worker the signatory Assindatcolf (21 September 2026) states the sixth of the week alone.",
+          "A protected resignation: the reader chooses the indemnity, 15 days and not doubled, and names the reading by which nothing is owed."
         ]
       }
     ],
