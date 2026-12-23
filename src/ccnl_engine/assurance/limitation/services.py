@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.assurance.ruleset.services import provisional_paths
 from ccnl_engine.capability.results import CapabilityScope
 from ccnl_engine.fund.contractual.rules import contractual_paths
-from ccnl_engine.fund.health.rules import partial_year_paths
+from ccnl_engine.fund.health.yearly.rules import partial_year_paths
 from ccnl_engine.limitation.scope.models import LimitationFacts
 from ccnl_engine.seniority.services import seniority_months_at
 

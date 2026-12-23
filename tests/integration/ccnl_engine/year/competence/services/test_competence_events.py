@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -21,7 +22,7 @@ from tests.knowledge.ccnl_engine.balance.builders import (
 from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.unit.ccnl_engine.builders import year_plan
+from tests.unit.ccnl_engine.builders import EMPLOYER_50, year_plan
 
 _CCNL = "metalmeccanico-federmeccanica"
 _LEVEL = "C3"
@@ -185,6 +186,7 @@ class TestSurtaxStatus:
                 _YEAR,
                 _CCNL,
                 _LEVEL,
+                employer=replace(EMPLOYER_50, contractual_funds=frozenset()),
                 facts=PeriodFacts(comune_belfiore="Z999"),
                 opening_state=fresh_tax_year(_YEAR, leave_balances=()),
                 current_year=employment_only(_YEAR),
