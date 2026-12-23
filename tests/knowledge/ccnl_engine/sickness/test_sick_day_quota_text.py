@@ -66,10 +66,10 @@ def test_a_week_is_deducted_in_twenty_sixths(
 @pytest.mark.parametrize(
     ("ccnl_id", "level", "sick", "injured"),
     [
-        ("concia-unic", "D1", "421.14", "336.91"),
-        ("tessile-pmi-uniontessile", "4", "379.01", "303.20"),
-        ("pelli-cuoio-industria-assopellettieri", "4", "502.17", "401.73"),
-        ("chimica-affini-pmi-unionchimica", "C", "409.25", "327.41"),
+        ("concia-unic", "D1", "418.46", "334.77"),
+        ("tessile-pmi-uniontessile", "4", "377.42", "301.93"),
+        ("pelli-cuoio-industria-assopellettieri", "4", "500.07", "400.05"),
+        ("chimica-affini-pmi-unionchimica", "C", "406.67", "325.34"),
     ],
 )
 def test_a_week_is_deducted_as_the_text_of_the_ccnl_says(
@@ -77,8 +77,8 @@ def test_a_week_is_deducted_as_the_text_of_the_ccnl_says(
 ) -> None:
     """Concia and Tessile PMI in 26ths, Pelli in 20ths, Chimica PMI in 25ths.
 
-    2,189.93 and 1,970.82 x 5/26 and x 4/26, 2,008.65 x 5/20 and x 4/20,
-    2,046.26 x 5/25 and x 4/25; each element is rounded, a cent at most.
+    2,175.99 and 1,962.56 x 5/26 and x 4/26, 2,000.26 x 5/20 and x 4/20,
+    2,033.35 x 5/25 and x 4/25; each element is rounded, a cent at most.
     """
     _assert_deducted(ccnl_id, level, sick, injured)
 
