@@ -44,6 +44,26 @@
       "remediation": "Recheck that a fine is withheld up to three hours of the minimo tabellare, whatever the scatti, and against the minimi of a renewal."
     },
     {
+      "id": "fixed_term_absence_proportion",
+      "institute": "sickness",
+      "variant": "fixed_term_proportion",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. I art. 4 A), p. 47"
+      },
+      "discriminant": "FixedTerm.planned_months",
+      "rule": "work_rules.sickness_rules.cumulation.fixed_term_proportion",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_fixed_term_text.py::test_from_24_months_the_days_are_whole",
+        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_fixed_term_text.py::test_six_months_of_contract",
+        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_fixed_term_text.py::test_the_length_is_asked",
+        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_fixed_term_text.py::test_twelve_months_of_contract"
+      ],
+      "remediation": "Recheck that six months of contract have 31 days of whole pay and 46 of comporto, 69 the prolungato, and that from 24 months the days are whole. Read over 24 months; over 36 the whole pay would last 21 days."
+    },
+    {
       "id": "leave_permits_of_a_longer_week",
       "institute": "leave",
       "variant": "permits_of_a_longer_week",
@@ -179,14 +199,20 @@
       "variant": "weekday_holiday_with_rest",
       "source": {
         "document_id": "fim-ccnl-federmeccanica-2025-11-22",
-        "section": "Sez. IV Tit. III art. 7 row f), p. 120"
+        "section": "Sez. IV Tit. III art. 7 rows f) and m), pp. 120-121"
       },
       "discriminant": "OvertimeEvent.kind",
       "rule": "work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Overtime on a holiday of the week with the compensatory rest has 35%, and no kind of overtime says there is the rest: HOLIDAY pays 55%. For four hours of a C3 with one scatto 80.32 are paid and 69.95 are due, 10.37 too much."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_holiday_rest_text.py::test_the_overtime_of_a_holiday_of_the_week[day-with-rest]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_holiday_rest_text.py::test_the_overtime_of_a_holiday_of_the_week[day-without-rest]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_holiday_rest_text.py::test_the_overtime_of_a_holiday_of_the_week[night-with-rest-shifts]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_holiday_rest_text.py::test_the_overtime_of_a_holiday_of_the_week[night-with-rest]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_holiday_rest_text.py::test_the_overtime_of_a_holiday_of_the_week[night-without-rest]"
+      ],
+      "remediation": "Recheck that the overtime of a holiday of the week with a compensatory rest has 35%, at night 55% and 50% in shifts."
     },
     {
       "id": "severance_overtime_and_premiums_in_base",

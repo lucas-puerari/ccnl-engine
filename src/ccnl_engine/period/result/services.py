@@ -29,7 +29,10 @@ from ccnl_engine.contribution.additional_ivs.services import additional_ivs_issu
 from ccnl_engine.contribution.base.other_employment.services import (
     other_employers_issue,
 )
-from ccnl_engine.contribution.minimum_base.services import minimum_base_issue
+from ccnl_engine.contribution.minimum_base.services import (
+    extra_month_issue,
+    minimum_base_issue,
+)
 from ccnl_engine.contribution.naspi.services import naspi_issue
 from ccnl_engine.contribution.rate.rules import category_rate_issue
 from ccnl_engine.decision.models import CalculationIssue
@@ -176,6 +179,7 @@ def _input_issues(
         *service_percentage_issues(ctx),
         meal_benefit_issue(ctx),
         minimum_base_issue(amounts.minimum_base),
+        extra_month_issue(ctx, amounts.minimum_base),
         naspi_issue(ctx),
         None if ivs is None else ivs.issue(),
         additional_ivs_issue(ctx),

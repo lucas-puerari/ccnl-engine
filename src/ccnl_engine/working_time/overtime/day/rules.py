@@ -63,10 +63,12 @@ _COUNTED = frozenset({
     OvertimeKind.WEEKDAY,
     OvertimeKind.NIGHT,
     OvertimeKind.HOLIDAY,
+    OvertimeKind.HOLIDAY_COMPENSATORY_REST,
     OvertimeKind.REST_DAY,
     OvertimeKind.SATURDAY,
     OvertimeKind.SUNDAY,
     OvertimeKind.NIGHT_HOLIDAY,
+    OvertimeKind.NIGHT_HOLIDAY_COMPENSATORY_REST,
     OvertimeKind.NIGHT_SUNDAY,
 })
 
