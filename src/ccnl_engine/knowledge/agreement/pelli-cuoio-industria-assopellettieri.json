@@ -2423,7 +2423,7 @@
     "effective_until": null,
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
     "verification_status": "unverified",
-    "source_hash": "18d7029681ff94e9b45cf92ef800d6225020bfdfec56b7e785fb5ad367a6a2dd",
+    "source_hash": "50106e23b9575863e4e2e62e0a8f700d35f887f84a8c3904c98f7d618347f714",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3057,7 +3057,7 @@
     },
     "absence_rules": {
       "daily_divisor_method": "by_month_hours",
-      "daily_hours": null,
+      "daily_hours": "8",
       "provenance": {
         "status": "verified",
         "location": {
@@ -3082,7 +3082,7 @@
           "verification_status": "verified",
           "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
         },
-        "transformation": "Read from the signed text."
+        "transformation": "Read from the signed text. The hours of the month are its Mondays to Fridays at 8 hours a day: Art. 36 A (PDF p. 66), \"La durata dell'orario contrattuale è normalmente di 8 ore giornaliere e normalmente di 40 ore settimanali.\" An absence of less than a day deducts its hours over them; a stated full-time week takes the place of this one."
       }
     },
     "leave_rules": {
@@ -4429,6 +4429,27 @@
         ],
         "findings": [
           "A fixed term of exactly 12 months owes nothing: the contribution of art. 106 starts 'dal 13mo mese'. The start from the 13th month of a longer term stays unmodelled."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pelli-cuoio-industria-assopellettieri-hours-of-the-month",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 36 A (PDF p. 66): the hours of the full-time day, for an absence of less than a day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules.daily_hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+          }
+        ],
+        "findings": [
+          "The hours of the month were not countable without the day: 8 hours by the clause. An absence of hours was refused."
         ]
       }
     ]

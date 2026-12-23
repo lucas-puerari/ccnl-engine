@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-12-22 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2025-12-01 |
 
 ## Review history
@@ -78,6 +78,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | Parte Sellerie art. 104 and Parte generale art. 76 of the definitive text of 22/12/2023 (PDF pp. 117-118, 151-152): the premium of squad work. | corrected | The 1.05% of the retribuzione di fatto on the hours of squad work of the saddlery was not modelled; now two supplement bands of the subsector sellerie.<br>Art. 76 extends the 1.05% to the discontinuous workers of every sector on rotating shifts over the 24 hours: two bands of the role discontinuo.<br>The 2021 text (art. 104, p. 87) has the same 1.05%. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Previmoda enrolment fee: the fund's nota informativa in force from 1 July 2026 (p. 8) against art. 105 of the CCNL (PDF pp. 154-155, page images). | corrected | The enrolment fee of Previmoda, 5 EUR of the employer and 5 of the worker, was not modelled; art. 105 is silent on it. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 106 point 1 (PDF p. 155, page image): the fixed terms Sanimoda covers. | corrected | A fixed term of exactly 12 months owes nothing: the contribution of art. 106 starts 'dal 13mo mese'. The start from the 13th month of a longer term stays unmodelled. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 36 A (PDF p. 66): the hours of the full-time day, for an absence of less than a day. | corrected | The hours of the month were not countable without the day: 8 hours by the clause. An absence of hours was refused. |
 
 ## Salary table
 

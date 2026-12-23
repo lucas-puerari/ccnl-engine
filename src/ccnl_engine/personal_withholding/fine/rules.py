@@ -23,7 +23,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.policies import DAILY_DIVISORS, verified_rules
+from ccnl_engine.absence.policies import verified_rules
+from ccnl_engine.absence.unit.rules import DAILY_DIVISORS
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.personal_withholding.fine.absence.rules import absence_cap
 

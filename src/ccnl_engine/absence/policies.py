@@ -14,15 +14,17 @@ its hourly base (:mod:`~ccnl_engine.working_time.hourly.policies`):
   lo stipendio stesso per 25");
 - ``by_month_hours``: each of the ``working_days`` at ``monthly`` over the
   Mondays to Fridays of the month (Unionchimica art. 24: "retribuzione
-  mensile / ore lavorative del mese", the hours of a full day each).
+  mensile / ore lavorative del mese", the hours of a full day each); an
+  absence of hours (a late arrival) at ``monthly`` over the hours of the
+  full-time schedule in the month, also for a part-time worker.
 
 The engine derives it only when the absence rule is ``verified``: a rule
 taken by analogy (``derived``, the metalmeccanici read the 1/26 of a
-festività falling on a Sunday) leaves the rate to the caller.  An absence of
-hours under a daily rule is deducted at the hourly quota only when the rule
-says so (``hours_at_hourly_quota``); otherwise it, and any absence of days of
-a part-time worker under a daily rule (whose day is not a 26th of the
-full-time month), are not derived either.  Every refusal names its reason.
+festività falling on a Sunday) leaves the rate to the caller.  Not derived
+either: an absence of hours under another daily rule, unless the rule deducts
+it at the hourly quota (``hours_at_hourly_quota``), and the days of a part-time
+worker, whose day is not a 26th of the full-time month.  Every refusal names
+its reason.
 
 A benefit in kind of the global pay is not cash the run paid: the deduction
 leaves it out, and the days without pay take its value off the TFR base
@@ -35,9 +37,8 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.absence.paid import paid_share
-from ccnl_engine.compensation.proration.rules import month_working_days
+from ccnl_engine.absence.unit.rules import absent_units
 from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
@@ -49,12 +50,11 @@ if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.absence.inputs import AbsenceEvent
-    from ccnl_engine.absence.models import AbsenceRules
+    from ccnl_engine.absence.models import AbsenceRules, DailyDivisorMethod
     from ccnl_engine.working_time.hourly.policies import HourlyBase, HourlyTerms
 
 __all__ = [
     "ABSENCE_QUOTA_APPLIED",
-    "DAILY_DIVISORS",
     "RULE_PATH",
     "AbsenceQuota",
     "absence_decision",
@@ -74,13 +74,6 @@ _WHOLE_MONTH = (
     "day of the employed month, also a Saturday not worked on the 1st."
 )
 _FIELD = "AbsenceEvent.hourly_rate"
-#: Days of one monthly pay of each daily method.
-DAILY_DIVISORS = {
-    DailyDivisorMethod.BY_22: Decimal(22),
-    DailyDivisorMethod.BY_25: Decimal(25),
-    DailyDivisorMethod.BY_26: Decimal(26),
-    DailyDivisorMethod.BY_30: Decimal(30),
-}
 
 
 @dataclass(frozen=True)
@@ -91,7 +84,7 @@ class AbsenceQuota:
         amount: Amount deducted, positive, rounded to the cent.
         hourly_rate: Rate per absent hour that deducts ``amount``.
         method: Method of the CCNL absence rule.
-        divisor: Hours (``by_hourly``) or days of one monthly pay.
+        divisor: Hours or days of one monthly pay, as ``units``.
         units: Absent hours or working days deducted.
         base: The hourly base whose monthly elements are divided.
     """
@@ -135,38 +128,6 @@ def verified_rules(terms: HourlyTerms, day: date) -> AbsenceRules | str:
     return rules
 
 
-def _units(
-    event: AbsenceEvent, terms: HourlyTerms, rules: AbsenceRules
-) -> tuple[Decimal, Decimal | None] | str | Unstated:
-    """Return the units deducted and the days of a monthly pay, or why not.
-
-    Returns:
-        The hours and ``None`` for ``by_hourly`` (or an absence of hours
-        under a daily rule deducting hours at the hourly quota), the working
-        days and the divisor for a daily rule, or the reason the absence is
-        not derived.
-    """
-    method = rules.daily_divisor_method
-    if method is DailyDivisorMethod.BY_HOURLY:
-        return event.hours, None
-    days = (
-        month_working_days(event.event_date)
-        if method is DailyDivisorMethod.BY_MONTH_HOURS
-        else DAILY_DIVISORS[method]
-    )
-    name = f"the CCNL ({terms.ruleset}) deducts an absence by {method.value}"
-    if event.working_days is None and rules.hours_at_hourly_quota:
-        return event.hours, None
-    if event.working_days is None:
-        return Unstated(
-            "AbsenceEvent.working_days",
-            f"{name} and AbsenceEvent.working_days is not stated",
-        )
-    if terms.part_time:
-        return f"{name} and the day of a part-time worker is not such a quota"
-    return Decimal(event.working_days), days
-
-
 def resolve_absence(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceQuota:
     """Return the CCNL deduction of an absence without ``hourly_rate``.
 
@@ -181,7 +142,7 @@ def resolve_absence(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceQuota:
     rules = verified_rules(terms, day)
     if isinstance(rules, str):
         reject_underived(_FIELD, _FEATURE, day, rules, _WHOLE_MONTH)
-    units = _units(event, terms, rules)
+    units = absent_units(event, terms, rules)
     if isinstance(units, str | Unstated):
         reject_underived(_FIELD, _FEATURE, day, units, _WHOLE_MONTH)
     count, days = units

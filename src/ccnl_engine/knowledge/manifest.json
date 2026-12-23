@@ -337,7 +337,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/calzaturiero-assocalzaturifici",
       "ruleset_version": "2026.2",
-      "source_hash": "e4db38b3dadf93f4aa0473be9658223b270058dafccb3bbc0d4d3921bdf371c3",
+      "source_hash": "c90ddc61aeb010bb395438d40f301ecee56e01edbbd1bf89e7a0b038f8d16334",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/calzaturiero-assocalzaturifici.json.gz"
@@ -524,7 +524,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/concia-unic",
       "ruleset_version": "2026.1",
-      "source_hash": "ac80e2d072d90aee3c6bd76b69a2fc5ae19eb2f3a680992344e9045358c49bca",
+      "source_hash": "1b84fc4b158c84b6d385af59a51b3e8658483fc121a8135c511cfac7cd39c7e8",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/concia-unic.json.gz"
@@ -1105,7 +1105,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/gomma-plastica-federazione-gomma-plastica",
       "ruleset_version": "2026.2",
-      "source_hash": "89edb64e8999a510490da8c17c6c10670163402d0608c699edd95d43b2861d18",
+      "source_hash": "bff9482191ef655470d8a79883d3a1b0e8096f2426d6d90b5b193dd4b6461b12",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/gomma-plastica-federazione-gomma-plastica.json.gz"
@@ -1292,7 +1292,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavanderie-industriali-assosistema",
       "ruleset_version": "2026.2",
-      "source_hash": "0e5f7efbc30ccc974696918a83cf30873b49344713bc661c4b195dcdf8c5d269",
+      "source_hash": "191702d80c9ffe8c2845592955393e0e7747be541a121799607d5ed2b96e3eef",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/lavanderie-industriali-assosistema.json.gz"
@@ -1717,7 +1717,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pelli-cuoio-industria-assopellettieri",
       "ruleset_version": "2026.2",
-      "source_hash": "18d7029681ff94e9b45cf92ef800d6225020bfdfec56b7e785fb5ad367a6a2dd",
+      "source_hash": "50106e23b9575863e4e2e62e0a8f700d35f887f84a8c3904c98f7d618347f714",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/pelli-cuoio-industria-assopellettieri.json.gz"
@@ -2108,7 +2108,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-pmi-uniontessile",
       "ruleset_version": "2026.2",
-      "source_hash": "3b6985a3a94228467fa632410d85454ff016046512d6b17f80bf3e84994811bb",
+      "source_hash": "ec1cdc2c19903ea74a56bb6228ac40ea6877dbb40be4be0c6bba885f876d0059",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tessile-pmi-uniontessile.json.gz"
@@ -2125,7 +2125,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-smi",
       "ruleset_version": "2026.2",
-      "source_hash": "83a750a660afb324de7b5ea991d7c57a30478a4658a9a822f322903f55de386f",
+      "source_hash": "edfc2871f308f767b0bcb5658f30a0e498b0db9d07872f7025498def91c83d84",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tessile-smi.json.gz"

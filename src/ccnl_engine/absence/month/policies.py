@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.absence.month.rules import week_of_five
-from ccnl_engine.absence.policies import DAILY_DIVISORS
+from ccnl_engine.absence.unit.rules import DAILY_DIVISORS
 from ccnl_engine.compensation.proration.rules import month_working_days
 from ccnl_engine.decision.models import (
     CalculationIssue,

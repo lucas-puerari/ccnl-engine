@@ -2063,7 +2063,7 @@
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/News/news/9409/calzaturieri-industria-e-minimi-retributivi",
     "verification_status": "unverified",
-    "source_hash": "e4db38b3dadf93f4aa0473be9658223b270058dafccb3bbc0d4d3921bdf371c3",
+    "source_hash": "c90ddc61aeb010bb395438d40f301ecee56e01edbbd1bf89e7a0b038f8d16334",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2853,7 +2853,7 @@
     },
     "absence_rules": {
       "daily_divisor_method": "by_month_hours",
-      "daily_hours": null,
+      "daily_hours": "7.8",
       "provenance": {
         "status": "verified",
         "location": {
@@ -2878,7 +2878,7 @@
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-calzaturiero-assocalzaturifici-month-hours"
         },
-        "transformation": "An unworked hour is the monthly pay over the working hours of the month: by_month_hours. The clause counts the hours of the whole schedule 'come se non ci fossero assenze di alcun genere (malattia, ferie, festività, ecc.)', weekday holidays included. A day is one of the Mondays to Fridays of the month: July 2026 has 23, February 20. Art. 78 of the parte operai (PDF p. 122) refers to it, for a period shorter than a month too. The week of 39 hours has the same share of a day: the hours of the day and of the month go down together. It replaces a daily divisor of 26 no clause stated."
+        "transformation": "An unworked hour is the monthly pay over the working hours of the month: by_month_hours. The clause counts the hours of the whole schedule 'come se non ci fossero assenze di alcun genere (malattia, ferie, festività, ecc.)', weekday holidays included. A day is one of the Mondays to Fridays of the month: July 2026 has 23, February 20. Art. 78 of the parte operai (PDF p. 122) refers to it, for a period shorter than a month too. The week of 39 hours has the same share of a day: the hours of the day and of the month go down together. It replaces a daily divisor of 26 no clause stated. The hours of the month are its Mondays to Fridays at 7.8 hours a day: Art. 29 A (PDF p. 83), \"La durata dell’orario normale contrattuale è di 39 ore settimanali.\" An absence of less than a day deducts its hours over them; a stated full-time week takes the place of this one."
       }
     },
     "leave_rules": {
@@ -3413,6 +3413,27 @@
           "Art. 44 divides the monthly pay by the working hours of the month, weekday holidays included.",
           "The sickness and injury clauses state no daily quota: the sick day keeps 1/26, declared, so the amounts of sickness and injury stay as they were.",
           "Art. 55 tops the INAIL indemnity up to the whole net pay from the first day: the file has no injury rule yet."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-calzaturiero-assocalzaturifici-hours-of-the-month",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 29 A (PDF p. 83): the hours of the full-time day, for an absence of less than a day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules.daily_hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+            "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+          }
+        ],
+        "findings": [
+          "The hours of the month were not countable without the day: 7.8 hours by the clause. An absence of hours was refused."
         ]
       }
     ]

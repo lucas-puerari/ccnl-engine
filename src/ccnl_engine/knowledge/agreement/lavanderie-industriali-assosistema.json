@@ -4916,7 +4916,7 @@
     "effective_until": null,
     "source": "https://www.assosistema.it/11527-2/",
     "verification_status": "unverified",
-    "source_hash": "0e5f7efbc30ccc974696918a83cf30873b49344713bc661c4b195dcdf8c5d269",
+    "source_hash": "191702d80c9ffe8c2845592955393e0e7747be541a121799607d5ed2b96e3eef",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5420,7 +5420,7 @@
     },
     "absence_rules": {
       "daily_divisor_method": "by_month_hours",
-      "daily_hours": null,
+      "daily_hours": "8",
       "provenance": {
         "status": "verified",
         "location": {
@@ -5445,7 +5445,7 @@
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-lavanderie-industriali-assosistema-month-hours"
         },
-        "transformation": "An unworked hour is the monthly pay over the working hours of the month: by_month_hours. The clause counts the hours of the whole schedule 'come se non ci fossero assenze di alcun genere (malattia, ferie, festività, ecc.)', weekday holidays included. A day is one of the Mondays to Fridays of the month: July 2026 has 23, February 20. Art. 105 lett. b) repeats it for the operai (PDF p. 127) and for a period shorter than a month. The renewal of 19 May 2026 does not list arts. 73 and 105 among the articles it amends. It replaces a daily divisor of 26 no clause stated."
+        "transformation": "An unworked hour is the monthly pay over the working hours of the month: by_month_hours. The clause counts the hours of the whole schedule 'come se non ci fossero assenze di alcun genere (malattia, ferie, festività, ecc.)', weekday holidays included. A day is one of the Mondays to Fridays of the month: July 2026 has 23, February 20. Art. 105 lett. b) repeats it for the operai (PDF p. 127) and for a period shorter than a month. The renewal of 19 May 2026 does not list arts. 73 and 105 among the articles it amends. It replaces a daily divisor of 26 no clause stated. The hours of the month are its Mondays to Fridays at 8 hours a day: Art. 62 (PDF p. 90), \"L’orario contrattuale di lavoro è di 40 ore settimanali e normalmente di 8 ore giornaliere.\" An absence of less than a day deducts its hours over them; a stated full-time week takes the place of this one."
       }
     },
     "leave_rules": {
@@ -6373,6 +6373,27 @@
           "Art. 73 divides the monthly pay by the working hours of the month, weekday holidays included.",
           "The sickness and injury clauses state no daily quota: the sick day keeps 1/26, declared, so the amounts of sickness and injury stay as they were.",
           "Art. 85 tops the INAIL indemnity up to the whole net pay from the first day: the file has no injury rule yet."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-lavanderie-industriali-assosistema-hours-of-the-month",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 62 (PDF p. 90): the hours of the full-time day, for an absence of less than a day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules.daily_hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+            "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+          }
+        ],
+        "findings": [
+          "The hours of the month were not countable without the day: 8 hours by the clause. An absence of hours was refused."
         ]
       }
     ]
