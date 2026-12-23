@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 104 verified / 4 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 105 verified / 3 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | — |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2028-12-01 |
 
 ## Review history
@@ -70,6 +70,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-10 | claude-opus-5-5 (ai) | The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text. | corrected | Art. 12 c. 4 (pp. 37-38): 'dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35%', the same tiers for night overtime (A and B) and 'festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70%'. The thresholds were 8 and 9 (overtime hours) where the engine reads total weekly hours already worked: now 48 for the 49th hour and the holiday second tier, 49 for the hours after. |
 | 2026-12-13 | claude-opus-5-5 (ai) | The notice, proposed by a separate model from the signed text in force in 2026 and checked on its pages. | corrected | Notice article read on PDF p. 86: every band of the table and the resignation rule checked against the proposal; 30 bands encoded. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Fondo Gomma Plastica: Titolo III of the renewal 2026-2028 (p. 12, page image) and of the 2020 text (PDF pp. 12-13, OCR), with the fund's scheda 'I costi' in force from 18 December 2026 (p. 1). | corrected | The fund was not modelled: 1.56% each of the TFR pay, 1.78% of the employer from 2027, and the one-off fee of 3.62 EUR of the worker. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 18, 20 and 50 c. 2 of the CCNL (CNEL 138012, p. 46, and the stesura of 12 April 2021, pp. 30 and 31, page images), with the articles the renewals of 2023 and of 2026-2028 amend, on the deduction of an unpaid absence; Arts. 38 and 39 (pp. 64-66 of CNEL 138012, page images), on the daily quota of a sick or injured day. | corrected | The file held 1/26 from an aggregator and no clause of the CCNL states it: an unpaid absence was refused.<br>Art. 20 cc. 8-9 divides the monthly pay by the working hours of the month, weekday holidays included.<br>The sickness and injury clauses state no daily quota: the sick day keeps 1/26, declared, so the amounts of sickness and injury stay as they were.<br>Art. 38 c. 4 gives the injury at work the treatment of art. 39, the net pay with the insurer's indemnity: the file has no injury rule yet. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 38 c. 4; art. 39 cc. 8-9 e chiarimento a verbale n. 1 (PDF pp. 64-67), on the page images: the pay of a work injury. | corrected | The top-up of the INAIL indemnity to the whole net pay was not in the file: a work injury was paid the measures of the law alone. |
 
 ## Salary table
 

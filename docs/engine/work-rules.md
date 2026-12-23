@@ -52,7 +52,7 @@ amounts are `Decimal` values in EUR, validated on construction.
 | `TerminationTFREvent` | `amount`, `separate_tax_rate` (both optional) | TFR settlement at cessazione (art. 19 TUIR); see [TFR settlement](pay-components.md#settlement-at-the-termination) |
 | `PresenceWorkEvent` | `hours`, `night_hours`, `level_code`, `rest_day_or_holiday` | Work asked for in a night of presence, at the hourly pay of its level (`work_rules.presence_work`), with one premium; income for IRPEF, INPS and TFR; see [Night care and relief carers](domestic-work.md#night-care-and-relief-carers) |
 | `TfrAdvanceEvent` | `amount` | TFR paid in advance by an employer that withholds no tax; see [TFR advance](pay-components.md#advance-during-the-employment) |
-| `LeaveTakenEvent` | `bucket` (`LeaveBucket`: `ferie`, `rol`, `ex_festivita`), `quantity` (days of ferie, hours of a permit) | Paid leave taken: no pay of its own (the monthly pay holds it), it consumes the balance of its bucket; see [Paid leave](#paid-leave-ferie-rol-and-ex-festivita) |
+| `LeaveTakenEvent` | `bucket` (`LeaveBucket`: `ferie`, `rol`, `ex_festivita`, `banca_ore`), `quantity` (days of ferie, hours of a permit) | Paid leave taken: no pay of its own (the monthly pay holds it), it consumes the balance of its bucket; see [Paid leave](#paid-leave-ferie-rol-and-ex-festivita) |
 | `StudyPermitEvent` | `kind` (`StudyPermitKind`: `exam_preparation`, `right_to_study`), `hours`, `hours_taken_before` | Paid study permit: the monthly pay holds it; hours past the CCNL allowance, in proportion for a part-time worker when the CCNL says so, are refused |
 | `PollingDutyEvent` | `days`, `compensatory_rest` | Electoral duty on rest days, non-working days or holidays (L. 69/1992 art. 1): one daily quota of the monthly pay each, on top of it, or a compensatory rest that changes nothing |
 
@@ -79,10 +79,20 @@ validated outside the engine.
 `REST_DAY` is overtime on the weekly rest day for the CCNLs that pay it apart
 from the public holidays (Logistica travelling staff, art. 13 c. 6: 30% on
 Saturday and Sunday, 65% on the festività); a CCNL without a `rest_day` band
-pays it with its `HOLIDAY` band. `REST_DAY` is daytime overtime: at night state
+pays it with its `HOLIDAY` band. `HOLIDAY_COMPENSATORY_REST` and
+`NIGHT_HOLIDAY_COMPENSATORY_REST` are the overtime of a holiday for which the
+worker takes a compensatory rest (metalmeccanico: 35% in place of 55%). The rest
+must really be given: without it the overtime is `HOLIDAY` or `NIGHT_HOLIDAY`, at
+the full rate. A CCNL without such a band pays it as `HOLIDAY` or
+`NIGHT_HOLIDAY`. `REST_DAY` is daytime overtime: at night state
 `NIGHT_HOLIDAY` where the CCNL pays the rest day like a holiday, and `NIGHT`
 where its festive premium is for the holidays alone (Turismo art. 220: ten
 night hours of a level 4 on the rest day are 157.74, and 177.46 on a holiday).
+`SUNDAY` and `NIGHT_SUNDAY` are the Sunday of a worker who rests on another day.
+Stated on the weekly rest day of the run (`Employment.weekly_rest_day`, Sunday
+unless stated), they are paid as sent, and where the CCNL pays the rest day
+otherwise the run adds the provisional issue
+`sunday_overtime_on_the_weekly_rest_day`, which names `REST_DAY`.
 The band used is the
 first tier: the percentage band with code `OT_*` that has no hour threshold
 and no context condition. When the CCNL also has bands that start beyond an
@@ -273,9 +283,9 @@ it continues for a relapse. The index sets:
 | Days | INPS (INPS page on the sickness indemnity) | Worker receives |
 |---|---|---|
 | 1-3 (carenza) | nothing | CCNL `carenza_integration_rate`, only past `carenza_min_days` of sickness when the CCNL sets it |
-| 4-20 | 50% | the higher of the CCNL tier rate and the INPS rate |
+| 4-20 | 50% | the CCNL tier rate of the pay, or the INPS indemnity when it is higher: a tier below INPS, such as a half pay, then has no top-up |
 | 21-180 | 66.66% | the same |
-| past the comporto | its band, within its 180 days a year | the INPS share alone, deducted like the other sick days, no CCNL top-up, `provisional` issue: the comporto ends the CCNL treatment and the protection of the job, not the INPS indemnity (art. 2110 c.c.) |
+| past the comporto | its band, within its 180 days of sickness a year | the INPS share alone, deducted like the other sick days, no CCNL top-up, `provisional` issue: the comporto ends the CCNL treatment and the protection of the job, not the INPS indemnity (art. 2110 c.c.) |
 
 In a hospital stay (`SicknessEpisode.hospital_stays`) INPS pays a worker without
 dependants two fifths of the band until the day before the discharge (INPS circ.
@@ -304,10 +314,12 @@ days directly (c. 5), so their share is not on the payslip. The operai agricoli
 a tempo determinato (`inps_regime` `agricoltura`, operai agricoli e
 florovivaisti) are paid by INPS directly from the first indemnified day and
 the days of c. 1 do not apply: INPS pays them for the days of their
-registration in the elenchi, with 51 days of agricultural work the year
-before and in the year, which the request does not state
-(`sickness_agricultural_fixed_term_days`; INPS, Indennità di malattia). The days past
-the limit are unpaid sickness (`fixed_term_limit`, deducted). Without
+registration in the elenchi (`SicknessEpisode.agricultural_days`), 51 at
+least: those of the year before the illness, and for a sickness that goes on
+into the next year those of the year it started in (INPS circ. 157/1984,
+point 2.4). Every sick day counts, the unpaid ones too. A new year does not
+start the days of c. 1 or the 30 of c. 3 again for the same sickness (INPS
+circ. 160/1983). The days past the limit are unpaid sickness (`fixed_term_limit`, deducted). Without
 `prior_worked_days` the limit is not applied and the run has a provisional
 `sickness_fixed_term_prior_work_unknown` issue. The 30 days of c. 3 and
 the source are the `fixed_term` record of `sickness/indemnity/rates.json`,
@@ -326,8 +338,23 @@ for `pubblici_esercizi`, in the terziario tables), and every run adds it to
 the employer contributions as the `sick_pay_supplement_employer` component.
 A year whose table has no supplement for the regime is a data error.
 
-INPS pays at most 180 days a calendar year, counted over every recorded
-episode. INPS covers the worker by the rules of
+INPS pays the days of at most 180 days of sickness in a calendar year. Every
+sick day of every recorded episode counts, the waiting period, Sundays and
+holidays included (INPS circ. 120/2004, annex 2); sick days the state does not
+record are not seen. A sickness that goes on into the next year is one
+episode for the waiting period and the rate, and has up to 180 days more
+(INPS circ. 9/1983 point 1 and 145/1993 point 6):
+
+- when the 180 days had not run out before 31 December, from 1 January;
+- when they had, from 1 January only while the job goes on with a pay, even
+  small, borne by the employer. If the comporto had ended, INPS pays nothing
+  and the run has the provisional issue `sickness_inps_new_year_suspended`;
+  if the job is within the comporto and the CCNL pays nothing, the share is
+  computed and the provisional issue `sickness_inps_new_year_unpaid` gives it
+  with the other reading, 0.00;
+- in the third year, only after work was resumed: a day between two episodes.
+
+INPS covers the worker by the rules of
 `knowledge/sickness/indemnity/rates.json`: operai of industry and the
 terziario and impiegati of the terziario (secondary source), operai of the
 building and artisan sectors, quadri of the terziario and apprentices
@@ -479,7 +506,8 @@ only when it could change a day the run pays:
 | `inps_seasonal_payer_unknown` (a notice, it does not block) | a seasonal contract of a CCNL whose clause was not read, or a contract not stated of a CCNL that leaves the payment to INPS | `FixedTerm.peak_period`, or not modelled |
 | `sickness_hospital_stay_not_modelled` | a reduced day of a CCNL whose hospital rule is not in the bundle | not modelled |
 | `sickness_serious_illness_unknown` | a reduced day of a CCNL that treats a particularly serious illness apart (Logistica art. 63: 18 months in full, outside the comporto; Concia art. 60 B: comporto 2, 3, 4 months longer) | `SicknessEpisode.serious_illness` |
-| `sickness_fixed_term_proportion` | a fixed-term contract (periods scaled to its length) | not modelled |
+| `sickness_fixed_term_proportion` | a fixed-term contract (periods scaled to its length) of a CCNL whose clause is not in the bundle | not modelled |
+| `sickness_contract_months_unknown` | a fixed-term contract of a CCNL that scales the days in direct proportion (Federmeccanica: up to 24 months, over 24), past the days of a contract of one month | `FixedTerm.planned_months` |
 
 An import without `sickness_known_from` lists the sickness of its tax year
 only, from 1 January; the engine's own chained state lists every sick day
@@ -492,7 +520,9 @@ its payable days differ from the divisor, so the run raises the
 `provisional` issue `sickness_month_quota_mismatch` when every payable day
 of a fully posted month is sick yet part of the pay is left (24/26 of a
 February by 26), or a payable day is worked yet the sick days deduct the
-whole pay (sick 1 to 30 of a 31-day month by 30).
+whole pay (sick 1 to 30 of a 31-day month by 30). The days of another suspension,
+or of an unpaid absence deducted at the CCNL quota, are not worked:
+[they take the rest of the month](work-rules-events.md#unpaid-absences-and-the-pay-of-the-month).
 
 `SickLeaveEvent` remains as an explicit override: an amount the caller
 computed. It records a caller-supplied `sickness` decision, so the result is
@@ -540,6 +570,15 @@ inexact; incomplete with nothing paid when the CCNL accrues no leave
 (`termination_basis_not_sourced`, `permit_basis_not_sourced`), a bucket is
 overdrawn (`leave_taken_beyond_accrual`: the recovery is not sourced) or
 imported balances miss the leave (`missing_fact leave_balances`).
+
+The hours a worker banks (`OvertimeEvent.banked`) go to the account named by
+`leave_rules.banked_overtime`: a permit bucket, used and paid as its permits
+(Confapi, `rol`), or `banca_ore`, an account of its own whose hours left are
+paid with the December pay of their year (`year_end`, Autoscuole art. 16
+c. 14). A run takes the events of its own month alone: for overtime worked
+after the December pay was prepared, calculate December again from the same
+opening state. Hours of an earlier year left open in the opening balances are
+paid by the first run, with the notice `banked_overtime_paid_late`.
 
 A CCNL may let the employer withhold the ferie taken beyond the accrual
 (`leave_rules.termination.excess_recovery`, Autoscuole art. 22 c. 7). The

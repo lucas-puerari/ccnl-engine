@@ -108,6 +108,11 @@
           "remediation": "Give the notice rules a term for an apprentice who leaves before the end of the training (one month, art. 62); meanwhile state the notice given in the event.",
           "status": "open"
         }
+      },
+      {
+        "kind": "info",
+        "capability": "workplace_injury",
+        "text": "WORK INJURY OF THE OTHER SECTORS: art. 44 writes the injury by sector and the file holds Chimica - Concia (p. 200). Plastica e Gomma sends to art. 45 too, but the hours and the daily pay of the file are those of Chimica - Concia; Ceramica (p. 202) pays the net pay for 3, 4 or 6 months by seniority, Vetro has its own months (pp. 203-204) and Abrasivi has art. 44 bis. The request accepts none of these sectors (EmployerProfile.subsector): a run that names one is refused, and a run without a sector is of Chimica - Concia."
       }
     ]
   },
@@ -483,6 +488,51 @@
           "Art. 11 puts impiegati and operai in B, C and D, and the qualifica speciale in C and D; the file reserved B and C to operai and D to impiegati.",
           "Art. 62 as renewed has no date of its own: with art. 77 the month added after a training starts on 1 January 2026; it started on 23 February.",
           "Not read: allegato 10 of the CCNL of 5 October 2006, named by the Concia note of art. 21."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-chimica-pmi-daily-quota",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 24 and 45 (PDF pp. 160, 161 and 209, page images), on the daily quota of a sick or injured day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+            "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+          }
+        ],
+        "findings": [
+          "The sick day followed the hours of the month: it goes to the daily pay of art. 24, 1/25."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-chimica-affini-pmi-unionchimica-injury-top-up",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 44, Infortunio e malattia professionale, Chimica - Concia; art. 45 B (PDF p. 200, 209, page image), on the pay of a work injury.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury",
+          "coverage.notes[13]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+            "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+          }
+        ],
+        "findings": [
+          "The file had no injury rule: the run paid the waiting days at the 60% of the law and no top-up.",
+          "Art. 44 writes the injury by sector. Chimica - Concia and Plastica e Gomma send to art. 45; Ceramica (p. 202) pays the net pay for 3, 4 or 6 months by seniority, Vetro has its own months (pp. 203-204) and Abrasivi art. 44 bis.",
+          "The apprentices have their own clause (p. 23): the net pay of a worker of the same qualification who is no apprentice. It stays open in the census."
         ]
       }
     ]
@@ -2680,7 +2730,7 @@
     "effective_until": "2028-12-31",
     "source": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "d58e01fada8885f1bdda5fd3567c7f93c035fa223b68cc142efadfdc512c788a",
+    "source_hash": "954fd96cfbcac27fa9fc301fde109f35cca525e16c962e82c5776faa6363bcba",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3551,6 +3601,7 @@
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
+      "daily_divisor_method": "by_25",
       "excluded_treatment_days": true,
       "cumulation": {
         "window_years": 3,
@@ -3623,7 +3674,7 @@
           "verification_status": "verified",
           "review_id": "2026-12-22-ai-chimica-pmi-recheck"
         },
-        "transformation": "Art. 45 A (PDF p. 208): the job is kept up to 215 working days up to 6 years of seniority, 260 above, summed over the last 1,095 days (bands of window_days 1095, counts in working days). B (p. 209): 'all'intera retribuzione per i primi 65 giorni lavorativi, 2/3 di essa per i successivi 65 giorni lavorativi ed alla metà di essa per ulteriori 85 giorni lavorativi per anzianità fino a 6 anni; [...] per i primi 85 giorni lavorativi, 2/3 di essa per i successivi 65 giorni lavorativi ed alla metà di essa per ulteriori 110 giorni lavorativi per anzianità oltre 6 anni', counted over the same window (2/3 as 0.6667, the precision of the other CCNL files, rounded up). 'Non daranno corso al raggiungimento del periodo di comporto [...] le degenze ospedaliere debitamente certificate, per un periodo massimo complessivo di giorni 65 lavorativi', and past the comporto by those stays 'il trattamento economico per il periodo eccedente fino ad un massimo di giorni 65 lavorativi è pari al 50%': the stays leave the comporto count up to 65 working days, the pay count keeps them at the reduced 50%. A working day is a day of the worker's full-time week (Employment.full_time_week_days) that is no national holiday; an unstated week counts Mondays to Fridays (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). 'Oltre 6 anni' from 72 completed months (worker-favourable reading of the same date). Renewal of 5 December 2023 (art. 45, PDF p. 11, https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/231206_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2023-2025.pdf, sha256 f889d135befa4d3c5e13952cf57f3a77116a4b58e40e608be5a1ae8fb4d84e2c): 'vengono escluse dal computo del periodo di comporto le assenze per malattia effettuate per sottoporsi a terapie salvavita' (SicknessEpisode.excluded_comporto_days). The renewals of 2016, 2019 and 2023 keep these limits; the ipotesi of 23 February 2026 (art. 45, PDF p. 11, https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/260223_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2026-2028.pdf, sha256 eb9c8320d146545d05513d858d6d0afd724e1038aa597e6a6317c313ae313f2b), in force from 1 January 2026 (art. 77, p. 17), lengthens them: 'Per i lavoratori con disabilità certificata ai sensi della Legge n. 68/99 [...] il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni. Durante tale ulteriore periodo [...] non decorrerà la retribuzione e l'anzianità in riferimento ad ogni istituto' (cumulation.disability, rate 0, Employment.roles certified_disability). The clause says 'giorni' beside limits in 'giorni lavorativi': the 90 are read as working days, the worker-favourable reading."
+        "transformation": "Art. 45 A (PDF p. 208): the job is kept up to 215 working days up to 6 years of seniority, 260 above, summed over the last 1,095 days (bands of window_days 1095, counts in working days). B (p. 209): 'all'intera retribuzione per i primi 65 giorni lavorativi, 2/3 di essa per i successivi 65 giorni lavorativi ed alla metà di essa per ulteriori 85 giorni lavorativi per anzianità fino a 6 anni; [...] per i primi 85 giorni lavorativi, 2/3 di essa per i successivi 65 giorni lavorativi ed alla metà di essa per ulteriori 110 giorni lavorativi per anzianità oltre 6 anni', counted over the same window (2/3 as 0.6667, the precision of the other CCNL files, rounded up). 'Non daranno corso al raggiungimento del periodo di comporto [...] le degenze ospedaliere debitamente certificate, per un periodo massimo complessivo di giorni 65 lavorativi', and past the comporto by those stays 'il trattamento economico per il periodo eccedente fino ad un massimo di giorni 65 lavorativi è pari al 50%': the stays leave the comporto count up to 65 working days, the pay count keeps them at the reduced 50%. A working day is a day of the worker's full-time week (Employment.full_time_week_days) that is no national holiday; an unstated week counts Mondays to Fridays (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). 'Oltre 6 anni' from 72 completed months (worker-favourable reading of the same date). Renewal of 5 December 2023 (art. 45, PDF p. 11, https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/231206_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2023-2025.pdf, sha256 f889d135befa4d3c5e13952cf57f3a77116a4b58e40e608be5a1ae8fb4d84e2c): 'vengono escluse dal computo del periodo di comporto le assenze per malattia effettuate per sottoporsi a terapie salvavita' (SicknessEpisode.excluded_comporto_days). The renewals of 2016, 2019 and 2023 keep these limits; the ipotesi of 23 February 2026 (art. 45, PDF p. 11, https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/260223_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2026-2028.pdf, sha256 eb9c8320d146545d05513d858d6d0afd724e1038aa597e6a6317c313ae313f2b), in force from 1 January 2026 (art. 77, p. 17), lengthens them: 'Per i lavoratori con disabilità certificata ai sensi della Legge n. 68/99 [...] il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni. Durante tale ulteriore periodo [...] non decorrerà la retribuzione e l'anzianità in riferimento ad ogni istituto' (cumulation.disability, rate 0, Employment.roles certified_disability). The clause says 'giorni' beside limits in 'giorni lavorativi': the 90 are read as working days, the worker-favourable reading. Art. 45 states no daily quota. Art. 24 defines the daily pay for the whole contract, with no limit to its use: 'La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 25' (PDF p. 160): the sick or injured day is 1/25 of the monthly pay, Mondays to Saturdays (daily_divisor_method). The hours of the month of the same article are for the hours not worked; by them level C, injured 4-13 March 2026, would have 1,506.78 instead of 1,538.79. In a month partly employed the day is one of its working days, as its pay is."
       }
     },
     "sunday_holidays": {
@@ -4138,6 +4189,82 @@
           }
         }
       }
-    ]
+    ],
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "after_probation": "everyone",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 92,
+                "rate": "0.6667"
+              },
+              {
+                "day_from": 183,
+                "rate": "0.5"
+              },
+              {
+                "day_from": 302,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 72,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 120,
+                "rate": "0.6667"
+              },
+              {
+                "day_from": 211,
+                "rate": "0.5"
+              },
+              {
+                "day_from": 365,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "unionchimica-ccnl-testo-completo-2010",
+              "title": "CCNL Unionchimica Confapi, testo completo 2010 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+              "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+            },
+            "page": "200, 209",
+            "section": "Art. 44, Infortunio e malattia professionale, Chimica - Concia; art. 45 B",
+            "quote": "Durante i periodi di assenza dovuti ad infortunio o malattia professionale, verrà assicurato il trattamento economico di cui al successivo art. 45, mediante integrazione dell'indennità corrisposta dagli istituti assicurativi."
+          },
+          "transformation": "Art. 45 B (p. 209), 'al lavoratore non in prova': 'all'intera retribuzione per i primi 65 giorni lavorativi, 2/3 di essa per i successivi 65 giorni lavorativi ed alla metà di essa per ulteriori 85 giorni lavorativi per anzianità fino a 6 anni', 85, 65 and 110 over 6 years. INAIL pays by calendar day, so the working days are declared as calendar days of a five-day week: 65, 130 and 215 are 91, 182 and 301, and 85, 150 and 260 are 119, 210 and 364. A national holiday in the period would add its day, which this conversion leaves out. 'Oltre 6 anni' from 72 completed months, as the sickness. The two thirds and the half are below the 75% INAIL pays from the 91st day: they give no top-up. The clause does not say who advances the INAIL indemnity: the payslip holds the top-up alone and INAIL pays the worker, declared; an advance would put the indemnity on the payslip and change who pays it, not what the worker gets.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T17:48:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T17:48:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-chimica-affini-pmi-unionchimica-injury-top-up"
+          }
+        }
+      }
+    }
   }
 }

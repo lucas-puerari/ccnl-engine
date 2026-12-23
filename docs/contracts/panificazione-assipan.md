@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-02-26 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2026-09-01 |
 
 ## Review history
@@ -72,6 +72,7 @@ E.D.R., eventuali elementi derivanti dalla contrattazione di secondo livello: |
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 54 notice against the full 2025 agreement and its level classifications | confirmed | Art. 54 sets calendar days, with distinct clerical and other personnel durations; no service threshold or special start is stated. |
 | 2026-12-22 | claude-opus-5-6 (ai) | The start of the seven national production premiums, art. 50 bis (PDF pp. 64-65). | corrected | The seven amounts were a gap from 1 January 2023 to 31 January 2024; the table dates them from 1 August 1995 in lire and 28 February 2002 in euro: 35.20, 32.54, 30.09, 28.04, 23.55, 20.79 and 17.60 a month apply from the first day of the file. |
 | 2026-12-22 | claude-opus-5-6 (ai) | The notice of art. 54 (PDF p. 66) against the job examples of art. 23 (PDF pp. 38-39). | corrected | The 30 days were kept to levels I and II: an impiegato of IIIA to VI had no notice band. The clause goes by category at every level: 30 calendar days for the impiegati, 15 for the others.<br>The levels IIIB, IV and V were operaio only and the engine refused an impiegato there: art. 23 lists clerical and manual jobs at each, so their category is left to the caller. IIIA (capo squadra) and VI (manovalanza) stay operaio, I and II impiegato.<br>No clause sets the day the notice starts from: day_after stays, as a general rule on terms. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 44 and 45 (PDF p. 57, page image), on the pay of a work injury. | confirmed | Art. 45 sends the economic treatment of a work injury to the law: no top-up of the CCNL.<br>The advance of the INAIL indemnity depends on an agreement with INAIL, a fact the request does not hold. |
 
 ## Salary table
 
@@ -277,6 +278,13 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: the extra deduction is an input of the enrolment.
 
+!!! note "inps_minimum_extra_month · inps_employee · impact unknown · resolved"
+    A thirteenth or a fourteenth paid by a run of its own is contributed on its pay, and the ordinary run of the same month is still raised to the minimum daily pay of D.L. 463/1983 art. 7 c. 1 when it is below it. No source found says for every employee whether the extra month counts toward the minimum of the month it is paid in. Reading not taken: it counts, as INPS circ. 196/1995 says for the Fondo Volo, so all or part of the raise of the ordinary run is not due and the contributions shown are too high. The base of the run of the extra month is the same in both readings. Largest difference measured in 2026 (full time, no apprentices): sistemazioni-idraulico-forestali-impiegati level I1, June and December, 438 euros of base each, 38.72 for the worker and 112.26 for the employer.
+
+    **Applies when:** `inps_employee` applies; the run takes the engine code path.
+
+    **Remediation:** Closed as a declared reading, not by a source: general criterion for a silent text. The run of the extra month and the raised ordinary run carry the notice inps_minimum_base_extra_month, which does not block. An INPS text for every employee that counts the extra month in its month would lower the raise of the ordinary run. An adjustment and the ratei settled at termination stay blocked, since there the reading can move the base of the run.
+
 ## Sources
 
 | Document | Kind | Date | URL |
@@ -305,6 +313,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     HOURLY RATE: Art. 50 bis defines the official quota oraria as minimo_tabellare/173 (base only). work_rules.time_supplements.hourly_base_method is minimo_tabellare, so a derived hourly base leaves PREMIO_PROD out; while the hourly base provenance is not verified the engine derives none and overtime and absences take the caller's hourly rate. Monthly and annual figures are unaffected. (review of 2026-10-30)
     
     TERMINATION NOTICE: art. 54 goes by category. The levels IIIB, IV and V hold clerical and manual jobs (art. 23), so they fix no category: state Employment.category; without it the notice is not computed.
+    
+    WORK INJURY (arts. 44-45, PDF p. 57): 'le parti fanno riferimento alle norme di legge e alle disposizioni applicative dell’Istituto interessato': the CCNL adds nothing to the 60% of the law for the waiting days and to the INAIL indemnity. The company advances the indemnity only 'previa convenzione con l’Istituto' and when it is free of contributions and its refund is guaranteed: without a stated agreement INAIL pays the worker, declared; an advance would change who pays, not what the worker gets.
     
 
 ## Raw data

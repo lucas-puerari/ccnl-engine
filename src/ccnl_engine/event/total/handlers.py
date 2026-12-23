@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.month.room.rules import deduction_order
 from ccnl_engine.balance.cash.account.models import RegimeCapAccount
 from ccnl_engine.event.facade import (
     AbsenceEvent,
@@ -132,7 +133,8 @@ class _EventTotals:
     ``paid_sick_gap`` is the deduction of the sick days the CCNL pays less
     what is paid for them; ``insurer_ratei`` the part of the insurer
     indemnities for the ratei of the extra months, ``insurer_ferie`` that
-    for the ferie.
+    for the ferie.  ``renewal_taxed`` are the renewal increments taxed at 5%
+    (L. 199/2025 art. 1 c. 7), ``renewal`` the decision on the minimo.
     """
 
     inps_base: Decimal
@@ -154,6 +156,8 @@ class _EventTotals:
     paid_sick_gap: Decimal = _ZERO
     insurer_ratei: Decimal = _ZERO
     insurer_ferie: Decimal = _ZERO
+    renewal_taxed: Decimal = _ZERO
+    renewal: CalculationDecision | None = None
 
 
 @dataclass
@@ -186,9 +190,12 @@ class _EventAccumulator:
     sickness: SicknessHistory = field(default_factory=SicknessHistory)
     sickness_changed: bool = False
     sick_units: Decimal = _ZERO
+    counted_units: Decimal = _ZERO
+    absences: Decimal = _ZERO
     paid_sick_gap: Decimal = _ZERO
     insurer_ratei: Decimal = _ZERO
     insurer_ferie: Decimal = _ZERO
+    renewal_taxed: Decimal = _ZERO
     sick_days: set[date] = field(default_factory=set)
     limitations: set[str] = field(default_factory=set)
     work_tfr: TfrShare = field(default_factory=TfrShare)
@@ -226,9 +233,13 @@ class _EventAccumulator:
             )
             self.sickness_changed = True
         self.sick_units += result.sick_units
+        self.counted_units += result.counted_units
+        if deduction_order(event) is not None:
+            self.absences += result.deducted
         self.paid_sick_gap += result.paid_sick_gap
         self.insurer_ratei += result.insurer_ratei
         self.insurer_ferie += result.insurer_ferie
+        self.renewal_taxed += result.renewal_taxed
         self.sick_days.update(result.sick_days)
 
     def totals(self) -> _EventTotals:
@@ -258,4 +269,5 @@ class _EventAccumulator:
             paid_sick_gap=self.paid_sick_gap,
             insurer_ratei=self.insurer_ratei,
             insurer_ferie=self.insurer_ferie,
+            renewal_taxed=self.renewal_taxed,
         )

@@ -24,6 +24,9 @@ class LeaveBucket(StrEnum):
         FLESSIBILITA: Paid hours a flexible working time adds (Studi
             professionali art. 92), counted in hours, keyed by the year the
             yearly programme of flexibility starts.
+        BANCA_ORE: Overtime hours the worker banked to rest them, counted in
+            hours, when the CCNL gives them an account and a deadline of
+            their own (Autoscuole art. 16 cc. 8 and 14).
     """
 
     FERIE = "ferie"
@@ -32,6 +35,7 @@ class LeaveBucket(StrEnum):
     FLESSIBILITA = "flessibilita"
     GIORNATE_PERMESSO = "giornate_permesso"
     PATRONO = "patrono"
+    BANCA_ORE = "banca_ore"
 
     @property
     def unit(self) -> str:

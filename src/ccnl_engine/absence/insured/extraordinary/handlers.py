@@ -158,7 +158,7 @@ def _handle_extraordinary_leave(
                 "the days are paid uncapped",
             )
         )
-    units, deduction = terms.pay.deducted(*span)
+    units, deduction = terms.pay.taken(*span)
     days = (span[1] - span[0]).days + 1
     pay = InsuredPay(units, deduction, amount, days)
     effect = post_lines(
