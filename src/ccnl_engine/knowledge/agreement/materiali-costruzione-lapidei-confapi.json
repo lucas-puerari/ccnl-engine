@@ -463,6 +463,27 @@
         "findings": [
           "Art. 69: the notice was not encoded; operai, intermedi and impiegati share the levels, so the bands name the category or the intermedio role."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-materiali-costruzione-lapidei-confapi-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+            "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker."
+        ]
       }
     ]
   },
@@ -790,6 +811,25 @@
             "review_id": "2026-12-04-ai-materiali-costruzione-lapidei-confapi-weak-rules",
             "effective_from": "2022-01-01"
           }
+        }
+      }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2024-01-25",
+        "tables_from": "2024-01-01",
+        "source": {
+          "source_document": {
+            "document_id": "materiali-costruzione-lapidei-confapi-ccnl-testo",
+            "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori della piccola e media industria del settore materiali da costruzione: lapidei, laterizi, cemento (codice contratto F020) 25 gennaio 2024",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+            "published_on": "2024-01-25",
+            "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+          },
+          "page": "219",
+          "section": "Allegato V, minimi tabellari allegati al 'Verbale di accordo del 25.1.2024', Lapidei, row 4",
+          "quote": "4 146 1.974,54 92,43 39,61 132,04 2.106,58"
         }
       }
     ]
@@ -2830,7 +2870,7 @@
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "fb5f5a3246ad278e1eb82ab55e4eef9b5865ba22d261fba3044eb3686a0539f2"
+    "source_hash": "99f8b312b8bc5e9b717a871736f78b9a5e0b5467d800a9140248aa16f826a5e7"
   },
   "work_rules": {
     "insured_absence": {

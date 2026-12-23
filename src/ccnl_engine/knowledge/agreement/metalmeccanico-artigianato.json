@@ -482,7 +482,26 @@
           "review_id": "2026-11-08-ai-metalmeccanico-artigianato-fsba"
         }
       }
-    }
+    },
+    "renewals": [
+      {
+        "signed_on": "2024-11-19",
+        "tables_from": "2024-12-01",
+        "source": {
+          "source_document": {
+            "document_id": "ccnl-area-meccanica-artigianato-2024",
+            "title": "Accordo di rinnovo del CCNL Area Meccanica artigianato 19 novembre 2024 e verbale integrativo 25 novembre 2024 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/11/CCNL-MEC-ART.19.11.2425.11.24-BW.pdf",
+            "published_on": "2024-11-25",
+            "sha256": "6f8424cb05c74d81e1a9e58f2b6c972f6f3d61a9639ded36b4c316e13a4e00e1"
+          },
+          "page": "27",
+          "section": "Settore Metalmeccanica ed Installazione di Impianti, 'Retribuzione tabellare dal 1° dicembre 2024', row 2 bis; signed on 19 November 2024 (p. 1)",
+          "quote": "2 bis 1773,08"
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -3070,7 +3089,7 @@
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "12d48a0e578d675bf68c581284ba0b40fc4da2848346e295df6adf60e96b16bf",
+    "source_hash": "abbed34638755676d47ac3d9c7c40cb170bfb732e2442d75bcf0d42efdfe5fa1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4916,6 +4935,28 @@
         "findings": [
           "Art. 67 counts the notice paid in lieu in the service for the TFR and art. 62 does not: the indemnity of the impiegati and quadri enters the TFR base, that of the operai stays out.",
           "Art. 68 leaves the TFR to art. 2120 c.c. and excludes the overtime alone: nothing in it keeps the indemnity out."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-artigianato-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/11/CCNL-MEC-ART.19.11.2425.11.24-BW.pdf",
+            "sha256": "6f8424cb05c74d81e1a9e58f2b6c972f6f3d61a9639ded36b4c316e13a4e00e1"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The table of April 2024 holds the AFAC 'riconosciuti con accordo del 21 dicembre 2023', signed before the window: they are part of the minimo before the renewal."
         ]
       }
     ],

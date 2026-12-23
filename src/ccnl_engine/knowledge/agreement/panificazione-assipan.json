@@ -309,6 +309,28 @@
           "The levels IIIB, IV and V were operaio only and the engine refused an impiegato there: art. 23 lists clerical and manual jobs at each, so their category is left to the caller. IIIA (capo squadra) and VI (manovalanza) stay operaio, I and II impiegato.",
           "No clause sets the day the notice starts from: day_after stays, as a general rule on terms."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-panificazione-assipan-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf",
+            "sha256": "8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The tranche of February 2024 was agreed on 31 January 2024 as 'tranche di aumento sul futuro rinnovo' and taken into the renewal of 18 July 2024: both dates are inside the window."
+        ]
       }
     ]
   },
@@ -465,7 +487,26 @@
           "review_id": "2026-10-18-ai-accrual-rule"
         }
       }
-    }
+    },
+    "renewals": [
+      {
+        "signed_on": "2024-01-31",
+        "tables_from": "2024-02-01",
+        "source": {
+          "source_document": {
+            "document_id": "panificazione-assipan-ccnl-testo",
+            "title": "CCNL della Panificazione - Testo Unico 26 febbraio 2025",
+            "kind": "associazione",
+            "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf",
+            "published_on": "2025-02-26",
+            "sha256": "8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf"
+          },
+          "page": "64",
+          "section": "Art. 50 bis, panifici industriali, prima tranche (dal 01/02/2024), row 3°B; verbale of 31 January 2024 (pp. 79-80), taken into the renewal of 18 July 2024 (p. 2)",
+          "quote": "3°B 157 1766,31 56,00 1822,31"
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -2184,7 +2225,7 @@
     "effective_until": "2026-12-31",
     "source": "https://www.assipan.it/contratto-collettivo-nazionale-lavoro/",
     "verification_status": "unverified",
-    "source_hash": "39e56733fd74fd226b82c586e6d11f35297ac23998bd3c836771f40c7c19411d",
+    "source_hash": "df88a210935a40e6920893230f2aef0b66f42f497723da42bdc5760a127f9546",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

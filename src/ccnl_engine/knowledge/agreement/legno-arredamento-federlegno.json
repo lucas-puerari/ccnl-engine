@@ -600,6 +600,28 @@
           "The file counted 150 days of leave, which the clause does not say: \"Per il periodo di astensione obbligatoria\": the compulsory leave, with no length of its own.",
           "The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-legno-arredamento-federlegno-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+            "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The tables of 2024 and 2025 are the yearly adjustments of the CCNL signed in 2023 (the verbale of 27 January 2025 is headed 'Adeguamento minimi'), not a renewal: no 5% tax before September 2026."
+        ]
       }
     ]
   },
@@ -1183,6 +1205,25 @@
             },
             "transformation": "The months of January - August 2026, paid in December 2026: the same tax year, no arrears of earlier years; out of the TFR base."
           }
+        }
+      }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2026-09-03",
+        "tables_from": "2026-09-01",
+        "source": {
+          "source_document": {
+            "document_id": "legno-ipotesi-2026-09-03",
+            "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+            "kind": "associazione",
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+            "published_on": "2026-09-03",
+            "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+          },
+          "page": "53",
+          "section": "Trattamento economico, 'Minimi dal 01-09-2026', row AE4; ipotesi signed on 3 September 2026 (p. 1)",
+          "quote": "AE4 [...] AUMENTO DAL 01-09-2026 95,00 Paga base 1728,95"
         }
       }
     ]
@@ -6237,7 +6278,7 @@
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "394c0a3400c32130044315ab696a34a48a947a886efaa121e59fe4b051ed7591",
+    "source_hash": "95d6b9b2728de866d35a14b57d777e9e7e0043977533a4f8734bc5c1ed00371d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

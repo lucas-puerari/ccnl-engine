@@ -406,6 +406,28 @@
         "findings": [
           "The 2026 signed text supersedes the older source."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-istituzioni-servizi-socio-assistenziali-anaste-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
+            "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The later agreement of 16 September 2026 is also in the window: its tranches are measured on the minimo before the first of the two."
+        ]
       }
     ]
   },
@@ -607,7 +629,26 @@
           "review_id": "2026-10-18-ai-accrual-rule"
         }
       }
-    }
+    },
+    "renewals": [
+      {
+        "signed_on": "2025-07-23",
+        "tables_from": "2025-08-01",
+        "source": {
+          "source_document": {
+            "document_id": "istituzioni-servizi-socio-assistenziali-anaste-ccnl-testo",
+            "title": "Contratto Collettivo Nazionale di Lavoro ANASTE per il personale dipendente delle strutture territoriali 1° gennaio 2023 - 31 dicembre 2025 (Testo ufficiale, 3 novembre 2025, versione consolidata al verbale di accordo del 23 luglio 2025)",
+            "kind": "associazione",
+            "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
+            "published_on": "2025-11-03",
+            "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+          },
+          "page": "55",
+          "section": "Art. 69, tabellare aggiornato, row 5; signed on 23 July 2025 (p. 3)",
+          "quote": "5 1.547,98 € 89,08 € 1.637,06 €"
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -3004,7 +3045,7 @@
     "effective_until": null,
     "source": "https://snalv.it/docs/anaste25/pdf6.pdf",
     "verification_status": "verified",
-    "source_hash": "a0dd6d54a87802b710feb222f4d715ede9a2e96b27ec82ccfdb817f837d273b8",
+    "source_hash": "e1de5e98435667ae086bce5706581fa9517dcd84dc769e40a1018ee86ae32e16",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

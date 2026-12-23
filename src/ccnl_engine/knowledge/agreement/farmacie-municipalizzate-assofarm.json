@@ -470,6 +470,28 @@
         "findings": [
           "The clause names the holidays 'stabiliti dalla legge': 4 October is one from 2026 and its Sunday was missing."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-farmacie-municipalizzate-assofarm-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.assofarm.it/wp-content/uploads/2026/09/CCNL-Assofarm-2027-2029-firmato.pdf",
+            "sha256": "063a3548487866acce38f2771d8b29271b07a993c954294288b244854be1aae5"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The table of July 2024 is a tranche of the renewal of 7 July 2022, signed before the window: no 5% tax before October 2026."
+        ]
       }
     ]
   },
@@ -833,6 +855,25 @@
             "verification_status": "verified",
             "review_id": "2026-12-11-ai-assofarm-apprenticeship-destinations"
           }
+        }
+      }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2026-09-15",
+        "tables_from": "2026-10-01",
+        "source": {
+          "source_document": {
+            "document_id": "assofarm-ipotesi-2027-2029",
+            "title": "Ipotesi di accordo di rinnovo CCNL Farmacie comunali 2027-2029, 15 settembre 2026",
+            "kind": "associazione",
+            "url": "https://www.assofarm.it/wp-content/uploads/2026/09/CCNL-Assofarm-2027-2029-firmato.pdf",
+            "published_on": "2026-09-15",
+            "sha256": "063a3548487866acce38f2771d8b29271b07a993c954294288b244854be1aae5"
+          },
+          "page": "21",
+          "section": "Allegato B, incrementi retribuzione base mensile; signed 'Roma, li 15 settembre 2026' (p. 1)",
+          "quote": "1 [...] R.B.M. al 01.10.2026 2229,97"
         }
       }
     ]
@@ -3859,7 +3900,7 @@
     "effective_from": "2022-07-01",
     "source": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
     "verification_status": "unverified",
-    "source_hash": "4c197e6b0d4ec8428c92ca032dc7f915a479960f7c6c62a42b9357b4801277f7",
+    "source_hash": "60b6a28c96f94e4906d98860016987875e1d3a1755830f418720332dcd5ed787",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -655,6 +655,28 @@
           "The notice was not encoded: the operai days change for acts from 1 February 2026, now a band window of the act date.",
           "Levels 3 and 4 hold impiegati d'ordine and operai (2025 art. 15: 'lavoratori con mansioni impiegatizie inquadrati al 3° e 4° livello'): their category is now left to the worker."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-pulizia-artigianato-confartigianato-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2025/12/Rinnovo-CCNL-servizi-di-pulizie_17.12.2025.pdf",
+            "sha256": "4bef34edad3ebf73772735fb48819b75fdfaf991eb9c53640e492c4f48ca0416"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The tables of 2024 are tranches of the renewal of 27 October 2022 and are part of the minimo before the renewal."
+        ]
       }
     ]
   },
@@ -1240,7 +1262,26 @@
           "review_id": "2026-11-08-ai-pulizia-artigianato-confartigianato-fsba"
         }
       }
-    }
+    },
+    "renewals": [
+      {
+        "signed_on": "2025-12-17",
+        "tables_from": "2026-01-01",
+        "source": {
+          "source_document": {
+            "document_id": "k521-ipotesi-rinnovo-2025-12-17",
+            "title": "Ipotesi di accordo di rinnovo del CCNL per i dipendenti delle imprese artigiane dei servizi di pulizia, 17 dicembre 2025 (scansione firmata, copia informaimpresa.it)",
+            "kind": "associazione",
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2025/12/Rinnovo-CCNL-servizi-di-pulizie_17.12.2025.pdf",
+            "published_on": "2025-12-17",
+            "sha256": "4bef34edad3ebf73772735fb48819b75fdfaf991eb9c53640e492c4f48ca0416"
+          },
+          "page": "7",
+          "section": "Tabelle retributive, column 'tabellare dal 1° gennaio 2026', row 5; ipotesi signed on 17 December 2025 (p. 1)",
+          "quote": "5 1.304,97"
+        }
+      }
+    ]
   },
   "apprenticeship": [
     {
@@ -5568,7 +5609,7 @@
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-12",
-    "source_hash": "8f15a5488802da47278706a20a01aef1a1815912138b873c3e85035121f51af6",
+    "source_hash": "b2e1d8e07c44a4a2fbe886974c77c74048ad7a24b8417998905c2b6c129fdb32",
     "source_type": "commercial_secondary"
   },
   "work_rules": {

@@ -2303,6 +2303,25 @@
           }
         }
       }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2021-06-08",
+        "tables_from": "2021-07-01",
+        "source": {
+          "source_document": {
+            "document_id": "cnel-multiservizi-139292",
+            "title": "CCNL Multiservizi, ipotesi di rinnovo 8 giugno 2021 (archivio CNEL, accordo 139292)",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
+            "published_on": "2021-06-08",
+            "sha256": "4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167"
+          },
+          "page": "32",
+          "section": "Art. 73, 'Con decorrenza 1 luglio 2021', row 3; signed on 8 June 2021 (p. 2)",
+          "quote": "3 118 43,30 € 756,94 € 515,42 € 1.272,36 € 10,33 €"
+        }
+      }
     ]
   },
   "levels": [
@@ -7832,7 +7851,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
     "verification_status": "unverified",
-    "source_hash": "57e07f5a0fe957cd250305dbff48059e1cda85d92bcc999754265d41de023d10",
+    "source_hash": "c20ef3e80a80a4e9cedff58e2a9dfda2b832e0fdc5df23198aa41999e4e518fa",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -9973,6 +9992,28 @@
         "findings": [
           "Art. 10 names impiegati and operai at each level from II to VI; the file reserved 2, 3 and 4 to operai and 5 and 6 to impiegati, so the other category was refused.",
           "The scatti of the impiegati of levels 2 to 6 moved from the default to the impiegato amounts: a run without the category would have been paid them without a word."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-multiservizi-anip-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
+            "sha256": "4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167"
+          }
+        ],
+        "findings": [
+          "The renewal that set the tables in force was signed before the window of L. 199/2025 art. 1 c. 7: no 5% tax and no notice.",
+          "Signed before 1 January 2024: the tranches of July 2024 and July 2025 are taxed as usual. ANIP did not sign the renewal of 13 June 2025."
         ]
       }
     ]

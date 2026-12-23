@@ -567,6 +567,31 @@
           "page": "42",
           "section": "Art. 152 c.1 as replaced by the renewal of 5 July 2024, row A, column lug 2024",
           "quote": "A 2.309,93 2.366,94 2.416,82 2.466,71 2.495,22"
+        },
+        "minimum_before": {
+          "A": "2196.97",
+          "B": "2034.21",
+          "1": "1894.45",
+          "2": "1732.29",
+          "3": "1634.37",
+          "4": "1542.89",
+          "5": "1447.07",
+          "6s": "1391.76",
+          "6": "1371.95",
+          "7": "1285.81"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "turismo-rinnovo-2014",
+            "title": "Rinnovo CCNL Turismo Federalberghi 18 gennaio 2014",
+            "kind": "associazione",
+            "url": "https://www.federalberghi.it/download/download.aspx?file=240a858d-9cdd-492d-b6d0-c88cdc96e524&listId=d04a4141-fcf1-42a7-a41e-a14861df68d4",
+            "published_on": "2014-01-18",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          },
+          "page": "18",
+          "section": "Art. 152 c. 2, paga base nazionale conglobata, alberghi a una e due stelle, column 'Apr-16', row 4",
+          "quote": "4 1.472,84 1.490,35 1.507,86 1.525,38 1.542,89"
         }
       }
     ],
@@ -4988,7 +5013,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "83ad8bf723cb5ca87168c44f4dc18d992bc16e961d78bd27ad568b8fd112fcc4",
+    "source_hash": "c5e213eb6d7e41bb7120903beedf7171877be8fa439bf6feb680da4a24dcdbef",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -8303,6 +8328,32 @@
           "UNVERIFIABLE: the individual elements in the hourly pay. Arts. 148, 150 and 151 allow it and do not settle it; the word verified said more than they prove, and the value is now marked as derived. The cap of a fine was not among its pages.",
           "4 November: that 'senza alcuna maggiorazione' bars the holiday premium alone is arguable, not compelled; ten hours of a level 4 are 98.20 in the other reading, in place of 127.66. The file declares both.",
           "The end of art. 114 bis is not established by the pages it read. The file declares both readings."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          },
+          {
+            "url": "https://www.federalberghi.it/download/download.aspx?file=240a858d-9cdd-492d-b6d0-c88cdc96e524&listId=d04a4141-fcf1-42a7-a41e-a14861df68d4",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The minimo before the renewal of the hotels with one and two stars is the last table of the renewal of 18 January 2014 (p. 18, April 2016). The reduction of 2024 is smaller than that of 2016, so the increment of level 4 in July 2024 is EUR 71.09 against EUR 70.00 of the standard hotels: the difference of the two tables is taken."
         ]
       }
     ]

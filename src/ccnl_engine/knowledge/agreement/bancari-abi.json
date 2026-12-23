@@ -409,7 +409,26 @@
           "review_id": "2026-10-15-ai-texts-leave"
         }
       }
-    }
+    },
+    "renewals": [
+      {
+        "signed_on": "2023-11-23",
+        "tables_from": "2023-07-01",
+        "source": {
+          "source_document": {
+            "document_id": "abi-ipotesi-2023-norme",
+            "title": "Ipotesi di accordo di rinnovo del CCNL ABI, 23 novembre 2023, testo delle norme e tabelle economiche (FISAC CGIL)",
+            "kind": "associazione",
+            "url": "https://www.fisac-cgil.it/wp-content/uploads/NORME2.pdf",
+            "published_on": "2023-11-23",
+            "sha256": "c6506346fe9e68332ddd33d960f28ec965c42eaeb15170f6da2bd7bcd70f1ddd"
+          },
+          "page": "35",
+          "section": "Tabelle economiche, 'Dal 1° luglio 2023', 3ª Area 1° livello; ipotesi of 23 November 2023 (page header of the coordinated text, sha256 4d92bc52..., p. 273)",
+          "quote": "3ª Area 1° Livello 2.599,29"
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -1831,7 +1850,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "532a9f61ae09baef497a2a447dac67c019b9b16bdc1e23f13ebfab8d0c7b4707",
+    "source_hash": "7579e3b4003dbdfac58e6b10cc49c65fd4f0a47fb04dc5ead6c1b4db8fe98083",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3499,6 +3518,28 @@
         "findings": [
           "Corrected: 'da oltre 5 anni e fino a 10 anni' to 'oltre i 25 anni', in both tables: 61, 121, 181, 241 and 301 to 60, 120, 180, 240 and 300 months. The minimum of the last period already changed at 120.",
           "The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-bancari-abi-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fisac-cgil.it/wp-content/uploads/NORME2.pdf",
+            "sha256": "c6506346fe9e68332ddd33d960f28ec965c42eaeb15170f6da2bd7bcd70f1ddd"
+          }
+        ],
+        "findings": [
+          "The renewal that set the tables in force was signed before the window of L. 199/2025 art. 1 c. 7: no 5% tax and no notice.",
+          "Signed before 1 January 2024: the tranches of September 2024, June 2025 and March 2026 are taxed as usual."
         ]
       }
     ]
