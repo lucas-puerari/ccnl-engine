@@ -426,6 +426,27 @@
         "findings": [
           "The EAR was in the pay of the notice and unused leave indemnities and in the daily quota of an absence or a sickness: art. 14 c. 6 makes it 'omnicomprensivo di ogni sua incidenza economica su tutti gli istituti diretti, indiretti e differiti' and keeps it out of every institute that has the pay as its base, 'con l'eccezione del solo TFR', and art. 32 c. 5 does not list it. It is now out of all of them, as the EDR 2024 of Autoferrotranvieri, whose clause is the same."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-marittimi-industria-armatoriale-month-without-pay",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 14 c. 6 on the EAR (PDF p. 14) of section 15, personale di terra. Whether each is owed in a month wholly without pay.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances EAR"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
+            "sha256": "747f2eb3af9ec92581cd21f2dfe746554ef4336495cc1738d23579c284088cc3"
+          }
+        ],
+        "findings": [
+          "EAR: In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 46.01 to 84.20 by level."
+        ]
       }
     ]
   },
@@ -805,7 +826,7 @@
               "section": "Art. 14 c. 6 - Elemento aggiuntivo della retribuzione",
               "quote": "l'ammontare complessivo dell'EAR è stato concordemente determinato come omnicomprensivo di ogni sua incidenza economica su tutti gli istituti diretti, indiretti e differiti del presente CCNL [...] il suddetto EAR non può essere considerato direttamente o indirettamente nel calcolo della retribuzione, né di ogni altro istituto del presente CCNL che, direttamente o indirettamente, implichi la retribuzione come base di calcolo, con l'eccezione del solo TFR."
             },
-            "transformation": "Paid 'per 14 mensilità' (months_per_year 14), in the TFR base and in no other: out of the hourly base, the Sunday-holiday quota, the daily quota of an absence or a sickness (paid whole, absence_relevant false) and the leave and notice indemnities (indemnity_relevant false).",
+            "transformation": "Paid 'per 14 mensilità' (months_per_year 14), in the TFR base and in no other: out of the hourly base, the Sunday-holiday quota, the daily quota of an absence or a sickness (paid whole, absence_relevant false) and the leave and notice indemnities (indemnity_relevant false). In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 46.01 to 84.20 by level.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1052,7 +1073,7 @@
               "section": "Art. 14 c. 6 - Elemento aggiuntivo della retribuzione",
               "quote": "l'ammontare complessivo dell'EAR è stato concordemente determinato come omnicomprensivo di ogni sua incidenza economica su tutti gli istituti diretti, indiretti e differiti del presente CCNL [...] il suddetto EAR non può essere considerato direttamente o indirettamente nel calcolo della retribuzione, né di ogni altro istituto del presente CCNL che, direttamente o indirettamente, implichi la retribuzione come base di calcolo, con l'eccezione del solo TFR."
             },
-            "transformation": "Paid 'per 14 mensilità' (months_per_year 14), in the TFR base and in no other: out of the hourly base, the Sunday-holiday quota, the daily quota of an absence or a sickness (paid whole, absence_relevant false) and the leave and notice indemnities (indemnity_relevant false).",
+            "transformation": "Paid 'per 14 mensilità' (months_per_year 14), in the TFR base and in no other: out of the hourly base, the Sunday-holiday quota, the daily quota of an absence or a sickness (paid whole, absence_relevant false) and the leave and notice indemnities (indemnity_relevant false). In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 46.01 to 84.20 by level.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1369,7 +1390,7 @@
               "section": "Art. 14 c. 6 - Elemento aggiuntivo della retribuzione",
               "quote": "l'ammontare complessivo dell'EAR è stato concordemente determinato come omnicomprensivo di ogni sua incidenza economica su tutti gli istituti diretti, indiretti e differiti del presente CCNL [...] il suddetto EAR non può essere considerato direttamente o indirettamente nel calcolo della retribuzione, né di ogni altro istituto del presente CCNL che, direttamente o indirettamente, implichi la retribuzione come base di calcolo, con l'eccezione del solo TFR."
             },
-            "transformation": "Paid 'per 14 mensilità' (months_per_year 14), in the TFR base and in no other: out of the hourly base, the Sunday-holiday quota, the daily quota of an absence or a sickness (paid whole, absence_relevant false) and the leave and notice indemnities (indemnity_relevant false).",
+            "transformation": "Paid 'per 14 mensilità' (months_per_year 14), in the TFR base and in no other: out of the hourly base, the Sunday-holiday quota, the daily quota of an absence or a sickness (paid whole, absence_relevant false) and the leave and notice indemnities (indemnity_relevant false). In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 46.01 to 84.20 by level.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1756,7 +1777,7 @@
               "section": "Art. 14 c. 6 - Elemento aggiuntivo della retribuzione",
               "quote": "l'ammontare complessivo dell'EAR è stato concordemente determinato come omnicomprensivo di ogni sua incidenza economica su tutti gli istituti diretti, indiretti e differiti del presente CCNL [...] il suddetto EAR non può essere considerato direttamente o indirettamente nel calcolo della retribuzione, né di ogni altro istituto del presente CCNL che, direttamente o indirettamente, implichi la retribuzione come base di calcolo, con l'eccezione del solo TFR."
             },
-            "transformation": "Paid 'per 14 mensilità' (months_per_year 14), in the TFR base and in no other: out of the hourly base, the Sunday-holiday quota, the daily quota of an absence or a sickness (paid whole, absence_relevant false) and the leave and notice indemnities (indemnity_relevant false).",
+            "transformation": "Paid 'per 14 mensilità' (months_per_year 14), in the TFR base and in no other: out of the hourly base, the Sunday-holiday quota, the daily quota of an absence or a sickness (paid whole, absence_relevant false) and the leave and notice indemnities (indemnity_relevant false). In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 46.01 to 84.20 by level.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2072,7 +2093,7 @@
               "section": "Art. 14 c. 6 - Elemento aggiuntivo della retribuzione",
               "quote": "l'ammontare complessivo dell'EAR è stato concordemente determinato come omnicomprensivo di ogni sua incidenza economica su tutti gli istituti diretti, indiretti e differiti del presente CCNL [...] il suddetto EAR non può essere considerato direttamente o indirettamente nel calcolo della retribuzione, né di ogni altro istituto del presente CCNL che, direttamente o indirettamente, implichi la retribuzione come base di calcolo, con l'eccezione del solo TFR."
             },
-            "transformation": "Paid 'per 14 mensilità' (months_per_year 14), in the TFR base and in no other: out of the hourly base, the Sunday-holiday quota, the daily quota of an absence or a sickness (paid whole, absence_relevant false) and the leave and notice indemnities (indemnity_relevant false).",
+            "transformation": "Paid 'per 14 mensilità' (months_per_year 14), in the TFR base and in no other: out of the hourly base, the Sunday-holiday quota, the daily quota of an absence or a sickness (paid whole, absence_relevant false) and the leave and notice indemnities (indemnity_relevant false). In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 46.01 to 84.20 by level.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2319,7 +2340,7 @@
               "section": "Art. 14 c. 6 - Elemento aggiuntivo della retribuzione",
               "quote": "l'ammontare complessivo dell'EAR è stato concordemente determinato come omnicomprensivo di ogni sua incidenza economica su tutti gli istituti diretti, indiretti e differiti del presente CCNL [...] il suddetto EAR non può essere considerato direttamente o indirettamente nel calcolo della retribuzione, né di ogni altro istituto del presente CCNL che, direttamente o indirettamente, implichi la retribuzione come base di calcolo, con l'eccezione del solo TFR."
             },
-            "transformation": "Paid 'per 14 mensilità' (months_per_year 14), in the TFR base and in no other: out of the hourly base, the Sunday-holiday quota, the daily quota of an absence or a sickness (paid whole, absence_relevant false) and the leave and notice indemnities (indemnity_relevant false).",
+            "transformation": "Paid 'per 14 mensilità' (months_per_year 14), in the TFR base and in no other: out of the hourly base, the Sunday-holiday quota, the daily quota of an absence or a sickness (paid whole, absence_relevant false) and the leave and notice indemnities (indemnity_relevant false). In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 46.01 to 84.20 by level.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2566,7 +2587,7 @@
               "section": "Art. 14 c. 6 - Elemento aggiuntivo della retribuzione",
               "quote": "l'ammontare complessivo dell'EAR è stato concordemente determinato come omnicomprensivo di ogni sua incidenza economica su tutti gli istituti diretti, indiretti e differiti del presente CCNL [...] il suddetto EAR non può essere considerato direttamente o indirettamente nel calcolo della retribuzione, né di ogni altro istituto del presente CCNL che, direttamente o indirettamente, implichi la retribuzione come base di calcolo, con l'eccezione del solo TFR."
             },
-            "transformation": "Paid 'per 14 mensilità' (months_per_year 14), in the TFR base and in no other: out of the hourly base, the Sunday-holiday quota, the daily quota of an absence or a sickness (paid whole, absence_relevant false) and the leave and notice indemnities (indemnity_relevant false).",
+            "transformation": "Paid 'per 14 mensilità' (months_per_year 14), in the TFR base and in no other: out of the hourly base, the Sunday-holiday quota, the daily quota of an absence or a sickness (paid whole, absence_relevant false) and the leave and notice indemnities (indemnity_relevant false). In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 46.01 to 84.20 by level.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2813,7 +2834,7 @@
               "section": "Art. 14 c. 6 - Elemento aggiuntivo della retribuzione",
               "quote": "l'ammontare complessivo dell'EAR è stato concordemente determinato come omnicomprensivo di ogni sua incidenza economica su tutti gli istituti diretti, indiretti e differiti del presente CCNL [...] il suddetto EAR non può essere considerato direttamente o indirettamente nel calcolo della retribuzione, né di ogni altro istituto del presente CCNL che, direttamente o indirettamente, implichi la retribuzione come base di calcolo, con l'eccezione del solo TFR."
             },
-            "transformation": "Paid 'per 14 mensilità' (months_per_year 14), in the TFR base and in no other: out of the hourly base, the Sunday-holiday quota, the daily quota of an absence or a sickness (paid whole, absence_relevant false) and the leave and notice indemnities (indemnity_relevant false).",
+            "transformation": "Paid 'per 14 mensilità' (months_per_year 14), in the TFR base and in no other: out of the hourly base, the Sunday-holiday quota, the daily quota of an absence or a sickness (paid whole, absence_relevant false) and the leave and notice indemnities (indemnity_relevant false). In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 46.01 to 84.20 by level.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2944,7 +2965,7 @@
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
     "verification_status": "verified",
-    "source_hash": "c04289f453d9276b90078694cfad4bb25c54513a83a9a04abb756e30535bff1c",
+    "source_hash": "6dfa97eb94809aaa7b1d213152575fbdd9796f085d15234deff8297b3d0737e2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

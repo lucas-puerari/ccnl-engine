@@ -29,12 +29,17 @@ the INPS base of the run that posts the monthly pay of a fully employed
 month.  The day count of a partial month, of a month with an absence or
 sick leave (whose reduced pay circ. 6/2026 par. 1 and the Uniemens element
 ``<RispettoMinimale>`` exempt), of a sector without a sourced monthly day
-count, and whether pay a later run adds to the month (an extra month, an
-adjustment) or the extra-month ratei settled at termination count toward
-the minimum (INPS circ. 196/1995 leaves the ratei out for the Fondo Volo
-only), are not sourced: when the base is
-below the highest minimum the month can have, the minimum is undetermined
-instead of guessed, and the run is not payable.
+count, and whether the pay an adjustment adds to the month or the
+extra-month ratei settled at termination count toward the minimum, are not
+sourced: when the base is below the highest minimum the month can have, the
+minimum is undetermined instead of guessed, and the run is not payable.
+
+An extra month paid by a run of its own is contributed on its pay.  No
+source says for every employee whether it counts toward the minimum of the
+month it is paid in, as INPS circ. 196/1995 says for the Fondo Volo; the
+base of that run is its pay in both readings, so it has no minimum here.
+The reading moves only the raise of the ordinary run of the month
+(limitation ``inps_minimum_extra_month``).
 """
 
 from __future__ import annotations
@@ -234,6 +239,8 @@ def _resolve(
     compared = position.month_pay if position.adds_to_month else actual
     if compared >= bound:
         return MinimumBase(actual, bound, MinimumBaseReason.ABOVE_MINIMUM)
+    if position.extra_month:
+        return MinimumBase(actual, bound, MinimumBaseReason.EXTRA_MONTH)
     minimum = _month_minimum(rule, position)
     if isinstance(minimum, MinimumBaseReason):
         return MinimumBase(actual, bound, minimum)

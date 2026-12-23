@@ -1277,7 +1277,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row F",
               "quote": "F 18,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -1763,7 +1763,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row E4",
               "quote": "E4 19,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -2381,7 +2381,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row E3",
               "quote": "E3 19,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -2998,7 +2998,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row E2",
               "quote": "E2 20,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -3615,7 +3615,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row E1",
               "quote": "EI 22,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -4232,7 +4232,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row D3",
               "quote": "D3 24,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -4849,7 +4849,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row D2",
               "quote": "D2 25,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -5466,7 +5466,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row D1",
               "quote": "DI 26,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -6083,7 +6083,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row C2",
               "quote": "c2 27,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -6700,7 +6700,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row C1",
               "quote": "ci 28,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -7317,7 +7317,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row B2",
               "quote": "B2 30,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -7976,7 +7976,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row B1",
               "quote": "BI 32,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -8507,7 +8507,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row A3",
               "quote": "AZ 33,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -9040,7 +9040,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row A2",
               "quote": "A2 34,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -9701,7 +9701,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row A1",
               "quote": "AI 39,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -12958,7 +12958,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "d2d186196fa1bc15aa6ecedd7d143bf18e5c760dc17ed6b249fca1dfd7e5c156",
+    "source_hash": "29375330570a0639ef28e32da44d5f547d855f8578d35d51ed3115982546c7e9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -16945,6 +16945,27 @@
         ],
         "findings": [
           "Art. 11 letter c) item 8) lists the 'giorno del S. Patrono del luogo ove ha sede lo stabilimento' and pays 'una delle festività di cui alle lettere b) e c)' on a Sunday, also 'nel caso che due delle festività [...] insieme coincidano con una giornata domenicale'; art. 20, divisor 25."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-chimica-farmaceutica-federchimica-month-without-pay",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 15 B 2 on the EDR, from the quote stored in the file (renewal of 19 July 2018, p. 14). Whether each is owed in a month wholly without pay.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances EDR"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+            "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+          }
+        ],
+        "findings": [
+          "EDR: The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for."
         ]
       }
     ],
