@@ -20,6 +20,13 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         "a garnishment takes the legal fraction; two of one kind without their "
         "ordinanze's amounts (art. 553 c.p.c.) report an installment blocker",
     ),
+    "PersonalWithholding.whole_at_end": requires_fact(
+        "personal_withholdings",
+        "personal_withholdings.whole_at_end",
+        FactEnforcement.REPORTED,
+        "the last run withholds the installment of an advance only, with a "
+        "provisional employer_advance_residual issue naming whole_at_end",
+    ),
     "Employment.holiday_company_offset": requires_fact(
         "base_salary",
         "employment.holiday_company_offset",

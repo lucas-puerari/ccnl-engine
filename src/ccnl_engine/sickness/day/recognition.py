@@ -7,11 +7,13 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from datetime import date
+
     from ccnl_engine.sickness.day.models import SickPayRules
     from ccnl_engine.sickness.day.rules import _Day
     from ccnl_engine.sickness.models import SicknessEpisode
 
-__all__ = ["recognised_share", "unrecognised"]
+__all__ = ["denied_day", "recognised_share", "unrecognised"]
 
 _ZERO = Decimal(0)
 
@@ -59,3 +61,36 @@ def unrecognised(day: _Day) -> _Day:
         worker_rate=day.worker_rate - day.inps_rate,
         inps_direct=False,
     )
+
+
+def denied_day(day: _Day, index: int, on: date, rules: SickPayRules) -> _Day:
+    """Return the treatment of a day of an illness INPS has denied.
+
+    A CCNL may owe the integration for a recognised illness only
+    (:attr:`.SicknessRules.integration_needs_recognition`).  Turismo art. 228
+    c. 4: "L'integrazione non è dovuta se l'INPS non riconosce per qualsiasi
+    motivo l'indennità a suo carico"; c. 5 leaves the first waiting day to the
+    worker unless "la malattia sia riconosciuta" past the third day.  The pay of a
+    holiday in the absence is not an integration (art. 127 c. 4: "una giornata
+    di retribuzione"): the employer owes the whole of it.
+
+    Args:
+        day: The treatment as if INPS had recognised the illness.
+        index: Episode day index.
+        on: The date of the day.
+        rules: The INPS and CCNL rules, marked ``inps_denied``.
+
+    Returns:
+        The treatment of :func:`unrecognised`; for such a CCNL nothing after
+        the waiting period and on its first day, the whole target on a
+        holiday the CCNL pays.
+    """
+    own = unrecognised(day)
+    if not rules.ccnl.integration_needs_recognition:
+        return own
+    if on in rules.holidays and own.worker_rate:
+        return replace(own, worker_rate=day.worker_rate)
+    first = index == 1 and rules.ccnl.carenza_first_day_min_days is not None
+    if first or index > rules.inps.carenza_days:
+        return replace(own, worker_rate=_ZERO)
+    return own

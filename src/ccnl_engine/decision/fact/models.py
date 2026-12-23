@@ -56,6 +56,8 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "individual_income": "ParentalLeaveEvent.individual_income",
     "local_hourly_agreement": "HourlyParentalLeaveEvent.local_hourly_agreement",
     "installment": "PersonalWithholding.installment",
+    "whole_at_end": "PersonalWithholding.whole_at_end",
+    "reason": "AbsenceEvent.reason",
     "unused_deductions": "ArrearsEvent.unused_deductions",
     "hired_on_unemployment_benefit": "Apprentice.hired_on_unemployment_benefit",
     "hourly_pay_elements": "PeriodFacts.hourly_pay_elements",

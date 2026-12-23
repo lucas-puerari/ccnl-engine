@@ -42,6 +42,7 @@ from ccnl_engine.compensation.sunday_holiday.rules import (
     whole_year,
 )
 from ccnl_engine.compensation.sunday_holiday.supplements import month_supplements
+from ccnl_engine.compensation.sunday_holiday.suspension.rules import owed_days
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.run.models import RunKind
 
@@ -201,7 +202,7 @@ def sunday_holiday(ctx: RunContext) -> SundayHoliday:
     rules = ctx.contract.ccnl.work_rules
     clause = clause_of(ctx)
     ex = _ex_november_fourth(ctx, clause)
-    found = sundays(ctx)
+    found = owed_days(clause, sundays(ctx), ctx.request.events)
     days = [
         d
         for code, d in found

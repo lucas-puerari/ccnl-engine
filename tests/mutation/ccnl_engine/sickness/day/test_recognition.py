@@ -10,6 +10,7 @@ recognition is not paid.  An unknown recognition keeps the INPS share.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -17,7 +18,11 @@ import pytest
 
 from ccnl_engine.sickness.day.annual import InpsDays
 from ccnl_engine.sickness.day.models import SickPayRules
-from ccnl_engine.sickness.day.recognition import recognised_share, unrecognised
+from ccnl_engine.sickness.day.recognition import (
+    denied_day,
+    recognised_share,
+    unrecognised,
+)
 from ccnl_engine.sickness.day.rules import SickDayKind, _Day, classify_days
 from ccnl_engine.sickness.indemnity.models import (
     InpsSickPayRates,
@@ -221,3 +226,83 @@ def test_unrecognised_moves_no_inps_share_to_the_employer() -> None:
     )
     carenza = _Day(SickDayKind.CARENZA, _ZERO, _ONE)
     assert unrecognised(carenza) == carenza
+
+
+_CONDITIONAL = SicknessRules(
+    carenza_integration_rate=_ONE,
+    full_pay_integration_rate=Decimal("0.75"),
+    carenza_first_day_min_days=3,
+    integration_needs_recognition=True,
+)
+_THREE_QUARTERS = Decimal("0.75")
+_WEDNESDAY = date(2026, 3, 4)
+
+
+def test_the_integration_can_need_the_recognition() -> None:
+    """Turismo art. 228 cc. 4-5: days 2 and 3 only without the recognition.
+
+    2-23 March: recognised, the whole waiting period and 75%; denied, the
+    first day is the worker's and nothing is owed from day 4.
+    """
+    for recognized in (True, None):
+        assert _rates(recognized, _CONDITIONAL) == [
+            (SickDayKind.CARENZA, _ZERO, _ONE),
+            (SickDayKind.INDEMNIFIED, _HALF, _THREE_QUARTERS),
+            (SickDayKind.INDEMNIFIED, _TWO_THIRDS, _THREE_QUARTERS),
+        ]
+    assert _rates(False, _CONDITIONAL) == [
+        (SickDayKind.CARENZA, _ZERO, _ZERO),
+        (SickDayKind.CARENZA, _ZERO, _ONE),
+        (SickDayKind.INDEMNIFIED, _ZERO, _ZERO),
+    ]
+
+
+def test_the_first_day_is_paid_where_the_ccnl_sets_no_length_for_it() -> None:
+    """Without the clause on the first waiting day the three are paid."""
+    rules = _CONDITIONAL.model_copy(update={"carenza_first_day_min_days": None})
+    assert _rates(False, rules) == [
+        (SickDayKind.CARENZA, _ZERO, _ONE),
+        (SickDayKind.INDEMNIFIED, _ZERO, _ZERO),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("index", "holiday", "treated", "worker"),
+    [
+        (4, True, (_HALF, _ONE), _ONE),
+        (1, True, (_ZERO, _ONE), _ONE),
+        (1, False, (_ZERO, _ONE), _ZERO),
+        (3, False, (_ZERO, _ONE), _ONE),
+        (4, False, (_ZERO, _ONE), _ZERO),
+        (190, True, (_HALF, _HALF), _ZERO),
+    ],
+    ids=[
+        "holiday",
+        "holiday-first-day",
+        "first-day",
+        "third-day",
+        "fourth-day",
+        "holiday-beyond-comporto",
+    ],
+)
+def test_a_holiday_is_paid_whole_in_a_denied_illness(
+    index: int, *, holiday: bool, treated: tuple[Decimal, Decimal], worker: Decimal
+) -> None:
+    """Art. 127 c. 4: a day of pay, not an integration, whatever INPS says."""
+    rules = replace(
+        _rules(_CONDITIONAL),
+        holidays=frozenset({_WEDNESDAY} if holiday else ()),
+        inps_denied=True,
+    )
+    day = _Day(SickDayKind.INDEMNIFIED, *treated, True, _SHARE)
+    assert denied_day(day, index, _WEDNESDAY, rules) == _Day(
+        SickDayKind.INDEMNIFIED, _ZERO, worker, False, _SHARE
+    )
+
+
+def test_a_ccnl_without_the_clause_keeps_the_employer_part() -> None:
+    """The holiday and the first day change nothing there."""
+    rules = replace(_rules(), holidays=frozenset({_WEDNESDAY}), inps_denied=True)
+    day = _Day(SickDayKind.INDEMNIFIED, _HALF, _ONE)
+    assert denied_day(day, 1, _WEDNESDAY, rules) == unrecognised(day)
+    assert SicknessRules.model_fields["integration_needs_recognition"].default is False

@@ -126,6 +126,17 @@ _NOT_EXERCISED: dict[str, str] = {
         "registry pair states; tests/mutation/ccnl_engine/personal_withholding/"
         "test_services.py exercises the missing-fact issue and the stated amounts"
     ),
+    "PersonalWithholding.whole_at_end": (
+        "read only for an advance of the employer left at the end of the "
+        "employment, which no registry pair states; tests/mutation/ccnl_engine/"
+        "personal_withholding/advance/test_rules.py exercises the three values"
+    ),
+    "AbsenceEvent.reason": (
+        "read only for a rest-day holiday under a CCNL that pays none in a "
+        "disciplinary suspension, which no registry pair states; tests/mutation/"
+        "ccnl_engine/compensation/sunday_holiday/suspension/test_rules.py "
+        "exercises the notice and the stated reasons"
+    ),
     "HolidayWorkEvent.in_periodic_shift": (
         "read only by the ANCE bands that exclude shift workers (operai "
         "art. 19 Sunday rest, impiegati art. 54 night-holiday); the registry's "

@@ -24,9 +24,9 @@ from ccnl_engine.personal_withholding.inputs import (
     PersonalWithholding,
     PersonalWithholdingKind,
 )
+from ccnl_engine.personal_withholding.issue.services import UNASSIGNED
 from ccnl_engine.personal_withholding.limit.rules import ASSIGNMENT_LIMIT, FIFTH_LIMIT
 from ccnl_engine.personal_withholding.models import WithheldToDate
-from ccnl_engine.personal_withholding.services import UNASSIGNED
 from ccnl_engine.year.competence.services import calculate_competence_year
 from ccnl_engine.year.tax_year.closing.rules import close_tax_year
 from tests.unit.ccnl_engine.builders import year_plan
