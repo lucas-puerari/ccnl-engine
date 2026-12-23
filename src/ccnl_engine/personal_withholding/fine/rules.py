@@ -56,9 +56,12 @@ class CcnlFineCap:
     absence_rule: FineCap | None = None
 
 
-def _absence_clause(terms: HourlyTerms) -> AbsenceFineCap | None:
+def _absence_clause(terms: HourlyTerms) -> tuple[AbsenceFineCap, str] | None:
     work = None if terms.ccnl is None else terms.ccnl.work_rules
-    return None if work is None else work.absence_fine_cap
+    clause = None if work is None else work.absence_fine_cap
+    if clause is None or terms.level_code is None:
+        return None
+    return clause, terms.level_code
 
 
 def past_the_bands(event: DisciplinaryFineEvent, terms: HourlyTerms) -> bool:
@@ -70,7 +73,7 @@ def past_the_bands(event: DisciplinaryFineEvent, terms: HourlyTerms) -> bool:
     clause, days = _absence_clause(terms), event.absence_days
     if clause is None or days is None:
         return False
-    return absence_cap(clause, terms.level_code, days) is None
+    return absence_cap(*clause, days) is None
 
 
 def ccnl_cap(event: DisciplinaryFineEvent, terms: HourlyTerms) -> CcnlFineCap | None:
@@ -90,7 +93,7 @@ def ccnl_cap(event: DisciplinaryFineEvent, terms: HourlyTerms) -> CcnlFineCap | 
     clause = _absence_clause(terms)
     lowest = None
     if clause is not None and event.unjustified_absence is not False:
-        lowest = absence_cap(clause, terms.level_code, event.absence_days or 1)
+        lowest = absence_cap(*clause, event.absence_days or 1)
         if event.absence_days is not None:
             return None if lowest is None else CcnlFineCap(lowest)
     rule = caps.get(bool(event.unjustified_absence), caps.get(False))
