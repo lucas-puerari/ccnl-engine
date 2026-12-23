@@ -33,6 +33,7 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "ended_by": "EmploymentPeriod.ended_by",
     "disciplinary_dismissal": "EmploymentPeriod.disciplinary_dismissal",
     "dismissal_ground": "EmploymentPeriod.dismissal_ground",
+    "official_rate": "TerminationTFREvent.official_rate",
     "training_hours": "EmploymentPeriod.training_hours",
     "permanent_incapacity": "EmploymentPeriod.permanent_incapacity",
     "fis_reduction": "EmployerProfile.fis_reduction",

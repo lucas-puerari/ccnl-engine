@@ -314,6 +314,24 @@ run raises `notice_indemnity_tax_rate_unknown`. An employer that is not a
 withholding agent (a household, for the domestic CCNLs) withholds nothing on
 it: the decision is `not_withholding_agent` and no rate is asked.
 
+A CCNL may count, for the notice alone, a conventional seniority of the
+worker's titles (`NoticeRules.conventional_seniority_max_months`; Commercio,
+Allegato 6: war disabled, decorated, years of campaign, together at most 36
+months). The caller states the months of the titles proved
+(`NoticeIndemnityEvent.conventional_seniority_months`): they lengthen the
+service in the band of the notice the employer owes, not of a resignation. A
+CCNL without the clause refuses them.
+
+### Interest on a TFR paid late
+
+A CCNL may owe an interest on the TFR paid past a term from the end of the
+employment (`WorkRules.late_tfr_interest`; Commercio art. 255: 45 days, the
+official rate plus two points, for a delay that is not of the worker). When the
+payment date of the run is past it, `TerminationTFREvent.official_rate` posts the
+interest on the TFR paid from the day after the term, on a year of 365 days, taxed
+at the rate of the TFR; without the rate the run has the notice
+`tfr_late_interest_rate_unstated`, which does not block.
+
 ### NASpI contribution on the end of the employment
 
 The run that closes an open-ended employment or an apprenticeship (the
