@@ -300,6 +300,12 @@ _NOT_EXERCISED: dict[str, str] = {
         "of the cases; tests/mutation/ccnl_engine/leave/settlement shows "
         "its missing_fact"
     ),
+    "EmploymentPeriod.recover_excess_ferie": (
+        "read only by the run that closes an employment with ferie taken "
+        "beyond the accrual, under a CCNL that lets the employer withhold "
+        "them (Autoscuole); tests/knowledge/ccnl_engine/leave/"
+        "test_autoscuole_excess_text.py shows its missing_fact"
+    ),
 }
 
 

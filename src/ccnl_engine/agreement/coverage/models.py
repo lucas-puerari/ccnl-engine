@@ -24,6 +24,7 @@ from ccnl_engine.compensation.legacy_holiday.models import LegacyHolidayPayment
 from ccnl_engine.compensation.probation_exit.models import ProbationExitPay
 from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
 from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.employment.fixed_term.probation.models import FixedTermProbation
 from ccnl_engine.leave.models import LeaveRules
 from ccnl_engine.leave.study.models import StudyPermits
 from ccnl_engine.limitation.models import (
@@ -166,7 +167,8 @@ class CCNLWorkRules(BaseModel):
     (Commercio, agenzie di scommesse protocol arts. 5, 6 and 9);
     ``paid_training`` the training outside the shift paid out of the working
     time; ``probation_exit`` the pay past the last day of an employment ended in
-    probation; ``study_permits`` the hours of the paid study permits (Commercio
+    probation; ``fixed_term_probation`` the longest probation of a fixed term;
+    ``study_permits`` the hours of the paid study permits (Commercio
     arts. 169, 174 and 95); ``tfr_advance`` the advance on the TFR a worker
     may ask for (Lavoro domestico art. 41 c. 2).
     """
@@ -212,6 +214,7 @@ class CCNLWorkRules(BaseModel):
     paid_training: PaidTraining | None = None
     study_permits: StudyPermits | None = None
     probation_exit: ProbationExitPay | None = None
+    fixed_term_probation: FixedTermProbation | None = None
     tfr_advance: TfrAdvanceRule | None = None
 
 

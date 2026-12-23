@@ -479,6 +479,41 @@
       "remediation": "Art. 18 c. 1 (PDF p. 34) sets no pay: 'la contrattazione integrativa territoriale [...] può regolamentare, in via sperimentale, sistemi di retribuzione che prevedano la corresponsione con cadenza mensile degli elementi salariali differiti e/o il conglobamento di ulteriori elementi', the TFR left out. The national text pays the 13th and the 14th at their dates (arts. 183-184); only a territorial agreement may pay their ratei monthly, and none is in the bundle. A firm under such an agreement is outside the rows of this census: the engine has no monthly payment of the ratei, and an element stated by the caller would be paid on top of the extra months"
     },
     {
+      "id": "disciplinary_fine_three_hours",
+      "institute": "disciplinary_fine",
+      "variant": "three_hours",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 144"
+      },
+      "discriminant": "three_hours",
+      "rule": "work_rules.fine_caps",
+      "calculation": "disciplinary_fine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[other-reason-pubblici-esercizi-fipe-angem]"
+      ],
+      "remediation": "Recheck the linked tests against art. 144 c. 1 c) (2018 text, p. 110) when the text changes"
+    },
+    {
+      "id": "disciplinary_fine_unjustified_absence",
+      "institute": "disciplinary_fine",
+      "variant": "unjustified_absence",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 145"
+      },
+      "discriminant": "unjustified_absence",
+      "rule": "work_rules.absence_fine_cap",
+      "calculation": "disciplinary_fine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[five-days-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[one-day-pubblici-esercizi-fipe-angem]"
+      ],
+      "remediation": "Recheck the linked tests against art. 145 c. 2 (2018 text, p. 112) when the text changes"
+    },
+    {
       "id": "equalisation_element_company_2027",
       "institute": "equalisation_element",
       "variant": "company_2027",
@@ -628,11 +663,13 @@
         "section": "Articolo 255"
       },
       "discriminant": "alberghi_diurni_early_closure",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem:fixed_term",
+      "rule": "work_rules.notice.fixed_term_end",
       "calculation": "fixed_term",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 255 c. 1 (PDF p. 173) owes half of the pay left without naming a seasonal business: paid by work_rules.notice.fixed_term_end.closure_subsectors. Only the INPS base of the indemnity is open (art. 12 c. 4 lett. b) L. 153/1969 against INPS circ. 263/1997 letter C; contributions are charged now): it waits for the maintainer decision, then link tests/knowledge/ccnl_engine/termination/test_fipe_special_parts_end_text.py::test_an_early_closure_owes_half_of_the_pay_left"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_fipe_special_parts_end_text.py::test_an_early_closure_owes_half_of_the_pay_left[alberghi-diurni]"
+      ],
+      "remediation": "Recheck the linked tests against art. 255 c. 1 (2018 text, p. 173) when the text changes. The indemnity is in the INPS base (maintainer decision, 2026-12-23)"
     },
     {
       "id": "fixed_term_alberghi_diurni_early_termination",
@@ -643,11 +680,13 @@
         "section": "Articolo 256"
       },
       "discriminant": "alberghi_diurni_early_termination",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem:fixed_term",
+      "rule": "work_rules.notice.fixed_term_end",
       "calculation": "fixed_term",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 256 c. 1 (PDF p. 173) owes the whole pay left on any fixed term, its heading naming no seasonal business: paid by work_rules.notice.fixed_term_end. Only the INPS base of the indemnity is open (art. 12 c. 4 lett. b) L. 153/1969 against INPS circ. 263/1997 letter C; contributions are charged now): it waits for the maintainer decision, then link tests/knowledge/ccnl_engine/termination/test_fipe_special_parts_end_text.py::test_an_unjustified_early_end_owes_the_pay_left"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_fipe_special_parts_end_text.py::test_an_unjustified_early_end_owes_the_pay_left[alberghi-diurni]"
+      ],
+      "remediation": "Recheck the linked tests against art. 256 c. 1 (2018 text, p. 173) when the text changes. The indemnity is in the INPS base (maintainer decision, 2026-12-23)"
     },
     {
       "id": "fixed_term_balneari_caution_withholding",
@@ -673,11 +712,14 @@
         "section": "Articolo 241"
       },
       "discriminant": "balneari_early_closure",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem:fixed_term",
+      "rule": "work_rules.notice.fixed_term_end",
       "calculation": "fixed_term",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 241 c. 1 (PDF p. 165-166) owes half of the pay left without naming a seasonal business: paid by work_rules.notice.fixed_term_end.closure_subsectors. Only the INPS base of the indemnity is open (art. 12 c. 4 lett. b) L. 153/1969 against INPS circ. 263/1997 letter C; contributions are charged now): it waits for the maintainer decision, then link tests/knowledge/ccnl_engine/termination/test_fipe_special_parts_end_text.py::test_an_early_closure_owes_half_of_the_pay_left"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_fipe_special_parts_end_text.py::test_an_early_closure_owes_half_of_the_pay_left[balneari]",
+        "tests/knowledge/ccnl_engine/termination/test_fipe_special_parts_end_text.py::test_an_early_closure_owes_half_of_the_pay_left[balneari-low-category]"
+      ],
+      "remediation": "Recheck the linked tests against art. 241 c. 1 (2018 text, pp. 165-166) when the text changes. The indemnity is in the INPS base (maintainer decision, 2026-12-23)"
     },
     {
       "id": "fixed_term_balneari_early_termination",
@@ -688,11 +730,13 @@
         "section": "Articolo 242"
       },
       "discriminant": "balneari_early_termination",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem:fixed_term",
+      "rule": "work_rules.notice.fixed_term_end",
       "calculation": "fixed_term",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 242 c. 1 (PDF p. 166) owes the whole pay left on any fixed term, its heading naming no seasonal business: paid by work_rules.notice.fixed_term_end. Only the INPS base of the indemnity is open (art. 12 c. 4 lett. b) L. 153/1969 against INPS circ. 263/1997 letter C; contributions are charged now): it waits for the maintainer decision, then link tests/knowledge/ccnl_engine/termination/test_fipe_special_parts_end_text.py::test_an_unjustified_early_end_owes_the_pay_left"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_fipe_special_parts_end_text.py::test_an_unjustified_early_end_owes_the_pay_left[balneari]"
+      ],
+      "remediation": "Recheck the linked tests against art. 242 c. 1 (2018 text, p. 166) when the text changes. The indemnity is in the INPS base (maintainer decision, 2026-12-23)"
     },
     {
       "id": "fixed_term_seasonal",
@@ -896,6 +940,42 @@
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
+      "id": "holiday_pay_disciplinary_suspension",
+      "institute": "holiday_pay",
+      "variant": "disciplinary_suspension",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 131 comma 6"
+      },
+      "discriminant": "disciplinary_suspension",
+      "rule": "work_rules.sunday_holidays",
+      "calculation": "holiday_pay",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_disciplinary_suspension[fourth-of-november-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_disciplinary_suspension[ognissanti-pubblici-esercizi-fipe-angem]"
+      ],
+      "remediation": "Recheck the linked tests against art. 131 c. 6 (2018 text, p. 103) when the text changes"
+    },
+    {
+      "id": "holiday_pay_in_sickness_or_injury",
+      "institute": "holiday_pay",
+      "variant": "in_sickness_or_injury",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 131 commi 1 e 4"
+      },
+      "discriminant": "in_sickness_or_injury",
+      "rule": "work_rules.sickness_rules.holiday; work_rules.insured_absence.injury.holiday",
+      "calculation": "holiday_pay",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_sickness_is_a_whole_day[easter-monday-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_the_list_of_the_clause_covers_no_other_holiday[pubblici-esercizi-fipe-angem]"
+      ],
+      "remediation": "Recheck the linked tests against art. 131 cc. 1 and 4 (2018 text, p. 102); the list is closed: 4 October (L. 151/2025) is not covered when the text changes"
+    },
+    {
       "id": "holiday_pay_november_fourth",
       "institute": "holiday_pay",
       "variant": "november_fourth",
@@ -912,6 +992,24 @@
         "tests/knowledge/ccnl_engine/compensation/test_fipe_november_fourth_text.py::test_the_fourth_of_november_on_the_rest_day[rest-on-another-day]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
+    },
+    {
+      "id": "holiday_pay_november_fourth_in_absence",
+      "institute": "holiday_pay",
+      "variant": "november_fourth_in_absence",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 133 comma 5"
+      },
+      "discriminant": "november_fourth_in_absence",
+      "rule": "work_rules.sickness_rules.holiday; work_rules.insured_absence.injury.holiday",
+      "calculation": "holiday_pay",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_sickness_is_a_whole_day[fourth-of-november-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_the_fourth_of_november_in_a_work_injury_is_a_whole_day[pubblici-esercizi-fipe-angem]"
+      ],
+      "remediation": "Recheck the linked tests against art. 133 c. 5 (2018 text, p. 104) when the text changes"
     },
     {
       "id": "holiday_pay_rest_day",
@@ -1115,6 +1213,24 @@
       "remediation": "Art. 141 (PDF p. 108): the working days of the leaves of arts. 138-140 are stated as a LeaveTakenEvent of the bucket giornate_permesso, paid a 26th of the table pay each and without a balance"
     },
     {
+      "id": "leave_permits_left_at_the_deadline",
+      "institute": "leave",
+      "variant": "permits_left_at_the_deadline",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 114 comma 12"
+      },
+      "discriminant": "permits_left_at_the_deadline",
+      "rule": "work_rules.leave_rules.permit_deadline",
+      "calculation": "leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_fipe_permit_deadline_text.py::test_the_hours_left_are_paid_in_september[ex-festivita-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/leave/test_fipe_permit_deadline_text.py::test_the_hours_left_are_paid_in_september[rol-pubblici-esercizi-fipe-angem]"
+      ],
+      "remediation": "Recheck the linked tests against art. 114 c. 12 (2018 text, p. 95) when the text changes"
+    },
+    {
       "id": "leave_renewal_fractional_months",
       "institute": "leave",
       "variant": "renewal_fractional_months",
@@ -1207,6 +1323,23 @@
         "tests/knowledge/ccnl_engine/absence/test_fipe_maternity_text.py::test_the_top_up_of_art_200"
       ],
       "remediation": "Recheck the linked test against art. 200 when the text changes"
+    },
+    {
+      "id": "maternity_seasonal_paid_by_inps",
+      "institute": "maternity",
+      "variant": "seasonal_paid_by_inps",
+      "source": {
+        "document_id": "fipe-renewal-2024-06-05",
+        "section": "Articolo 199 comma 10, rinnovo 2024"
+      },
+      "discriminant": "seasonal_paid_by_inps",
+      "rule": "work_rules.insured_absence.seasonal_advanced",
+      "calculation": "maternity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_fipe_seasonal_payer_text.py::test_inps_pays_the_maternity_of_a_seasonal_worker[pubblici-esercizi-fipe-angem-seasonal]"
+      ],
+      "remediation": "Recheck the linked tests against art. 199 c. 10 (renewal of 5 June 2024, p. 21) and D.L. 663/1979 art. 1 c. 6 when the text changes"
     },
     {
       "id": "meal_benefit_annex_c_contribution",
@@ -1481,11 +1614,20 @@
         "section": "Articolo 83"
       },
       "discriminant": "elastic_annual_indemnity",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem:part_time",
+      "rule": "work_rules.time_supplements.elastic_allowance",
       "calculation": "part_time",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Art. 83 c. 2 (PDF p. 82): 'in alternativa alle maggiorazioni dell'1,5%' the parties 'possono concordare un'indennità annuale in ogni caso pari ad almeno 120 euro', paid in monthly quotas: an amount set by an individual agreement, not by the CCNL. The 1.5% of art. 82 c. 6 is the default the engine pays; where the parties chose the indemnity, the caller states its monthly quota as an IndividualElement and posts no ELASTIC_PLACEMENT hours (maintainer decision of 2026-12-06, general criteria: options pay by default, rare cases through the closest existing input)"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_fipe_elastic_allowance_text.py::test_an_allowance_below_120_euro_is_refused",
+        "tests/knowledge/ccnl_engine/employment/test_fipe_elastic_allowance_text.py::test_the_allowance_is_paid_by_monthly_quotas[120]",
+        "tests/knowledge/ccnl_engine/employment/test_fipe_elastic_allowance_text.py::test_the_allowance_is_paid_by_monthly_quotas[150]",
+        "tests/knowledge/ccnl_engine/employment/test_fipe_elastic_allowance_text.py::test_the_allowance_replaces_the_one_and_a_half_percent[added-allowance]",
+        "tests/knowledge/ccnl_engine/employment/test_fipe_elastic_allowance_text.py::test_the_allowance_replaces_the_one_and_a_half_percent[added-premium]",
+        "tests/knowledge/ccnl_engine/employment/test_fipe_elastic_allowance_text.py::test_the_allowance_replaces_the_one_and_a_half_percent[moved-allowance]",
+        "tests/knowledge/ccnl_engine/employment/test_fipe_elastic_allowance_text.py::test_the_allowance_replaces_the_one_and_a_half_percent[moved-premium]",
+        "tests/knowledge/ccnl_engine/employment/test_fipe_elastic_allowance_text.py::test_the_thirteenth_pays_no_quota"
+      ],
+      "remediation": "Recheck the linked tests against art. 83 c. 2 (2018 text, p. 81) when the text changes; the caller states the yearly amount agreed in Employment.elastic_clause_allowance"
     },
     {
       "id": "part_time_elastic_hours",
@@ -1596,6 +1738,25 @@
         "tests/knowledge/ccnl_engine/fund/test_fipe_fondo_est_fixed_term_text.py::test_a_term_of_three_months_cannot_join"
       ],
       "remediation": "Named after art. 185 but about art. 186 c. 8 of the renewal of 5 June 2024 (p. 18), Fondo Est: recheck health_funds.fondo_est.fixed_term_opt_in at the next renewal. The months of the year not worked are read as those left after the end; the regulation of Fondo Est may set another year"
+    },
+    {
+      "id": "protected_leave_violence_extra_ninety",
+      "institute": "protected_leave",
+      "variant": "violence_extra_ninety",
+      "source": {
+        "document_id": "fipe-renewal-2024-06-05",
+        "section": "Congedi per le donne vittime di violenza di genere"
+      },
+      "discriminant": "violence_extra_ninety",
+      "rule": "work_rules.insured_absence.gender_violence",
+      "calculation": "protected_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fipe_gender_violence_text.py::test_a_day_past_the_ninety_added_is_refused[pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/absence/test_fipe_gender_violence_text.py::test_the_ninetieth_day_is_split[pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/absence/test_fipe_gender_violence_text.py::test_the_ninety_days_added_are_paid_by_the_employer[pubblici-esercizi-fipe-angem]"
+      ],
+      "remediation": "Recheck the linked tests against the renewal of 5 June 2024 (p. 3) when the text changes"
     },
     {
       "id": "seniority_increments_all_levels",
@@ -1736,6 +1897,23 @@
         "tests/knowledge/ccnl_engine/absence/test_fipe_insured_absence_text.py::test_carenza_is_paid_only_when_illness_exceeds_five_days"
       ],
       "remediation": "Recheck the linked test against Articolo 190 when the text changes"
+    },
+    {
+      "id": "sickness_seasonal_paid_by_inps",
+      "institute": "sickness",
+      "variant": "seasonal_paid_by_inps",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 190 comma 3 lettera a"
+      },
+      "discriminant": "seasonal_paid_by_inps",
+      "rule": "work_rules.sickness_rules.seasonal_advanced",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_fipe_seasonal_payer_text.py::test_inps_pays_the_sickness_of_a_seasonal_worker[pubblici-esercizi-fipe-angem-seasonal]"
+      ],
+      "remediation": "Recheck the linked tests against art. 190 c. 3 a) (2018 text, p. 134) and D.L. 663/1979 art. 1 c. 6 when the text changes"
     },
     {
       "id": "sunday_work_rest_elsewhere",
@@ -1879,6 +2057,41 @@
         "tests/knowledge/ccnl_engine/employment/test_fipe_apprentice_notice_text.py::test_first_notice_band_for_quadro_pays_four_months"
       ],
       "remediation": "Recheck the linked test against Articolo 209 when the text changes"
+    },
+    {
+      "id": "termination_notice_resignation_early_release",
+      "institute": "termination_notice",
+      "variant": "resignation_early_release",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 210 comma 3"
+      },
+      "discriminant": "resignation_early_release",
+      "rule": "work_rules.notice.early_end_indemnity",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_fipe_notice_start_and_early_end_text.py::test_the_employer_pays_the_days_it_took_off_a_resignation[pubblici-esercizi-fipe-angem]"
+      ],
+      "remediation": "Recheck the linked tests against art. 210 c. 3 (2018 text, p. 145) when the text changes"
+    },
+    {
+      "id": "termination_notice_start_after_sickness_or_ferie",
+      "institute": "termination_notice",
+      "variant": "start_after_sickness_or_ferie",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 209 comma 4"
+      },
+      "discriminant": "start_after_sickness_or_ferie",
+      "rule": "work_rules.notice.start_deferred_on_dismissal",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_fipe_notice_start_and_early_end_text.py::test_a_dismissal_notice_waits_for_the_end_of_the_absence[ferie-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/termination/test_fipe_notice_start_and_early_end_text.py::test_a_dismissal_notice_waits_for_the_end_of_the_absence[sickness-pubblici-esercizi-fipe-angem]"
+      ],
+      "remediation": "Recheck the linked tests against art. 209 c. 4 (2018 text, pp. 144-145) when the text changes"
     },
     {
       "id": "termination_pay_seniority_exclusion_2018_2021",

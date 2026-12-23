@@ -282,7 +282,7 @@ INPS pays the sickness and the maternity, paternity, parental and gender-violenc
 leave of a seasonal worker itself, unless the CCNL has the employer advance them
 (D.L. 663/1979 art. 1 c. 6). A contract is seasonal when `FixedTerm` states
 `naspi_exclusion` `SEASONAL` or `peak_period`. Where the clause of the CCNL was
-read (`seasonal_advanced`, today the two Turismo files) the payslip leaves the
+read (`seasonal_advanced`, today the Turismo and the Pubblici Esercizi files) the payslip leaves the
 indemnity out and keeps the integration; elsewhere the employer advances it with
 an `inps_seasonal_payer_unknown` notice.
 
@@ -513,6 +513,14 @@ inexact; incomplete with nothing paid when the CCNL accrues no leave
 (`termination_basis_not_sourced`, `permit_basis_not_sourced`), a bucket is
 overdrawn (`leave_taken_beyond_accrual`: the recovery is not sourced) or
 imported balances miss the leave (`missing_fact leave_balances`).
+
+A CCNL may let the employer withhold the ferie taken beyond the accrual
+(`leave_rules.termination.excess_recovery`, Autoscuole art. 22 c. 7). The
+employer states the choice in `EmploymentPeriod.recover_excess_ferie`: `True`
+withholds the days at the same day of pay, a negative item of the INPS, IRPEF
+and TFR base; `False` leaves them to the worker; not stated, the run settles no
+leave and has a `missing_fact recover_excess_ferie` blocker. A withholding above
+the pay of the run raises `OutOfScopeError` (`negative_net`).
 
 | CCNL | Ferie | Permits | Residual at termination |
 |---|---|---|---|
