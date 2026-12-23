@@ -277,15 +277,19 @@
       "institute": "base_salary",
       "variant": "levels_2025",
       "source": {
-        "document_id": "filctem-b282-ccnl-attivita-minerarie-2022-2025",
+        "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
         "section": "Art. 17 Minimi di Retribuzione"
       },
       "discriminant": "levels_2025",
       "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#levels",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Nine level salaries are stored; 2025 figures are not proof of 2026 renewal or of full classification. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and base_salary_levels_2025 via src/ccnl_engine/compensation with the quoted values; no exact node id established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_mining_renewal_text.py::test_the_pay_of_a_month[eight_march]",
+        "tests/knowledge/ccnl_engine/compensation/test_mining_renewal_text.py::test_the_pay_of_a_month[five_february]",
+        "tests/knowledge/ccnl_engine/compensation/test_mining_renewal_text.py::test_the_pay_of_a_month[five_march]"
+      ],
+      "remediation": "Recheck the tables at the next renewal (31 March 2028)."
     },
     {
       "id": "base_salary_monthly_173",
@@ -517,15 +521,18 @@
       "institute": "function_allowance",
       "variant": "quadro",
       "source": {
-        "document_id": "cnel-605-minerarie-2004",
-        "section": "Art. 15 c. 9"
+        "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+        "section": "Quadri; art. 15 c. 9"
       },
       "discriminant": "quadro",
-      "rule": "no matching bundle value or clause-specific engine computation for Art. 15 c. 9",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#levels",
       "calculation": "function_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values/rule for function_allowance/quadro (Art. 15 c. 9) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_mining_renewal_text.py::test_the_pay_of_a_month[quadro]",
+        "tests/knowledge/ccnl_engine/compensation/test_mining_renewal_text.py::test_the_pay_of_a_month[quadro_february]"
+      ],
+      "remediation": "Recheck the 90.00 at the next renewal."
     },
     {
       "id": "gender_violence_leave_statutory",
@@ -562,15 +569,15 @@
       "institute": "health_fund",
       "variant": "faschim_2011",
       "source": {
-        "document_id": "cnel-195",
-        "section": "8) Assistenza sanitaria complementare"
+        "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+        "section": "Assistenza sanitaria complementare"
       },
       "discriminant": "faschim_2011",
       "rule": "no matching bundle value or clause-specific engine computation for 8) Assistenza sanitaria complementare",
       "calculation": "health_fund",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the clause-specific values/rule for health_fund/faschim_2011 (8) Assistenza sanitaria complementare) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+      "remediation": "From 11 July 2025 the employer pays the whole BASE option of the worker (p. 5). The yearly amount is not in the signed text and FASIE prints none for this sector: add it to the bundle once a primary source states it."
     },
     {
       "id": "late_payment_interest_5",
@@ -1646,15 +1653,18 @@
       "institute": "supplementary_pension",
       "variant": "employer_2011",
       "source": {
-        "document_id": "cnel-195",
-        "section": "7) Previdenza complementare"
+        "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+        "section": "Previdenza complementare"
       },
       "discriminant": "employer_2011",
-      "rule": "no matching bundle value or clause-specific engine computation for 7) Previdenza complementare",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values/rule for supplementary_pension/employer_2011 (7) Previdenza complementare) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_mining_renewal_text.py::test_fondenergia_counts_the_function_allowance",
+        "tests/knowledge/ccnl_engine/compensation/test_mining_renewal_text.py::test_fondenergia_on_the_mining_industry"
+      ],
+      "remediation": "Recheck the rates of Fondenergia at the next renewal."
     },
     {
       "id": "supplementary_pension_pre_1993",
@@ -1676,15 +1686,17 @@
       "institute": "supplementary_pension",
       "variant": "voluntary",
       "source": {
-        "document_id": "cnel-605-minerarie-2004",
-        "section": "Relazioni industriali, 7) Previdenza complementare"
+        "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+        "section": "Previdenza complementare; point 7 of the text of 2004"
       },
       "discriminant": "voluntary",
-      "rule": "no matching bundle value or clause-specific engine computation for Relazioni industriali, 7) Previdenza complementare",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values/rule for supplementary_pension/voluntary (Relazioni industriali, 7) Previdenza complementare) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_mining_renewal_text.py::test_fondenergia_on_the_mining_industry"
+      ],
+      "remediation": "Recheck the rates of Fondenergia at the next renewal."
     },
     {
       "id": "termination_notice_impiegato",

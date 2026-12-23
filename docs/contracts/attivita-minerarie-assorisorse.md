@@ -6,7 +6,7 @@
 | **Sector** | Industria estrattiva - Miniere, cave, saline, metallurgia estrattiva |
 | **Family** | `materiali-estrattive` |
 | **Tax sector** | `industria` |
-| **Last renewal** | 2022-07-13 |
+| **Last renewal** | 2025-07-11 |
 | **Workers (est.)** | ~3000 |
 | **Ruleset version** | `2026.1` |
 | **Readiness** | 🧪 Exploratory |
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 54 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 93 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -49,9 +49,9 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Last renewal** | 2022-07-13 |
-| **Last review** | 2026-12-22 |
-| **Latest salary tranche** | 2025-01-01 |
+| **Last renewal** | 2025-07-11 |
+| **Last review** | 2026-12-23 |
+| **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
 
@@ -68,6 +68,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 40 sickness, CCNL Attività minerarie 2004 coordinated text (CNEL 605); renewals 2008-2025 checked for changes. | confirmed | Full net pay then half, 8/10/12 months over 36 by service; pay restarts after 5 months without sickness, at day 21 of a hospital stay, 12 months after full pay ended. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The termination notice of parte operai art. 20, parte intermedi art. 6 and parte impiegati art. 14, from a proposal by gpt-6-sol on the CNEL text and the renewals to 2025. | confirmed | The quotes and the two tables match the decoded CNEL text (sha256 of the original recorded); the level mapping follows parte comune art. 12. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 40 c. 13 of the coordinated text of 6 July 2004 (CNEL 605): the seniority of the three treatments. | corrected | Corrected: 'fino a 3 anni', 'fino a 6 anni' and 'oltre 6 anni': 37 and 73 to 36 and 72 months.<br>The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The whole ipotesi of renewal of 11 July 2025 (8 pages, read on the page images): minimi, quadri, pension and health funds, classification, duration. | corrected | The tables stopped at 1 January 2025: the four tranches of the renewal (December 2025, March 2026, January 2027, January 2028) are added. Level 5 was paid EUR 80.00 a month too little from March 2026.<br>The indennità di funzione of level 1S was missing: 70.00 from 2020, 90.00 with the renewal.<br>Fondenergia is added: employer 4%, worker 1.20%.<br>The base of the first tranche differs by one to five cents from the table of 2025 stored for levels 1S, 3, 4 and 6 (2022 text, p. 9): both are kept as printed.<br>The commission on the classification was to end by April 2026 (p. 5): no result was found, the levels stay as they are. No una tantum in the text. |
 
 ## Salary table
 
@@ -75,15 +76,15 @@ Latest effective values per level (monthly gross, EUR).
 
 | Level | Description | Base salary (monthly) | Effective from |
 |---|---|---:|:---:|
-| `1S` | Livello 1 Super - Quadri direttivi e tecnici di alta specializzazione | € 3,037.95 | 2025-01-01 |
-| `1` | Livello 1 - Impiegati direttivi e tecnici specializzati | € 2,991.12 | 2025-01-01 |
-| `2` | Livello 2 - Impiegati di concetto e operai altamente specializzati | € 2,768.11 | 2025-01-01 |
-| `3` | Livello 3 - Impiegati d ordine e operai specializzati | € 2,460.22 | 2025-01-01 |
-| `4` | Livello 4 - Operai qualificati e addetti a mansioni specifiche | € 2,228.15 | 2025-01-01 |
-| `5` | Livello 5 - Operai comuni con autonomia operativa | € 2,103.19 | 2025-01-01 |
-| `6` | Livello 6 - Operai comuni | € 1,981.71 | 2025-01-01 |
-| `7` | Livello 7 - Operai generici con mansioni semplici | € 1,856.57 | 2025-01-01 |
-| `8` | Livello 8 - Operai ausiliari e addetti a cernita | € 1,705.38 | 2025-01-01 |
+| `1S` | Livello 1 Super - Quadri direttivi e tecnici di alta specializzazione | € 3,412.16 | 2028-01-01 |
+| `1` | Livello 1 - Impiegati direttivi e tecnici specializzati | € 3,345.32 | 2028-01-01 |
+| `2` | Livello 2 - Impiegati di concetto e operai altamente specializzati | € 3,093.22 | 2028-01-01 |
+| `3` | Livello 3 - Impiegati d ordine e operai specializzati | € 2,742.56 | 2028-01-01 |
+| `4` | Livello 4 - Operai qualificati e addetti a mansioni specifiche | € 2,476.27 | 2028-01-01 |
+| `5` | Livello 5 - Operai comuni con autonomia operativa | € 2,334.19 | 2028-01-01 |
+| `6` | Livello 6 - Operai comuni | € 2,195.59 | 2028-01-01 |
+| `7` | Livello 7 - Operai generici con mansioni semplici | € 2,053.35 | 2028-01-01 |
+| `8` | Livello 8 - Operai ausiliari e addetti a cernita | € 1,876.49 | 2028-01-01 |
 
 ## Seniority increments
 
@@ -271,13 +272,14 @@ Each simplification below is a model limitation of the registry. An open limitat
 | Document | Kind | Date | URL |
 |---|---|---|---|
 | https://www.filctemcgil.it/images/download/CONTRATTI/miniere/220713_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202022-2025.pdf | associazione | 2022-07-13 | [↗](https://www.filctemcgil.it/images/download/CONTRATTI/miniere/220713_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202022-2025.pdf) |
+| Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL | associazione | 2025-07-11 | [↗](https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf) |
 
 ??? note "Coverage notes"
-    SALARY MODEL: conglobated. Art. 17 shows Minimi di Retribuzione as a single total amount per level with no separate contingenza column. base_salary = total monthly minimum; fixed_allowances = [] for all levels.
+    SALARY MODEL: conglobated. Art. 17 shows Minimi di Retribuzione as a single total amount per level with no separate contingenza column. base_salary = total monthly minimum; the only fixed allowance is the indennità di funzione of level 1S.
     
-    SALARY PERIODS: 4 tranches — baseline 2022-04-01 (pre-increase values); I tranche 2023-01-01; II tranche 2023-12-01; III tranche 2025-01-01. IPCA 9% applied over contract duration 2022-2025.
+    SALARY PERIODS: renewal of 13 July 2022, 2022-04-01 (before the increases), 2023-01-01, 2023-12-01, 2025-01-01; renewal of 11 July 2025, 2025-12-01, 2026-03-01, 2027-01-01, 2028-01-01.
     
-    SIGNATORIES: ASSORISORSE (Risorse Naturali ed Energie Sostenibili) + FILCTEM-CGIL + FEMCA-CISL + UILTEC-UIL. Agreement signed Roma, 13 luglio 2022. Renews CCNL 11 aprile 2019.
+    SIGNATORIES: ASSORISORSE (Risorse Naturali ed Energie Sostenibili) + FILCTEM-CGIL + FEMCA-CISL + UILTEC-UIL. Renewal signed Roma, 11 luglio 2025, for 1 April 2025 to 31 March 2028; renews the CCNL of 13 July 2022.
     
     HOURLY DIVISOR: 173 assumed (40h/week x 52/12 = 173.33 standard industria convention). Not explicitly confirmed from scanned PDF — verify against Art. orario.
     
@@ -290,6 +292,10 @@ Each simplification below is a model limitation of the registry. An open limitat
     Fraction of a month of the extra-month ratei: art. 11 c. 4 of the operai gives 'tanti 12simi della gratifica natalizia quanto sono i mesi di servizio prestato' without saying when a fraction of a month counts, and the accordo interconfederale of 27 October 1946 (art. 17) is silent too; the apprentices have a clause (n. 10, more than 15 days) the engine does not tell apart. For the operai and an undeclared category the engine default (at least 15 days) applies with a missing source, so a run with a partial month is not payable. A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule).
     
     DAILY QUOTA (CNEL 605, operai art. 9 c. 5 and art. 10 c. 2, impiegati art. 6 c. 2, intermedi art. 8): a day is the monthly pay over 25, counted on the Mondays to Saturdays as the twenty-sixth is, never more than one monthly pay. The engine used to refuse a partly employed month, the sick days and an unpaid absence under this quota; they are now derived from the text: a hire or termination mid-month is paid in daily quotas, the operai deducting the absent days once the days present reach half the month; an unpaid absence of whole days is deducted at a 25th a day ('detrazione ... delle quote giornaliere corrispondenti alle assenze'), a fix of the earlier refusal; the sick days take the same quota.
+    
+    RATIFICATION: the signed text of 11 July 2025 is an ipotesi whose reservation was to be lifted by 31 July 2025 (art. 53). No document of the parties lifting it was found on 23 December 2026. The tables are in force here on this evidence: Fondenergia applies the new employer rate of the CCNL Attività Minerarie (scheda in force from 24 September 2026), and the pay tables published for the sector are those of the ipotesi.
+    
+    HEALTH FUND: from 11 July 2025 the employer pays the whole contribution of the BASE option for the worker alone; a higher option or the family is on the worker (p. 5). The yearly amount is not in the signed text, and the Piano sanitario 2026 of FASIE prints none for this sector (p. 12): the employer cost is not modelled and the worker owes nothing for the BASE option.
     
 
 ## Raw data
