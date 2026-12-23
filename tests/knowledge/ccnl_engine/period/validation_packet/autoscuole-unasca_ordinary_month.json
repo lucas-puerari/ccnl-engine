@@ -1,0 +1,173 @@
+{
+  "_description": "autoscuole-unasca level 4, 2026: Ordinary month, full time, compared with an independent payroll program on synthetic data. The pay was entered by us.",
+  "artifact": {
+    "id": "pagheopen-02.80.34/autoscuole-unasca/4-2026-06",
+    "kind": "provider_output",
+    "sha256": "998dfab0f273d443487c0375fadd7a3bf308b8c7efc67111b050959b97ebf365"
+  },
+  "provenance": {
+    "source": "June 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 130 (Autoscuole), level 4, after January to May with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
+    "obtained_on": "2026-12-23",
+    "independence": "Independent software with its own tax tables, not derived from ccnl-engine. The pay was entered by us, so the packet confirms neither the base salary nor the gross that follows from it: the provider table of detail 130 stops at November 2014 (902.07 + 442.41 + 10.33 = 1354.81), and 155.00 was added by hand to reach the 1509.81 of the signed text (p. 60 and the correction of 14 March 2023). Its other contract, detail 418, has 1618.31 at level 4 from March 2023, with no source found; it was not used. Entered by hand too: 16.00 and 3.00, the elements of a firm that pays neither Fondo EST (art. 46) nor the Ente bilaterale (p. 7, point 4). Its only INPS rows for terziario date from 2019, so the run used a rate row entered from the INPS circular, the source the engine reads: the INPS totals are not counted. Working time: 39 hours, days of 7.8 hours, monthly pay over 22 days and 170 hours, the values of detail 130 and of art. 13 c. 3; the pay is monthly, so they move no contribution, tax or TFR.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
+  },
+  "inputs": {
+    "scenario": "ordinary_month",
+    "ccnl_id": "autoscuole-unasca",
+    "level_code": "4",
+    "year": 2026,
+    "month": 6,
+    "headcount": 20,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "hired_on": "2025-01-01",
+    "weekly_hours": 39,
+    "full_time_weekly_hours": 39,
+    "regione": "IT-25",
+    "comune_belfiore": "A005",
+    "prior_year_employment_income": "30000.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "seniority_months": 17,
+    "seniority_as_of": "2026-06-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": [],
+    "provincial_pay_element": false,
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "2000.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january"
+  },
+  "outputs": [
+    {
+      "output": "base_salary",
+      "value": "1057.07",
+      "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "Entered by us, not a value of the provider: its table stops at 2014."
+    },
+    {
+      "output": "gross",
+      "value": "1528.81",
+      "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "Provider 1528.81, one daily line 69.49136 x 22. It is the sum of the pay entered by us, 1509.81 + 16.00 + 3.00: not independent."
+    },
+    {
+      "output": "employee_contributions",
+      "value": "149.18",
+      "perimeter": "INPS contributions withheld from the worker in the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "Provider 149.18 computed on a rate row taken from the INPS circular the engine reads, not on a provider row: not independent."
+    },
+    {
+      "output": "employer_contributions",
+      "value": "461.93",
+      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "Provider 460.43 computed on a rate row taken from the INPS circular the engine reads, not on a provider row: not independent. The engine adds 1.50, the 10% INPS solidarity contribution on the 14.99 the employer owes the pension fund for every worker."
+    },
+    {
+      "output": "tax",
+      "value": "95.45",
+      "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 94.99 against 95.45, both on the taxable 1379.63 (gross tax 317.31) and with an art. 13 TUIR work deduction of 30/365. PagheOpen presumes 14 x 1379.63 = 19314.82: deduction 2705.03, 222.33 in June. The engine presumes 62.00 more, the taxable part of the 68.63 it paid in April: deduction 2699.33, 221.86. The 68.63 is owed by art. 11 c. 4 of the CCNL of 28 February 2023 (p. 15): 'Per le festività di cui al punto b) cadenti di sabato o di domenica o in altre festività è dovuta, in aggiunta alla retribuzione mensile, la retribuzione globale di una giornata'; 25 April, number 4 of point b), was a Saturday. The provider pays no quota for a holiday 'in giorno a zero ore (es: sabato)'."
+    },
+    {
+      "output": "net",
+      "value": "1350.40",
+      "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 1361.90 against 1350.40: 0.46 is the tax output, 11.04 the tax-free sum of L. 207/2024 art. 1 c. 4. PagheOpen pays 77.26, 4.8% of 19314.82 over 12 months; the engine 66.22, 4.8% of the 1379.63 of the month, and the rest with the 13th and the 14th. AdE circ. 4/E of 16 May 2025, pp. 14-15: the employer 'riconosce la somma spettante applicando tale percentuale al reddito effettivamente corrisposto mensilmente'."
+    },
+    {
+      "output": "tfr",
+      "value": "105.60",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "PagheOpen 105.60 for the ordinary sheet: 1528.81 / 13.5 - 0.5% x 1528.81, as in each month from January to May. Its June total, 158.40, also holds 52.80 of its 14th sheet, 764.40 / 13.5 - 0.5% x 764.40: half a 14th, because its history starts in January 2026. The comparison found an error of the engine, which left the 3.00 out of the base; art. 33 c. 8 (p. 35) takes in 'qualsiasi importo erogato in maniera fissa e continuativa'."
+    },
+    {
+      "output": "employer_cost",
+      "value": "2111.33",
+      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "The provider stores no employer cost, and its INPS is not independent."
+    }
+  ],
+  "review": {
+    "reviewer": "claude-opus-5-6",
+    "date": "2026-12-23",
+    "owner": "maintainer",
+    "review_by": "2027-06-23"
+  },
+  "versions": {
+    "engine": "0.6.0",
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34"
+  },
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "tax": "94.99",
+      "net": "1361.90",
+      "tfr": "105.60"
+    },
+    "pending": [
+      "base_salary",
+      "gross",
+      "employee_contributions",
+      "employer_contributions",
+      "employer_cost"
+    ],
+    "progressivi": {
+      "opening": "zero_balances_at_january",
+      "jan_may": "January to May computed in PagheOpen with the same inputs",
+      "june": "compared run"
+    },
+    "excluded_items": [
+      "pay entered by us: no evidence for the base salary and the gross",
+      "INPS totals computed on a rate row taken from the engine's source",
+      "the provider's 14th sheet of June, a run of its own in the engine",
+      "no employer cost total in the provider"
+    ],
+    "perimeter": {
+      "tax": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "net": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tfr": "TFR accrued in the run, kept by the employer or paid to a fund"
+    },
+    "tolerances": {
+      "tax": "0.01",
+      "net": "0.01",
+      "tfr": "0.01"
+    },
+    "date": "2026-12-23",
+    "reason": "Same synthetic inputs computed by an independent payroll program",
+    "closure_evidence": "TFR equal; tax differs by 0.46, the holiday of Saturday 25 April (art. 11 c. 4, p. 15); net by that and by 11.04 of the tax-free sum (AdE circ. 4/E/2025, pp. 14-15)",
+    "artifact_sha256": "998dfab0f273d443487c0375fadd7a3bf308b8c7efc67111b050959b97ebf365",
+    "provider_version": "PagheOpen 02.80.34"
+  }
+}
