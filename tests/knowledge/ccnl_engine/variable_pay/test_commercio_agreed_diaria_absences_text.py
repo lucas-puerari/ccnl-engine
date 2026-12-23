@@ -43,8 +43,8 @@ Days no event states (``agreed_diaria_days``), a 26th each: Tuesday 2 June
 Sickness INPS does not recognise, 2 to 6 March: the waiting days 255.81; for
 the other two the employer keeps its 50% of 132.08 = 66.04, but the half of the
 diaria, which INPS never pays, is due whole: 38.46, 104.50 in all.  Since 1
-October, average 3,000, March at half pay: 1,500 / 2 = 750.00 with the 66.04 of
-30 and 31 March, 816.04.
+October, average 3,000, March at half pay: 1,500 / 2 = 750.00, the half of
+1,717.04 being below the INPS share.
 """
 
 from __future__ import annotations
