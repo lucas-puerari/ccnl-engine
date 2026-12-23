@@ -40,6 +40,7 @@ from ccnl_engine.pay_item.policies import PolicyContext
 from ccnl_engine.pay_item.services import (
     _apply_extra_month_policy,
 )
+from ccnl_engine.period.context.agreement.category.services import with_premiums
 from ccnl_engine.period.context.agreement.services import load_contract
 from ccnl_engine.period.context.outcome.services import with_outcomes
 from ccnl_engine.period.context.request.chain import (
@@ -146,7 +147,7 @@ def build_context(
     Returns:
         The run context.
     """
-    contract = load_contract(request, repo)
+    contract = with_premiums(load_contract(request, repo), request, repo)
     request = with_contract_full_time(request, contract)
     competence, fiscal_year = contract.tctx.competence, contract.tctx.fiscal_year
     worker_category = resolve_worker_category(

@@ -189,4 +189,4 @@ def test_a_later_run_of_the_month_does_not_read_the_amount() -> None:
     result = _run(request)
 
     assert "service_percentage_pay_unknown" not in _codes(result)
-    assert result.period_gross == Decimal("1184.88")
+    assert result.period_gross == Decimal("1231.15")

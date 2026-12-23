@@ -251,7 +251,8 @@ reported (`notice_worker_debt_residual`); its resignation band needs the
 same facts as a dismissal (a CCNL notice, the service, the role when a band
 of the level is for roles), else the issue of the missing fact and no debt
 stated. A level whose every band is for some categories (Tabacco art. 39:
-level 3B holds impiegati and operai) needs the worker's category
+level 3B holds impiegati and operai), those of a role the worker does not
+hold left out (Vetro art. 73: the qualifica speciale), needs the category
 (`Employment.category`); without it the run raises
 `notice_category_unknown`. A band in working days on an unstated week
 (`Employment.full_time_week_days`) counts six days and adds
@@ -273,7 +274,10 @@ twelve. An allowance paid twelve times a year adds no rateo, an EDR paid in
 the 13th and not in the 14th adds one, and the seniority none for an extra
 month it does not enter. It is taxed apart (art. 17 c. 1 lett. a
 TUIR), net of its employee INPS, at the rate of the TFR settlement of the
-run (art. 19 c. 2); its INPS is no deduction of the ordinary taxable.
+run (art. 19 c. 2); its INPS is no deduction of the ordinary taxable. That
+INPS is the share of the employee INPS of the run in proportion to the
+indemnity, not a second computation: an indemnity that is all the pay of the
+run takes the whole of it, and the ordinary taxable is zero.
 Without a TFR settlement taxed in the run, nothing is withheld on it and the
 run raises `notice_indemnity_tax_rate_unknown`. An employer that is not a
 withholding agent (a household, for the domestic CCNLs) withholds nothing on

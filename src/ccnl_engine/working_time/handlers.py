@@ -38,7 +38,7 @@ from ccnl_engine.pay_item.treatment.models import EventTreatment
 from ccnl_engine.regime.handlers import (
     apply_preferential_regime,
 )
-from ccnl_engine.working_time.services import resolve_work_event
+from ccnl_engine.working_time.category.services import resolve_worked_event
 from ccnl_engine.working_time.tourism.services import special_supplement_lines
 
 
@@ -145,7 +145,7 @@ def _handle_standard(
     limitations: tuple[str, ...] = ()
     apart = _ZERO
     if not isinstance(event, (SickLeaveEvent, BonusEvent)):
-        resolved = resolve_work_event(event, ctx.overtime_bands, ctx.hourly)
+        resolved = resolve_worked_event(event, ctx.overtime_bands, ctx.hourly)
         event = resolved.event
         decisions.extend(resolved.decisions)
         issues.extend(resolved.issues)

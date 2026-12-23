@@ -43,7 +43,7 @@ def march_run(
     level: str,
     category: WorkerCategory | None,
     *events: WorkEvent,
-    roles: frozenset[str] = frozenset(),
+    roles: frozenset[str] | None = frozenset(),
     period: EmploymentPeriod | None = None,
     contract: Permanent | Apprentice | None = None,
 ) -> PeriodResult:

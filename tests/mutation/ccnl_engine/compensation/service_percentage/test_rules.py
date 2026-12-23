@@ -102,3 +102,14 @@ def test_the_pay_of_a_role_is_one_of_the_two() -> None:
         "percentualista": Decimal("13.70"),
         "other": Decimal(14),
     }
+
+
+def test_the_extra_months_keep_the_scatti() -> None:
+    """The exclusion of art. 184 c. 1 is not of this staff."""
+    paid = with_service_percentage(_FIPE, _WAITER, "4").parameters
+
+    kept = _FIPE.parameters.seniority_increments
+    assert kept.excluded_from_extra_months
+    assert paid.seniority_increments == kept.model_copy(
+        update={"excluded_from_extra_months": ()}
+    )

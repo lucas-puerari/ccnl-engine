@@ -24,13 +24,20 @@ from ccnl_engine.contribution.results import (
     ContributionBreakdown,
     ContributionComponent,
 )
+from ccnl_engine.events import BonusEvent, NoticeIndemnityEvent
 from ccnl_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
     FixedTerm,
     Permanent,
+    SeniorityFact,
+    SenioritySource,
+    TerminationCause,
     WeeklyHours,
+    WorkerCategory,
 )
+from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
+from tests.integration.ccnl_engine.irpef.declaration.builders import RENEWAL_WAIVED
 from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
     employment_only,
 )
@@ -39,6 +46,7 @@ from tests.knowledge.ccnl_engine.support import regular_period
 
 if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
+    from ccnl_engine.event.types import WorkEvent
 
 _YOUNGEST = date(2015, 4, 2)
 
@@ -49,6 +57,8 @@ def _run(
     hired: date = date(2025, 1, 1),
     month: int = 1,
     contract: Permanent | FixedTerm | None = None,
+    events: tuple[WorkEvent, ...] = (),
+    prior_year: PriorYearTaxFacts = RENEWAL_WAIVED,
 ) -> PeriodResult:
     employment = Employment(
         ccnl_id="commercio-confcommercio",
@@ -59,7 +69,11 @@ def _run(
         mothers_exemption=exemption,
     )
     return regular_period(
-        employment=employment, month=month, current_year=employment_only()
+        employment=employment,
+        month=month,
+        current_year=employment_only(),
+        events=events,
+        prior_year=prior_year,
     )
 
 
@@ -162,3 +176,60 @@ def test_domestic_work_is_rejected() -> None:
             current_year=employment_only(),
             contributable_hours=ContributableHours(Decimal(108)),
         )
+
+
+@pytest.mark.parametrize(
+    ("exemption", "inps", "share"),
+    [(None, "587.94", "207.74"), (MothersExemption(_YOUNGEST), "337.94", "119.41")],
+    ids=["plain", "exempted"],
+)
+def test_the_notice_shares_the_exemption(
+    exemption: MothersExemption | None, inps: str, share: str
+) -> None:
+    """The indemnity is taxed net of the INPS the worker pays on it.
+
+    2,129.25 of the 6,026 of the run: 587.94 x 2,129.25 / 6,026 = 207.74,
+    and with the 250.00 of the exemption 337.94 x 2,129.25 / 6,026 = 119.41.
+    """
+    hired, end = date(2018, 1, 1), date(2026, 3, 31)
+    employment = Employment(
+        ccnl_id="commercio-confcommercio",
+        level_code="4",
+        category=WorkerCategory.IMPIEGATO,
+        seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+        employment_period=EmploymentPeriod(
+            hired, end, ended_by=TerminationCause.DISMISSAL, just_cause=False
+        ),
+        contract_type=Permanent(),
+        mothers_exemption=exemption,
+    )
+
+    result = regular_period(
+        employment=employment, month=3, events=(NoticeIndemnityEvent(end),)
+    )
+
+    (tax,) = (d.inputs for d in result.decisions if "indemnity" in d.inputs)
+    assert result.contribution_breakdown.employee == Decimal(inps)
+    assert tax["indemnity"] == Decimal("2129.25")
+    assert tax["employee_inps"] == Decimal(share)
+    assert result.closing_state.cash.earnings.taxable == Decimal("6025.65") - Decimal(
+        inps
+    ) - (Decimal("2129.25") - Decimal(share))
+
+
+def test_the_productivity_bonus_shares_the_exemption() -> None:
+    """3,000 of the 4,784 of the run: 217.75 x 3,000 / 4,784 = 136.55 of INPS.
+
+    The ordinary pay takes the other 81.20: 1,783.75 - 81.20 = 1,702.55.
+    """
+    bonus = BonusEvent(date(2026, 3, 31), Decimal(3000), kind="productivity_bonus")
+
+    result = _run(
+        MothersExemption(_YOUNGEST),
+        month=3,
+        events=(bonus,),
+        prior_year=PriorYearTaxFacts(employment_income=Decimal(20000)),
+    )
+
+    assert result.contribution_breakdown.employee == Decimal("217.75")
+    assert result.closing_state.cash.earnings.taxable == Decimal("1702.55")

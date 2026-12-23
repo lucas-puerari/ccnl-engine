@@ -21,7 +21,13 @@ from ccnl_engine.compensation.hourly.absence.models import AbsencePercentage
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
-__all__ = ["HourlyPay", "HourlyPercentage", "HourlyRate", "PercentageSettlement"]
+__all__ = [
+    "HourlyPay",
+    "HourlyPercentage",
+    "HourlyRate",
+    "PercentageSettlement",
+    "SubsectorRise",
+]
 
 _ZERO = Decimal(0)
 _ONE = Decimal(1)
@@ -146,6 +152,27 @@ class HourlyRate(BaseModel):
     rate: TimeSeries
 
 
+class SubsectorRise(BaseModel):
+    """A rise of the selected hourly rates in some sub-sectors.
+
+    Pubblici esercizi art. 164 c. 4: "Il personale extra assunto negli
+    stabilimenti balneari [...] ha diritto alla retribuzione maggiorata del
+    20 per cento".
+
+    Attributes:
+        subsectors: Codes of the sub-sectors (``EmployerProfile.subsector``).
+        rate: Share of the hourly rate added to it, the elements the caller
+            states on top included.
+        provenance: Source of the clause.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    subsectors: tuple[str, ...] = Field(min_length=1)
+    rate: Decimal = Field(gt=_ZERO, le=_ONE)
+    provenance: RuleProvenance
+
+
 class HourlyPay(BaseModel):
     """Worker categories the CCNL pays by the hour.
 
@@ -159,6 +186,7 @@ class HourlyPay(BaseModel):
         categories: Worker categories paid by the hour without a stated role.
         rates: Hourly rates selected by caller-stated role and level. These
             take precedence over category-based monthly pay divided by hours.
+        subsector_rise: Rise of ``rates`` in some sub-sectors, if any.
         percentages: Percentages of the hourly elements on the same hours.
         holiday_hours: Hours paid per caller-stated eligible holiday, separately
             from hours actually worked.  ``None`` when no rule is encoded.
@@ -189,6 +217,7 @@ class HourlyPay(BaseModel):
 
     categories: tuple[WorkerCategory, ...] = ()
     rates: tuple[HourlyRate, ...] = ()
+    subsector_rise: SubsectorRise | None = None
     percentages: tuple[HourlyPercentage, ...] = ()
     holiday_hours: Decimal | None = Field(default=None, gt=0)
     holiday_hours_by_level: dict[str, Decimal] = Field(default_factory=dict)
@@ -214,6 +243,9 @@ class HourlyPay(BaseModel):
             self.minimum_service_provenance is None
         ):
             msg = "a minimum per service requires its own provenance"
+            raise ValueError(msg)
+        if self.subsector_rise is not None and not self.rates:
+            msg = "a sub-sector rise needs rates to raise"
             raise ValueError(msg)
         if not self.categories and not self.rates:
             msg = "hourly_pay needs categories or rates"
