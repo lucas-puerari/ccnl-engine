@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
 from ccnl_engine.errors import InvalidInputError
@@ -11,7 +11,7 @@ from ccnl_engine.errors import InvalidInputError
 if TYPE_CHECKING:
     from ccnl_engine.sickness.models import SicknessEpisode
 
-__all__ = ["SicknessHistory", "relapse_chain"]
+__all__ = ["SicknessHistory", "relapse_chain", "unbroken_since"]
 
 _FEATURE = "sickness"
 _OWNER = "SicknessEpisode"
@@ -32,6 +32,22 @@ def relapse_chain(
             break
         chain.append(found)
     return tuple(chain)
+
+
+def unbroken_since(episode: SicknessEpisode, history: SicknessHistory) -> date:
+    """Return the first day of the sickness ``episode`` goes on without a break.
+
+    A recorded episode that ends the day before another starts leaves no day of
+    work between them, whether the illness is the same or not.
+
+    Returns:
+        The start of ``episode``, or of the first episode next to it.
+    """
+    since = episode.started_on
+    for earlier in reversed(history.earlier(episode)):
+        if earlier.ended_on == since - timedelta(days=1):
+            since = earlier.started_on
+    return since
 
 
 @dataclass(frozen=True)

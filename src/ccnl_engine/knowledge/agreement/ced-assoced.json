@@ -2680,7 +2680,7 @@
     "effective_until": null,
     "source": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
     "verification_status": "unverified",
-    "source_hash": "f274de480ddcecfc3542f4ac556f0831bf2f44933fb1fb0d75894e1162e5c67e",
+    "source_hash": "fc795e079163c68e7d4cb26bb4d055a62bd4005a074c2248c72e43a75bdf1c1f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3479,7 +3479,8 @@
           "verified_at": "2026-12-23T18:18:22Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-ced-sickness-measures"
-        }
+        },
+        "note": "The page does not say to which calendar year a sickness over 1 January belongs: it has its rank in the year it begins and is not counted in the next (general criterion). OTHER READING: it counts in the next year too, so the third sickness that begins in that year is the fourth, three waiting days at 99.94 in place of 199.88 at level 4 in March 2026."
       },
       "day_bands": [
         {

@@ -80,7 +80,7 @@ def _fondo_est(result: PeriodResult) -> dict[str, Decimal]:
     return {
         e.entry_id.split("_2026-")[0] + e.entry_id.rsplit("regular", 1)[-1]: e.amount
         for e in result.ledger_entries
-        if e.entry_id.startswith("fondo_est")
+        if e.entry_id.removeprefix("allowance_").startswith("fondo_est")
     }
 
 

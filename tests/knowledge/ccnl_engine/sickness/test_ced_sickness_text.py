@@ -28,6 +28,10 @@ Level 4, full time, 20 employees.  The worker pays INPS 9.75667% (9.19 + 0.30 +
   day, half of it 34.50.  Waiting days to the 5th; INPS pays the 6th, a Sunday,
   and the 7th, 69.01, more than 75% of the one day of pay.  The Immacolata
   reaches 68.25 gross: 34.50 of INPS and 33.75, not 30.02 on the net measure.
+- 31 December 2025 to 9 January 2026: a sickness has its rank in the year it
+  begins.  The second and third waiting days are in January, 133.25: the 1st, a
+  holiday, stays whole and the 2nd follows the rank, 66.63 + 33.31 = 99.94 for
+  the fourth of 2025 and 66.63 for the sixth.  The count of 2026 leaves it out.
 - A sickness of three days after an injury: 199.88, and 60% of the three days
   after the injury, 119.93 (art. 147).
 """
@@ -77,12 +81,13 @@ def _run(
     sick: SicknessEpisode,
     *earlier: SicknessEpisode,
     injury: WorkInjuryEvent | None = None,
+    month: int | None = None,
 ) -> PeriodResult:
     opening = PeriodState.zero()
     accrual = replace(opening.accrual, sickness_episodes=earlier)
     return run(
         "regular",
-        sick.started_on.month,
+        month or sick.started_on.month,
         ccnl="ced-assoced",
         events=(sick,) if injury is None else (injury, sick),
         employment={"level_code": "4", "category": WorkerCategory.IMPIEGATO},
@@ -96,8 +101,12 @@ def _waiting(result: PeriodResult) -> Decimal:
     )
 
 
-def _earlier(count: int) -> list[SicknessEpisode]:
-    return [_sick(date(2026, 1, 5) + timedelta(days=7 * n), 2) for n in range(count)]
+def _across() -> SicknessEpisode:
+    return _sick(date(2025, 12, 31), 10)
+
+
+def _earlier(count: int, year: int = 2026) -> list[SicknessEpisode]:
+    return [_sick(date(year, 1, 5) + timedelta(days=7 * n), 2) for n in range(count)]
 
 
 def test_a_week_of_sickness() -> None:
@@ -122,6 +131,7 @@ def test_the_whole_pay_is_back_from_day_21() -> None:
 @pytest.mark.parametrize(
     ("before", "paid"),
     [
+        pytest.param(0, "199.88", id="first"),
         pytest.param(2, "199.88", id="third"),
         pytest.param(3, "99.94", id="fourth"),
         pytest.param(4, "99.94", id="fifth"),
@@ -132,6 +142,34 @@ def test_the_whole_pay_is_back_from_day_21() -> None:
 def test_the_waiting_days_by_rank_in_the_year(before: int, paid: str) -> None:
     """100% up to the third sickness, 50% for two more, then nothing."""
     result = _run(_sick(date(2026, 3, 2), 3), *_earlier(before))
+
+    assert _waiting(result) == Decimal(paid)
+
+
+@pytest.mark.parametrize(
+    ("before", "paid"),
+    [
+        pytest.param(2, "133.25", id="third"),
+        pytest.param(3, "99.94", id="fourth"),
+        pytest.param(5, "66.63", id="sixth"),
+    ],
+)
+def test_a_sickness_over_two_years_keeps_its_rank(before: int, paid: str) -> None:
+    """The waiting days of January by the rank in 2025."""
+    result = _run(_across(), *_earlier(before, year=2025), month=1)
+
+    assert _waiting(result) == Decimal(paid)
+
+
+@pytest.mark.parametrize(
+    ("in_the_year", "paid"),
+    [(2, "199.88"), (3, "99.94")],
+    ids=["third-of-2026", "fourth-of-2026"],
+)
+def test_a_new_year_starts_the_count_again(in_the_year: int, paid: str) -> None:
+    """The sickness that began in December 2025 has no rank in 2026."""
+    later = [_sick(date(2026, 1, 19) + timedelta(days=7 * n), 2) for n in range(3)]
+    result = _run(_sick(date(2026, 3, 2), 3), _across(), *later[:in_the_year])
 
     assert _waiting(result) == Decimal(paid)
 

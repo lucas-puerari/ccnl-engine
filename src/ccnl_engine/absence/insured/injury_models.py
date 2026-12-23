@@ -11,7 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.absence.insured.injury_hourly import HourlyInjuryIntegration
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.holiday.models import SicknessHoliday
-from ccnl_engine.sickness.window.rules import months_after
+from ccnl_engine.sickness.window.rules import day_after_months
 
 
 class InjuryIntegrationBand(BaseModel):
@@ -44,7 +44,7 @@ class InjuryIntegrationBand(BaseModel):
             months after the day that follows it.
         """
         if self.month_from is not None:
-            return months_after(injury_on + timedelta(days=1), self.month_from)
+            return day_after_months(injury_on + timedelta(days=1), self.month_from)
         return injury_on + timedelta(days=self.day_from or 0)
 
 
