@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 83 verified / 16 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 86 verified / 13 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -73,6 +73,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 43 notice and art. 44 c. 2, CCNL 2022-2024 signed text, PDF pp. 31-32. | confirmed | Three service bands per level group, the same for a dismissal and a resignation; start on the 16th or the 1st; sickness and injury suspend the notice; indemnity out of the TFR. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Level 1C from 1 July 2024: Allegato B of the CCNL 2022-2024 (PDF p. 44) and of the renewal of 15 September 2026 (PDF p. 21). | corrected | The base pay of 1C was 2,266.37, the sum of the tranches; both tables print 2,266.38. The other ten levels match the columns of 1 July 2022, 2023 and 2024 on p. 44. |
 | 2026-12-23 | claude-opus-5-6 (ai) | 4 October among the holidays: art. 13 cc. 5-6 of the renewal of 22 October 2026, PDF p. 12, and art. 1 of L. 151/2025. | corrected | The clause names the holidays 'stabiliti dalla legge': 4 October is one from 2026 and its Sunday was missing. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Overtime: art. 22 of the CCNL 2022-2024, PDF p. 21, and of the renewal of 15 September 2026, p. 15 (page images); art. 13, p. 17, and art. 2 of the renewal (OCR). | corrected | Overtime on a holiday at night was 50%, which is not in the text: 40%.<br>Overtime on a holiday stayed at 30%: 40% from 15 September 2026.<br>20% and 40% match. |
 
 ## Salary table
 
