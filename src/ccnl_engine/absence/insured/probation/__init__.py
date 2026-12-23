@@ -1,1 +1,1 @@
-"""The injury of an apprentice in the probation."""
+"""The injury of a worker in the probation."""

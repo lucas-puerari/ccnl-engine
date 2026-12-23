@@ -191,7 +191,7 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
         "no probation: a fund that leaves it out is charged from the hire, a "
         "sickness treatment paid after it is paid (sickness_probation_unknown, "
         "asked within the six months of D.Lgs. 104/2022 art. 7), and so is "
-        "the injury of an apprentice (injury_probation_unknown)",
+        "a work injury (injury_probation_unknown)",
     ),
     "SeniorityFact.career_months": requires_fact(
         "base_salary",

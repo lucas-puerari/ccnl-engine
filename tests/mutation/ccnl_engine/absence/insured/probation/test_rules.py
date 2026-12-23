@@ -1,4 +1,4 @@
-"""The injury of an apprentice: who the condition reaches, and what is asked."""
+"""The injury in the probation: who the condition reaches, and what is asked."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ _HIRED = date(2026, 3, 1)
 _UNTIL = date(2026, 4, 30)
 
 
-def _rules(*, condition: bool = True) -> InjuryRules:
+def _rules(condition: str | None = "apprentices") -> InjuryRules:
     work = load_ccnl("metalmeccanico-federmeccanica").work_rules
     assert work is not None
     assert work.insured_absence is not None
@@ -37,7 +37,7 @@ def _rules(*, condition: bool = True) -> InjuryRules:
             "integration_bands": (InjuryIntegrationBand(day_from=1, rate=Decimal(1)),),
             "integration_rate": Decimal(1),
             "hourly_integration": object(),
-            "apprentice_after_probation": condition,
+            "after_probation": condition,
         }
     )
 
@@ -59,7 +59,7 @@ def _terms(*, apprentice: bool = True, until: date | None = _UNTIL) -> InsuredTe
 
 
 def test_the_last_day_of_the_probation_leaves_the_law_alone() -> None:
-    """Every pay of the CCNL goes, the holiday and the advance stay."""
+    """Every pay of the CCNL goes, the advance too; the holiday stays."""
     rules = _rules()
     left = probation_rules(rules, _terms(), _UNTIL)
 
@@ -68,23 +68,40 @@ def test_the_last_day_of_the_probation_leaves_the_law_alone() -> None:
     assert left.integration_bands == ()
     assert left.hourly_integration is None
     assert left.holiday == rules.holiday
-    assert left.advanced
+    assert rules.advanced
+    assert not left.advanced
+
+
+@pytest.mark.parametrize("apprentice", [True, False])
+def test_a_condition_on_everyone_reaches_every_contract(*, apprentice: bool) -> None:
+    """Whatever the contract: INAIL pays the worker itself."""
+    rules = _rules("everyone")
+    terms = _terms(apprentice=apprentice)
+    left = probation_rules(rules, terms, _UNTIL)
+
+    assert (left.carenza_rate, left.integration_bands) == (None, ())
+    assert not left.advanced
+    unstated = replace(terms, period=EmploymentPeriod(_HIRED))
+    assert len(probation_issues(rules, unstated, _UNTIL)) == 1
 
 
 @pytest.mark.parametrize(
     ("condition", "terms", "day"),
     [
-        pytest.param(True, _terms(), date(2026, 5, 1), id="past-it"),
-        pytest.param(True, _terms(until=None), _UNTIL, id="not-stated"),
-        pytest.param(True, _terms(apprentice=False), _UNTIL, id="not-an-apprentice"),
-        pytest.param(False, _terms(), _UNTIL, id="no-condition"),
+        pytest.param("apprentices", _terms(), date(2026, 5, 1), id="past-it"),
+        pytest.param("apprentices", _terms(until=None), _UNTIL, id="not-stated"),
+        pytest.param(
+            "apprentices", _terms(apprentice=False), _UNTIL, id="not-an-apprentice"
+        ),
+        pytest.param(None, _terms(), _UNTIL, id="no-condition"),
+        pytest.param("everyone", _terms(), date(2026, 5, 1), id="everyone-past-it"),
     ],
 )
 def test_the_others_keep_the_ccnl(
-    *, condition: bool, terms: InsuredTerms, day: date
+    condition: str | None, terms: InsuredTerms, day: date
 ) -> None:
     """The rules come back as they are."""
-    rules = _rules(condition=condition)
+    rules = _rules(condition)
     assert probation_rules(rules, terms, day) is rules
 
 
@@ -113,9 +130,7 @@ def test_without_the_hire_the_end_is_asked_at_any_day() -> None:
         pytest.param(
             _rules(), _terms(apprentice=False, until=None), _UNTIL, id="qualified"
         ),
-        pytest.param(
-            _rules(condition=False), _terms(until=None), _UNTIL, id="no-condition"
-        ),
+        pytest.param(_rules(None), _terms(until=None), _UNTIL, id="no-condition"),
         pytest.param(None, _terms(until=None), _UNTIL, id="no-rules"),
     ],
 )

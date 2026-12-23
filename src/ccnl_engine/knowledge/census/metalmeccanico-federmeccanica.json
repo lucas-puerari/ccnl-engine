@@ -375,7 +375,7 @@
         "tests/knowledge/ccnl_engine/absence/test_federmeccanica_apprentice_injury_text.py::test_the_holiday_keeps_its_own_clause",
         "tests/knowledge/ccnl_engine/absence/test_federmeccanica_apprentice_injury_text.py::test_the_probation_leaves_the_pay_of_the_law"
       ],
-      "remediation": "Recheck that an apprentice injured in the probation has 60% of the waiting days and INAIL alone, and that a holiday is still brought to the whole pay (art. 9)."
+      "remediation": "Recheck that an apprentice injured in the probation has 60% of the waiting days from the employer and INAIL from the institute, and that a holiday is still brought to the whole pay (art. 9)."
     },
     {
       "id": "workplace_injury_holiday",

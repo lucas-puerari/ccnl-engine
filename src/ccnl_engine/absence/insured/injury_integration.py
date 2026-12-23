@@ -31,7 +31,7 @@ def worker_rules(
     Returns:
         :meth:`InjuryRules.for_worker` of the apprenticeship and of the
         seniority on the injury day, ``None`` when not known, less what the
-        CCNL keeps from an apprentice in the probation.
+        CCNL keeps from a worker in the probation.
     """
     seniority = terms.seniority
     months = None if seniority is None else seniority.months_at(injury_on)

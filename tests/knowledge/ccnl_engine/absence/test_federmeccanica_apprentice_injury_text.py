@@ -9,7 +9,8 @@ C3 at 85%: 2,211.43 x 0.85 = 1,879.72, a day 1,879.72 / 26 = 72.297.  INAIL
 
 Hired on 1 September 2026, injured on the 14th to the 30th:
 - the waiting days, 15 to 17: 3 x 72.297 = 216.89, by the law 60% = 130.13;
-- INAIL from the 18th, 13 days: 565.00;
+- INAIL from the 18th, 13 days: 565.00, which the employer advances by art. 1
+  (pp. 156-157); in the probation it does not, INAIL pays the worker;
 - top-up of the CCNL, eleven paid days: 795.27 - 565.00 / 0.9386 = 193.31, as
   an apprentice pays 5.84% + 0.30% to the INPS; in the probation none.
 
@@ -37,7 +38,7 @@ _INJURY = WorkInjuryEvent(date(2026, 9, 14), date(2026, 9, 30))
 
 
 def test_the_probation_leaves_the_pay_of_the_law() -> None:
-    """60% of the waiting days and INAIL, without the top-up."""
+    """60% of the waiting days; INAIL pays the worker itself, no top-up."""
     result = run(
         9,
         _INJURY,
@@ -47,7 +48,7 @@ def test_the_probation_leaves_the_pay_of_the_law() -> None:
     )
 
     assert paid(result, "_crnz") == Decimal("130.13")
-    assert paid(result, "_inail") == Decimal("565.00")
+    assert paid(result, "_inail") == 0
     assert paid(result, "_intg") == 0
 
 
