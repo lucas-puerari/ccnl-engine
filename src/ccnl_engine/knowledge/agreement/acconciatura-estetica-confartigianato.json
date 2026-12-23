@@ -101,7 +101,7 @@
       },
       {
         "kind": "info",
-        "text": "RESPONSABILE TECNICO: 100 EUR x 13 mensilità for workers designated Responsabile Tecnico at level 1 or 2, modelled as a role-scoped allowance (role 'responsabile_tecnico')."
+        "text": "RESPONSABILE TECNICO: at least 100 EUR a month for 13 months to a worker of level 1 with that role (role 'responsabile_tecnico'), from 20 May 2024; a higher amount agreed is an individual element."
       },
       {
         "kind": "info",
@@ -487,7 +487,8 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "transformation": "Category: art. 13 of the agreement of 20 May 2024 (pp. 11-12) has at this level those learning the work of level 3 and those 'adibiti alle sole mansioni di pulizia': operaio."
       }
     },
     {
@@ -649,7 +650,6 @@
         ]
       },
       "fixed_allowances": [],
-      "category": "operaio",
       "provenance": {
         "status": "derived",
         "location": {
@@ -666,7 +666,8 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "transformation": "Category: art. 13 of the agreement of 20 May 2024 has at this level the hairdressers and beauticians who assist (pp. 11, 13) and, in the firms of tattoo and piercing and of pet grooming, the 'attività di segreteria, relazione con i clienti, cassiere' (pp. 15-16). The caller states the category."
       }
     },
     {
@@ -827,42 +828,6 @@
           }
         ]
       },
-      "fixed_allowances": [
-        {
-          "code": "RESPONSABILE_TECNICO",
-          "description": "Technical Supervisor Allowance (employer designation), 100 EUR x 13 monthly payments",
-          "monthly": {
-            "periods": [
-              {
-                "valid_from": "2023-02-01",
-                "valid_until": null,
-                "value": "100.00"
-              }
-            ]
-          },
-          "role": "responsabile_tecnico",
-          "provenance": {
-            "status": "derived",
-            "location": {
-              "source_document": {
-                "document_id": "ccnl-benessere-app-prof-fino-30-9-24-pdf",
-                "title": "ccnl-benessere-app-prof-fino-30-9-24-pdf",
-                "kind": "associazione",
-                "url": "https://www.confartigianatomarcatrevigiana.it/wp-content/uploads/2024/09/ccnl-benessere-app.prof-fino-30.9.24.pdf"
-              },
-              "section": "Tabella retributiva"
-            },
-            "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
-            }
-          },
-          "apprenticeship_pct_relevant": false
-        }
-      ],
-      "category": "operaio",
       "provenance": {
         "status": "derived",
         "location": {
@@ -879,7 +844,8 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "transformation": "Category: art. 13 of the agreement of 20 May 2024 (p. 11) has at this level the hairdressers 'in possesso di qualifica' and also 'gli impiegati con mansioni amministrative [...], il cassiere e l'addetto/addetta alla reception'. The caller states the category. The CCNL of 2011 (art. 13, p. 19) had both too."
       }
     },
     {
@@ -1048,6 +1014,11 @@
             "periods": [
               {
                 "valid_from": "2023-02-01",
+                "valid_until": "2024-05-20",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2024-05-20",
                 "valid_until": null,
                 "value": "100.00"
               }
@@ -1055,27 +1026,35 @@
           },
           "role": "responsabile_tecnico",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-benessere-app-prof-fino-30-9-24-pdf",
-                "title": "ccnl-benessere-app-prof-fino-30-9-24-pdf",
+                "document_id": "confartigianato-benessere-2024-05-20",
+                "title": "Ipotesi di accordo per il rinnovo del CCNL Area Acconciatura ed Estetica, 20 maggio 2024 (scansione firmata)",
                 "kind": "associazione",
-                "url": "https://www.confartigianatomarcatrevigiana.it/wp-content/uploads/2024/09/ccnl-benessere-app.prof-fino-30.9.24.pdf"
+                "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-22.5.2024-NR.9-H515.pdf",
+                "published_on": "2024-05-20",
+                "sha256": "565e82e9b89b69b5c9797f1b397a00028f7c6f5b61240856085af36214365d96"
               },
-              "section": "Tabella retributiva"
+              "page": "11",
+              "section": "Art. 13 - Classificazione del personale",
+              "quote": "Vi appartengono infine i lavoratori che svolgono il ruolo di Responsabile Tecnico (Preposto) ai quali viene riconosciuta inoltre un'indennità di funzione specifica nella misura minima di euro 100 lordi mensili per tredici mensilità."
             },
+            "transformation": "Art. 13 of the agreement of 20 May 2024, for hairdressing (p. 11) and for beauty (p. 12), names the role at level 1 alone and as a minimum. By art. 2 (p. 1) the changes run from the signing, 20 May 2024. The CCNL of 2011 and the renewals of 2014 and 2022 do not have it.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:00:00Z",
+              "effective_from": "2024-05-20",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-acconciatura-estetica-categories"
             }
           },
           "apprenticeship_pct_relevant": false
         }
       ],
-      "category": "impiegato",
       "provenance": {
         "status": "derived",
         "location": {
@@ -1092,7 +1071,8 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "transformation": "Category: art. 13 of the agreement of 20 May 2024 (pp. 10 and 12) has at this level the workers 'in possesso dell'abilitazione professionale' and also those 'con mansioni impiegatizie di concetto'. The caller states the category. The CCNL of 2011 (art. 13, p. 18) had both too."
       }
     }
   ],
@@ -1241,7 +1221,7 @@
     "effective_until": null,
     "source": "https://www.confartigianatomarcatrevigiana.it/wp-content/uploads/2024/09/ccnl-benessere-app.prof-fino-30.9.24.pdf",
     "verification_status": "unverified",
-    "source_hash": "74d908b14da878cca72e3ddcde2dc0ba3d7a5b86a1e3b4252a921f40897436ac",
+    "source_hash": "693a317e088c43c097350eac834f9497504ab07a382b4b29ca246cd371cab995",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2083,6 +2063,32 @@
         ],
         "findings": [
           "Read on the OCR of the page: 20 working days for levels 1-3, 15 for level 4, from any day of the month, for a dismissal or a resignation."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-acconciatura-estetica-categories",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 13: the category each level admits, on the page images of the agreement of 20 May 2024 (pp. 10-13, 15 and 16) and of the CCNL of 2011 (pp. 18-19).",
+        "independence": "same_process",
+        "checked": [
+          "levels"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-22.5.2024-NR.9-H515.pdf",
+            "sha256": "565e82e9b89b69b5c9797f1b397a00028f7c6f5b61240856085af36214365d96"
+          },
+          {
+            "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+            "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+          }
+        ],
+        "findings": [
+          "Level 1 was reserved to the impiegati and levels 2 and 3 to the operai: a hairdresser of level 1 stated as operaio and a receptionist of level 2 stated as impiegato were refused, and an unstated category was taken for the one of the level.",
+          "The allowance of the Responsabile Tecnico was also at level 2 and ran from 1 February 2023: art. 13 has it at level 1 alone, from the signing of 20 May 2024."
         ]
       }
     ]
