@@ -30,6 +30,7 @@ from ccnl_engine.period.posting.services import post_run, run_credits
 from ccnl_engine.period.repositories import BundledKnowledgeRepository
 from ccnl_engine.period.result.services import assemble_result
 from ccnl_engine.period.step.accrual import run_accruals
+from ccnl_engine.period.step.arrears.services import run_arrears
 from ccnl_engine.period.step.employer import run_employer_charges
 from ccnl_engine.period.step.renewal.services import run_renewal
 from ccnl_engine.period.step.services import (
@@ -96,6 +97,7 @@ def calculate_period(
     check_excess_leave_within_pay(events.items, pay)
     events = run_renewal(ctx, events)
     amounts = run_amounts(ctx, events.totals)
+    events, amounts = run_arrears(ctx, events, amounts)
     events = run_accruals(ctx, events, amounts)
     events = run_tfr_settlement(ctx, events, amounts)
     events = run_employer_charges(ctx, events, amounts)
