@@ -200,11 +200,6 @@ _NOT_EXERCISED: dict[str, str] = {
         "inexact, without an issue to compare; "
         "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py shows it"
     ),
-    "FixedTerm.planned_months": (
-        "a Chimica sickness episode of a fixed-term contract raises "
-        "MissingRequiredFactError without it: no result to compare; "
-        "tests/mutation/ccnl_engine/sickness/test_chimica_fixed_term.py shows it"
-    ),
     "FixedTerm.term_ends_on": (
         "read only on the early end of a fixed-term contract of a CCNL that "
         "pays the pay left to the term, on the seasonal supplement of a "

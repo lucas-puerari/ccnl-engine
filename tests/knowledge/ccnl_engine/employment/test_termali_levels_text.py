@@ -9,13 +9,15 @@ Int." and of "Impiegati": lavoro festivo 50% and 65%, notturno 45% and 50%.
 
 Hired in January 2018, paid in March 2026; the hour is the monthly pay over
 173.33: level 2 1,964.49 / 173.33 = 11.3338, level 3 1,730.46 / 173.33 =
-9.9836, level 4 1,627.86 / 173.33 = 9.3917.  Two hours on Sunday 15 March:
+9.9836, level 4 1,627.86 / 173.33 = 9.3917.  The percentages are on the same
+without the EDR of 10.32, which c. XII does not list: 11.2743, 9.9241 and
+9.3321.  Two hours of overtime on Sunday 15 March:
 
-- level 4: operaio 9.3917 x 2 x 1.50 = 28.18, impiegato x 1.65 = 30.99;
-- level 3: 29.95 and 32.95; level 2: intermedio 34.00, impiegato 37.40.
+- level 4: operaio 18.783 + 9.3321 x 2 x 0.50 = 28.12, impiegato x 0.65 = 30.92;
+- level 3: 29.89 and 32.87; level 2: intermedio 33.94, impiegato 37.32.
 
-Four hours of ordinary night: 9.3917 x 4 x 0.45 = 16.91 and x 0.50 = 18.78,
-intermedio of level 2 11.3338 x 4 x 0.45 = 20.40.
+Four hours of ordinary night: 9.3321 x 4 x 0.45 = 16.80 and x 0.50 = 18.66,
+intermedio of level 2 11.2743 x 4 x 0.45 = 20.29.
 """
 
 from __future__ import annotations
@@ -53,15 +55,15 @@ def _paid(
 @pytest.mark.parametrize(
     ("level", "category", "roles", "amount"),
     [
-        pytest.param("4", _O, _NONE, "28.18", id="operaio-of-4"),
-        pytest.param("4", _I, _NONE, "30.99", id="impiegato-of-4"),
-        pytest.param("2", _I, _NONE, "37.40", id="impiegato-of-2"),
-        pytest.param("2", _I, _INT, "34.00", id="intermedio-of-2"),
-        pytest.param("3", _I, _NONE, "32.95", id="impiegato-of-3"),
-        pytest.param("3", _I, _INT, "29.95", id="intermedio-of-3"),
-        pytest.param("3", _O, _NONE, "29.95", id="operaio-of-3"),
-        pytest.param("3", _O, _INT, "29.95", id="both-of-3"),
-        pytest.param("3", None, _INT, "29.95", id="intermedio-of-3-no-category"),
+        pytest.param("4", _O, _NONE, "28.12", id="operaio-of-4"),
+        pytest.param("4", _I, _NONE, "30.92", id="impiegato-of-4"),
+        pytest.param("2", _I, _NONE, "37.32", id="impiegato-of-2"),
+        pytest.param("2", _I, _INT, "33.94", id="intermedio-of-2"),
+        pytest.param("3", _I, _NONE, "32.87", id="impiegato-of-3"),
+        pytest.param("3", _I, _INT, "29.89", id="intermedio-of-3"),
+        pytest.param("3", _O, _NONE, "29.89", id="operaio-of-3"),
+        pytest.param("3", _O, _INT, "29.89", id="both-of-3"),
+        pytest.param("3", None, _INT, "29.89", id="intermedio-of-3-no-category"),
     ],
 )
 def test_the_sunday_premium_of_each_qualifica(
@@ -74,9 +76,9 @@ def test_the_sunday_premium_of_each_qualifica(
 @pytest.mark.parametrize(
     ("level", "category", "roles", "amount"),
     [
-        pytest.param("4", _O, _NONE, "16.91", id="operaio-of-4"),
-        pytest.param("4", _I, _NONE, "18.78", id="impiegato-of-4"),
-        pytest.param("2", _I, _INT, "20.40", id="intermedio-of-2"),
+        pytest.param("4", _O, _NONE, "16.80", id="operaio-of-4"),
+        pytest.param("4", _I, _NONE, "18.66", id="impiegato-of-4"),
+        pytest.param("2", _I, _INT, "20.29", id="intermedio-of-2"),
     ],
 )
 def test_the_ordinary_night_of_each_qualifica(

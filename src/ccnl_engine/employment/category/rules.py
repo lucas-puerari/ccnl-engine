@@ -39,10 +39,15 @@ def resolve_worker_category(
     category = parse_worker_category(declared)
     if level.category is not None:
         if category is not None and category != level.category:
+            fixed = level.category.value
+            others = ", ".join(
+                lv.code for lv in ccnl.levels if lv.category in {None, category}
+            )
+            other = f", or a level of {category.value!r} ({others})" if others else ""
             msg = (
                 f"category {category.value!r} is not admitted by level "
                 f"{level.code!r} of {ccnl.meta.ccnl_id}, which is reserved to "
-                f"category {level.category.value!r}"
+                f"category {fixed!r}: state {fixed!r}{other}"
             )
             raise InvalidInputError(msg, feature=_FEATURE)
         # The level admits a single category, so it fixes the category

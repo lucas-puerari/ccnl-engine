@@ -18,6 +18,7 @@ from ccnl_engine.events import NoticeIndemnityEvent
 from ccnl_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
+    IndividualElement,
     NoPensionFund,
     Permanent,
     SeniorityFact,
@@ -46,6 +47,7 @@ def march_run(
     roles: frozenset[str] | None = frozenset(),
     period: EmploymentPeriod | None = None,
     contract: Permanent | Apprentice | None = None,
+    elements: tuple[IndividualElement, ...] = (),
 ) -> PeriodResult:
     """Return the regular run of March 2026, 98 months after the hire.
 
@@ -66,6 +68,7 @@ def march_run(
                 seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
+                individual_elements=elements,
             ),
             employer=EmployerProfile(headcount=Headcount(20)),
             facts=PeriodFacts(events=events),
