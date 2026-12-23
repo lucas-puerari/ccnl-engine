@@ -213,18 +213,18 @@ def test_the_summary_lists_each_provider_comparison() -> None:
 
 
 def test_the_summary_names_the_production_ccnls_without_an_employer_cost() -> None:
-    """None today; Federmeccanica, whose provider computes no cost, if promoted."""
+    """None today; a CCNL with no packet of a provider, if promoted."""
     rows = matrix()
     every = "Employer cost has an independent comparison for every `production` CCNL."
     assert every in summary(rows).splitlines()
 
-    rows["metalmeccanico-federmeccanica"].readiness = "production"
+    rows["chimica-farmaceutica-federchimica"].readiness = "production"
 
     lines = summary(rows).splitlines()
     assert every not in lines
     assert (
         "Employer cost has no independent comparison for "
-        "`metalmeccanico-federmeccanica` among the `production` CCNLs."
+        "`chimica-farmaceutica-federchimica` among the `production` CCNLs."
     ) in lines
 
 
