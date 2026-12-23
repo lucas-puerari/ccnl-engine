@@ -187,7 +187,9 @@ gave (`training_extensions`; CED art. 194: by level, the hours of training in
 the 36 months before the resignation, up to 16 or beyond, and the service).
 The hours are `EmploymentPeriod.training_hours` (0 for none, or when the
 employer waives the longer notice); without them a resignation at a level
-the training lengthens raises `notice_training_unknown`.
+the training lengthens raises `notice_training_unknown`. An extension may name
+the categories it is for (Tessile PMI art. 12: at the second level the
+impiegati alone).
 
 A band may be for some contractual weekly hours (`weekly_hours_from`,
 `weekly_hours_below`; Lavoro domestico art. 40: 15 and 30 days from 25
@@ -200,6 +202,21 @@ A band may be for the acts received within some days (`acts_from`,
 of the 2025 renewal apply to acts from 1 February 2026, the earlier ones
 before): a renewal that changes the notice from a date keeps both ladders.
 
+A clause may count the Saturday of a short week as a working day
+(`saturday_counts` on the band; Cineaudiovisivo art. 2: "il sabato [...] non
+lavorati saranno considerati giorni lavorativi"): the days run Monday to
+Saturday and are paid in twenty-sixths on every week. A band may state on its
+own whether its indemnity is in the TFR base (`tfr_base` on the band, before
+the one of the CCNL; Metalmeccanico artigianato art. 67: the impiegati alone).
+
+At the end of an apprenticeship the notice starts from the day after the
+training: with `apprentice_end_days` where the CCNL names the days, or with
+the band of the level where it sends to the ordinary terms
+(`apprentice_end_by_level`; ANCE annex on the apprenticeship). A worker on a
+fixed term who may resign early (`fixed_term_resignation`) owes no day past
+the agreed term where the clause says so (`within_term`; Alimentari PMI art.
+58): without `FixedTerm.term_ends_on` the run raises `notice_term_unknown`.
+
 | CCNL | Bands | Source |
 |---|---|---|
 | Metalmeccanico Federmeccanica | B2, B3, A1: 2, 3, 4 months; C2, C3, B1: 1 month 15 days, 2 months, 2 months 15 days; D1, D2, C1: 10 days, 20 days, 1 month; up to 5, 10, over 10 years of service; the same for dismissal and resignation | CCNL 5 February 2021, Sez. Quarta, Tit. VIII, Art. 1 |
@@ -210,7 +227,7 @@ before): a renewal that changes the notice from a date keeps both ladders.
 | Turismo Federalberghi | A and B: 4, 5, 6 months; 1: 2, 3, 4 months; 2 and 3: 1 month, 45 days, 2 months; 4 and 5: 20, 30, 45 days; 6S, 6 and 7: 15, 20, 20 days; up to 5, 10, over 10 years of service; the same for dismissal and resignation; the indemnity is the normal pay of the notice (art. 188) | CCNL Turismo 20 February 2010, Art. 187 |
 | Pubblici esercizi FIPE | the table of Turismo, A and B on the quadri Qa and Qb; the indemnity is the normal pay of the notice (art. 209) | CCNL Pubblici esercizi 8 February 2018, Art. 208 |
 
-The table shows examples, not the list: 67 CCNLs state a notice, each on
+The table shows examples, not the list: 125 CCNLs state a notice, each on
 its contract page. A CCNL that states none raises the `incomplete` rule
 issue `notice_rule_missing` on a `NoticeIndemnityEvent`.
 
@@ -248,9 +265,11 @@ dell'indennità sostitutiva del preavviso") and out of the TFR base unless
 the CCNL puts it in (`tfr_base`): "L'indennità di mancato preavviso non
 rientra nella base di computo del T.f.r." (Cass. 19 January 2023 n. 1581,
 after Cass. 21216/2009 and 17248/2015). The monthly pay counts the ratei of
-the extra months: the monthly pay of the run times the yearly payments over
-twelve (13 or 14 over 12), as art. 2121 c.c. includes every continuing
-element. It is taxed apart (art. 17 c. 1 lett. a
+the extra months, as art. 2121 c.c. includes every continuing element: each
+element of the monthly pay times the payments a year that pay it, over
+twelve. An allowance paid twelve times a year adds no rateo, an EDR paid in
+the 13th and not in the 14th adds one, and the seniority none for an extra
+month it does not enter. It is taxed apart (art. 17 c. 1 lett. a
 TUIR), net of its employee INPS, at the rate of the TFR settlement of the
 run (art. 19 c. 2); its INPS is no deduction of the ordinary taxable.
 Without a TFR settlement taxed in the run, nothing is withheld on it and the

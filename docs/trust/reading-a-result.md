@@ -162,7 +162,7 @@ does not report its gap as well.
 
 A `derived` rule (taken from a cited document location, with no recorded
 human check) lowers the evidence axis but does not block on its own. Only
-<!-- trust:rules-verified -->8474<!-- /trust:rules-verified --> payable rules of
+<!-- trust:rules-verified -->8475<!-- /trust:rules-verified --> payable rules of
 the bundle are `verified`, so requiring `verified` would block almost every
 result; the evidence axis keeps the difference visible instead.
 
@@ -290,7 +290,7 @@ blocks the runs after it and the conguaglio of its year
 ## Model limitations
 
 A known simplification of the model is data, not a comment. The registry has
-<!-- trust:limitations-total -->206<!-- /trust:limitations-total --> `ModelLimitation`
+<!-- trust:limitations-total -->207<!-- /trust:limitations-total --> `ModelLimitation`
 entries: one per `simplification` note of a CCNL file that can move an
 amount, and <!-- trust:limitations-engine -->35<!-- /trust:limitations-engine -->
 engine limitations of code paths several CCNLs share
@@ -307,10 +307,10 @@ limits, the `rulesets` and dates it affects, a `monetary_impact` (`yes`,
 `no`, `unknown`), a `status` (`open`, `resolved`), its `source` and a
 `remediation`.
 
-The <!-- trust:simplification-notes -->220<!-- /trust:simplification-notes -->
+The <!-- trust:simplification-notes -->221<!-- /trust:simplification-notes -->
 simplification notes of the bundle each state their impact on what the engine
 computes from the bundle:
-<!-- trust:simplification-yes -->112<!-- /trust:simplification-yes --> `yes`,
+<!-- trust:simplification-yes -->113<!-- /trust:simplification-yes --> `yes`,
 <!-- trust:simplification-unknown -->59<!-- /trust:simplification-unknown --> `unknown`
 and <!-- trust:simplification-no -->49<!-- /trust:simplification-no --> `no` (the
 engine refuses the case, or takes the value from the caller). A file whose
@@ -379,6 +379,7 @@ Issues that lower the calculation axis include:
 | Code | Status | When |
 |---|---|---|
 | `rule_source_missing` | `incomplete` | An executed capability read a payable rule whose provenance status is `missing` |
+| `pay_category_unknown` | `incomplete` | The CCNL pays the operai by the hour and the impiegati by the month (construction), the level fixes no category and none was declared: the amounts are those of a worker paid by the month. It stands for every other issue that asks for the category |
 | `employer_rate_category_assumed` | `provisional` | The sector sets INPS employer rates by worker category (artigianato: impiegati and quadri 24.71%), the level fixes no category and none was declared, so the general rate (26.93%, the operai rate) applied |
 | `somma_esente_band_assumed` | `provisional` | The worker has employment income from other employers this tax year; the percentage of the somma esente is taken on the income of this employer alone |
 | `withholding_shortfall_unrecovered` | `provisional` | The pay of the run cannot cover the tax due; the worker must be told the amount |

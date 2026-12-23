@@ -133,7 +133,7 @@ class SupplementPay:
         """Hours paid on top of the monthly pay at the base; zero otherwise."""
         if not self.band.paid_apart or self.base is None:
             return Decimal(0)
-        return money(self.base.rate * self.hours)
+        return money(self.base.hour_rate * self.hours)
 
     @property
     def posted(self) -> bool:

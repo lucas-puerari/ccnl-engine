@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 82 verified / 17 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 83 verified / 16 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2022-07-07 |
-| **Last review** | 2026-12-11 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2029-07-01 |
 
 ## Review history
@@ -71,6 +71,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-11 | claude-opus-5-5 (ai) | Apprenticeship destinations of art. 7 c. 4 and the Annex F progression, PDF pp. 10 and 46. | confirmed | Art. 7 c. 4 admits the Primo, Secondo, Terzo and Quarto livello; Annex F prints the entry, intermediate and exit levels only for the Farmacista Collaboratore and the Quarto livello posts, read on the OCR of the scanned pages. |
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 7 paragraphs 4, 6 and 9, signed CCNL PDF page 10, OCR checked against page image; training end and suspension threshold. | confirmed | Art. 7(4): 'La durata dell’apprendistato è fissata in quella massima prevista dalla legge di tre anni'; art. 7(6): 'In caso di mancato esercizio della facoltà di recesso, il rapporto prosegue come ordinario rapporto di lavoro subordinato a tempo indeterminato.'; art. 7(9): suspensions longer than 30 consecutive days extend the end by their full length and the employer communicates the new date. |
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 43 notice and art. 44 c. 2, CCNL 2022-2024 signed text, PDF pp. 31-32. | confirmed | Three service bands per level group, the same for a dismissal and a resignation; start on the 16th or the 1st; sickness and injury suspend the notice; indemnity out of the TFR. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Level 1C from 1 July 2024: Allegato B of the CCNL 2022-2024 (PDF p. 44) and of the renewal of 15 September 2026 (PDF p. 21). | corrected | The base pay of 1C was 2,266.37, the sum of the tranches; both tables print 2,266.38. The other ten levels match the columns of 1 July 2022, 2023 and 2024 on p. 44. |
 
 ## Salary table
 

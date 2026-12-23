@@ -23,7 +23,7 @@ if TYPE_CHECKING:
 
 __all__ = [
     "contributing",
-    "ends_within",
+    "falls_short",
     "not_permanent",
     "short_fixed_term",
     "worked_days",
@@ -80,22 +80,34 @@ def short_fixed_term(spec: ContractualFundContribution, ctx: RunContext) -> bool
         or period.ended_on is None
     ):
         return False
-    return ends_within(
-        period.started_on, period.ended_on, spec.minimum_fixed_term_months
-    )
+    months = spec.minimum_fixed_term_months
+    return falls_short(period.started_on, period.ended_on, months, over=True)
 
 
-def ends_within(start: date, end: date, months: int) -> bool:
-    """Return whether an employment from ``start`` ends before ``months`` on.
+def falls_short(start: date, end: date, months: int, *, over: bool) -> bool:
+    """Return whether an employment is too short for a clause of ``months``.
+
+    ``end`` is the last day of work, so 1 January to 31 December is twelve
+    months.  The months are those of the calendar (art. 2963 c.c.): a month
+    without the day before that of the start ends on its last day, 31
+    January to 28 February being one month.
+
+    Args:
+        start: First day of the employment.
+        end: Its last day.
+        months: Whole months of the clause.
+        over: Whether the clause asks for more than ``months`` ("superiore
+            a"), against at least as many ("pari o superiore a", "almeno").
 
     Returns:
-        True when ``end`` precedes the same day ``months`` months after
-        ``start`` (the last day of a shorter month).
+        True when the employment does not reach ``months`` or, under a
+        clause of more than ``months``, does not exceed them.
     """
-    year, month = divmod(start.month - 1 + months, 12)
-    first = date(start.year + year, month + 1, 1)
-    month_end = date(first.year + first.month // 12, first.month % 12 + 1, 1) - _DAY
-    return end < first.replace(day=min(start.day, month_end.day))
+    years, month = divmod(start.month - 1 + months, 12)
+    first = date(start.year + years, month + 1, 1)
+    following = date(first.year + first.month // 12, first.month % 12 + 1, 1)
+    last = min(first + timedelta(days=start.day - 1), following) - _DAY
+    return end <= last if over else end < last
 
 
 def worked_days(ctx: RunContext) -> int:
