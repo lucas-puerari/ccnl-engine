@@ -9,11 +9,13 @@ from pathlib import Path
 
 from scripts.provenance.reference_case.check import (
     CaseEvidence,
+    generated_kind_errors,
     index,
     production_errors,
     verified_count_errors,
 )
 from scripts.provenance.rules import KNOWLEDGE_DIR
+from tests.integration.scripts.provenance.reference_case.payslip import generated_case
 
 _SCRIPT = Path(__file__).parents[5] / "scripts" / "provenance" / "check.py"
 _CASE: dict[str, object] = {
@@ -133,6 +135,41 @@ def test_verified_cases_counts_the_verified_reference_cases(tmp_path: Path) -> N
     ]
 
 
+def test_a_generated_payslip_clears_a_production_ccnl_and_is_counted_apart(
+    tmp_path: Path,
+) -> None:
+    """It is evidence where there is no payslip, never counted as one."""
+    knowledge = _knowledge(tmp_path / "k", x="production")
+    folder = _cases(tmp_path, a=generated_case(tmp_path))
+
+    assert production_errors(knowledge, folder) == []
+    assert verified_count_errors(knowledge, folder) == [
+        (
+            "agreement/x.json: verification.generated_cases is 0, "
+            "the generated reference cases are 1"
+        )
+    ]
+    (evidence,) = index(folder)["x"]
+    assert evidence.generated
+    assert evidence.to_json()["kind"] == "provider_output"
+
+
+def test_a_generated_payslip_does_not_stand_beside_a_real_one(tmp_path: Path) -> None:
+    """A CCNL with a verified case or a replayed payslip refuses it."""
+    alone = generated_case(tmp_path)
+    folder = _cases(tmp_path, a=alone)
+    message = (
+        "reference_case/a.json: x has a payslip or an official example, "
+        "which a generated payslip does not replace"
+    )
+
+    assert generated_kind_errors((), folder) == []
+    assert generated_kind_errors({"y"}, folder) == []
+    assert generated_kind_errors({"x"}, folder) == [message]
+    (folder / "b.json").write_text(json.dumps(_VERIFIED), encoding="utf-8")
+    assert generated_kind_errors((), folder) == [message]
+
+
 def test_the_bundle_counts_its_verified_cases() -> None:
     """Every CCNL of the bundle records the verified cases it has."""
     assert verified_count_errors(KNOWLEDGE_DIR) == []
@@ -158,6 +195,7 @@ def test_the_index_is_printed_from_the_command_line() -> None:
     assert {
         "file": "metalmeccanico-federmeccanica_c3_2026_observed.json",
         "verification": "verified",
+        "kind": "observed_payslip",
         "axes": ["base_salary"],
         "elements": [],
     } in entry["reference_cases"]

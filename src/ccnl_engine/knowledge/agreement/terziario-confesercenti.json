@@ -4793,7 +4793,7 @@
     "effective_until": "2027-03-31",
     "source": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
     "verification_status": "unverified",
-    "source_hash": "68a86ee9288a7a2c1b9e9ff417bc9e098c1384566758bf1bd945f360007b5ae4",
+    "source_hash": "acec948db23fe30050b498e76758b962d34438e5efad2812a0f588416d23a678",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6182,33 +6182,41 @@
         "11-04",
         "patron"
       ],
+      "added_from": [
+        {
+          "valid_from": "2026-01-01",
+          "holidays": [
+            "10-04"
+          ]
+        }
+      ],
       "divisor": "26",
       "provenance": {
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "confesercenti-tu2019",
-            "title": "CCNL Terziario, Distribuzione e Servizi Confesercenti, Testo Unico 12 dicembre 2019",
-            "kind": "associazione",
-            "url": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
-            "published_on": "2019-12-12",
-            "sha256": "18a2f10cf41209a56523473660321348214c1d8d54900257cf805ad8488f7ec0"
+            "document_id": "confesercenti-terziario-2026",
+            "title": "CCNL Terziario Distribuzione e Servizi (Confesercenti), 27 febbraio 2026, testo definitivo (CNEL H012, 246163)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163",
+            "published_on": "2026-10-19",
+            "sha256": "e5d819cc8a79fdc74aa284891b9305be0a5572837777f7d156a80aa61f79015c"
           },
-          "page": "124, 155",
-          "section": "Art. 154 - Festività; Art. 210 - Quota giornaliera",
-          "quote": "In caso di coincidenza di una delle festività sopra elencate con una domenica, in aggiunta alla retribuzione mensile sarà corrisposto ai lavoratori un ulteriore importo pari alla quota giornaliera della retribuzione di fatto di cui all'art. 208. Per la festività civile del 4 novembre la cui celebrazione è stata spostata alla prima domenica del mese, ai sensi dell'art. 1, secondo comma, della Legge 5 marzo 1977, n. 54, il lavoratore beneficerà del trattamento previsto per le festività che coincidono con la domenica. [Art. 210] La quota giornaliera della retribuzione, sia normale che di fatto, si ottiene, in tutti i casi, dividendo l'importo mensile per il divisore convenzionale 26"
+          "page": "119-120",
+          "section": "Art. 157 - Festività",
+          "quote": "Festività nazionali [...] 4) 4 ottobre – Festa di San Francesco d'Assisi, patrono d'Italia [...] In caso di coincidenza di una delle festività sopra elencate con una domenica, in aggiunta alla retribuzione mensile sarà corrisposto ai lavoratori un ulteriore importo pari alla quota giornaliera della retribuzione di fatto di cui all'art. 212. Per la festività civile del 4 novembre la cui celebrazione è stata spostata alla prima domenica del mese, ai sensi dell'art. 1, secondo comma, della Legge 5 marzo 1977, n. 54, il lavoratore beneficerà del trattamento previsto per le festività che coincidono con la domenica."
         },
-        "transformation": "The national and weekday holidays of art. 154 on a Sunday, and 4 November on the first Sunday of November: the retribuzione di fatto of art. 208 (every continuing element of the chain) over 26 (art. 210). The patron saint day of the place of work (item 9) is EmployerProfile.patron_saint_day: on a Sunday it pays the same quota.",
-        "note": "4 October, a holiday from 2026 (L. 151/2025), is not in the art. 154 list: its Sunday stays open.",
+        "transformation": "The national and weekday holidays of art. 157 on a Sunday, 4 October from 2026 (L. 151/2025), and 4 November on the first Sunday of November: the retribuzione di fatto of art. 212 (every continuing element of the chain) over 26, the divisor of art. 210 of the 2019 text. The patron saint day of the place of work (item 9) is EmployerProfile.patron_saint_day: on a Sunday it pays the same quota.",
+        "note": "Page images of the scan. Only the articles on the holidays (157-159) of the 2026 text were read: the other rules of the file still cite the text of 12 December 2019, whose list (art. 154) did not have 4 October. A patron saint of 4 October on a Sunday is two holidays of the clause and pays two quotas (general criterion, the worker-favourable reading): 127.54 at the level of the linked test; one quota, 63.77, for the single day, is the other reading.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T04:54:00Z",
-          "effective_from": "2019-12-12",
-          "verification_status": "verified",
+          "extraction_timestamp": "2026-12-23T10:01:00Z",
+          "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T04:54:00Z",
-          "review_id": "2026-12-23-ai-patron-saint-holiday"
+          "verified_at": "2026-12-23T10:01:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-fourth-of-october"
         }
       }
     },
@@ -7179,6 +7187,28 @@
         ],
         "findings": [
           "The holiday was measured on the net pay as the ordinary days of art. 187; Art. 191 says 'retribuzione di fatto', without 'netta'."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-fourth-of-october",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "4 October among the holidays: art. 157 of the definitive text of 27 February 2026, PDF pp. 119-120 (page images).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163",
+            "sha256": "e5d819cc8a79fdc74aa284891b9305be0a5572837777f7d156a80aa61f79015c"
+          }
+        ],
+        "findings": [
+          "Art. 157 lists 4 October among the national holidays: its Sunday was missing.",
+          "OPEN: the rest of the text of 2026, with its articles renumbered, was not read."
         ]
       }
     ],

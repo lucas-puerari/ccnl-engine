@@ -25,6 +25,7 @@ from ccnl_engine.variable_pay.travel.rules import (
     divided_band,
     tfr_part,
     travel_hours_pay,
+    travel_wage,
 )
 from ccnl_engine.working_time.travel.night.rules import night_amount
 from ccnl_engine.working_time.travel.quotas import (
@@ -249,7 +250,9 @@ def _handle_travel_allowance(
     """
     event = relocated(event, ctx.ccnl_travel)
     paid, daily = capped(event, ctx.ccnl_travel, _daily_amount(event, ctx.ccnl_travel))
-    daily += travel_hours_pay(event, ctx.ccnl_travel, daily)
+    hours_pay = travel_hours_pay(event, ctx.ccnl_travel, daily)
+    wage = travel_wage(event, ctx.ccnl_travel, hours_pay)
+    daily += _ZERO if wage else hours_pay
     daily *= paid_share(event, ctx.ccnl_travel)
     assessment: TravelAllowanceAssessment | RelocationAssessment = (
         relocation_assessment(paid, *_tax(ctx), daily, ctx.ccnl_travel)
@@ -261,7 +264,7 @@ def _handle_travel_allowance(
     terms, night = ctx.ccnl_travel, _ZERO
     if terms is not None and terms.rules is not None:
         night = night_amount(event, terms.rules, terms.ruleset)
-    gross, taxable, tfr = gross + night, taxable + night, tfr + night
+    gross, taxable = gross + night + wage, taxable + night + wage
     resolution = _require_resolution(ctx.resolver, _KIND, ctx.context)
     item = TravelAllowanceItem(
         item_id=ctx.evt_id,
@@ -292,6 +295,6 @@ def _handle_travel_allowance(
         ],
         inps_delta=taxable,
         irpef_delta=taxable,
-        tfr_delta=tfr,
+        tfr_delta=tfr + night,
         decisions=[decision],
     )

@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-05-20 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -97,6 +97,7 @@ territoriale di settore, E.v.r. e percentuale per i riposi annui spettante al la
 | 2026-12-16 | claude-opus-5-5 (ai) | The notice of arts. 33 and 72 of the CCNL text of 20 May 2025. | corrected | Arts. 33 and 72: the notice was not encoded; levels 1 to 5 hold operai and impiegati, the impiegati of level 6 have the terms of 1ª super. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 66 of the CCNL of 2025 (PDF pp. 93-94): the seniority of the three points. | corrected | Corrected: 'fino a due anni compiuti', 'fino a sei anni compiuti' and 'superiore a sei anni compiuti': 25 and 73 to 24 and 72 months.<br>The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 77 of the testo integrale of 20 May 2025 (PDF pp. 102-109), the table of the levels and their declaratorie. | corrected | Art. 77 lists impiegati and operai at each level from 1 to 5; the file reserved them to operai, so an impiegato was refused although the note on the notice told him to state the category.<br>Art. 77 says the levels are common 'esclusivamente per i minimi di retribuzione contrattuale': the rest goes by category. |
+| 2026-12-23 | claude-opus-5-6 (ai) | 4 October in the list of the holidays, print of December 2025, PDF p. 41. | confirmed | 4 October searched on 23 December 2026: the print of December 2025 (PDF p. 41, sha256 df6317b0...) has a closed list of holidays without it. Art. 20 pays the operaio the holidays 'a norma di legge': the caller counts 4 October among PeriodFacts.paid_holiday_days. |
 
 ## Salary table
 
