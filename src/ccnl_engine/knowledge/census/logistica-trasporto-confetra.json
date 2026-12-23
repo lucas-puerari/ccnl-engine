@@ -1072,11 +1072,15 @@
         "section": "Art. 33"
       },
       "discriminant": "worker_family_rent",
-      "rule": "ccnl/logistica-trasporto-confetra:relocation_allowance",
-      "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement relocation_allowance/worker_family_rent per Art. 33 (text 0 p. 52), including eligibility, formula and a collected variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.travel_allowance.relocation_share",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_relocation_text.py::test_the_diaria_of_a_transfer[section-one-one]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_relocation_text.py::test_the_diaria_of_a_transfer[section-one-three]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_relocation_text.py::test_the_diaria_of_a_transfer[section-two-one]"
+      ],
+      "remediation": "The refund of the journey (c. 3) and of up to four months of rent (c. 5) is a cost the worker bore, not pay: no run posts it. Recheck art. 33 at the next renewal"
     },
     {
       "id": "seniority_five_biennia",

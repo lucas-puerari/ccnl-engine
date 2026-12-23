@@ -1318,11 +1318,14 @@
         "section": "Art. 33 c. 4"
       },
       "discriminant": "family_lump (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for relocation_family_lump in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.travel_allowance.relocation_share",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_relocation_text.py::test_the_diaria_of_a_transfer[driver-one]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_relocation_text.py::test_the_diaria_of_a_transfer[driver-three]"
+      ],
+      "remediation": "The refund of the journey (c. 3) and of up to four months of rent (c. 5) is a cost the worker bore, not pay: no run posts it. Recheck art. 33 at the next renewal"
     },
     {
       "id": "seniority_drivers",

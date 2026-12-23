@@ -8642,7 +8642,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "3760fe695b8f2fd73aa4ed1b210622b0963e8381f6e4b5ce3d37f5b9e90a652d",
+    "source_hash": "42b5166b2c1dcbf30611156203992dbbc42787646aba474451e309bbcff6bca9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10096,7 +10096,44 @@
         ]
       },
       "night_from_hours": "18",
-      "night_on_overlap": true
+      "night_on_overlap": true,
+      "relocation_share": {
+        "rate": "1",
+        "divisor": "1",
+        "max_days": 1,
+        "family_share": "0.25",
+        "excluded": [
+          "EDR_2021"
+        ],
+        "tfr_base": "none",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "52",
+            "section": "Art. 33 c. 4 (Trasferimenti)",
+            "quote": "È inoltre dovuta la diaria, una tantum, nella misura di una intera retribuzione globale mensile, e, per i lavoratori con famiglia, un quarto della retribuzione mensile per ogni familiare a carico"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T09:21:12Z",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T09:21:12Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-logistica-viaggiante-relocation"
+          },
+          "transformation": "One month of pay paid once (rate 1, divisor 1, one day), plus a quarter of it for each dependant or child who moves with the worker. The EDR of 18 May 2021 is left out: 'non avrà incidenza su alcun istituto contrattuale' (p. 83). Out of the TFR base: the list of art. 37 c. 2 (p. 54) is 'composta tassativamente' of elements that do not include it. The refunds of cc. 3 and 5 are costs, not pay."
+        }
+      }
     },
     "parental_hourly": {
       "provenance": {
@@ -11456,6 +11493,29 @@
           "Before, a leave for gender violence past the 90 days of INPS and the hours of study were refused.",
           "Previdenza Cooperativa was missing, so a driver of a cooperative could not be enrolled: added at 1.5% of the employer, 1.7% for who joined after 1 January 2025 before turning 35.",
           "The 30% on the hours past the 504 a quarter of a cooperative (art. 9 c. 4) is the weekday overtime rate, already here."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-logistica-viaggiante-relocation",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 33 cc. 3-5 (p. 52) with art. 37 c. 2 (p. 54): the diaria of a transfer, read for the travelling staff.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.travel_allowance.relocation_share"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The diaria of a transfer was missing: one month of retribuzione globale and a quarter for each member of the family who moves along, added.",
+          "The quarter is read on the same monthly pay as the worker's diaria: the clause says 'retribuzione mensile' for the family and 'retribuzione globale mensile' for the worker, and defines no second pay.",
+          "It is left out of the TFR base, whose list in art. 37 c. 2 is closed."
         ]
       }
     ],

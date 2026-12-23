@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
+
+from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = ["RelocationDays", "RelocationShare"]
 
@@ -14,12 +17,21 @@ class RelocationShare(BaseModel):
 
     Lavoro domestico art. 32 c. 2: "per i primi 15 giorni di assegnazione
     alla nuova sede di lavoro, una diaria pari al 20% della retribuzione
-    globale di fatto afferente tale periodo".
+    globale di fatto afferente tale periodo".  Logistica art. 33 c. 4: "una
+    tantum, nella misura di una intera retribuzione globale mensile, e, per i
+    lavoratori con famiglia, un quarto della retribuzione mensile per ogni
+    familiare a carico", which is one day at the whole month.
 
     Attributes:
         rate: Share of the pay of each day.
         divisor: Days of a month of pay.
         max_days: First days of the transfer paid; state it in one event.
+        family_share: Part of the worker's diaria added for each dependant
+            or child moving along; ``None`` when the CCNL pays none.
+        excluded: Codes of the allowances the monthly pay leaves out.
+        tfr_base: What of the diaria enters the TFR base, when not the rule
+            of the trasferta; an event that states its own wins.
+        provenance: Source of the clause, when not the one of the trasferta.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -27,6 +39,10 @@ class RelocationShare(BaseModel):
     rate: Decimal = Field(gt=0, le=1)
     divisor: Decimal = Field(gt=0)
     max_days: int = Field(ge=1)
+    family_share: Decimal | None = Field(default=None, gt=0, le=1)
+    excluded: tuple[str, ...] = ()
+    tfr_base: Literal["none", "whole"] | None = None
+    provenance: RuleProvenance | None = None
 
 
 class RelocationDays(BaseModel):
