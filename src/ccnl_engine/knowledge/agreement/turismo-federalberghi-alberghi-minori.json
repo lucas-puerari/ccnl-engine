@@ -5747,7 +5747,7 @@
           "section": "Art. 150 c.1-2 - Determinazione della retribuzione giornaliera",
           "quote": "(1) La retribuzione giomaliera si ottiene dividendo la retribuzione mensile [...] per venti'iei."
         },
-        "note": "Valid for every contractual purpose, deductions for unpaid absences included (c.2).",
+        "note": "Valid for every contractual purpose, deductions for unpaid absences included (c. 2: 'Tale indice è valido a tutti i fini contrattuali ivi compresi i casi di trattenuta per assenze non retribuite'): each day of absence deducts 1/26 in a month of 27 working days too. The clause prices a day of absence and does not speak of the day worked: that it is paid is our reading, from the law (art. 36 Cost., art. 2094 c.c.), and not the clause's. Absent on 26 working days of the 27 of July 2026 the 4th level keeps one quota, 68.77, for the day worked. The clause taken alone deducts 26/26 and pays nothing for it.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -5758,7 +5758,8 @@
           "verification_status": "verified",
           "review_id": "2026-10-13-ai-production"
         }
-      }
+      },
+      "quota_per_absent_day": true
     },
     "leave_rules": {
       "default_annual_days": "26",
@@ -8354,6 +8355,37 @@
         "findings": [
           "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
           "The minimo before the renewal of the hotels with one and two stars is the last table of the renewal of 18 January 2014 (p. 18, April 2016). The reduction of 2024 is smaller than that of 2016, so the increment of level 4 in July 2024 is EUR 71.09 against EUR 70.00 of the standard hotels: the difference of the two tables is taken."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-quota-per-absent-day",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 150 c. 1-2 of the 2010 text (page image), on the deduction of an unpaid absence past half of the month; the renewals of 2014 (text) and 5 July 2024 (OCR of the scan) searched for a change of the article.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          }
+        ],
+        "findings": [
+          "An unpaid absence of 1 to 20 July 2026 (17 working days) deducted 1,100.39 EUR at the 4th level, one quota less than the days: the clause deducts 17/26, 1,169.16 EUR.",
+          "Neither renewal replaces art. 150.",
+          "The note took the pay of the day worked from the clause: it is our reading, from art. 36 Cost. and art. 2094 c.c., and the note now says so. The clause taken alone deducts 26/26 for 26 days of absence. No amount changes."
         ]
       }
     ]

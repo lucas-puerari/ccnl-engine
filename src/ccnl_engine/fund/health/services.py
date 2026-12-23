@@ -27,11 +27,13 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
 )
 from ccnl_engine.extra_month.settlement.services import ExtraMonthSettlement
+from ccnl_engine.fund.health.alternative.pay.rules import element_pay
 from ccnl_engine.fund.health.alternative.rules import (
     a_choice,
     element_holder,
     one_per_group,
 )
+from ccnl_engine.fund.health.coverage.rules import covers_worker
 from ccnl_engine.fund.health.default import (
     CAPABILITY,
     FACT,
@@ -43,12 +45,11 @@ from ccnl_engine.fund.health.enrolment.rules import enrolment_fee
 from ccnl_engine.fund.health.fixed_term.rules import idle_months
 from ccnl_engine.fund.health.rules import (
     cassa_edile_inps_delta,
-    excluded,
     fund_rate_base,
     with_opt_ins,
-    yearly_share,
 )
 from ccnl_engine.fund.health.suspension.rules import suspend
+from ccnl_engine.fund.health.yearly.rules import yearly_share
 from ccnl_engine.ledger.models import AccountKind
 from ccnl_engine.pay_item.models import (
     EmployeeWithholdingItem,
@@ -165,11 +166,8 @@ def _covers(ctx: RunContext, fund: ContractualFund) -> bool:
         True when the category, level and contract are covered and the fund
         or its element is due on the kind of run.
     """
-    if fund.categories is not None and ctx.worker_category not in fund.categories:
-        return False
-    if fund.levels is not None and ctx.contract.level.code not in fund.levels:
-        return False
-    if excluded(fund, ctx):
+    level, day = ctx.contract.level.code, ctx.contract.tctx.competence
+    if not covers_worker(fund, ctx.request, ctx.worker_category, level, day):
         return False
     extra = ctx.run_kind in _EXTRA_KINDS
     share = yearly_share(fund, ctx)
@@ -321,7 +319,7 @@ def _element(ctx: RunContext, fund: ContractualFund | None) -> ExtraMonthSettlem
     if fund is None or fund.alternative is None or ctx.proration.idle:
         return ExtraMonthSettlement()
     share = fund.element_share(extra_run=ctx.run_kind in _EXTRA_KINDS)
-    if not share:
+    if not share or fund.alternative_in_pay:
         return ExtraMonthSettlement()
     monthly = _monthly(ctx, fund, fund.alternative, scaled=fund.alternative_scaled)
     amount = money(monthly * share)
@@ -363,6 +361,8 @@ def _decision(
     ccnl = ctx.contract.ccnl
     ruleset = ccnl.ruleset
     amount = None if part is None else sum((e.amount for e in part.entries), _ZERO)
+    if amount is not None and fund.alternative_in_pay:
+        amount += element_pay(fund, ctx.chain)
     location = fund.provenance.location
     return CalculationDecision(
         capability=CAPABILITY,

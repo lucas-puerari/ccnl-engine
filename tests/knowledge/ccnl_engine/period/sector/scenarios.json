@@ -31,6 +31,38 @@
       "employer_cost"
     ]
   },
+  "autoscuole-year": {
+    "ccnl": "autoscuole-unasca",
+    "cycles": ["ordinary month", "extra month", "conguaglio"],
+    "relationship": "permanent, full time",
+    "variables": [],
+    "thresholds": ["headcount 50", "holidays on a Saturday or a Sunday", "tranche of November"],
+    "outputs": [
+      "gross",
+      "employee_contributions",
+      "employer_contributions",
+      "tax",
+      "net",
+      "tfr",
+      "employer_cost"
+    ]
+  },
+  "autoscuole-june": {
+    "ccnl": "autoscuole-unasca",
+    "cycles": ["ordinary month", "extra month", "termination"],
+    "relationship": "permanent, full time",
+    "variables": [],
+    "thresholds": ["headcount 50", "holidays on a Saturday or a Sunday", "trattamento integrativo and somma esente bands"],
+    "outputs": [
+      "gross",
+      "employee_contributions",
+      "employer_contributions",
+      "tax",
+      "net",
+      "tfr",
+      "employer_cost"
+    ]
+  },
   "terziario-year": {
     "ccnl": "terziario-confesercenti",
     "cycles": ["ordinary month", "extra month", "conguaglio"],

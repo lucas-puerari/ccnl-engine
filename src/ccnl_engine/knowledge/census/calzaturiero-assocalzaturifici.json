@@ -745,6 +745,23 @@
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
     {
+      "id": "overtime_sunday_rest_on_another_day",
+      "institute": "overtime",
+      "variant": "sunday_rest_on_another_day",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Arts. 34, 41 and 42, PDF pp. 87-88 and 94"
+      },
+      "discriminant": "OvertimeEvent.kind",
+      "rule": "work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_sunday[calzaturiero-assocalzaturifici]"
+      ],
+      "remediation": "Recheck 50% and 60%, the rates of the festive overtime. The 38% of the workers of discontinuous work (PDF p. 123) is not modelled."
+    },
+    {
       "id": "paid_time_off_abolished_holidays_4_or_5",
       "institute": "paid_time_off",
       "variant": "abolished_holidays_4_or_5",

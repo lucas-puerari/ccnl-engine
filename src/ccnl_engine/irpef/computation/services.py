@@ -89,6 +89,7 @@ def compute_tax(
     fixed_term: bool = False,
     external_income: Decimal = _ZERO,
     art15: Decimal = _ZERO,
+    substitute_income: Decimal = _ZERO,
 ) -> TaxResolution:
     """Compute IRPEF with a per-rule breakdown and the 2026 bonus measures.
 
@@ -107,29 +108,23 @@ def compute_tax(
     :mod:`~ccnl_engine.irpef.net.rules`).
 
     The period withholding (``ordinary_tax``) is
-    :func:`~ccnl_engine.irpef.net.rules.run_withholding`: before
-    the last slot the IRPEF of the pay period under art. 23 c. 2 DPR
-    600/1973 (:func:`~ccnl_engine.withholding.rules.period_tax`), the deductions of the
-    period taken from the annual ones on
-    the projection; the last slot settles the full balance, which can be
-    negative (a refund).
+    :func:`~ccnl_engine.irpef.net.rules.run_withholding`: before the last slot
+    the IRPEF of the pay period (art. 23 c. 2 DPR 600/1973), with its share of
+    the annual deductions; the last slot settles the balance, negative for a
+    refund.
 
     Args:
         taxable: Annual IRPEF taxable base (gross - employee INPS).
         rules: Year-specific tax rules.
         opening_irpef_withheld: IRPEF already withheld this year (YTD).
         opening_tratt_ytd: Trattamento integrativo already given this year
-            (YTD).  Used for the conguaglio so over-payments are recovered
-            and the annual entitlement is never exceeded.
+            (YTD): the conguaglio recovers what exceeds the annual one.
         remaining_slots: Withholding slots of the tax year not yet paid,
-            the current one included; ``1`` on the conguaglio.  Never
-            derived from the equivalent months of pay.
+            the run's included; ``1`` on the conguaglio.
         family_deductions: Annual Art. 12 family deductions (computed
             separately by :func:`~...compute_family_deductions`).
-        recovery_plan: Active installment recovery plan from the previous
-            period's closing state, or ``None`` when no recovery is in
-            progress.  When present, the installment amount is taken from
-            the plan rather than recomputed.
+        recovery_plan: Recovery plan of the previous closing state, whose
+            installment the run posts, or ``None`` when none is running.
         eligible_work_days: Days of employment in the tax year, capped at
             365.  The work deduction, the ulteriore detrazione and the
             trattamento integrativo are proportioned to them ("rapportata
@@ -160,6 +155,8 @@ def compute_tax(
             somma esente and the ulteriore detrazione (L. 207/2024 art. 1
             c. 4, 6 and 9) all read it; zero when none is known.
         art15: Art. 15 TUIR deduction of the conguaglio, zero otherwise.
+        substitute_income: Pay of the year under a substitute tax, which only
+            the test of the trattamento integrativo counts.
 
     Returns:
         The IRPEF computation with all components, the updated recovery plan
@@ -178,6 +175,7 @@ def compute_tax(
         fixed_term=fixed_term,
         other_income=external_income,
         art15=art15,
+        substitute_income=substitute_income,
     )
     remaining = remaining_slots
     ordinary_tax, ulteriore = withhold_with_ulteriore(
@@ -226,6 +224,7 @@ def _annual(
     fixed_term: bool,
     other_income: Decimal,
     art15: Decimal,
+    substitute_income: Decimal,
 ) -> tuple[NetIrpef, list[TaxLineItem], list[CalculationDecision]]:
     """Return the net annual IRPEF after the foreign tax credit, with its trace.
 
@@ -241,6 +240,7 @@ def _annual(
         eligible_work_days=days,
         fixed_term=fixed_term,
         other_income=other_income,
+        substitute_income=substitute_income,
     )
     annual = replace(annual, art15=art15)
     credit = foreign_tax_credit(foreign_taxes, taxable, annual, rules)
