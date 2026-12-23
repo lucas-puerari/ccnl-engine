@@ -133,6 +133,8 @@ class SickPayRules:
         cumulation = self.ccnl.cumulation
         if cumulation is None:
             return None
+        if self.fixed_term:
+            cumulation = cumulation.in_proportion(self.worker.contract_months)
         return CumulativeTreatment(
             self.ccnl, cumulation, episode, history.earlier(episode), self.worker
         )
