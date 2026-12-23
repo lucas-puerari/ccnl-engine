@@ -1,12 +1,9 @@
 """The notice of a new parent, of a housed worker and within the probation.
 
 No notice is owed within the probation (art. 2096 c.c.), unless the CCNL gives
-some workers one (:class:`~.models.ProbationNotice`).  A resignation in the
-protected period of a parent has the indemnities of a dismissal (D.Lgs.
-151/2001 art. 55 c. 1), unless the CCNL's workers are outside that article
-(``NoticeRules.protected_resignation_indemnity``).  A dismissal soon after the
-maternity leave may have a longer notice (``doubled_after_maternity_days``), and
-so may a worker who has a dwelling of the employer (``housed_bands``,
+some workers one (:class:`~.models.ProbationNotice`).  A dismissal soon after
+the maternity leave may have a longer notice (``doubled_after_maternity_days``),
+and so may a worker who has a dwelling of the employer (``housed_bands``,
 :func:`housed_notice`).
 """
 
@@ -28,7 +25,6 @@ if TYPE_CHECKING:
 
 __all__ = [
     "PROBATION",
-    "PROTECTED_RESIGNATION",
     "after_maternity",
     "halved_housed_notice",
     "housed_notice",
@@ -40,8 +36,6 @@ __all__ = [
 
 #: Reason of a nil decision within the probation.
 PROBATION = "notice_not_owed_in_probation"
-#: Reason of a nil decision on a protected resignation without an indemnity.
-PROTECTED_RESIGNATION = "notice_not_owed_protected_resignation"
 
 
 def housed_notice(
@@ -115,14 +109,6 @@ def nil_reason(
     """
     if in_probation(event, terms) and not _probation_notice(terms, cause):
         return PROBATION
-    if (
-        cause is TerminationCause.RESIGNATION
-        and terms.protected_parent
-        and terms.just_cause is not True
-        and terms.rules is not None
-        and not terms.rules.protected_resignation_indemnity
-    ):
-        return PROTECTED_RESIGNATION
     return None
 
 

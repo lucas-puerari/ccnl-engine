@@ -28,7 +28,6 @@ from tests.knowledge.ccnl_engine.compensation.builders import domestic_month
 _LIVE_IN = "lavoro-domestico-convivente"
 _REDUCED = "lavoro-domestico-convivente-orario-ridotto"
 _HOURLY = "lavoro-domestico-non-convivente"
-_CCNLS = (_LIVE_IN, _REDUCED, _HOURLY)
 _ENDED = date(2026, 3, 10)
 _DWELLING = ServiceLodging(LodgingHeating.CENTRAL)
 
@@ -37,6 +36,7 @@ def _notice(
     ccnl_id: str,
     cause: TerminationCause = TerminationCause.DISMISSAL,
     *,
+    level: str = "BS",
     just_cause: bool | None = False,
     hired: date = date(2025, 1, 1),
     maternity_ended: date | None = None,
@@ -52,7 +52,7 @@ def _notice(
     """
     result = domestic_month(
         ccnl_id,
-        "BS",
+        level,
         3,
         NoticeIndemnityEvent(_ENDED, maternity_leave_ended_on=maternity_ended),
         period=EmploymentPeriod(
@@ -80,20 +80,33 @@ def _due(amount: str) -> list[tuple[str, Decimal]]:
     return [("notice_indemnity_due", Decimal(amount))]
 
 
-@pytest.mark.parametrize("ccnl_id", _CCNLS)
-def test_a_protected_resignation_owes_no_notice(ccnl_id: str) -> None:
-    """Art. 25 c. 5, D.Lgs. 151/2001 art. 62: neither party owes the notice.
+@pytest.mark.parametrize(
+    ("ccnl_id", "level", "amount"),
+    [
+        (_LIVE_IN, "CS", "754.89"),
+        (_LIVE_IN, "BS", "678.81"),
+        (_REDUCED, "BS", "507.64"),
+        (_HOURLY, "BS", "699.47"),
+    ],
+)
+def test_a_protected_resignation_has_the_indemnity_of_a_dismissal(
+    ccnl_id: str, level: str, amount: str
+) -> None:
+    """Art. 25 cc. 1 and 5, D.Lgs. 151/2001 art. 55 c. 1: no notice, 15 days paid.
 
-    Art. 62 does not give domestic work the dismissal indemnity of art. 55.
+    CS: 1393.64 x 13 / 12 / 2 = 754.89.  A reading: art. 62 of the decree does
+    not name art. 55 among those of domestic work, and nothing would be owed.
+    The just cause is not asked.
     """
     paid, issues = _notice(
         ccnl_id,
         TerminationCause.RESIGNATION,
+        level=level,
         just_cause=None,
         case=NaspiCase.PROTECTED_MATERNITY,
     )
 
-    assert paid == [("notice_not_owed_protected_resignation", Decimal(0))]
+    assert paid == _due(amount)
     assert "notice_just_cause_unknown" not in issues
 
 

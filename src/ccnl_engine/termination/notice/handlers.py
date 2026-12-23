@@ -122,7 +122,7 @@ def _cause(terms: NoticeTerms) -> tuple[TerminationCause, bool | None] | EventEf
         A resignation in the protected period of a parent counts as one for
         just cause: "la lavoratrice ha diritto alle indennità previste [...]
         per il caso di licenziamento" and "non sono tenuti al preavviso"
-        (D.Lgs. 151/2001 art. 55 cc. 1 and 5).
+        (D.Lgs. 151/2001 art. 55 c. 1).
     """
     cause = terms.ended_by
     if cause is None:

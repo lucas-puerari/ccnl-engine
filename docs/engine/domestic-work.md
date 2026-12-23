@@ -137,6 +137,10 @@ The parental leave of the law does not reach domestic work (D.Lgs. 151/2001
 art. 62): a `ParentalLeaveEvent` is the unpaid leave of art. 25 c. 7. The engine
 does not check its four months, nor that it follows the maternity at once.
 
+A sickness accrues the tredicesima while the job is kept, 10, 45 or 180 days by
+seniority and half as long again for an oncological illness (arts. 27 and 39 c.
+3): a year of service and a sickness from 1 March to 30 June leave nine twelfths.
+
 The tredicesima accrues in a maternity leave or an injury "per la parte non
 liquidata dagli enti preposti" (art. 39 c. 3). The part INPS or INAIL pays is
 not known to the run, which pays the whole rateo: an upper bound.
@@ -153,16 +157,30 @@ Art. 40 sets the days by weekly hours and service. On top of them:
   `notice_housed_resignation_reading` with the amount if they were halved;
 - the role `first_hire_other_region` in `Employment.roles` gives three days of
   notice on a dismissal within the probation (art. 12 c. 4);
-- a resignation with `naspi_case` `PROTECTED_MATERNITY` owes no notice and has
-  no indemnity: art. 62 does not extend art. 55 to domestic work.
+- a resignation with `naspi_case` `PROTECTED_MATERNITY` owes no notice (art. 25
+  c. 5) and has the notice indemnity of a dismissal, €754.89 for 15 days of
+  level C super: art. 25 c. 1 applies the law on maternity, and D.Lgs. 151/2001
+  art. 55 c. 1 gives it. The case is also that of a father, only after a
+  paternity leave (art. 55 c. 2). It is a reading: art. 62 of the decree does
+  not name art. 55 for domestic work, and by it nothing is owed.
 
 ## A shared job
 
-Two workers may share one job (lavoro ripartito, art. 8). Under art. 14 c. 2 the
-pay does not depend on the hours, so state `SharedWeeklyHours(value,
-job_hours)` as `weekly_hours`: each worker takes the share of the hours worked,
-board and lodging included. B super at 15 of the 30 hours is €368.70 a month.
-Elsewhere the full time already scales the pay, and `WeeklyHours` is enough.
+Two workers may share one job (lavoro ripartito, art. 8). The pay of a
+convivente is by the month, so state `SharedWeeklyHours(value, job_hours)` as
+`weekly_hours`: each worker takes the share of the hours worked. Level B at 30
+of the 54 hours of the job is €546.20 a month, with no full time to state; B
+super of art. 14 c. 2 at 15 of 30 is €368.70. The non convivente is paid by the
+hour, and `WeeklyHours` is enough.
+
+The run is not told who of the two lives in, and the board and lodging differ:
+
+| Shared job | Applied | Tredicesima and monthly TFR | The other reading |
+|---|---|---|---|
+| Level B, 30 of 54 hours | The whole €199.80 to each | €746.00 and €55.26 | Scaled by the hours: €657.20 and €48.68 |
+| B super of art. 14 c. 2, 15 of 30 | Scaled by the hours | €468.60 and €34.71 | Whole, when both live in: €568.50 and €42.11 |
+
+A worker of the two who does not live in is owed no such value.
 
 ## Night care and relief carers
 

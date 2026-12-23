@@ -1,7 +1,6 @@
 """The notice the clauses of lavoro domestico shift, clause by clause.
 
-Arts. 12 c. 4 and 40 cc. 1-3 of the CCNL of 28 October 2025; D.Lgs. 151/2001
-arts. 55 and 62.
+Arts. 12 c. 4 and 40 cc. 1-3 of the CCNL of 28 October 2025.
 """
 
 from __future__ import annotations
@@ -17,7 +16,6 @@ from ccnl_engine.inputs import LodgingHeating, ServiceLodging, TerminationCause
 from ccnl_engine.termination.notice.band.models import NoticeBand
 from ccnl_engine.termination.notice.protection.rules import (
     PROBATION,
-    PROTECTED_RESIGNATION,
     after_maternity,
     housed_notice,
     in_probation,
@@ -107,27 +105,6 @@ def test_the_three_days_run_from_the_day_after_the_act() -> None:
     for rules in (None, _rules("poste-italiane-k700")):
         other = _domestic(probation_until=_DAY, rules=rules)
         assert probation_period(_ACT, other, _D) is None
-
-
-@pytest.mark.parametrize(
-    ("changes", "cause", "reason"),
-    [
-        ({}, _R, PROTECTED_RESIGNATION),
-        ({"just_cause": None}, _R, PROTECTED_RESIGNATION),
-        ({"just_cause": True}, _R, None),
-        ({}, _D, None),
-        ({"protected_parent": False}, _R, None),
-        ({"rules": None}, _R, None),
-        ({"rules": _rules("poste-italiane-k700")}, _R, None),
-    ],
-)
-def test_a_protected_resignation_is_nil_for_domestic_work_alone(
-    changes: dict[str, object], cause: TerminationCause, reason: str | None
-) -> None:
-    """D.Lgs. 151/2001 art. 62 does not list art. 55 for domestic workers."""
-    terms = _domestic(**{"protected_parent": True, **changes})
-
-    assert nil_reason(_ACT, terms, cause) == reason
 
 
 @pytest.mark.parametrize(
