@@ -141,6 +141,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | The clauses a reading of the whole signed 2026 text found missing or misread in the data: arts. 50, 54, 81, 97, 133, 157, 161, 165, 204, 208, 225 c. 4, art. 6 of the protocol of the operatori di vendita and annex 3 on the apprenticeship. | corrected | Corrected: 4 October and the patron saint day are in the list of art. 157 (PDF p. 185) and their Sunday was not paid, with a note that said 4 October was not in the list; 4 October 2026 was a Sunday.<br>Corrected: art. 208 (PDF p. 222) counts a fraction of month of 15 days or more as a month 'a tutti gli effetti contrattuali'. The ferie of such a month were left out and the permits asked for a month served every day, so two unpaid days lost the month.<br>Corrected: art. 54 (PDF p. 75) pays the apprentice to level VI at VII 'per la prima metà' only; the file paid VII for the whole training.<br>Corrected: a suspension of more than 30 consecutive days moves the end of the training, and the notice at that end is of 30 days (art. 50, PDF p. 72).<br>Corrected: the holidays of the maternity and parental leave reach the whole daily quota (art. 204, PDF p. 221).<br>Added: Fon.Te 1.05% on a contratto di sostegno all'occupazione (art. 81, PDF p. 92); the 14th less an extra month already received (art. 225 c. 4, PDF p. 233); the elastic clauses of the part time and their allowance (art. 97, PDF pp. 98-99); the 24 hours of permits the week of a motorway fuel station absorbs (art. 133, PDF pp. 170-171); the apprentices of the operatori di vendita (annex 3, PDF pp. 445-446), under the sickness rules of their protocol.<br>OPEN: a patron on a Sunday that is another holiday of the list is paid as a second holiday, the reading more favourable to the worker; the text does not name the case.<br>OPEN: the text does not say whether the halfway step of the apprenticeship moves with its end; the file moves the end alone.<br>OPEN, not in the file: the permits of a flexible week under arts. 141 and 142 depend on the programme the second-level agreement set. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The commissions in the institutes on the retribuzione di fatto and in the minimum of the staff paid by commission. | corrected | Corrected: an average stated for a worker of levels 1 to 7 was dropped with no message; art. 224 puts it in the tredicesima and art. 225 in the quattordicesima.<br>Corrected: the ratei of the extra months paid at the end to an operatore di vendita left the average out.<br>Added: the average in the ferie (art. 164), the premiums on the hour (art. 152), the notice (art. 252 with art. 2121 c.c.), the sickness, the injury, the maternity, the permits, the holidays on a Sunday and the residual leave (art. 212).<br>Corrected: the minimum of art. 221 did not count the commissions the days off are paid with.<br>OPEN: arts. 157, 161, 165, 194, 195 and 204 name no window for the average; twelve months are taken.<br>OPEN: the quattordicesima holds the fixed part in force, not its average of twelve months (art. 225). |
 | 2026-12-23 | claude-opus-5-6 (ai) | Overtime and premiums in the TFR base: Art. 253 - Trattamento di fine rapporto (p. 245-246). | corrected | Every overtime and premium stayed out of the TFR base, with a notice that the clause was not read.<br>Overtime is out. Of the premiums on ordinary hours the list names the 'lavoro festivo' alone, so the holiday band (art. 158) is out by its own value; night work (art. 154), Sunday work (art. 156) and the weekly rest day (art. 159) are not in the list, and art. 2120 c. 2 c.c. puts them in when regular. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Annexed apprenticeship protocols of the revisione legale (PDF pp. 461-463) and of the consulenza specialistica (PDF pp. 469-471), read on the text of the PDF. | corrected | The two-year apprentice, at the third level throughout, had no track: on the general one the run paid the fourth level for the first 18 months.<br>The apprentice of the revisione legale had the sickness pay of the apprentices, not the one of the qualified workers of art. 5. |
 
 ## Salary table
 
@@ -202,6 +203,18 @@ Destination levels: `OV1`
 
 **operatori_vendita_2** (type: `under_classification`)  
 Destination levels: `OV2`
+
+**revisione_legale_24_mesi** (type: `under_classification`)  
+Destination levels: `2`  
+under-level: `1`
+
+**revisione_legale_36_mesi** (type: `under_classification`)  
+Destination levels: `2`  
+under-level: `1`
+
+**consulenza_24_mesi** (type: `under_classification`)  
+Destination levels: `2`  
+under-level: `1`
 
 ## Known simplifications
 

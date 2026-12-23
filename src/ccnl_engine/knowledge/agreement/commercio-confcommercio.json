@@ -5007,6 +5007,136 @@
           "review_id": "2026-12-23-ai-commercio-whole-text"
         }
       }
+    },
+    {
+      "type": "under_classification",
+      "name": "revisione_legale_24_mesi",
+      "destination_levels": [
+        "2"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 1
+        }
+      ],
+      "training_months": 24,
+      "suspension_extension_over_days": 30,
+      "qualified_sickness": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "confcommercio-ccnl-terziario-2026",
+            "title": "CCNL terziario, distribuzione e servizi, testo 2026 (Confcommercio)",
+            "kind": "associazione",
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          },
+          "page": "461-463",
+          "section": "Allegato apprendistato - Revisione legale (Protocollo 26 aprile 2012), arts. 2 and 5",
+          "quote": "I lavoratori assunti con contratto biennale saranno inquadrati al livello 3° durante tutto il periodo di apprendistato."
+        },
+        "transformation": "The apprentice of the revisione legale with a master's degree, or a three-year degree and a master course of at least six months: 24 months at the third level, then the second. Selected by Apprentice.track. qualified_sickness: art. 5 (PDF p. 463): 'In caso di malattia, sarà riconosciuto all'apprendista il medesimo trattamento economico previsto per i lavoratori qualificati, con integrazione aziendale dell'indennità di malattia INPS': the rules of art. 191 in place of the 60% of the first three days of art. 55. Art. 50 (PDF p. 72): each involuntary suspension of more than 30 consecutive days moves the end of the training by its whole length; the clause moves 'il termine di scadenza' only, so the month of the halfway step does not move (general criterion of 2026-12-06).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T19:00:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T19:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-commercio-audit-consulting-apprentices"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "revisione_legale_36_mesi",
+      "destination_levels": [
+        "2"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 18,
+          "levels_below": 2
+        },
+        {
+          "months_from": 18,
+          "months_until": null,
+          "levels_below": 1
+        }
+      ],
+      "training_months": 36,
+      "suspension_extension_over_days": 30,
+      "qualified_sickness": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "confcommercio-ccnl-terziario-2026",
+            "title": "CCNL terziario, distribuzione e servizi, testo 2026 (Confcommercio)",
+            "kind": "associazione",
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          },
+          "page": "461-463",
+          "section": "Allegato apprendistato - Revisione legale (Protocollo 26 aprile 2012), arts. 2 and 5",
+          "quote": "I lavoratori assunti con contratto triennale saranno inquadrati al livello 4° durante i primi 18 mesi e al livello 3° durante i successivi 18 mesi."
+        },
+        "transformation": "The apprentice of the revisione legale with a three-year degree: 36 months, the fourth level for 18 and the third for 18, then the second. The levels of the general track; apart from it for the sickness pay. Selected by Apprentice.track. qualified_sickness: art. 5 (PDF p. 463): 'In caso di malattia, sarà riconosciuto all'apprendista il medesimo trattamento economico previsto per i lavoratori qualificati, con integrazione aziendale dell'indennità di malattia INPS': the rules of art. 191 in place of the 60% of the first three days of art. 55. Art. 50 (PDF p. 72): each involuntary suspension of more than 30 consecutive days moves the end of the training by its whole length; the clause moves 'il termine di scadenza' only, so the month of the halfway step does not move (general criterion of 2026-12-06).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T19:00:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T19:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-commercio-audit-consulting-apprentices"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "consulenza_24_mesi",
+      "destination_levels": [
+        "2"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 1
+        }
+      ],
+      "training_months": 24,
+      "suspension_extension_over_days": 30,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "confcommercio-ccnl-terziario-2026",
+            "title": "CCNL terziario, distribuzione e servizi, testo 2026 (Confcommercio)",
+            "kind": "associazione",
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          },
+          "page": "469-471",
+          "section": "Allegato apprendistato - Consulenza specialistica (Protocollo ASSEPRIM), arts. 2 and 5",
+          "quote": "I lavoratori assunti con contratto biennale saranno inquadrati durante tutto il periodo di apprendistato al livello 3°."
+        },
+        "transformation": "The consultant in Risk Management & Performance Improvement, Data Management & IT Process Integration or Corporate Finance with a master's degree: 24 months at the third level, then the second. Selected by Apprentice.track; with a three-year degree the levels and the months are those of the general track. Art. 50 (PDF p. 72): each involuntary suspension of more than 30 consecutive days moves the end of the training by its whole length; the clause moves 'il termine di scadenza' only, so the month of the halfway step does not move (general criterion of 2026-12-06).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T19:00:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T19:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-commercio-audit-consulting-apprentices"
+        }
+      }
     }
   ],
   "ruleset": {
@@ -5016,7 +5146,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "1af1944993da99b77d1eaac21beade195ae320d949128537ae739e8acd8c7ea2",
+    "source_hash": "6f060b3343801a86f49bb9a119caf5e7b8a46528a2ce700e39745e9bfa58465e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11409,6 +11539,28 @@
         "findings": [
           "Every overtime and premium stayed out of the TFR base, with a notice that the clause was not read.",
           "Overtime is out. Of the premiums on ordinary hours the list names the 'lavoro festivo' alone, so the holiday band (art. 158) is out by its own value; night work (art. 154), Sunday work (art. 156) and the weekly rest day (art. 159) are not in the list, and art. 2120 c. 2 c.c. puts them in when regular."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-commercio-audit-consulting-apprentices",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Annexed apprenticeship protocols of the revisione legale (PDF pp. 461-463) and of the consulenza specialistica (PDF pp. 469-471), read on the text of the PDF.",
+        "independence": "same_process",
+        "checked": [
+          "apprenticeship"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "The two-year apprentice, at the third level throughout, had no track: on the general one the run paid the fourth level for the first 18 months.",
+          "The apprentice of the revisione legale had the sickness pay of the apprentices, not the one of the qualified workers of art. 5."
         ]
       }
     ],
