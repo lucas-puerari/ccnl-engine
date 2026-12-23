@@ -4021,7 +4021,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "b3684fff3b7c38e0224d8aca4167cb561e6a801d10259eecdedb7d359d492740",
+      "source_hash": "6d28d766375915dd0b316d21b8e59e3bc3527bae0b7e05e1ff2e678b575caf0b",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/logistica-trasporto-confetra-viaggiante.json.gz",

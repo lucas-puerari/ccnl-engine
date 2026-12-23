@@ -331,9 +331,9 @@
       "discriminant": "platform_rider_hourly (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Protocollo of 2 November 2020, point 2 (p. 133): 'il compenso minimo orario parametrato ai minimi tabellari'. It is of the self-employed riders (art. 47-bis D.Lgs. 81/2015: 'lavoratori autonomi che svolgono attività di consegna di beni per conto altrui'), who have no employment contract and no payslip of this CCNL. The riders employed at letters I and L are paid by base_salary_rider_cohorts"
+      "remediation": "Protocollo of 2 November 2020, point 2 (p. 133): 'il compenso minimo orario parametrato ai minimi tabellari'. Open: that minimum is not computed. It is of the self-employed riders (art. 47-bis D.Lgs. 81/2015: 'lavoratori autonomi che svolgono attività di consegna di beni per conto altrui'), who have no employment contract and no payslip of this CCNL. The riders employed at letters I and L are paid by base_salary_rider_cohorts"
     },
     {
       "id": "base_salary_probation",
@@ -827,7 +827,7 @@
       "calculation": "",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Linee guida per forfettizzazione, B (p. 117): 'la durata delle prestazioni mensili è determinata tra le parti'. The national text gives a method and leaves the values to the agreements: it owes no amount by itself. Without an agreement the hours and the trasferta are paid as worked (art. 11 c. 8 a); under one, the caller states its amounts"
+      "remediation": "Linee guida per forfettizzazione, B (p. 117): 'la durata delle prestazioni mensili è determinata tra le parti', and what is 'in eccedenza rispetto alle 188 ore nell'arco di 4 settimane, verrà contabilizzata ai fini retributivi come lavoro straordinario'. The text counts the hours and names no amount: the caller states the hours past 188 as overtime, paid by art. 13. Without an agreement the hours are paid as worked (art. 11 c. 8 a)"
     },
     {
       "id": "overtime_flat_trip",
@@ -840,9 +840,9 @@
       "discriminant": "flat_trip (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Linee guida per forfettizzazione, A (p. 116): 'stabiliscono il numero delle ore di lavoro straordinario che, durante il mese si rendono necessarie'. The national text gives a method and leaves the values to the agreements: it owes no amount by itself. Without an agreement the hours and the trasferta are paid as worked (art. 11 c. 8 a); under one, the caller states its amounts"
+      "remediation": "Linee guida per forfettizzazione, A (pp. 116-117): 'stabiliscono il numero delle ore di lavoro straordinario che, durante il mese si rendono necessarie', with 'un compenso non inferiore al 75 per cento circa del compenso che riceverebbe per l'attività prestata nella misura massima consentita'. Open: that floor, because no input states the agreed pay of the trips. Without an agreement the hours and the trasferta are paid as worked (art. 11 c. 8 a)"
     },
     {
       "id": "overtime_night_holiday",
@@ -1278,9 +1278,9 @@
       "discriminant": "mission (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 62 c. 1 (p. 86): 'il rimborso delle normali spese di vitto e alloggio nei seguenti limiti massimi'. It is a refund of a cost the worker bore, not pay: no run posts it. It leaves out the staff of c. 3, whose trasferta is in travel_allowance_domestic and travel_allowance_foreign"
+      "remediation": "Art. 62 c. 1 b) (p. 86): 'il rimborso delle normali spese di vitto e alloggio nei seguenti limiti massimi', 2.04 for breakfast, 25.47 for each of the two meals and 59.37 for the night. Open: the caps, because no input states the cost of a mission. It is a refund of a cost the worker bore, not pay. It leaves out the staff of c. 3, whose trasferta is in travel_allowance_domestic and travel_allowance_foreign"
     },
     {
       "id": "reimbursement_own_vehicle",
@@ -1308,9 +1308,9 @@
       "discriminant": "transfer_expenses (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 33 c. 3 (p. 52): 'il rimborso delle spese di viaggio e di trasporto per sé, per le persone di famiglia e per gli effetti familiari'. It is a refund of a cost the worker bore, not pay: no run posts it. The diaria of c. 4 is the row relocation_family_lump"
+      "remediation": "Art. 33 cc. 3 and 5 (p. 52): 'il rimborso delle spese di viaggio e di trasporto per sé, per le persone di famiglia e per gli effetti familiari', and the penalty for ending a lease early, 'fino alla concorrenza di un massimo di quattro mesi di pigione'. Open: that cap, because no input states the penalty and the rent. Both are a refund of a cost the worker bore, not pay. The diaria of c. 4 is the row relocation_family_lump"
     },
     {
       "id": "relocation_family_lump",
@@ -1776,9 +1776,9 @@
       "discriminant": "pre_1982 (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 37, norme transitorie (p. 55): the seniority indemnity up to 31 May 1982, '27% della retribuzione mensile per ogni anno di anzianità, per lavoratori aventi anzianità fino a 5 anni'. L. 297/1982 art. 5 c. 1 computes it on that day and cumulates it with the TFR, revalued with it: it is part of the TFR fund at 31 December the caller states (Employment.tfr_fund), and no run computes it again"
+      "remediation": "Art. 37, norme transitorie (p. 55): the seniority indemnity up to 31 May 1982, from '27% della retribuzione mensile per ogni anno di anzianità, per lavoratori aventi anzianità fino a 5 anni' to a whole month a year. Open: the engine does not compute it. L. 297/1982 art. 5 c. 1 computes it on that day and cumulates it with the TFR, revalued with it, so it is in the TFR fund at 31 December the caller states (Employment.tfr_fund)"
     },
     {
       "id": "thirteenth_month_all",
@@ -1825,9 +1825,9 @@
       "discriminant": "cooperative_regulation (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Cooperative section, art. 62 (p. 98): 'le parti stabiliscono di demandare la disciplina ai regolamenti interni'. It sets no amount: a cooperative whose regulation covers the matter states its own amounts, the others pay art. 62 c. 3"
+      "remediation": "Cooperative section, art. 62 (p. 98): 'le parti stabiliscono di demandare la disciplina ai regolamenti interni', which must grant 'rimborsi spese non inferiori a quanto effettivamente sostenuto dal socio, nei tetti massimi stabiliti dai regolamenti interni'. Open: that floor, because no input states the cost borne and the cap of the regulation. The cooperatives whose regulation is silent pay art. 62 c. 3"
     },
     {
       "id": "travel_allowance_domestic",
