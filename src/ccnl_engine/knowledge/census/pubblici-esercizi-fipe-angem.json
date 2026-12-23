@@ -1685,7 +1685,7 @@
         "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[fipe-overtime]",
         "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[fipe-supplementary]"
       ],
-      "remediation": "Recheck that art. 217 names no pay left out, so what is regular is in, and that the part-time hours of arts. 79 and 82 stay out."
+      "remediation": "Recheck that art. 217 names neither overtime nor premiums among the pay left out, so what is regular is in, and that the part-time hours of arts. 79 and 82 stay out."
     },
     {
       "id": "sickness_alberghi_diurni",

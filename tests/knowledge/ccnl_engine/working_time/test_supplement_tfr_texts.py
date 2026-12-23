@@ -9,7 +9,7 @@ lavoro festivo'; night and Sunday work are not named.  Level 4 1,781.68, over
 141.41; a Sunday 30%: 25.45, 1,807.13 / 13.5 = 133.86.  The 35% of the
 supplementary hours holds the TFR (art. 96).
 
-FIPE, art. 217 (p. 147): the TFR of L. 297/1982, so what is not occasional.
+FIPE, art. 217 (PDF p. 148): the TFR of L. 297/1982, so what is not occasional.
 Level 4 1,692.69, over 172: 9.841221.  Month 125.38; nights 25%: 19.68 x 10,
 1,889.49 / 13.5 = 139.96; ten hours at 1.30: 127.94, 134.86; a holiday at
 1.20: 94.48, 132.38.  Art. 79 settles the TFR of the supplementary hours with
@@ -69,11 +69,6 @@ _CATERING = ("pubblici-esercizi-fipe-angem-ristorazione-collettiva", "4")
 _LOGISTICA = ("logistica-trasporto-confetra", "3S")
 _DRIVERS = ("logistica-trasporto-confetra-viaggiante", "I110")
 _METAL = ("metalmeccanico-federmeccanica", "C3")
-_ALL = (_COMMERCIO, _FIPE, _CATERING, _LOGISTICA, _DRIVERS, _METAL)
-
-
-def _census(*bundles: tuple[str, str]) -> pytest.MarkDecorator:
-    return pytest.mark.census(*(ccnl for ccnl, _ in bundles))
 
 
 def _nights(*, regular: bool | None = True) -> tuple[_Work, ...]:
@@ -128,7 +123,14 @@ def _notices(result: PeriodResult) -> list[str]:
     return [i.code for i in result.issues if i.code.startswith("supplement_")]
 
 
-@_census(*_ALL)
+@pytest.mark.census(
+    "commercio-confcommercio",
+    "pubblici-esercizi-fipe-angem",
+    "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
+    "logistica-trasporto-confetra",
+    "logistica-trasporto-confetra-viaggiante",
+    "metalmeccanico-federmeccanica",
+)
 @pytest.mark.parametrize(
     ("bundle", "events", "quota"),
     [
@@ -192,7 +194,14 @@ def test_the_clause_sets_the_base(
     assert not _notices(result)
 
 
-@_census(*_ALL)
+@pytest.mark.census(
+    "commercio-confcommercio",
+    "pubblici-esercizi-fipe-angem",
+    "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
+    "logistica-trasporto-confetra",
+    "logistica-trasporto-confetra-viaggiante",
+    "metalmeccanico-federmeccanica",
+)
 @pytest.mark.parametrize(
     ("bundle", "quota", "notices"),
     [

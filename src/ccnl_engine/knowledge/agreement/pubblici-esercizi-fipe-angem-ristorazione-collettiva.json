@@ -2787,7 +2787,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "856dc91a7d100875498d135272206cc23a299a8634cab406687b5c439b622258",
+    "source_hash": "fff0f0a87107a946639c0868e7e4212fa225dea40b69d593ac2927f5817adfb8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3729,11 +3729,11 @@
             "published_on": "2018-02-08",
             "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
           },
-          "page": "147",
+          "page": "148",
           "section": "Articolo 217 - Trattamento di fine rapporto",
           "quote": "Il trattamento di cui al comma precedente verrà calcolato in base a quanto stabilito dalla legge 29 maggio 1982 n. 297."
         },
-        "transformation": "Art. 217 names no pay left out and c. 2 sends the calculation to L. 297/1982, so art. 2120 c. 2 c.c. decides: every sum paid 'a titolo non occasionale' is in, regular overtime too.",
+        "transformation": "Art. 217 names neither overtime nor premiums (c. 5 left out the scatti only, from 1 January 2018 to 31 October 2021) and c. 2 sends the calculation to L. 297/1982, so art. 2120 c. 2 c.c. decides: every sum paid 'a titolo non occasionale' is in, regular overtime too.",
         "note": "Read on the scan (OCR checked). The renewal of 5 June 2024 does not amend art. 217 and cites it (p. 20).",
         "extraction": {
           "method": "ai",
@@ -4297,7 +4297,7 @@
         ],
         "findings": [
           "Every overtime and premium stayed out of the TFR base, with a notice that the clause was not read.",
-          "Art. 217 names no pay left out and c. 2 sends the calculation to L. 297/1982, so art. 2120 c. 2 c.c. decides: every sum paid 'a titolo non occasionale' is in, regular overtime too."
+          "Art. 217 names neither overtime nor premiums (c. 5 left out the scatti only, from 1 January 2018 to 31 October 2021) and c. 2 sends the calculation to L. 297/1982, so art. 2120 c. 2 c.c. decides: every sum paid 'a titolo non occasionale' is in, regular overtime too."
         ]
       }
     ],

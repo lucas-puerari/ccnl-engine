@@ -1123,7 +1123,7 @@
         "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[catering-nights]",
         "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[catering-overtime]"
       ],
-      "remediation": "Recheck that art. 217 names no pay left out, so overtime and premiums are in when regular."
+      "remediation": "Recheck that art. 217 names neither overtime nor premiums among the pay left out, so overtime and premiums are in when regular."
     },
     {
       "id": "sickness_inps_eighty_percent",
