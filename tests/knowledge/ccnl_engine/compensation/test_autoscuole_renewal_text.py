@@ -32,6 +32,7 @@ from ccnl_engine import (
 )
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.una_tantum.rules import una_tantum_events
+from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 from ccnl_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
@@ -197,3 +198,34 @@ def test_the_arrears_of_a_worker_hired_after_the_vacancy() -> None:
 
     assert [e.reference_period for e in late] == [PeriodId(2027, 1)]
     assert [e.reference_period for e in vacancy] == [PeriodId(2026, 10)]
+
+
+def _notices(hired: date, month: int = 1) -> list[CalculationIssue]:
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2027, month),
+            payment_date=date(2027, month, 27),
+            employment=Employment(
+                ccnl_id=_ID,
+                level_code="4",
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(hired, None),
+                seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=NoPensionFund(),
+            ),
+            employer=EmployerProfile(headcount=Headcount(10), contractual_funds=_FUNDS),
+        )
+    )
+    return [i for i in result.issues if i.code == "una_tantum_hire_share_unstated"]
+
+
+@pytest.mark.census("autoscuole-unasca")
+def test_a_run_warns_of_a_hire_within_the_vacancy() -> None:
+    """From 1 January 2024 on, later hires too; not before, nor in February."""
+    (notice,) = _notices(date(2024, 1, 1))
+    later = _notices(date(2026, 11, 2))
+
+    assert (notice.blocks, notice.status) == (False, CalculationStatus.PROVISIONAL)
+    assert "in proportion to the months of service" in notice.message
+    assert len(later) == 1
+    assert _notices(date(2023, 12, 31)) == _notices(date(2024, 1, 1), 2) == []

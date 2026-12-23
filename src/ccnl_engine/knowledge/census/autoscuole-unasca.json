@@ -528,16 +528,23 @@
       "variant": "part_time_supplemental",
       "source": {
         "document_id": "autoscuole-unasca-ccnl-2023",
-        "section": "Art. 42 c. 17"
+        "section": "Art. 42, opening sentence and c. 17"
       },
       "discriminant": "part_time_supplemental",
-      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.time_supplements.overtime_bands[OT_SUPPLEMENTARE_PT]",
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.time_supplements.overtime_bands[OT_SUPPLEMENTARE_PT_2]",
       "calculation": "src/ccnl_engine/working_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_extra_hours_of_a_part_time[supplementary]"
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_extra_hours_of_a_part_time[supplementary]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_premium_starts_from_the_second_hour_of_the_week[one-hour]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_premium_starts_from_the_second_hour_of_the_week[one-week]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_premium_starts_from_the_second_hour_of_the_week[two-weeks]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_premium_starts_from_the_second_hour_of_the_week[stated]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_a_week_across_two_months[None-19.36-True]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_a_week_across_two_months[1-20.96-False]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_hours_of_several_weeks_have_no_place"
       ],
-      "remediation": "Recheck art. 42 c. 17: 18% on every hour, no first hour apart."
+      "remediation": "Recheck the opening of art. 42 and c. 17: 18% from the second hour of the week. An event is the work of one week."
     },
     {
       "id": "overtime_saturday_five_day",
@@ -999,7 +1006,8 @@
         "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_whole_amount_to_the_worker_in_service[last-day]",
         "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_whole_amount_to_the_worker_in_service[leaves-in-january]",
         "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_whole_amount_to_the_worker_in_service[hired-later]",
-        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_whole_amount_to_the_worker_in_service[gone-before]"
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_whole_amount_to_the_worker_in_service[gone-before]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_a_run_warns_of_a_hire_within_the_vacancy"
       ],
       "remediation": "Recheck the linked tests if the parties publish who is owed the una tantum: the clause is silent on the hires of the vacancy."
     },

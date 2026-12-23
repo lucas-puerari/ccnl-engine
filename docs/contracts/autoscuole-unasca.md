@@ -8,7 +8,7 @@
 | **Tax sector** | `terziario` |
 | **Last renewal** | 2026-11-18 |
 | **Workers (est.)** | — |
-| **Ruleset version** | `2026.9` |
+| **Ruleset version** | `2026.10` |
 | **Readiness** | 🔍 Reviewed |
 
 [← Contracts index](index.md)
@@ -74,6 +74,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 23 A and D of the CCNL of 28 February 2023 on the page images (pp. 23-25). | corrected | The top-up counted the INPS indemnity at its own amount. Art. 23 D c. 3 raises the part of the monthly pay by the worker's contributions, and c. 5 withholds the part of the 13th and 14th at its amount: a month of sickness at level 4 paid 413.45 of top-up and owes 333.73.<br>The days of tuberculosis, which c. 8 leaves out of the counts, were counted. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The tables of the rectification of 14 March 2023 (page image 1) and arts. 5, 6, 13, 15-19, 22, 32, 43 and 46 of the CCNL of 28 February 2023 on the page images (pp. 7, 11-12, 15-20, 22, 34, 50, 57-58) against every table, allowance, increment and band of the file. | corrected | The eighteen minimi of 2021 and 2022 match the table and its totals to the cent, as do the contingenza, the EDR, the function allowance and the increments of seniority.<br>The overtime a worker banks (art. 16 cc. 8-15) and the pay to the half or the end of the month of an exit in probation (art. 5 c. 5) were not computed.<br>A promotion repriced the increments of seniority already matured; art. 17 c. 5 keeps their amount.<br>The record of 16 December 2026 on the notice had no 'checked' and no 'independence', which a verified file must state: filled from its scope, the weakest independence. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 50 and 51 of the renewal of 18 November 2026 (pp. 8-9): who is owed the una tantum. | corrected | A worker hired from January 2024 was paid the months of service over 34. The clause writes no period and no reduction: the whole installment is owed to the worker in service in its month. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 42 of the CCNL of 28 February 2023, opening sentence and c. 17, page images 45 and 46, after a blind reading by a separate model. | corrected | The 18% was paid from the first supplementary hour: the opening sentence of art. 42 starts it from the second of the week. |
 
 ## Salary table
 

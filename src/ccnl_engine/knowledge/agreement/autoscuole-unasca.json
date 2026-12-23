@@ -533,6 +533,27 @@
         "findings": [
           "A worker hired from January 2024 was paid the months of service over 34. The clause writes no period and no reduction: the whole installment is owed to the worker in service in its month."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-autoscuole-supplementary-hours",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 42 of the CCNL of 28 February 2023, opening sentence and c. 17, page images 45 and 46, after a blind reading by a separate model.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "The 18% was paid from the first supplementary hour: the opening sentence of art. 42 starts it from the second of the week."
+        ]
       }
     ],
     "owner": "maintainer",
@@ -3385,12 +3406,12 @@
   ],
   "ruleset": {
     "id": "ccnl/autoscuole-unasca",
-    "version": "2026.9",
+    "version": "2026.10",
     "effective_from": "2022-02-01",
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "73e7becdcb160bfcf49d655c2bc080b641ff44dd2eb3267c8bd586bb22fa93ca",
+    "source_hash": "30d01c29ea857d9a8d1b769e2a722d0f8da02eaedefe539c5e5cc6d8dcde7650",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
@@ -4178,14 +4199,14 @@
         },
         {
           "code": "OT_SUPPLEMENTARE_PT",
-          "description": "Lavoro supplementare a tempo parziale",
+          "description": "Lavoro supplementare a tempo parziale, prima ora della settimana",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2023-02-28",
                 "valid_until": null,
-                "value": "0.18"
+                "value": "0"
               }
             ]
           },
@@ -4203,19 +4224,64 @@
                 "published_on": "2023-02-28",
                 "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
               },
-              "page": "46",
-              "section": "Art. 42 c. 17",
-              "quote": "Il numero massimo di ore di lavoro supplementare, effettuabili in ragione d'anno è pari al 30% della prestazione concordata e saranno retribuite con la quota oraria della retribuzione globale mensile e la maggiorazione comprensiva degli istituti legali e contrattuali determinata nella misura del 18%"
+              "page": "45",
+              "section": "Art. 42, opening sentence",
+              "quote": "A decorrere dal presente rinnovo, la maggiorazione del 18% sul lavoro supplementare di cui al comma 11 del suddetto articolo si applica dalla seconda ora settimanale di lavoro supplementare."
             },
-            "transformation": "18% on every hour up to the full-time hours, the share of the other institutes included. The hours beyond 30% of the agreed ones are not allowed: the engine does not count them.",
+            "transformation": "The first supplementary hour of the week is paid at the hourly quota of the retribuzione globale (c. 17) without the 18%.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T01:51:07Z",
+              "extraction_timestamp": "2026-12-23T03:53:04Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T01:51:07Z",
-              "review_id": "2026-12-23-ai-autoscuole-elements",
+              "verified_at": "2026-12-23T03:53:04Z",
+              "review_id": "2026-12-23-ai-autoscuole-supplementary-hours",
+              "effective_from": "2023-02-28"
+            }
+          }
+        },
+        {
+          "code": "OT_SUPPLEMENTARE_PT_2",
+          "description": "Lavoro supplementare a tempo parziale, dalla seconda ora della settimana",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-02-28",
+                "valid_until": null,
+                "value": "0.18"
+              }
+            ]
+          },
+          "hour_threshold_per_week": "1",
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "45-46",
+              "section": "Art. 42, opening sentence and c. 17",
+              "quote": "A decorrere dal presente rinnovo, la maggiorazione del 18% sul lavoro supplementare di cui al comma 11 del suddetto articolo si applica dalla seconda ora settimanale di lavoro supplementare."
+            },
+            "transformation": "18% (c. 17) from the second supplementary hour of the week, Monday to Sunday, the share of the other institutes included. The 'comma 11' of the sentence is the c. 17 of this edition. Read alone, c. 17 pays 18% on every hour: the opening sentence limits it in words. The hours beyond 30% of the agreed ones of the year are not allowed: the engine does not count them.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T03:53:04Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T03:53:04Z",
+              "review_id": "2026-12-23-ai-autoscuole-supplementary-hours",
               "effective_from": "2023-02-28"
             }
           }

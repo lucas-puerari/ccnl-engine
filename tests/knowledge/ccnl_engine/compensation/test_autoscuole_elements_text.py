@@ -18,9 +18,13 @@ and an EDR of 10.33: 1,509.81 a month, 1509.81 / 170 = 8.881235 an hour.
 - Art. 7 c. 2 (pp. 13-14): the difference between the minimi and the
   contingenza.  Level 5 duties from 10 to 20 March 2026, 9 of 22 days:
   (1227.87 + 445.84 - 1499.48) x 9/22 = 71.28.
-- Art. 42 c. 17 (p. 46): 18% on the extra hours of a part time, 8.881235 x 2 x
-  1.18 = 20.96.  C. 25 (p. 47): 15% on the hours added under an elastic
-  clause, 20.43, and on the hours moved, 8.881235 x 2 x 0.15 = 2.66.
+- Art. 42 (pp. 45-46): 18% on the extra hours of a part time "dalla seconda ora
+  settimanale": one hour 8.88, two hours of a week 8.881235 x (1 + 1.18) =
+  19.36, the second alone 10.48, both with an earlier hour 20.96.  C. 25
+  (p. 47): 15% on the hours added under an elastic clause, 20.43, and on the
+  hours moved, 8.881235 x 2 x 0.15 = 2.66.
+- Art. 41 c. 16 (p. 44): fixed-term service counts for the seniority "a tutti gli
+  effetti": hired on 1 March 2024, one increment of 16.01 in June 2026.
 - Art. 33 c. 8 (p. 35): the TFR counts the minimo, scatti, contingenza, function
   allowance and what is fixed and continuous: 2150.87 + 10.33 = 2161.20.  The
   overtime and the cash allowance stay out.
@@ -59,6 +63,7 @@ from ccnl_engine.events import (
 )
 from ccnl_engine.inputs import (
     EmploymentPeriod,
+    FixedTerm,
     NoPensionFund,
     PensionFundEnrolment,
     Permanent,
@@ -91,6 +96,7 @@ _NO_WORK = AbsenceEvent(
 _JUNE = PayrollRun.regular(2026, 6)
 _NOVEMBER = PayrollRun.regular(2026, 11)
 _NO_FUND = NoPensionFund()
+_PERMANENT = Permanent()
 _FOURTEENTH = PayrollRun.fourteenth(2026, 6)
 
 
@@ -103,15 +109,16 @@ def _run(
     dues_from: date | None = None,
     fund: PensionFundEnrolment | NoPensionFund = _NO_FUND,
     hours: str = "39",
+    contract: Permanent | FixedTerm = _PERMANENT,
 ) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=run,
-            payment_date=date(2026, 11 if run == _NOVEMBER else 6, 30),
+            payment_date=date(2026, run.month, 30),
             employment=Employment(
                 ccnl_id="autoscuole-unasca",
                 level_code=level,
-                contract_type=Permanent(),
+                contract_type=contract,
                 employment_period=EmploymentPeriod(hired, None),
                 seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=fund,
@@ -259,7 +266,7 @@ def test_the_level_after_the_promotion() -> None:
 @pytest.mark.parametrize(
     ("kind", "amount"),
     [
-        (OvertimeKind.SUPPLEMENTARY, "20.96"),
+        (OvertimeKind.SUPPLEMENTARY, "19.36"),
         (OvertimeKind.ELASTIC_INCREASE, "20.43"),
         (OvertimeKind.ELASTIC_PLACEMENT, "2.66"),
     ],
@@ -269,6 +276,71 @@ def test_the_extra_hours_of_a_part_time(kind: OvertimeKind, amount: str) -> None
     """Two hours of a worker of 19.5 hours a week."""
     event = OvertimeEvent(date(2026, 6, 10), Decimal(2), kind=kind)
     assert _item(_run(event, hours="19.5"), "evt0") == Decimal(amount)
+
+
+def _extra(day: date, hours: str, before: str | None = None) -> OvertimeEvent:
+    return OvertimeEvent(
+        day,
+        Decimal(hours),
+        kind=OvertimeKind.SUPPLEMENTARY,
+        weekly_supplementary_hours_before=None if before is None else Decimal(before),
+    )
+
+
+@pytest.mark.census("autoscuole-unasca")
+@pytest.mark.parametrize(
+    ("events", "paid"),
+    [
+        ([_extra(date(2026, 6, 10), "1")], ["8.88"]),
+        (
+            [_extra(date(2026, 6, 14), "1"), _extra(date(2026, 6, 8), "1")],
+            ["10.48", "8.88"],
+        ),
+        (
+            [_extra(date(2026, 6, 14), "1"), _extra(date(2026, 6, 15), "1")],
+            ["8.88"] * 2,
+        ),
+        ([_extra(date(2026, 6, 10), "2", "1")], ["20.96"]),
+    ],
+    ids=["one-hour", "one-week", "two-weeks", "stated"],
+)
+def test_the_premium_starts_from_the_second_hour_of_the_week(
+    events: list[OvertimeEvent], paid: list[str]
+) -> None:
+    """A Sunday follows its Monday in one week; Sunday and the next Monday two."""
+    result = _run(*events, hours="19.5")
+    amounts = [_item(result, f"evt{i}") for i in range(len(events))]
+
+    assert amounts == [Decimal(p) for p in paid]
+    assert "overtime_supplementary_week_unknown" not in {i.code for i in result.issues}
+
+
+@pytest.mark.census("autoscuole-unasca")
+@pytest.mark.parametrize(
+    ("before", "paid", "warned"), [(None, "19.36", True), ("1", "20.96", False)]
+)
+def test_a_week_across_two_months(
+    before: str | None, paid: str, *, warned: bool
+) -> None:
+    """Wednesday 1 July 2026: the week starts on 29 June, in another run."""
+    july = PayrollRun.regular(2026, 7)
+    result = _run(_extra(date(2026, 7, 1), "2", before), run=july, hours="19.5")
+    found = [
+        i for i in result.issues if i.code == "overtime_supplementary_week_unknown"
+    ]
+
+    assert _item(result, "evt0") == Decimal(paid)
+    assert [i.blocks for i in found] == ([False] if warned else [])
+
+
+@pytest.mark.census("autoscuole-unasca")
+def test_the_hours_of_several_weeks_have_no_place() -> None:
+    """20 hours past a contract of 19.5: more than a week, no premium guessed."""
+    result = _run(_extra(date(2026, 6, 10), "20"), hours="19.5")
+    (issue,) = (i for i in result.issues if i.code == "overtime_tier_not_applied")
+
+    assert _item(result, "evt0") == Decimal("177.62")
+    assert issue.blocks
 
 
 @pytest.mark.census("autoscuole-unasca")
@@ -297,3 +369,10 @@ def test_the_permits_for_a_disabled_relative() -> None:
         Decimal("205.89"),
         Decimal("205.89"),
     )
+
+
+@pytest.mark.census("autoscuole-unasca")
+def test_the_service_of_a_fixed_term_counts() -> None:
+    """Two years of a fixed term make one increment."""
+    result = _run(hired=date(2024, 3, 1), contract=FixedTerm(renewals=0))
+    assert _item(result, "seniority") == Decimal("16.01")
