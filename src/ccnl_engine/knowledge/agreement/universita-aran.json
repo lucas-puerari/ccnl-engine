@@ -1231,7 +1231,7 @@
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "8ea959316fba955992126a8e4f03dc90a25f1b9262d3bc6e5684767522dd3993",
+    "source_hash": "521caedf754a72d2c287ac079454b74c345b6155622aaea8217364f53f080710",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -1932,7 +1932,7 @@
           "section": "Art. 43, commi 1-4",
           "quote": "anni di servizio                                 mesi di preavviso\n- fino a 5                                                         2\n- oltre 5 e fino a 10                                         3\n- oltre 10                                                         4\n\n2. In caso di dimissioni i termini di preavviso sono ridotti della metà.\n\n3. I termini di preavviso decorrono dal primo giorno o dal giorno 16 di ciascun mese."
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice; the ratei of the extra months and the TFR treatment are set only where the text states them.",
+        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice. C. 4 pays 'l'importo della retribuzione per il periodo di mancato preavviso' and does not name the 13th. The run adds its rateo: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th is such pay, and art. 2 c. 2 D.Lgs. 165/2001 applies that chapter of the civil code to public employment, save the special rules of the decree. The article does not say whether the indemnity enters the TFR base: tfr_base unset, out of it.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -2182,6 +2182,50 @@
         "checked": [
           "work_rules.leave_rules",
           "work_rules.sickness_rules"
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-universita-aran-notice-ratei",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 43 c. 4 (PDF p. 32): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+            "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f"
+          }
+        ],
+        "findings": [
+          "The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause does not name the 13th: the rateo rests on the civil code. The amount does not change."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-universita-aran-notice-pay",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.notice.tfr_base",
+          "work_rules.notice.provenance"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+            "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f"
+          }
+        ],
+        "findings": [
+          "Not confirmed by the text, nor denied: the clause does not say whether the ratei of the extra months enter. The run counts them by art. 2121 c.c., which the model was not given.",
+          "Silent on the indemnity in the TFR base: out of it, as the file has it by default."
         ]
       }
     ]

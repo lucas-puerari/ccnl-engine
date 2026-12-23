@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date, timedelta
 from decimal import Decimal
 from typing import Self
 
@@ -10,19 +11,41 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.absence.insured.injury_hourly import HourlyInjuryIntegration
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.holiday.models import SicknessHoliday
+from ccnl_engine.sickness.window.rules import months_after
 
 
 class InjuryIntegrationBand(BaseModel):
     """Share of the pay the CCNL tops the INAIL indemnity up to, from a day.
 
-    ``day_from`` counts from the injury day (day 0); ``rate`` holds until the
-    next band, ``0`` ending the top-up.
+    ``day_from`` counts from the injury day (day 0), ``month_from`` whole
+    calendar months from the day after it, on which the top-up starts
+    (Commercio, operatori di vendita, art. 12: "fino a mesi 5"); a band has
+    one of them.  ``rate`` holds until the next band, ``0`` ending the top-up.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    day_from: int = Field(ge=1)
+    day_from: int | None = Field(default=None, ge=1)
+    month_from: int | None = Field(default=None, ge=1)
     rate: Decimal = Field(ge=Decimal(0), le=Decimal(1))
+
+    @model_validator(mode="after")
+    def _check_start(self) -> Self:
+        if (self.day_from is None) is (self.month_from is None):
+            msg = "an injury integration band starts from a day or from a month"
+            raise ValueError(msg)
+        return self
+
+    def starts_on(self, injury_on: date) -> date:
+        """Return the first day of the band for an injury of ``injury_on``.
+
+        Returns:
+            ``day_from`` days after the injury, or ``month_from`` calendar
+            months after the day that follows it.
+        """
+        if self.month_from is not None:
+            return months_after(injury_on + timedelta(days=1), self.month_from)
+        return injury_on + timedelta(days=self.day_from or 0)
 
 
 class InjurySeniorityBands(BaseModel):
@@ -153,9 +176,9 @@ class InjuryRules(BaseModel):
             self.apprentice_bands,
             *(b.bands for b in self.seniority_bands),
         ):
-            days = [b.day_from for b in bands]
-            if days != sorted(set(days)):
-                msg = f"injury integration bands must be in day order; got {days}"
+            order = [(b.month_from or 0, b.day_from or 0) for b in bands]
+            if order != sorted(set(order)):
+                msg = f"injury integration bands must be in order; got {order}"
                 raise ValueError(msg)
         return self
 

@@ -339,6 +339,50 @@
         "checked": [
           "work_rules.sickness_rules.comporto_windows"
         ]
+      },
+      {
+        "id": "2026-12-22-ai-anas-notice-ratei",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 80 (PDF p. 99, page image) and art. 116 (p. 153): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+            "sha256": "c81e33f8253fff7a7df65b5959f24e3cfaeabecda8a77d48b0739c1285ad9027"
+          }
+        ],
+        "findings": [
+          "The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause does not name the 13th: the rateo rests on the civil code. The amount does not change."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-anas-notice-pay",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; the PDF has no text layer, and the clauses the findings rest on were then read on the page images (PDF pp. 99 and 143).",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.notice.tfr_base",
+          "work_rules.notice.provenance"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+            "sha256": "c81e33f8253fff7a7df65b5959f24e3cfaeabecda8a77d48b0739c1285ad9027"
+          }
+        ],
+        "findings": [
+          "Not confirmed by the text, nor denied: the clause does not say whether the ratei of the extra months enter. The run counts them by art. 2121 c.c., which the model was not given. Art. 97 c. 2 A (PDF p. 143) does list the 13th in the fixed pay, next to the 'indennità operativa', which the file does not hold (census row operational_allowance_july_june).",
+          "Silent on the indemnity in the TFR base: out of it, as the file has it by default."
+        ]
       }
     ]
   },
@@ -2311,7 +2355,7 @@
     "effective_until": null,
     "source": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "5f65a836a2444d24639e2db1941d8bdcc887e3b18b9d075520d3b1f69ac8a985",
+    "source_hash": "64f7261d07cbd27029c3b398069951a7edbca3204f239346c8f3c5285697eb46",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2908,7 +2952,7 @@
           "section": "Art. 80 - Preavviso",
           "quote": "Anni di servizio: Mesi di preavviso:\nFino a 5 2\nOltre a 5 fino a 10 3\nOltre 10 4\n2. Incaso di dimissioni i termini di preavviso sono ridotti alla metà.\nI termini di preavviso decorrono dal 1° o dal 16 di ciascun mese."
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice; the ratei of the extra months and the TFR treatment are set only where the text states them.",
+        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice. C. 4 pays 'l'importo della retribuzione per il periodo di mancato preavviso' and does not name the 13th. The run adds its rateo: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th is such pay. The article does not say whether the indemnity enters the TFR base: tfr_base unset, out of it.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",

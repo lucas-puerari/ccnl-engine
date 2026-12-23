@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-01-12 |
-| **Last review** | 2026-12-10 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2026-07-01 |
 
 ## Review history
@@ -83,6 +83,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-07 | claude-opus-5-5 (ai) | Overtime bands against the supplement bands of arts. 83-84. | corrected | LAVORO_NOTTURNO (10%, ordinary night work of art. 84) sat among the overtime bands, which the engine reads only by the OT_ prefix: dead data, duplicating the supplement band U_NIGHT_0 (10%). Removed. |
 | 2026-12-10 | claude-opus-5-5 (ai) | Art. 83 (PDF p. 76) of the CCNL of 12 January 2024: the holiday and night overtime bands against the weekly hours. | corrected | OT_FESTIVO (30%) and OT_NOTTURNO (50%) carried hour_threshold_per_week 40, so a holiday or night overtime hour with fewer than 40 hours before it in the week had no band and was blocked, and one without the weekly hours stated too. Art. 83 ties only the weekday 15% and 20% to the weekly hours; the holiday and night paragraphs carry no such condition. Threshold removed; rates unchanged.<br>The provenance of both bands (manual, unverified, no quote) now quotes p. 76, text layer checked against the file.<br>Not changed: the night paragraph excludes 'turni regolari di servizio'; the band does not tell shift workers apart. |
 | 2026-12-10 | claude-opus-5-5 (ai) | Art. 83 (PDF p. 76) and art. 74 (p. 71) of the CCNL of 12 January 2024: the night overtime of workers in regular shifts. | corrected | OT_NOTTURNO (50%) paid every night overtime hour; art. 83 excludes 'turni regolari di servizio'. Kept to the workers outside regular shifts (shift_workers false, the turnista status of OvertimeEvent.in_periodic_shift, as Federmeccanica); an unstated status keeps the 50%.<br>Added OT_NOTTURNO_TURNO (15%, hours 41-48) and OT_NOTTURNO_TURNO_OLTRE_48 (20%, past the 48th) for the night overtime of a turnista: the general rates of the first paragraph. Text layer checked against the file. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Arts. 130 and 131 (PDF p. 94): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva). | corrected | The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause names the ratei of the 13th. The amount does not change. |
+| 2026-12-23 | gpt-6-sol (ai) | Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text. | flagged | Confirmed: art. 130 names the ratei of the 13th, art. 131 keeps the indemnity out of the TFR.<br>Open: arts. 131 and 136 send to art. 132, which is about the transfer of the firm: read as art. 130, and the debt of the worker rests on that reading. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 129 to 133 and 136 (PDF pp. 93-96): the articles the clauses on the notice send to. | confirmed | The references to art. 132 for the indemnity are read as art. 130, with the reason in the provenance; no value changes. |
 
 ## Salary table
 

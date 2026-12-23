@@ -28,6 +28,8 @@ from typing import TYPE_CHECKING
 from ccnl_engine.errors import MissingRequiredFactError
 from ccnl_engine.sickness.cumulation import events
 from ccnl_engine.sickness.cumulation import limits as lim
+from ccnl_engine.sickness.history import relapse_chain
+from ccnl_engine.sickness.window.rules import window_start
 
 if TYPE_CHECKING:
     from datetime import date
@@ -37,7 +39,13 @@ if TYPE_CHECKING:
     from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
     from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
 
-__all__ = ["band_of", "disabled_limit", "therapy_day", "therapy_left_out"]
+__all__ = [
+    "band_of",
+    "calendar_band",
+    "disabled_limit",
+    "therapy_day",
+    "therapy_left_out",
+]
 
 
 def band_of(
@@ -72,6 +80,26 @@ def band_of(
         )
     held = [b for b in bands if length <= b.term_months_until]
     return held[0] if held else cumulation.band_of(months)
+
+
+def calendar_band(
+    treatment: CumulativeTreatment, band: SicknessSeniorityBand
+) -> SicknessSeniorityBand:
+    """Return ``band`` with the days of its months for a single illness.
+
+    Returns:
+        ``band`` counted by the calendar from the first day of the illness;
+        ``band`` itself without months, or when another illness has a sick
+        day in the window that ends on the first day of the episode.
+    """
+    if band.comporto_months is None:
+        return band
+    start, earlier = treatment.episode.started_on, treatment.earlier
+    first = window_start(start, 0, band.window_months or 0)
+    illness = relapse_chain(treatment.episode, earlier)
+    if any(e.ended_on >= first and e not in illness for e in earlier):
+        return band
+    return band.by_calendar(illness[-1].started_on)
 
 
 def disabled_limit(

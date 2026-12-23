@@ -17,6 +17,7 @@ from ccnl_engine.sickness.cumulation.handlers import (
     year_issues,
 )
 from ccnl_engine.sickness.day.rules import SickDayKind
+from ccnl_engine.sickness.history import relapse_chain
 from ccnl_engine.sickness.issue import daily_share as share
 from ccnl_engine.sickness.issue.condition import condition_issues
 from ccnl_engine.sickness.issue.rules import fixed_term_fact
@@ -277,24 +278,9 @@ def episode_limitations(
     # A comporto left to equity (maintainer decision of 2026-12-05) or of each
     # illness (ABI art. 66 c. 1) is counted over the episode: no limitation.
     equity = ccnl is not None and (ccnl.comporto_by_equity or ccnl.comporto_per_illness)
-    chain = _chain_ids(event, terms)
+    chain = relapse_chain(event, terms.history.episodes)
     if not (cumulated or equity) and any(
-        e.episode_id not in chain for e in terms.history.earlier(event)
+        e not in chain for e in terms.history.earlier(event)
     ):
         found.append(CUMULATION_LIMITATION)
     return tuple(found)
-
-
-def _chain_ids(event: SicknessEpisode, terms: SicknessTerms) -> frozenset[str]:
-    """Return the ids of the episodes ``event`` continues.
-
-    Returns:
-        The ids of its relapse chain, itself excluded.
-    """
-    ids: set[str] = set()
-    current = event.relapse_of
-    episodes = {e.episode_id: e for e in terms.history.episodes}
-    while current is not None and current not in ids and current in episodes:
-        ids.add(current)
-        current = episodes[current].relapse_of
-    return frozenset(ids)

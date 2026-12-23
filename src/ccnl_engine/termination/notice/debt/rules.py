@@ -4,7 +4,9 @@ A resignation without just cause owes the notice of the CCNL band to the
 employer; the days of it the worker did not work are owed as an indemnity
 of the same measure as the one the employer pays in place of a notice
 (art. 2118 c. 2 c.c.): the monthly pays of the band on the monthly pay of
-art. 2121 c.c., in the share of its days left.  The employer states
+art. 2121 c.c., in the share of its days left.  A CCNL may leave the ratei
+of the extra months out of the debt alone
+(:attr:`.NoticeRules.worker_debt_without_ratei`).  The employer states
 whether it withholds it from the final pay
 (``NoticeIndemnityEvent.withheld_from_worker``).
 
@@ -26,6 +28,7 @@ from ccnl_engine.event.handlers import EventEffect
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.termination.notice.selection import NOTICE, _issue
 from ccnl_engine.termination.notice.workdays import period_months
+from ccnl_engine.types import present
 
 if TYPE_CHECKING:
     from datetime import date
@@ -84,7 +87,8 @@ def worker_debt_effect(
                 )
             ]
         )
-    monthly = terms.monthly_with_ratei
+    alone = present(terms.rules).worker_debt_without_ratei  # a period has rules
+    monthly = terms.monthly if alone else terms.monthly_with_ratei
     pays = period_months(period, terms.week_days)
     amount = money(monthly * pays * unworked / Decimal(period.counted))
     stated = event.withheld_from_worker

@@ -350,6 +350,72 @@
         "findings": [
           "The fund of art. 81 was not modelled: 1.05% and 0.55% of the TFR base after six months of service, and the one-off fee of 8 EUR of the employer and 2 of the worker."
         ]
+      },
+      {
+        "id": "2026-12-22-ai-farmacie-private-h121-notice-ratei",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 69, 73 and 79 (PDF pp. 27-29): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+            "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+          }
+        ],
+        "findings": [
+          "The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause names both ratei. The amount does not change."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-farmacie-private-h121-notice-debt",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 54, 55, 62, 63, 69, 73, 75 and 79 (PDF pp. 24-29), read whole: on which pay the worker who resigns without notice owes the notice.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+            "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+          }
+        ],
+        "findings": [
+          "The debt of the worker counted the ratei of the 13th and the 14th as the indemnity of the employer does. Art. 75 names the 'retribuzione di fatto' alone: level 1, three months, 5909.91 and no longer 6892.31.",
+          "Art. 75 refers to art. 73, the terms, and to no clause on the ratei. The text does not exclude them in words: both readings are in the provenance."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-farmacie-private-h121-notice-pay",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.notice.tfr_base",
+          "work_rules.notice.provenance"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+            "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+          }
+        ],
+        "findings": [
+          "Confirmed: art. 69 names the ratei of the 13th and the 14th for the employer, and art. 79 keeps the indemnity out of the TFR.",
+          "Art. 75 does not name the ratei for the debt of the worker and does not exclude them in words: open, with the two readings the file records."
+        ]
       }
     ]
   },
@@ -1919,7 +1985,7 @@
     "effective_until": null,
     "source": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "ca872869123b80d5c554215898c99dbb3d532170c0ac3464bcbfddfdc14586e0",
+    "source_hash": "937ccce2be8e094f1f971c1f92542d341b2fea8134d0e2644af390d1ac033b7a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2783,17 +2849,18 @@
           "section": "Art. 73",
           "quote": "I termini di preavviso sono i seguenti:  \n- Quadri (Aree Q1 – Q2 – Q3): 90 giorni di calendario \n- primo livello: 90 giorni di calendario \n- secondo livello: 60 giorni di calendario \n- terzo e quarto livello: 45 giorni di calendario \n- quinto e sesto livello: 15 giorni di calendario \ne decorrono dalla metà o dalla fine di ciascun mese."
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice; the ratei of the extra months and the TFR treatment are set only where the text states them.",
+        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. Art. 69 (p. 27) pays the 'retribuzione globale in atto' of the period 'comprensiva dei ratei di 13a e 14a mensilità'. Art. 79 (p. 29) keeps 'l'indennità sostitutiva del preavviso' out of the TFR. The debt of the worker who resigns without notice is without the ratei (worker_debt_without_ratei): art. 75 (p. 28) lets the employer withhold 'una somma corrispondente alla retribuzione di fatto del periodo di mancato preavviso, in conformità a quanto stabilito nel precedente art. 73', the article of the terms, and does not name the ratei that art. 69 adds for the employer. Art. 55 (p. 24) defines the retribuzione di fatto as the items of art. 54 and the other continuous elements; arts. 62 and 63 (p. 25) make the 13th and the 14th each 'una mensilità della retribuzione di fatto', so that pay is what the ratei are made of. The opposite reading takes the ratei as one of those continuous elements, or art. 75 as the mirror of art. 69 and of art. 2118 c.c. Level 1 in March 2026, three months: 5909.91 without the ratei, 6892.31 with them. The first is kept (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)).",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-01T12:51:22Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-01T12:51:22Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T01:02:18Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T01:02:18Z",
           "verification_status": "verified",
-          "review_id": "2026-11-01-ai-notice"
+          "review_id": "2026-12-23-ai-farmacie-private-h121-notice-debt"
         }
-      }
+      },
+      "worker_debt_without_ratei": true
     },
     "sunday_holidays": {
       "holidays": [

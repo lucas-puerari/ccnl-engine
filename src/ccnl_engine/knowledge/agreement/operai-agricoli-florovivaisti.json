@@ -1484,7 +1484,7 @@
     "effective_until": null,
     "source": "https://ebta.it/documenti/CCNL_operai_agricoli_e_florovivaisti_2022-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "e03ae75d98c020eb3d4be63c6cdc6fe9b6869ba656b9ed452f7d31a21da60df1",
+    "source_hash": "c743e78382d7f7e3818b5301c62bb6a55b5c08dc0968c79d4d5a918dd9e786c0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2659,7 +2659,7 @@
           "section": "Art. 77 — Preavviso di risoluzione del rapporto (testo non modificato dal rinnovo 28 maggio 2026)",
           "quote": "La risoluzione del rapporto di lavoro a tempo indeterminato nel caso di licenziamento non per giusta causa o di dimissioni non per giusta causa, deve essere preceduta da preavviso […] I termini di preavviso, che decorrono dalla data di ricevimento della comunicazione, sono così stabiliti: due mesi nel caso di licenziamento; un mese nel caso di dimissioni. In caso di mancato preavviso in tutto od in parte […] è dovuta […] una indennità sostitutiva equivalente all’importo della retribuzione che sarebbe spettata per il periodo di preavviso."
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session; the ratei of the extra months and the TFR treatment are set only where the text states them. The notice runs from the day the act is received ('decorre dal giorno in cui viene comunicata' / 'che decorrono dalla data di ricevimento della comunicazione'): starts same_day.",
+        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. Art. 77 (p. 70) pays 'l'importo della retribuzione che sarebbe spettata per il periodo di preavviso' and does not name the extra months. The run adds their ratei: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th and the 14th are such pay. The article does not say whether the indemnity enters the TFR base: tfr_base unset, out of it. The notice runs from the day the act is received ('decorre dal giorno in cui viene comunicata' / 'che decorrono dalla data di ricevimento della comunicazione'): starts same_day.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -3352,6 +3352,50 @@
         "findings": [
           "Two texts pointed to the cpl_minimi_timing limitation, resolved on 2026-12-07: the national floor applies from 1 June 2026 everywhere.",
           "The florovivaisti sickness transformation called the fixed-term entitlement a limitation; fixed_term_daily_share holds it."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-operai-agricoli-florovivaisti-notice-ratei",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 77 (PDF pp. 69-70) and art. 58 (p. 57): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2023/11/CCNL-Operai-Agricoli-e-Florovivaisti-2022-2025.pdf",
+            "sha256": "49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c"
+          }
+        ],
+        "findings": [
+          "The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause does not name the extra months: the ratei rest on the civil code. The amount does not change."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-operai-agricoli-florovivaisti-notice-pay",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.notice.tfr_base",
+          "work_rules.notice.provenance"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2023/11/CCNL-Operai-Agricoli-e-Florovivaisti-2022-2025.pdf",
+            "sha256": "49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c"
+          }
+        ],
+        "findings": [
+          "Not confirmed by the text, nor denied: the clause does not say whether the ratei of the extra months enter. The run counts them by art. 2121 c.c., which the model was not given.",
+          "Silent on the indemnity in the TFR base: out of it, as the file has it by default."
         ]
       }
     ],

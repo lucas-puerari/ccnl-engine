@@ -11,6 +11,7 @@ from ccnl_engine.absence.insured.rules import MonthPay, maternity_pay
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.types import MonthlyPayChain
+from ccnl_engine.sickness.base.inputs import InpsSicknessBase
 from ccnl_engine.sickness.term.rules import DailyQuota
 
 
@@ -57,6 +58,36 @@ def test_confetra_month_crosses_day_150() -> None:
         date(2026, 7, 20), date(2026, 7, 31), args[2], pay, args[4], rules, Decimal(40)
     )
     assert later.integration == Decimal(0)
+
+
+def test_the_stated_pay_is_set_against_both_periods() -> None:
+    """June, 13 days in full and 17 at half, February pay 900 and two extra months.
+
+    Daily base (900 + 150) / 30 = 35, INPS 80% * 35 * 30 = 840.  Counted 900 /
+    30 * 80% * 30 = 720, over 0.9 = 800.  3000 * 13 / 30 - 800 * 13 / 30 =
+    953.33; 1500 * 17 / 30 - 800 * 17 / 30 = 396.67; 1350.00 together.
+    """
+    agreement = load_ccnl("logistica-trasporto-confetra")
+    assert agreement.work_rules is not None
+    assert agreement.work_rules.insured_absence is not None
+    paid = maternity_pay(
+        date(2026, 6, 1),
+        date(2026, 6, 30),
+        date(2026, 1, 15),
+        MonthPay(
+            MonthlyPayChain(Decimal(3000), Decimal(0), ()),
+            DailyQuota(DailyDivisorMethod.BY_30, Decimal(30)),
+            2,
+            Decimal("0.1"),
+        ),
+        load_insured_absence_rates().maternity,
+        agreement.work_rules.insured_absence.maternity,
+        Decimal(35),
+        base_pay=InpsSicknessBase(Decimal(900), Decimal(0)),
+    )
+
+    assert paid.indemnity == Decimal(840)
+    assert paid.integration == Decimal("1350.00")
 
 
 def test_following_period_requires_complete_first_period() -> None:

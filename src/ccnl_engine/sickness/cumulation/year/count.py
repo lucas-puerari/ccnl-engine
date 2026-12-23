@@ -5,9 +5,13 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
+from ccnl_engine.sickness.window.rules import window_start
+
 if TYPE_CHECKING:
     from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
     from ccnl_engine.sickness.models import SicknessEpisode
+
+__all__ = ["count_day", "unsummed"]
 
 
 def count_day(
@@ -29,3 +33,21 @@ def count_day(
     return count - sum(
         excluded <= day for e in chain for excluded in e.excluded_comporto_days or ()
     )
+
+
+def unsummed(treatment: YearTreatment) -> bool:
+    """Return whether an illness of the last twelve months is not added up.
+
+    A comporto in calendar months is of each illness: the CCNL does not
+    state how several add up.
+
+    Returns:
+        ``True`` with such a comporto and a sick day of another illness in
+        the twelve months that end on the first day of the episode.
+    """
+    band = treatment.band
+    if band is None or band.comporto_months is None:
+        return False
+    first = window_start(treatment.episode.started_on, 1)
+    chain = treatment.chain
+    return any(e.ended_on >= first and e not in chain for e in treatment.earlier)

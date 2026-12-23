@@ -8,6 +8,11 @@ their expiry "con la retribuzione di fatto"), the study permits (arts. 169, 174)
 the rest given back for an electoral duty (art. 170, days of work "a tutti gli
 effetti") follow: an hour is a 168th (art. 215).  None of these days carries a
 diaria, so the half of its monthly average is paid on top of the monthly pay.
+The other paid days without a diaria, that no event states, are those of
+``PeriodFacts.agreed_diaria_days``: the weekday holidays not spent
+travelling, which art. 213 names with the permits, the union permits and
+assemblies of protocol art. 23, the working days at a poll and the leaves of
+arts. 171 and 173.
 """
 
 from __future__ import annotations
@@ -17,11 +22,13 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.polling_duty.inputs import PollingDutyEvent
 from ccnl_engine.employment.full_time.rules import part_time_ratio
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.leave.inputs import LeaveTakenEvent
 from ccnl_engine.leave.study.inputs import StudyPermitEvent
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.variable_pay.travel.agreed.rules import (
+    clause_of,
     monthly_pay_share,
     with_diaria_pay,
 )
@@ -128,7 +135,20 @@ def absence_pay(
         ``chain`` paying the monthly share over the ferie divisor of the
         CCNL for each day and over its hourly divisor for each hour, rounded
         once; ``chain`` itself without a ferie divisor.
+
+    Raises:
+        InvalidInputError: When days without the diaria are stated and the
+            level has no agreed diaria.
     """
+    other = request.agreed_diaria_days or _ZERO
+    if other and clause_of(ccnl, request.level_code) is None:
+        msg = (
+            f"level {request.level_code} of {ccnl.meta.ccnl_id} has no agreed "
+            "diaria that is part of the pay"
+        )
+        raise InvalidInputError(
+            msg, field="PeriodFacts.agreed_diaria_days", feature="travel_allowance"
+        )
     work = ccnl.work_rules
     leave = None if work is None else work.leave_rules
     basis = None if leave is None else leave.termination
@@ -138,7 +158,7 @@ def absence_pay(
     monthly = request_pay_share(ccnl, request)
     hourly = ccnl.parameters.hourly_divisor.value_at(competence)
     ratio = part_time_ratio(request) or _ONE
-    pay = _days_off(request.events) * monthly / divisor
+    pay = (_days_off(request.events) + other) * monthly / divisor
     pay += _hours_off(request.events) * monthly / (hourly * ratio)
     return with_diaria_pay(chain, money(pay))
 

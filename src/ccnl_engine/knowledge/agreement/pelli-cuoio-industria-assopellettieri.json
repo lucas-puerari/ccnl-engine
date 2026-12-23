@@ -406,6 +406,7 @@
         "description": "Sanimoda - assistenza sanitaria integrativa e LTC (art. 106)",
         "excludes_probation": true,
         "minimum_fixed_term_months": 12,
+        "fixed_term_over_months": true,
         "solidarity_rate": "0.10",
         "default_paid": true,
         "employer": {
@@ -448,16 +449,16 @@
             "section": "Art. 106 - Assistenza sanitaria integrativa",
             "quote": "di finanziare a fare data dal settembre 2018 tale fondo con un contributo mensile, a carico delle imprese di € 8,00, per 12 mensilità per ogni lavoratore non in prova, a tempo indeterminato o a tempo determinato pari o superiore a 12 mesi con decorrenza dal 13mo mese - per il rapporto a tempo determinato. Il suddetto contributo è elevato a 12,00 euro mensili con decorrenza dal 1° aprile 2021. [...] con decorrenza dal 1° gennaio 2024 il contributo medesimo è elevato a 15 euro. [...] Tale assicurazione sarà finanziata con un contributo a carico delle aziende pari a 2,00 euro mensili per addetto, per 12 mensilità, che sarà corrisposto a Sanimoda unitamente e nei medesimi tempi e modalità del contributo sanitario di cui al presente articolo. Tale contributo avrà decorrenza dal 1° ottobre 2023."
           },
-          "transformation": "Employer only, 12 payments a year, for every worker past the probation, permanent or with a fixed term of at least 12 months: 8 euro from September 2018, 12 from April 2021, 15 from January 2024, plus the 2 euro of the LTC insurance from October 2023 paid with it (14, then 17). Due without the employer naming it (default_paid), unless the employer names its own equivalent cover. The fixed term's start from its 13th month is not modelled: the fund covers it from the first month.",
+          "transformation": "Employer only, 12 payments a year, for every worker past the probation, permanent or with a fixed term of at least 12 months: 8 euro from September 2018, 12 from April 2021, 15 from January 2024, plus the 2 euro of the LTC insurance from October 2023 paid with it (14, then 17). Due without the employer naming it (default_paid), unless the employer names its own equivalent cover. The contribution of a fixed term starts from its 13th month, so a term of exactly 12 months owes nothing (fixed_term_over_months); for a longer term the start is not modelled: the fund covers it from the first month.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-22T22:06:00Z",
             "effective_from": "2018-09-01",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-19T00:00:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-22T22:06:00Z",
             "verification_status": "verified",
-            "review_id": "2026-12-19-ai-pelli-previmoda-sanimoda"
+            "review_id": "2026-12-22-ai-pelli-cuoio-industria-assopellettieri-sanimoda-fixed-term"
           }
         }
       }
@@ -2422,7 +2423,7 @@
     "effective_until": null,
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
     "verification_status": "unverified",
-    "source_hash": "79748780746abd4747eb64f0cd4c0d9e4890ae2e3d35860fd56b3c8ae55fbaf3",
+    "source_hash": "18d7029681ff94e9b45cf92ef800d6225020bfdfec56b7e785fb5ad367a6a2dd",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -4407,6 +4408,27 @@
         ],
         "findings": [
           "The enrolment fee of Previmoda, 5 EUR of the employer and 5 of the worker, was not modelled; art. 105 is silent on it."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-pelli-cuoio-industria-assopellettieri-sanimoda-fixed-term",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 106 point 1 (PDF p. 155, page image): the fixed terms Sanimoda covers.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+          }
+        ],
+        "findings": [
+          "A fixed term of exactly 12 months owes nothing: the contribution of art. 106 starts 'dal 13mo mese'. The start from the 13th month of a longer term stays unmodelled."
         ]
       }
     ]

@@ -1,14 +1,13 @@
 """Handlers of a maternity leave and a work injury: deduction, indemnity, top-up.
 
-The run that posts the monthly pay of a month pays the days of the absence
-in that month and in the employment (:mod:`.rules`).  It posts the
-deduction of the days, the insurer share the employer advances
-(``maternity_item``, ``work_injury_item``: outside the INPS and TFR bases)
-and the employer pay (``absence_integration_item``: the CCNL top-up and
-the waiting period of an injury).  An INAIL indemnity the employer does not
-advance is paid by INAIL and not posted; the top-up is still measured on
-it.  Every event records one decision of its capability; without the
-CCNL treatment the run pays the statutory amounts only and is provisional.
+The run of the monthly pay pays the days of the absence in that month and
+in the employment (:mod:`.rules`): their deduction, the insurer share the
+employer advances (``maternity_item``, ``work_injury_item``: outside the
+INPS and TFR bases) and the employer pay (``absence_integration_item``: the
+top-up and the waiting days of an injury).  An INAIL indemnity the employer
+does not advance is paid by INAIL and not posted; the top-up is still
+measured on it.  Every event records one decision of its capability; without
+the CCNL treatment the run pays the statutory amounts only, provisional.
 """
 
 from __future__ import annotations
@@ -220,6 +219,7 @@ def _handle_maternity_leave(
             else frozenset()
         ),
         event.variable_pay,
+        event.maternity_base_pay,
     )
     effect = post_lines(
         (

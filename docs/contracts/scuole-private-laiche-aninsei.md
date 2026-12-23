@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-06-15 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -65,6 +65,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-02 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:sunday], none.shift_work.<br>Left out: travel: kind delegated applied by hand. |
 | 2026-12-02 | claude-opus-5-5 (ai) | Art. 38 c. 8 (overtime coefficients, PDF p. 68) art. 21 (tredicesima, PDF p. 51) and art. 24 (salario di anzianità, pp. 58-59) of the CCNL ANINSEI 2024-2027, located in the cited file by sha256. | corrected | Corrected: the overtime is 25% weekday, 45% night, 50% holiday, 65% night holiday (coefficients 1,25, 1,45, 1,50, 1,65), not 35/40/50/60.<br>The preserved salario di anzianità of earlier contracts is stated as an individual element. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority. | corrected | The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount). |
+| 2026-12-22 | claude-opus-5-6 (ai) | Art. 57 (PDF p. 78) and art. 66 (p. 82): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva). | corrected | The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause takes the computation of art. 2121 c.c., which holds the rateo. The amount does not change. |
+| 2026-12-23 | gpt-6-sol (ai) | Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text. | flagged | The clause computes the pay 'ai sensi dell'Art. 2121 CC' and does not name the 13th: its rateo rests on that article, which the model was not given.<br>Silent on the indemnity in the TFR base: out of it, as the file has it by default. |
 
 ## Salary table
 

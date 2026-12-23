@@ -22,6 +22,9 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = [
+    "EQUALISATION",
+    "EQUALISATION_NOT_DUE",
+    "EQUALISATION_NO_AGREEMENT",
     "GUARANTEE",
     "GUARANTEE_CASH",
     "GUARANTEE_NOT_DUE",
@@ -93,6 +96,16 @@ SEASONAL = "seasonal_business"
 SEASONAL_ORDINARY = "ordinary"
 #: Choice of :data:`SEASONAL`: a seasonal business.
 SEASONAL_SEASONAL = "seasonal"
+
+#: The elemento perequativo of a territory whose second-level agreement was
+#: not reached (Logistica art. 38 c. 5).
+EQUALISATION = "equalisation_element"
+#: Choice of :data:`EQUALISATION`: an agreement applies, or the terms of the
+#: procedure of art. 38 c. 2 are still running.
+EQUALISATION_NOT_DUE = "not_due"
+#: Choice of :data:`EQUALISATION`: the terms passed without an agreement, the
+#: element is owed.
+EQUALISATION_NO_AGREEMENT = "no_agreement"
 #: The options the engine applies, with the choices it knows for each.
 KNOWN_OPTIONS: Mapping[str, frozenset[str]] = MappingProxyType({
     PATRON_PERMITS: frozenset({PATRON_HOLIDAY, PATRON_REPLACED}),
@@ -103,6 +116,7 @@ KNOWN_OPTIONS: Mapping[str, frozenset[str]] = MappingProxyType({
         INTEGRATIVE_NO_AGREEMENT,
         INTEGRATIVE_LEAVE,
     }),
+    EQUALISATION: frozenset({EQUALISATION_NOT_DUE, EQUALISATION_NO_AGREEMENT}),
     SEASONAL: frozenset({SEASONAL_ORDINARY, SEASONAL_SEASONAL}),
 })
 

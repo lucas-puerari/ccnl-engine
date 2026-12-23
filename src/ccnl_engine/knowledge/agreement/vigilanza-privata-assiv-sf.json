@@ -82,6 +82,10 @@
         "kind": "info",
         "capability": "termination_notice",
         "text": "TERMINATION NOTICE (section Servizi Fiduciari, art. 29 of the CCNL of 8 April 2013): 15 calendar days for levels C, D and E, 30 for B, 40 for A, at any service, the same for resignation; from the next 1st or 16th."
+      },
+      {
+        "kind": "info",
+        "text": "TERMINATION NOTICE, special cases not read: 'le ferie non possono essere concesse durante il periodo di preavviso di licenziamento' (p. 61), which the caller keeps to; past the comporto the employer may dismiss 'senza obbligo di preavviso' (p. 84): the run pays the notice there too, since art. 2110 c. 2 c.c. lets the employer withdraw 'a norma dell'art. 2118', the article of the notice (worker-favourable reading). The two clauses are of the general part, which art. 33 applies to the fiduciary services 'in quanto applicabili'."
       }
     ]
   },
@@ -1793,7 +1797,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2024/07/Tabelle-CCNL-16.2.2024_firmato-2023-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "dd2336652f2f218fdae6145163c1184f94ad000a7da92461ef24efaf64289f68",
+    "source_hash": "69ef10f91d4cc3b0d376c39c1ef4a4d84f9a99c9739c30766a362caba7780743",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3289,6 +3293,29 @@
         ],
         "findings": [
           "The earlier note quoted art. 139, the table of the guards; the fiduciary services have a notice of their own, by level alone."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-vigilanza-privata-assiv-sf-notice-special-cases",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The notice article read a second time by an independent reader, and the clauses outside it that touch the notice (page images).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice",
+          "coverage"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "The terms agree with the second reading.",
+          "The coverage did not name the ferie during a dismissal notice nor the dismissal past the comporto without notice."
         ]
       }
     ]

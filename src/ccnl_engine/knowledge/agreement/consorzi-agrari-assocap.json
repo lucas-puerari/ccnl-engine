@@ -463,6 +463,50 @@
           "meta.tax_sector",
           "coverage.notes.apprentice_inps_rates_unsourced"
         ]
+      },
+      {
+        "id": "2026-12-22-ai-consorzi-agrari-assocap-notice-ratei",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 47 c. 7 (PDF p. 42): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.faicisl.it/attachments/article/2385/CCNL%20CONSORZI%20AGRARI%202024%20-%202027.pdf",
+            "sha256": "592a52c168c4c1724cc49e7d01c1b010723c5673c5ee88ae06cf60a9074b04ea"
+          }
+        ],
+        "findings": [
+          "The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause takes the elements of art. 2121 c.c., which hold the ratei. The amount does not change."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-consorzi-agrari-assocap-notice-pay",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.notice.tfr_base",
+          "work_rules.notice.provenance"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.faicisl.it/attachments/article/2385/CCNL%20CONSORZI%20AGRARI%202024%20-%202027.pdf",
+            "sha256": "592a52c168c4c1724cc49e7d01c1b010723c5673c5ee88ae06cf60a9074b04ea"
+          }
+        ],
+        "findings": [
+          "Confirmed: the indemnity 'entra nel trattamento di fine rapporto' (art. 47 c. 7), and the same clause measures the debt of either party.",
+          "The clause makes the pay of 'elementi di cui all'art. 2121 del codice civile' and does not name the ratei: they rest on that article, which the model was not given."
+        ]
       }
     ]
   },
@@ -2589,7 +2633,7 @@
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
     "verification_status": "unverified",
-    "source_hash": "f1ccee26da6ce3854ab32d6549901c81ee7e32d214f8a157cc62fd0be77a3b1e",
+    "source_hash": "8fe9843724f93f91e7ccece91ff03595b9ad3d902297c9ac9c51d84a37ff9a36",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3246,7 +3290,7 @@
           "section": "Art. 47 - Preavviso, comma 2",
           "quote": "a) superato il periodo di prova e fino a cinque anni di servizio: due mesi;\nb) superati i cinque anni di servizio: tre mesi."
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice; the ratei of the extra months and the TFR treatment are set only where the text states them. The start of Art. 47 c. 6 ('dalla metà o dalla fine di ciascun mese') is the 1st or the 16th.",
+        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice. Art. 47 c. 7 pays the pay the worker would have had in service, 'composta dagli elementi di cui all'art. 2121 del codice civile', which computes 'ogni altro compenso di carattere continuativo': the ratei of the 13th and 14th. It 'entra nel trattamento di fine rapporto': tfr_base true. The start of Art. 47 c. 6 ('dalla metà o dalla fine di ciascun mese') is the 1st or the 16th.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",

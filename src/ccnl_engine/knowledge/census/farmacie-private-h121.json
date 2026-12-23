@@ -910,11 +910,13 @@
         "section": "Art. 69"
       },
       "discriminant": "indemnity",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "rule": "ccnl/farmacie-private-h121:termination_notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test indemnity includes accrued 13th and 14th."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/debt/test_rules.py::test_farmacie_private_debt_is_without_the_ratei"
+      ],
+      "remediation": "Art. 69; recheck at the next renewal."
     },
     {
       "id": "termination_notice_levels",
@@ -983,9 +985,11 @@
       "discriminant": "resignation_withholding",
       "rule": "ccnl/farmacie-private-h121:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement actual-pay withholding if employee omits notice."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/debt/test_rules.py::test_farmacie_private_debt_is_without_the_ratei"
+      ],
+      "remediation": "Art. 75; recheck at the next renewal."
     },
     {
       "id": "termination_notice_sickness_suspension",

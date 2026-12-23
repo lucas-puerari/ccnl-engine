@@ -36,6 +36,10 @@ the two days of rest.  Twenty-two hours of 2025 paid in June: 22 x 2,217.04 /
 168 = 290.33 (224.85 without).  Half time, eight hours of permit: 8 x 500 / 84
 = 47.62.
 
+Days no event states (``agreed_diaria_days``), a 26th each: Tuesday 2 June
+2026, a holiday (art. 213), 19.23; with two days of union permit (protocol art.
+23, p. 507, "permessi nella misura di quattro giorni all'anno") 57.69.
+
 Sickness INPS does not recognise, 2 to 6 March: the waiting days 255.81; for
 the other two the employer keeps its 50% of 132.08 = 66.04, but the half of the
 diaria, which INPS never pays, is due whole: 38.46, 104.50 in all.  Since 1
@@ -277,3 +281,38 @@ def run_half_time(average: int) -> Decimal:
 def test_an_hour_of_a_part_time_worker() -> None:
     """The monthly half is of 84 hours: 8 x 500 / 84 = 47.62."""
     assert run_half_time(1000) - run_half_time(0) == Decimal("47.62")
+
+
+@pytest.mark.parametrize(
+    ("days", "growth"), [("1", "19.23"), ("3", "57.69")], ids=["holiday", "union"]
+)
+def test_the_days_no_event_states(days: str, growth: str) -> None:
+    """The half on 2 June, then also on two days of union permit."""
+    stated, none = (run_days(a, Decimal(days)) for a in (1000, 0))
+
+    assert stated.period_gross - none.period_gross == Decimal(growth)
+
+
+def test_the_days_not_stated_are_noticed() -> None:
+    """No half paid, a notice that does not block; zero days leave none."""
+    unstated, zero = run_days(1000, None), run_days(1000, Decimal(0))
+
+    assert unstated.period_gross == zero.period_gross
+    (issue,) = (i for i in unstated.issues if i.code == "agreed_diaria_days_unknown")
+    assert issue.blocks is False
+    assert "agreed_diaria_days_unknown" not in {i.code for i in zero.issues}
+
+
+def run_days(average: int, days: Decimal | None) -> PeriodResult:
+    """Return June 2026 with ``days`` without the diaria and no event.
+
+    Returns:
+        The result of the run.
+    """
+    result = calculate_period(
+        _request(Decimal(average), month=6, agreed_diaria_days=days, carried=False),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+    assert isinstance(result, PeriodResult)
+    return result

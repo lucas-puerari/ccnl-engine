@@ -119,6 +119,11 @@ class NoticeRules(BaseModel):
             of the employer (``Employment.service_lodging``), in place of
             ``bands`` (Lavoro domestico art. 40 c. 3); empty for none.
         probation_notice: The notice within the probation of some workers.
+        worker_debt_without_ratei: Whether the worker who resigns without
+            notice owes the monthly pay alone, without the ratei of the
+            extra months (Farmacie private art. 75: "una somma corrispondente
+            alla retribuzione di fatto del periodo", where art. 69 adds the
+            ratei for the employer); ``False`` owes the same pay.
         provenance: Source of the clause.
     """
 
@@ -145,6 +150,7 @@ class NoticeRules(BaseModel):
     doubled_after_maternity_days: int | None = Field(default=None, ge=1)
     housed_bands: tuple[NoticeBand, ...] = ()
     probation_notice: ProbationNotice | None = None
+    worker_debt_without_ratei: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")

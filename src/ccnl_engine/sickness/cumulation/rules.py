@@ -111,7 +111,7 @@ class CumulativeTreatment:
     @cached_property
     def band(self) -> SicknessSeniorityBand:
         """Seniority band on the first day of the episode."""
-        return self.band_on(self.episode.started_on)
+        return term.calendar_band(self, self.band_on(self.episode.started_on))
 
     @cached_property
     def chain(self) -> tuple[int, date]:

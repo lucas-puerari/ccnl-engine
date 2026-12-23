@@ -42,13 +42,14 @@ def _plan(
         ("edilizia-cooperative-ancpl", WorkerCategory.OPERAIO, set()),
         ("edilizia-cooperative-ancpl", WorkerCategory.IMPIEGATO, _EXTRA),
         ("edilizia-artigianato-cna", WorkerCategory.OPERAIO, set()),
-        ("edilizia-artigianato-cna", None, set()),
+        ("edilizia-artigianato-cna", WorkerCategory.IMPIEGATO, _EXTRA),
+        ("edilizia-artigianato-cna", None, _EXTRA),
     ],
 )
 def test_the_year_calendar_follows_the_category(
     ccnl: str, category: WorkerCategory | None, extra: set[str]
 ) -> None:
-    """Twelve runs for an operaio, fourteen for an impiegato; CNA 3 is operaio."""
+    """Twelve runs for an operaio, fourteen for an impiegato or none stated."""
     plan = _plan(ccnl, category)
 
     runs = {str(p.run_id) for p in _ENGINE.plan_payments(plan)}

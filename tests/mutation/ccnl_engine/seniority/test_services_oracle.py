@@ -210,7 +210,7 @@ def test_contract_without_increments_needs_no_seniority() -> None:
     [
         (None, "required_fact_missing", Decimal("1466.56")),
         (_months(59), "not_applicable_by_contract", Decimal("1466.56")),
-        (_months(60), "not_applicable_by_contract", Decimal("1516.56")),
+        (_months(60), "not_applicable_by_contract", Decimal("1470.73")),
     ],
     ids=["unknown", "59_months", "60_months"],
 )
@@ -220,7 +220,8 @@ def test_allowance_gated_by_service_needs_the_seniority(
     """Contoterzismo level 6: no increment, but a premium from 60 months.
 
     Without the seniority the premium is undetermined: the run names the
-    missing fact.  With it the premium follows the threshold.
+    missing fact.  With it the premium follows the threshold: 50.00 a year,
+    4.17 a month.
     """
     result = _june(
         Employment(

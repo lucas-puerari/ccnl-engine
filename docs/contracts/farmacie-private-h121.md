@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2021-09-07 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2021-11-01 |
 
 ## Review history
@@ -69,6 +69,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: the four night bands of art. 19 by service (doors open or closed, the first 8 hours or beyond).<br>Left out: bands[4:night_holiday]: the bundle already has a night_holiday band; bands[5:sunday]: the bundle already has a sunday band; bands[6:rest_day]: the bundle already has a rest_day band; bands[7:holiday]: the bundle already has a holiday band; none.shift_work: skipped. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority. | corrected | The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount). |
 | 2026-12-22 | claude-opus-5-6 (ai) | Fon.Te. of art. 81 (PDF p. 29) and Allegato II lettera N (p. 39) of the CCNL of 7 September 2021, with the enrolment fee of the fund's operating instructions of 28 November 2025 (p. 11). | corrected | The fund of art. 81 was not modelled: 1.05% and 0.55% of the TFR base after six months of service, and the one-off fee of 8 EUR of the employer and 2 of the worker. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Arts. 69, 73 and 79 (PDF pp. 27-29): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva). | corrected | The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause names both ratei. The amount does not change. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 54, 55, 62, 63, 69, 73, 75 and 79 (PDF pp. 24-29), read whole: on which pay the worker who resigns without notice owes the notice. | corrected | The debt of the worker counted the ratei of the 13th and the 14th as the indemnity of the employer does. Art. 75 names the 'retribuzione di fatto' alone: level 1, three months, 5909.91 and no longer 6892.31.<br>Art. 75 refers to art. 73, the terms, and to no clause on the ratei. The text does not exclude them in words: both readings are in the provenance. |
+| 2026-12-23 | gpt-6-sol (ai) | Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text. | flagged | Confirmed: art. 69 names the ratei of the 13th and the 14th for the employer, and art. 79 keeps the indemnity out of the TFR.<br>Art. 75 does not name the ratei for the debt of the worker and does not exclude them in words: open, with the two readings the file records. |
 
 ## Salary table
 

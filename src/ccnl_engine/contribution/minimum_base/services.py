@@ -135,7 +135,8 @@ def _position(ctx: RunContext) -> MonthPosition:
         category=ctx.worker_category,
         weekly_hours=_hours(request.weekly_hours),
         full_time_weekly_hours=_hours(request.full_time_weekly_hours),
-        worked=not proration.idle,
+        worked=not proration.idle
+        and not (proration.hourly is not None and proration.hourly.nothing_due),
         indemnified=_indemnified(ctx),
     )
 

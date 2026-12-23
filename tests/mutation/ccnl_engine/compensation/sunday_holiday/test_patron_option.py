@@ -39,7 +39,7 @@ class _NoDefault(BundledKnowledgeRepository):
         params = ccnl.parameters
         option = params.employer_options[PATRON_PERMITS]
         open_option = option.model_copy(update={"default": None})
-        options = {PATRON_PERMITS: open_option}
+        options = {**params.employer_options, PATRON_PERMITS: open_option}
         update = {"employer_options": options}
         return ccnl.model_copy(update={"parameters": params.model_copy(update=update)})
 
@@ -89,7 +89,7 @@ def _quota(result: PeriodResult) -> Decimal:
 
 
 def _option_issues(result: PeriodResult) -> list[str]:
-    return [i.code for i in result.issues if i.fact == "options"]
+    return [i.code for i in result.issues if "patron" in i.code]
 
 
 @pytest.mark.parametrize(
@@ -129,7 +129,7 @@ def test_an_option_without_a_default_names_the_missing_choice() -> None:
     result = _run({}, repo=_NoDefault())
     assert _quota(result) == Decimal(0)
     assert _option_issues(result) == ["option_patron_permits_unknown"]
-    (issue,) = (i for i in result.issues if i.fact == "options")
+    (issue,) = (i for i in result.issues if i.code == "option_patron_permits_unknown")
     assert issue.capability == "sunday_holiday"
     assert issue.message == (
         "the CCNL leaves the employer to choose 'patron_permits' and fixes no "
