@@ -31,7 +31,7 @@ amounts are `Decimal` values in EUR, validated on construction.
 | `HolidayWorkEvent` | `supplement_amount` or `hours`, `kind` (`HolidayWorkKind`, default `HOLIDAY`) | Public holiday, Sunday or weekly rest-day supplement; INPS and IRPEF, no TFR |
 | `ShiftWorkEvent` | `supplement_amount` or `hours` and `kind` (`ShiftKind`) | Shift allowance; INPS and IRPEF, no TFR |
 | `AbsenceEvent` | `hours`, `hourly_rate` (default `None`: the CCNL quota), `working_days`, `end_date`, `suspends_accrual`, `reason` | Unpaid absence deducted from pay; reduces the INPS and TFR base |
-| `SicknessEpisode` | `episode_id`, `started_on`, `ended_on`, `relapse_of`, `prior_worked_days` (fixed-term), `hospital_stays`, `serious_illness` | Sickness episode; the engine derives the deduction, INPS indemnity, CCNL integration and carenza pay of the days in the run's month; see [Sickness](#sickness) |
+| `SicknessEpisode` | `episode_id`, `started_on`, `ended_on`, `relapse_of`, `prior_worked_days` (fixed-term), `hospital_stays`, `has_dependants`, `serious_illness` | Sickness episode; the engine derives the deduction, INPS indemnity, CCNL integration and carenza pay of the days in the run's month; see [Sickness](#sickness) |
 | `MaternityLeaveEvent` | `started_on`, `ended_on`, `maternity_base_pay` | Compulsory maternity leave; the engine derives the deduction, the INPS indemnity it advances and the CCNL top-up of the days in the run's month; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
 | `PaternityLeaveEvent` | `days`, `paternity_base_pay` | Compulsory paternity leave (10 days, 20 for a multiple birth); the engine derives the deduction and the INPS indemnity it advances for the days in the run's month; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
 | `ParentalLeaveEvent` | `started_on`, `ended_on`, `child_born_on`, `taken` (`ParentalLeaveTaken`), `protection_ended_on`, `single_parent`, `parental_base_pay` | Parental leave of an employee for a child born to the couple; the engine derives the deduction and the INPS indemnity at 30% or 80% of each day; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
@@ -234,6 +234,21 @@ it continues for a relapse. The index sets:
 | 21-180 | 66.66% | the same |
 | past the comporto | its band, within its 180 days a year | the INPS share alone, deducted like the other sick days, no CCNL top-up, `provisional` issue: the comporto ends the CCNL treatment and the protection of the job, not the INPS indemnity (art. 2110 c.c.) |
 
+In a hospital stay (`SicknessEpisode.hospital_stays`) INPS pays a worker without
+dependants two fifths of the band until the day before the discharge (INPS circ.
+132/2021 point 2.3). `has_dependants=False` states it; not stated, the band is
+paid whole with a `sickness_dependants_unknown` notice. The CCNL makes up the
+reduction, unless its integration follows the indemnity
+(`integration_follows_indemnity`, Turismo art. 228 c. 4).
+
+INPS pays the sickness and the maternity, paternity, parental and gender-violence
+leave of a seasonal worker itself, unless the CCNL has the employer advance them
+(D.L. 663/1979 art. 1 c. 6). A contract is seasonal when `FixedTerm` states
+`naspi_exclusion` `SEASONAL` or `peak_period`. Where the clause of the CCNL was
+read (`seasonal_advanced`, today the two Turismo files) the payslip leaves the
+indemnity out and keeps the integration; elsewhere the employer advances it with
+an `inps_seasonal_payer_unknown` notice.
+
 A fixed-term contract pays sickness for no more days than those of work in
 the 12 months before the episode, every employer counted
 (`SicknessEpisode.prior_worked_days`, D.L. 463/1983 art. 5 c. 1); with 30
@@ -396,6 +411,8 @@ only when it could change a day the run pays:
 | `sickness_fixed_term_prior_work_unknown` | a fixed-term episode without its days of work before it | `SicknessEpisode.prior_worked_days` |
 | `sickness_seniority_band_changes` | the band changes within the days paid | not modelled |
 | `sickness_hospital_stays_unknown` | a reduced day of a CCNL that pays long hospital stays in full (Federmeccanica: over 10 consecutive days, up to 61 days) | `SicknessEpisode.hospital_stays` |
+| `sickness_dependants_unknown` (a notice, it does not block) | INPS pays a day of a hospital stay | `SicknessEpisode.has_dependants` |
+| `inps_seasonal_payer_unknown` (a notice, it does not block) | a seasonal contract of a CCNL whose clause was not read, or a contract not stated of a CCNL that leaves the payment to INPS | `FixedTerm.peak_period`, or not modelled |
 | `sickness_hospital_stay_not_modelled` | a reduced day of a CCNL whose hospital rule is not in the bundle | not modelled |
 | `sickness_serious_illness_unknown` | a reduced day of a CCNL that treats a particularly serious illness apart (Logistica art. 63: 18 months in full, outside the comporto; Concia art. 60 B: comporto 2, 3, 4 months longer) | `SicknessEpisode.serious_illness` |
 | `sickness_fixed_term_proportion` | a fixed-term contract (periods scaled to its length) | not modelled |

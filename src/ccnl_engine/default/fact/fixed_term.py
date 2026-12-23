@@ -43,11 +43,14 @@ FIXED_TERM_DEFAULTS: Mapping[str, FieldDefault] = {
     "FixedTerm.peak_period": requires_fact(
         "leave",
         "employment.contract_type.peak_period",
-        FactEnforcement.PENDING,
+        FactEnforcement.REPORTED,
         "unknown cause: a fixed-term contract not stated seasonal "
         "(naspi_exclusion) takes the new-hire ramp of the permits of a CCNL "
         "that spares the seasonal and peak contracts (Pubblici esercizi art. "
-        "114 c. 5), the balance marked inexact where the ramp reduces it",
+        "114 c. 5), the balance marked inexact where the ramp reduces it; a "
+        "sickness or a leave of a CCNL that leaves its seasonal workers to INPS "
+        "(Turismo art. 178 c. 9) is advanced by the employer, with an "
+        "inps_seasonal_payer_unknown notice",
     ),
     "FixedTerm.planned_months": requires_fact(
         "sickness",

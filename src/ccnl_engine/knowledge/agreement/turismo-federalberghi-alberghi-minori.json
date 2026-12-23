@@ -4731,7 +4731,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "da581711522c488fa3c94b4fdec7ffd88828d26ac77e753a6b0bf0598c65b049",
+    "source_hash": "0813749134a7d26cfd6f24d61cc877e943f9cf5f6603f6cf01ec674d0d50a5fb",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -5529,23 +5529,25 @@
             "published_on": "2010-02-20",
             "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
           },
-          "page": "184",
-          "section": "Art. 228 c.1 b), c.2, c.5 - Trattamento di malattia (alberghi); identical art. 278 (campeggi)",
-          "quote": "misura del ~etlnlllacillque per cento pt!r i giomi dal qmu10 .\\1 ventesimo e dd [...] (2) L'integrilzione è dovuta per Cl!l1tottanta giollli all'anno solare. [...] i successivi due giomi. Nel caso però che la I1lnlnHia sia riconosciuta per il"
+          "page": "183-184",
+          "section": "Art. 228 c.1 a) and b), c.2, c.5 - Trattamento di malattia (alberghi); identical art. 278 (campeggi)",
+          "quote": "a) ad una indennità [...] posta a carico dell'INPS [...] e anticipata dal datore di lavoro al lavoratore con contratto a tempo indeterminato ai sensi dell'articolo 1 della legge 29 febbraio 1980, n. 33. [...] misura del ~etlnlllacillque per cento pt!r i giomi dal qmu10 .\\1 ventesimo e dd [...] (2) L'integrilzione è dovuta per Cl!l1tottanta giollli all'anno solare. [...] i successivi due giomi. Nel caso però che la I1lnlnHia sia riconosciuta per il [c. 4] se l'indennità stessa è riconosciuta dall'INPS in misura ridotta, il datore di lavoro non è tenuto ad integrare la parte di indennità non corrisposta dall'Istituto."
         },
-        "transformation": "Integration up to 75% for days 4-20 and 100% from day 21 of the net daily pay (c.1 b); due for 180 days in a calendar year (c.2); the carenza is paid by the employer for days 2-3, and day 1 too when the illness lasts more than three days (c.5: 'a carico del lavoratore per il primo giorno ed a carico del datore di lavoro per i successivi due giorni. Nel caso però che la malattia sia riconosciuta per il periodo eccedente i detti tre giorni l'intero periodo di carenza sarà a carico del datore di lavoro'): carenza_first_day_min_days 3, read on the OCR of p. 184 on 2026-11-05.",
-        "note": "Not changed by the 2014 and 2024 renewals. Hotels are on the general INPS regime.",
+        "transformation": "Integration up to 75% for days 4-20 and 100% from day 21 of the net daily pay (c.1 b); due for 180 days in a calendar year (c.2); the carenza is paid by the employer for days 2-3, and day 1 too when the illness lasts more than three days (c.5: 'a carico del lavoratore per il primo giorno ed a carico del datore di lavoro per i successivi due giorni. Nel caso però che la malattia sia riconosciuta per il periodo eccedente i detti tre giorni l'intero periodo di carenza sarà a carico del datore di lavoro'): carenza_first_day_min_days 3, read on the OCR of p. 184 on 2026-11-05. In hospital without dependants INPS pays two fifths of the indemnity and the employer keeps the integration it owes on the whole one (c. 4). C. 1 a) has the indemnity advanced to permanent staff alone: a seasonal worker is paid by INPS (D.L. 663/1979 art. 1 c. 6; seasonal_advanced false), and the employer pays the waiting days and the integration.",
+        "note": "Not changed by the 2014 and 2024 renewals. Hotels are on the general INPS regime. C. 1 a) names no other fixed-term worker: the indemnity is advanced to them, since D.L. 663/1979 art. 1 has the employer advance it and c. 6 takes out the seasonal ones only. The other reading of c. 1 a), by which INPS pays every fixed-term worker, changes who pays and not what the worker receives.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-13T07:33:05Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T05:49:33Z",
           "effective_from": "2010-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-13T07:33:05Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T05:49:33Z",
           "verification_status": "verified",
-          "review_id": "2026-10-13-ai-production"
+          "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-inps-indemnity"
         }
-      }
+      },
+      "seasonal_advanced": false,
+      "integration_follows_indemnity": true
     },
     "insured_absence": {
       "maternity": {
@@ -5563,18 +5565,18 @@
               "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
             },
             "page": "153",
-            "section": "Art. 179 - Integrazione",
-            "quote": "Durante l'astensione obbligatoria, la lavoratrice ha diritto, per un periodo di cinque mesi, ad un'integrazione dell'indennità a carico dell'INPS, da corrispondersi dal datore di lavoro, a proprio carico, in modo da raggiungere complessivamente la misura del cento per cento della retribuzione giornaliera netta"
+            "section": "Art. 178 c. 9 - Tutela della maternità; Art. 179 - Integrazione",
+            "quote": "[Art. 178] (9) Nei confronti delle lavoratrici assunte a tempo determinato per i lavori stagionali, l'INPS provvede direttamente al pagamento delle prestazioni di maternità agli aventi diritto, ai sensi del sesto comma dell'articolo 1 della legge 29 febbraio 1980, n. 33. [Art. 179] Durante l'astensione obbligatoria, la lavoratrice ha diritto, per un periodo di cinque mesi, ad un'integrazione dell'indennità a carico dell'INPS, da corrispondersi dal datore di lavoro, a proprio carico, in modo da raggiungere complessivamente la misura del cento per cento della retribuzione giornaliera netta"
           },
-          "transformation": "Top-up to 100% of the net daily pay for five months of the compulsory leave (150 days from its first day), net basis: the INPS share, free of contributions, is grossed up by the worker's INPS rate.",
-          "note": "Read by OCR on the page image of the signed 2010 text (2026-10-20). Five months taken as 150 days. The 2024 renewal does not amend Art. 179.",
+          "transformation": "Top-up to 100% of the net daily pay for five months of the compulsory leave (150 days from its first day), net basis: the INPS share, free of contributions, is grossed up by the worker's INPS rate. A seasonal worker is paid the indemnity by INPS (art. 178 c. 9; seasonal_advanced false): the employer pays the top-up of art. 179, which names no contract, measured on that indemnity.",
+          "note": "Read by OCR on the page image of the signed 2010 text (2026-10-20). Five months taken as 150 days. The 2024 renewal does not amend Art. 179. C. 8 calls maternity both the compulsory and the optional absence, so c. 9 is read for the parental leave too; the paternity and gender-violence leave follow by D.Lgs. 151/2001 art. 29 and D.Lgs. 80/2015 art. 24 c. 4, which pay them as maternity.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-10-20T16:00:00Z",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-10-20T16:00:00Z",
-            "review_id": "2026-10-20-ai-insured-absence",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T05:49:33Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T05:49:33Z",
+            "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-inps-indemnity",
             "verification_status": "verified",
             "effective_from": "2003-08-01"
           }
@@ -5643,7 +5645,8 @@
             "review_id": "2026-12-22-ai-turismo-federalberghi-alberghi-minori-gender-violence-leave"
           }
         }
-      }
+      },
+      "seasonal_advanced": false
     },
     "notice": {
       "bands": [
@@ -6792,6 +6795,29 @@
           "Arts. 209 and 260 owe a seasonal worker a share of the pay set by the territorial agreement, and a run without it gave no issue: the employer now states the rate, and an unstated one is a blocker in a seasonal business.",
           "Art. 146 (Quadrifor, 50 and 25 EUR a year for a quadro) had no data: a fund posted only when the employer names it, since the convention that starts it was not found.",
           "Arts. 210 and 261 give 15 days of notice to the open-ended staff of a seasonal business, with no exception for the small ones: the option seasonal_business and the bands of the main file were missing here."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-inps-indemnity",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 178 cc. 8-9, 179, 228 cc. 1 and 4 and 278 cc. 1 and 4 of the 2010 text, on the page images; no change in the renewals of 2014 and 2024.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence",
+          "work_rules.sickness_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          }
+        ],
+        "findings": [
+          "Arts. 228 c. 1 a) and 178 c. 9: the INPS indemnity of a seasonal worker was advanced by the employer, while INPS pays it.",
+          "Art. 228 c. 4: the indemnity INPS reduces in hospital for a worker without dependants was not modelled; the employer does not make up the reduction."
         ]
       }
     ]

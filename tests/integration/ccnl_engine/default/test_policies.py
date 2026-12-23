@@ -209,7 +209,15 @@ _NOT_EXERCISED: dict[str, str] = {
     "FixedTerm.peak_period": (
         "an unknown cause takes the new-hire ramp and marks the leave balance "
         "inexact, without an issue to compare; "
-        "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py shows it"
+        "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py shows it; "
+        "the notice on who pays an INPS indemnity does not block; "
+        "tests/knowledge/ccnl_engine/sickness/test_turismo_inps_indemnity_text.py "
+        "shows it"
+    ),
+    "SicknessEpisode.has_dependants": (
+        "the notice of a hospital stay does not block, so no fact is required; "
+        "tests/knowledge/ccnl_engine/sickness/test_turismo_inps_indemnity_text.py "
+        "shows it"
     ),
     "FixedTerm.planned_months": (
         "a Chimica sickness episode of a fixed-term contract raises "

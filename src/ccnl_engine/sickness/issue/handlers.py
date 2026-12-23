@@ -20,7 +20,7 @@ from ccnl_engine.sickness.day.rules import SickDayKind
 from ccnl_engine.sickness.history import relapse_chain
 from ccnl_engine.sickness.issue import daily_share as share
 from ccnl_engine.sickness.issue.condition import condition_issues
-from ccnl_engine.sickness.issue.rules import fixed_term_fact
+from ccnl_engine.sickness.issue.rules import fixed_term_fact, payer_issues
 
 if TYPE_CHECKING:
     from datetime import date
@@ -166,7 +166,11 @@ def episode_issues(
             )
         )
     issues.extend(condition_issues(episode, terms, pay.segments))
-    if pay.inps > _ZERO and pay.inps_base is None:
+    issues.extend(payer_issues(episode, pay, rules))
+    direct = rules is not None and rules.seasonal_direct is True
+    if (pay.inps > _ZERO or (direct and SickDayKind.INDEMNIFIED in kinds)) and (
+        pay.inps_base is None
+    ):
         issues.append(
             _issue(
                 BASE_UNKNOWN,

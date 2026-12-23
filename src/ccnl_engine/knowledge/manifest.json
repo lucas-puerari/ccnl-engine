@@ -2193,7 +2193,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-federalberghi-alberghi-minori",
       "ruleset_version": "2026.2",
-      "source_hash": "da581711522c488fa3c94b4fdec7ffd88828d26ac77e753a6b0bf0598c65b049",
+      "source_hash": "0813749134a7d26cfd6f24d61cc877e943f9cf5f6603f6cf01ec674d0d50a5fb",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/turismo-federalberghi-alberghi-minori.json.gz"
@@ -2210,7 +2210,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-federalberghi",
       "ruleset_version": "2026.2",
-      "source_hash": "ce6ca44038701ff08b2a6489ef2674166cfe6d3fdf204026dfd771a06720c366",
+      "source_hash": "d1d038bb5e48c0071d1cbe0458793539e60c3ac8790ac90af856868769ffa720",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/turismo-federalberghi.json.gz"
@@ -6029,8 +6029,8 @@
       "valid_from": "1980-01-01",
       "valid_to": null,
       "ruleset_id": "inps/sick-pay-rates",
-      "ruleset_version": "1.2",
-      "source_hash": "4a95fe9e30d73589b86636a209052750ff0a1c84248a10260ed260d851950861",
+      "ruleset_version": "1.3",
+      "source_hash": "18b2611a0d77e7e52b067a3c3f38f5accfe9efc912dc508d48a5c8a96bd8c505",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "sickness/indemnity/rates.json.gz",
