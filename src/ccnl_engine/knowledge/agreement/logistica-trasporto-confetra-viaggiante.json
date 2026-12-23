@@ -112,6 +112,10 @@
       },
       {
         "kind": "info",
+        "text": "DAILY DIVISOR: a day is 1/22 of the month in Sezione prima (art. 61 c. 3, p. 86), and 1/26 in Sezione seconda (art. 73 c. 5, p. 94; EmployerProfile.legacy_section_applicable true). It prices the absences, the sick and insured days, the polling days and a month partly employed. A run that needs it asks the section when it is not stated. A day of ferie left at the termination is 1/22 in both: art. 24 c. 1 counts the 22 days of ferie without the Saturday."
+      },
+      {
+        "kind": "info",
         "text": "ICE: the Indennità di Copertura Economica (ICE) was a provisional element in force until 31.12.2024. It ceases from 1.1.2025 with the renewal taking effect. base_salary values do not include ICE (ceased element). The consolidated text cites net increases of EUR 230 at 3S compared to the previous pay including ICE — the difference from the algebraic sum of the tranches (EUR 290 from base without ICE) corresponds to the pre-existing ICE value for that level."
       },
       {
@@ -8573,7 +8577,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "70667aabce42933e7d183e7f45da6fe80f213c0766562070b068823b7beda803",
+    "source_hash": "e1cb06ecdedf4a92ebdcdc454545aef257e8531d9660ea58697e491246ba41e5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9360,15 +9364,15 @@
             "section": "Art. 61 c. 3 - Retribuzione; art. 24 c. 4 p. 45",
             "quote": "La retribuzione giornaliera del personale si ottiene dividendo la retribuzione mensile per 22. Per il personale non viaggiante, in caso di orario di lavoro settimanale distribuito su 6 giorni la retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 26. La retribuzione oraria si ottiene dividendo la retribuzione mensile per 168."
           },
-          "transformation": "The travelling staff has the daily pay over 22 (the 26 is for the non-travelling staff on six days) and the hourly pay over 168. Art. 24 c. 4 pays the ferie accrued and not taken at the end of the employment. The permit days and hours left at the end of the employment are paid at the same daily and hourly pay, in the run that closes it: maintainer decision of 2026-12-06 (general criterion: worker-favourable reading), the payment is due at once rather than at the next deadline. An employer of Sezione seconda pays the ferie left at the same 1/22: art. 73 c. 5 (p. 94) sets its day at 1/26, which on the 22 working days a year of art. 24 c. 1 would lower the pay below that of the days taken, and the text does not say how the two are read together. The higher amount is kept (general criterion: worker-favourable reading).",
+          "transformation": "The travelling staff has the daily pay over 22 (the 26 is for the non-travelling staff on six days) and the hourly pay over 168. Art. 24 c. 4 pays the ferie accrued and not taken at the end of the employment. The permit days and hours left at the end of the employment are paid at the same daily and hourly pay, in the run that closes it: maintainer decision of 2026-12-06 (general criterion: worker-favourable reading), the payment is due at once rather than at the next deadline. An employer of Sezione seconda pays the ferie left at the same 1/22. Art. 24 (Parte comune, p. 45) counts them without the Saturday: \"22 giorni lavorativi [...] Al fine delle ferie il sabato non viene considerato giornata lavorativa\" (c. 1), against 26 days with the Saturday for a week of six days (c. 1 bis), and art. 24 bis a) has 22 and 26 days as the same four weeks. The 1/26 of art. 73 c. 5 (p. 94) counts the Saturday: 22 days without it are 26 with it, 26/26 of the month, so each of the 22 is 1/22. A literal 1/26 on the 22 days would pay 22/26 of the month for the whole year of ferie. The text does not state the conversion: it is the reading of the engine.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T04:02:55Z",
-            "verified_at": "2026-12-23T04:02:55Z",
+            "extraction_timestamp": "2026-12-23T06:19:39Z",
+            "verified_at": "2026-12-23T06:19:39Z",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "review_id": "2026-12-23-ai-logistica-viaggiante-section-leave-options"
+            "review_id": "2026-12-23-ai-logistica-viaggiante-section-day"
           }
         }
       },
@@ -10129,6 +10133,37 @@
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-supplement-tfr"
         }
+      }
+    },
+    "legacy_section_absence_rules": {
+      "daily_divisor_method": "by_26",
+      "daily_hours": null,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-logistica-testo-unico-2025",
+            "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+            "kind": "associazione",
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "published_on": "2025-09-25",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          "page": "94",
+          "section": "Art. 73 c. 5 (Sezione seconda)",
+          "quote": "La quota oraria di retribuzione è fissata nella misura di 1/168 mentre quella giornaliera è fissata nella misura di 1/26."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T06:19:39Z",
+          "verification_status": "verified",
+          "effective_from": "2023-05-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T06:19:39Z",
+          "review_id": "2026-12-23-ai-logistica-viaggiante-section-day"
+        },
+        "transformation": "An employer of Sezione seconda divides the month by 26 wherever the CCNL pays or deducts a day: absences, sick and insured days, polling days, a month partly employed or with a change of level. Art. 61 c. 3 (1/22) is of Sezione prima. A day of ferie left at the termination is 1/22: art. 24 c. 1 counts the 22 days without the Saturday, which the 26 count."
       }
     }
   },
@@ -11171,6 +11206,31 @@
           "The FSBA was missing, and the CCNL did not accept the INPS sector artigianato, so an artisan firm was charged the INPS rates of another sector: both added.",
           "The CCNL prints 0.45% + 0.15% alone; the tier above 15 employees comes from the Regolamento of the fund.",
           "A firm of the INPS sector artigianato that does not state its sub-sector is now a blocking missing fact: it was charged the Sanilog and the Ebilog with no notice."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-logistica-viaggiante-section-day",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The daily quota of the travelling staff of the firms of Sezione seconda: art. 73 c. 5 (p. 94) against art. 61 c. 3 (p. 86).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.legacy_section_absence_rules",
+          "work_rules.leave_rules.termination.provenance"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Every daily quota of a firm of Sezione seconda was 1/22, the rate of Sezione prima: 1/26 added.",
+          "The section prints its own levels for the travelling staff (art. 71 c. 6, p. 94: C3 to G1) and art. 73 c. 5 has no exception for them.",
+          "An employer that does not state its section is now asked for it when the run divides the month by days.",
+          "The ferie left at the termination stay at 1/22: the reason now rests on art. 24 cc. 1 and 1 bis and art. 24 bis a), which count the days without or with the Saturday. No amount changes."
         ]
       },
       {

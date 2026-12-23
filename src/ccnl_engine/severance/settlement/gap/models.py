@@ -91,6 +91,19 @@ _ADVANCES = _Gap(
     "TfrFundBalance.advances_taxable and advances_tax, or state the rate",
     "advances_taxable",
 )
+_ADVANCES_ABOVE_TFR = _Gap(
+    "advances_above_tfr",
+    "the advances paid in the year exceed the TFR of the whole employment, so "
+    "there is none to pay and the excess is not settled: check them against "
+    "Employment.tfr_fund and OpeningBalances.tfr_quotas",
+    cause=IssueCause.CONDITION,
+)
+_ADVANCES_OF_YEAR = _Gap(
+    "advances_of_year_not_modelled",
+    "advances were paid out of the TFR in the termination year "
+    "(TfrQuotaYtd.advances): their separate taxation and its conguaglio (art. 19 "
+    "c. 4 TUIR) are not computed; state the payout and its rate",
+)
 _ADVANCES_OVERWITHHELD = _Gap(
     "advances_refund_not_modelled",
     "the tax withheld on the advances exceeds the tax of the whole TFR (art. 19 "

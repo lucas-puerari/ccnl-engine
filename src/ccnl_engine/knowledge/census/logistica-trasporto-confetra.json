@@ -1334,7 +1334,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/mutation/ccnl_engine/sickness/holiday/test_legacy_section.py::test_injury_holiday_uses_same_employer_condition",
-        "tests/mutation/ccnl_engine/sickness/holiday/test_legacy_section.py::test_legacy_section_holiday_in_sickness[logistica-trasporto-confetra-4-deduction0-insurer0-top_up0]"
+        "tests/mutation/ccnl_engine/sickness/holiday/test_legacy_section.py::test_legacy_section_holiday_in_sickness[logistica-trasporto-confetra-4-one0-two0]"
       ],
       "remediation": "Recheck art. 71 c. 5 (p. 93) and the eligibility of section two (p. 92) at the next renewal."
     },

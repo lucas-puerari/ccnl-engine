@@ -163,7 +163,7 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/integration/ccnl_engine/api/test_termination_payment_date.py::test_facts_of_an_extra_month_paid_after_the_termination_are_rejected",
         "tests/integration/ccnl_engine/api/test_termination_payment_date.py::test_facts_of_an_extra_month_paid_before_the_termination_are_kept",
@@ -175,9 +175,11 @@
         "tests/knowledge/ccnl_engine/compensation/test_commercio_fourteenth_offset_text.py::test_the_fourteenth_pays_the_difference[none]",
         "tests/knowledge/ccnl_engine/compensation/test_commercio_tranches_text.py::test_the_paga_base_of_tables_i_and_l[4-amounts3]",
         "tests/knowledge/ccnl_engine/compensation/test_commercio_tranches_text.py::test_the_paga_base_of_tables_i_and_l[Q-amounts9]",
-        "tests/knowledge/ccnl_engine/compensation/test_commercio_tranches_text.py::test_the_tranches_of_art_217[4-tranches3]"
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_tranches_text.py::test_the_tranches_of_art_217[4-tranches3]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_commission_averages_text.py::test_an_extra_month_holds_the_average_of_its_window[quattordicesima]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_commission_averages_text.py::test_an_extra_month_holds_the_average_of_its_window[tredicesima]"
       ],
-      "remediation": "Open: the average of the commissions of the last twelve months (arts. 212, 224, 225; PeriodFacts.commission_average) is read on the 13th and the 14th of levels OV1 and OV2 only, not of a level I to VII paid in part by commissions. Tested so far: Recheck the linked test against art. 217 and the tables when the text changes. Art. 225 c. 4: an extra month already received is taken off the 14th"
+      "remediation": "Recheck the linked test against art. 217 and the tables when the text changes. Art. 225 c. 4: an extra month already received is taken off the 14th"
     },
     {
       "id": "base_salary_apprentice",
@@ -244,7 +246,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_commercio_sales_operators_tables_text.py::test_the_contingenza_of_each_category[OV2-526.11]",
         "tests/knowledge/ccnl_engine/compensation/test_commercio_sales_operators_tables_text.py::test_the_two_categories_are_commission_levels"
       ],
-      "remediation": "Open: the 13th and the 14th accrue past the period the post is kept for, where art. 17 of the protocol stops them; the average of the commissions of the last twelve months (arts. 212, 224, 225; PeriodFacts.commission_average) does not reach the notice nor the residual leave. Tested so far: Recheck the linked tests against the tables of the operatori di vendita and arts. 15 and 29 when the text changes. Art. 16 (commissions on business gone to good end) is the caller's variable pay; art. 17 (twelfths of the extra months during sickness and injury within the comporto): a sickness or injury never suspends the accrual, only an absence stated with suspends_accrual does; the 50% of the diaria of art. 11 is the row travel_allowance_operatori_vendita"
+      "remediation": "Open: the 13th and the 14th accrue past the period the post is kept for, where art. 17 of the protocol stops them. Tested so far: Recheck the linked tests against the tables of the operatori di vendita and arts. 15 and 29 when the text changes. Art. 16 (commissions on business gone to good end) is the caller's variable pay; art. 17 (twelfths of the extra months during sickness and injury within the comporto): a sickness or injury never suspends the accrual, only an absence stated with suspends_accrual does; the 50% of the diaria of art. 11 is the row travel_allowance_operatori_vendita"
     },
     {
       "id": "base_salary_part_time",
@@ -701,7 +703,7 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:leave",
       "calculation": "leave",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_commercio_leave_text.py::test_the_ferie_of_art_162",
         "tests/knowledge/ccnl_engine/leave/test_commercio_leave_text.py::test_the_permits_of_art_161",
@@ -715,11 +717,12 @@
         "tests/knowledge/ccnl_engine/leave/test_commercio_motorway_fuel_text.py::test_the_week_absorbs_24_hours_of_permits[motorway-16]",
         "tests/knowledge/ccnl_engine/leave/test_commercio_motorway_fuel_text.py::test_the_week_absorbs_24_hours_of_permits[other-15]",
         "tests/knowledge/ccnl_engine/leave/test_commercio_motorway_fuel_text.py::test_the_week_absorbs_24_hours_of_permits[other-16]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_commission_averages_text.py::test_an_institute_of_the_month_holds_its_window[ferie]",
         "tests/mutation/ccnl_engine/leave/test_week_absorption.py::test_a_supermarket_absorbs_72_hours_of_rol[commercio-confcommercio]",
         "tests/mutation/ccnl_engine/leave/test_week_absorption.py::test_another_shop_of_a_firm_of_20_follows_art_133",
         "tests/mutation/ccnl_engine/leave/test_week_absorption.py::test_the_week_absorbs_its_permits[38-0-16-commercio-confcommercio]"
       ],
-      "remediation": "Open: the ferie of a worker paid by commissions are paid on the average of the colleagues of the shop (art. 164), which is not an input. Tested so far: Recheck the linked test against arts. 161 and 162 when the text changes. The paid union permits (arts. 26 to 31 and 33, and the RSU agreement, arts. 7-bis, 8 and 20-bis) take no line: the monthly pay 'è in misura fissa e cioè non variabile in relazione alle festività, ai permessi retribuiti' (art. 213, PDF p. 226). A month of 15 days or more counts whole (art. 208); at a motorway fuel station the week absorbs 24 hours (art. 133)"
+      "remediation": "Recheck the linked test against arts. 161 and 162 when the text changes. The paid union permits (arts. 26 to 31 and 33, and the RSU agreement, arts. 7-bis, 8 and 20-bis) take no line: the monthly pay 'è in misura fissa e cioè non variabile in relazione alle festività, ai permessi retribuiti' (art. 213, PDF p. 226). A month of 15 days or more counts whole (art. 208); at a motorway fuel station the week absorbs 24 hours (art. 133)"
     },
     {
       "id": "leave_apprentice",
@@ -940,17 +943,19 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:overtime",
       "calculation": "overtime",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_commercio_supplements_text.py::test_the_overtime_of_arts_97_and_152[OT_DIURNO-0.15-None]",
         "tests/knowledge/ccnl_engine/compensation/test_commercio_supplements_text.py::test_the_overtime_of_arts_97_and_152[OT_DIURNO_EXTRA-0.20-48]",
         "tests/knowledge/ccnl_engine/compensation/test_commercio_supplements_text.py::test_the_overtime_of_arts_97_and_152[OT_NOTTURNO-0.50-None]",
         "tests/knowledge/ccnl_engine/period/services/test_metamorphic_events.py::test_more_overtime_never_lowers_the_gross_taxable_or_cost[commercio-confcommercio]",
         "tests/knowledge/ccnl_engine/period/services/test_metamorphic_events.py::test_overtime_split_in_two_posts_what_it_posts_whole[commercio-confcommercio]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_commission_averages_text.py::test_an_institute_of_the_month_holds_its_window[overtime]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_commission_averages_text.py::test_the_supplementary_hours_of_a_part_time_worker",
         "tests/knowledge/ccnl_engine/working_time/test_commercio_flexible_hours_text.py::test_the_hours_left_are_paid_with_the_overtime_premium",
         "tests/mutation/ccnl_engine/compensation/individual/test_overtime_pilots.py::test_overtime_counts_the_superminimo_as_the_ccnl_says[commercio-confcommercio-4-24.39-26.77]"
       ],
-      "remediation": "Open: the premium of a worker paid by commissions goes on the average of the last half-year (art. 152 last paragraph), which is not an input. Tested so far: Recheck the linked supplements test against art. 152 when the text changes. Arts. 140 and 143: the hours not recovered are paid as overtime"
+      "remediation": "Recheck the linked supplements test against art. 152 when the text changes. Arts. 140 and 143: the hours not recovered are paid as overtime"
     },
     {
       "id": "overtime_lavoratori_discontinui",
@@ -1349,7 +1354,7 @@
       "discriminant": "the operatori vendita clauses of the text",
       "rule": "ccnl/commercio-confcommercio:sickness",
       "calculation": "sickness",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/sickness/test_commercio_sales_operators_sickness_text.py::test_the_months_of_an_illness_from_february[one-illness]",
         "tests/knowledge/ccnl_engine/sickness/test_commercio_sales_operators_sickness_text.py::test_the_months_of_an_illness_from_february[over-six-years]",
@@ -1357,9 +1362,10 @@
         "tests/knowledge/ccnl_engine/sickness/test_commercio_sales_operators_sickness_text.py::test_the_months_of_an_illness_from_february[two-illnesses]",
         "tests/knowledge/ccnl_engine/sickness/test_commercio_sales_operators_sickness_text.py::test_the_pay_of_art_12[after_150_days]",
         "tests/knowledge/ccnl_engine/sickness/test_commercio_sales_operators_sickness_text.py::test_the_pay_of_art_12[fresh]",
-        "tests/knowledge/ccnl_engine/sickness/test_commercio_sales_operators_sickness_text.py::test_the_pay_of_art_12[over_six_years]"
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_sales_operators_sickness_text.py::test_the_pay_of_art_12[over_six_years]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_commission_averages_text.py::test_the_illness_of_an_operatore_di_vendita[sickness]"
       ],
-      "remediation": "Open: the average of the commissions of the last twelve months (arts. 212, 224, 225; PeriodFacts.commission_average) does not enter the pay the treatment is a share of. Tested so far: Recheck the linked tests against art. 12 of the protocol when the text changes. One illness runs by calendar months; several add up in days, a conversion of the file (5, 8 and 12 months as 152, 243 and 365 days)"
+      "remediation": "Recheck the linked tests against art. 12 of the protocol when the text changes. One illness runs by calendar months; several add up in days, a conversion of the file (5, 8 and 12 months as 152, 243 and 365 days)"
     },
     {
       "id": "sickness_part_time",
@@ -1686,7 +1692,7 @@
       "discriminant": "the operatori vendita clauses of the text",
       "rule": "ccnl/commercio-confcommercio:termination_notice",
       "calculation": "termination_notice",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[120-45-OV1-dismissal]",
         "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[120-45-OV1-resignation]",
@@ -1699,9 +1705,10 @@
         "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[60-30-OV1-dismissal]",
         "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[60-30-OV1-resignation]",
         "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[60-30-OV2-dismissal]",
-        "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[60-30-OV2-resignation]"
+        "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[60-30-OV2-resignation]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_commission_averages_text.py::test_the_notice_of_an_operatore_di_vendita_reads_the_twelve_months"
       ],
-      "remediation": "Open: the average of the commissions of the last twelve months (arts. 212, 224, 225; PeriodFacts.commission_average) does not enter the indemnity. Tested so far: Recheck the linked test against art. 19 of the protocol when the text changes"
+      "remediation": "Recheck the linked test against art. 19 of the protocol when the text changes"
     },
     {
       "id": "termination_notice_part_time",
@@ -1752,9 +1759,10 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_commercio_leave_text.py::test_the_ferie_of_art_162",
         "tests/knowledge/ccnl_engine/leave/test_commercio_month_fraction_text.py::test_the_residual_leave_of_a_worker_who_leaves_on_the_twentieth",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_commission_averages_text.py::test_the_ratei_at_the_end_hold_the_averages[level-4]",
         "tests/mutation/ccnl_engine/leave/settlement/test_services.py::test_commercio_leaves_the_ferie_out_of_the_tfr"
       ],
-      "remediation": "Open: the elemento distinto of a fund the employer omits is part of the retribuzione di fatto (arts. 24, 106, 107, 108) and does not reach the notice, the twelfths, the ferie and the permits. The ferie of a worker paid by commissions follow the average of art. 164, which is not an input. Tested so far: Recheck the linked test against arts. 162 and 165 when the text changes. A month of 15 days or more counts whole (art. 208)"
+      "remediation": "Open: the elemento distinto of a fund the employer omits is part of the retribuzione di fatto (arts. 24, 106, 107, 108) and does not reach the notice, the twelfths, the ferie and the permits. Tested so far: Recheck the linked test against arts. 162 and 165 when the text changes. A month of 15 days or more counts whole (art. 208)"
     },
     {
       "id": "termination_tfr_all",
@@ -2357,18 +2365,19 @@
       "discriminant": "the operatori vendita clauses of the text",
       "rule": "ccnl/commercio-confcommercio:work_rules.injury_rules_by_level",
       "calculation": "workplace_injury",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_bands_of_the_table[12-5-8]",
         "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_bands_of_the_table[71-5-8]",
         "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_bands_of_the_table[72-8-12]",
-        "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_carenza_is_paid_in_full[OV1-1-hired0-expected0]",
         "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_carenza_is_paid_in_full[4-1-hired1-expected1]",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_carenza_is_paid_in_full[OV1-1-hired0-expected0]",
         "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_top_up_of_the_inail[full_pay]",
         "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_top_up_of_the_inail[half_pay_below_inail]",
-        "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_top_up_of_the_inail[over_six_years]"
+        "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_injury_text.py::test_the_top_up_of_the_inail[over_six_years]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_commission_averages_text.py::test_the_illness_of_an_operatore_di_vendita[injury]"
       ],
-      "remediation": "Open: the average of the commissions of the last twelve months (arts. 212, 224, 225; PeriodFacts.commission_average) does not enter the pay the treatment is a share of. Tested so far: Recheck the linked tests against protocol art. 12 (PDF pp. 498-499) when the text changes; the limits reached together with sicknesses over 12 or 18 months are not counted, the bands run per injury"
+      "remediation": "Recheck the linked tests against protocol art. 12 (PDF pp. 498-499) when the text changes; the limits reached together with sicknesses over 12 or 18 months are not counted, the bands run per injury"
     },
     {
       "id": "workplace_injury_part_time",

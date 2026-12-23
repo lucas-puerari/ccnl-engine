@@ -50,22 +50,30 @@ _OVERTIME_KINDS = frozenset({
 
 
 def limit_notices(
-    event: OvertimeEvent, limits: AnnualLimits | None
+    event: OvertimeEvent, limits: AnnualLimits | None, *, patterned: bool = False
 ) -> tuple[CalculationIssue, ...]:
     """Return the notices of a yearly limit ``event`` passes.
 
+    Args:
+        event: The overtime event.
+        limits: The yearly limits of the CCNL, if it has any.
+        patterned: Whether the worker has a vertical or mixed part time.
+
     Returns:
-        A notice of the elastic hours past the yearly share or hours, of
-        the supplementary hours past theirs, or of the
-        overtime past the limit or past the hours free of consent; none when
-        the CCNL sets no limit for the event or a fact it needs is missing.
+        A notice of the elastic or supplementary hours past the yearly hours
+        or share, or of the overtime past the limit or past the hours free of
+        consent; none when the CCNL sets no limit for the event or a fact it
+        needs is missing.
     """
     if limits is None:
         return ()
     if event.kind in _ELASTIC_KINDS:
-        return _elastic(event, limits)
+        limited = patterned or not limits.elastic_patterned_only
+        share = limits.elastic_share if limited else None
+        return _yearly(event, limits, limits.elastic_hours, share)
     if event.kind is OvertimeKind.SUPPLEMENTARY:
-        return _yearly(event, limits, limits.supplementary_hours)
+        hours, share = limits.supplementary_hours, limits.supplementary_share
+        return _yearly(event, limits, hours, share)
     return _overtime(event, limits)
 
 
@@ -98,41 +106,30 @@ def _overtime(
     return _notice(CONSENT_NEEDED, message, limits)
 
 
-def _elastic(
-    event: OvertimeEvent, limits: AnnualLimits
-) -> tuple[CalculationIssue, ...]:
-    if limits.elastic_hours is not None:
-        return _yearly(event, limits, limits.elastic_hours)
-    before, agreed = event.yearly_overtime_hours_before, event.agreed_annual_hours
-    if limits.elastic_share is None or before is None or agreed is None:
-        return ()
-    cap = limits.elastic_share * agreed
-    if before + event.hours <= cap:
-        return ()
-    message = (
-        f"elastic hours on {event.event_date.isoformat()}: "
-        f"{before + event.hours} in the year, past {cap} "
-        f"({limits.elastic_share} of the agreed annual hours); paid as worked"
-    )
-    return _notice(ELASTIC_LIMIT_PASSED, message, limits)
-
-
 def _yearly(
-    event: OvertimeEvent, limits: AnnualLimits, cap: Decimal | None
+    event: OvertimeEvent,
+    limits: AnnualLimits,
+    cap: Decimal | None,
+    share: Decimal | None,
 ) -> tuple[CalculationIssue, ...]:
-    """Return the notice of part-time hours past ``cap`` in the year.
+    """Return the notice of part-time hours past ``cap`` or ``share`` in the year.
 
     Returns:
-        None without a cap or the hours of the year before the event.
+        None without a limit, the hours of the year before the event or, for
+        a share, the agreed annual hours.
     """
-    before = event.yearly_overtime_hours_before
+    before, agreed = event.yearly_overtime_hours_before, event.agreed_annual_hours
+    limit = f"the CCNL limit of {cap}"
+    if cap is None and share is not None and agreed is not None:
+        cap = share * agreed
+        limit = f"{cap} ({share} of the agreed annual hours)"
     if cap is None or before is None or before + event.hours <= cap:
         return ()
     elastic = event.kind in _ELASTIC_KINDS
     message = (
         f"{'elastic' if elastic else 'supplementary'} hours on "
         f"{event.event_date.isoformat()}: {before + event.hours} in the year, "
-        f"past the CCNL limit of {cap}; paid as worked"
+        f"past {limit}; paid as worked"
     )
     code = ELASTIC_LIMIT_PASSED if elastic else SUPPLEMENTARY_LIMIT_PASSED
     return _notice(code, message, limits)

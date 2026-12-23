@@ -188,6 +188,9 @@ FACT_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown TFR accrued by the imported runs: a termination whose TFR the "
         "engine computes has a missing_fact tfr_quotas blocker",
     ),
+    "TfrQuotaYtd.advances": absence_is_fact(
+        "no advance on the TFR was paid in the year"
+    ),
     "TfrQuotaYtd.amount": absence_is_fact(
         "no TFR accrued with the employer in the competence year"
     ),

@@ -925,11 +925,14 @@
         "section": "Art. 107"
       },
       "discriminant": "holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.sickness_rules",
+      "rule": "ccnl/impianti-sportivi-sport:work_rules.sickness_rules.holiday",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific test and verify the bundle against Art. 107"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_net_basis_holiday_text.py::test_the_holiday_reaches_the_gross_pay[sport-carenza]",
+        "tests/knowledge/ccnl_engine/sickness/test_net_basis_holiday_text.py::test_the_holiday_reaches_the_gross_pay[sport-paid-by-inps]"
+      ],
+      "remediation": "Recheck that the holiday is measured on the gross daily pay, less the INPS share, while the ordinary days are net."
     },
     {
       "id": "sunday_holiday_directors_sunday",

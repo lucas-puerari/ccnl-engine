@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
+from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 
 from ccnl_engine.collection.validators import items_of_type, tuple_of
@@ -10,11 +11,12 @@ from ccnl_engine.employment.fact.inputs import FEATURE
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.validators import (
     reject,
+    require_date,
     require_decimal,
     require_int,
 )
 
-__all__ = ["TfrFundBalance", "TfrQuotaYtd"]
+__all__ = ["TfrAdvancePaid", "TfrFundBalance", "TfrQuotaYtd"]
 
 _CENT = Decimal("0.01")
 _ZERO = Decimal(0)
@@ -106,6 +108,30 @@ class TfrFundBalance:
 
 
 @dataclass(frozen=True, slots=True)
+class TfrAdvancePaid:
+    """An advance on the TFR paid during the employment.
+
+    Attributes:
+        paid_on: Day it was paid: the fund holds the sum, and revalues it,
+            up to that day.
+        amount: Amount in EUR, above zero, with at most two decimals.
+
+    Raises:
+        InvalidInputError: When ``paid_on`` is not a date or ``amount`` is
+            not an amount above zero in cents.
+    """
+
+    paid_on: date
+    amount: Decimal
+
+    def __post_init__(self) -> None:  # noqa: D105
+        require_date(self.paid_on, "TfrAdvancePaid.paid_on", feature=FEATURE)
+        path = "TfrAdvancePaid.amount"
+        require_decimal(self.amount, path, feature=FEATURE, positive=True)
+        _require_cents(self.amount, path)
+
+
+@dataclass(frozen=True, slots=True)
 class TfrQuotaYtd:
     """TFR the runs of one competence year accrued with the employer.
 
@@ -120,14 +146,21 @@ class TfrQuotaYtd:
         year: The competence year.
         amount: Sum of the quotas of the runs of :attr:`year`; an
             adjustment run that lowers the TFR base posts a negative quota.
+        advances: Advances on the TFR paid in :attr:`year`, in day order, not deducted
+            from :attr:`amount`: the revaluation and the settlement of the
+            year take them off the fund.  A fund stated at the 31 December
+            of the year is already net of them
+            (:attr:`TfrFundBalance.advances`).
 
     Raises:
-        InvalidInputError: When ``year`` is not an int from 1970 to 9999 or
-            ``amount`` is not a finite Decimal in cents.
+        InvalidInputError: When ``year`` is not an int from 1970 to 9999,
+            ``amount`` is not a finite Decimal in cents or an advance is
+            not a :class:`TfrAdvancePaid` of the year.
     """
 
     year: int
     amount: Decimal = _ZERO
+    advances: tuple[TfrAdvancePaid, ...] = ()
 
     def __post_init__(self) -> None:  # noqa: D105
         require_int(
@@ -135,14 +168,30 @@ class TfrQuotaYtd:
         )
         require_decimal(self.amount, "TfrQuotaYtd.amount", feature=FEATURE)
         _require_cents(self.amount, "TfrQuotaYtd.amount", signed=True)
+        path = "TfrQuotaYtd.advances"
+        paid = tuple_of(
+            self.advances,
+            path,
+            items_of_type(TfrAdvancePaid, feature=FEATURE),
+            feature=FEATURE,
+        )
+        for advance in paid:
+            if advance.paid_on.year != self.year:
+                reject(path, f"advances paid in {self.year}", advance, feature=FEATURE)
+        ordered = tuple(sorted(paid, key=lambda a: a.paid_on))
+        object.__setattr__(self, "advances", ordered)
 
-    def plus(self, quota: Decimal) -> TfrQuotaYtd:
-        """Return the quotas with ``quota`` of one more run added.
+    def plus(
+        self, quota: Decimal, advances: tuple[TfrAdvancePaid, ...] = ()
+    ) -> TfrQuotaYtd:
+        """Return the quotas with ``quota`` and ``advances`` of one more run added.
 
         Returns:
             A new record of the same year.
         """
-        return replace(self, amount=self.amount + quota)
+        return replace(
+            self, amount=self.amount + quota, advances=(*self.advances, *advances)
+        )
 
 
 def checked_quotas(
@@ -192,13 +241,16 @@ def quota_of(
 
 
 def quotas_with(
-    quotas: tuple[TfrQuotaYtd, ...], year: int, quota: Decimal
+    quotas: tuple[TfrQuotaYtd, ...],
+    year: int,
+    quota: Decimal,
+    advances: tuple[TfrAdvancePaid, ...] = (),
 ) -> tuple[TfrQuotaYtd, ...]:
-    """Return ``quotas`` with ``quota`` added to the quotas of ``year``.
+    """Return ``quotas`` with ``quota`` and ``advances`` added to those of ``year``.
 
     Returns:
         The quotas, one per year in year order.
     """
     current = next((q for q in quotas if q.year == year), TfrQuotaYtd(year))
     others = [q for q in quotas if q.year != year]
-    return tuple(sorted((*others, current.plus(quota)), key=lambda q: q.year))
+    return tuple(sorted((*others, current.plus(quota, advances)), key=lambda q: q.year))

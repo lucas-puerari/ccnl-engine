@@ -9,7 +9,10 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.fact.inputs import PublicEndOfService
+from ccnl_engine.employment.full_time.rules import part_time_ratio
 from ccnl_engine.types import present
+from ccnl_engine.variable_pay.commission.window.rules import Window
+from ccnl_engine.variable_pay.reflection.services import run_commission
 from ccnl_engine.working_time.category.models import CategoryPremiums
 from ccnl_engine.working_time.hourly.policies import HourlyTerms
 from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
@@ -71,6 +74,8 @@ def hourly_terms(ctx: RunContext) -> HourlyTerms:
         ),
         by_category=_by_category(ctx),
         tfs=request.public_end_of_service is PublicEndOfService.TFS,
+        commission=run_commission(ctx, Window.OVERTIME)
+        / (part_time_ratio(request) or 1),
         full_time_week_days=request.full_time_week_days,
         employed=_employed(ctx),
     )

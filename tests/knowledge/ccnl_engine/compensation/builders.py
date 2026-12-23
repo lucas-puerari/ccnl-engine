@@ -19,6 +19,7 @@ from ccnl_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
     NoPensionFund,
+    PeriodState,
     Permanent,
     SeniorityFact,
     ServiceLodging,
@@ -55,11 +56,13 @@ def domestic_month(
     paid_hours: Decimal | None = None,
     lodging: ServiceLodging | None = None,
     tfr_fund: TfrFundBalance | None = None,
+    opening: PeriodState | None = None,
 ) -> PeriodResult:
     """Return the run of ``month`` of a domestic worker, full time by default.
 
     ``job_hours`` are those of a job the worker shares, ``paid_hours`` the
-    hours of the month the contributions are paid on, all by default.
+    hours of the month the contributions are paid on, all by default;
+    ``opening`` is the closing state of the run before.
 
     Returns:
         The period result of ``run``, the regular one by default, with
@@ -86,6 +89,7 @@ def domestic_month(
                 pension_fund=NoPensionFund(),
             ),
             employer=EmployerProfile(headcount=Headcount(1)),
+            opening_state=opening or PeriodState.zero(),
             facts=PeriodFacts(
                 contributable_hours=ContributableHours(
                     week * 52 / 12 if paid_hours is None else paid_hours

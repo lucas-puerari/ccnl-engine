@@ -60,6 +60,8 @@ class SettlementTerms:
             the quota (the overtime premium of the flexibility permits).
         ferie_day_extra: Amount added to each residual day of ferie on top
             of its share of the monthly pay (Assaeroporti G24 c. 4).
+        recover_excess: Whether the employer withholds the ferie taken beyond
+            the accrual, where the CCNL allows it; ``None`` when not stated.
     """
 
     leave: LeaveTerms
@@ -75,6 +77,7 @@ class SettlementTerms:
     hourly_pay_elements: Decimal | None = None
     premiums: Mapping[LeaveBucket, Decimal] = field(default_factory=dict)
     ferie_day_extra: Decimal = Decimal(0)
+    recover_excess: bool | None = None
 
 
 @dataclass(frozen=True)

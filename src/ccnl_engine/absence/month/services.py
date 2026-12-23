@@ -18,7 +18,9 @@ from ccnl_engine.absence.month.models import MonthDeduction
 from ccnl_engine.absence.month.policies import five_day_notice
 from ccnl_engine.absence.month.rules import (
     deduction_limit,
+    month_in_kind,
     month_method,
+    month_pay,
     payable,
     shares,
     span_days,
@@ -39,7 +41,7 @@ from ccnl_engine.decision.models import (
 )
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.types import present
-from ccnl_engine.working_time.hourly.components import SENIORITY, in_kind
+from ccnl_engine.working_time.hourly.components import SENIORITY
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -59,30 +61,6 @@ __all__ = [
 WHOLE_MONTH_ABSENCE = "whole_month_without_pay"
 _ZERO = Decimal(0)
 type _Derived = dict[int, AbsenceEvent]
-
-
-def _month_pay(terms: HourlyTerms) -> Decimal:
-    """Return the pay of the run the absences reduce.
-
-    Returns:
-        The base, the seniority and the cash allowances of the pay chain of
-        the run, a partly employed month already prorated; the allowances
-        the CCNL keeps whole (``Allowance.absence_relevant`` false, the
-        Logistica EDR of 2021) stay out.
-    """
-    chain = terms.pay_chain
-    if chain is None:
-        return _ZERO
-    return money(chain.base + chain.seniority + chain.absence_total)
-
-
-def _in_kind(terms: HourlyTerms) -> Decimal:
-    """Return the monthly value of the benefits in kind of the global pay.
-
-    Returns:
-        The board and lodging of a live-in domestic worker, zero without.
-    """
-    return sum(in_kind(terms.pay_chain).values(), _ZERO)
 
 
 def _whole_month(
@@ -111,7 +89,7 @@ def _whole_month(
     if not unpaid or payable(set(month) - covered, method, None):
         return {}
     days = tuple(Decimal(len(days)) for days in unpaid.values())
-    parts = zip(shares(pay, days), shares(_in_kind(terms), days), strict=True)
+    parts = zip(shares(pay, days), shares(month_in_kind(terms), days), strict=True)
     return {
         i: MonthDeduction(cash, True, pay, days_left=0, in_kind=kind)
         for i, (cash, kind) in zip(unpaid, parts, strict=True)
@@ -194,7 +172,7 @@ def _by_quota(
             i: MonthDeduction(None, False, divided, left, notice=notice)
             for i, notice in notices.items()
         }
-    kind = money(_in_kind(terms) * limit / pay)
+    kind = money(month_in_kind(terms) * limit / pay)
     parts = zip(shares(limit, amounts), shares(kind, amounts), strict=True)
     return {
         i: MonthDeduction(part, False, divided, left, in_kind, notices.get(i))
@@ -218,7 +196,7 @@ def month_deductions(
     """
     absences = {i: e for i, e in enumerate(events) if isinstance(e, AbsenceEvent)}
     derived = {i: e for i, e in absences.items() if e.hourly_rate is None}
-    pay = _month_pay(terms)
+    pay = month_pay(terms)
     if not derived or terms.employed is None or pay <= _ZERO:
         return {}
     month = span_days(*terms.employed)
@@ -228,6 +206,23 @@ def month_deductions(
         return whole
     absent = frozenset(day for event in absences.values() for day in event.days)
     return _by_quota(rest, terms, month, pay, absent)
+
+
+def month_without_pay(events: tuple[object, ...], terms: HourlyTerms) -> bool:
+    """Whether every event is an absence and together they leave no pay.
+
+    Returns:
+        True when the pay of the month is deducted whole, no quota applied.
+    """
+    absences = {
+        i: event
+        for i, event in enumerate(events)
+        if isinstance(event, AbsenceEvent) and event.hourly_rate is None
+    }
+    if terms.employed is None or len(absences) != len(events):
+        return False
+    month = span_days(*terms.employed)
+    return bool(_whole_month(absences, terms, month, month_pay(terms)))
 
 
 def _whole_month_decision(

@@ -52,7 +52,7 @@ from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.personal_withholding.models import WithheldToDate
 from ccnl_engine.run.models import PayrollRunId
 from ccnl_engine.run.types import RunKind
-from ccnl_engine.severance.provision.models import TfrQuotaYtd
+from ccnl_engine.severance.provision.models import TfrAdvancePaid, TfrQuotaYtd
 from ccnl_engine.sickness.agricultural.inputs import AgriculturalDays
 from ccnl_engine.sickness.base.inputs import InpsSicknessBase, SpettacoloSicknessBase
 from ccnl_engine.sickness.models import SeriousIllnessKind, SicknessEpisode
@@ -119,6 +119,7 @@ STATE_TYPES: Mapping[str, type] = MappingProxyType({
         TaxCashState,
         TaxYtd,
         TerminationState,
+        TfrAdvancePaid,
         TfrQuotaYtd,
         TrattamentoAccount,
         UlterioreDetrazioneAccount,
