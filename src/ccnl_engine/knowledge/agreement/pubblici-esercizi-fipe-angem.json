@@ -7391,7 +7391,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "04b69b8d420373c5db7e3c9952491c291fcbd22d134ff053a8fdc2b995410884",
+    "source_hash": "5038d570933ae71882708606869fa7fd650529a0a1bd0e386160dde687baa837",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7675,8 +7675,9 @@
               "verified_at": "2026-12-18T00:00:00Z",
               "review_id": "2026-12-18-ai-pubblici-esercizi-fipe-angem-supplementary"
             },
-            "transformation": "Part-time supplementary hours paid at the hourly pay plus the flat 30% of art. 79 c. 5; the renewal of 5 June 2024 adds c. 6 only."
-          }
+            "transformation": "Part-time supplementary hours paid at the hourly pay plus the flat 30% of art. 79 c. 5; the renewal of 5 June 2024 adds c. 6 only. Out of the TFR base: the 30% already settles the 'conguaglio relativo [...] al trattamento di fine rapporto', so the hours in the base would pay it twice."
+          },
+          "tfr": "excluded"
         },
         {
           "code": "OT_CLAUSOLA_FLESSIBILE",
@@ -7719,8 +7720,9 @@
               "verified_at": "2026-12-18T00:00:00Z",
               "review_id": "2026-12-18-ai-pubblici-esercizi-fipe-angem-elastic"
             },
-            "transformation": "Hours moved under the clause are already in the pay (OvertimeKind.ELASTIC_PLACEMENT, premium only): 1.5% of the hourly quota. Art. 83 c. 1 keeps the premium out of every other institute."
-          }
+            "transformation": "Hours moved under the clause are already in the pay (OvertimeKind.ELASTIC_PLACEMENT, premium only): 1.5% of the hourly quota. Art. 83 c. 1 keeps the premium out of every other institute. Out of the TFR base by art. 83 c. 1 (p. 82): 'Le maggiorazioni previste dal precedente articolo non rientrano nella retribuzione ed escludono il computo del compenso per la prestazione di lavoro a seguito dell’applicazione di clausole elastiche su ogni altro istituto'."
+          },
+          "tfr": "excluded"
         },
         {
           "code": "OT_CLAUSOLA_ELASTICA",
@@ -7763,8 +7765,9 @@
               "verified_at": "2026-12-18T00:00:00Z",
               "review_id": "2026-12-18-ai-pubblici-esercizi-fipe-angem-elastic"
             },
-            "transformation": "An added hour is not in the monthly pay, so it is paid with 30% + 1.5% = 31.5% on the hourly quota (OvertimeKind.ELASTIC_INCREASE); maintainer decision of 2026-12-06 (general criterion: worker-favourable reading) reads 'sola maggiorazione' as the premium over the paid hour, as for Multiservizi."
-          }
+            "transformation": "An added hour is not in the monthly pay, so it is paid with 30% + 1.5% = 31.5% on the hourly quota (OvertimeKind.ELASTIC_INCREASE); maintainer decision of 2026-12-06 (general criterion: worker-favourable reading) reads 'sola maggiorazione' as the premium over the paid hour, as for Multiservizi. Out of the TFR base by art. 83 c. 1 (p. 82): 'Le maggiorazioni previste dal precedente articolo non rientrano nella retribuzione ed escludono il computo del compenso per la prestazione di lavoro a seguito dell’applicazione di clausole elastiche su ogni altro istituto'."
+          },
+          "tfr": "excluded"
         },
         {
           "code": "OT_PLURISETTIMANALE",
@@ -9183,6 +9186,38 @@
           "review_id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-paid-training"
         }
       }
+    },
+    "supplement_tfr": {
+      "overtime": "if_regular",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-ccnl-2018-02-08",
+            "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "published_on": "2018-02-08",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          "page": "147",
+          "section": "Articolo 217 - Trattamento di fine rapporto",
+          "quote": "Il trattamento di cui al comma precedente verrà calcolato in base a quanto stabilito dalla legge 29 maggio 1982 n. 297."
+        },
+        "transformation": "Art. 217 names no pay left out and c. 2 sends the calculation to L. 297/1982, so art. 2120 c. 2 c.c. decides: every sum paid 'a titolo non occasionale' is in, regular overtime too. The part-time bands of arts. 79 and 82 have their own rule.",
+        "note": "Read on the scan (OCR checked). The renewal of 5 June 2024 does not amend art. 217 and cites it (p. 20).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T07:09:02Z",
+          "effective_from": "2018-02-08",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T07:09:02Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-supplement-tfr"
+        }
+      }
     }
   },
   "verification": {
@@ -10218,6 +10253,30 @@
         ],
         "findings": [
           "Art. 131 c. 1 and c. 4 (page image, PDF p. 102) and art. 159 (PDF p. 116): the list of the festività holds the 'Patrono della Città', and 'a tutto il personale assente nelle giornate di festività, per riposo settimanale' a day of pay is owed: the weekly rest day, whatever day it is, over 26."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-supplement-tfr",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime and premiums in the TFR base: Articolo 217 - Trattamento di fine rapporto (p. 147).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Every overtime and premium stayed out of the TFR base, with a notice that the clause was not read.",
+          "Art. 217 names no pay left out and c. 2 sends the calculation to L. 297/1982, so art. 2120 c. 2 c.c. decides: every sum paid 'a titolo non occasionale' is in, regular overtime too. The part-time bands of arts. 79 and 82 have their own rule."
         ]
       }
     ],

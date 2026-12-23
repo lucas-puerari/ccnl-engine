@@ -8573,7 +8573,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "2fd5fd71c52e2bd522dd083505df896a6c4052d07c6809fbcd68f6505249325f",
+    "source_hash": "9b3b5a3289e6931bc36fe8d8c0211036b7f07614680f418a12fd4922da9c6b25",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10098,6 +10098,38 @@
       },
       "reference": "month",
       "payments": 14
+    },
+    "supplement_tfr": {
+      "overtime": "excluded",
+      "premiums": "excluded",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-logistica-testo-unico-2025",
+            "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+            "kind": "associazione",
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "published_on": "2025-09-25",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          "page": "54",
+          "section": "Art. 37 c. 2 - Trattamento di fine rapporto",
+          "quote": "La retribuzione annua da prendere in considerazione agli effetti del T.F.R. è quella composta tassativamente dai seguenti elementi"
+        },
+        "transformation": "Art. 37 c. 2 is a closed list ('tassativamente') and names neither the overtime nor the premiums of arts. 9, 10, 12, 13 and 56: all out, regular or not. The 'indennità di lavoro notturno a norma del precedente art. 16' of the list is the 0.93 of the travelling staff (p. 40), paid and counted by TravelAllowanceEvent, not the night premium of art. 12.",
+        "note": "Read on the text layer. Cass. order 30331 of 17 November 2025 (read in full in a republication) holds that a list of some pays does not by itself leave the others out: it needs an express will. Taken: 'composta tassativamente' is that will. The other reading, a list that is only an example, would put the regular premiums in.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T07:09:02Z",
+          "effective_from": "2025-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T07:09:02Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-supplement-tfr"
+        }
+      }
     }
   },
   "verification": {
@@ -11139,6 +11171,28 @@
           "The FSBA was missing, and the CCNL did not accept the INPS sector artigianato, so an artisan firm was charged the INPS rates of another sector: both added.",
           "The CCNL prints 0.45% + 0.15% alone; the tier above 15 employees comes from the Regolamento of the fund.",
           "A firm of the INPS sector artigianato that does not state its sub-sector is now a blocking missing fact: it was charged the Sanilog and the Ebilog with no notice."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-supplement-tfr",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime and premiums in the TFR base: Art. 37 c. 2 - Trattamento di fine rapporto (p. 54).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.supplement_tfr"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Every overtime and premium stayed out of the TFR base, with a notice that the clause was not read.",
+          "Art. 37 c. 2 is a closed list ('tassativamente') and names neither the overtime nor the premiums of arts. 9, 10, 12, 13 and 56: all out, regular or not. The 'indennità di lavoro notturno a norma del precedente art. 16' of the list is the 0.93 of the travelling staff (p. 40), paid and counted by TravelAllowanceEvent, not the night premium of art. 12."
         ]
       }
     ],
