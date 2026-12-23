@@ -152,7 +152,7 @@ def _handle_parental_leave(
     daily = base.rmgg
     if daily is None:
         daily = run_daily_base(terms.pay, rates.daily_divisor)
-    units, deduction = terms.pay.deducted(*span)
+    units, deduction = terms.pay.taken(*span)
     in_span = [day for day in days.rates if span[0] <= day <= span[1]]
     rules = None if terms.rules is None else terms.rules.parental
     maternity = None if terms.rules is None else terms.rules.maternity

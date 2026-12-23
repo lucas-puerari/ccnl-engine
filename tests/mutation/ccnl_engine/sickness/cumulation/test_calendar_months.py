@@ -7,12 +7,14 @@ are 150 days and eight 242; in days, for several illnesses, 152 and 243.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 
 import pytest
 from pydantic import ValidationError
 
+from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
 from ccnl_engine.sickness.cumulation.results import cumulation_report
 from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment
@@ -100,6 +102,63 @@ def test_the_limits_of_the_band(
     (step,) = band.steps
     assert (step.day_from, step.day_until) == (limits[0] + 1, limits[1] + 1)
     assert step.integration_rate == _HALF
+
+
+def _therapy(stated: int, last: date) -> SicknessEpisode:
+    """Build an illness of four days, the first ``stated`` of them left out.
+
+    Returns:
+        The earlier illness, which ends on ``last``.
+    """
+    first = last - timedelta(days=3)
+    out = tuple(first + timedelta(days=n) for n in range(stated))
+    return SicknessEpisode("past", first, last, excluded_comporto_days=out)
+
+
+@pytest.mark.parametrize(
+    ("stated", "last", "excluded", "full"),
+    [
+        (4, date(2025, 12, 10), True, 150),
+        (3, date(2025, 12, 10), True, 152),
+        (4, date(2025, 12, 10), False, 152),
+        (3, date(2025, 2, 3), True, 152),
+        (4, date(2025, 2, 3), True, 150),
+    ],
+    ids=["all-out", "one-counted", "no-clause", "window-one-counted", "window-out"],
+)
+def test_an_illness_out_of_the_counts_keeps_the_months(
+    stated: int, last: date, excluded: bool, full: int
+) -> None:
+    """Autoscuole art. 23 A c. 8: tuberculosis is not added to the illnesses.
+
+    The window opens on 2 February 2025: an illness to the 3rd has two days in it.
+    """
+    treatment = _treatment(_therapy(stated, last))
+    rules = load_ccnl("autoscuole-unasca").work_rules
+    assert rules is not None
+    assert rules.sickness_rules is not None
+    assert rules.sickness_rules.cumulation is not None
+    clause = rules.sickness_rules.cumulation.excluded_from_counts
+    cumulation = _CUMULATION.model_copy(
+        update={"excluded_from_counts": clause if excluded else None}
+    )
+
+    assert replace(treatment, cumulation=cumulation).band.full_pay_days == full
+
+
+@pytest.mark.parametrize(("excluded", "full"), [(True, 150), (False, 152)])
+def test_a_hospital_stay_out_of_the_counts_keeps_the_months(
+    excluded: bool, full: int
+) -> None:
+    """An illness spent whole in hospital, for a CCNL that leaves the stays out."""
+    first, last = date(2025, 12, 1), date(2025, 12, 10)
+    past = SicknessEpisode("past", first, last, hospital_stays=((first, last),))
+    cumulation = _CUMULATION.model_copy(
+        update={"hospital_excluded_from_counts": excluded}
+    )
+
+    band = replace(_treatment(past), cumulation=cumulation).band
+    assert band.full_pay_days == full
 
 
 def test_the_days_of_one_illness() -> None:

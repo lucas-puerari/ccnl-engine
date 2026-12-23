@@ -88,6 +88,11 @@ the full rate. A CCNL without such a band pays it as `HOLIDAY` or
 `NIGHT_HOLIDAY` where the CCNL pays the rest day like a holiday, and `NIGHT`
 where its festive premium is for the holidays alone (Turismo art. 220: ten
 night hours of a level 4 on the rest day are 157.74, and 177.46 on a holiday).
+`SUNDAY` and `NIGHT_SUNDAY` are the Sunday of a worker who rests on another day.
+Stated on the weekly rest day of the run (`Employment.weekly_rest_day`, Sunday
+unless stated), they are paid as sent, and where the CCNL pays the rest day
+otherwise the run adds the provisional issue
+`sunday_overtime_on_the_weekly_rest_day`, which names `REST_DAY`.
 The band used is the
 first tier: the percentage band with code `OT_*` that has no hour threshold
 and no context condition. When the CCNL also has bands that start beyond an
@@ -506,7 +511,9 @@ its payable days differ from the divisor, so the run raises the
 `provisional` issue `sickness_month_quota_mismatch` when every payable day
 of a fully posted month is sick yet part of the pay is left (24/26 of a
 February by 26), or a payable day is worked yet the sick days deduct the
-whole pay (sick 1 to 30 of a 31-day month by 30).
+whole pay (sick 1 to 30 of a 31-day month by 30). The days of another suspension,
+or of an unpaid absence deducted at the CCNL quota, are not worked:
+[they take the rest of the month](work-rules-events.md#unpaid-absences-and-the-pay-of-the-month).
 
 `SickLeaveEvent` remains as an explicit override: an amount the caller
 computed. It records a caller-supplied `sickness` decision, so the result is

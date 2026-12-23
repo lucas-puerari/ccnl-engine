@@ -98,9 +98,11 @@
       "discriminant": "annual_adjustment",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Load official 2027 commission tables before verifying the new yearly minima."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_minimum_of_the_2026_table[lavoro-domestico-convivente-BS-1053.39]"
+      ],
+      "remediation": "The clause is applied by the table the Commissione signs each year: the bundle holds the one of 11 February 2026. The table of 2027 is awaited under the limitation annual_minimi_not_updated"
     },
     {
       "id": "base_salary_babysitter_under_six",
@@ -181,11 +183,14 @@
         "section": "Art. 55 c. 1 / Appendice n. 1"
       },
       "discriminant": "calendar year 2027 and table/level",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente.json#levels[*].base_salary.periods",
-      "calculation": "base_salary (2027 not computed)",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Publish 2027 commission wage table and model 2027 level minima with prorated €30 BS raise plus ISTAT; collect 2027 tests."
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_a_run_of_2027_waits_for_its_table[lavoro-domestico-convivente]",
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_minimum_of_the_2026_table[lavoro-domestico-convivente-BS-1053.39]"
+      ],
+      "remediation": "Closed for 2026, when nothing of the 2027 increase is due. A run dated 2027 is not payable: the limitation annual_minimi_not_updated blocks it until the table of 2027 is published and added"
     },
     {
       "id": "base_salary_job_sharing",
@@ -629,6 +634,41 @@
       "remediation": "Recheck the linked tests against art. 15 c. 3 when the text changes"
     },
     {
+      "id": "overtime_night_holiday",
+      "institute": "overtime",
+      "variant": "night_holiday",
+      "source": {
+        "document_id": "ccnl-lavoro-domestico-2025-10-28",
+        "section": "Art. 15 c. 3"
+      },
+      "discriminant": "night_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-convivente-night_holiday-17.14]",
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-convivente-night_sunday-17.14]"
+      ],
+      "remediation": "A reading: the clause does not say whether 50% or 60% is due, and the 60% is taken. Recheck when the text changes"
+    },
+    {
+      "id": "overtime_sunday",
+      "institute": "overtime",
+      "variant": "sunday",
+      "source": {
+        "document_id": "ccnl-lavoro-domestico-2025-10-28",
+        "section": "Art. 15 c. 3"
+      },
+      "discriminant": "sunday",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-convivente-sunday-17.14]"
+      ],
+      "remediation": "Recheck the linked tests against art. 15 c. 3 when the text changes"
+    },
+    {
       "id": "paid_suspension_employer",
       "institute": "paid_suspension",
       "variant": "employer",
@@ -688,11 +728,13 @@
         "section": "Art. 52"
       },
       "discriminant": "proposed",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente.json",
-      "calculation": "pension_fund (not computed)",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 52 leaves the fund to a later agreement, but a Pensplan sheet (domestic work, Confedilizia) lists Laborfonds with domestic workers since 1 August 2009 at 1% of the employer and 0.55% of the worker on the TFR base. Find the act that admits the workers of this CCNL to a fund, then post the contribution of a worker who joins"
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente.json#parameters.employer_funds",
+      "calculation": "pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_domestic_laborfonds_text.py::test_a_member_of_laborfonds[lavoro-domestico-convivente]"
+      ],
+      "remediation": "Recheck the rates of art. 52 c. 2 and the Laborfonds sheet when either changes"
     },
     {
       "id": "seniority_increments_biennial",
