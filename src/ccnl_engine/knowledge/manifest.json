@@ -524,7 +524,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/concia-unic",
       "ruleset_version": "2026.1",
-      "source_hash": "ac80e2d072d90aee3c6bd76b69a2fc5ae19eb2f3a680992344e9045358c49bca",
+      "source_hash": "1d67b0d98948c3ffd78eab952fdac2cb30e85d87620e0645eacc27f51b395fa4",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/concia-unic.json.gz"
@@ -1717,7 +1717,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pelli-cuoio-industria-assopellettieri",
       "ruleset_version": "2026.2",
-      "source_hash": "18d7029681ff94e9b45cf92ef800d6225020bfdfec56b7e785fb5ad367a6a2dd",
+      "source_hash": "7407de3ee5b151d022fceb4df98ae799f16a5f3380649cd1762f09e7bdb36e04",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/pelli-cuoio-industria-assopellettieri.json.gz"
@@ -1989,7 +1989,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/sistemazioni-idraulico-forestali-impiegati",
       "ruleset_version": "2026.1",
-      "source_hash": "b28d7bb5ec1cda6367d5823c4ad9314f2af1b3bb3091422682cf13353ec565f2",
+      "source_hash": "c0fde1be8d2c340e322ad74af787d20dc10736ddfe4652d7194d8708f480c6e6",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/sistemazioni-idraulico-forestali-impiegati.json.gz"
@@ -2040,7 +2040,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tabacco-apti",
       "ruleset_version": "2026.2",
-      "source_hash": "d2defed908f5cd995574cd1c0a0b7b46c73c702ec6d239c86e498d4f16088bef",
+      "source_hash": "fde4f245d9a8892f860d8f42d11b6de06a8965f4a350a85284a23e3126693823",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tabacco-apti.json.gz"
