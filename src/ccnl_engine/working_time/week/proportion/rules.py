@@ -1,10 +1,11 @@
-"""The increments and the permits in proportion to a longer normal week.
+"""The increments, the permits and the yearly element of a longer normal week.
 
 Federmeccanica Sez. IV Tit. II art. 6 III: for the discontinuous workers of a
 normal week of 44 or 48 hours "ai fini di tutti gli istituti contrattuali si
 applica il principio della proporzionalità diretta".  The minimo follows the
 ``pay_share`` of the week; with ``direct_proportion`` the scatti and the hours
 of the permits follow it too, so 104 hours of a 40-hour week are 124.8 of 48.
+The elemento perequativo of a year is 582 at 48 hours, from 485.
 The ferie stay in weeks and days, longer and paid in the same share.
 """
 
@@ -19,10 +20,16 @@ if TYPE_CHECKING:
     from decimal import Decimal
 
     from ccnl_engine.agreement.validity.rules import TimeSeries
+    from ccnl_engine.compensation.equalisation.models import EqualisationElement
     from ccnl_engine.leave.models import LeaveRules
     from ccnl_engine.seniority.models import SeniorityIncrements
 
-__all__ = ["proportional_increments", "proportional_permits", "scaled"]
+__all__ = [
+    "proportional_element",
+    "proportional_increments",
+    "proportional_permits",
+    "scaled",
+]
 
 
 def scaled(series: TimeSeries, share: Decimal) -> TimeSeries:
@@ -90,3 +97,29 @@ def proportional_permits(leave: LeaveRules, share: Decimal) -> LeaveRules:
         for permit in leave.permits
     )
     return leave.model_copy(update={"permits": permits})
+
+
+def proportional_element(
+    element: EqualisationElement, share: Decimal
+) -> EqualisationElement:
+    """Return ``element`` with each of its amounts times ``share``.
+
+    Returns:
+        The element of the longer week: the yearly amount, by level too, the
+        floor with the pay above the CCNL that ends it, and the welfare.
+    """
+    amounts = {
+        "yearly": element.yearly,
+        "floor": element.floor,
+        "taper_until": element.taper_until,
+        "welfare_yearly": element.welfare_yearly,
+    }
+    by_level = {
+        code: money(amount * share) for code, amount in element.yearly_by_level.items()
+    }
+    return element.model_copy(
+        update={
+            "yearly_by_level": by_level,
+            **{k: money(v * share) for k, v in amounts.items() if v is not None},
+        }
+    )

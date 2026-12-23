@@ -314,6 +314,26 @@
       "remediation": "Recheck that only a work injury, and only in a dismissal, stops the notice (p. 157). The post is kept until the clinical healing (p. 156, letter b)."
     },
     {
+      "id": "welfare_equalising_element_discontinuous_weeks",
+      "institute": "welfare",
+      "variant": "equalising_element_discontinuous_weeks",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. II art. 6 c. III, p. 75; Tit. IV art. 13, p. 138"
+      },
+      "discriminant": "Employment.full_time_weekly_hours",
+      "rule": "parameters.equalisation_element",
+      "calculation": "special_supplement",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_equalising_element_follows_the_week[40]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_equalising_element_follows_the_week[44]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_equalising_element_follows_the_week[48]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_equalising_element_follows_the_week[half-of-48]"
+      ],
+      "remediation": "Recheck the yearly element of a week of 44 or 48 hours: 533.50 and 582. The other reading keeps 485."
+    },
+    {
       "id": "welfare_equalising_element_part_time",
       "institute": "welfare",
       "variant": "equalising_element_part_time",

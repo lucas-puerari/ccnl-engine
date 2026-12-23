@@ -11,6 +11,7 @@ from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.inputs import WeeklyHours, WorkerCategory
 from ccnl_engine.working_time.week.divisor import WeekDivisor
 from ccnl_engine.working_time.week.proportion.rules import (
+    proportional_element,
     proportional_increments,
     proportional_permits,
 )
@@ -55,6 +56,51 @@ def test_annual_and_extra_permits_are_scaled() -> None:
         Decimal("148.8"),
     ]
     assert {h.hours for h in permit.extra_hours} == {Decimal("9.6"), Decimal("4.8")}
+
+
+def test_every_amount_of_the_element_is_scaled() -> None:
+    """485, the floor 200, the end 650 and a welfare of 140, all times 1.2."""
+    flat = load_ccnl("metalmeccanico-federmeccanica").parameters.equalisation_element
+    assert flat is not None
+    full = flat.model_copy(
+        update={
+            "floor": Decimal(200),
+            "taper_until": Decimal(650),
+            "welfare_yearly": Decimal(140),
+        }
+    )
+    by_level = flat.model_copy(
+        update={"yearly": None, "yearly_by_level": {"C3": Decimal(158)}}
+    )
+
+    longer = proportional_element(full, _SHARE)
+    of_level = proportional_element(by_level, _SHARE)
+
+    assert (longer.yearly, longer.floor) == (Decimal(582), Decimal(240))
+    assert (longer.taper_until, longer.welfare_yearly) == (Decimal(780), Decimal(168))
+    assert (of_level.yearly, of_level.floor) == (None, None)
+    assert of_level.yearly_by_level == {"C3": Decimal("189.60")}
+
+
+def test_the_week_scales_each_element_of_the_ccnl() -> None:
+    """The element and the additional ones; a CCNL without one keeps none."""
+    ccnl = load_ccnl("metalmeccanico-federmeccanica")
+    element = ccnl.parameters.equalisation_element
+    assert element is not None
+    week = WeeklyHours(Decimal(44))
+    update = {"equalisation_element": None, "equalisation_elements": (element,)}
+    other = ccnl.model_copy(
+        update={"parameters": ccnl.parameters.model_copy(update=update)}
+    )
+
+    one = with_week_divisor(ccnl, week).parameters
+    more = with_week_divisor(other, week).parameters
+
+    assert one.equalisation_element is not None
+    assert one.equalisation_element.yearly == Decimal("533.50")
+    assert one.equalisation_elements == ()
+    assert more.equalisation_element is None
+    assert [e.yearly for e in more.equalisation_elements] == [Decimal("533.50")]
 
 
 def test_a_week_without_direct_proportion_keeps_scatti_and_permits() -> None:

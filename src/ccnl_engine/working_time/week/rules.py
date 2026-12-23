@@ -32,6 +32,7 @@ from ccnl_engine.leave.permit.models import PermitHours
 from ccnl_engine.working_time.week.long.models import LONG_WEEK_RATE
 from ccnl_engine.working_time.week.long.rules import long_week_bands, with_role_rate
 from ccnl_engine.working_time.week.proportion.rules import (
+    proportional_element,
     proportional_increments,
     proportional_permits,
     scaled,
@@ -124,6 +125,11 @@ def with_week_divisor(
             params.seniority_increments, share
         )
         leave = None if leave is None else proportional_permits(leave, share)
+        if (element := params.equalisation_element) is not None:
+            changes["equalisation_element"] = proportional_element(element, share)
+        changes["equalisation_elements"] = tuple(
+            proportional_element(e, share) for e in params.equalisation_elements
+        )
     return ccnl.model_copy(
         update={
             "parameters": params.model_copy(update=changes),
