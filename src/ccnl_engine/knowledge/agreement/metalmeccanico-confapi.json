@@ -213,7 +213,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Art. 58 bis: the child sickness leave of up to 3 days a year for a child up to 4 years is paid 50% from 2027 and 80% from 2028 (AbsenceEvent.reason child_sickness, absence_rules.paid_reasons). Art. 55 bis: the ten hours of oncological permits keep the normal pay (no absence is recorded).",
+        "text": "Art. 58 bis: the child sickness leave of up to 3 days a year for a child up to 4 years is paid 50% from 2027 and 80% from 2028 (AbsenceEvent.reason child_sickness, absence_rules.reasons). Art. 55 bis: the ten hours of oncological permits keep the normal pay (no absence is recorded).",
         "capability": "sickness",
         "monetary_impact": "yes",
         "limitation": {
@@ -221,7 +221,7 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Resolved (2026-12-07): absence_rules.paid_reasons child_sickness on AbsenceEvent.reason; the oncological permit hours are paid as worked hours.",
+          "remediation": "Resolved (2026-12-07): absence_rules.reasons child_sickness on AbsenceEvent.reason; the oncological permit hours are paid as worked hours.",
           "status": "resolved"
         }
       },
@@ -3691,7 +3691,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "eb15eafe4ffb9dfe84e1ed4163ecba890d9e70228473eda55b34be99215deceb",
+    "source_hash": "0df2def95847bbafbf4a00ccdc80fca3c28c55c09fa138ca3fdc422bda49a3a6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4697,7 +4697,7 @@
           "verification_status": "unverified"
         }
       },
-      "paid_reasons": [
+      "reasons": [
         {
           "reason": "child_sickness",
           "shares": [
