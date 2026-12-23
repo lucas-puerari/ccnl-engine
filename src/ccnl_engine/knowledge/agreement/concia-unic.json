@@ -7,7 +7,7 @@
     "effective_until": null,
     "published_at": "2026-09-11",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/concia/240307_CONCIA_RINNOVO%20CCNL%202023-2026.pdf",
-    "source_hash": "607d983d467ade54d22c2b678914d5f0100357d85a1f23daf251881931332c3c",
+    "source_hash": "9206acaec7a372561982bf011f1df79559bdbfc4e76d52a2c8fc5ee52d11b111",
     "verification_status": "verified",
     "source_type": "contracting_party"
   },
@@ -4698,6 +4698,29 @@
         "findings": [
           "The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause does not name the 13th: the rateo rests on the civil code. The amount does not change.",
           "tfr_base was unset, as if the text were silent: the CCNL lists the TFR pay without the indemnity. It stays out of the base."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-concia-unic-notice-pay",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.notice.tfr_base",
+          "work_rules.notice.provenance"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+            "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
+          }
+        ],
+        "findings": [
+          "Not confirmed by the text, nor denied: the clause does not say whether the ratei of the extra months enter. The run counts them by art. 2121 c.c., which the model was not given. Art. 46 (PDF p. 65) does list the 13th among the 'elementi aggiuntivi alla retribuzione'.",
+          "Confirmed: the TFR list of art. 84 is closed ('esclusivamente') and leaves the indemnity out."
         ]
       }
     ],

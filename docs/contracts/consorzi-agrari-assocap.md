@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-12-12 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -73,6 +73,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | The INPS rates of the agricultural apprentices against the INPS circulars 140/2012, 116/2013, 108/2018, 1/2023 and 43/2026. | corrected | The apprentice rates are sourced: employer 10% (L. 296/2006 art. 1 c. 773; INPS circ. 108/2018 p. 11), NASpI 1.31% 'dovuto per gli apprendisti, artigiani e non artigiani' (circ. 140/2012 p. 6) plus 0.30% (art. 25 L. 845/1978), CISOA 1.50% (circ. 1/2023 p. 3), the general apprentice regime applying to the agricultural contribution too (circ. 116/2013 p. 2). The disoccupazione agricola of 2.75% is not due: the apprentices are insured by the NASpI since 2013 (maintainer decision of 2026-12-05). The cooperatives of L. 240/1984 follow another regime (circ. 43/2026 p. 3) not used by this CCNL. |
 | 2026-12-10 | claude-opus-5-5 (ai) | The INPS sector of the employers of the CCNL and the CISOA of its operai and apprentices, against the INPS classification manual of May 2021, circ. 1/2023, circ. 104/2023 and allegato 1 to circ. 43/2026. | corrected | No INPS rule classifies the consorzi agrari as a category (manual PDF p. 3: by the activity carried out); tax_sector agricoltura kept, the employer's actual classification governs, recorded in the INPS CLASSIFICATION note.<br>Corrected: the apprentice note states the agricultural CISOA once, conditional on the agricultural classification. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 47 c. 7 (PDF p. 42): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva). | corrected | The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause takes the elements of art. 2121 c.c., which hold the ratei. The amount does not change. |
+| 2026-12-23 | gpt-6-sol (ai) | Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text. | flagged | Confirmed: the indemnity 'entra nel trattamento di fine rapporto' (art. 47 c. 7), and the same clause measures the debt of either party.<br>The clause makes the pay of 'elementi di cui all'art. 2121 del codice civile' and does not name the ratei: they rest on that article, which the model was not given. |
 
 ## Salary table
 

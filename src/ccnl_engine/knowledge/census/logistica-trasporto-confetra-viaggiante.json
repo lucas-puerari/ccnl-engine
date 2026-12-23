@@ -169,7 +169,8 @@
       "calculation": "src/ccnl_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_pay_tables_text.py::test_the_edr_of_2011[logistica-trasporto-confetra-viaggiante]"
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_pay_tables_text.py::test_the_edr_of_2011[logistica-trasporto-confetra-viaggiante]",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_section_elements_text.py::test_the_edr_2011_follows_the_section[logistica-trasporto-confetra-viaggiante]"
       ],
       "remediation": "Recheck the pay tables (pp. 80-85) at the next renewal"
     },
@@ -503,11 +504,11 @@
         "section": "Accordo cooperative 30 maggio 2019 c. 2"
       },
       "discriminant": "cooperative_leave_swap (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/logistica-trasporto-confetra-viaggiante:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for bonus_pdr_cooperative_leave_swap in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Accordo cooperazione of 30 May 2019, point 2 (pp. 119-120): 'è data facoltà di accedere alla seguente modalità', the ROL, ex festività and holidays on a Saturday or a Sunday 'potranno essere sostituite con l'erogazione di un premio di risultato': the clause lets a cooperative that meets the requirements of point 1 choose the swap, and its amount follows from the hours swapped and from results the caller knows, so it owes nothing by itself. A cooperative that chose it states the premio as a BonusEvent of kind productivity_bonus"
     },
     {
       "id": "cash_handling_other_workers",
@@ -563,11 +564,13 @@
         "section": "Art. 38 c. 5"
       },
       "discriminant": "no_agreement (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for equalisation_element_no_agreement in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#levels[*].fixed_allowances[ELEMENTO_PEREQUATIVO]",
+      "calculation": "src/ccnl_engine: equalisation_element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_section_elements_text.py::test_no_territorial_agreement_owes_the_equalisation_element[logistica-trasporto-confetra-viaggiante]"
+      ],
+      "remediation": "Open in the text: 'Trascorso tale termine l'importo diventerà definitivo e non riassorbibile' names no day the engine can compute; the caller keeps the option equalisation_element no_agreement while the element is owed"
     },
     {
       "id": "fourteenth_month_all",
@@ -1369,11 +1372,13 @@
         "section": "Art. 17 norme transitorie"
       },
       "discriminant": "pre_2000 (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for seniority_pre_2000 in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.seniority_increments.in_service_cohort",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_section_elements_text.py::test_the_staff_hired_before_june_2000_has_eight_increments[logistica-trasporto-confetra-viaggiante]"
+      ],
+      "remediation": "Recheck the norme transitorie of art. 17 (p. 41) at the next renewal"
     },
     {
       "id": "seniority_subcontract_continuity",

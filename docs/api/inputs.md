@@ -36,6 +36,8 @@ state types.
 
 ::: ccnl_engine.inputs.ServiceLodging
 
+::: ccnl_engine.inputs.SharedWeeklyHours
+
 ::: ccnl_engine.inputs.ImpatriatiRegime
 
 ::: ccnl_engine.inputs.LodgingHeating

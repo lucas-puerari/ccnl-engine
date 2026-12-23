@@ -211,6 +211,12 @@ class InsuredAbsenceRules(BaseModel):
     art. 199 c. 12: "Nessuna indennità è dovuta dal datore di lavoro per
     tutto il periodo di congedo [...] parentale"), so that the statutory
     amounts are the whole treatment; ``None`` when the bundle records none.
+    ``parental_unpaid`` is the clause by which the parental leave is time off
+    without any pay, indemnity or accrual (Lavoro domestico art. 25 c. 7).
+    ``inps_pays_directly`` is the provision by which INPS pays the worker the
+    indemnities of the maternity, paternity and gender-violence leave itself
+    (D.L. 663/1979 art. 1 c. 6 for domestic work): the payslip carries the
+    deduction of the days alone.  ``None`` when the employer advances them.
     ``gender_violence`` the days the CCNL adds to the leave of art. 24
     D.Lgs. 80/2015, paid by the employer; ``military_recall`` what a recall
     to arms does to the employment.  ``legacy_section_injury``
@@ -226,6 +232,16 @@ class InsuredAbsenceRules(BaseModel):
     legacy_section_injury: InjuryRules | None = None
     parental: ParentalTopUp | None = None
     parental_none: RuleProvenance | None = None
+    parental_unpaid: RuleProvenance | None = None
+    inps_pays_directly: RuleProvenance | None = None
     paternity: PaternityRules | None = None
     gender_violence: GenderViolenceRules | None = None
     military_recall: MilitaryRecallRules | None = None
+
+    @model_validator(mode="after")
+    def _check_direct(self) -> Self:
+        tops_up = self.maternity or self.paternity or self.gender_violence
+        if self.inps_pays_directly is not None and tops_up is not None:
+            msg = "no top-up is modelled on an indemnity INPS pays directly"
+            raise ValueError(msg)
+        return self

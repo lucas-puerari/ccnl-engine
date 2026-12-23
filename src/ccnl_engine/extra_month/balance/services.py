@@ -136,7 +136,7 @@ def month_window(
     plan = request.plan_accrual_days
     non_accruing = days(
         () if before is None else before.non_accruing_days,
-        non_accruing_days(request.events, ctx.contract.ccnl)
+        non_accruing_days(request.events, ctx.contract.ccnl, request.seniority)
         | (plan.non_accruing if plan else frozenset()),
     )
     own = days(before.kind_non_accruing_days if before else (), _own(ctx, extra))

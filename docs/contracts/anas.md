@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-12-18 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2027-07-01 |
 
 ## Review history
@@ -73,6 +73,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | The una tantum 2025 of the renewal against the signed CCNL text. | corrected | The una tantum 2025 was an open limitation: it is now paid in March 2026. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The comporto of several episodes of art. 48 against the signed CCNL text. | corrected | The cumulation of episodes was the engine limitation sickness_cumulation_window: an anchored window of 48 months holds it. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 80 (PDF p. 99, page image) and art. 116 (p. 153): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva). | corrected | The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause does not name the 13th: the rateo rests on the civil code. The amount does not change. |
+| 2026-12-23 | gpt-6-sol (ai) | Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; the PDF has no text layer, and the clauses the findings rest on were then read on the page images (PDF pp. 99 and 143). | flagged | Not confirmed by the text, nor denied: the clause does not say whether the ratei of the extra months enter. The run counts them by art. 2121 c.c., which the model was not given. Art. 97 c. 2 A (PDF p. 143) does list the 13th in the fixed pay, next to the 'indennità operativa', which the file does not hold (census row operational_allowance_july_june).<br>Silent on the indemnity in the TFR base: out of it, as the file has it by default. |
 
 ## Salary table
 

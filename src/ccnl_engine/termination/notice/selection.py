@@ -14,6 +14,11 @@ from ccnl_engine.event.handlers import EventEffect
 from ccnl_engine.termination.notice.apprentice.rules import apprentice_end_period
 from ccnl_engine.termination.notice.deferral.rules import deferred
 from ccnl_engine.termination.notice.fixed_term.rules import held_to_term
+from ccnl_engine.termination.notice.protection.rules import (
+    after_maternity,
+    probation_period,
+    probation_role_unknown,
+)
 from ccnl_engine.termination.notice.service.rules import service_band
 from ccnl_engine.termination.notice.workdays import period_of
 from ccnl_engine.types import present
@@ -246,9 +251,20 @@ def _employer_period(
     """Return the notice the employer owes and the service it is read on.
 
     Returns:
-        The notice at the end of an apprenticeship (no service read), else
-        that of the band of the service, or the effect of a missing fact.
+        The notice within the probation or at the end of an apprenticeship
+        (no service read), else that of the band of the service, or the
+        effect of a missing fact.
     """
+    if probation_role_unknown(event, terms):
+        return _issue(
+            "notice_probation_role_unknown",
+            "the CCNL gives some workers a notice within the probation, by a "
+            "role (Employment.roles) which is not stated",
+            fact="roles",
+        )
+    on_probation = probation_period(event, terms, cause)
+    if on_probation is not None:
+        return on_probation, "probation"
     special = apprentice_end_period(event, terms, cause, ended)
     if special is not None:
         return special, "apprentice_end"
@@ -256,6 +272,7 @@ def _employer_period(
     if isinstance(found, EventEffect):
         return found
     band, months = found
+    band = after_maternity(band, event, terms)
     starts = present(terms.rules).start_of(band, event.received_on)
     period = deferred(
         lambda day: period_of(

@@ -46,6 +46,7 @@ from ccnl_engine.employment.period.inputs import (
 )
 from ccnl_engine.employment.rest_day.inputs import Weekday
 from ccnl_engine.employment.rota.inputs import Rota
+from ccnl_engine.employment.sharing.inputs import SharedWeeklyHours
 from ccnl_engine.event.types import WORK_EVENT_TYPES
 from ccnl_engine.extra_month.schedule.models import (
     ExtraMonthKind,
@@ -190,6 +191,7 @@ REQUEST_TYPES: Mapping[str, type] = MappingProxyType({
             SeniorityFact,
             SenioritySource,
             SeriousIllnessKind,
+            SharedWeeklyHours,
             ShiftKind,
             ShortfallDeferralRequest,
             StandbyKind,

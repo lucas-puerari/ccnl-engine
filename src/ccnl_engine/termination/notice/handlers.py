@@ -35,6 +35,7 @@ from ccnl_engine.pay_item.services import (
 from ccnl_engine.termination.notice.debt.rules import worker_debt_effect
 from ccnl_engine.termination.notice.fixed_term.handlers import handle_fixed_term_end
 from ccnl_engine.termination.notice.inputs import employer_owes
+from ccnl_engine.termination.notice.protection.rules import nil_reason
 from ccnl_engine.termination.notice.selection import (
     NOTICE,
     _employer_period,
@@ -43,7 +44,7 @@ from ccnl_engine.termination.notice.selection import (
     _week_issues,
 )
 from ccnl_engine.termination.notice.workdays import period_months
-from ccnl_engine.termination.notice.worker import in_probation, resignation_period
+from ccnl_engine.termination.notice.worker import resignation_period
 from ccnl_engine.types import present
 
 if TYPE_CHECKING:
@@ -224,10 +225,9 @@ def _handle_notice_indemnity(
     }
     if terms.protected_parent and cause is TerminationCause.RESIGNATION:
         inputs["protected_period"] = "true"
-    if in_probation(event, terms):
-        return EventEffect(
-            decisions=[_decision(terms, "notice_not_owed_in_probation", _ZERO, inputs)]
-        )
+    nil = nil_reason(event, terms, cause)
+    if nil is not None:
+        return EventEffect(decisions=[_decision(terms, nil, _ZERO, inputs)])
     if not employer_owes(cause, just_cause):
         return _resignation(event, terms, inputs, ended, cause)
     found = _employer_period(event, terms, cause, ended)

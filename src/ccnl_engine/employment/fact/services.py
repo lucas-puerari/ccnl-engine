@@ -26,6 +26,7 @@ from ccnl_engine.agreement.cohort.rules import cohort_issue
 from ccnl_engine.apprenticeship.completion import benefit_hire_issue
 from ccnl_engine.compensation.entry.step.rules import chain_entry, hired_within_wait
 from ccnl_engine.compensation.equalisation.issues import equalisation_issues
+from ccnl_engine.compensation.legacy_section.services import section_element_issue
 from ccnl_engine.compensation.option_element.issues import option_element_issues
 from ccnl_engine.compensation.presence.issues import presence_issues
 from ccnl_engine.compensation.seasonal.services import seasonal_rate_issue
@@ -268,10 +269,7 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
     """Return the issues of the employment facts, in a fixed order.
 
     Returns:
-        The full time, no-pay, roles, provincial element, company premium,
-        seasonal rates, option element, INPS sector, CIGO activity, sub-sector,
-        agreed diaria, provincial table, patron option, seasonal business,
-        service lodging and hire cohort issues, each ``None`` when not raised.
+        The issue of each fact in the order below, ``None`` when not raised.
     """
     return (
         benefit_hire_issue(ctx),
@@ -296,4 +294,5 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         seasonal_business_issue(ctx),
         *lodging_issues(ctx),
         cohort_issue(ctx),
+        section_element_issue(ctx),
     )
