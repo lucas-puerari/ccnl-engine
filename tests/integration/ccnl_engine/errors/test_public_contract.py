@@ -10,6 +10,7 @@ refused as out of scope.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -32,6 +33,7 @@ from ccnl_engine import (
 )
 from ccnl_engine.events import FringeEvent, InpsSicknessBase
 from ccnl_engine.inputs import (
+    EmploymentPeriod,
     Permanent,
     SeniorityFact,
     SenioritySource,
@@ -234,10 +236,15 @@ def test_sickness_after_earlier_sick_days_is_computed() -> None:
 
     By hand: five days 2158.26 * 5 / 26 = 415.05 deducted and paid back;
     RMGG 2158.26 / 27 + 2158.26 / 12 / 25 = 87.1298 (INPS circ.
-    134368/1981 point 11.3), INPS 5 * 0.50 * 87.1298 = 217.82, employer
-    415.05 - 217.82 = 197.23.
+    134368/1981 point 11.3), INPS 5 * 0.50 * 87.1298 = 217.82.  The
+    CCNL integrates the net, so the INPS counts for 217.82 / (1 - 0.0949) =
+    240.66 and the employer pays 415.05 - 240.66 = 174.39.
     """
-    employment = metalmeccanico_c3(WorkerCategory.OPERAIO)
+    hired = date(2024, 1, 1)
+    employment = replace(
+        metalmeccanico_c3(WorkerCategory.OPERAIO),
+        employment_period=EmploymentPeriod(hired, probation_until=date(2024, 1, 31)),
+    )
     february = sickness_episode(
         "2026-02-02",
         date(2026, 2, 2),
@@ -266,7 +273,7 @@ def test_sickness_after_earlier_sick_days_is_computed() -> None:
     assert amounts == {
         "absence_deduction": Decimal("415.05"),
         "sickness_inps_item": Decimal("217.82"),
-        "sickness_item": Decimal("197.23"),
+        "sickness_item": Decimal("174.39"),
     }
     (decision,) = (d for d in result.decisions if d.capability == "sickness")
     assert decision.reason_code == "sickness_episode_paid"
