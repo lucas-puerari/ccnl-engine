@@ -7,7 +7,9 @@ normale che l'operaio avrebbe percepito".  Level 5 with four increments,
 1,811.63 / 26 = 69.68 a day, the saint on 24 March 2026:
 
 - waiting day of the third event of the year, at 66%: 34% more, 23.68;
-- after the 180th day nobody pays the day: the whole 69.68;
+- past the sixth month from 8 September 2025 INPS pays 66.66% of the day in the
+  180 days of the new year, 46.45, worth 46.45 / 0.9024 = 51.47 gross, and
+  the employer the other 18.21;
 - maternity: INPS pays 80% of the day with the ratei of the 13th and 14th,
   46.96, and the employer the other 22.72;
 - within six months the sickness is already whole: nothing.
@@ -95,7 +97,12 @@ def _run(
 
 @pytest.mark.parametrize(
     ("events", "added"),
-    [(_THIRD, "23.68"), (_LONG, "69.68"), (_LEAVE, "22.72"), (_WHOLE, "0.00")],
+    [
+        (_THIRD, "23.68"),
+        (_LONG, "18.21"),
+        (_LEAVE, "22.72"),
+        (_WHOLE, "0.00"),
+    ],
     ids=["waiting-day", "month-7", "maternity", "already-whole"],
 )
 def test_the_day_of_an_operaio_reaches_the_normal_pay(

@@ -6,7 +6,7 @@ An injury of 1 July 2026: the day itself and three waiting days, then INAIL at
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
@@ -86,11 +86,28 @@ def test_the_waiting_days_are_the_employers() -> None:
 
 
 def test_above_half_pay_the_ratei_are_the_workers() -> None:
-    """October is past day 90, at half pay: INAIL is above it and keeps it all."""
-    result = _month(10, date(2026, 10, 31), "8.39", "5.03")
+    """November is past the three months, at half pay: the worker keeps it all."""
+    result = _month(11, date(2026, 11, 30), "8.39", "5.03")
     assert result.closing_state.accrual.leave.insurer_ferie == 0
     assert _paid(result) is not None
     assert _recorded(result) == 0
+
+
+@pytest.mark.parametrize(
+    ("last", "paid"),
+    [(date(2026, 10, 1), "6.29"), (date(2026, 12, 31), "195.07")],
+    ids=["ends-with-the-full-pay", "goes-on-at-half-pay"],
+)
+def test_the_half_pay_days_leave_the_part_recorded(last: date, paid: str) -> None:
+    """Three months from 2 July end on 1 October: that day alone is recorded.
+
+    At 75% it is 6.29 and 3.77.  The other 30 days, at half pay, are paid and
+    are the worker's: 31 days of 8.39 at 75% are 195.07.
+    """
+    result = _month(10, last, "8.39", "5.03")
+    assert _paid(result) == Decimal(paid)
+    assert _recorded(result) == Decimal("3.15")
+    assert result.closing_state.accrual.leave.insurer_ferie == Decimal("3.77")
 
 
 def test_the_part_not_stated_is_a_notice() -> None:
@@ -161,7 +178,10 @@ def test_an_indemnity_inail_pays_itself_is_recorded(
     july = (date(2026, 7, 1), date(2026, 7, 31))
     event = WorkInjuryEvent(*july, Decimal(10), Decimal(0))
     terms = SimpleNamespace(rates=load_insured_absence_rates())
-    pay = InsuredPay(Decimal(0), Decimal(0), Decimal(0), 27, Decimal(1))
+    topped_up = frozenset(july[0] + timedelta(days=n) for n in range(31))
+    pay = InsuredPay(
+        Decimal(0), Decimal(0), Decimal(0), 27, Decimal(1), topped_up=topped_up
+    )
     effect = EventEffect()
     with_injury_ratei(
         effect,

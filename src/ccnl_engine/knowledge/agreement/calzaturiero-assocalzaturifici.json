@@ -2063,7 +2063,7 @@
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/News/news/9409/calzaturieri-industria-e-minimi-retributivi",
     "verification_status": "unverified",
-    "source_hash": "e4db38b3dadf93f4aa0473be9658223b270058dafccb3bbc0d4d3921bdf371c3",
+    "source_hash": "1bee2015236371b1113011866bb141c3705ca73a511c966b2400adf415c07e20",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3114,6 +3114,39 @@
           }
         }
       }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "net_basis": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-2024.pdf",
+              "title": "Art. 83",
+              "kind": "associazione",
+              "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+              "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+            },
+            "page": "100-101",
+            "section": "Art. 55, Infortunio sul lavoro e malattie professionali",
+            "quote": "Al lavoratore sarà riconosciuto inoltre, a partire dal primo giorno di assenza e fino a guarigione clinica un trattamento assistenziale ad integrazione dell'indennità corrisposta dall'INAIL, fino a raggiungere il l00% della retribuzione netta di fatto."
+          },
+          "transformation": "From the first day of absence to the recovery the pay reaches the whole net pay, so the three waiting days are in full too. The clause does not say that the company advances the INAIL indemnity: the payslip holds the top-up alone and INAIL pays the worker. The clause does not take out a worker in the probation.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T15:14:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T15:14:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-calzaturiero-injury-net-pay"
+          }
+        }
+      }
     }
   },
   "verification": {
@@ -3413,6 +3446,27 @@
           "Art. 44 divides the monthly pay by the working hours of the month, weekday holidays included.",
           "The sickness and injury clauses state no daily quota: the sick day keeps 1/26, declared, so the amounts of sickness and injury stay as they were.",
           "Art. 55 tops the INAIL indemnity up to the whole net pay from the first day: the file has no injury rule yet."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-calzaturiero-injury-net-pay",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 55, Infortunio sul lavoro e malattie professionali (PDF pp. 100-101), on the page images: the pay of a work injury.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+            "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+          }
+        ],
+        "findings": [
+          "The top-up of the INAIL indemnity to the whole net pay was not in the file: a work injury was paid the measures of the law alone."
         ]
       }
     ]

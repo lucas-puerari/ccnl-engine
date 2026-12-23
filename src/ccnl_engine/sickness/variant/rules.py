@@ -11,10 +11,12 @@ from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.inputs import Permanent
 
 if TYPE_CHECKING:
+    from ccnl_engine.agreement.coverage.models import CCNLWorkRules
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.employer.inputs import EmployerProfile
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.run.types import PeriodId
+    from ccnl_engine.sickness.integration.models import SicknessRules
 
 __all__ = [
     "section_issue",
@@ -125,10 +127,11 @@ def with_sickness_variant(
     A level of ``sickness_rules_by_level`` has its rules, its apprentices
     included (Commercio, annex 3 on the apprenticeship of the operatori di
     vendita, point 2: "lo stesso trattamento normativo previsto [...] dal
-    Protocollo aggiuntivo"); any other apprentice takes
-    ``apprentice_sickness_rules``, else the rules of the category in
-    ``sickness_rules_by_category`` (a permanent contract only, when the
-    rules say so); a worker of no such kind keeps ``sickness_rules``.
+    Protocollo aggiuntivo"); an apprentice on a track of ``qualified_sickness``
+    takes ``sickness_rules``, any other ``apprentice_sickness_rules``, else
+    the rules of the category in ``sickness_rules_by_category`` (a permanent
+    contract only, when the rules say so); a worker of no such kind keeps
+    ``sickness_rules``.
 
     Returns:
         ``ccnl`` unchanged, or a copy whose ``sickness_rules`` are the rules
@@ -142,7 +145,7 @@ def with_sickness_variant(
         return ccnl
     rules = None if level_code is None else work.sickness_rules_by_level.get(level_code)
     if rules is None and isinstance(contract_type, Apprentice):
-        rules = work.apprentice_sickness_rules
+        rules = _apprentice_rules(ccnl, work, contract_type)
     if rules is None and category is not None:
         rules = work.sickness_rules_by_category.get(category)
         if rules is not None and rules.permanent_only:
@@ -152,6 +155,24 @@ def with_sickness_variant(
     return ccnl.model_copy(
         update={"work_rules": work.model_copy(update={"sickness_rules": rules})}
     )
+
+
+def _apprentice_rules(
+    ccnl: CCNL, work: CCNLWorkRules, apprentice: Apprentice
+) -> SicknessRules | None:
+    """Return the sickness rules of the track the apprentice names.
+
+    Returns:
+        ``sickness_rules`` without its exclusion of the apprentices on a
+        track of ``qualified_sickness``, else ``apprentice_sickness_rules``.
+    """
+    qualified = any(
+        track.name == apprentice.track and getattr(track, "qualified_sickness", False)
+        for track in ccnl.apprenticeship
+    )
+    if qualified and work.sickness_rules is not None:
+        return work.sickness_rules.model_copy(update={"apprentices_excluded": False})
+    return work.apprentice_sickness_rules
 
 
 def _with_injury_of_level(ccnl: CCNL, level_code: str | None) -> CCNL:
