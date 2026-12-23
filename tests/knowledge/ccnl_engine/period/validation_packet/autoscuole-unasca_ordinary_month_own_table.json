@@ -73,7 +73,7 @@
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "Provider 152.25 = 1618 x 9.41%, engine 147.42 = 1511 x 9.75667%. On the base: 107 x 9.41% = 10.07 less, for the 108.50 of the gross and the INPS minimum of the month, 1511.38, that the engine applies to 1509.81. On the rate: 1511 x 0.34667% = 5.24 more, from rates later than the 2019 row of the provider, which has the FIS at 0.65% and no CIGS. INPS circ. 117/2022, allegato 1, pp. 1-2 (terziario): 'FIS - oltre 5 dipendenti 0,80 % (di cui 0,27 % a carico del dipendente)' and 'CIGS 0,90% (di cui 0,30 % a carico del dipendente)'."
+      "explanation": "Provider 152.25 = 1618 x 9.41%, engine 147.42 = 1511 x 9.75667%. On the base: 107 x 9.41% = 10.07 less, for the 108.50 of the gross and the INPS minimum of the month, 1511.38, that the engine applies to 1509.81. On the rate: 1511 x 0.34667% = 5.24 more, from rates later than the 2019 row of the provider, which has the FIS at 0.65% and no CIGS. Both are of the law, from 1 January 2022, for an employer outside the CIGO and the bilateral funds (D.Lgs. 148/2015, Normattiva, text in force on 23 December 2026). FIS, art. 29 c. 8: 'allo 0,80 per cento, per i datori di lavoro che [...] abbiano occupato mediamente più di cinque dipendenti', a third to the worker (art. 33 c. 1). CIGS above fifteen employees, art. 23 c. 1-bis: 'nella misura dello 0,90 per cento [...] di cui lo 0,30 per cento è a carico del lavoratore'. The worker owes 0.26667% and 0.30%, 0.56667% against the 0.22% of the provider. INPS prints the same two rates in circ. 117/2022, allegato 1, p. 1, a table for another employer outside the CIGO (the civilian staff of the NATO bases): 'FIS ** - oltre 5 dipendenti 0,80 % (di cui 0,27 % a carico del dipendente)', 'CIGS ** 0,90% (di cui 0,30 % a carico del dipendente)'."
     },
     {
       "output": "employer_contributions",
@@ -82,7 +82,7 @@
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "Provider 475.85 = 1618 x 29.41%, engine 458.02. On the base: 107 x 29.41% = 31.47 less. On the rate: 1511 x 0.70333% = 10.63 more, the same later rates (INPS circ. 117/2022, allegato 1, pp. 1-2). The engine adds 3.00, the 10% INPS solidarity contribution on 14.99 of the pension fund and 15.00 of Fondo Est, which the provider does not compute. 0.01 is rounding. Neither side has INAIL."
+      "explanation": "Provider 475.85 = 1618 x 29.41%, engine 458.02. On the base: 107 x 29.41% = 31.47 less. On the rate: 1511 x 0.70333% = 10.63 more, the same later rates (D.Lgs. 148/2015 art. 23 c. 1-bis and art. 29 c. 8: 0.53333% of FIS against 0.43%, and 0.60% of CIGS). The engine adds 3.00, the 10% INPS solidarity contribution on 14.99 of the pension fund and 15.00 of Fondo Est, which the provider does not compute. 0.01 is rounding. Neither side has INAIL."
     },
     {
       "output": "tax",

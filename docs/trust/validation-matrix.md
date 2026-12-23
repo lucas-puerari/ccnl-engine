@@ -56,7 +56,7 @@ Totals matched against any independent output (provider packets, real or generat
 - `pubblici-esercizi-fipe-angem`: base_salary
 - `turismo-federalberghi`: base_salary, gross, tfr
 
-Employer cost has no independent comparison for no CCNL among the `production` CCNLs.
+Employer cost has an independent comparison for every `production` CCNL.
 
 Proof of each total of the `production` CCNLs: `independent` (a provider output matched it), `explained` (a provider packet explained the difference), `hand oracle`, `source-linked`, or a dash for none.
 
