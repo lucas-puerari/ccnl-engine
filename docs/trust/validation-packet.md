@@ -83,14 +83,15 @@ Every `production` CCNL has a packet for each scenario: the three pilots
 42 input packets of an impiegato hired on 1
 January 2025, resident in IT-25 / A005, ready to hand to a payroll
 provider. The `employer_cost` packets enrol the worker in the pension fund
-of the CCNL with 60 employees and compare the employer side only. The
+of the CCNL with 60 employees (one for domestic work, whose employer is a
+household) and compare the employer side only. The
 `variable` packets of `edilizia-ance-impiegati` and of the ristorazione
 collettiva state the hourly rate of their overtime, since the bundle has no
 verified hourly base for those CCNLs. A test keeps the packets on the
 `production` tier: a CCNL promoted to it gets its packets in the same
 change.
 
-Until a provider computes them they are `engine_provisional` (37 of the 42 today): valid, with
+Until a provider computes them they are `engine_provisional` (80 of the 92 today): valid, with
 `result` `pending`, covering nothing, and pinned to what the engine computes
 today by `tests/knowledge/ccnl_engine/period/validation_packet/test_packets.py`.
 After a change of the engine that is meant, rewrite their values with the
@@ -108,6 +109,12 @@ equal pay, which was typed into the program, so its pay and its INPS stay
 `pending`. `autoscuole-unasca_ordinary_month_own_table` runs the same worker
 on the pay table and the INPS row of the program, with nothing typed: it
 explains the base salary, the gross, the INPS totals, the TFR and the employer cost.
+
+The three ordinary months of domestic work run on the pay table and the INPS
+rows of the program: no amount was typed. The INPS band was, and the hours of
+the two cases of 30 hours a week, so those packets confirm the amounts an
+hour, not the band nor the hours. The provider gives no employer cost: its
+four components are added up by us.
 
 When a provider output arrives, the packet takes its `artifact` (kind,
 `sha256`), `provenance`, `versions.provider`, the values of the provider and
