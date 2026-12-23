@@ -138,7 +138,7 @@ class Employment:
             ``False`` keep the TFR in the company.
         holiday_company_offset: Former-worker holiday pay already paid; zero none.
         una_tantum_reduced_months: Full-time months of an una tantum period lost to
-            absences, part time and reduced hours; zero none, ``None`` unknown.
+            absences, reduced hours, part time without a flat share; ``None`` unknown.
         prior_extra_month_amount: Extra monthly pay already received beyond the
             thirteenth at entry, merit bonuses out; zero none, ``None`` unknown.
         erc_amount: Annual Elemento di Raccordo Contrattuale of the CCNL grafici

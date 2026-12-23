@@ -28,6 +28,9 @@ run, and pays none while they are not stated.  A clause that pays the
 apprentices by their economic treatment (``apprentice_pay_level``) reads
 the amount of the level the apprenticeship pays in the run.
 
+The shares of a part time and of an apprentice, the level and the run that
+pays an installment are in :mod:`.policies`.
+
 A clause that names no period and no reduction (``whole_in_service``) pays
 the whole installment to every worker in service in its month; a worker
 hired after the covered period has no earlier month to refer it to, so it is
@@ -42,11 +45,13 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.apprenticeship.rules import apprentice_pay_level
-from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme
-from ccnl_engine.employment.inputs import Apprentice, Permanent
+from ccnl_engine.compensation.una_tantum.policies import (
+    due_installments,
+    installment_level,
+    worker_share,
+)
+from ccnl_engine.employment.inputs import FixedTerm
 from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.run.models import RunKind
 from ccnl_engine.run.types import PeriodId
 from ccnl_engine.variable_pay.arrears.inputs import ArrearsEvent
 
@@ -55,18 +60,12 @@ if TYPE_CHECKING:
     from ccnl_engine.compensation.una_tantum.models import UnaTantum
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
     from ccnl_engine.period.requests import PeriodCalculationRequest
+    from ccnl_engine.run.models import RunKind
 
 __all__ = ["reductions_missing", "una_tantum_events"]
 
-#: Engine limitation of a run that pays, or would pay, an una tantum.
-_PAYING = frozenset({RunKind.REGULAR, RunKind.TERMINATION})
 _HALF_MONTH = 15
 _ZERO = Decimal(0)
-#: The programmes paid on the hours of training, not by a level.
-_DUAL = frozenset({
-    ApprenticeshipProgramme.FIRST_LEVEL,
-    ApprenticeshipProgramme.THIRD_LEVEL,
-})
 
 
 def _months(first: date, last: date, days: int = _HALF_MONTH) -> list[tuple[int, int]]:
@@ -102,18 +101,6 @@ def _served(una: UnaTantum, first: date, last: date) -> list[tuple[int, int]]:
         return _months(first, last, una.month_min_days)
     months = _months(first.replace(day=1), last, 1)
     return months if first.day <= by_day else months[1:]
-
-
-def _ratio(request: PeriodCalculationRequest) -> Decimal:
-    """Return the part-time share of the hours of the run.
-
-    Returns:
-        The weekly hours over the full time, 1 when not part time.
-    """
-    weekly, full = request.weekly_hours, request.full_time_weekly_hours
-    if weekly is None or full is None or weekly.value >= full.value:
-        return Decimal(1)
-    return weekly.value / full.value
 
 
 def _arrears(
@@ -185,7 +172,9 @@ def _whole(
     last = min(period.ended_on or una.covers_until, una.covers_until)
     served = _served(una, first, last) if first <= last else []
     month = [(paid.year, paid.month)]
-    return _arrears(paid, money(base * _ratio(request)), served or month, request)
+    return _arrears(
+        paid, money(base * worker_share(request, una)), served or month, request
+    )
 
 
 def _installment(
@@ -203,7 +192,7 @@ def _installment(
     period = request.employment_period
     if period is None or not _eligible(una, period):
         return ()
-    if una.permanent_only and not isinstance(request.contract_type, Permanent):
+    if una.permanent_only and isinstance(request.contract_type, FixedTerm):
         return ()
     days = una.month_min_days
     covered = _months(una.covers_from, una.covers_until, days)
@@ -212,31 +201,15 @@ def _installment(
     served = _served(una, first, last) if first <= last else []
     if not served:
         return ()
-    months, ratio = Decimal(len(served)), _ratio(request)
+    months = Decimal(len(served))
     if una.period_reductions:
         lost = request.una_tantum_reduced_months
         if lost is None:
             return ()
-        months, ratio = max(_ZERO, months - lost), Decimal(1)
-    amount = money(base * months / (una.accrual_denominator or len(covered)) * ratio)
+        months = max(_ZERO, months - lost)
+    whole = una.accrual_denominator or len(covered)
+    amount = money(base * months / whole * worker_share(request, una))
     return _arrears(paid, amount, served, request) if amount else ()
-
-
-def _level(request: PeriodCalculationRequest, ccnl: CCNL, una: UnaTantum) -> str:
-    """Return the level whose amount of ``una`` the worker is owed.
-
-    Returns:
-        The level the apprenticeship pays when ``una`` pays the apprentices
-        by their economic treatment, the level of the request otherwise.
-    """
-    if not una.apprentice_pay_level:
-        return request.level_code
-    employment = request.contract_type
-    if isinstance(employment, Apprentice) and employment.programme not in _DUAL:
-        return apprentice_pay_level(
-            ccnl, request.level_code, employment, request.category
-        )
-    return request.level_code
 
 
 def una_tantum_events(
@@ -249,18 +222,19 @@ def una_tantum_events(
         want of the employment period; one without its readings is the
         path of :data:`UNA_TANTUM`.
     """
-    month = request.period_id
+    run = date(request.period_id.year, request.period_id.month, 1)
     events: list[ArrearsEvent] = []
     met: list[UnaTantum] = []
-    for una in ccnl.parameters.una_tantum if run_kind in _PAYING else ():
-        for installment in una.installments:
-            paid = installment.paid_in
-            base = installment.amounts.get(_level(request, ccnl, una))
-            if (paid.year, paid.month) != (month.year, month.month) or base is None:
-                continue
-            met.append(una)
-            pay = _whole if una.whole_in_service else _installment
-            events.extend(pay(request, una, paid, base))
+    for una in ccnl.parameters.una_tantum:
+        due = due_installments(request, una, run_kind)
+        level = installment_level(request, ccnl, una) if due else ""
+        amounts = [i.amounts[level] for i in due if level in i.amounts]
+        if not amounts:
+            continue
+        met.append(una)
+        pay = _whole if una.whole_in_service else _installment
+        for base in amounts:
+            events.extend(pay(request, una, run, base))
     return tuple(events), tuple(met)
 
 

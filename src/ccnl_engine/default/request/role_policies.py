@@ -41,7 +41,8 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         "employment.una_tantum_reduced_months",
         FactEnforcement.REPORTED,
         "unknown months of the covered period lost to unpaid absences, part "
-        "time and agreed reductions of hours: an una tantum whose clause "
+        "time (left out where the clause pays it a flat share) and agreed "
+        "reductions of hours: an una tantum whose clause "
         "reduces for them is not paid and its decision is incomplete with "
         "una_tantum_reduced_months_missing; zero states none",
     ),
