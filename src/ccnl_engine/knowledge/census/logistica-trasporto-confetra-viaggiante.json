@@ -1070,9 +1070,9 @@
       "discriminant": "notice_job_search (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 36 c. 6 (p. 54): 'permessi (retribuiti nel caso di licenziamento) in ragione di 2 ore giornaliere o di 12 ore settimanali per la ricerca di altra occupazione'. It is a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own. The unpaid hours of a resignation are an AbsenceEvent"
+      "remediation": "Art. 36 c. 6 (p. 54): 'permessi (retribuiti nel caso di licenziamento) in ragione di 2 ore giornaliere o di 12 ore settimanali per la ricerca di altra occupazione'. The hours of a dismissal leave the pay of the month whole. Open: the unpaid hours of a resignation, because the CCNL deducts an absence by 1/22 a day and an AbsenceEvent of hours alone is refused without the hourly_rate, while art. 61 c. 3 gives it (1/168)"
     },
     {
       "id": "paid_leave_patron_substitute",
@@ -2107,7 +2107,7 @@
         "section": "Art. 55 c. 14"
       },
       "discriminant": "fixed_term_pro_rata (contract worker facts)",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#extra_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.accrual_rule",
       "calculation": "src/ccnl_engine/extra_month",
       "state": "implemented",
       "scenarios": [
