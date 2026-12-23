@@ -806,11 +806,18 @@
         "section": "Art. 36 norme transitorie"
       },
       "discriminant": "pre-1980 frozen increments and legacy max",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#parameters.seniority_increments.frozen_cohort",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute pre-1980 frozen increments and legacy max; collect exact test. For staff in force on 31 December 1979 the text caps the biennial increments, frozen ones included, at \"13 scatti se impiegati, 10 scatti se intermedi\" (A) and \"sei scatti\" for the operai (B); a passage from operaio to intermedio or impiegato keeps the ordinary five (point 3)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_termali_staff_of_1979_text.py::test_the_increments_of_the_staff_of_1979_are_asked[operaio]",
+        "tests/knowledge/ccnl_engine/seniority/test_termali_staff_of_1979_text.py::test_the_increments_of_the_staff_of_1979_are_asked[impiegato]",
+        "tests/knowledge/ccnl_engine/seniority/test_termali_staff_of_1979_text.py::test_one_issue_names_the_category_too",
+        "tests/knowledge/ccnl_engine/seniority/test_termali_staff_of_1979_text.py::test_the_stated_amount_is_paid_whole[impiegato-13-147.68]",
+        "tests/knowledge/ccnl_engine/seniority/test_termali_staff_of_1979_text.py::test_the_stated_amount_is_paid_whole[operaio-6-68.16]",
+        "tests/knowledge/ccnl_engine/seniority/test_termali_staff_of_1979_text.py::test_a_worker_hired_after_has_the_five_of_the_table"
+      ],
+      "remediation": "The amounts frozen on 31 December 1979 and the maximum by category (13, 10, 6) are on the payslip: SeniorityFact.earned states them; without it the run is incomplete."
     },
     {
       "id": "shift_work_continuous",
@@ -932,11 +939,30 @@
         "section": "Art. 30 III"
       },
       "discriminant": "patron holiday on sickness or injury for operai",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.sickness_rules_by_category[operaio].holiday; work_rules.insured_absence.maternity.holiday",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement or verify patron holiday on sickness or injury for operai with a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_terme_patron_saint_text.py::test_the_day_of_an_operaio_reaches_the_normal_pay[waiting-day]",
+        "tests/knowledge/ccnl_engine/absence/test_terme_patron_saint_text.py::test_the_day_of_an_operaio_reaches_the_normal_pay[month-7]",
+        "tests/knowledge/ccnl_engine/absence/test_terme_patron_saint_text.py::test_the_day_of_an_operaio_reaches_the_normal_pay[maternity]",
+        "tests/knowledge/ccnl_engine/absence/test_terme_patron_saint_text.py::test_the_day_of_an_operaio_reaches_the_normal_pay[already-whole]",
+        "tests/knowledge/ccnl_engine/absence/test_terme_patron_saint_text.py::test_an_impiegato_has_no_top_up[waiting-day]",
+        "tests/knowledge/ccnl_engine/absence/test_terme_patron_saint_text.py::test_an_impiegato_has_no_top_up[month-7]",
+        "tests/knowledge/ccnl_engine/absence/test_terme_patron_saint_text.py::test_an_impiegato_has_no_top_up[maternity]",
+        "tests/knowledge/ccnl_engine/absence/test_terme_patron_saint_text.py::test_an_impiegato_has_no_top_up[already-whole]",
+        "tests/knowledge/ccnl_engine/absence/test_terme_patron_saint_text.py::test_the_category_is_asked_when_the_day_depends_on_it[waiting-day]",
+        "tests/knowledge/ccnl_engine/absence/test_terme_patron_saint_text.py::test_the_category_is_asked_when_the_day_depends_on_it[month-7]",
+        "tests/knowledge/ccnl_engine/absence/test_terme_patron_saint_text.py::test_the_category_is_asked_when_the_day_depends_on_it[maternity]",
+        "tests/knowledge/ccnl_engine/absence/test_terme_patron_saint_text.py::test_the_category_is_not_asked_when_the_day_is_the_same[events0-03-24]",
+        "tests/knowledge/ccnl_engine/absence/test_terme_patron_saint_text.py::test_the_category_is_not_asked_when_the_day_is_the_same[events1-None]",
+        "tests/knowledge/ccnl_engine/absence/test_terme_patron_saint_text.py::test_the_category_is_not_asked_when_the_day_is_the_same[events2-03-12]",
+        "tests/knowledge/ccnl_engine/absence/test_terme_patron_saint_text.py::test_the_category_is_not_asked_when_the_day_is_the_same[events3-None]",
+        "tests/knowledge/ccnl_engine/absence/test_terme_patron_saint_text.py::test_the_category_is_not_asked_when_the_day_is_the_same[events4-09-19]",
+        "tests/knowledge/ccnl_engine/absence/test_terme_patron_saint_text.py::test_the_category_is_not_asked_when_the_day_is_the_same[events5-03-24]",
+        "tests/knowledge/ccnl_engine/absence/test_terme_patron_saint_text.py::test_a_national_holiday_has_no_top_up"
+      ],
+      "remediation": "The day is raised to the normal pay of the operaio in a sickness and in the maternity leave; an injury is already whole. Past the 180 days INPS pays, the general criterion (worker-favourable reading) keeps the day due."
     },
     {
       "id": "sunday_holiday_sunday_festivity",
@@ -1054,11 +1080,14 @@
         "section": "Art. 43 norma transitoria"
       },
       "discriminant": "old operative/intermediate service transitional TFR fractions",
-      "rule": "",
+      "rule": "src/ccnl_engine: tfr_revaluation",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement or verify old operative/intermediate service transitional TFR fractions with a collected test. The text: for the \"personale inquadrato nelle qualifiche di intermedi ed operai\" 25/30 until 31 December 1983, 26/30 from 1984, 27/30 from 1985, 28/30 from 1986, 30/30 from 1987."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_termali_transitional_fractions_text.py::test_the_fund_of_the_old_years_is_asked_and_not_accrued",
+        "tests/knowledge/ccnl_engine/severance/test_termali_transitional_fractions_text.py::test_the_stated_fund_is_revalued_as_it_is"
+      ],
+      "remediation": "The fractions (25/30 until 31 December 1983, 26/30 from 1984, 27/30 from 1985, 28/30 from 1986, 30/30 from 1987) are inside the fund the caller states (Employment.tfr_fund): no run accrues those years."
     },
     {
       "id": "termination_tfr_probation",

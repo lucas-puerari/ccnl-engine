@@ -76,4 +76,8 @@ class MaternityRules(BaseModel):
         if self.parental_sixth_month and self.next_integration_rate is None:
             msg = "parental sixth month requires a following maternity period"
             raise ValueError(msg)
+        others = (self.paternity_holiday, self.parental_holiday)
+        if any(h is not None and h.categories for h in others):
+            msg = "only the holiday of the compulsory leave goes by category"
+            raise ValueError(msg)
         return self
