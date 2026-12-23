@@ -53,8 +53,11 @@ class SicknessEpisode:
             absences or the carenza by event, when the reduction could
             apply.
         hospital_stays: Hospital stays within the episode, each its first
-            and last day; ``()`` for none, ``None`` when not stated.  Read
-            only by a CCNL that pays long stays in full.
+            and last day; ``()`` for none, ``None`` when not stated.  Read by
+            INPS (``has_dependants``) and by a CCNL that pays stays apart.
+        has_dependants: Whether the worker has dependants (*familiari a
+            carico*) for INPS, which pays two fifths of the indemnity in the
+            stay of one without; ``None`` pays it whole, with a notice.
         convalescence: Certified continuous convalescences after a hospital
             stay of the episode, each its first and last day, the first the
             day after a stay ends; ``()`` for none, ``None`` when not stated.
@@ -129,6 +132,7 @@ class SicknessEpisode:
     short_absence_exempt: bool | None = None
     prior_worked_days: int | None = None
     hospital_stays: tuple[tuple[date, date], ...] | None = None
+    has_dependants: bool | None = None
     convalescence: tuple[tuple[date, date], ...] | None = None
     serious_illness: bool | None = None
     serious_illness_kind: SeriousIllnessKind | None = None

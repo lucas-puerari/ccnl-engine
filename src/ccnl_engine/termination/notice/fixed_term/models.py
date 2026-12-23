@@ -43,6 +43,9 @@ class FixedTermEnd(BaseModel):
             nothing for it.
         closure_subsectors: Sub-sectors owed ``closure_share`` by any
             business, seasonal or not.
+        worker_owes: Source of the clause by which the worker owes the
+            employer the same indemnity (:mod:`.debt.rules`; Turismo arts. 211
+            and 262 cc. 2-3); ``None`` when the CCNL has none.
         provenance: Source of the clause.
     """
 
@@ -50,4 +53,5 @@ class FixedTermEnd(BaseModel):
 
     closure_share: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     closure_subsectors: tuple[str, ...] = ()
+    worker_owes: RuleProvenance | None = None
     provenance: RuleProvenance

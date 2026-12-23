@@ -2,15 +2,25 @@
 
 from __future__ import annotations
 
+import math
 from datetime import date
 from decimal import Decimal
 from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.window.rules import months_after
 
-__all__ = ["SicknessDayBand", "SicknessSeniorityBand", "SicknessTermBand"]
+__all__ = [
+    "ContractShareComporto",
+    "SicknessDayBand",
+    "SicknessSeniorityBand",
+    "SicknessTermBand",
+]
+
+#: Days of a contractual month, as in the bands of the CCNL that use it.
+_MONTH = 30
 
 
 class SicknessDayBand(BaseModel):
@@ -196,6 +206,35 @@ class SicknessSeniorityBand(BaseModel):
         """
         steps = self.serious_steps if serious and self.serious_steps else self.steps
         return next((s.integration_rate for s in steps if s.holds(count)), None)
+
+
+class ContractShareComporto(BaseModel):
+    """Comporto of a fixed-term contract as a part of its planned length.
+
+    Autoscuole art. 41 c. 14: "complessivamente pari ad un terzo della durata
+    del contratto a termine con un minimo di 60 giorni"; the pay of the
+    company "cessa alla scadenza del periodo di comporto".
+
+    Attributes:
+        divisor: The part, as the number the length is divided by (3).
+        minimum_days: Days of the comporto at least.
+        provenance: The clause.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    divisor: int = Field(ge=1)
+    minimum_days: int = Field(ge=1)
+    provenance: RuleProvenance
+
+    def days(self, months: int) -> int:
+        """Return the comporto of a contract of ``months``.
+
+        Returns:
+            The part of its months of 30 days, a fraction as a whole day, at
+            least the minimum.
+        """
+        return max(self.minimum_days, math.ceil(months * _MONTH / self.divisor))
 
 
 class SicknessTermBand(SicknessSeniorityBand):

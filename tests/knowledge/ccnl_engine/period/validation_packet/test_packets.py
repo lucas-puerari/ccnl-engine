@@ -73,6 +73,15 @@ _PROVIDED = {
         "tax",
         "tfr",
     ),
+    "turismo-federalberghi_ordinary_month": (
+        "employee_contributions",
+        "employer_contributions",
+        "employer_cost",
+        "gross",
+        "net",
+        "tax",
+        "tfr",
+    ),
     "edilizia-ance-impiegati_ordinary_month": ("gross", "net", "tax", "tfr"),
     "metalmeccanico-federmeccanica_ordinary_month": (
         "base_salary",

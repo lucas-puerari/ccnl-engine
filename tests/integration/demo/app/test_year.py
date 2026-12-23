@@ -367,3 +367,112 @@ def test_a_part_time_percentage_with_a_decimal(demo_app: types.ModuleType) -> No
     """62.5% of 40 hours is 25 hours, with no rounding to a whole percentage."""
     result = _year(demo_app, **{**_STANDARD, "part_time_pct": 62.5})
     assert Decimal(result["weekly_hours"]) == Decimal(25)
+
+
+def test_the_trace_of_a_month_that_settles_leave_adds_up(
+    demo_app: types.ModuleType,
+) -> None:
+    """Logistica viaggiante pays unused leave in December, in its own step."""
+    *steps, gross = _year(
+        demo_app,
+        ccnl="logistica-trasporto-confetra-viaggiante",
+        level="L110",
+        contract="permanent",
+        headcount=50,
+    )["trace"]
+
+    assert "other" in {step["category"] for step in steps}
+    assert sum(step["amount"] for step in steps) == pytest.approx(gross["amount"])
+
+
+def test_the_surtax_of_the_year_is_due_in_the_next(
+    demo_app: types.ModuleType,
+) -> None:
+    """The residence gives the surtax to withhold; the net of the year keeps it."""
+    unknown = _year(demo_app, **_STANDARD)
+    region = _year(demo_app, **_STANDARD, regione="IT-25")
+    milano = _year(demo_app, **_STANDARD, regione="IT-25", comune="F205")
+
+    assert unknown["surtax_due"] == {"regional": None, "municipal": None}
+    assert region["surtax_due"]["regional"] > 0
+    assert region["surtax_due"]["municipal"] is None
+    assert milano["surtax_due"]["municipal"] > 0
+    assert milano["annual_net"] == unknown["annual_net"]
+
+
+def test_an_exempt_worker_owes_no_municipal_surtax(
+    demo_app: types.ModuleType,
+) -> None:
+    """Roma exempts a low income: zero is known, not missing."""
+    due = _year(
+        demo_app, **_COMMERCIO, part_time_pct=60, regione="IT-62", comune="H501"
+    )["surtax_due"]
+
+    assert due["municipal"] == 0
+    assert due["regional"] > 0
+
+
+def test_a_source_is_listed_once_and_by_name(demo_app: types.ModuleType) -> None:
+    """Metalmeccanico cites one PDF twice, once titled by its address."""
+    sources = _year(demo_app, **_STANDARD)["sources"]
+    urls = [s["url"] for s in sources]
+
+    assert len(urls) == len(set(urls))
+    assert not any(s["title"].startswith("http") for s in sources)
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "household", "hours"),
+    [
+        ("metalmeccanico-federmeccanica", False, 40),
+        ("lavoro-domestico-non-convivente", True, 40),
+        ("lavoro-domestico-convivente-orario-ridotto", True, 30),
+    ],
+)
+def test_the_form_follows_the_ccnl(
+    demo_app: types.ModuleType, ccnl: str, household: bool, hours: int
+) -> None:
+    """A family is asked no size; the week proposed is one the CCNL pays."""
+    assert json.loads(demo_app.load_ccnl_form(ccnl)) == {
+        "household": household,
+        "full_time_hours": hours,
+    }
+    level = json.loads(demo_app.load_ccnl_levels(ccnl))[0]["code"]
+    year = _year(
+        demo_app,
+        ccnl=ccnl,
+        level=level,
+        contract="permanent",
+        headcount=1,
+        full_time_hours=hours,
+    )
+    assert year["annual_net"] > 0
+
+
+def test_a_source_titled_by_its_address_is_named_by_file(
+    demo_app: types.ModuleType,
+) -> None:
+    """The file and the site, or the site when the address ends there."""
+    assert (
+        demo_app._file_name("https://www.site.it/a/CCNL%202026.pdf")
+        == "CCNL 2026.pdf (site.it)"
+    )
+    assert demo_app._file_name("https://www.site.it/") == "site.it"
+
+
+def test_a_year_with_months_not_computed_names_them(
+    demo_app: types.ModuleType,
+) -> None:
+    """The pay tables of the Tecnologi start in March: the totals are partial."""
+    partial = _year(
+        demo_app,
+        ccnl="universita-tecnologi-aran",
+        level="TECNOLOGO",
+        contract="permanent",
+        headcount=50,
+    )
+    whole = _year(demo_app, **_STANDARD)
+
+    assert partial["months_not_computed"] == [1, 2]
+    assert partial["runs"] == 11
+    assert whole["months_not_computed"] == []

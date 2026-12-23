@@ -29,6 +29,7 @@ from ccnl_engine.sickness.day.rules import (
     classify_days,
     segment_units,
 )
+from ccnl_engine.sickness.hospital.rules import before_reduction
 from ccnl_engine.sickness.pay.agreed.rules import treatment_pay
 from ccnl_engine.sickness.pay.daily_share import with_daily_share
 from ccnl_engine.sickness.pay.hourly import hourly_segment_pay
@@ -182,14 +183,16 @@ def _segment_pay(
     """
     if segment.kind is SickDayKind.FIXED_TERM_LIMIT:
         return _ZERO, _ZERO, _ZERO
-    share = _inps_share(segment, base, inps_base, rules[1])
     advanced = (
-        share
+        _inps_share(segment, base, inps_base, rules[1])
         if segment.kind is not SickDayKind.CARENZA and not segment.inps_direct
         else _ZERO
     )
     if excluded or segment.kind is SickDayKind.BEYOND_COMPORTO:
         return advanced, _ZERO, _ZERO
+    # The integration is measured before a reduction it does not make up.
+    segment = before_reduction(segment)
+    share = _inps_share(segment, base, inps_base, rules[1])
     worker = money(max(base * segment.worker_rate, treatment))
     if segment.kind is SickDayKind.CARENZA:
         return advanced, _ZERO, worker

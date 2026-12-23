@@ -25,11 +25,7 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.policies import (
-    absence_decision,
-    resolve_absence,
-    unpaid_part,
-)
+from ccnl_engine.absence.month.services import priced_absence
 from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
 from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.event.facade import (
@@ -60,6 +56,7 @@ from ccnl_engine.working_time.supplement.policies import (
     supplement_decision,
     supplement_issue,
 )
+from ccnl_engine.working_time.supplement.sunday.rules import sunday_night_issue
 from ccnl_engine.working_time.tfr.policies import stated_band_tfr
 from ccnl_engine.working_time.tfr.rules import TfrShare, tfr_share
 
@@ -262,23 +259,18 @@ def resolve_work_event(
     if isinstance(event, OvertimeEvent):
         return _overtime(event, bands, hourly)
     if isinstance(event, AbsenceEvent):
-        if event.hourly_rate is not None:
-            return WorkResolution(unpaid_part(event, hourly, event.hourly_rate))
-        quota = resolve_absence(event, hourly)
-        paid_absence = unpaid_part(event, hourly, quota.hourly_rate)
-        gross = _standard_event_gross(paid_absence)
-        return WorkResolution(paid_absence, (absence_decision(quota, hourly, gross),))
+        return WorkResolution(*priced_absence(event, hourly))
     if event.supplement_amount is not None:
         own = stated_band_tfr(event, hourly)
         share = tfr_share(hourly.ccnl, event, event.supplement_amount, own)
         return WorkResolution(event, tfr=share)
     pay = resolve_supplement(event, hourly)
-    issue = supplement_issue(event, pay)
+    found = supplement_issue(event, pay), sunday_night_issue(event, pay.band)
     pays = (pay, *filter(None, (added_supplement(event, hourly),)))
     return WorkResolution(
         replace(event, supplement_amount=sum((p.amount for p in pays), Decimal(0))),
         tuple(supplement_decision(event, p, hourly) for p in pays),
-        () if issue is None else (issue,),
+        tuple(filter(None, found)),
         apart=pay.apart,
         tfr=sum(
             (

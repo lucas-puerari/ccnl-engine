@@ -26,6 +26,7 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
     TerminationCause,
+    WeeklyHours,
     WorkerCategory,
 )
 
@@ -47,8 +48,12 @@ def run(
     ended_by: TerminationCause = TerminationCause.DISMISSAL,
     apprentice: Apprentice | None = None,
     earlier: tuple[SicknessEpisode, ...] = (),
+    week: tuple[int, int] | None = None,
+    thirteenth: bool = False,
 ) -> PeriodResult:
-    """Calculate a regular run of 2026, full time, a firm of 60 employees.
+    """Calculate a run of 2026 of a firm of 60 employees.
+
+    ``week`` is the weekly hours of the worker and of the full time.
 
     Returns:
         The payroll result with the events, after the ``earlier`` sickness
@@ -57,7 +62,9 @@ def run(
     zero = PeriodState.zero()
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
-            run=PayrollRun.regular(2026, month),
+            run=PayrollRun.thirteenth(2026, month)
+            if thirteenth
+            else PayrollRun.regular(2026, month),
             payment_date=date(2026, month, 27),
             employment=Employment(
                 ccnl_id="metalmeccanico-federmeccanica",
@@ -74,6 +81,8 @@ def run(
                 seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
+                weekly_hours=WeeklyHours(Decimal(week[0])) if week else None,
+                full_time_weekly_hours=WeeklyHours(Decimal(week[1])) if week else None,
             ),
             employer=EmployerProfile(headcount=Headcount(60)),
             facts=PeriodFacts(events=events),

@@ -25,9 +25,19 @@ and an EDR of 10.33: 1,509.81 a month, 1509.81 / 170 = 8.881235 an hour.
   hours moved, 8.881235 x 2 x 0.15 = 2.66.
 - Art. 41 c. 16 (p. 44): fixed-term service counts for the seniority "a tutti gli
   effetti": hired on 1 March 2024, one increment of 16.01 in June 2026.
+- Art. 28 c. 2 d (p. 32): a suspension of one to ten days without pay.  Ten days
+  of level 4: 1509.81 / 22 x 10 = 686.28.
+- Art. 28 c. 2 c (p. 32): a fine of at most three hours of pay, 8.881235 x 3 =
+  26.64.
+- Art. 39 c. 1 (p. 39): eight hours a year paid for union meetings outside the
+  working hours, 8.881235 x 8 = 71.05, with no premium.
+- Art. 42 c. 14 (p. 46): the clauses apply in proportion to the hours.  A quadro
+  of 2012 on 19.5 hours of 39: five scatti 118.80 / 2 = 59.40, function 12.91,
+  the element for the 4 November 2.22, cash allowance 1577.20 x 5% / 2 = 39.43.
 - Art. 33 c. 8 (p. 35): the TFR counts the minimo, scatti, contingenza, function
   allowance and what is fixed and continuous: 2150.87 + 10.33 = 2161.20.  The
-  overtime and the cash allowance stay out.
+  overtime and the cash allowance stay out.  The elements of 16 and 3 euro a month
+  in place of the two funds are fixed and continuous: 1509.81 + 19 = 1528.81.
 - Art. 30 (p. 34): an instructor whose licence is withdrawn has no pay for six
   months, or the pay of the level of the other work: level 2, 938.41 + 439.83 +
   10.33 = 1388.57.
@@ -57,6 +67,7 @@ from ccnl_engine.compensation.change.rules import MonthSegment
 from ccnl_engine.events import (
     AbsenceEvent,
     DisabilityPermitEvent,
+    DisciplinaryFineEvent,
     OvertimeEvent,
     OvertimeKind,
     WorkEvent,
@@ -110,6 +121,7 @@ def _run(
     fund: PensionFundEnrolment | NoPensionFund = _NO_FUND,
     hours: str = "39",
     contract: Permanent | FixedTerm = _PERMANENT,
+    funds: frozenset[str] | None = None,
 ) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -127,7 +139,7 @@ def _run(
                 weekly_hours=WeeklyHours(Decimal(hours)),
                 full_time_weekly_hours=WeeklyHours(Decimal(39)),
             ),
-            employer=EmployerProfile(headcount=Headcount(10)),
+            employer=EmployerProfile(headcount=Headcount(10), contractual_funds=funds),
             facts=PeriodFacts(events=events),
         )
     )
@@ -352,6 +364,13 @@ def test_the_tfr_base_of_a_quadro() -> None:
 
 
 @pytest.mark.census("autoscuole-unasca")
+def test_the_tfr_base_of_the_elements_in_place_of_the_funds() -> None:
+    """No fund paid: 1509.81 + 16.00 + 3.00, all fixed and continuous."""
+    result = _run(funds=frozenset())
+    assert _decision(result, "tfr").inputs["base"] == Decimal("1528.81")
+
+
+@pytest.mark.census("autoscuole-unasca")
 def test_a_licence_withdrawn() -> None:
     """June with no work and no pay, or at the level of the other work."""
     unpaid = _run(_NO_WORK)
@@ -376,3 +395,63 @@ def test_the_service_of_a_fixed_term_counts() -> None:
     """Two years of a fixed term make one increment."""
     result = _run(hired=date(2024, 3, 1), contract=FixedTerm(renewals=0))
     assert _item(result, "seniority") == Decimal("16.01")
+
+
+@pytest.mark.census("autoscuole-unasca")
+def test_ten_days_of_suspension() -> None:
+    """Ten of the 22 days of the month."""
+    suspension = AbsenceEvent(
+        date(2026, 6, 1),
+        Decimal(78),
+        end_date=date(2026, 6, 12),
+        working_days=10,
+        no_pay_due=True,
+    )
+    assert _item(_run(suspension), "evt0") == Decimal("686.28")
+
+
+@pytest.mark.census("autoscuole-unasca")
+def test_the_elements_of_a_half_time() -> None:
+    """Every monthly element is half that of the full time."""
+    result = _run(level="Q", hired=date(2012, 1, 1), hours="19.5", roles=_CASHIER)
+    parts = ("seniority", "FUNZIONE", "4_NOVEMBRE", "CASSA")
+    assert [_item(result, part) for part in parts] == [
+        Decimal(amount) for amount in ("59.40", "12.91", "2.22", "39.43")
+    ]
+
+
+@pytest.mark.census("autoscuole-unasca")
+@pytest.mark.parametrize(
+    ("fine", "absence", "withheld", "codes"),
+    [
+        ("26.64", None, "26.64", []),
+        ("30.00", None, "26.64", ["disciplinary_fine_above_cap"]),
+        ("30.00", True, "26.64", ["disciplinary_fine_above_cap"]),
+    ],
+    ids=["within", "above", "absence"],
+)
+def test_a_fine_of_at_most_three_hours(
+    fine: str, absence: bool | None, withheld: str, codes: list[str]
+) -> None:
+    """Three hours, below the four of the law, for every level and reason."""
+    event = DisciplinaryFineEvent(
+        date(2026, 6, 10), Decimal(fine), unjustified_absence=absence
+    )
+    result = _run(event)
+    decision = _decision(result, "disciplinary_fine")
+    assert decision.amount == Decimal(withheld)
+    assert decision.inputs["ccnl_cap_hours"] == Decimal(3)
+    assert [
+        i.code for i in result.issues if i.capability == "disciplinary_fine"
+    ] == codes
+
+
+@pytest.mark.census("autoscuole-unasca")
+def test_the_hours_of_a_union_meeting() -> None:
+    """Eight hours at the hourly quota, and no issue on the multiplier."""
+    meeting = OvertimeEvent(
+        date(2026, 6, 10), Decimal(8), kind=OvertimeKind.UNION_MEETING
+    )
+    result = _run(meeting)
+    assert _item(result, "evt0") == Decimal("71.05")
+    assert not [i for i in result.issues if i.capability == "overtime"]

@@ -197,7 +197,7 @@ def _handle_parental_leave(
     effect = post_lines(
         (
             ("abs", -pay.deduction, _DEDUCTION, pay.units),
-            ("inps", pay.indemnity, "maternity_item", Decimal(pay.days)),
+            ("inps", terms.advance(pay.indemnity), "maternity_item", Decimal(pay.days)),
             (
                 "intg",
                 pay.integration,
@@ -218,12 +218,13 @@ def _handle_parental_leave(
             span,
             pay,
             modelled=has_rule and not missing_counter and not missing_sixth_end,
-            advanced=True,
+            advanced=terms.inps_advanced,
         )
     ]
     effect.issues = [
         *([] if has_rule else [_not_modelled(PARENTAL)]),
         *base.issues,
+        *terms.payer(PARENTAL),
     ]
     effect.issues.extend(
         _fact_issues(missing_counter, missing_sixth_end, days.cohort_unknown)

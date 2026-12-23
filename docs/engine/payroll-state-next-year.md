@@ -159,6 +159,16 @@ never the amount withheld: every run computes it from its own net pay.
 | `maintenance` | the measure the judge set | art. 545 c. 3 c.p.c. |
 | `tax`, `ordinary` | a fifth | art. 545 c. 4 c.p.c. |
 | `tax_collection` | a tenth up to 2,500 EUR, a seventh up to 5,000, a fifth above | art. 72-ter DPR 602/1973, art. 171 D.Lgs. 33/2025 from 2027 |
+| `employer_advance` | the installment, from the net the others leave | the CCNL or the agreement, art. 1252 c.c. |
+
+An `employer_advance` is a sum the employer advanced or lent and takes back
+from the pay (an INAIL advance not refunded, Turismo art. 172 cc. 3-4; a
+loan, Terme art. 66). It is taken after the deductions for third parties and
+lowers none of them. With `whole_at_end=True` the last run of the employment
+withholds all that is left, from the net pay and the TFR it settles; not
+stated, it withholds the installment and reports the rest
+(`employer_advance_residual`). The engine gives back no tax or contribution
+paid on the advance.
 
 The base is the net pay of the run before these deductions ("valutato al
 netto di ritenute", art. 2 and 5 DPR 180/1950), without the TFR it settles

@@ -164,13 +164,11 @@ def test_the_suspended_months_accrue_no_leave() -> None:
     """Ferie 26 days x 3 / 12 = 6.5 at 1/26: 445.94; ex festivita 32 h x 3 / 12.
 
     The ex festivita are paid by the hour, at 1/168 of the month: 8 h x
-    1,783.75 / 168 = 84.94.  The settlement carries a non-final decision
-    (``residual_leave_estimated``), so the run is not payable.
+    1,783.75 / 168 = 84.94.  Art. 208 of the 2026 text says which months count,
+    so the settlement is not an estimate.
     """
     may = _run("2026-05-regular")
 
     assert _amount(may, "leave_ferie") == _cent(_MONTH * _D("6.5") / 26)
     assert _amount(may, "leave_ex_festivita") == _cent(_MONTH * 8 / 168)
-    assert ("termination_residual_leave", "residual_leave_estimated") in {
-        (b.feature, b.detail) for b in may.blockers
-    }
+    assert "termination_residual_leave" not in {b.feature for b in may.blockers}

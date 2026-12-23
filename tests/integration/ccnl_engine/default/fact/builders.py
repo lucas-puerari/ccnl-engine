@@ -985,6 +985,21 @@ def _fined(absence: bool | None) -> PeriodInput:
     return _operatore(PeriodFacts(events=(fine,)))
 
 
+def _fined_absence(days: int | None) -> PeriodInput:
+    """Return the March run of a hotel worker fined for an unjustified absence.
+
+    Returns:
+        The run, the days of the absence given.
+    """
+    fine = DisciplinaryFineEvent(date(2026, 3, 10), Decimal(5), True, days)
+    employment = replace(_EMPLOYMENT, ccnl_id="turismo-federalberghi", level_code="4")
+    return replace(
+        _march(PeriodState.zero()),
+        employment=employment,
+        facts=PeriodFacts(events=(fine,)),
+    )
+
+
 def _diaria_ferie(average: Decimal | None) -> PeriodInput:
     """Return the March run of an operatore with three days of ferie.
 
@@ -1356,6 +1371,9 @@ def sickness_cases[C](
         ),
         "DisciplinaryFineEvent.unjustified_absence": (
             case(_fined(True), _fined(None)),
+        ),
+        "DisciplinaryFineEvent.absence_days": (
+            case(_fined_absence(2), _fined_absence(None)),
         ),
         "PeriodFacts.agreed_diaria_average": (
             case(_diaria_ferie(Decimal(1000)), _diaria_ferie(None)),
