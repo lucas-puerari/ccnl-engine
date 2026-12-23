@@ -49,7 +49,13 @@ if TYPE_CHECKING:
     from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["CAPABILITY", "CLAUSE_LIMITATION", "SundayHoliday", "sunday_holiday"]
+__all__ = [
+    "CAPABILITY",
+    "CLAUSE_LIMITATION",
+    "SundayHoliday",
+    "no_quota",
+    "sunday_holiday",
+]
 
 #: Engine limitation of a holiday on a Sunday the CCNL clause is not sourced for.
 CLAUSE_LIMITATION = "sunday_holiday_ccnl_clause"
@@ -165,7 +171,7 @@ def _ex_november_fourth(
     return replace(found, limitations=frozenset({CLAUSE_LIMITATION}))
 
 
-def _no_quota(ctx: RunContext) -> bool:
+def no_quota(ctx: RunContext) -> bool:
     """Return whether the run pays no holiday quota at all.
 
     Returns:
@@ -190,7 +196,7 @@ def sunday_holiday(ctx: RunContext) -> SundayHoliday:
         quota; with the pay of 4 November of a CCNL that carries it in a
         month of its own.
     """
-    if _no_quota(ctx):
+    if no_quota(ctx):
         return SundayHoliday()
     rules = ctx.contract.ccnl.work_rules
     clause = clause_of(ctx)

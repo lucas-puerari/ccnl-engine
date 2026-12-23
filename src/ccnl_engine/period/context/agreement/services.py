@@ -132,7 +132,7 @@ def load_contract(
     ccnl = with_rota(
         week.with_week_days(
             week.with_week_divisor(
-                flat_pay_divisor(base, request.weekly_hours),
+                flat_pay_divisor(base, request.weekly_hours, request.level_code),
                 request.full_time_weekly_hours,
                 _category(base, request),
             ),

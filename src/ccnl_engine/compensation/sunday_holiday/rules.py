@@ -28,6 +28,7 @@ from ccnl_engine.compensation.sunday_holiday.coincidence import (
     extra_day,
     patron_day,
     patron_holiday,
+    unworked_weekdays,
 )
 from ccnl_engine.pay_item.rounding.policies import money
 
@@ -127,7 +128,9 @@ def _patron(
     year, month = ctx.request.period_id.year, ctx.request.period_id.month
     declared = ctx.contract.ccnl.parameters.employer_options
     stated = patron_holiday(declared, ctx.request.employer)
-    day = patron_day(clause, stated, year, dated, rest)
+    day = patron_day(
+        clause, stated, year, dated, rest, unworked_weekdays(clause, ctx.request)
+    )
     if day is None or day.month != month or not employed(ctx, day):
         return []
     return [(PATRON, day)]
@@ -145,7 +148,8 @@ def sundays(ctx: RunContext) -> list[tuple[str, dt.date]]:
         Sunday (``easter``), no holiday with civil effects, only when the
         CCNL clause names it. For clauses extending the trigger, also
         listed national holidays on Saturday or on another national holiday,
-        unless the clause excludes the non-Sunday compensatory rest day; and
+        unless the clause excludes the non-Sunday compensatory rest day; on
+        a weekday without hours of a worker paid by the hour; and
         the employer's patron saint holiday when the clause lists ``patron``.
     """
     year, month = ctx.request.period_id.year, ctx.request.period_id.month
@@ -153,6 +157,8 @@ def sundays(ctx: RunContext) -> list[tuple[str, dt.date]]:
     rest = rest_day(ctx, clause)
     calendar = ctx.repo.load_national_holidays().holidays
     dated = [(holiday, holiday.on(year)) for holiday in calendar]
+    rest_number = ctx.request.weekly_rest_day.number
+    unworked = unworked_weekdays(clause, ctx.request)
     found = []
     for holiday, day in dated:
         if day is None or day.month != month:
@@ -161,9 +167,7 @@ def sundays(ctx: RunContext) -> list[tuple[str, dt.date]]:
         if (
             day.weekday() == rest
             or on_sunday
-            or extra_day(
-                clause, holiday, day, dated, ctx.request.weekly_rest_day.number
-            )
+            or extra_day(clause, holiday, day, dated, rest_number, unworked)
         ) and employed(ctx, day):
             found.append((holiday.day, day))
     found.extend(_patron(ctx, clause, dated, rest))

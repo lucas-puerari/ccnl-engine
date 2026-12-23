@@ -29,14 +29,21 @@ def relocated(
     Commercio, Protocollo operatori di vendita art. 10: the worker's diaria
     "per giorni 10" without dependants living with them, "per giorni 20 oltre
     un giorno per ogni figlio a carico" with a family; none for the family.
+    A CCNL that pays a share of the monthly pay (:class:`RelocationShare`)
+    sets the diaria of its first days.
 
     Returns:
         ``event`` with the clause's days and no family when it is a transfer
-        of a level the clause names, else ``event`` unchanged.
+        of a level the clause names, or with the diaria and the days of the
+        share; else ``event`` unchanged.
     """
     if not event.relocation or terms is None or terms.hourly is None:
-        return event
+        return _trip(event, terms)
     rules = terms.resolved(event.event_date)
+    share = None if rules is None else rules.relocation_share
+    if share is not None and event.daily_amount is None:
+        daily = terms.monthly("pay") * share.rate / share.divisor
+        return replace(event, days=min(event.days, share.max_days), daily_amount=daily)
     clause = None if rules is None else rules.relocation_days
     if clause is None or terms.hourly.level_code not in clause.levels:
         return event
@@ -47,6 +54,27 @@ def relocated(
         else clause.alone
     )
     return replace(event, days=days, dependants=0, dependent_children=0)
+
+
+def _trip(
+    event: TravelAllowanceEvent, terms: TravelTerms | None
+) -> TravelAllowanceEvent:
+    """Return a trasferta the CCNL has an amount for.
+
+    Returns:
+        ``event`` unchanged.
+
+    Raises:
+        MissingRuleError: When the CCNL pays the transfers alone and the
+            event of a trasferta states no amount.
+    """
+    if event.relocation or event.daily_amount is not None or terms is None:
+        return event
+    rules = terms.resolved(event.event_date)
+    if rules is None or rules.relocation_share is None or rules.daily_share is not None:
+        return event
+    msg = "the CCNL of the run pays a diaria of transfers alone: state daily_amount"
+    raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
 
 
 def family_daily(
