@@ -1831,7 +1831,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "b7c1681c5ba4515483b0a0c32cd560e16c0bdbe81b58597a1b3ab5059ca31897",
+    "source_hash": "102415ed54fed5df3f9c66e9449ad06c90cf5c1ade33e00f943f88b70060478d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2182,7 +2182,9 @@
           },
           "applies_to_kinds": [
             "weekday",
-            "night"
+            "sunday",
+            "night",
+            "night_sunday"
           ],
           "provenance": {
             "status": "derived",
@@ -2199,7 +2201,7 @@
               "section": "Artt. 44 c. 2, 96 c. 2 e 114",
               "quote": "limitatamente al personale appartenente alle 2 aree professionali, il compenso per lavoro straordinario per la durata dell’intervento medesimo [...]; per i quadri direttivi gli interventi effettuati vanno tenuti in considerazione ai fini dell’autogestione della prestazione lavorativa di cui all’art. 96"
             },
-            "transformation": "The overtime of art. 114 stands in the part of the aree professionali; a quadro direttivo manages the time (art. 96 c. 2) and a payment for a heavy commitment is a choice of the bank (c. 3). No pay for the hours past the normal ones (rate 0, hour not paid).",
+            "transformation": "The overtime of art. 114 stands in the part of the aree professionali; a quadro direttivo manages the time (art. 96 c. 2) and a payment for a heavy commitment is a choice of the bank (c. 3). No pay for the hours past the normal ones (rate 0, hour not paid). A Sunday whose weekly rest falls on another day has been given back.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2234,7 +2236,6 @@
           },
           "applies_to_kinds": [
             "saturday",
-            "sunday",
             "holiday",
             "rest_day",
             "night_holiday"
@@ -2315,7 +2316,14 @@
               "verification_status": "verified",
               "review_id": "2026-12-04-ai-bancari-abi-time-supplements"
             }
-          }
+          },
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1",
+            "1e2A"
+          ]
         },
         {
           "code": "U_SUNDAY_1",
@@ -2356,7 +2364,14 @@
               "verification_status": "verified",
               "review_id": "2026-12-04-ai-bancari-abi-time-supplements"
             }
-          }
+          },
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1",
+            "1e2A"
+          ]
         },
         {
           "code": "U_HOLIDAY_2",
@@ -2397,7 +2412,14 @@
               "verification_status": "verified",
               "review_id": "2026-12-04-ai-bancari-abi-time-supplements"
             }
-          }
+          },
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1",
+            "1e2A"
+          ]
         },
         {
           "code": "U_DAY_SHIFT_3",
@@ -2482,6 +2504,150 @@
             }
           },
           "per_shift": true
+        },
+        {
+          "code": "U_QUADRI_REST_DAY",
+          "description": "Quadri direttivi: work on a rest day not given back with time off, the plain hour",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
+                "title": "CCNL ABI 23 novembre 2023, testo coordinato (FABI, 2025)",
+                "kind": "associazione",
+                "url": "https://www.fabi.it/wp-content/uploads/2025/07/ccnl-23-nov-2023_fabi.pdf",
+                "published_on": "2025-07-01",
+                "sha256": "4d92bc5226736682ddb1eedfaf7940df989fdc3cbbd99d0fa6347fd91979a933"
+              },
+              "page": "132",
+              "section": "Art. 96 c. 5",
+              "quote": "il quadro direttivo sia chiamato ad effettuare le proprie prestazioni lavorative in tali occasioni l’impresa esenterà, correlativamente, l’interessato dallo svolgere in altro giorno le proprie prestazioni"
+            },
+            "transformation": "Holidays, the rest day and Saturday are given back with time off on another day. The text does not say what is due when the time off is not given: the hour is then paid without a premium (rate 0, hour paid), the reading that favours the worker. The other one is no pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:05:15Z",
+              "effective_from": "2023-07-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:05:15Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-quadri-overtime"
+            }
+          },
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ]
+        },
+        {
+          "code": "U_QUADRI_SUNDAY",
+          "description": "Quadri direttivi: Sunday with the weekly rest on another day, no premium",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
+                "title": "CCNL ABI 23 novembre 2023, testo coordinato (FABI, 2025)",
+                "kind": "associazione",
+                "url": "https://www.fabi.it/wp-content/uploads/2025/07/ccnl-23-nov-2023_fabi.pdf",
+                "published_on": "2025-07-01",
+                "sha256": "4d92bc5226736682ddb1eedfaf7940df989fdc3cbbd99d0fa6347fd91979a933"
+              },
+              "page": "70, 132, 151",
+              "section": "Artt. 44 c. 2, 96 c. 2 e 114",
+              "quote": "limitatamente al personale appartenente alle 2 aree professionali, il compenso per lavoro straordinario per la durata dell’intervento medesimo [...]; per i quadri direttivi gli interventi effettuati vanno tenuti in considerazione ai fini dell’autogestione della prestazione lavorativa di cui all’art. 96"
+            },
+            "transformation": "The overtime of art. 114 stands in the part of the aree professionali; a quadro direttivo manages the time (art. 96 c. 2) and a payment for a heavy commitment is a choice of the bank (c. 3). No pay for the hours past the normal ones (rate 0, hour not paid). A Sunday whose weekly rest falls on another day has been given back.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:05:15Z",
+              "effective_from": "2023-07-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:05:15Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-quadri-overtime"
+            }
+          },
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ]
+        },
+        {
+          "code": "U_QUADRI_HOLIDAY",
+          "description": "Quadri direttivi: work on a holiday not given back with time off, the plain hour",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
+                "title": "CCNL ABI 23 novembre 2023, testo coordinato (FABI, 2025)",
+                "kind": "associazione",
+                "url": "https://www.fabi.it/wp-content/uploads/2025/07/ccnl-23-nov-2023_fabi.pdf",
+                "published_on": "2025-07-01",
+                "sha256": "4d92bc5226736682ddb1eedfaf7940df989fdc3cbbd99d0fa6347fd91979a933"
+              },
+              "page": "132",
+              "section": "Art. 96 c. 5",
+              "quote": "il quadro direttivo sia chiamato ad effettuare le proprie prestazioni lavorative in tali occasioni l’impresa esenterà, correlativamente, l’interessato dallo svolgere in altro giorno le proprie prestazioni"
+            },
+            "transformation": "Holidays, the rest day and Saturday are given back with time off on another day. The text does not say what is due when the time off is not given: the hour is then paid without a premium (rate 0, hour paid), the reading that favours the worker. The other one is no pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:05:15Z",
+              "effective_from": "2023-07-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:05:15Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-quadri-overtime"
+            }
+          },
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ]
         }
       ]
     },
@@ -3658,7 +3824,8 @@
         "scope": "Overtime of the quadri direttivi: Artt. 44 c. 2, 96 c. 2 e 114 and Art. 96 c. 5, PDF pages 70, 132, 151 and 132 (page images read).",
         "independence": "same_process",
         "checked": [
-          "work_rules.time_supplements.overtime_bands"
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands"
         ],
         "outcome": "corrected",
         "sources": [
@@ -3668,8 +3835,8 @@
           }
         ],
         "findings": [
-          "The four levels of the quadri direttivi took the overtime of the aree professionali, hour and premium.",
-          "Past the normal hours of a working day nothing is due; the hours of a holiday, a rest day or a Saturday are stated only when they are not given back with time off, and are paid without a premium."
+          "The four levels of the quadri direttivi took the overtime of the aree professionali, hour and premium, and the premiums of the ordinary hours on a holiday, a rest day or a Sunday, which stand in the same part of the text.",
+          "Past the normal hours of a working day nothing is due; the hours of a holiday, a rest day or a Saturday are stated only when they are not given back with time off, and are paid without a premium. A Sunday with the weekly rest on another day has been given back."
         ]
       }
     ]
