@@ -46,22 +46,27 @@ from typing import TYPE_CHECKING
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.compensation.proration.rules import payable_days
 from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.working_time.hourly.components import in_kind
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
 
     from ccnl_engine.absence.inputs import AbsenceEvent
+    from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = [
     "deduction_limit",
+    "month_in_kind",
     "month_method",
+    "month_pay",
     "payable",
     "shares",
     "span_days",
     "week_of_five",
 ]
 
+_ZERO = Decimal(0)
 _SIX_DAYS = 6
 _FRIDAY = 4
 _WEEK = 5
@@ -168,3 +173,27 @@ def week_of_five(event: AbsenceEvent, last: date) -> int | None:
     after = days[-1].weekday() == _FRIDAY and days[-1] < last
     six = len(weekdays) + saturdays + after
     return six if six > len(weekdays) else None
+
+
+def month_pay(terms: HourlyTerms) -> Decimal:
+    """Return the pay of the run the absences reduce.
+
+    Returns:
+        The base, the seniority and the cash allowances of the pay chain of
+        the run, a partly employed month already prorated; the allowances
+        the CCNL keeps whole (``Allowance.absence_relevant`` false, the
+        Logistica EDR of 2021) stay out.
+    """
+    chain = terms.pay_chain
+    if chain is None:
+        return _ZERO
+    return money(chain.base + chain.seniority + chain.absence_total)
+
+
+def month_in_kind(terms: HourlyTerms) -> Decimal:
+    """Return the monthly value of the benefits in kind of the global pay.
+
+    Returns:
+        The board and lodging of a live-in domestic worker, zero without.
+    """
+    return sum(in_kind(terms.pay_chain).values(), _ZERO)

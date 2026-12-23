@@ -37,11 +37,13 @@ from ccnl_engine.personal_withholding.fine.absence.models import (
 from ccnl_engine.personal_withholding.fine.models import FineCap
 from ccnl_engine.personal_withholding.union.models import UnionDues
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from ccnl_engine.severance.advance.models import TfrAdvanceRule
 from ccnl_engine.sickness.integration.models import SicknessRules
 from ccnl_engine.termination.notice.models import NoticeRules
 from ccnl_engine.variable_pay.commission.models import (
     CommissionGuarantee,
     CommissionLevels,
+    CommissionPay,
 )
 from ccnl_engine.working_time.availability.models import IntermittentAvailability
 from ccnl_engine.working_time.models import TimeSupplements
@@ -146,10 +148,13 @@ class CCNLWorkRules(BaseModel):
     a category (Pelli art. 94: the impiegati's fifth week).
     ``legacy_section_sickness_rules`` replace ``sickness_rules`` for an
     employer of the legacy section (``EmployerProfile.legacy_section_applicable``;
-    Logistica art. 77 c. 8: six months of the net pay and six at half).
+    Logistica art. 77 c. 8: six months of the net pay and six at half), as
+    ``legacy_section_absence_rules`` replace ``absence_rules`` (art. 73 c. 5:
+    a day is 1/26 of the month).
     ``commission_levels`` names the levels paid partly by commission (their
-    extra months hold the commission average), ``commission_guarantee`` their
-    monthly minimum (Commercio art. 217); ``intermittent_availability`` the
+    extra months hold the commission average), ``commission_pay`` the CCNL
+    whose institutes hold it, each on its window, ``commission_guarantee`` the
+    monthly minimum (Commercio art. 221); ``intermittent_availability`` the
     lavoro intermittente allowance; ``capability_basis`` the capabilities
     whose amount the CCNL hands to the employer; ``board_prices`` the price
     of the meals and lodging the worker takes, ``live_in_board`` the shares
@@ -162,7 +167,8 @@ class CCNLWorkRules(BaseModel):
     ``paid_training`` the training outside the shift paid out of the working
     time; ``probation_exit`` the pay past the last day of an employment ended in
     probation; ``study_permits`` the hours of the paid study permits (Commercio
-    arts. 169, 174 and 95).
+    arts. 169, 174 and 95); ``tfr_advance`` the advance on the TFR a worker
+    may ask for (Lavoro domestico art. 41 c. 2).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -182,6 +188,7 @@ class CCNLWorkRules(BaseModel):
     injury_rules_by_level: Mapping[str, InjuryRules] = Field(default_factory=dict)
     apprentice_sickness_rules: SicknessRules | None = None
     legacy_section_sickness_rules: SicknessRules | None = None
+    legacy_section_absence_rules: AbsenceRules | None = None
     subsector_rules: dict[str, SubsectorRules] = Field(default_factory=dict)
     hire_cohorts: tuple[HireCohort, ...] = ()
     insured_absence: InsuredAbsenceRules | None = None
@@ -194,6 +201,7 @@ class CCNLWorkRules(BaseModel):
     legacy_holiday_payment: LegacyHolidayPayment | None = None
     capability_basis: dict[str, CapabilityBasis] = Field(default_factory=dict)
     commission_levels: CommissionLevels | None = None
+    commission_pay: CommissionPay | None = None
     commission_guarantee: CommissionGuarantee | None = None
     intermittent_availability: IntermittentAvailability | None = None
     board_prices: BoardPrices | None = None
@@ -204,6 +212,7 @@ class CCNLWorkRules(BaseModel):
     paid_training: PaidTraining | None = None
     study_permits: StudyPermits | None = None
     probation_exit: ProbationExitPay | None = None
+    tfr_advance: TfrAdvanceRule | None = None
 
 
 class CCNLCoverage(BaseModel):

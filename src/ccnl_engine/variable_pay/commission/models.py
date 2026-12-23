@@ -9,17 +9,15 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
-__all__ = ["CommissionGuarantee", "CommissionLevels"]
+__all__ = ["CommissionGuarantee", "CommissionLevels", "CommissionPay"]
 
 
 class CommissionLevels(BaseModel):
     """Levels whose extra months hold the average of the commissions.
 
-    Commercio, protocollo operatori di vendita art. 15: "Per l'Operatore di
-    Vendita retribuito anche con provvigione [...] per retribuzione si
-    intende la media mensile dei guadagni globali percepiti nei dodici mesi
-    precedenti"; art. 220 c. 3: the tredicesima of the commission-paid
-    staff "sulla base della media delle provvigioni".
+    Alimentaristi cooperative, protocollo V.P. art. 2: "la determinazione del
+    trattamento retributivo per ferie e 13^ terrà conto della media mensile di
+    tali elementi percepiti nei 12 mesi precedenti".
 
     Attributes:
         levels: The level codes.
@@ -59,4 +57,29 @@ class CommissionGuarantee(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     share: Decimal = Field(gt=Decimal(1), le=Decimal(2))
+    provenance: RuleProvenance
+
+
+class CommissionPay(BaseModel):
+    """The institutes that hold the average commissions of the worker.
+
+    Commercio pays them "la retribuzione di fatto" (art. 212), commissions
+    included, each on the average of its own window: the current year for the
+    tredicesima (art. 224), twelve months for the quattordicesima (art. 225),
+    the colleagues' for the ferie (art. 164), the last calendar half-year for
+    the overtime premium (art. 152), three years for the notice (art. 2121
+    c.c.).  Twelve months also serve the institutes whose clause gives none.
+
+    Attributes:
+        average_levels: Levels whose every institute reads the average of the
+            twelve months before (operatori di vendita, protocol art. 15: "per
+            retribuzione si intende la media mensile dei guadagni globali
+            percepiti nei dodici mesi precedenti"); a worker of the other
+            levels is paid by commission when the run says so.
+        provenance: The CCNL clause.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    average_levels: tuple[str, ...] = ()
     provenance: RuleProvenance

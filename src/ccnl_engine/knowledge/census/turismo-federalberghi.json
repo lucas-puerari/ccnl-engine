@@ -2005,14 +2005,9 @@
       "discriminant": "seasonal employee electing compensatory rest instead of overtime pay",
       "rule": "ccnl/turismo-federalberghi:seasonal_overtime",
       "calculation": "seasonal_overtime",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_seasonal_rest_text.py::test_a_permanent_worker_has_no_seasonal_rest",
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_seasonal_rest_text.py::test_the_rest_extends_the_contract_and_its_ratei_by_26ths",
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_seasonal_rest_text.py::test_the_rested_overtime_of_a_seasonal_worker_is_not_paid[not-agreed]",
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_seasonal_rest_text.py::test_the_rested_overtime_of_a_seasonal_worker_is_not_paid[rested]"
-      ],
-      "remediation": "Recheck work_rules.time_supplements.overtime_bank_share 0, overtime_bank_fixed_term_only and rest_extension_ratei_only against art. 114 bis c. 5 of the 2014 renewal (pp. 15-16; art. 123 of the 2010 text abrogated by c. 12, p. 17) at the next renewal. The clause is opt-in by the individual contract: the caller states the rested hours banked and the extended last day; the extension accrues ferie, 13th and 14th by 26ths, not the art. 111 permits nor the TFR. The CCNL's limits (no substitution contracts, terms up to 12 months, hotels, open-air complexes, ports and mountain huts per c. 9) are the caller's to respect."
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 114 bis has expired since 1 July 2024 (maintainer decision, 2026-12-23): c. 2 (2014 renewal, p. 15) adopts it 'in via sperimentale nell'arco della vigenza del presente contratto' and the renewal of 5 July 2024 opens a new contract from 1 July 2024 (p. 57) without taking it up. No worker rests the overtime in place of its pay: arts. 122 and 219 pay it, and a run with OvertimeEvent.banked is refused with the reason. Art. 123 of the 2010 text, repealed by c. 12 (p. 17), is taken as still repealed (general criterion; the other reading is in the note of the 116 hours of art. 114 c. 5). Recheck at the next renewal or when the single text is published."
     },
     {
       "id": "seasonal_supplement_open_air",
@@ -2777,9 +2772,9 @@
       "discriminant": "average_flexibility",
       "rule": "ccnl/turismo-federalberghi:working_time",
       "calculation": "working_time",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Whether art. 114 bis (2014 renewal, PDF pp. 15-17) is in force is open, so it is not built. C. 2 adopts it 'in via sperimentale nell'arco della vigenza del presente contratto': the renewal of 2014 ran to 31 August 2016 (art. 199) and the accord of 9 February 2017, letter d), fixed its expiry at 31 December 2018. Art. 199 c. 3 kept its effects until the next renewal, 1 July 2024. The parties undertook a joint evaluation at the renewal (dichiarazione a verbale), and the renewal of 5 July 2024 neither names nor confirms it; its closing clause only says that the single text will include the CCNL of 2010 and that of 2014. Missing: the single text, or a statement of the parties. If it is in force: hours over 40 are compensated within 8 weeks or added to the permits of art. 111 with the overtime premium paid; hours under 40 are recovered within 13 weeks or taken from the permits, at most 64 hours a year; 26 and 52 weeks by c. 7, up to 128 hours. The engine has no ledger of the weeks"
+      "remediation": "Art. 114 bis has expired since 1 July 2024 (maintainer decision, 2026-12-23): c. 2 (2014 renewal, p. 15) adopts it 'in via sperimentale nell'arco della vigenza del presente contratto' and the renewal of 5 July 2024 opens a new contract from 1 July 2024 (p. 57) without taking it up. No average of the weekly hours over 8 or 13 weeks applies: the hours over the normal week are overtime (art. 122) unless a programme of art. 114 cc. 1-7 is in place. The closing clause of 2024 has the single text include the CCNL of 2014, the argument against. Recheck when the single text is published."
     },
     {
       "id": "working_time_historical_2010_annual_bank_leave",
@@ -2794,7 +2789,7 @@
       "calculation": "working_time",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Abrogated by the renewal of 18 January 2014, art. 114 bis c. 12 (text 1, p. 17: \"Il comma 8 dell'articolo 114 nonché gli articoli 115 e 123 del CCNL Turismo 20 febbraio 2010 sono abrogati, fatti salvi gli accordi di secondo livello raggiunti in materia\"): the annual bank of hours and its 128 permit hours of art. 115 cc. 5-9 survive only in a company or inter-company agreement signed before that date, a second-level fact of the employer. Pointer: working_time_average_flexibility"
+      "remediation": "Abrogated by the renewal of 18 January 2014, art. 114 bis c. 12 (text 1, p. 17: \"Il comma 8 dell'articolo 114 nonché gli articoli 115 e 123 del CCNL Turismo 20 febbraio 2010 sono abrogati, fatti salvi gli accordi di secondo livello raggiunti in materia\"): the annual bank of hours and its 128 permit hours of art. 115 cc. 5-9 survive only in a company or inter-company agreement signed before that date, a second-level fact of the employer. That the repeal outlives art. 114 bis, expired since 1 July 2024, is the general criterion; if it fell the bank would still need a company agreement. Pointer: working_time_average_flexibility"
     },
     {
       "id": "working_time_historical_2010_extended_flex_leave",
@@ -2812,7 +2807,7 @@
         "tests/knowledge/ccnl_engine/leave/test_turismo_extended_flexibility_text.py::test_the_hours_left_are_paid_at_the_end",
         "tests/knowledge/ccnl_engine/leave/test_turismo_extended_flexibility_text.py::test_the_pool_of_a_worker_on_the_programme[turismo-federalberghi]"
       ],
-      "remediation": "Art. 114 c. 5: the pool of art. 111 is 116 hours a year for a worker whose Employment.roles hold flessibilita_estesa (PermitRules.raises); a worker whose roles are not stated is not on the programme. C. 8 is repealed by art. 114 bis c. 12 of the 2014 renewal. Recheck the linked tests when art. 114 changes."
+      "remediation": "Art. 114 c. 5: the pool of art. 111 is 116 hours a year for a worker whose Employment.roles hold flessibilita_estesa (PermitRules.raises); a worker whose roles are not stated is not on the programme. C. 8 was repealed by art. 114 bis c. 12 of the 2014 renewal: that the repeal outlives that article, expired since 1 July 2024, is the general criterion. Recheck the linked tests when art. 114 changes."
     }
   ]
 }

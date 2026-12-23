@@ -26,7 +26,7 @@ from ccnl_engine.agreement.cohort.rules import cohort_issue
 from ccnl_engine.apprenticeship.completion import benefit_hire_issue
 from ccnl_engine.compensation.entry.step.rules import chain_entry, hired_within_wait
 from ccnl_engine.compensation.equalisation.issues import equalisation_issues
-from ccnl_engine.compensation.legacy_section.services import section_element_issue
+from ccnl_engine.compensation.legacy_section.services import section_issues
 from ccnl_engine.compensation.option_element.issues import option_element_issues
 from ccnl_engine.compensation.presence.issues import presence_issues
 from ccnl_engine.compensation.seasonal.services import seasonal_rate_issue
@@ -41,9 +41,9 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
 )
 from ccnl_engine.employment.fact.cigo import cigo_activity_issue
-from ccnl_engine.employment.fact.diaria.rules import diaria_issue
 from ccnl_engine.employment.fact.premium import premium_issue
 from ccnl_engine.employment.fact.province import province_issues
+from ccnl_engine.employment.fact.reflection.services import reflected_issues
 from ccnl_engine.employment.fact.roles import ROLES_FACT, roles_issue
 from ccnl_engine.employment.fact.subsector import SUBSECTOR_FACT, subsector_issues
 from ccnl_engine.employment.inputs import Apprentice
@@ -289,12 +289,12 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         sector_issue(ctx),
         cigo_activity_issue(ctx),
         *subsector_issues(ctx),
-        diaria_issue(ctx),
+        *reflected_issues(ctx),
         *province_issues(ctx),
         *sunday_holiday_issues(ctx),
         seasonal_business_issue(ctx),
         *lodging_issues(ctx),
         cohort_issue(ctx),
-        section_element_issue(ctx),
+        *section_issues(ctx),
         una_tantum_hire_issue(ctx),
     )

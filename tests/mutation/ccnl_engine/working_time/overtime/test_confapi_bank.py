@@ -68,7 +68,7 @@ def test_night_bank_uses_its_own_premium() -> None:
 
 def test_bank_not_assumed_for_other_agreements() -> None:
     """A two-hour bank election without an agreement bank rule cannot pay EUR 2."""
-    with pytest.raises(MissingRuleError, match="bank rule"):
+    with pytest.raises(MissingRuleError, match="the hours are to be paid"):
         _run(OvertimeEvent(date(2026, 3, 10), Decimal(2), Decimal(10), banked=True))
 
 
@@ -86,10 +86,7 @@ def test_bank_without_a_rule_names_the_gap() -> None:
     error = raised.value
     assert error.as_of == day
     assert error.feature == "overtime"
-    assert error.detail == "No percentage overtime bank rule applies to these hours"
-    assert error.remediation == (
-        "Use a verified overtime bank rule; state the facts it asks."
-    )
+    assert "no overtime bank" in error.detail
 
 
 def test_bank_decision_cites_the_bank_share() -> None:

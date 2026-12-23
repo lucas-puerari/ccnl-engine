@@ -76,8 +76,6 @@ class AccrualFacts:
         employment: Days of the employment alone, the absences left in;
             ``None`` for :attr:`service`.
         unpaid_share: Share of the working days of the month without pay.
-        permit_service: Days served toward the permits when they differ from
-            :attr:`service` (Turismo art. 114 bis c. 5), ``None`` otherwise.
     """
 
     year: int
@@ -97,7 +95,6 @@ class AccrualFacts:
     patron: PatronDay | None = None
     apprentice_half: bool | None = None
     apprenticeship_over: bool = False
-    permit_service: MonthService | None = None
     festivities: int = 0
     employment: MonthService | None = None
     unpaid_share: Decimal = Decimal(0)
