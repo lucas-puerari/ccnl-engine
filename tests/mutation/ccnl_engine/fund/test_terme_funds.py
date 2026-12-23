@@ -3,7 +3,7 @@
 Base 852.62 + contingenza 510.89 = 1363.51; each observatory share
 is 0.10% = 1.36 after cent rounding. FONTUR annual 120/24 accrues
 10 employer and 2 worker per ordinary month: total 11.36 employer and
-3.36 worker (before: 0/0). The one-time enrolment fee is not accrued.
+3.36 worker (before: 0/0). No enrolment fee: hired in 2025.
 """
 
 from datetime import date
