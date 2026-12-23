@@ -11,8 +11,8 @@ base taking the ``inps_base_share`` of both less the worker share (rounded
 once on the total of the funds); a fund not paid owes its elemento
 distinto, an earning in the INPS and IRPEF bases (and the TFR base when the
 CCNL says so).  Shares are per capita (one in percent follows the minimo);
-the element is pay, following the minimo unless owed in full.  Unstated
-choices are a missing fact: the owed funds are posted, the others are not.
+the element is pay, following the minimo unless owed in full.  An unstated
+choice is a missing fact: only the owed funds are posted.
 """
 
 from __future__ import annotations
@@ -49,6 +49,7 @@ from ccnl_engine.fund.health.rules import (
     with_opt_ins,
     yearly_share,
 )
+from ccnl_engine.fund.health.suspension.rules import suspend
 from ccnl_engine.ledger.models import AccountKind
 from ccnl_engine.pay_item.models import (
     EmployeeWithholdingItem,
@@ -88,18 +89,18 @@ class FundOutcome:
     elements: Decimal = _ZERO
 
 
-def contractual_funds(ctx: RunContext) -> FundOutcome:
+def contractual_funds(ctx: RunContext, *, unpaid_leave: bool = False) -> FundOutcome:
     """Return the shares or the elements of the funds of the run.
 
     Returns:
-        The outcome; empty when no fund of the CCNL covers the worker on
-        this run.
+        The outcome; empty when no fund of the CCNL covers the worker, and
+        without the funds an ``unpaid_leave`` of the whole month suspends.
     """
-    covered = tuple(
-        f for f in ctx.contract.ccnl.parameters.health_funds if _covers(ctx, f)
-    )
+    listed = ctx.contract.ccnl.parameters.health_funds
+    covered = tuple(f for f in listed if _covers(ctx, f))
+    covered, suspension = suspend(ctx, covered, unpaid_leave=unpaid_leave)
     if not covered:
-        return FundOutcome()
+        return FundOutcome(issues=suspension)
     stated = ctx.request.employer.contractual_funds
     funds = by_default(one_per_group(covered, stated), stated)
     chosen = tuple(f for f in funds if a_choice(f))
@@ -119,7 +120,7 @@ def contractual_funds(ctx: RunContext) -> FundOutcome:
         )
         outcome = with_opt_ins(ctx, funds, paid, _post)
     notice = fund_notices(ctx, funds, stated)
-    return replace(outcome, issues=(*outcome.issues, *notice))
+    return replace(outcome, issues=(*outcome.issues, *notice, *suspension))
 
 
 def _post(
@@ -133,7 +134,7 @@ def _post(
     parts = [
         _paid(ctx, f)
         if f.code in paid
-        else _unpaid(ctx, element_holder(f, funds, paid))
+        else _element(ctx, element_holder(f, funds, paid))
         for f in funds
     ]
     elements = (p for f, p in zip(funds, parts, strict=True) if f.code not in paid)
@@ -314,13 +315,11 @@ def _welfare(
     return ExtraMonthSettlement(items=(item,), entries=(entry,))
 
 
-def _unpaid(ctx: RunContext, fund: ContractualFund | None) -> ExtraMonthSettlement:
-    return ExtraMonthSettlement() if fund is None else _element(ctx, fund)
-
-
-def _element(ctx: RunContext, fund: ContractualFund) -> ExtraMonthSettlement:
+def _element(ctx: RunContext, fund: ContractualFund | None) -> ExtraMonthSettlement:
+    if fund is None or fund.alternative is None or ctx.proration.idle:
+        return ExtraMonthSettlement()
     share = fund.element_share(extra_run=ctx.run_kind in _EXTRA_KINDS)
-    if fund.alternative is None or not share or fund.alternative_in_pay:
+    if not share or fund.alternative_in_pay:
         return ExtraMonthSettlement()
     monthly = _monthly(ctx, fund, fund.alternative, scaled=fund.alternative_scaled)
     amount = money(monthly * share)

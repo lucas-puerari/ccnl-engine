@@ -39,9 +39,11 @@ from ccnl_engine.contribution.exemption.social import social_relief
 from ccnl_engine.contribution.minimum_base.services import run_minimum_base
 from ccnl_engine.decision.rules import contract_decisions_for_run
 from ccnl_engine.extra_month.decision.services import accrual_decisions
+from ccnl_engine.extra_month.insurer.services import withheld_ratei
 from ccnl_engine.extra_month.settlement.run import run_settlement
 from ccnl_engine.fund.assistance.policies import assistance_decision
 from ccnl_engine.fund.health.run import run_funds
+from ccnl_engine.leave.insurer.services import withheld_ferie
 from ccnl_engine.leave.permit.monetised import monetised_permit_payment
 from ccnl_engine.leave.services import run_leave
 from ccnl_engine.pay_item.rounding.policies import contribution_base
@@ -124,12 +126,10 @@ class RunAmounts:
 def run_events(ctx: RunContext) -> RunEvents:
     """Post the variable events and the extra-month settlements of the run.
 
-    Unpaid absences that deduct more than the pay of the run are rejected
-    before the settlements, the leave of the run among them, are merged.
+    Unpaid absences above the pay of the run are rejected first.
 
     Returns:
-        The event totals with the settled bases and the leave account
-        added, and the items and entries of events and settlements.
+        The totals, items and entries of events, settlements and leave.
     """
     events = RunEvents(*variable_events(ctx))
     settlement = run_settlement(ctx, window_chains(ctx))
@@ -142,6 +142,7 @@ def run_events(ctx: RunContext) -> RunEvents:
         with_sickness=any(i.code == WITH_UNPAID_ABSENCE for i in events.totals.issues),
     )
     paid = (*legacy_holiday_payment(ctx), monetised_permit_payment(ctx))
+    leave = run_leave(ctx)
     parts = (  # noqa: RUF005
         settlement,
         erc,
@@ -149,11 +150,13 @@ def run_events(ctx: RunContext) -> RunEvents:
         hourly,
         renewal_settlement(ctx),
         run_funds(ctx).settlement,
-        run_leave(ctx),
+        leave,
         sunday_holiday(ctx),
         loyalty_award(ctx),
         holiday_bonus(ctx),
         season_end_bonus(ctx),
+        withheld_ratei(ctx, events.totals),
+        withheld_ferie(ctx, events.totals.insurer_ferie, leave.account),
     ) + paid
     totals = events.totals
     for part in parts:

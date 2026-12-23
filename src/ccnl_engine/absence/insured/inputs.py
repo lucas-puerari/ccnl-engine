@@ -32,6 +32,7 @@ __all__ = [
 _MATERNITY = "maternity_leave"
 _INJURY = "workplace_injury"
 _PATERNITY = "paternity_leave"
+_ZERO = Decimal(0)
 #: Most working days of a paternity leave: those of a multiple birth.
 #: Twenty statutory days of a multiple birth and the days a CCNL adds.
 _MAX_PATERNITY_DAYS = 25
@@ -70,9 +71,7 @@ class MaternityVariablePay:
         if self.kind not in _VARIABLE_KINDS:
             msg = "unknown maternity variable pay kind"
             raise InvalidInputError(
-                msg,
-                field="MaternityVariablePay.kind",
-                feature=_MATERNITY,
+                msg, field="MaternityVariablePay.kind", feature=_MATERNITY
             )
         require_decimal(
             self.monthly_amount,
@@ -95,22 +94,32 @@ class MaternityLeaveEvent:
             payments, over 30); ``None`` when not stated.
         variable_pay: Normally earned monthly amounts by kind, used only in
             the CCNL integration target, never in the INPS base.
+        first_day_of_leave: First day of the leave of the same maternity when
+            an earlier event holds it, moved on by the days of any break
+            between the two; ``None`` for a leave that starts here.
 
     Raises:
-        InvalidInputError: When a day is not a date, the leave ends before
-            it starts or ``maternity_base_pay`` is not an :class:`InpsSicknessBase`.
+        InvalidInputError: When a day is not a date, the days are out of order
+            or ``maternity_base_pay`` is not an :class:`InpsSicknessBase`.
     """
 
     started_on: date
     ended_on: date
     maternity_base_pay: InpsSicknessBase | None = None
     variable_pay: tuple[MaternityVariablePay, ...] = ()
+    first_day_of_leave: date | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         for name in ("started_on", "ended_on"):
             require_date(
                 getattr(self, name), f"MaternityLeaveEvent.{name}", feature=_MATERNITY
             )
+        field = "MaternityLeaveEvent.first_day_of_leave"
+        first = self.first_day_of_leave
+        require_date(first, field, feature=_MATERNITY, optional=True)
+        if first is not None and first > self.started_on:
+            msg = f"{field} must not follow started_on"
+            raise InvalidInputError(msg, field=field, feature=_MATERNITY)
         require_instance(
             self.maternity_base_pay,
             InpsSicknessBase,
@@ -118,22 +127,15 @@ class MaternityLeaveEvent:
             feature=_MATERNITY,
             optional=True,
         )
+        field = "MaternityLeaveEvent.variable_pay"
         if not isinstance(self.variable_pay, tuple) or any(
             not isinstance(item, MaternityVariablePay) for item in self.variable_pay
         ):
             msg = "variable_pay must be a tuple of MaternityVariablePay"
-            raise InvalidInputError(
-                msg,
-                field="MaternityLeaveEvent.variable_pay",
-                feature=_MATERNITY,
-            )
+            raise InvalidInputError(msg, field=field, feature=_MATERNITY)
         if len({item.kind for item in self.variable_pay}) != len(self.variable_pay):
             msg = "variable_pay kinds must be unique"
-            raise InvalidInputError(
-                msg,
-                field="MaternityLeaveEvent.variable_pay",
-                feature=_MATERNITY,
-            )
+            raise InvalidInputError(msg, field=field, feature=_MATERNITY)
         if self.ended_on < self.started_on:
             msg = "MaternityLeaveEvent.ended_on must not precede started_on"
             raise InvalidInputError(
@@ -255,16 +257,24 @@ class WorkInjuryEvent:
     Attributes:
         injury_on: Day of the injury, paid in full by the employer.
         ended_on: Last day of the inability.
+        inail_extra_months_pay: Daily pay of the 13th and the further extra
+            months in the INAIL base; ``None`` unknown (a notice if withheld).
+        inail_ferie_pay: Daily pay of the ferie in the INAIL base, likewise.
 
     Raises:
-        InvalidInputError: When a day is not a date or the inability ends
-            before the injury.
+        InvalidInputError: When a field is not of its type or the inability
+            ends before the injury.
     """
 
     injury_on: date
     ended_on: date
+    inail_extra_months_pay: Decimal | None = None
+    inail_ferie_pay: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
+        for name in ("inail_extra_months_pay", "inail_ferie_pay"):
+            path, value = f"WorkInjuryEvent.{name}", getattr(self, name)
+            require_decimal(value, path, feature=_INJURY, minimum=_ZERO, optional=True)
         for name in ("injury_on", "ended_on"):
             require_date(
                 getattr(self, name), f"WorkInjuryEvent.{name}", feature=_INJURY

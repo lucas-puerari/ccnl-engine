@@ -89,9 +89,8 @@ class ContractualFund(EmployerSubsectors):
         categories: Worker categories it covers, ``None`` for all.
         levels: Level codes it covers, ``None`` for all.
         permanent_only: Whether only permanent workers are covered.
-        apprentices_permanent: Whether an apprentice counts as permanent for
-            ``permanent_only``, when the CCNL calls apprenticeship a contract
-            "a tempo indeterminato" (Cooperative sociali art. 28).
+        apprentices_permanent: Whether an apprentice counts as permanent, when
+            the CCNL calls it "a tempo indeterminato" (Cooperative sociali 28).
         fixed_term_opt_in: Fixed terms a ``permanent_only`` fund enrols on
             request (``Employment.fund_opt_ins``); ``None`` for none.
         fixed_term_only: Whether only fixed-term workers are covered, at a
@@ -111,9 +110,8 @@ class ContractualFund(EmployerSubsectors):
             EBM contribution of a firm with or without an internal RLS): the
             employer names the one it pays; none owes the first's element.
         rate_allowances: Codes of the fixed allowances of the level a rate
-            reads besides the base salary: the contingenza of a CCNL whose
-            table lists it apart from the paga base (Commercio Art. 23,
-            "paga base e contingenza").
+            reads besides the base salary: the contingenza a table lists apart
+            (Commercio Art. 23, "paga base e contingenza").
         rate_base: ``minimum`` for the base salary and the
             ``rate_allowances``, ``monthly_pay`` for the pay of the run.
         employer: Employer share a month.
@@ -160,7 +158,7 @@ class ContractualFund(EmployerSubsectors):
             (Commercio art. 106), an allowance (``alternative.pay``): the
             overtime hour holds it (Terme art. 77 VIII).
         charged_in_month: Month (1-12, by year) the yearly amounts are charged
-            whole; ``None`` charges them a twelfth a month.
+            whole; ``None`` for a twelfth a month.
         charged_in_months: Months the yearly amounts are charged in equal
             instalments (FIA, impiegati agricoli art. 42: January and June);
             empty charges them as ``charged_in_month`` says.
@@ -178,6 +176,7 @@ class ContractualFund(EmployerSubsectors):
             employer share with it (Alimentari art. 74 quater, FASA from 1
             June 2029); also a fund joined unless waived in writing (FIA,
             impiegati agricoli art. 42): who has not waived it is named.
+        suspended_in_unpaid_leave: Whether a month of unpaid leave owes it none.
         provenance: Source of the clause.
     """
 
@@ -225,6 +224,7 @@ class ContractualFund(EmployerSubsectors):
     enrolment_fee: EnrolmentFee | None = None
     welfare: bool = False
     opt_in_from: date | None = None
+    suspended_in_unpaid_leave: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")

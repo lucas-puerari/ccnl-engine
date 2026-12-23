@@ -129,6 +129,39 @@ def test_individual_elements_need_the_ccnl_rule() -> None:
     assert "individual elements of the worker" in message
 
 
+@pytest.mark.parametrize(
+    ("status", "read"),
+    [
+        (ProvenanceStatus.VERIFIED, True),
+        (ProvenanceStatus.DERIVED, True),
+        (ProvenanceStatus.ASSUMED, False),
+        (ProvenanceStatus.MISSING, False),
+    ],
+)
+def test_a_declared_reading_of_the_clause_is_a_rule(
+    status: ProvenanceStatus, *, read: bool
+) -> None:
+    """Turismo art. 148 does not settle the superminimo: derived, and paid."""
+    supplements = _COMMERCIO.work_rules.time_supplements  # type: ignore[union-attr]
+    rule = supplements.individual_elements  # type: ignore[union-attr]
+    record = rule.provenance.model_copy(update={"status": status})  # type: ignore[union-attr]
+    changed = supplements.model_copy(  # type: ignore[union-attr]
+        update={
+            "individual_elements": rule.model_copy(update={"provenance": record})  # type: ignore[union-attr]
+        }
+    )
+    rules = _COMMERCIO.work_rules.model_copy(update={"time_supplements": changed})  # type: ignore[union-attr]
+    ccnl = _COMMERCIO.model_copy(update={"work_rules": rules})
+    terms = _terms(ccnl=ccnl, chain=_with_superminimo())
+
+    if read:
+        assert terms.base(
+            date(2026, 6, 19), "OvertimeEvent.hourly_rate", "overtime"
+        ).monthly == Decimal("1718.00")
+    else:
+        assert "individual elements of the worker" in _reject(terms)
+
+
 def test_commercio_counts_the_superminimo_in_the_hour_only() -> None:
     """Art. 149: (1500 + 50 + 168) / 168 for the hour, 1550 / 168 for the 15%."""
     terms = _terms(chain=_with_superminimo())
@@ -143,6 +176,25 @@ def test_commercio_counts_the_superminimo_in_the_hour_only() -> None:
         "not_included",
     )
     assert terms.hour_only
+
+
+@pytest.mark.parametrize(
+    ("method", "monthly", "state"),
+    [
+        (HourlyBaseMethod.MINIMO_TABELLARE, "1500.00", "not_included"),
+        (HourlyBaseMethod.MINIMO_E_CONTINGENZA, "1500.00", "not_included"),
+        (HourlyBaseMethod.MINIMO_E_ANZIANITA, "1718.00", "included"),
+    ],
+)
+def test_a_band_on_the_paga_base_leaves_the_superminimo_out(
+    method: HourlyBaseMethod, monthly: str, state: str
+) -> None:
+    """The clause that names the paga base alone counts nothing else."""
+    terms = _terms(chain=_with_superminimo())
+
+    base = terms.base(_DAY, "HolidayWorkEvent.hours", "holiday_work", method)
+
+    assert (base.monthly, base.individual) == (Decimal(monthly), state)
 
 
 def _floriculture_terms(**changes: object) -> HourlyTerms:
