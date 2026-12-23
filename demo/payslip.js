@@ -184,9 +184,17 @@ function closedLists(fields) {
 // Each starts by withdrawing the consent given to the case before it.
 const UNSENDABLE = new Set(["missing_facts", "no_totals"]);
 
+// The value of a fact as a person writes it: the engine names a contract by
+// its code, a full time as 1.0000.
+function assumptionText(fact) {
+  if (fact.field === "contract") return t(`contract.${fact.value}`);
+  if (fact.field === "part_time") return `${fmtNumber(Number(fact.value) * 100)}%`;
+  return fmtNumber(Number(fact.value));
+}
+
 function showAssumptions(assumptions) {
   document.getElementById("ps-compare-assumptions").innerHTML = assumptions.map(a =>
-    `<li>${esc(t(`payslip.assumption.${a.field}`, { value: a.value }))}` +
+    `<li>${esc(t(`payslip.assumption.${a.field}`, { value: assumptionText(a) }))}` +
     ` <em>${esc(t(`payslip.assumption.source.${a.source}`))}</em></li>`).join("");
 }
 
@@ -216,14 +224,21 @@ function comparePayslip() {
   if (PAYSLIP_FORM.notice) document.getElementById("ps-notice-link").href = PAYSLIP_FORM.notice;
 }
 
+// The label shows on a narrow screen, where the table has no header.
+function amountCell(key, amount, cls = "") {
+  return `<td class="${cls}" data-label="${esc(t(key))}">${fmt(Number(amount))}</td>`;
+}
+
 function renderComparison(result) {
   const body = document.getElementById("ps-compare-body");
   if (result.error) {
     body.innerHTML = `<tr><td colspan="4">${esc(t(`payslip.error.${result.error}`, { detail: result.detail ?? "" }))}</td></tr>`;
   } else {
     body.innerHTML = result.totals.map(r =>
-      `<tr><td>${esc(t(`trust.total.${r.total}`))}</td><td>${fmt(Number(r.payslip))}</td>` +
-      `<td>${fmt(Number(r.engine))}</td><td>${fmt(Number(r.delta))}</td></tr>`).join("");
+      `<tr><td>${esc(t(`trust.total.${r.total}`))}</td>` +
+      amountCell("payslip.compare.payslip", r.payslip) + amountCell("payslip.compare.engine", r.engine) +
+      amountCell("payslip.compare.delta", r.delta, Number(r.delta) === 0 ? "is-equal" : "is-different") +
+      "</tr>").join("");
   }
   document.getElementById("ps-compare-blockers").textContent =
     result.blockers?.length ? t("payslip.compare.blockers", { n: result.blockers.length }) : "";

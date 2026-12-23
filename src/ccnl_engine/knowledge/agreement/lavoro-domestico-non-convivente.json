@@ -2946,7 +2946,7 @@
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "c37afc6aa75ba25bc02e94e9ce3a7995c85dd01d9a823e723b1117932d7f0277",
+    "source_hash": "f2366395bdf1e387d5e8bb0a2e0914c104094301c3934c13ad08344aa42412fb",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },
@@ -4157,14 +4157,14 @@
           "section": "Art. 11 c. 2; Tabella C; premiums of Arts. 14 c. 6, 13 c. 4 and 16 c. 3",
           "quote": "Qualora venissero richieste al lavoratore prestazioni diverse dalla presenza, queste non saranno considerate lavoro straordinario, bensì retribuite aggiuntivamente sulla base delle retribuzioni previste per i lavoratori non conviventi, come da tabella C allegata al presente contratto, con le eventuali maggiorazioni contrattuali e limitatamente al tempo effettivamente impiegato."
         },
-        "transformation": "The hourly values of Tabella C at the level of the work done, without the seniority increments of the worker, which the table does not hold. 20% (art. 14 c. 6) on the hours between 22 and 6; 60% on those of a Sunday rest (art. 13 c. 4) or of a holiday (art. 16 c. 3), in place of the 20%: no clause adds the two up. Open reading: art. 11 c. 2 does not name 'le eventuali maggiorazioni contrattuali', and art. 14 c. 6 opens with 'Salvo quanto previsto per i rapporti di cui ai precedenti artt. 10 e 11'. Under the general criterion of the maintainer for an ambiguous clause, the reading favourable to the worker, not a decision on this clause, the 20% is paid: a presence is at night by definition, so without it those words would keep little content. Two hours at level BS between 22 and 6 are 17.88 EUR, 14.90 without the premium; on a Sunday or a holiday 23.84. The pay is in the TFR base: art. 41 c. 1 (p. 47) takes 'l'ammontare delle retribuzioni percepite nell'anno'.",
+        "transformation": "The hourly values of Tabella C at the level of the work done, without the seniority increments of the worker, which the table does not hold. 20% (art. 14 c. 6) on the hours between 22 and 6; 60% on those of a Sunday rest (art. 13 c. 4) or of a holiday (art. 16 c. 3), in place of the 20%: no clause adds the two up. Open reading: art. 11 c. 2 does not name 'le eventuali maggiorazioni contrattuali', and art. 14 c. 6 opens with 'Salvo quanto previsto per i rapporti di cui ai precedenti artt. 10 e 11'. The reading favourable to the worker is taken and the 20% is paid: a presence is at night by definition, so without it those words would keep little content. Two hours at level BS between 22 and 6 are 17.88 EUR, 14.90 without the premium; on a Sunday or a holiday 23.84. The pay is in the TFR base: art. 41 c. 1 (p. 47) takes 'l'ammontare delle retribuzioni percepite nell'anno'.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T07:49:36Z",
+          "extraction_timestamp": "2026-12-23T09:58:47Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T07:49:36Z",
+          "verified_at": "2026-12-23T09:58:47Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-domestic-presence-work"
         }
@@ -4726,7 +4726,7 @@
         ],
         "findings": [
           "The work was not computed: an OvertimeEvent on level PRESENZA_NOTTE paid it at the pay of the presence with the premiums of overtime, outside the TFR, against art. 11 c. 2.",
-          "Open: the text does not name the premiums due; the general criterion favourable to the worker gives the 20% of the hours between 22 and 6."
+          "Open: the text does not name the premiums due; the reading favourable to the worker pays the 20% of the hours between 22 and 6 (17.88 EUR for two hours at level BS, 14.90 without it)."
         ],
         "independence": "same_process",
         "checked": [

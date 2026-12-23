@@ -26,9 +26,6 @@ from ccnl_engine.compensation.renewal_minimum.services import (
     renewal_minimum,
     renewal_settlement,
 )
-from ccnl_engine.compensation.rest_extension.ratei.services import (
-    ratei_only_exclusion,
-)
 from ccnl_engine.compensation.second_level.rules import second_level_decisions
 from ccnl_engine.compensation.sunday_holiday.services import sunday_holiday
 from ccnl_engine.compensation.una_tantum.decisions import una_tantum_decisions
@@ -146,8 +143,6 @@ def run_events(ctx: RunContext) -> RunEvents:
         with_sickness=any(i.code == WITH_UNPAID_ABSENCE for i in events.totals.issues),
     )
     paid = (*legacy_holiday_payment(ctx), monetised_permit_payment(ctx))
-    leave = run_leave(ctx)
-    extension = ratei_only_exclusion(ctx, settlement.items + leave.items)
     parts = (  # noqa: RUF005
         settlement,
         erc,
@@ -155,8 +150,7 @@ def run_events(ctx: RunContext) -> RunEvents:
         hourly,
         renewal_settlement(ctx),
         run_funds(ctx).settlement,
-        leave,
-        extension,
+        run_leave(ctx),
         sunday_holiday(ctx),
         loyalty_award(ctx),
         holiday_bonus(ctx),

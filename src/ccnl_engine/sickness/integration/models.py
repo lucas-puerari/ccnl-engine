@@ -16,12 +16,8 @@ from ccnl_engine.sickness.comporto.models import (
     check_windows,
 )
 from ccnl_engine.sickness.holiday.models import SicknessHoliday
-from ccnl_engine.sickness.integration.band.models import (
-    SicknessDayBand,
-)
-from ccnl_engine.sickness.integration.condition.models import (
-    CarenzaByEvent,
-)
+from ccnl_engine.sickness.integration.band.models import SicknessDayBand
+from ccnl_engine.sickness.integration.condition.models import CarenzaByEvent
 from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
 from ccnl_engine.sickness.integration.hourly import HourlyEmployerIntegration
 from ccnl_engine.sickness.integration.share import FixedTermDailyShare
@@ -109,9 +105,11 @@ class SicknessRules(BaseModel):
             malattia sia riconosciuta per il periodo eccedente i detti tre
             giorni l'intero periodo di carenza sarà a carico del datore");
             ``None`` pays it as the other waiting days.
-        integration_follows_indemnity: The integration is due only with the
-            INPS indemnity: an illness INPS denies has none, and its first
-            waiting day is not paid (Turismo art. 228 cc. 4-5).
+        integration_follows_indemnity: No integration of an indemnity INPS
+            denies, first waiting day included, nor of the part INPS does not
+            pay in hospital (Turismo art. 228 cc. 4-5).
+        seasonal_advanced: Whether the employer advances the INPS indemnity to
+            a seasonal worker too (:mod:`..seasonal.rules`); ``None``: not read.
         max_duration_days: Calendar days after which sick leave exceeds the
             comporto period; the days beyond it are not modelled.
         cumulation: Treatment chain, comporto window and seniority bands of
@@ -204,6 +202,7 @@ class SicknessRules(BaseModel):
     carenza_min_days: int | None = Field(default=None, ge=1)
     carenza_first_day_min_days: int | None = Field(default=None, ge=1)
     integration_follows_indemnity: bool = False
+    seasonal_advanced: bool | None = None
     max_duration_days: int = Field(default=_DEFAULT_MAX_DAYS, ge=1)
     cumulation: SicknessCumulation | None = None
     net_basis: bool = False

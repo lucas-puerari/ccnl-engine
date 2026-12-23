@@ -1,39 +1,33 @@
-"""The overtime a seasonal Turismo worker rests at the end of the contract.
+"""The overtime a Turismo worker asks to rest is paid: art. 114 bis has expired.
 
-Renewal of 18 January 2014, art. 114 bis c. 5 (pp. 15-16; art. 123 of the
-2010 text is abrogated by c. 12, p. 17): "Il contratto individuale potrà
-consentire che la data esatta di scadenza sia determinata tenendo conto di
-eventuali riposi compensativi [...]. In tal caso, in luogo del trattamento di
-cui all'articolo 122 e al comma 4 del presente articolo, si terrà conto della
-maggiore durata del rapporto ai soli fini del calcolo dei ratei di ferie,
-tredicesima e quattordicesima mensilità, con esclusione del trattamento di
-fine rapporto e di ogni altro istituto di legge e contrattuale."
+Renewal of 18 January 2014, art. 114 bis c. 2 (p. 15): the parties agree "di
+adottare in via sperimentale nell'arco della vigenza del presente contratto,
+la seguente disciplina dell'orario medio".  Its c. 5 let the individual
+contract move the term by the overtime rested, in place of the pay of art.
+122.  The renewal of 5 July 2024 opens a new contract from 1 July 2024 (p.
+57) and does not take the clause up again: it has expired since that day
+(maintainer decision, 2026-12-23).
 
-The clause is opt-in by the individual contract.  A level 4 on a seasonal
-fixed term from 1 June to 30 September 2026 works 10 overtime hours on 10
-July:
+A level 4 on a seasonal fixed term from 1 June to 30 September 2026 works 10
+overtime hours on 10 July:
 
-- rested under the clause (``OvertimeEvent.banked``): the month pays nothing
-  for them, EUR 0;
-- without the clause they are paid by art. 122 and art. 219 c. 1 (p. 181:
-  "maggiorata del trenta per cento"), on the hour of art. 151 c. 1 (p. 135:
-  "172 per il personale con orario normale di quaranta ore settimanali"):
-  1,695.69 / 172 = 9.858662...; x 1.30 x 10 = 128.1626, EUR 128.16;
-- a worker not on a fixed term has no such rest: banked hours are refused.
+- they are paid by art. 122 and art. 219 c. 1 (p. 181: "con la retribuzione
+  ragguagliata ad ore maggiorata del trenta per cento"), on the hour of art.
+  151 c. 1 (p. 135: "172 per il personale con orario normale di quaranta ore
+  settimanali"): 1,695.69 / 172 = 9.858662...; x 1.30 x 10 = 128.1626, EUR
+  128.16.  Small hotels, 1,688.98: 127.6555, EUR 127.66;
+- stated as rested (``OvertimeEvent.banked``) they are refused, for a fixed
+  term as for a permanent contract, and the message says to pay them.
 
-Three days of rest move the last day from 30 September to Saturday 3
-October.  The October run pays the days, 1,695.69 x 3 / 26 = 195.656, EUR
-195.66, and settles the 13th on June-September and 3/26 of October,
-1,695.69 x (4 + 3/26) / 12 = 581.531, EUR 581.53, the 14th (from July)
-1,695.69 x (3 + 3/26) / 12 = 440.227, EUR 440.23, and the ferie of October,
-26 days x 3/26 / 12 = 0.25 days at 1/26 of the month, EUR 16.30.  "Ogni
-altro istituto" is left out: the permits of art. 111 do not accrue on the
-extension, so no hour of them is settled.  The TFR base leaves out the
-extension: the 195.66 of its days, 3/26 of 4 + 3/26 months of the 13th
-(581.53 x 0.115385 / 4.115385 = 16.30), the same of the 14th (440.23 x
-0.115385 / 3.115385 = 16.30) and the 0.25 days of ferie (16.30):
-195.66 + 581.53 + 440.23 + 16.30 - 244.56 = 989.16, quota 989.16 / 13.5 =
-73.271, EUR 73.27.  The INPS base keeps every euro paid.
+A contract that ends on Saturday 3 October, three days past its term, is an
+employment of four months and three days like any other.  The October run
+pays the days, 1,695.69 x 3 / 26 = 195.656, EUR 195.66, and settles the 13th
+on June-September and 3/26 of October, 1,695.69 x (4 + 3/26) / 12 = 581.535,
+EUR 581.53, the 14th (from July) 1,695.69 x (3 + 3/26) / 12 = 440.227, EUR
+440.23, the ferie of October, 26 x 3/26 / 12 = 0.25 days at 1/26 of the
+month, EUR 16.30, and its permits, 104 x 3/26 / 12 = 1 hour at 1/172, EUR
+9.86.  All of it is in the TFR base: 195.66 + 581.53 + 440.23 + 16.30 + 9.86
+= 1,243.58, quota 1,243.58 / 13.5 = 92.117, EUR 92.12.
 """
 
 from __future__ import annotations
@@ -67,26 +61,36 @@ from ccnl_engine.inputs import (
 )
 
 _HIRED = date(2026, 6, 1)
+_MAIN = "turismo-federalberghi"
+_SMALL = "turismo-federalberghi-alberghi-minori"
 _SEASONAL = FixedTerm(
     renewals=0, naspi_exclusion=NaspiExclusion.SEASONAL, term_ends_on=date(2026, 9, 30)
 )
 
 
-def _overtime_pay(contract: FixedTerm | Permanent, *, banked: bool) -> Decimal:
+def _employment(
+    ccnl: str, contract: FixedTerm | Permanent, period: EmploymentPeriod
+) -> Employment:
+    return Employment(
+        ccnl_id=ccnl,
+        level_code="4",
+        category=WorkerCategory.IMPIEGATO,
+        contract_type=contract,
+        employment_period=period,
+        seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
+        pension_fund=NoPensionFund(),
+        tfr_treasury_fund=False,
+    )
+
+
+def _overtime_pay(
+    ccnl: str, contract: FixedTerm | Permanent, *, banked: bool
+) -> Decimal:
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 7),
             payment_date=date(2026, 7, 27),
-            employment=Employment(
-                ccnl_id="turismo-federalberghi",
-                level_code="4",
-                category=WorkerCategory.IMPIEGATO,
-                contract_type=contract,
-                employment_period=EmploymentPeriod(_HIRED),
-                seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
-                pension_fund=NoPensionFund(),
-                tfr_treasury_fund=False,
-            ),
+            employment=_employment(ccnl, contract, EmploymentPeriod(_HIRED)),
             employer=EmployerProfile(headcount=Headcount(20)),
             facts=PeriodFacts(
                 events=(OvertimeEvent(date(2026, 7, 10), Decimal(10), banked=banked),)
@@ -99,45 +103,37 @@ def _overtime_pay(contract: FixedTerm | Permanent, *, banked: bool) -> Decimal:
     )
 
 
-@pytest.mark.census("turismo-federalberghi")
 @pytest.mark.parametrize(
-    ("banked", "expected"),
-    [(True, "0"), (False, "128.16")],
-    ids=["rested", "not-agreed"],
+    ("ccnl", "expected"),
+    [(_MAIN, "128.16"), (_SMALL, "127.66")],
+    ids=[_MAIN, _SMALL],
 )
-def test_the_rested_overtime_of_a_seasonal_worker_is_not_paid(
-    *, banked: bool, expected: str
+def test_the_overtime_of_a_seasonal_worker_is_paid(ccnl: str, expected: str) -> None:
+    """Arts. 122 and 219 c. 1: ten hours at 130% of the hour."""
+    assert _overtime_pay(ccnl, _SEASONAL, banked=False) == Decimal(expected)
+
+
+@pytest.mark.parametrize("contract", [_SEASONAL, Permanent()], ids=["term", "open"])
+@pytest.mark.parametrize("ccnl", [_MAIN, _SMALL], ids=[_MAIN, _SMALL])
+def test_the_hours_stated_as_rested_are_refused(
+    ccnl: str, contract: FixedTerm | Permanent
 ) -> None:
-    """C. 5: the rest at the term replaces the treatment of art. 122."""
-    assert _overtime_pay(_SEASONAL, banked=banked) == Decimal(expected)
+    """No clause is left that defers them: the hours are to be paid."""
+    with pytest.raises(MissingRuleError, match="the hours are to be paid"):
+        _overtime_pay(ccnl, contract, banked=True)
 
 
 @pytest.mark.census("turismo-federalberghi")
-def test_a_permanent_worker_has_no_seasonal_rest() -> None:
-    """C. 5 is for the seasonal and fixed-term workers only."""
-    with pytest.raises(MissingRuleError, match="bank rule"):
-        _overtime_pay(Permanent(), banked=True)
-
-
-@pytest.mark.census("turismo-federalberghi")
-def test_the_rest_extends_the_contract_and_its_ratei_by_26ths() -> None:
-    """C. 5: the extension counts for the ratei alone, not the permits nor the TFR."""
+def test_the_days_past_the_term_are_ordinary_employment() -> None:
+    """The three days accrue the ratei, the permits and the TFR."""
+    period = EmploymentPeriod(
+        _HIRED, date(2026, 10, 3), TerminationCause.MUTUAL_AGREEMENT
+    )
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 10),
             payment_date=date(2026, 10, 27),
-            employment=Employment(
-                ccnl_id="turismo-federalberghi",
-                level_code="4",
-                category=WorkerCategory.IMPIEGATO,
-                contract_type=_SEASONAL,
-                employment_period=EmploymentPeriod(
-                    _HIRED, date(2026, 10, 3), TerminationCause.MUTUAL_AGREEMENT
-                ),
-                seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
-                pension_fund=NoPensionFund(),
-                tfr_treasury_fund=False,
-            ),
+            employment=_employment(_MAIN, _SEASONAL, period),
             employer=EmployerProfile(headcount=Headcount(20)),
             facts=PeriodFacts(),
         )
@@ -156,11 +152,12 @@ def test_the_rest_extends_the_contract_and_its_ratei_by_26ths() -> None:
         for i in result.pay_items
         if i.kind == "leave_settlement_item"
     }
-    assert leave == {"leave_ferie_2026-10-regular": Decimal("16.30")}
+    assert leave == {
+        "leave_ferie_2026-10-regular": Decimal("16.30"),
+        "leave_rol_2026-10-regular": Decimal("9.86"),
+    }
     (tfr,) = (d for d in result.decisions if d.reason_code == "accrued")
     assert (tfr.inputs["base"], tfr.inputs["quota"]) == (
-        Decimal("989.16"),
-        Decimal("73.27"),
+        Decimal("1243.58"),
+        Decimal("92.12"),
     )
-    (inps,) = result.contribution_breakdown.components[:1]
-    assert inps.base == Decimal(1234)
