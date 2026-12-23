@@ -2423,7 +2423,7 @@
     "effective_until": null,
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
     "verification_status": "unverified",
-    "source_hash": "18d7029681ff94e9b45cf92ef800d6225020bfdfec56b7e785fb5ad367a6a2dd",
+    "source_hash": "d784f7c2f635a0c2d7dd303a5ca77e0f872dca8a4ebfd2c9ad7bc271de9de796",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3123,6 +3123,7 @@
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
+      "daily_divisor_method": "by_month_hours",
       "tiers": [
         {
           "month_from": 7,
@@ -3153,7 +3154,7 @@
           "section": "Art. 57 C - Conservazione del posto",
           "quote": "Al lavoratore ammalato sarà conservato il posto con decorrenza dell’anzianità a tutti gli effetti contrattuali per tredici mesi. [...] L’obbligo di conservazione del posto per l’azienda cesserà comunque ove nell’arco di 30 mesi si raggiungano i limiti predetti anche con più malattie."
         },
-        "transformation": "Art. 57 C: the job is kept thirteen months (395 days, months of 365/12 days), the sick days of the 30 months that end on the day summed, one illness alike. The pay is not in this text (the ipotesi omits letter B): the 100% integration for 180 days of an illness is carried over from the file, unverified, and ends on day 180 by a tier of rate 0 from the seventh month. Read on 2026-10-31.",
+        "transformation": "Art. 57 C: the job is kept thirteen months (395 days, months of 365/12 days), the sick days of the 30 months that end on the day summed, one illness alike. The pay is not in this text (the ipotesi omits letter B): the 100% integration for 180 days of an illness is carried over from the file, unverified, and ends on day 180 by a tier of rate 0 from the seventh month. Read on 2026-10-31. The day follows the hours of the month: the 'Mensilizzazione del salario' note, letter F (PDF p. 116, page image of the text of 22 December 2023), deducts sickness and injury in hourly quotas of 'retribuzione mensile diviso per ore lavorative del mese'. The note is written for the operai; for the others the same day follows art. 46.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4429,6 +4430,27 @@
         ],
         "findings": [
           "A fixed term of exactly 12 months owes nothing: the contribution of art. 106 starts 'dal 13mo mese'. The start from the 13th month of a longer term stays unmodelled."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pelli-daily-quota",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The note 'Mensilizzazione del salario', letters C, E and F, and art. 56 (PDF pp. 116 and 92-93, page images), on the daily quota of a sick or injured day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+          }
+        ],
+        "findings": [
+          "Letter F names sickness and injury: the quota of the hours of the month is confirmed for them and stated in the sickness rule. No amount changes."
         ]
       }
     ]
