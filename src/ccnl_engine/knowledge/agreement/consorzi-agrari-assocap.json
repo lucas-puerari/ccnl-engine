@@ -484,6 +484,29 @@
         "findings": [
           "The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause takes the elements of art. 2121 c.c., which hold the ratei. The amount does not change."
         ]
+      },
+      {
+        "id": "2026-12-23-gpt-consorzi-agrari-assocap-notice-pay",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.notice.tfr_base",
+          "work_rules.notice.provenance"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.faicisl.it/attachments/article/2385/CCNL%20CONSORZI%20AGRARI%202024%20-%202027.pdf",
+            "sha256": "592a52c168c4c1724cc49e7d01c1b010723c5673c5ee88ae06cf60a9074b04ea"
+          }
+        ],
+        "findings": [
+          "Confirmed: the indemnity 'entra nel trattamento di fine rapporto' (art. 47 c. 7), and the same clause measures the debt of either party.",
+          "The clause makes the pay of 'elementi di cui all'art. 2121 del codice civile' and does not name the ratei: they rest on that article, which the model was not given."
+        ]
       }
     ]
   },
@@ -2610,7 +2633,7 @@
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
     "verification_status": "unverified",
-    "source_hash": "9f175e8ba00b56d78132c8c4174f2b88703bdba5fdcf371ca785addaf8a8e6af",
+    "source_hash": "8fe9843724f93f91e7ccece91ff03595b9ad3d902297c9ac9c51d84a37ff9a36",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

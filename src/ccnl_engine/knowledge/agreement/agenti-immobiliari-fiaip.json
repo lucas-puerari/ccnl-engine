@@ -632,6 +632,29 @@
         "findings": [
           "The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause names both ratei. The amount does not change."
         ]
+      },
+      {
+        "id": "2026-12-23-gpt-agenti-immobiliari-fiaip-notice-pay",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.notice.tfr_base",
+          "work_rules.notice.provenance"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.ebnaip.it/download.aspx?file=/public/ccnl/1_CCNL_CONTRATTO_COLLETTIVO_NAZIONALE_LAVORO_2025.pdf",
+            "sha256": "560d16410d3e41dc0bfb00bfe2a40ef65f2cd900234aeaee92018ed9fa21ead5"
+          }
+        ],
+        "findings": [
+          "Art. 177 names the ratei of the 13th and the 14th for the employer and for the worker alike; art. 178 keeps the indemnity out of the TFR.",
+          "Open: art. 177 sends to art. 160, the daily quota, for a pay that art. 158 defines."
+        ]
       }
     ]
   },
@@ -2404,7 +2427,7 @@
     "source": "https://www.fiaip.it/wp-content/uploads/2025/06/250519-Ipotesi-di-accordo-Fiaip-OOSS-firmata-1.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "332eb4e144668e733da240df927475abf7a5254935b7ab8fbbbc49995f3a7589"
+    "source_hash": "aa6683848776a84631a1efcd4099ed2f424efbd5061a884432b75d312933953b"
   },
   "work_rules": {
     "sickness_rules": {

@@ -95,6 +95,18 @@ def _shares(items: dict[str, Decimal]) -> dict[str, Decimal]:
     return {k: v for k, v in items.items() if not k.startswith("tfr")}
 
 
+@pytest.mark.census("logistica-trasporto-confetra")
+def test_a_fixed_term_of_the_whole_year_is_in_sanarti() -> None:
+    """1 January to 31 December is 'almeno pari a 12 mesi': 10.42, else 25.00."""
+    enrolled = _shares(_items(_PAID, ended=date(2026, 12, 31)))
+    not_enrolled = _shares(_items(frozenset({"ebna"}), ended=date(2026, 12, 31)))
+
+    assert enrolled["sanarti_er"] == Decimal("10.42")
+    assert enrolled["sanarti_solidarity"] == Decimal("1.04")
+    assert not_enrolled["sanarti_element"] == Decimal("25.00")
+    assert "sanarti_er" not in not_enrolled
+
+
 def test_the_firm_pays_ebna_and_sanarti_in_place_of_the_general_funds() -> None:
     """11.65 to EBNA, 10.42 to SAN.ARTI. with 1.04 to INPS, no Sanilog or Ebilog."""
     assert _shares(_items(_PAID)) == {
@@ -154,8 +166,13 @@ def test_the_elements_stay_out_of_the_tfr() -> None:
 
 @pytest.mark.parametrize(
     ("ended", "enrolled"),
-    [(date(2027, 3, 31), True), (date(2026, 6, 30), False)],
-    ids=["fifteen-months", "six-months"],
+    [
+        (date(2027, 3, 31), True),
+        (date(2026, 12, 31), True),
+        (date(2026, 12, 30), False),
+        (date(2026, 6, 30), False),
+    ],
+    ids=["fifteen-months", "exact-year", "a-day-short", "six-months"],
 )
 def test_sanarti_covers_the_fixed_terms_of_twelve_months(
     ended: date, enrolled: bool

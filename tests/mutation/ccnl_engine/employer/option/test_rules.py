@@ -40,7 +40,7 @@ def test_a_code_the_ccnl_does_not_declare_raises() -> None:
         check_options("ccnl-a", _DEFAULTED, {"other": "holiday"})
     assert str(exc.value).startswith(
         "EmployerProfile.options names 'other', which is not an option of "
-        "ccnl-a (options: patron_permits)"
+        "ccnl-a (options: equalisation_element, patron_permits)"
     )
     assert exc.value.field == "EmployerProfile.options"
     assert exc.value.feature == "employer_facts"

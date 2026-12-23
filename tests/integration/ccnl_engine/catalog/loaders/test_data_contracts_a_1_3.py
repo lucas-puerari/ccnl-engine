@@ -73,16 +73,20 @@ class TestLoadLogisticaTrasportoConfetra:
     def test_logistica_trasporto_confetra_fixed_allowances(self) -> None:
         """Every level holds the EPA and the EDRs of 2011 and 2021 (4J, 6J no 2011).
 
-        The Quadri also hold 51.65 of indennità di funzione.
+        The EDR of 2011 has the amount of each section; every level holds the
+        elemento perequativo.  The Quadri also hold 51.65 of indennità di
+        funzione.
         """
         ccnl = load_ccnl("logistica-trasporto-confetra")
         codes = {lv.code: {a.code for a in lv.fixed_allowances} for lv in ccnl.levels}
-        assert codes.pop("Q") == {"EPA", "IND_FUN", "EDR_2021", "EDR_2011"}
-        assert codes.pop("4J") == {"EPA", "EDR_2021"}
-        assert codes.pop("6J") == {"EPA", "EDR_2021"}
+        every = {"EPA", "EDR_2021", "ELEMENTO_PEREQUATIVO"}
+        edr = {"EDR_2011", "EDR_2011_SEZIONE_SECONDA"}
+        assert codes.pop("Q") == every | edr | {"IND_FUN"}
+        assert codes.pop("4J") == every
+        assert codes.pop("6J") == every
         junior = {a.code: a for a in ccnl.level_by_code("6J").fixed_allowances}
         assert junior["EDR_2021"].monthly.value_at(date(2025, 11, 1)) == Decimal("7.58")
-        assert all(c == {"EPA", "EDR_2021", "EDR_2011"} for c in codes.values())
+        assert all(c == every | edr for c in codes.values())
         quadro = {a.code: a for a in ccnl.level_by_code("Q").fixed_allowances}[
             "IND_FUN"
         ]

@@ -639,6 +639,28 @@
         "findings": [
           "The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause names both ratei. The amount does not change."
         ]
+      },
+      {
+        "id": "2026-12-23-gpt-ortofrutticoli-agrumari-notice-pay",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.notice.tfr_base",
+          "work_rules.notice.provenance"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Ortofrutticolo-Agrumario-2025-FLAI.pdf",
+            "sha256": "0264d1857a1f61cf0ff2e4028e78cb6e7d5c74ca133b765acef993dd2edfa38e"
+          }
+        ],
+        "findings": [
+          "Confirmed: art. 94 names the ratei of the 13th and the 14th, art. 92 gives the debt of the worker the same amount, art. 95 keeps the indemnity out of the TFR."
+        ]
       }
     ]
   },
@@ -3019,7 +3041,7 @@
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Ortofrutticolo-Agrumario-2025-FLAI.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "34e1226e8efca7452ceb5b12f78d6dc11e79a064675b2f10cbd594b28987d1e7",
+    "source_hash": "cfb50358699fe66bb3b9842dae5aa7410e70766e08a41737e738240e86031c42",
     "source_type": "contracting_party"
   },
   "work_rules": {

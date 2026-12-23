@@ -57,7 +57,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-08-06 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -73,6 +73,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-15 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:night_holiday], bands[3:rest_day], bands[4:day_shift], bands[5:night_shift], bands[6:night_holiday_shift].<br>Left out: bands[7:holiday]: quote skipped; travel: kind bands applied by hand. |
 | 2026-12-13 | gpt-6-sol (ai) | Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked: Tabella 4 of the CCNL Funzioni Centrali of 6 August 2026 (PDF p. 67), text layer, against the research of a separate model session. | confirmed | - `PII4S` — MATCH: 2025/2026/2027 monthly salary, dates, and agency scope; internal order not prescribed. - `PII4` — MATCH: 2025/2026/2027 monthly salary, dates, and agency scope; internal order not prescribed. - `PII3` — MATCH: 2025/2026/2027 monthly salary, dates, and agency scope; internal order not prescribed. - `PII2` — MATCH: 2025/2026/2027 monthly salary, dates, and agency scope; internal order not prescribed. - `PII1` — MATCH: 2025/2026/2027 monthly salary, dates, and agency scope; internal order not prescribed. - `ISPETTORE_SPECIALISTA` — MATCH: table-row salary, dates, and agency scope; new profile title applies only since 2025-10-01; internal ladder/order not prescribed. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 28 cc. 4, 7 and 9 (PDF pp. 44-45): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva). | corrected | The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause does not name the 13th: the rateo rests on the civil code, and the opposite reading is written next to it. The amount does not change. |
+| 2026-12-23 | gpt-6-sol (ai) | Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text. | flagged | Not confirmed by the text, nor denied: the clause does not say whether the ratei of the extra months enter. The run counts them by art. 2121 c.c., which the model was not given. The 13th is named only in the yearly pay of art. 29 c. 2 c).<br>Silent on the indemnity in the TFR base: out of it, as the file has it by default. |
 
 ## Salary table
 

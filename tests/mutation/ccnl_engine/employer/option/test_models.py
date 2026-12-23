@@ -27,7 +27,7 @@ def _option(*choices: str, default: str | None = None) -> EmployerOption:
 
 
 def test_the_engine_knows_the_patron_permits_option() -> None:
-    """Art. 60 c. 7, art. 43 G, TPL 2024 and Industria turistica art. 331."""
+    """Logistica arts. 38 and 60, art. 43 G, TPL 2024, Industria turistica art. 331."""
     assert dict(KNOWN_OPTIONS) == {
         PATRON_PERMITS: frozenset({"holiday", "permits"}),
         "short_sickness_deductions": frozenset({"applied", "not_applied"}),
@@ -38,6 +38,7 @@ def test_the_engine_knows_the_patron_permits_option() -> None:
             "paid_leave",
         }),
         "seasonal_business": frozenset({"ordinary", "seasonal"}),
+        "equalisation_element": frozenset({"not_due", "no_agreement"}),
     }
     assert (PATRON_PERMITS, PATRON_HOLIDAY, PATRON_REPLACED) == (
         "patron_permits",
@@ -96,9 +97,10 @@ def test_the_parameters_reject_an_unknown_option() -> None:
 
 
 def test_logistica_viaggiante_declares_the_holiday_as_default() -> None:
-    """The holiday is the base case of art. 60 c. 1 b) 12)."""
+    """The holiday is the base case of art. 60 c. 1 b) 12), of the travelling staff."""
     ccnl = load_ccnl("logistica-trasporto-confetra-viaggiante")
     option = ccnl.parameters.employer_options[PATRON_PERMITS]
     assert option.choices == ("holiday", "permits")
     assert option.default == "holiday"
-    assert load_ccnl("logistica-trasporto-confetra").parameters.employer_options == {}
+    staff = load_ccnl("logistica-trasporto-confetra").parameters.employer_options
+    assert PATRON_PERMITS not in staff
