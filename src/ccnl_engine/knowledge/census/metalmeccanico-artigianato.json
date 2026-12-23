@@ -604,8 +604,8 @@
         "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_no_pay_past_the_normal_hours[level-1-direttivo-night]",
         "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_no_pay_past_the_normal_hours[level-1-direttivo-night-holiday]",
         "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_level_one_without_the_duties_keeps_its_overtime",
-        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_level_one_needs_the_duties_stated[weekday]",
-        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_level_one_needs_the_duties_stated[rest-day]"
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_level_one_is_paid_while_the_duties_are_not_stated[weekday]",
+        "tests/knowledge/ccnl_engine/working_time/test_metalmeccanico_artigianato_direttivi_text.py::test_level_one_is_paid_while_the_duties_are_not_stated[rest-day]"
       ],
       "remediation": "Ricontrollare il test al prossimo rinnovo."
     },

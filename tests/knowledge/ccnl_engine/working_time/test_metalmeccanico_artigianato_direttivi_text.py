@@ -22,7 +22,6 @@ import pytest
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.errors import MissingRequiredFactError
 from ccnl_engine.inputs import EmploymentPeriod
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.results import PeriodResult
@@ -85,8 +84,13 @@ def test_level_one_without_the_duties_keeps_its_overtime() -> None:
     assert _paid("1", _K.WEEKDAY) == [Decimal("60.14")]
 
 
-@pytest.mark.parametrize("kind", [_K.WEEKDAY, _K.REST_DAY], ids=["weekday", "rest-day"])
-def test_level_one_needs_the_duties_stated(kind: OvertimeKind) -> None:
-    """Without the roles nobody knows whether the article covers the worker."""
-    with pytest.raises(MissingRequiredFactError, match="roles is not stated"):
-        _paid("1", kind, None)
+@pytest.mark.parametrize(
+    ("kind", "pay"),
+    [(_K.WEEKDAY, "60.14"), (_K.REST_DAY, "69.76")],
+    ids=["weekday", "rest-day"],
+)
+def test_level_one_is_paid_while_the_duties_are_not_stated(
+    kind: OvertimeKind, pay: str
+) -> None:
+    """Paid as without the duties: a notice asks for the role."""
+    assert _paid("1", kind, None) == [Decimal(pay)]

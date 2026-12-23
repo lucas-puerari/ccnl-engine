@@ -14,6 +14,7 @@ from ccnl_engine.working_time.inputs import (
     ShiftWorkEvent,
 )
 from ccnl_engine.working_time.overtime.day.rules import DayEvents
+from ccnl_engine.working_time.overtime.exclusion import role_exclusions
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
@@ -57,6 +58,9 @@ class CCNLOvertimeBands:
             threshold of hours, if any.
         unstated_role_kinds: Work kinds a band of a role pays apart, when the
             worker's roles are not stated: an event of them is blocked.
+        unstated_exclusions: Bands that pay nothing to a role, when the
+            worker's roles are not stated: an event of their kinds is paid
+            as that of a worker without the role, with a notice.
         annual_limits: Yearly limits of the overtime and elastic hours.
         patterned: Whether the worker has a vertical or mixed part time.
         day: The work of the run, which places each overtime event among
@@ -77,6 +81,7 @@ class CCNLOvertimeBands:
     annual_limits: AnnualLimits | None = None
     patterned: bool = False
     day: DayEvents = field(default_factory=DayEvents)
+    unstated_exclusions: tuple[OvertimeBand, ...] = ()
 
     @classmethod
     def of(
@@ -100,9 +105,8 @@ class CCNLOvertimeBands:
         rules = ccnl.work_rules
         supplements = None if rules is None else rules.time_supplements
         every = () if supplements is None else supplements.overtime_bands
-        bands, unstated = for_roles(
-            tuple(b for b in every if not b.levels or level_code in b.levels), roles
-        )
+        own = tuple(b for b in every if not b.levels or level_code in b.levels)
+        bands, unstated = for_roles(own, roles)
         share = None if supplements is None else supplements.overtime_bank_share
         source = None if supplements is None else supplements.overtime_bank_provenance
         quota = None if supplements is None else supplements.overtime_exempt_quota
@@ -126,6 +130,7 @@ class CCNLOvertimeBands:
             multiweek,
             unstated,
             limits,
+            unstated_exclusions=role_exclusions(own) if roles is None else (),
         )
 
     @classmethod
@@ -240,14 +245,16 @@ def for_roles(
         The bands of no role, less those a band of a held role replaces (the
         same kinds and thresholds), with the bands of the held roles; and,
         when ``roles`` is not stated, the work kinds the bands of a role pay,
-        whose events are then blocked.
+        whose events are then blocked.  A band that pays nothing to the role
+        blocks none (:func:`role_exclusions`).
     """
     named = [b for b in bands if b.role is not None]
     general = tuple(b for b in bands if b.role is None)
     if not named:
         return bands, frozenset()
     if roles is None:
-        return general, frozenset(k.value for b in named for k in b.applies_to_kinds)
+        paid = [b for b in named if b not in role_exclusions(bands)]
+        return general, frozenset(k.value for b in paid for k in b.applies_to_kinds)
     held = tuple(b for b in named if b.role in roles)
     replaced = {_key(b) for b in held}
     return tuple(b for b in general if _key(b) not in replaced) + held, frozenset()

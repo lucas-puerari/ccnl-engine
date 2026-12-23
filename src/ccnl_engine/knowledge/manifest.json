@@ -4121,7 +4121,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "a8a1acb63ac9306d85cd574856d80fba65602d237864f7af5e83196314f01b8e",
+      "source_hash": "f816dca5208441562e090bc2dd97e95991751a79edb9ef3489535fda98fc6ec4",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/metalmeccanico-artigianato.json.gz",
