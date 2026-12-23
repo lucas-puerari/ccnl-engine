@@ -453,7 +453,7 @@ only when it could change a day the run pays:
 | `sickness_hospital_stay_not_modelled` | a reduced day of a CCNL whose hospital rule is not in the bundle | not modelled |
 | `sickness_serious_illness_unknown` | a reduced day of a CCNL that treats a particularly serious illness apart (Logistica art. 63: 18 months in full, outside the comporto; Concia art. 60 B: comporto 2, 3, 4 months longer) | `SicknessEpisode.serious_illness` |
 | `sickness_fixed_term_proportion` | a fixed-term contract (periods scaled to its length) of a CCNL whose clause is not in the bundle | not modelled |
-| `sickness_contract_months_unknown` | a fixed-term contract of a CCNL that scales the days in direct proportion (Federmeccanica: up to 24 months, over 36), past the days of a contract of one month | `FixedTerm.planned_months` |
+| `sickness_contract_months_unknown` | a fixed-term contract of a CCNL that scales the days in direct proportion (Federmeccanica: up to 24 months, over 24), past the days of a contract of one month | `FixedTerm.planned_months` |
 
 An import without `sickness_known_from` lists the sickness of its tax year
 only, from 1 January; the engine's own chained state lists every sick day

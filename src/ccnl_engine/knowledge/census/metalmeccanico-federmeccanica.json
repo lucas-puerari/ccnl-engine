@@ -52,11 +52,12 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_fixed_term_text.py::test_past_24_months_the_days_are_whole",
+        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_fixed_term_text.py::test_from_24_months_the_days_are_whole",
         "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_fixed_term_text.py::test_six_months_of_contract",
-        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_fixed_term_text.py::test_the_length_is_asked"
+        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_fixed_term_text.py::test_the_length_is_asked",
+        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_fixed_term_text.py::test_twelve_months_of_contract"
       ],
-      "remediation": "Recheck that six months of contract have 21 days of whole pay and 31 of comporto, 46 the prolungato, and that a contract of more than 24 months has those of its seniority."
+      "remediation": "Recheck that six months of contract have 31 days of whole pay and 46 of comporto, 69 the prolungato, and that from 24 months the days are whole. Read over 24 months; over 36 the whole pay would last 21 days."
     },
     {
       "id": "leave_permits_of_a_longer_week",

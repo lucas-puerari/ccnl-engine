@@ -21,13 +21,13 @@ if TYPE_CHECKING:
     from ccnl_engine.sickness.day.models import SickPayRules
 
 _EPISODE = SicknessEpisode("a", date(2026, 3, 2), date(2026, 3, 5))
-#: The days of a contract of one month: 4 of whole pay, 6 of comporto.
+#: The days of a contract of one month: 6 of whole pay, 8 of comporto.
 _WITHIN = CumulationReport(
     band=SicknessSeniorityBand(
         seniority_months_from=0, full_pay_days=122, comporto_days=183
     ),
-    chain_days=4,
-    window_days=6,
+    chain_days=6,
+    window_days=8,
     reduced=False,
     seniority_reach=False,
     band_changes=False,
@@ -50,7 +50,7 @@ _METAL = "metalmeccanico-federmeccanica"
 
 @pytest.mark.parametrize(
     ("chain", "window"),
-    [pytest.param(5, 6, id="whole-pay"), pytest.param(4, 7, id="comporto")],
+    [pytest.param(7, 8, id="whole-pay"), pytest.param(6, 9, id="comporto")],
 )
 def test_the_length_is_asked_past_the_shortest_contract(
     chain: int, window: int

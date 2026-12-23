@@ -27,7 +27,9 @@ class ContractProportion(BaseModel):
 
     Attributes:
         months_until: Longest planned contract in proportion, in months.
-        whole_months: Months the days of the first band are whole at.
+        whole_months: Months the days of the first band are whole at.  The
+            clause does not say it: 24, the longest contract in proportion,
+            and not the 36 of the seniority, which pay fewer days.
         provenance: The clause.
     """
 

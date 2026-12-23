@@ -1,6 +1,6 @@
 """The sickness of a fixed-term contract in proportion to its length.
 
-Federmeccanica Titolo I art. 4: 122, 183 and 274 days over 36 months, for
+Federmeccanica Titolo I art. 4: 122, 183 and 274 days over 24 months, for
 contracts up to 24.
 """
 
@@ -27,16 +27,16 @@ def _cumulation(slug: str = "metalmeccanico-federmeccanica") -> SicknessCumulati
 @pytest.mark.parametrize(
     ("months", "full", "comporto", "prolonged"),
     [
-        pytest.param(1, 4, 6, 8, id="one"),
-        pytest.param(6, 21, 31, 46, id="six"),
-        pytest.param(12, 41, 61, 92, id="twelve-no-fraction-at-61"),
-        pytest.param(24, 82, 122, 183, id="the-longest"),
+        pytest.param(1, 6, 8, 12, id="one"),
+        pytest.param(6, 31, 46, 69, id="six"),
+        pytest.param(12, 61, 92, 137, id="twelve-no-fraction"),
+        pytest.param(24, 122, 183, 274, id="the-longest"),
     ],
 )
 def test_the_days_of_a_contract(
     months: int, full: int, comporto: int, prolonged: int
 ) -> None:
-    """12 months: 122 / 3 = 40.67, 183 / 3 = 61, 274 / 3 = 91.33."""
+    """12 months: 122 / 2 = 61, 183 / 2 = 91.5, 274 / 2 = 137."""
     own = _cumulation().in_proportion(months)
     assert [(b.full_pay_days, b.comporto_days) for b in own.bands] == [(full, comporto)]
     assert own.prolonged is not None
@@ -62,4 +62,4 @@ def test_no_comporto_prolungato_stays_none() -> None:
     """The bands alone are scaled."""
     own = _cumulation().model_copy(update={"prolonged": None}).in_proportion(6)
     assert own.prolonged is None
-    assert own.bands[0].full_pay_days == 21
+    assert own.bands[0].full_pay_days == 31

@@ -3452,7 +3452,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "78a2dc6a332315a72fd80b36416a68bd1f08a7a605cfcc02a6b6217eb85937c0",
+    "source_hash": "5d448df4843f466e266f81c4f006c9302eb5f15be5b86bde57da23e18ee828f3",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -5467,7 +5467,7 @@
         },
         "fixed_term_proportion": {
           "months_until": 24,
-          "whole_months": 36,
+          "whole_months": 24,
           "provenance": {
             "status": "verified",
             "location": {
@@ -5482,7 +5482,7 @@
               "section": "Sez. Quarta, Titolo I, Art. 4 A)",
               "quote": "Per i contratti con durata fino a 24 mesi, nell’ambito della durata dei contratti medesimi, i periodi di conservazione del posto e di trattamento economico previsti dall’articolo 2, Sezione Quarta - Titolo VI per i lavoratori con anzianità di servizio fino a 3 anni compiuti si applicano secondo il principio di proporzionalità diretta."
             },
-            "transformation": "The 183 days of comporto, the 274 of the comporto prolungato and the 122 of whole pay of the seniority up to three years, times the planned months of the contract over the 36 months of that seniority; a fraction is a whole day, in favour of the worker (the text does not say). The 36: the periods are those 'fino a 3 anni compiuti', and the CCNL of 5 February 2021 scaled them for contracts 'fino a 36 mesi', whole at 36 months; the renewal lowered the contracts scaled to 24 months and left the periods. The other reading, whole at 24 months, would give a contract of six months 31 days of whole pay in place of 21. The 61 days of a hospital stay are not of a seniority and stay whole.",
+            "transformation": "The 183 days of comporto, the 274 of the comporto prolungato and the 122 of whole pay of the seniority up to three years, times the planned months of the contract, its extensions included ('nell’ambito della durata dei contratti medesimi'), over 24, the longest contract in proportion; the days past those of whole pay are paid 80% to the end of the comporto. A fraction is a whole day, in favour of the worker (the text does not say). The clause does not say what the proportion is measured on, and no note or example of the parties does. Over 24 a contract of 24 months has the whole periods, like the one of 25 outside the clause: the reading more favourable to the worker. The other reading, over the 36 months of the seniority 'fino a 3 anni compiuti', would give a contract of six months 21 days of whole pay in place of 31, and one of 24 months 82 in place of 122. The CCNL of 5 February 2021 had the clause for contracts 'fino a 36 mesi', where both are the same number. The 61 days of a hospital stay are not of a seniority and stay whole.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
