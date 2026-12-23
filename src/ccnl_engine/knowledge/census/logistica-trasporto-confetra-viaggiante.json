@@ -788,11 +788,13 @@
         "section": "Sezione III Art. 9-11"
       },
       "discriminant": "cooperative_quarter (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for overtime_cooperative_quarter in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_logistica_travelling_common_part_text.py::test_the_hours_over_504_a_quarter_pay_one_hundred_and_thirty_percent"
+      ],
+      "remediation": "Recheck art. 9 c. 4 of the cooperative section at the next renewal"
     },
     {
       "id": "overtime_flat_bands",
@@ -1011,11 +1013,14 @@
         "section": "Art. 48 c. 7"
       },
       "discriminant": "gender_violence (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for paid_leave_gender_violence in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.insured_absence.gender_violence",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_logistica_travelling_common_part_text.py::test_the_fourth_and_fifth_month_are_paid_as_worked",
+        "tests/knowledge/ccnl_engine/absence/test_logistica_travelling_common_part_text.py::test_the_leave_ends_with_the_fifth_month"
+      ],
+      "remediation": "Recheck art. 48 cc. 5-9 at the next renewal"
     },
     {
       "id": "paid_leave_medical",
@@ -1088,11 +1093,14 @@
         "section": "Art. 22 c. 3"
       },
       "discriminant": "study (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for paid_leave_study in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.study_permits",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_logistica_travelling_common_part_text.py::test_the_study_permits_leave_the_pay_whole[thirty-a-year]",
+        "tests/knowledge/ccnl_engine/absence/test_logistica_travelling_common_part_text.py::test_the_study_permits_leave_the_pay_whole[two-hundred-in-three-years]"
+      ],
+      "remediation": "Recheck art. 22 cc. 2-3 and 6 at the next renewal"
     },
     {
       "id": "paid_leave_time_bank",
@@ -1588,11 +1596,13 @@
         "section": "Art. 10 c. 3"
       },
       "discriminant": "changed_rest (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for sunday_holiday_changed_rest in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_logistica_travelling_common_part_text.py::test_a_rest_moved_without_notice_pays_forty_percent"
+      ],
+      "remediation": "Recheck art. 10 c. 3 at the next renewal"
     },
     {
       "id": "sunday_holiday_coincident",
