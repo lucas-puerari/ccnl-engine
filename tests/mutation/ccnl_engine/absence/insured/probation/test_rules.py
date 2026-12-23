@@ -59,7 +59,7 @@ def _terms(*, apprentice: bool = True, until: date | None = _UNTIL) -> InsuredTe
 
 
 def test_the_last_day_of_the_probation_leaves_the_law_alone() -> None:
-    """Every pay of the CCNL goes, the holiday and the advance stay."""
+    """Every pay of the CCNL goes, the advance too; the holiday stays."""
     rules = _rules()
     left = probation_rules(rules, _terms(), _UNTIL)
 
@@ -68,11 +68,12 @@ def test_the_last_day_of_the_probation_leaves_the_law_alone() -> None:
     assert left.integration_bands == ()
     assert left.hourly_integration is None
     assert left.holiday == rules.holiday
-    assert left.advanced
+    assert rules.advanced
+    assert not left.advanced
 
 
 @pytest.mark.parametrize("apprentice", [True, False])
-def test_a_condition_on_everyone_takes_the_advance_too(*, apprentice: bool) -> None:
+def test_a_condition_on_everyone_reaches_every_contract(*, apprentice: bool) -> None:
     """Whatever the contract: INAIL pays the worker itself."""
     rules = _rules("everyone")
     terms = _terms(apprentice=apprentice)
@@ -82,12 +83,6 @@ def test_a_condition_on_everyone_takes_the_advance_too(*, apprentice: bool) -> N
     assert not left.advanced
     unstated = replace(terms, period=EmploymentPeriod(_HIRED))
     assert len(probation_issues(rules, unstated, _UNTIL)) == 1
-
-
-def test_a_clause_without_the_advance_does_not_gain_it() -> None:
-    """The condition only takes away."""
-    rules = _rules().model_copy(update={"advanced": False})
-    assert not probation_rules(rules, _terms(), _UNTIL).advanced
 
 
 @pytest.mark.parametrize(

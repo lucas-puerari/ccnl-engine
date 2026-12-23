@@ -3,12 +3,14 @@
 Federmeccanica, annex on the professional apprenticeship, art. 10: "per
 infortunio e malattia dell'apprendista non in prova, si applica quanto
 previsto dagli artt. 1 e 2" of the CCNL.  Autoscuole art. 23 D c. 1 keeps the
-treatment, advance of the INAIL indemnity included, for the "lavoratori non in
-prova" whatever their contract.  In the probation the law alone is
-due: the day of the injury whole, 60% of the pay of the waiting days and the
-INAIL indemnity.  The injury prolongs the probation by its length (art. 7 of
-the annex, D.Lgs. 104/2022 art. 7 c. 3), so one that starts in it stays in it
-to its end.  The top-up of a holiday has its own clause and stays.
+treatment for the "lavoratori non in prova" whatever their contract.  In both
+the clause of the advance of the INAIL indemnity is part of that treatment
+(Federmeccanica art. 1, pp. 156-157).  In the probation the law alone is due:
+the day of the injury whole, 60% of the pay of the waiting days and the INAIL
+indemnity, which INAIL pays to the worker itself.  The injury prolongs the
+probation by its length (art. 7 of the annex, D.Lgs. 104/2022 art. 7 c. 3), so
+one that starts in it stays in it to its end.  The top-up of a
+holiday has its own clause and stays.
 """
 
 from __future__ import annotations
@@ -53,7 +55,7 @@ def probation_rules(
             "integration_rate": None,
             "integration_bands": (),
             "hourly_integration": None,
-            "advanced": rules.advanced and rules.after_probation != "everyone",
+            "advanced": False,
         }
     )
 
