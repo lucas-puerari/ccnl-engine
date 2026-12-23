@@ -419,3 +419,19 @@ def test_a_month_by_the_hour_has_only_the_pay_as_limit() -> None:
     assert room is not None
     assert room.limit == _D(2600)
     assert not room.covered
+
+
+def test_a_leave_deducts_its_quota_within_the_room_of_the_month() -> None:
+    """2,600 by 26: 1-15 July is 13 days, 1,300; less room leaves less.
+
+    Without a room the leave deducts its quota; the one that takes the rest
+    of the month deducts all of the room.
+    """
+    chain = MonthlyPayChain(_D(2600), _D(0), ())
+    pay = MonthPay(chain, DailyQuota(DailyDivisorMethod.BY_26, _D(26)), 0, _D(0))
+    span = (_day(1, 7), _day(15, 7))
+    assert pay.taken(*span) == (_D(13), _D(1300))
+    assert replace(pay, room=_D(1400)).taken(*span) == (_D(13), _D(1300))
+    assert replace(pay, room=_D(900)).taken(*span) == (_D(13), _D(900))
+    rest = replace(pay, room=_D(1400), takes_rest=True)
+    assert rest.taken(*span) == (_D(13), _D(1400))
