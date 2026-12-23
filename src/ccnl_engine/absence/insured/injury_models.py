@@ -130,6 +130,9 @@ class InjuryRules(BaseModel):
             contrattuali" after the 180th day).
         extra_month_bands: Those days by the seniority on the injury day,
             counted over the injuries of 365 days, in place of one limit.
+        extra_months_withheld: Whether the part of the INAIL indemnity for
+            the ratei of the extra months is withheld when they are paid
+            (Autoscuole art. 23 D c. 5).
         provenance: Source of the clause.
     """
 
@@ -139,6 +142,7 @@ class InjuryRules(BaseModel):
     extra_months_until: int | None = Field(default=None, ge=1)
     extra_month_bands: tuple[InjuryExtraMonthBand, ...] = ()
     inail_indemnity: bool = True
+    extra_months_withheld: bool = False
     carenza_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     integration_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     integration_bands: tuple[InjuryIntegrationBand, ...] = ()

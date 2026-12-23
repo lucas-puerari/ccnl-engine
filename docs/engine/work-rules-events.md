@@ -125,7 +125,12 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   waiting-period rate (60% by law), from the fourth day the INAIL
   indemnity, 60% of the daily base to the ninetieth day and 75% after it
   (`work_injury_item` when the CCNL makes the employer advance it), and the
-  CCNL top-up.
+  CCNL top-up. Where the CCNL withholds the part of the indemnity for the 13th
+  and 14th when it pays them (`extra_months_withheld`), the caller states their
+  daily pay in the INAIL base (`WorkInjuryEvent.inail_extra_months_pay`): the
+  run pays that part and records it for the extra months. The engine never
+  derives it: without it the run has a `missing_fact` notice and withholds
+  nothing.
 
 A top-up on the net pay grosses the insurer share up by the worker's INPS
 rate. A month whose employed days are all indemnified (after the injury

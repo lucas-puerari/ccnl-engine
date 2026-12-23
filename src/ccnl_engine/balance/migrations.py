@@ -237,6 +237,22 @@ def _nothing_settled(tree: object) -> object:
     return migrated
 
 
+def _insurer_ratei_unknown(tree: object) -> object:
+    """Add the insurer ratei of schema 27 to the windows of a schema 26 state.
+
+    A state of schema 26 kept no part of the INPS and INAIL indemnities for
+    the ratei: not known, so the run that pays them withholds nothing.
+
+    Returns:
+        A copy of ``tree`` whose windows hold ``None``.
+    """
+    migrated: Any = copy.deepcopy(tree)
+    accrual = migrated["fields"]["accrual"]["fields"]
+    for window in accrual["extra_month_windows"]["$tuple"]:
+        window["fields"]["insurer_ratei"] = None
+    return migrated
+
+
 #: The step from each schema version to the next, keyed by the version it reads.
 #: A bump of :attr:`PeriodState.SCHEMA_VERSION` comes with the step from the previous
 #: one, so a stored state stays readable (a test holds every version from the first).
@@ -253,4 +269,5 @@ STATE_MIGRATIONS: Mapping[int, StateMigration] = MappingProxyType({
     23: _certificate_length_unknown,
     24: _no_notice_spans,
     25: _nothing_settled,
+    26: _insurer_ratei_unknown,
 })

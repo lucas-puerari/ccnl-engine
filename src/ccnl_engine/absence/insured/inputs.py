@@ -32,6 +32,7 @@ __all__ = [
 _MATERNITY = "maternity_leave"
 _INJURY = "workplace_injury"
 _PATERNITY = "paternity_leave"
+_ZERO = Decimal(0)
 #: Most working days of a paternity leave: those of a multiple birth.
 #: Twenty statutory days of a multiple birth and the days a CCNL adds.
 _MAX_PATERNITY_DAYS = 25
@@ -265,16 +266,22 @@ class WorkInjuryEvent:
     Attributes:
         injury_on: Day of the injury, paid in full by the employer.
         ended_on: Last day of the inability.
+        inail_extra_months_pay: Daily pay of the 13th and the further extra
+            months in the INAIL base; ``None`` unknown (a notice if withheld).
 
     Raises:
-        InvalidInputError: When a day is not a date or the inability ends
-            before the injury.
+        InvalidInputError: When a field is not of its type or the inability
+            ends before the injury.
     """
 
     injury_on: date
     ended_on: date
+    inail_extra_months_pay: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
+        path = "WorkInjuryEvent.inail_extra_months_pay"
+        value = self.inail_extra_months_pay
+        require_decimal(value, path, feature=_INJURY, minimum=_ZERO, optional=True)
         for name in ("injury_on", "ended_on"):
             require_date(
                 getattr(self, name), f"WorkInjuryEvent.{name}", feature=_INJURY

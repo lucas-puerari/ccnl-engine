@@ -40,7 +40,7 @@ amounts are `Decimal` values in EUR, validated on construction.
 | `MealIndennityEvent` | `event_date`, `days` | Days of the month a domestic worker on 6 or more hours with continuous presence is owed a meal the employer does not give (CCNL lavoro domestico art. 14 c. 8): the engine pays its valore convenzionale, `CCNLParameters.meal_indennity_daily` (Tabella F 2026: 2.33), times the days |
 | `NursingRestEvent` | `hours` (`LeaveHours`: `day`, `hours`), `child_born_on` | Hours of daily rest in the first year of a child (D.Lgs. 151/2001 artt. 39-41); the engine deducts them at the CCNL hourly base and pays them back in full as the INPS indemnity it advances; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
 | `ExtraordinaryLeaveEvent` | `started_on`, `ended_on`, `last_fixed_pay` | Extraordinary leave to assist a person with a serious disability (D.Lgs. 151/2001 art. 42 c. 5); the engine deducts the days and pays the INPS indemnity it advances, up to the yearly maximum; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
-| `WorkInjuryEvent` | `injury_on`, `ended_on` | Temporary inability after a work injury; the engine derives the deduction, the waiting period, the INAIL indemnity (advanced or not) and the CCNL top-up; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
+| `WorkInjuryEvent` | `injury_on`, `ended_on`, `inail_extra_months_pay` | Temporary inability after a work injury; the engine derives the deduction, the waiting period, the INAIL indemnity (advanced or not) and the CCNL top-up; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
 | `SickLeaveEvent` | `amount`, `sick_days`, `waiting_period_days` | Sick pay the caller computed: an override of the engine, never payable; INPS and IRPEF, no TFR |
 | `FringeEvent` | `amount` | Fringe benefit (art. 51 c. 3 TUIR); exempt while the year total stays within the threshold, then the whole year total is taxable; see [Fringe benefits](work-rules-events.md#fringe-benefits) |
 | `WelfareEvent` | `amount` | Welfare benefit; exempt from INPS and IRPEF, no TFR |
@@ -353,6 +353,16 @@ back the INPS share as `sickness_inps_item` (outside the contribution base,
 the days are covered by figurative contributions) and the employer share
 and carenza pay as `sickness_item`. TFR keeps the full monthly pay (art.
 2120 c. 3 c.c.).
+
+A CCNL may set only the part of the indemnity for the monthly pay against the
+employer share and withhold the part for the 13th and 14th when it pays them
+(`counted_indemnity: monthly_pay`, Autoscuole art. 23 D cc. 3-6). The run of
+the illness records that part in the window of each extra month
+(`ExtraMonthWindow.insurer_ratei`); the run that pays the extra month, or the
+last one of the employment, withholds it in one line (`insurer_ratei_<run>`),
+out of the INPS and IRPEF bases, not of the TFR. An illness after the extra
+month is paid is withheld by its own run. A part not known is a notice,
+`insurer_ratei_unknown`, and nothing is withheld.
 
 The closing state records each episode up to its last processed day
 (`EmploymentAccrualState.sickness_episodes`); `OpeningBalances` takes the

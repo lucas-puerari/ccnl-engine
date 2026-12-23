@@ -15,6 +15,8 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "net_income_biennio": "PriorYearTaxFacts.net_income_biennio",
     "agricultural_zone": "EmployerProfile.agricultural_zone",
     "inail_rate": "EmployerProfile.inail_rate",
+    "inail_extra_months_pay": "WorkInjuryEvent.inail_extra_months_pay",
+    "insurer_ratei": "ImportedRatei.insurer_ratei",
     "agreement_signed_on": "BonusEvent.agreement_signed_on",
     "allocation_pct": "Dependent.allocation_pct",
     "category": "Employment.category",

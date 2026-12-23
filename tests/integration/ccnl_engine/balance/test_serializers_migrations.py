@@ -203,3 +203,15 @@ def test_a_window_before_schema_23_carries_no_weight() -> None:
     migrated: Any = STATE_MIGRATIONS[22](tree)
     windows = migrated["fields"]["accrual"]["fields"]["extra_month_windows"]
     assert windows == {"$tuple": [{"fields": {"matured": "6", "weighted": None}}]}
+
+
+def test_a_window_before_schema_27_does_not_know_its_insurer_ratei() -> None:
+    """Every window of schema 26 gains an unknown part: nothing is made up."""
+    tree = json.loads(_stored(26))["state"]
+    accrual = tree["fields"]["accrual"]["fields"]
+    accrual["extra_month_windows"] = {"$tuple": [{"fields": {"matured": "6"}}]}
+
+    migrated: Any = STATE_MIGRATIONS[26](tree)
+    windows = migrated["fields"]["accrual"]["fields"]["extra_month_windows"]
+    assert windows == {"$tuple": [{"fields": {"matured": "6", "insurer_ratei": None}}]}
+    assert accrual["extra_month_windows"] == {"$tuple": [{"fields": {"matured": "6"}}]}

@@ -39,6 +39,7 @@ from ccnl_engine.contribution.exemption.social import social_relief
 from ccnl_engine.contribution.minimum_base.services import run_minimum_base
 from ccnl_engine.decision.rules import contract_decisions_for_run
 from ccnl_engine.extra_month.decision.services import accrual_decisions
+from ccnl_engine.extra_month.insurer.services import withheld_ratei
 from ccnl_engine.extra_month.settlement.run import run_settlement
 from ccnl_engine.fund.assistance.policies import assistance_decision
 from ccnl_engine.fund.health.run import run_funds
@@ -154,6 +155,7 @@ def run_events(ctx: RunContext) -> RunEvents:
         loyalty_award(ctx),
         holiday_bonus(ctx),
         season_end_bonus(ctx),
+        withheld_ratei(ctx, events.totals),
     ) + paid
     totals = events.totals
     for part in parts:
