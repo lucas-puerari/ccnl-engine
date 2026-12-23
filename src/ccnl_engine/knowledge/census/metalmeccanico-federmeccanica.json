@@ -254,6 +254,26 @@
       "remediation": "Recheck 485 with the June pay by the months of the year before, out of the TFR base, for a firm without company bargaining. The lower figure of a worker paid above the CCNL has no test here."
     },
     {
+      "id": "fixed_term_absence_proportion",
+      "institute": "sickness",
+      "variant": "fixed_term_proportion",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. I art. 4 A), p. 47"
+      },
+      "discriminant": "FixedTerm.planned_months",
+      "rule": "work_rules.sickness_rules.cumulation.fixed_term_proportion",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_fixed_term_text.py::test_from_24_months_the_days_are_whole",
+        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_fixed_term_text.py::test_six_months_of_contract",
+        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_fixed_term_text.py::test_the_length_is_asked",
+        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_fixed_term_text.py::test_twelve_months_of_contract"
+      ],
+      "remediation": "Recheck that six months of contract have 31 days of whole pay and 46 of comporto, 69 the prolungato, and that from 24 months the days are whole. Read over 24 months; over 36 the whole pay would last 21 days."
+    },
+    {
       "id": "gender_violence_leave",
       "institute": "violence_leave",
       "variant": "six_months",

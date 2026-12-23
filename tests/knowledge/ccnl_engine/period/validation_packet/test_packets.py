@@ -98,6 +98,8 @@ _PROVIDED = {
     "metalmeccanico-federmeccanica_termination": (
         "base_salary",
         "employee_contributions",
+        "employer_contributions",
+        "employer_cost",
         "gross",
         "net",
         "tax",
