@@ -14,7 +14,10 @@ if TYPE_CHECKING:
     from ccnl_engine.variable_pay.models import RelocationRules, TravelAllowanceRules
     from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
     from ccnl_engine.variable_pay.travel.terms import TravelTerms
-    from ccnl_engine.working_time.travel.relocation.models import RelocationMonths
+    from ccnl_engine.working_time.travel.relocation.models import (
+        RelocationMonths,
+        RelocationShare,
+    )
 
 __all__ = ["RelocationAssessment", "family_daily", "relocated", "relocation_assessment"]
 
@@ -43,9 +46,8 @@ def relocated(
         return _trip(event, terms)
     rules = terms.resolved(event.event_date)
     share = None if rules is None else rules.relocation_share
-    if share is not None and event.daily_amount is None:
-        daily = terms.monthly("pay") * share.rate / share.divisor
-        return replace(event, days=min(event.days, share.max_days), daily_amount=daily)
+    if share is not None:
+        return _shared(event, terms, share)
     if rules is not None and rules.relocation_months and event.daily_amount is None:
         return _months_paid(event, rules.relocation_months, terms.monthly("pay"))
     clause = None if rules is None else rules.relocation_days
@@ -58,6 +60,31 @@ def relocated(
         else clause.alone
     )
     return replace(event, days=days, dependants=0, dependent_children=0)
+
+
+def _shared(
+    event: TravelAllowanceEvent, terms: TravelTerms, share: RelocationShare
+) -> TravelAllowanceEvent:
+    """Return a transfer the CCNL pays a share of the monthly pay.
+
+    Returns:
+        ``event`` with the TFR rule of the clause when it states none and,
+        unless it states its own amount, the diaria and the days of the
+        share, the family's part included when the clause sets one.
+    """
+    if event.tfr_base is None and share.tfr_base is not None:
+        event = replace(event, tfr_base=share.tfr_base)
+    if event.daily_amount is not None:
+        return event
+    daily = terms.monthly("pay", share.excluded) * share.rate / share.divisor
+    days = min(event.days, share.max_days)
+    if share.family_share is None:
+        return replace(event, days=days, daily_amount=daily)
+    family = event.dependants + event.dependent_children
+    daily *= 1 + share.family_share * family
+    return replace(
+        event, days=days, daily_amount=daily, dependants=0, dependent_children=0
+    )
 
 
 def _months_paid(
@@ -94,7 +121,9 @@ def _trip(
     if event.relocation or event.daily_amount is not None or terms is None:
         return event
     rules = terms.resolved(event.event_date)
-    if rules is None or rules.relocation_share is None or rules.daily_share is not None:
+    if rules is None or rules.relocation_share is None:
+        return event
+    if rules.bands or rules.daily_share is not None:
         return event
     msg = "the CCNL of the run pays a diaria of transfers alone: state daily_amount"
     raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
