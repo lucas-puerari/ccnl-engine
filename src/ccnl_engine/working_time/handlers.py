@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 from decimal import Decimal
 
+from ccnl_engine.absence.month.services import nothing_left
 from ccnl_engine.absence.named.rules import tfr_goes_on
 from ccnl_engine.absence.tfr.rules import tfr_beside_deduction
 from ccnl_engine.decision.models import CalculationDecision, CalculationIssue
@@ -219,3 +220,16 @@ def _handle_standard(
         issues=issues,
         limitations=limitations,
     )
+
+
+def _handle_absence(event: AbsenceEvent, ctx: _EventHandlerCtx) -> EventEffect:
+    """Deduct an unpaid absence, or record that the month has nothing left.
+
+    Returns:
+        The decision alone when the other suspensions of the month deduct all
+        of its pay, the effect of :func:`_handle_standard` otherwise.
+    """
+    nothing = nothing_left(event, ctx.hourly)
+    if nothing is not None:
+        return EventEffect(decisions=[nothing])
+    return _handle_standard(event, ctx)
