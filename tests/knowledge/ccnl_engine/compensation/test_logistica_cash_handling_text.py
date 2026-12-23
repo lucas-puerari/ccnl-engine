@@ -206,6 +206,19 @@ def test_the_base_counts_the_elemento_perequativo(ccnl: str) -> None:
     assert _cash(paid) == expected[ccnl]
 
 
+@_BOTH
+def test_the_base_counts_the_allowance_of_the_special_transports(ccnl: str) -> None:
+    """Art. 45 c. 2: 9.80% of the minimo is in the base too, as the 1.5%.
+
+    At 3rd Super (2124.32 + 193.10) x 4% = 92.70; at C3 (2145.56 + 193.22)
+    x 4% = 93.55.
+    """
+    paid = _run(ccnl, _HANDLER, options={"equalisation_element": "special_transport"})
+
+    expected = {_STAFF: Decimal("92.70"), _TRAVEL: Decimal("93.55")}
+    assert _cash(paid) == expected[ccnl]
+
+
 def test_the_hourly_base_and_the_holiday_quota() -> None:
     """The overtime hour counts it in section two; the quota of a Sunday never.
 
