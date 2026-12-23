@@ -66,6 +66,37 @@ def test_each_worker_of_a_shared_job_is_paid_by_the_hours(
     assert extra.period_gross == Decimal(thirteenth)
 
 
+@pytest.mark.census("lavoro-domestico-convivente")
+@pytest.mark.parametrize(
+    ("hours", "base", "tfr", "thirteenth"),
+    [(30, "546.20", "55.26", "746.00"), (24, "436.96", "47.17", "636.76")],
+)
+def test_a_shared_live_in_job_is_paid_by_the_share_of_its_hours(
+    hours: int, base: str, tfr: str, thirteenth: str
+) -> None:
+    """Art. 8 c. 4, two workers of level B on one job of 54 weekly hours.
+
+    983.16 x 30 / 54 = 546.20 and 983.16 x 24 / 54 = 436.96: with the hours of
+    the job stated no full time is missing.  Board and lodging stay whole, the
+    reading for two workers who both live in: (546.20 + 199.80) / 13.5 = 55.26.
+    """
+    week, job = Decimal(hours), Decimal(54)
+    month = domestic_month(_LIVE_IN, "B", 3, weekly_hours=week, job_hours=job)
+    extra = domestic_month(
+        _LIVE_IN,
+        "B",
+        12,
+        weekly_hours=week,
+        job_hours=job,
+        run=PayrollRun.thirteenth(2026, 12),
+    )
+
+    assert _items(month, "base_salary_earning") == [Decimal(base)]
+    assert _items(month, "tfr_accrual_item") == [Decimal(tfr)]
+    assert extra.period_gross == Decimal(thirteenth)
+    assert "full_time_hours_unknown" not in {i.code for i in month.issues}
+
+
 def test_a_shared_job_stays_within_the_thirty_hours() -> None:
     """Art. 14 c. 2: Tabella B is for a job of at most 30 weekly hours."""
     with pytest.raises(InvalidInputError, match="shared job has 31") as error:

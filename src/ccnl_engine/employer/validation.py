@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Mapping
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -95,6 +95,29 @@ def _frozen_options(options: object) -> FrozenDict[str, str]:
         )
         raise InvalidInputError(msg, field=field, feature=_FEATURE)
     return FrozenDict(options)
+
+
+def _frozen_joinings(joined: object) -> FrozenDict[str, date]:
+    """Return the days the firm joined its funds as an immutable mapping.
+
+    Returns:
+        The days by fund code.
+
+    Raises:
+        InvalidInputError: When ``joined`` is not a mapping of non-blank
+            strings to dates.
+    """
+    field = "EmployerProfile.funds_joined_on"
+    if not isinstance(joined, Mapping) or not all(
+        isinstance(code, str)
+        and code.strip()
+        and isinstance(day, date)
+        and not isinstance(day, datetime)
+        for code, day in joined.items()
+    ):
+        msg = f"{field} must map fund codes to dates; got {joined!r}"
+        raise InvalidInputError(msg, field=field, feature=_FEATURE)
+    return FrozenDict(joined)
 
 
 def _frozen_shares(shares: object) -> FrozenDict[str, Decimal]:
@@ -188,6 +211,7 @@ def normalised_fields(profile: EmployerProfile) -> dict[str, object]:
         fixed[name] = value
     _validate_patron_day(profile.patron_saint_day)
     fixed["options"] = _frozen_options(profile.options)
+    fixed["funds_joined_on"] = _frozen_joinings(profile.funds_joined_on)
     fixed["territorial_shares"] = _frozen_shares(profile.territorial_shares)
     fixed["inail_rate"] = _inail_rate(profile.inail_rate)
     require_int(

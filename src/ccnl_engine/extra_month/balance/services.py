@@ -26,7 +26,7 @@ from ccnl_engine.extra_month.models import ExtraMonthAccrual
 from ccnl_engine.extra_month.parental.services import own_days as _own
 from ccnl_engine.extra_month.qualification.services import (
     month_accrual_rule,
-    non_accruing_days,
+    run_non_accruing_days,
     unknown_accrual_days,
 )
 from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
@@ -136,7 +136,7 @@ def month_window(
     plan = request.plan_accrual_days
     non_accruing = days(
         () if before is None else before.non_accruing_days,
-        non_accruing_days(request.events, ctx.contract.ccnl, request.seniority)
+        run_non_accruing_days(request, ctx.contract.ccnl)
         | (plan.non_accruing if plan else frozenset()),
     )
     own = days(before.kind_non_accruing_days if before else (), _own(ctx, extra))

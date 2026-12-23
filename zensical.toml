@@ -18,6 +18,7 @@ nav = [
     ]},
     { "Work rules" = [
       { "Overtime, absence and leave" = "engine/work-rules.md" },
+      { "Sickness base and episodes" = "engine/work-rules-sickness.md" },
       { "Other events" = "engine/work-rules-events.md" },
     ]},
     { "Tax" = [
