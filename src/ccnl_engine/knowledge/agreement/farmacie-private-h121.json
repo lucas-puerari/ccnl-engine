@@ -416,6 +416,29 @@
           "Confirmed: art. 69 names the ratei of the 13th and the 14th for the employer, and art. 79 keeps the indemnity out of the TFR.",
           "Art. 75 does not name the ratei for the debt of the worker and does not exclude them in words: open, with the two readings the file records."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-month-of-leave",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The month served in part of the ferie and of the permits: Art. 51, PDF p. 23 (page images).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.ferie_accrual.month_credit",
+          "work_rules.leave_rules.permits.ex_festivita.month_credit",
+          "work_rules.leave_rules.permits.rol.month_credit"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+            "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+          }
+        ],
+        "findings": [
+          "Art. 51 counts as a whole month a fraction of more than 15 days 'a tutti gli effetti contrattuali': the file left it open or asked for a month served whole."
+        ]
       }
     ]
   },
@@ -1985,7 +2008,7 @@
     "effective_until": null,
     "source": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "937ccce2be8e094f1f971c1f92542d341b2fea8134d0e2644af390d1ac033b7a",
+    "source_hash": "fd2f4fadad9242d7007d8fa1864a4d480b4ac6651f1a63c202a163255b01d4a4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2588,7 +2611,7 @@
         }
       },
       "ferie_accrual": {
-        "month_credit": null,
+        "month_credit": "more_than_half",
         "provenance": {
           "status": "verified",
           "location": {
@@ -2614,7 +2637,8 @@
             "verification_status": "verified",
             "review_id": "2026-10-31-ai-leave-accrual"
           },
-          "note": "Twelfths of the 26 days per month of effective service. The text does not say how a month served in part counts for the ferie (the fifteen-day rule of Art. 51 is the seniority): month_credit is left open, so a partial month accrues nothing and the balance is marked inexact."
+          "note": "Twelfths of the 26 days per month of effective service.",
+          "transformation": "A fraction of month of more than 15 days counts as a whole month (more_than_half): Art. 51 (PDF p. 23): 'Le frazioni di anno sono computate a tutti gli effetti contrattuali per dodicesimi, computando come mese intero le frazioni di mese superiori a 15 giorni.' The clause of the ferie counts the months 'di effettivo servizio prestato' and gives no rule of its own for a month served in part."
         }
       },
       "permits": [
@@ -2625,7 +2649,7 @@
               "hours": "32"
             }
           ],
-          "month_credit": null,
+          "month_credit": "more_than_half",
           "provenance": {
             "status": "derived",
             "location": {
@@ -2651,7 +2675,7 @@
               "verification_status": "verified",
               "review_id": "2026-10-31-ai-leave-accrual"
             },
-            "transformation": "32 hours = the 4 abolished festivities times a working day of 8 hours: the clause grants the hours in groups of 4 or 8 in place of the 4 festivities and states no total. Accrued in full by every worker (the ramp of the hires from 1 November 2021 keeps 'il godimento delle ore di permesso di cui al primo comma'). The text read states no month rule for these hours (the Nota a verbale defines the 'prestazioni lavorative ridotte' without a clause on their twelfths): a partial month accrues nothing and the balance is marked inexact."
+            "transformation": "32 hours = the 4 abolished festivities times a working day of 8 hours: the clause grants the hours in groups of 4 or 8 in place of the 4 festivities and states no total. Accrued in full by every worker (the ramp of the hires from 1 November 2021 keeps 'il godimento delle ore di permesso di cui al primo comma'). A fraction of month of more than 15 days counts as a whole month (more_than_half): Art. 51 (PDF p. 23): 'Le frazioni di anno sono computate a tutti gli effetti contrattuali per dodicesimi, computando come mese intero le frazioni di mese superiori a 15 giorni.' The clause of these hours has no month rule of its own."
           }
         },
         {
@@ -2661,7 +2685,7 @@
               "hours": "40"
             }
           ],
-          "month_credit": null,
+          "month_credit": "more_than_half",
           "ramp": {
             "hired_after": "2021-10-31",
             "headcount_max": 40,
@@ -2732,7 +2756,8 @@
               "verification_status": "verified",
               "review_id": "2026-10-31-ai-leave-accrual"
             },
-            "note": "40 hours a year for any employer. Part time: 'detti permessi competono proporzionalmente all’orario contrattuale individuale' (Art. 24). No month rule stated: a partial month accrues nothing and the balance is marked inexact."
+            "note": "40 hours a year for any employer. Part time: 'detti permessi competono proporzionalmente all’orario contrattuale individuale' (Art. 24).",
+            "transformation": "A fraction of month of more than 15 days counts as a whole month (more_than_half): Art. 51 (PDF p. 23): 'Le frazioni di anno sono computate a tutti gli effetti contrattuali per dodicesimi, computando come mese intero le frazioni di mese superiori a 15 giorni.' The clause of these hours has no month rule of its own."
           }
         }
       ]

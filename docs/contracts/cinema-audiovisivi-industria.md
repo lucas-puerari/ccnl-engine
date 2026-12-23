@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-07-23 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -68,6 +68,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-06 | claude-opus-5-5 (ai) | FPLS fixed terms: IDIS 1%, 1.10% additional NASpI, the workers admitted, and the sickness and maternity ceiling of 120 euro a day. | corrected | Every fixed term owes the IDIS 1% and the 1.10% additional NASpI by maintainer decision of 2026-12-06 (circ. 56/2024 p. 8 code list): modelled, limitation fpls_fixed_term_rates closed.<br>The 120 euro daily ceiling of the fixed-term sickness and maternity contributions (circ. 6/2026 p. 11) is modelled as the net of the R808/R809 recovery by maintainer decision of 2026-12-06. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 2 of the Testo unificato of the CCNL of 23 July 2025, definitive signed text (PDF pp. 49-50, page images), with the classification for the levels of the fonici and capisquadra (pp. 6-8, page images). | corrected | Both terms of the operai are working days and the Saturday of a short week is one of them: a day is a sixth of the week on any week.<br>The earlier note left the clause out for want of a start and of the resignation terms: the page has both. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 2 of the Testo unificato (PDF p. 50, page image): the row of the impiegati and the fonici with exactly five years of service. | corrected | The day of the fifth year took the row 'fino a 5 anni' for either party, while 'da 5 a 10 anni' names it too. A dismissal on that day now takes the longer notice; a resignation keeps the shorter. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday: Art. 28 of the signed text of 23 July 2025, PDF p. 23 (page image), and of the 2019 text, PDF p. 20. | corrected | Art. 28 letter B) lists the Santo Patrono as item 5) and San Francesco (4 Ottobre) as item 7), confirms 16 August (San Rocco) as a holiday and pays 'una delle suddette festività' on a Sunday a 26th: the three were missing.<br>The rule cited the expired text of 2019; it now cites the signed text of 2025. The treatment of 4 November was not read again. |
 
 ## Salary table
 

@@ -14,11 +14,13 @@ payments.  Computed by hand from INPS circ. 134368/1981 point 11.3:
   Repubblica) and Sunday 7 June: 8 * 0.5 * 90.2042 = 360.8168 -> 360.82,
   still on the April base although June pays 2211.43.
 
-The CCNL pays the first 122 days of the chain in full: the employer tops the
-INPS share up to the daily pay the run deducts, on the June pay in June.
+The CCNL pays the first 122 days of the chain up to the net pay: the employer
+tops the INPS share, grossed up by the worker's 9.49%, up to the daily pay the
+run deducts, on the June pay in June.
 May deducts 2158.26 * 6 / 26 = 498.06 (three carenza and three indemnified
-payable days, by 26), pays the carenza 249.03 and tops up 249.03 - 135.31 =
-113.72.
+payable days, by 26), pays the carenza 249.03 and tops up 249.03 - 135.31 /
+0.9051 = 99.53.  June deducts 2211.43 * 9 / 26 = 765.50 and tops up 765.50 -
+360.82 / 0.9051 = 366.85.
 """
 
 from __future__ import annotations
@@ -89,7 +91,7 @@ def test_may_pays_the_inps_share_on_the_april_base() -> None:
     assert _sick(may) == {
         "abs": Decimal("498.06"),
         "inps": Decimal("135.31"),
-        "intg": Decimal("113.72"),
+        "intg": Decimal("99.53"),
         "crnz": Decimal("249.03"),
     }
     assert "sickness_inps_base_unknown" not in {i.code for i in may.issues}
@@ -104,8 +106,8 @@ def test_june_keeps_the_april_base_through_the_pay_rise() -> None:
 
     sick = _sick(june)
     assert sick["inps"] == Decimal("360.82")
-    assert sick["inps"] + sick["intg"] == sick["abs"]
-    assert sick["abs"] > Decimal("2158.26") * 9 / 26
+    assert sick["abs"] == Decimal("765.50")
+    assert sick["intg"] == Decimal("366.85")
     assert "sickness_inps_base_unknown" not in {i.code for i in june.issues}
 
 

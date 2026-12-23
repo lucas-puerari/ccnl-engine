@@ -2374,7 +2374,7 @@
     "effective_until": null,
     "source": "https://sosvavsrl.it/media/attachments/2024/05/24/ccnl.pdf",
     "verification_status": "unverified",
-    "source_hash": "7a07e239aad103155db470d69f1d90cb033f161b33ac778591ded454c78b1d60",
+    "source_hash": "b26e8103e43c6c1c3d199e5d144ad941e2067d532be6a83f0383d3ddaee61184",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2967,7 +2967,16 @@
         "12-08",
         "12-25",
         "12-26",
-        "11-04"
+        "11-04",
+        "patron"
+      ],
+      "added_from": [
+        {
+          "valid_from": "2026-01-01",
+          "holidays": [
+            "10-04"
+          ]
+        }
       ],
       "on_rest_day": true,
       "fourth_november_on_sunday": true,
@@ -2985,27 +2994,29 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-gas-acqua-2023",
-            "title": "CCNL Gas-Acqua 30 settembre 2022 (edizione 2023)",
+            "document_id": "ccnl-gas-acqua-2025-integrale",
+            "title": "CCNL Gas-Acqua 8 maggio 2025, testo integrale (pubblicato da SMA Torino)",
             "kind": "associazione",
-            "url": "https://www.smatorino.it/wp-content/uploads/2024/06/CCNL-GAS-ACQUA-2023-WEB.pdf",
-            "sha256": "39d5127aa6c8f888cc245925eb91373619d18e7d9ec6d1b94992eb9a040d0d1c"
+            "url": "https://www.smatorino.it/wp-content/uploads/2026/08/CCNL-GAS-ACQUA-2025.pdf",
+            "sha256": "a9bfe082f2d84f22b016c2423c6c041179ca9494b8f5d8dd57449d04b01c3292",
+            "published_on": "2025-05-08"
           },
-          "page": "108",
+          "page": "107-108, 118",
           "section": "Art. 29 c. 4-5",
-          "quote": "Qualora uno dei giorni festivi sopra indicati cada di domenica (o nel giorno di riposo settimanale fissato) al lavoratore sarà dovuto, in aggiunta al normale trattamento economico, una quota giornaliera di retribuzione globale."
+          "quote": "4 ottobre (S. Francesco) [nota 6: In vigore dal 1° gennaio 2026 ai sensi della Legge n. 151 dell’8 ottobre 2025] [...] La festività del Santo Patrono della località dove ha sede l’unità produttiva cui il dipendente è addetto (per i lavoratori del comune di Roma, 29 giugno SS. Apostoli Pietro e Paolo). [...] Qualora uno dei giorni festivi sopra indicati cada di domenica (o nel giorno di riposo settimanale fissato) al lavoratore sarà dovuto, in aggiunta al normale trattamento economico, una quota giornaliera di retribuzione globale."
         },
-        "transformation": "The holidays of art. 29 c. 1 (the patron saint, local, left out) falling on a Sunday or on the fixed weekly rest day are paid a daily quota of the retribuzione globale; 4 November is paid the same amount (c. 5). The daily quota of art. 35 c. 5 (PDF p. 117) is the monthly pay over 167 times the weekly hours over the working days of the week: with the 38 weekly hours from 1 January 2026 (renewal of 8 May 2025), 167 x 5 / 38 = 21.9737 on a five-day week and 167 x 6 / 38 = 26.3684 on a six-day week. A run of 2025 (38.5 hours) is paid on the 2026 divisor.",
+        "transformation": "The holidays of art. 29 c. 1 falling on a Sunday or on the fixed weekly rest day are paid a daily quota of the retribuzione globale; 4 November is paid the same amount (c. 5). The daily quota of art. 35 c. 5 (PDF p. 118) is the monthly pay over 167 times the weekly hours over the working days of the week: with the 38 weekly hours from 1 January 2026 (renewal of 8 May 2025), 167 x 5 / 38 = 21.9737 on a five-day week and 167 x 6 / 38 = 26.3684 on a six-day week. A run of 2025 (38.5 hours) is paid on the 2026 divisor. 4 October is paid from 1 January 2026 (note 6). The patron saint day of the production unit is EmployerProfile.patron_saint_day: on a Sunday it pays the same quota.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T04:54:00Z",
           "effective_from": "2026-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-28T00:00:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T04:54:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-28-ai-gas-acqua-utilitalia-inps-sector"
-        }
+          "review_id": "2026-12-23-ai-patron-saint-holiday"
+        },
+        "note": "The 2022 text (PDF p. 108, sha256 39d5127a...) has the same clause without 4 October. The permit in place of the pay of 4 November (c. 5) is not modelled. A patron saint of 4 October on a Sunday is two festività of the list and pays two quotas (general criterion, the worker-favourable reading; one quota, for the single day, is the other reading)."
       }
     },
     "notice": {
@@ -3602,6 +3613,28 @@
         "findings": [
           "One illness ended at day 180 (max_duration_days): art. 32 keeps the job and the whole pay for 12 continuous months, 18 for a serious illness.",
           "The 36-month window gains the 24 months of a serious illness (c. 5)."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-patron-saint-holiday",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The holidays paid on a Sunday or on the weekly rest day: Art. 29 c. 4-5, PDF p. 107-108, 118.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.smatorino.it/wp-content/uploads/2026/08/CCNL-GAS-ACQUA-2025.pdf",
+            "sha256": "a9bfe082f2d84f22b016c2423c6c041179ca9494b8f5d8dd57449d04b01c3292"
+          }
+        ],
+        "findings": [
+          "Art. 29 c. 1 lists 4 ottobre (S. Francesco), 'in vigore dal 1° gennaio 2026', and the Santo Patrono; c. 4 pays 'uno dei giorni festivi sopra indicati' on a Sunday or on the fixed rest day.",
+          "Art. 35, daily pay: the hourly pay times the weekly hours over the working days of the week, as the divisors in force."
         ]
       }
     ]

@@ -3264,7 +3264,7 @@
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/Scadenziario/Scadenza/19851/lapidei-industria",
     "verification_status": "verified",
-    "source_hash": "c1f1690ec8c31afeaefcfe49ddbd6d00dd306c7dc29d029270ba10d4cbd2f3c3",
+    "source_hash": "90050f41610fce18b590af2f46a61c641ba86c3c2ad11b232f111451d11c48c0",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3982,7 +3982,8 @@
         "11-01",
         "12-08",
         "12-25",
-        "12-26"
+        "12-26",
+        "patron"
       ],
       "divisor": "25",
       "on_rest_day": true,
@@ -4001,17 +4002,17 @@
           "section": "Art. 18 - Giorni festivi",
           "quote": "Qualora una delle festività indicate alle lettere b), c) e d) cada di domenica o nel giorno di riposo compensativo ai sensi dell'art. 19, al lavoratore deve essere corrisposto, in aggiunta alla normale retribuzione mensile, l’importo di una quota giornaliera della retribuzione globale di fatto, pari ad 1/25 della retribuzione mensile."
         },
-        "transformation": "The holidays of art. 18 b) (25 April, 1 May, 2 June) and c) (1 and 6 January, Easter Monday, 15 August, 1 November, 8, 25 and 26 December) falling on a Sunday or on the worker's compensatory rest day (Employment.weekly_rest_day): one day of the monthly pay of the chain over 25. The S. Patrono of d) is not in the national calendar and is not paid; 4 October, a holiday from 2026 (L. 151/2025), is not in the list.",
+        "transformation": "The holidays of art. 18 b) (25 April, 1 May, 2 June) and c) (1 and 6 January, Easter Monday, 15 August, 1 November, 8, 25 and 26 December) and d) (the S. Patrono) falling on a Sunday or on the worker's compensatory rest day (Employment.weekly_rest_day): one day of the monthly pay of the chain over 25. The patron saint day of the place where the worker normally works is EmployerProfile.patron_saint_day: on a Sunday it pays the same quota; 4 October, a holiday from 2026 (L. 151/2025), is not in the list.",
         "note": "Text layer of the 2008 complete text; the renewals of 2010, 2013, 2016, 2019, 2022 and 2025-2028 do not change art. 18 (research of 2026-11-05).",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-05T17:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T04:54:00Z",
           "effective_from": "2008-04-17",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-05T17:00:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T04:54:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-05-ai-sunday-holidays"
+          "review_id": "2026-12-23-ai-patron-saint-holiday"
         }
       }
     },
@@ -4470,6 +4471,27 @@
         ],
         "findings": [
           "Every worker had 20 days. Art. 93 grants the impiegati four weeks up to 5 years of service, four weeks and 1 day to 15, four weeks and 4 days to 18, five weeks beyond. The impiegati and quadri now take 20, 21, 24 and 25 days. The intermedi tiers of art. 83 are not modelled: the engine has no intermedio category."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-patron-saint-holiday",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The holidays paid on a Sunday or on the weekly rest day: Art. 18 - Giorni festivi, PDF p. 26.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+            "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+          }
+        ],
+        "findings": [
+          "Art. 18 pays a 25th for 'una delle festività indicate alle lettere b), c) e d)' on a Sunday or on the compensatory rest day; letter d) is the S. Patrono."
         ]
       }
     ]

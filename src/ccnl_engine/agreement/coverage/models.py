@@ -44,6 +44,7 @@ from ccnl_engine.working_time.availability.models import IntermittentAvailabilit
 from ccnl_engine.working_time.models import TimeSupplements
 from ccnl_engine.working_time.standby.models import StandbyRules
 from ccnl_engine.working_time.subsector.models import SubsectorRules
+from ccnl_engine.working_time.tfr.models import SupplementTfrRule
 from ccnl_engine.working_time.training.models import PaidTraining
 from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
 
@@ -181,6 +182,7 @@ class CCNLWorkRules(BaseModel):
     hire_cohorts: tuple[HireCohort, ...] = ()
     insured_absence: InsuredAbsenceRules | None = None
     standby_rules: StandbyRules | None = None
+    supplement_tfr: SupplementTfrRule | None = None
     travel_allowance: CcnlTravelAllowance | None = None
     notice: NoticeRules | None = None
     sunday_holidays: SundayHolidayPay | None = None
