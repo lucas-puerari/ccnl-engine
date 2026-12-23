@@ -466,7 +466,7 @@
           }
         ],
         "findings": [
-          "A month of 2026 without pay for an unpaid leave charged the employer 10.00 EUR and the 10% of solidarity, and the worker 2.00 EUR. Nothing is due: the regulation suspends the contribution."
+          "A month of 2026 wholly in an unpaid leave charged the employer 10.00 EUR and the 10% of solidarity, and the worker 2.00 EUR. Nothing is due: the regulation suspends the contribution."
         ]
       }
     ]
@@ -703,7 +703,7 @@
             "verification_status": "verified",
             "review_id": "2026-11-14-ai-funds"
           },
-          "transformation": "suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month without pay for an unpaid leave posts no share and the share of the worker with it (FAQ of the fund: 'va sospeso sia il contributo ordinario che quello a carico dipendente'); an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them."
+          "transformation": "suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share and the share of the worker with it (FAQ of the fund: 'va sospeso sia il contributo ordinario che quello a carico dipendente'); an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them."
         }
       }
     ]
@@ -1948,7 +1948,7 @@
     "effective_until": null,
     "source": "https://www.ccnlportatili.it/ccnl/fiori-recisi/",
     "verification_status": "unverified",
-    "source_hash": "df96f81f58d68a07b66249700ee70c8e3a392b9bb0020940eb562af98879468c",
+    "source_hash": "cd572345aa03e3f2a841af26ce8eca71d99d659faad15dce23585c6d3540ab89",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

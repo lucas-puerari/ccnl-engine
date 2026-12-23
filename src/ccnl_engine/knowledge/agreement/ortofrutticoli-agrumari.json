@@ -714,7 +714,7 @@
           }
         ],
         "findings": [
-          "A month of 2026 without pay for an unpaid leave charged the employer 10.00 EUR and the 10% of solidarity. Nothing is due: the regulation suspends the contribution."
+          "A month of 2026 wholly in an unpaid leave charged the employer 10.00 EUR and the 10% of solidarity. Nothing is due: the regulation suspends the contribution."
         ]
       }
     ]
@@ -1095,7 +1095,7 @@
             "verification_status": "verified",
             "review_id": "2026-11-14-ai-funds"
           },
-          "transformation": "suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month without pay for an unpaid leave posts no share; an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them."
+          "transformation": "suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share; an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them."
         }
       },
       {
@@ -3098,7 +3098,7 @@
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Ortofrutticolo-Agrumario-2025-FLAI.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "32841fbf06598d3f5fa4e42e58cc1439244d452e73983c4957b13f86d5a61c54",
+    "source_hash": "b440f71f827b8a3ae5ccd409fbb6dfbad504152496ac1fb1a89d71b07ce47087",
     "source_type": "contracting_party"
   },
   "work_rules": {

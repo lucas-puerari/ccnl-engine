@@ -48,9 +48,12 @@ def test_fondo_est_is_suspended(ccnl_id: str, whole: str) -> None:
     assert fund.suspended_in_unpaid_leave
     (notice,) = suspension_notice((fund,), _DAY)
     assert notice.message == (
-        "the month has no pay and is read as an unpaid leave, which suspends "
-        f"the contribution to fondo_est ({whole} EUR a month): no share is "
-        "posted. An employer that goes on paying, by its choice or by a union "
+        "the whole month is in an unpaid leave, which suspends the contribution "
+        f"to fondo_est ({whole} EUR a month): no share is posted. Read as such: "
+        "an absence no pay is due for, a parental leave, with the INPS "
+        "indemnity too, and a sickness past the comporto; not a disciplinary "
+        "suspension, a strike, a sickness within the comporto or a maternity "
+        "leave. An employer that goes on paying, by its choice or by a union "
         "agreement, bears the whole amount: add it as an employer cost"
     )
     assert (notice.code, notice.capability) == (SUSPENDED, CAPABILITY)

@@ -99,7 +99,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/agenzie-viaggio-fiavet",
       "ruleset_version": "2026.2",
-      "source_hash": "813c7a5f6d025cf4b6a45fa18adcf743eced467b290ecdc0beb045e395c1c3ad",
+      "source_hash": "39af98cd63547997f5d9527b854f78c74c88fef7314920f0bf1fa42f7279dd2f",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/agenzie-viaggio-fiavet.json.gz"
@@ -252,7 +252,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autoscuole-unasca",
       "ruleset_version": "2026.12",
-      "source_hash": "128383bdfe952fef9001c288dbd5e8154b52018bd6c960de1a88e1a20fbcf893",
+      "source_hash": "4084d7fe7eebd9fe6385b37377caaf05abbd2c249741ec875c5a2efed2e624bb",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/autoscuole-unasca.json.gz"
@@ -490,7 +490,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/commercio-confcommercio",
       "ruleset_version": "2026.2",
-      "source_hash": "9f8e16d0b9d48af4f80d194de9c86f2a93b721d430568d281bac2d00845e11b9",
+      "source_hash": "937082d424fcbf9d9cac5603a0c8a948813853bf9c67f1c0374fdd15d7621935",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/commercio-confcommercio.json.gz"
@@ -728,7 +728,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/dmo-federdistribuzione",
       "ruleset_version": "2026.2",
-      "source_hash": "577813507f7c7d0b2838fc8e7a6e0f5926c1506136361c72e2942c6f0ec55d77",
+      "source_hash": "1111d4e0d118cc2caf22d6b87621b0fe83ead3b90f882f5ee5640bee795f8e83",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/dmo-federdistribuzione.json.gz"
@@ -986,7 +986,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/fiori-recisi-ancef",
       "ruleset_version": "2026.2",
-      "source_hash": "df96f81f58d68a07b66249700ee70c8e3a392b9bb0020940eb562af98879468c",
+      "source_hash": "cd572345aa03e3f2a841af26ce8eca71d99d659faad15dce23585c6d3540ab89",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/fiori-recisi-ancef.json.gz"
@@ -1666,7 +1666,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/ortofrutticoli-agrumari",
       "ruleset_version": "2024.1",
-      "source_hash": "32841fbf06598d3f5fa4e42e58cc1439244d452e73983c4957b13f86d5a61c54",
+      "source_hash": "b440f71f827b8a3ae5ccd409fbb6dfbad504152496ac1fb1a89d71b07ce47087",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/ortofrutticoli-agrumari.json.gz"
@@ -1768,7 +1768,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva",
       "ruleset_version": "2026.2",
-      "source_hash": "3b529637599fcfb8a3682ad8065f290e04735d2e71cfef4db553743f03a5e1c5",
+      "source_hash": "c5a92565916a24f9700a646b90601b787e09d6a5741bba46ac3435994f4e7f51",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json.gz"
@@ -1785,7 +1785,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem",
       "ruleset_version": "2026.2",
-      "source_hash": "b61d2d828f2078ba4c28e37fb0291e39a2fe71cebec033c5ef66e174ee985665",
+      "source_hash": "a020a257dbe8e6879fed29289e4998f4577aee7b0d2f61b6deae9ceab5973039",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem.json.gz"

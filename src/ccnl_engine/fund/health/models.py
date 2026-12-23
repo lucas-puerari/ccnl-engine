@@ -176,8 +176,8 @@ class ContractualFund(EmployerSubsectors):
             every worker joins unless waiving it in writing (FIA,
             impiegati agricoli art. 42, "salvo rinuncia scritta"): the
             worker who has not waived it is named.
-        suspended_in_unpaid_leave: Whether a month without pay for an unpaid
-            leave owes no share of it (``fund.health.suspension.rules``).
+        suspended_in_unpaid_leave: Whether a month wholly in an unpaid leave
+            owes no share of it (``fund.health.suspension.rules``).
         provenance: Source of the clause.
     """
 

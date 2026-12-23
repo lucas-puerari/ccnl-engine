@@ -9,7 +9,8 @@ The funds of a month whose events leave no pay are those of a month not
 worked: the employer owes the fixed shares, no share in percent and no
 elemento distinto is due, and the worker's share is not withheld from a
 payslip at zero.  A fund whose regulation suspends the contribution in an
-unpaid leave (Fondo Est) posts nothing.
+unpaid leave (Fondo Est) posts nothing in a month wholly in one, paid in part
+or not (:func:`~ccnl_engine.period.context.outcome.rules.in_unpaid_leave`).
 """
 
 from __future__ import annotations
@@ -17,23 +18,18 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
 from ccnl_engine.compensation.renewal_minimum.services import assess_run
 from ccnl_engine.compensation.sunday_holiday.services import sunday_holiday
 from ccnl_engine.fund.health.services import contractual_funds
+from ccnl_engine.period.context.outcome.rules import UNPAID_KINDS, in_unpaid_leave
 from ccnl_engine.period.step.input.services import variable_events
 from ccnl_engine.run.models import RunKind
-from ccnl_engine.sickness.models import SicknessEpisode
 from ccnl_engine.withholding.cap.services import run_net
 
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
 
 __all__ = ["with_outcomes"]
-
-#: Events that may leave a whole month without pay.
-_UNPAID = (AbsenceEvent, SicknessEpisode, ParentalLeaveEvent)
 
 
 def _without_pay(ctx: RunContext) -> bool:
@@ -45,7 +41,7 @@ def _without_pay(ctx: RunContext) -> bool:
     """
     if ctx.run_kind is not RunKind.REGULAR or ctx.settlements:
         return False
-    if not any(isinstance(e, _UNPAID) for e in ctx.request.events):
+    if not any(isinstance(e, UNPAID_KINDS) for e in ctx.request.events):
         return False
     _, _, entries = variable_events(ctx)
     pay = ctx.monthly_gross + run_net(entries) + sunday_holiday(ctx).amount
@@ -71,6 +67,7 @@ def with_outcomes(ctx: RunContext) -> RunContext:
     """
     unpaid = _without_pay(ctx)
     funds = contractual_funds(
-        _fund_context(ctx) if unpaid else ctx, unpaid_leave=unpaid
+        _fund_context(ctx) if unpaid else ctx,
+        unpaid_leave=in_unpaid_leave(ctx, without_pay=unpaid),
     )
     return replace(ctx, funds=funds, renewal=assess_run(ctx))

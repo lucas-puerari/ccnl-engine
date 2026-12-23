@@ -109,17 +109,31 @@ The texts do not say what becomes of that share: not withholding it is our
 reading, and in the other one it stays a debt of the worker, which the
 employer recovers as agreed with the worker.
 
+A fund whose regulation suspends the contribution in an unpaid leave
+(`suspended_in_unpaid_leave`: Fondo Est, Regolamento delle attività art. 3)
+posts no share, neither of the employer nor of the worker, in a month wholly
+in one. The kind of leave decides, not the pay:
+
+| Month wholly in | Fondo Est |
+|---|---|
+| an absence no pay is due for (`no_pay_due`) | suspended |
+| a parental leave, with the INPS indemnity or without | suspended (circular 2/2010, FAQ "maternità facoltativa") |
+| a sickness past the comporto | suspended (circular 2/2010, "aspettativa non retribuita per malattia"); that the days past the comporto are such a leave is our reading |
+| a sickness within the comporto, paid or not | due |
+| a disciplinary suspension or a strike | due: neither is a leave; our reading |
+| a maternity leave, compulsory or anticipated | due (FAQ) |
+| another leave INPS or INAIL indemnifies | due: the fund does not list it; our reading |
+
+A month partly in a leave owes the whole contribution: the month "non può essere
+frazionato" (FAQ, on the month of leaving). The regulation leaves the employer free to go on paying at its own cost: the non-blocking notice
+`contractual_fund_suspended_in_unpaid_leave` says so, with the monthly amount
+and the leaves it covers.
+
 A month whose absences without pay or unpaid sickness leave nothing to pay
 has a payslip at zero:
 
-- a fund whose regulation suspends the contribution in an unpaid leave
-  (`suspended_in_unpaid_leave`: Fondo Est, Regolamento delle attività art. 3)
-  posts no share, neither of the employer nor of the worker. The regulation
-  leaves the employer free to go on paying at its own cost: the non-blocking
-  notice `contractual_fund_suspended_in_unpaid_leave` says so, with the
-  monthly amount. The engine reads any such month as an unpaid leave;
-- another fund is read like a month of vertical part time not worked: the
-  fixed employer share is owed, the worker share is not withheld;
+- a fund not suspended is read like a month of vertical part time not worked:
+  the fixed employer share is owed, the worker share is not withheld;
 - FONTUR (Terme) stays among the latter: art. 4 c. 4 of its regulation frees
   the firm "di norma" in the unpaid leave, but the contribution of the year
   is paid whole in advance by 31 January, the share of the worker included

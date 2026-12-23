@@ -153,10 +153,22 @@ def test_the_contributions_on_a_benefit_in_kind_stay_owed() -> None:
     assert error.value.reason == "negative_net"
 
 
+def test_a_holiday_paid_in_the_leave_has_its_ebt() -> None:
+    """Commercio, November off: Sunday 1 is paid apart.
+
+    0.05% of the 1,816.68 of paga base and contingenza is 0.91, withheld from
+    the pay of the holiday.
+    """
+    result = _run(_COMMERCIO, _FUNDS, _off(month=11), month=11)
+    assert _sum(result, AccountKind.BILATERAL_FUND_EMPLOYEE) == _D("0.91")
+    assert result.period_net > 0
+    assert IDLE_SHARE not in {i.code for i in result.issues}
+
+
 @pytest.mark.parametrize(
     ("events", "month"),
-    [((), 7), ((_off(2),), 7), ((_off(month=11),), 11)],
-    ids=["no absence", "one day worked", "Sunday 1 November paid"],
+    [((), 7), ((_off(2),), 7)],
+    ids=["no absence", "one day worked"],
 )
 def test_a_month_with_pay_withholds_the_share(
     events: tuple[WorkEvent, ...], month: int

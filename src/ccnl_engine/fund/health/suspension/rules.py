@@ -41,8 +41,8 @@ def suspend(
 
     Returns:
         The ``funds`` still owed and the notice of the others: those flagged
-        ``suspended_in_unpaid_leave`` when the events of the month leave no
-        pay (``unpaid_leave``), none otherwise.
+        ``suspended_in_unpaid_leave`` when the month is wholly in an
+        ``unpaid_leave``, none otherwise.
     """
     if not unpaid_leave:
         return funds, ()
@@ -72,10 +72,14 @@ def suspension_notice(
         CalculationIssue(
             code=SUSPENDED,
             message=(
-                "the month has no pay and is read as an unpaid leave, which "
-                f"suspends the contribution to {named}: no share is posted. An "
-                "employer that goes on paying, by its choice or by a union "
-                "agreement, bears the whole amount: add it as an employer cost"
+                "the whole month is in an unpaid leave, which suspends the "
+                f"contribution to {named}: no share is posted. Read as such: "
+                "an absence no pay is due for, a parental leave, with the INPS "
+                "indemnity too, and a sickness past the comporto; not a "
+                "disciplinary suspension, a strike, a sickness within the "
+                "comporto or a maternity leave. An employer that goes on "
+                "paying, by its choice or by a union agreement, bears the "
+                "whole amount: add it as an employer cost"
             ),
             status=CalculationStatus.PROVISIONAL,
             cause=IssueCause.RULE,
