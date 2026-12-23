@@ -197,6 +197,9 @@ def test_mid_year_hire_projects_the_tredicesima_it_will_accrue() -> None:
     23% of 2,001.61 = 460.37, less the art. 13 deduction of the 184 days
     (1,955 x 184 / 365 = 985.53) times the days of the month over 184: 31
     days give 166.04 and 294.33 withheld, 30 days 160.68 and 299.69.
+    October also pays one further quota of 1/26 (CCNL art. 9: 4 October, a
+    Sunday): 2,296.49 less 211.00 IVS and 6.89 CIGS on 2,296 is 2,078.60,
+    which withholds 478.08 - 166.04 = 312.04.
     November also pays two further quotas of 1/26 (CCNL art. 9: 1 November
     and the 4 November celebrated on Sunday 1 November): 2,381.54 less
     218.91 IVS and 7.15 CIGS on 2,382 is 2,155.48, which withholds 335.08.
@@ -227,6 +230,7 @@ def test_mid_year_hire_projects_the_tredicesima_it_will_accrue() -> None:
     assert len(runs) == 7
     assert july_projection == Decimal("13010.22")
     monthly = [Decimal("2001.61")] * 6
+    monthly[3] = Decimal("2078.60")
     monthly[4] = Decimal("2155.48")
     for run, taxable, days in zip(
         runs[:6], monthly, (31, 31, 30, 31, 30, 31), strict=True
@@ -234,6 +238,7 @@ def test_mid_year_hire_projects_the_tredicesima_it_will_accrue() -> None:
         assert run.tax_computation.ordinary_tax == regular_month_withholding(
             taxable, Decimal("13010.22"), days, employment_days=184
         )
+    assert runs[3].tax_computation.ordinary_tax == Decimal("312.04")
     assert runs[4].tax_computation.ordinary_tax == Decimal("335.08")
     assert runs[0].tax_computation.ordinary_tax == Decimal("294.33")
     assert runs[2].tax_computation.ordinary_tax == Decimal("299.69")

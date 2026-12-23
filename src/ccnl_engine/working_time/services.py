@@ -56,6 +56,7 @@ from ccnl_engine.working_time.supplement.policies import (
     supplement_decision,
     supplement_issue,
 )
+from ccnl_engine.working_time.supplement.sunday.rules import sunday_night_issue
 from ccnl_engine.working_time.tfr.policies import stated_band_tfr
 from ccnl_engine.working_time.tfr.rules import TfrShare, tfr_share
 
@@ -264,12 +265,12 @@ def resolve_work_event(
         share = tfr_share(hourly.ccnl, event, event.supplement_amount, own)
         return WorkResolution(event, tfr=share)
     pay = resolve_supplement(event, hourly)
-    issue = supplement_issue(event, pay)
+    found = supplement_issue(event, pay), sunday_night_issue(event, pay.band)
     pays = (pay, *filter(None, (added_supplement(event, hourly),)))
     return WorkResolution(
         replace(event, supplement_amount=sum((p.amount for p in pays), Decimal(0))),
         tuple(supplement_decision(event, p, hourly) for p in pays),
-        () if issue is None else (issue,),
+        tuple(filter(None, found)),
         apart=pay.apart,
         tfr=sum(
             (

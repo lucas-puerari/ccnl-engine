@@ -267,15 +267,17 @@ def test_large_bonus_is_withheld_on_the_payslip_that_pays_it() -> None:
     of the month), is 18,102.00, taxed under lett.
     b): 23% of 2,333.33 + 33% up to 4,166.67 + 43% of the rest = 7,133.86.
     The rest, 1,978.51, is taxed under lett. a): 23% = 455.06.  The year is
-    projected at 19,775.40 (January to October) + 20,080.51 + December and
-    tredicesima 4,422.86 less 9.49% INPS = 43,859.04: art. 13 1,910 x 0.2791
-    = 533.08, times 30/365 = 43.81; no ulteriore detrazione above 40,000.
-    November withholds 7,133.86 + 455.06 - 43.81 = 7,545.11.
+    projected at 19,852.39 (January to October, which pays 1/26 more for 4
+    October, a Sunday: 85.06 less 8.07 of INPS) + 20,080.51 + December and
+    tredicesima 4,422.86 less 9.49% INPS = 43,936.03: art. 13 1,910 x 0.2756
+    = 526.40, times 30/365 = 43.27; no ulteriore detrazione above 40,000.
+    November withholds 7,133.86 + 455.06 - 43.27 = 7,545.65.
 
-    Without the bonus November's taxable is 2,381.54 - 226.06 = 2,155.48,
-    taxed 495.76; the year is projected at 25,934.01: art. 13 1,910 + 1,190
-    x 0.1589 + 65 = 2,164.09, times 30/365 = 177.87; ulteriore detrazione
-    1,000 x 30/365 = 82.19; November withholds 235.70.
+    Without the bonus November's taxable is 2,381.54 less 9.49% of 2,382
+    (226.05) = 2,155.49, taxed 495.76; the year is projected at 19,852.39 +
+    2,155.49 + 4,003.13 = 26,011.01: art. 13 1,910 + 1,190 x 0.1529 + 65 =
+    2,156.95, times 30/365 = 177.28; ulteriore detrazione 1,000 x 30/365 =
+    82.19; November withholds 236.29.
 
     The ulteriore detrazione the months before the bonus recognized is not
     due on the final income: L. 207/2024 art. 1 c. 7 recovers it in ten
@@ -295,13 +297,13 @@ def test_large_bonus_is_withheld_on_the_payslip_that_pays_it() -> None:
     )
 
     separate = extra_month_withholding(Decimal("18102.00"))
-    regular = regular_month_withholding(Decimal("1978.51"), Decimal("43859.04"), 30)
+    regular = regular_month_withholding(Decimal("1978.51"), Decimal("43936.03"), 30)
     assert separate == Decimal("7133.86")
-    assert _november_irpef(with_bonus) == separate + regular == Decimal("7545.11")
+    assert _november_irpef(with_bonus) == separate + regular == Decimal("7545.65")
     assert _november_irpef(without) == regular_month_withholding(
-        Decimal("2155.48"), Decimal("25934.01"), 30
+        Decimal("2155.49"), Decimal("26011.01"), 30
     )
-    assert _november_irpef(without) == Decimal("235.70")
+    assert _november_irpef(without) == Decimal("236.29")
     final = with_bonus.period_results[-1].closing_state.cash
     withheld = sum(
         (r.tax_computation.ordinary_tax for r in with_bonus.period_results),
