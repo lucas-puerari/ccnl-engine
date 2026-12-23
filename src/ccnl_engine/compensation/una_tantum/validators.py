@@ -1,4 +1,8 @@
-"""The notice of an una tantum paid whole to a worker hired in its vacancy.
+"""The issues of an una tantum: the months lost, and a hire in its vacancy.
+
+A clause that reduces the una tantum for the months lost
+(:attr:`~.models.UnaTantum.period_reductions`) pays none until the caller
+states them, and the run names the missing fact.
 
 A clause that names no period and no reduction
 (:attr:`~.models.UnaTantum.whole_in_service`) does not state who is owed the
@@ -11,7 +15,10 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.una_tantum.decisions import CAPABILITY
-from ccnl_engine.compensation.una_tantum.rules import una_tantum_events
+from ccnl_engine.compensation.una_tantum.rules import (
+    reductions_missing,
+    una_tantum_events,
+)
 from ccnl_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
@@ -21,7 +28,41 @@ from ccnl_engine.decision.models import (
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["una_tantum_hire_issue"]
+__all__ = ["una_tantum_hire_issue", "una_tantum_issues"]
+
+
+def una_tantum_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
+    """Return the issues of the una tantum the run meets.
+
+    Returns:
+        That of the months lost and that of the hire, ``None`` for each not
+        raised.
+    """
+    return _reductions_issue(ctx), una_tantum_hire_issue(ctx)
+
+
+def _reductions_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Return the missing months lost of an una tantum the worker is owed.
+
+    Returns:
+        A ``missing_fact`` issue, ``None`` when they are stated or not needed.
+    """
+    _, met = una_tantum_events(ctx.request, ctx.contract.ccnl, ctx.run_kind)
+    if not reductions_missing(ctx.request, met):
+        return None
+    codes = ", ".join(una.code for una in met)
+    return CalculationIssue(
+        code="una_tantum_reduced_months_unknown",
+        capability=CAPABILITY,
+        message=(
+            f"the una tantum {codes} is reduced for the months of the covered "
+            "period lost to absences, reduced hours and part time, which are "
+            "not stated: the run pays none of it; state "
+            "Employment.una_tantum_reduced_months, zero for none"
+        ),
+        status=CalculationStatus.INCOMPLETE,
+        fact="una_tantum_reduced_months",
+    )
 
 
 def una_tantum_hire_issue(ctx: RunContext) -> CalculationIssue | None:
