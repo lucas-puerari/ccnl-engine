@@ -6973,6 +6973,37 @@
           "The 15 euro were left out as an event outside the payslip. They are a cost of the employer and the run of the month of hiring charges them, with 1.50 of solidarity contribution; the pay of the worker does not change.",
           "Art. 2 c. 5 of the regulation, 'all’atto della prima iscrizione': read as the first of the worker in the fund. A worker already enrolled by an earlier employer owes none; not stated, the fee is charged with a notice."
         ]
+      },
+      {
+        "id": "2026-12-23-gpt-termali-fontur-enrolment-fee-recheck",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Recheck by a separate model of the first-enrolment fee of Fontur: it read art. 77 on the page images and the regulation of the fund, and gave its own reading without being told ours.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "confirmed",
+        "rechecks": [
+          "2026-12-23-ai-termali-fontur-enrolment-fee"
+        ],
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          },
+          {
+            "url": "https://www.fontur.it/Fontur.PORTAL.WEB/Upload/docs/REGOLAMENTO_FONTUR_CCNL_TERME_2025.pdf",
+            "sha256": "e9d91808f8484356bc9126ac044eb9f55b7edade0f188c7b29a1a209e29ccb95"
+          }
+        ],
+        "findings": [
+          "MATCH: 15 euro, the employer's alone, from 1 January 2025, once for each worker at the first enrolment in the fund; part time and apprentices alike; beside the ordinary contribution, not in its place.",
+          "MATCH: a worker enrolled by an earlier employer owes none again. No text says it in so many words: the other reading, a fee at each new enrolment, is declared in the entry.",
+          "Noted: the enrolment may fall in the month after the hiring. The run of the month of hiring has the fee: declared.",
+          "Noted: a fixed term longer than three months may be enrolled at the worker's written request, with the same fee."
+        ]
       }
     ]
   }

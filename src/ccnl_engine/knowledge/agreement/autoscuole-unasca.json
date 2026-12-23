@@ -1244,6 +1244,37 @@
           "The 30 euro are owed 'esclusivamente all’atto della prima iscrizione dell’azienda al Fondo', for the staff of that month: not at the hiring of a worker by a firm already in the fund. The run charges them in the month the employer states it joined; not stated, it charges none, and the run of a hiring has a notice with the amount.",
           "The CCNL of 2023 does not name the fee. It rests on the regulation of the fund and on the CCNL of 2016: declared."
         ]
+      },
+      {
+        "id": "2026-12-23-gpt-autoscuole-fondo-est-enrolment-fee-recheck",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Recheck by a separate model of the first-enrolment fee of Fondo Est: it read the regulation of the fund, the extract of 2016 and art. 46 of 2023 on the page images, and gave its own reading without being told ours.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "confirmed",
+        "rechecks": [
+          "2026-12-23-ai-autoscuole-fondo-est-enrolment-fee"
+        ],
+        "sources": [
+          {
+            "url": "https://www.fondoest.it/public/uploads/2026-11-26/Regolamento-delle-attivit%C3%A0-2027.pdf",
+            "sha256": "813e3b864457858332fa60489b58e3e67d85f7fd5937eca2ce322d7871033e6a"
+          },
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "MATCH: 30 euro, the firm's alone, from 1 January 2018, when the firm first joins the fund, for the staff of that month; not at a later hiring; full time, part time and apprentices alike; a worker enrolled before is left out.",
+          "MATCH: art. 46 of 2023 neither repeats the fee nor abolishes it. The other reading, no fee under the CCNL, is declared in the entry.",
+          "MATCH: the fee is owed beside the ordinary contribution, not in its place.",
+          "Noted: the regulation excludes the quadri from the fund and still gives 10 euro a month for the employer, where art. 46 has 15. The file follows the CCNL."
+        ]
       }
     ],
     "owner": "maintainer",
