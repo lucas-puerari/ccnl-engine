@@ -42,8 +42,8 @@ _TRAVEL = "logistica-trasporto-confetra-viaggiante"
 _HIRED = date(2026, 1, 1)
 
 
-@pytest.mark.census(_STAFF)
-@pytest.mark.census(_TRAVEL)
+@pytest.mark.census("logistica-trasporto-confetra")
+@pytest.mark.census("logistica-trasporto-confetra-viaggiante")
 @pytest.mark.parametrize(
     ("ccnl", "level", "legacy", "children", "amount", "exempt"),
     [
