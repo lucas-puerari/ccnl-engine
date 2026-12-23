@@ -16,6 +16,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.base.rules import leave_base
+from ccnl_engine.absence.insured.holiday.rules import leave_holidays
 from ccnl_engine.absence.insured.injury_hourly import with_hourly_injury
 from ccnl_engine.absence.insured.injury_integration import (
     section_issues,
@@ -203,6 +204,7 @@ def _handle_maternity_leave(
         code=MATERNITY_BASE_UNKNOWN,
         limitation=MATERNITY_BASE_LIMITATION,
     )
+    holidays, asked = leave_holidays(rules, span, terms.employer, terms.category)
     pay = maternity_pay(
         *span,
         event.started_on,
@@ -210,14 +212,7 @@ def _handle_maternity_leave(
         terms.rates.maternity,
         rules,
         base.rmgg,
-        (
-            rules.holiday.holidays(
-                *span,
-                None if terms.employer is None else terms.employer.patron_saint_day,
-            )
-            if rules is not None and rules.holiday is not None
-            else frozenset()
-        ),
+        holidays,
         event.variable_pay,
         event.maternity_base_pay,
     )
@@ -235,7 +230,7 @@ def _handle_maternity_leave(
         _decision(MATERNITY, terms, span, pay, modelled=modelled, advanced=not direct)
     ]
     effect.issues = [] if modelled else [_not_modelled(MATERNITY)]
-    effect.issues.extend(base.issues)
+    effect.issues.extend((*base.issues, *asked))
     effect.limitations = base.limitations
     return effect
 
