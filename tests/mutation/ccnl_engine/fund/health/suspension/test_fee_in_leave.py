@@ -64,8 +64,15 @@ def test_the_fee_is_left_alone() -> None:
     (kept,), (notice,) = suspend(_ctx(), (fund,), unpaid_leave=True)
 
     assert (kept.code, kept.enrolment_fee) == (fund.code, fund.enrolment_fee)
-    shares = (kept.employer, kept.employee, kept.reduced_employer)
-    assert (*shares, kept.reduced_employee, kept.alternative) == (None,) * 5
+    share = kept.employer
+    assert share.monthly is not None
+    assert share.monthly.value_at(_HIRED) == 0
+    assert share.annual is None
+    assert share.rate is None
+    assert kept.employee is None
+    assert kept.reduced_employer is None
+    assert kept.reduced_employee is None
+    assert kept.alternative is None
     assert notice.code == "contractual_fund_suspended_in_unpaid_leave"
 
 

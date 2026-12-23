@@ -33,6 +33,7 @@ from ccnl_engine.fund.health.enrolment.rules import (
     first_enrolment_notice,
     paid_by_employer,
 )
+from ccnl_engine.fund.health.models import FundAmount
 
 if TYPE_CHECKING:
     from datetime import date
@@ -44,14 +45,18 @@ __all__ = ["SUSPENDED", "suspend", "suspension_notice"]
 
 #: Code of the notice of the funds an unpaid leave suspends.
 SUSPENDED = "contractual_fund_suspended_in_unpaid_leave"
-#: A fund left with its enrolment fee.
-_NO_SHARES = dict.fromkeys((
-    "employer",
-    "employee",
-    "reduced_employer",
-    "reduced_employee",
-    "alternative",
-))
+#: A fund left with its enrolment fee: an employer share of zero, no other.
+_NO_SHARES: dict[str, FundAmount | None] = {
+    "employer": FundAmount.model_validate({
+        "monthly": {
+            "periods": [{"valid_from": "1900-01-01", "valid_until": None, "value": "0"}]
+        }
+    }),
+    "employee": None,
+    "reduced_employer": None,
+    "reduced_employee": None,
+    "alternative": None,
+}
 
 
 def suspend(
