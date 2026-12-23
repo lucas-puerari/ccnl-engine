@@ -4960,7 +4960,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "92f2a4906f775e7320787f492cf982866a3e82a7ba5b8a4d2c832a9c9d584620",
+    "source_hash": "86db48a61603753260513dd8ea682e9b147ea0172e2b9b8ebd5f6f53fcf25e05",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -6343,13 +6343,14 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T06:10:10Z",
+            "extraction_timestamp": "2026-12-23T08:51:38Z",
             "effective_from": "2010-02-20",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T06:10:10Z",
+            "verified_at": "2026-12-23T08:51:38Z",
             "verification_status": "verified",
-            "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-absences-and-early-end"
-          }
+            "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-average-hours-expired"
+          },
+          "note": "INPS contributions are due on this indemnity (arts. 211 and 262): maintainer decision, 2026-12-23. It stands for the pay the worker does not earn to the term, the ground INPS circ. 263/1997 letter C keeps in the base. The reading not taken: not due, art. 12 c. 4 lett. b) L. 153/1969 leaving out the sums that arise from the end of the employment. On an indemnity of 2,955.72 EUR (level 4, one month and a half left in August 2026) the worker would not pay the 9.19% for the pension, 271.63 EUR, nor the employer its own share."
         },
         "worker_owes": {
           "status": "verified",
@@ -7879,7 +7880,8 @@
         "independence": "same_process",
         "checked": [
           "work_rules.time_supplements.overtime_bands",
-          "work_rules.leave_rules.permits"
+          "work_rules.leave_rules.permits",
+          "work_rules.notice.fixed_term_end"
         ],
         "outcome": "corrected",
         "sources": [
@@ -7903,7 +7905,8 @@
         "findings": [
           "Art. 114 bis has expired since 1 July 2024 (maintainer decision, 2026-12-23): c. 2 (p. 15) adopts it 'in via sperimentale nell'arco della vigenza del presente contratto' and the renewal of 5 July 2024 (p. 57: 'decorre dal 1° luglio 2024') does not take it up. The rest in place of the overtime pay and the extension counted for the ratei alone are removed: this entry takes the place of what 2026-12-23-ai-turismo-federalberghi-alberghi-minori-perimeter-and-gaps says of them.",
           "Ten overtime hours of a level 4 in July 2026 are paid 127.66 (1,688.98 / 172 x 1.30 x 10) where they were paid 0 when stated as rested; the run now refuses them and says they are to be paid. A month from July 2024 with hours stated as rested is to be computed again.",
-          "Art. 219 c. 1 (page image, p. 181): the quote of the daytime overtime held misread letters and is written again."
+          "Art. 219 c. 1 (page image, p. 181): the quote of the daytime overtime held misread letters and is written again.",
+          "The INPS base of the indemnity of arts. 211 and 262 is decided (contributions due, maintainer decision of 2026-12-23) and the reading not taken is in the provenance; no amount changes."
         ]
       }
     ]

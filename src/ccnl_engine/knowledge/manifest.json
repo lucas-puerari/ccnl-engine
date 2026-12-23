@@ -2193,7 +2193,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-federalberghi-alberghi-minori",
       "ruleset_version": "2026.2",
-      "source_hash": "92f2a4906f775e7320787f492cf982866a3e82a7ba5b8a4d2c832a9c9d584620",
+      "source_hash": "86db48a61603753260513dd8ea682e9b147ea0172e2b9b8ebd5f6f53fcf25e05",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/turismo-federalberghi-alberghi-minori.json.gz"
@@ -2210,7 +2210,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-federalberghi",
       "ruleset_version": "2026.2",
-      "source_hash": "99ac0cd1317edd8847ded2429598fc9dd547feaa5cbd7fc0ae8276370b06e685",
+      "source_hash": "e77a6664b822e9b48eddb496c4ea3a7c261cfb2f04088aea5eed40314347b602",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/turismo-federalberghi.json.gz"
@@ -5613,7 +5613,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "7eedd2c558335c8f1d3ecfba03c1ecb07bdc61241979b9e5d8a410e3c9b33c53",
+      "source_hash": "48453b3816d3603e715f98d5d6bc3c240e79b769d50d15c55e013ce1bc48e394",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "pay_item/italy.json.gz",
