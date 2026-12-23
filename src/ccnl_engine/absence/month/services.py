@@ -162,7 +162,8 @@ def _by_quota(
     of_month = payable(month, method, terms.full_time_week_days)
     one = next(iter(quotas.values()))
     divided = _quota_pay(one, terms)
-    day = _day_quota(one, method, terms, first)
+    per_day = rules.quota_per_absent_day
+    day = _ZERO if per_day else _day_quota(one, method, terms, first)
 
     def limit_with(more: int) -> Decimal:
         return min(money(deduction_limit(divided, day, left - more, of_month)), pay)
@@ -280,8 +281,7 @@ def priced_absence(
 
     Args:
         event: An unpaid absence of the run.
-        terms: The hourly terms of the run, with the ``deduction`` of the
-            event when its month settles it.
+        terms: The terms of the run, with the ``deduction`` of the event.
 
     Returns:
         The event, its decision (none for the caller's rate) and its notice.

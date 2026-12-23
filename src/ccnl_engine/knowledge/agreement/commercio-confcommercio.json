@@ -5017,7 +5017,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "937082d424fcbf9d9cac5603a0c8a948813853bf9c67f1c0374fdd15d7621935",
+    "source_hash": "2b8f81924e84772379027a48a96abb52ba1421adf124be0af3095ac9939c9027",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6261,8 +6261,9 @@
           "verified_at": "2026-10-11T18:00:00Z",
           "review_id": "2026-10-11-ai"
         },
-        "transformation": "A late arrival, an absence of hours: the 2026 text, art. 240 (PDF p. 239), 'sarà operata una trattenuta, che dovrà figurare sul prospetto paga, di importo pari alle spettanze corrispondenti al ritardo', read at the quota oraria of art. 215 (PDF p. 227), the monthly pay divided by 168 for the 40-hour week; an absence of whole days keeps the 26th of art. 214, as art. 239 deducts 'tante quote giornaliere della retribuzione di fatto'."
-      }
+        "transformation": "A late arrival, an absence of hours: the 2026 text, art. 240 (PDF p. 239), 'sarà operata una trattenuta, che dovrà figurare sul prospetto paga, di importo pari alle spettanze corrispondenti al ritardo', read at the quota oraria of art. 215 (PDF p. 227), the monthly pay divided by 168 for the 40-hour week; an absence of whole days keeps the 26th of art. 214, as art. 239 deducts 'tante quote giornaliere della retribuzione di fatto'. Each day of absence deducts 1/26 in a month of 27 working days too: art. 214 (PDF p. 226) applies the divisor 'in tutti i casi', with 'l’equivalenza di trattamento sia per le trattenute sia per il pagamento delle giornate lavorative'. Art. 239 counts the days for the unjustified absences: that it holds for the others is our reading. Absent on 26 working days of the 27 of July 2026 the 4th level is paid nothing for the day worked; the other reading, one quota for each day worked, pays 70.91."
+      },
+      "quota_per_absent_day": true
     },
     "leave_rules": {
       "default_annual_days": "26",
@@ -11443,6 +11444,28 @@
         ],
         "findings": [
           "A month of 2026 wholly in an unpaid leave charged the employer 13.0 EUR and the 10% of solidarity, and the worker 2.0 EUR. Nothing is due: the regulation suspends the contribution."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-commercio-confcommercio-quota-per-absent-day",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 90, 213, 214 with its Chiarimento a verbale, 239 and 240 of the 2026 text, on the deduction of an unpaid absence past half of the month.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "An unpaid absence of 1 to 20 July 2026 (17 working days) deducted 1,134.56 EUR at the 4th level, one quota less than the days: the clause deducts 17/26, 1,205.47 EUR.",
+          "Art. 239 counts the days of the unjustified absences only: the extension to the others rests on art. 214 and is declared."
         ]
       }
     ],

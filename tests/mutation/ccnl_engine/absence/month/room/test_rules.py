@@ -13,6 +13,7 @@ from ccnl_engine.absence.month.room.rules import (
     absence_method,
     absent_days,
     deduction_order,
+    quota_per_absent_day,
     suspended_days,
     whole_days,
 )
@@ -103,6 +104,23 @@ def test_the_method_is_the_one_of_the_unpaid_absences() -> None:
     assert absence_method(terms) is DailyDivisorMethod.BY_26
     assert absence_method(replace(terms, employed=None)) is None
     assert absence_method(HourlyTerms(employed=_JULY)) is None
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "expected"),
+    [
+        ("commercio-confcommercio", True),
+        ("turismo-federalberghi", True),
+        ("turismo-federalberghi-alberghi-minori", True),
+        ("logistica-trasporto-confetra", False),
+    ],
+)
+def test_the_clause_of_one_quota_for_each_day(ccnl_id: str, expected: bool) -> None:
+    """Commercio art. 214 and Turismo art. 150 c. 2; Logistica has none."""
+    terms = HourlyTerms(ccnl=load_ccnl(ccnl_id), employed=_JULY)
+    assert quota_per_absent_day(terms) is expected
+    assert not quota_per_absent_day(replace(terms, employed=None))
+    assert not quota_per_absent_day(HourlyTerms(employed=_JULY))
 
 
 def test_an_absence_of_hours_holds_no_whole_day() -> None:

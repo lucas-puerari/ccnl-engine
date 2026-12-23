@@ -42,6 +42,7 @@ __all__ = [
     "absence_method",
     "absent_days",
     "deduction_order",
+    "quota_per_absent_day",
     "suspended_days",
     "whole_days",
 ]
@@ -144,3 +145,16 @@ def absence_method(terms: HourlyTerms) -> DailyDivisorMethod | None:
         return None
     rules = verified_rules(terms, terms.employed[0])
     return None if isinstance(rules, str) else rules.daily_divisor_method
+
+
+def quota_per_absent_day(terms: HourlyTerms) -> bool:
+    """Return whether a clause deducts one daily quota for each day of absence.
+
+    Returns:
+        ``AbsenceRules.quota_per_absent_day`` of the verified rule, false
+        without one or an employed month.
+    """
+    if terms.employed is None:
+        return False
+    rules = verified_rules(terms, terms.employed[0])
+    return not isinstance(rules, str) and rules.quota_per_absent_day

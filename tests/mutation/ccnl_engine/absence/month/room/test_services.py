@@ -158,9 +158,9 @@ def _tfr_base(result: PeriodResult) -> Decimal:
         ((_parental(1, 15), _off(16, 31, 14)), 7, ["921.83", "921.83"], "0"),
         ((_sick(1, 15), _off(16, 31, 14)), 7, ["921.83", "921.83"], "921.83"),
         ((_sick(1, 15), _parental(16, 31)), 7, ["921.83", "921.83"], "921.83"),
-        ((_parental(1, 15), _off(16, 30, 13)), 7, ["921.83", "850.92"], "70.91"),
-        ((_sick(1, 15), _off(16, 30, 13)), 7, ["921.83", "850.92"], "992.74"),
-        ((_parental(1, 15), _parental(16, 30)), 7, ["921.83", "850.92"], "70.91"),
+        ((_parental(1, 15), _off(16, 30, 13)), 7, ["921.83", "921.83"], "0"),
+        ((_sick(1, 15), _off(16, 30, 13)), 7, ["921.83", "921.83"], "921.83"),
+        ((_parental(1, 15), _parental(16, 30)), 7, ["921.83", "921.83"], "0"),
         ((_parental(1, 14, 2), _off(15, 28, 12, 2)), 2, ["850.93", "992.73"], "0"),
         ((_parental(1, 14, 2), _parental(15, 28, 2)), 2, ["850.93", "992.73"], "0"),
         ((_sick(1, 14, 2), _off(15, 28, 12, 2)), 2, ["850.93", "992.73"], "850.93"),
@@ -181,10 +181,11 @@ def _tfr_base(result: PeriodResult) -> Decimal:
 def test_two_absences_never_deduct_more_than_the_month(
     events: tuple[WorkEvent, ...], month: int, deducted: list[str], tfr: str
 ) -> None:
-    """13/26 are 921.83; the second leave takes the rest, less a day worked.
+    """13/26 are 921.83; the second leave takes the rest.
 
-    1,843.66 - 921.83 = 921.83, not 14/26 = 992.74; with the 31st worked
-    1,843.66 - 70.91 - 921.83 = 850.92.  In February 12/26 are 850.93 (the
+    1,843.66 - 921.83 = 921.83, not 14/26 = 992.74.  With the 31st worked the
+    second leave is 13/26 too: 26 quotas for 26 days of absence, and nothing
+    is left for the day worked (art. 214).  In February 12/26 are 850.93 (the
     components rounded one by one) and the rest 992.73, no day being paid.
     The sick days alone stay in the TFR base (art. 2120 c. 3 c.c.).
     """
@@ -194,6 +195,16 @@ def test_two_absences_never_deduct_more_than_the_month(
         assert _tfr_base(result) == _D(tfr)
         assert "sickness_with_unpaid_absence" not in {i.code for i in result.issues}
         assert "sickness_month_quota_mismatch" not in {i.code for i in result.issues}
+
+
+@pytest.mark.parametrize("second", [_off(16, 30, 11), _parental(16, 30)])
+def test_without_a_clause_the_day_worked_keeps_its_quota(second: WorkEvent) -> None:
+    """Logistica by 22, 2,124.32, the 31st of July worked: 96.56 are left.
+
+    11/22 are 1,062.17 by component; 2,124.32 - 96.56 - 1,062.17 = 965.59.
+    """
+    result = _run(_parental(1, 15), second, ccnl_id="logistica-trasporto-confetra")
+    assert _deductions(result) == ["1062.17", "965.59"]
 
 
 def test_two_unpaid_leaves_share_the_month() -> None:
@@ -206,22 +217,34 @@ def test_two_unpaid_leaves_share_the_month() -> None:
 @pytest.mark.parametrize(
     ("event", "month", "deducted"),
     [
-        (_parental(1, 30), 7, "1772.75"),
+        (_parental(1, 20), 7, "1205.48"),
+        (_parental(1, 30), 7, "1843.66"),
         (_parental(1, 31), 7, "1843.66"),
-        (ExtraordinaryLeaveEvent(_day(1, 7), _day(30, 7), _D(1800)), 7, "1772.75"),
+        (ExtraordinaryLeaveEvent(_day(1, 7), _day(30, 7), _D(1800)), 7, "1843.66"),
         (_parental(2, 28, 2), 2, "1843.66"),
         (_parental(3, 28, 2), 2, "1630.93"),
     ],
 )
-def test_one_leave_leaves_the_day_worked(
+def test_one_leave_deducts_a_quota_for_each_day(
     event: WorkEvent, month: int, deducted: str
 ) -> None:
-    """26 of the 27 working days of July: 1,843.66 - 70.91 for the 31st.
+    """17/26 are 1,205.48 by component, 26/26 the whole month of July.
 
     2 to 28 February leaves out a Sunday alone: the whole month.  From the
     3rd, 23/26: 1,630.93.
     """
     assert _deductions(_run(event, month=month)) == [deducted]
+
+
+@pytest.mark.parametrize(
+    ("last", "deducted"), [(20, "1255.28"), (30, "2027.76"), (31, "2124.32")]
+)
+def test_one_leave_without_a_clause_leaves_the_days_worked(
+    last: int, deducted: str
+) -> None:
+    """Logistica, 23 weekdays by 22: 2,124.32 less 9 or 1 quotas of 96.56."""
+    result = _run(_parental(1, last), ccnl_id="logistica-trasporto-confetra")
+    assert _deductions(result) == [deducted]
 
 
 def test_an_absence_with_nothing_left_is_recorded_at_zero() -> None:
@@ -237,11 +260,12 @@ def test_an_absence_with_nothing_left_is_recorded_at_zero() -> None:
 def test_the_day_of_an_injury_is_paid() -> None:
     """Injured on 1 July and absent from the 16th: that day keeps its quota.
 
-    12 days from the 2nd to the 15th deduct 850.93; of the rest 70.91 stay.
+    Logistica by 22: 10 days from the 2nd to the 15th deduct 965.60 and, of
+    the rest of 2,124.32, 96.56 stay.
     """
     injury = WorkInjuryEvent(_day(1, 7), _day(15, 7))
-    result = _run(injury, _off(16, 31, 14))
-    assert _deductions(result) == ["850.93", "921.82"]
+    result = _run(injury, _off(16, 31, 12), ccnl_id="logistica-trasporto-confetra")
+    assert _deductions(result) == ["965.60", "1062.16"]
 
 
 def test_an_absence_within_its_quota_keeps_it() -> None:
@@ -310,11 +334,12 @@ def test_a_rated_absence_keeps_the_rate_beside_a_leave() -> None:
 def test_the_hours_of_rest_are_of_the_day_paid() -> None:
     """Two hours of nursing rest on the 31st, parental leave until the 30th.
 
-    The 2/168 of the rest, 21.95, are taken from the 70.91 of the day worked:
-    the leave still deducts 1,772.75.
+    Logistica: the 2/168 of the rest, 25.29, are taken from the 96.56 of the
+    day worked: the leave still deducts 2,027.76.
     """
     rest = NursingRestEvent((LeaveHours(_day(31, 7), _D(2)),), date(2026, 1, 15))
-    assert _deductions(_run(_parental(1, 30), rest)) == ["21.95", "1772.75"]
+    result = _run(_parental(1, 30), rest, ccnl_id="logistica-trasporto-confetra")
+    assert _deductions(result) == ["25.29", "2027.76"]
 
 
 @pytest.mark.parametrize(

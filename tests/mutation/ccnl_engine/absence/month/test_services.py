@@ -232,7 +232,8 @@ def test_a_share_the_employer_pays_is_not_a_month_without_pay() -> None:
     ("ccnl_id", "event", "expected"),
     [
         (_COMMERCIO, _off(1, 1, 1), "70.91"),
-        (_COMMERCIO, _off(1, 30, 26), "1772.75"),
+        (_COMMERCIO, _off(1, 20, 17), "1205.47"),
+        (_COMMERCIO, _off(1, 30, 26), "1843.66"),
         (_COMMERCIO, _off(1, 31, 27), "1843.66"),
         (_LOGISTICA, _off(6, 10, 5), "482.80"),
         (_LOGISTICA, _off(1, 29, 21), "1931.20"),
@@ -243,7 +244,11 @@ def test_a_share_the_employer_pays_is_not_a_month_without_pay() -> None:
 def test_a_worked_day_is_paid_its_quota(
     ccnl_id: str, event: AbsenceEvent, expected: str
 ) -> None:
-    """July at 1/26 and 1/22: 1,843.66 - 70.91 and 2,124.32 - 96.56 or 193.12."""
+    """July at 1/22: 2,124.32 less 96.56 or 193.12.
+
+    Commercio deducts a twenty-sixth for each day of absence (art. 214): 17/26
+    and, with a day worked, the whole month.
+    """
     assert _deducted(_run(ccnl_id, event)) == _D(expected)
 
 
@@ -299,7 +304,7 @@ def test_beside_a_sickness_the_absence_takes_the_rest() -> None:
     assert absence.reason_code == "ccnl_absence_quota_applied"
     assert absence.inputs["month_pay"] == _D("1843.66")
     assert absence.inputs["days_left"] == _D(0)
-    assert _deducted(_run(_COMMERCIO, _off(11, 31, 18))) == _D("1205.47")
+    assert _deducted(_run(_COMMERCIO, _off(11, 31, 18))) == _D("1276.38")
 
 
 @pytest.mark.parametrize(
@@ -494,7 +499,7 @@ def _terms(method: DailyDivisorMethod, *, part_time: bool = False) -> HourlyTerm
     assert ccnl.work_rules is not None
     assert ccnl.work_rules.absence_rules is not None
     rules = ccnl.work_rules.absence_rules.model_copy(
-        update={"daily_divisor_method": method}
+        update={"daily_divisor_method": method, "quota_per_absent_day": False}
     )
     work = ccnl.work_rules.model_copy(update={"absence_rules": rules})
     chain = MonthlyPayChain(base=_D("1680.00"), seniority=_D(0), allowances=())

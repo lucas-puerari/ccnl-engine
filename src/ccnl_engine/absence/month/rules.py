@@ -20,10 +20,16 @@ or hours, and the calendar rarely agrees with it.  Three rules close the gap:
 The second rule is the reading of the engine, modelled on the clause of one
 CCNL (Attività minerarie operai art. 9 c. 5: "si procede alla
 corresponsione delle quote giornaliere corrispondenti alle presenze, quando
-queste non raggiungono metà mese").  The other CCNLs do not state it, and
-Commercio art. 239 deducts "tante quote giornaliere [...] quante sono le
-giornate di assenza" for the unjustified ones.  An absence of up to half of
-the month is not touched: each day deducts its quota.
+queste non raggiungono metà mese").  An absence of up to half of the month is
+not touched: each day deducts its quota.
+
+It gives way to a clause of one quota for each day of absence
+(``AbsenceRules.quota_per_absent_day``).  Turismo art. 150 c. 2 holds the
+twenty-sixth good "ivi compresi i casi di trattenuta per assenze non
+retribuite"; Commercio art. 214 applies it "in tutti i casi", withheld or
+paid, and art. 239 deducts "tante quote giornaliere [...] quante sono le
+giornate di assenza".  The pay alone is then the limit: 26 days of absence of
+27 deduct the whole month, and the day worked is not paid.
 
 Beside a sickness or another suspension with its own pay the three hold for
 the leaves without employer pay together, parental and extraordinary leaves

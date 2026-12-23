@@ -368,10 +368,16 @@ unpaid absences of the run together, those without `hourly_rate`:
 - **In a month almost empty the days worked are paid their quota.** An
   absence up to half of the payable days deducts one quota a day. Past half
   the absences deduct at most the pay less one quota for each payable day not
-  covered, and never less than half of the month deducts. Commercio, July
-  2026, 27 Mondays to Saturdays, 1,843.66 a month: 26 days of absence deduct
-  1,772.75, not 1,843.66. A CCNL that deducts by the hour has only the pay as
-  a limit.
+  covered, and never less than half of the month deducts. Logistica, 3rd
+  Super, July 2026, 23 Mondays to Fridays, 2,124.32 a month at 1/22: 22 days of
+  absence deduct 2,027.76, not 2,124.32. A CCNL that deducts by the hour has
+  only the pay as a limit.
+- **A clause of one quota for each day of absence comes first**
+  (`quota_per_absent_day`: Commercio, Turismo Federalberghi and its small
+  hotels). The pay is then the only limit. Commercio, July 2026, 27 Mondays to
+  Saturdays, 1,843.66 a month: 17 days of absence deduct 17/26, 1,205.47, and
+  26 days the whole month, the day worked not paid. The other reading pays it
+  one quota, 70.91.
 - **`working_days` are the days the divisor counts.** With 26 they are the
   Mondays to Saturdays, a holiday on a weekday included: a whole week is six
   days also for a worker on five. A week stated as five days is deducted as
@@ -389,9 +395,12 @@ unpaid absences of the run together, those without `hourly_rate`:
 
 The second rule is the reading of the engine, modelled on one signed text
 (Attività minerarie operai art. 9 c. 5, the days of presence paid when they do
-not reach half of the month). The other CCNLs do not state it, and Commercio
-art. 239 deducts "tante quote giornaliere [...] quante sono le giornate di
-assenza" for the unjustified ones. The week of six
+not reach half of the month). Turismo art. 150 c. 2 states the opposite: the
+twenty-sixth holds "ivi compresi i casi di trattenuta per assenze non
+retribuite". So does Commercio: art. 214 applies the divisor "in tutti i casi",
+with "l'equivalenza di trattamento sia per le trattenute sia per il pagamento",
+and art. 239 deducts "tante quote giornaliere [...] quante sono le giornate di
+assenza" for the unjustified ones, extended here to the others. The week of six
 days is stated by Commercio art. 162 and FIPE art. 134 for the ferie: on
 absences the texts are silent, so the engine only gives the notice.
 
@@ -428,8 +437,8 @@ day paid, and when the leaves cover every payable day, those without employer
 pay take the rest: the pay of the month ends at 0, the INPS and employer
 amounts of the suspension apart. Commercio, July 2026, 1,843.66 a month: a
 parental leave from 1 to 15 deducts 13/26, 921.83, and an absence from 16 to 31
-the other 921.83, not 14/26. With the 31st worked it deducts 850.92 and one
-quota of 70.91 is left. In February 2026, 24 working days, two such leaves
+the other 921.83, not 14/26. Logistica, the 31st worked: the leave deducts
+11/22, 1,062.16, the absence 965.60, and one quota of 96.56 is left. In February 2026, 24 working days, two such leaves
 deduct 850.93 and 992.73. The decision of the absence that takes the rest is
 `rest_of_month_without_pay`. A strike does not take the rest: beside a
 sickness the pay left in a month nobody worked is the issue

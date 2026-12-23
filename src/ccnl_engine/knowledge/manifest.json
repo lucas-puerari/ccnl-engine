@@ -490,7 +490,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/commercio-confcommercio",
       "ruleset_version": "2026.2",
-      "source_hash": "937082d424fcbf9d9cac5603a0c8a948813853bf9c67f1c0374fdd15d7621935",
+      "source_hash": "2b8f81924e84772379027a48a96abb52ba1421adf124be0af3095ac9939c9027",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/commercio-confcommercio.json.gz"
@@ -2193,7 +2193,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-federalberghi-alberghi-minori",
       "ruleset_version": "2026.2",
-      "source_hash": "a091aa085487120521eaa2f96f21df63bfc2ee81928e9202f48113db445e18f9",
+      "source_hash": "625434f8b2f935f33ea09991aca6dc990dbbfa1e46a32120827c01bb1d97a336",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/turismo-federalberghi-alberghi-minori.json.gz"
@@ -2210,7 +2210,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-federalberghi",
       "ruleset_version": "2026.2",
-      "source_hash": "77f1e389fab82f35ad74b30785e1ed60466ba711b0e474e8583aa78465ed2fc8",
+      "source_hash": "5140309a7a53d39c2ad2b133d99cb382b5d95b018890d08948c80c22ba31bb4b",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/turismo-federalberghi.json.gz"
