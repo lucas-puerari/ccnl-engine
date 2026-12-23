@@ -23,6 +23,7 @@ from ccnl_engine.compensation.ladder.rules import levels_for
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.working_time.overlap import rules as overlap
 from ccnl_engine.working_time.subsector.bands import band_applies, stated_subsector
+from ccnl_engine.working_time.subsector.validators import check_subsector
 
 if TYPE_CHECKING:
     from ccnl_engine.absence.models import AbsenceRules
@@ -109,19 +110,11 @@ def with_subsector(
         the first one the bands name; a CCNL with bands of no sub-sector
         has a main sector, which a run stating none belongs to.
 
-    Raises:
-        InvalidInputError: When ``subsector`` is not one the CCNL names, or
-            the level exists only for other sub-sectors.
+    A sub-sector the CCNL does not hold is refused (``validators.py``), and so
+    is a level of other sub-sectors.
     """
     known = subsectors_of(ccnl)
-    if subsector is not None and subsector not in known:
-        msg = (
-            f"EmployerProfile.subsector {subsector!r} is not a sub-sector of "
-            f"{ccnl.meta.ccnl_id}; expected one of {sorted(known)}"
-        )
-        raise InvalidInputError(
-            msg, field="EmployerProfile.subsector", feature="employer_facts"
-        )
+    check_subsector(ccnl.meta, subsector, known)
     _check_level(ccnl, subsector, level_code)
     ccnl = _with_sector_rules(_with_levels(ccnl, subsector), subsector, category)
     rules = ccnl.work_rules

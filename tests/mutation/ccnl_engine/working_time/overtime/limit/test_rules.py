@@ -32,6 +32,7 @@ from ccnl_engine.working_time.overtime.limit.rules import (
     CONSENT_NEEDED,
     ELASTIC_LIMIT_PASSED,
     OVERTIME_LIMIT_PASSED,
+    SUPPLEMENTARY_LIMIT_PASSED,
     limit_notices,
 )
 
@@ -180,3 +181,58 @@ def test_a_run_past_the_limit_pays_the_hours_with_a_final_notice() -> None:
     assert "255 hours in the year" in notice.message
     assert within.period_gross == past.period_gross
     assert not any(i.code == OVERTIME_LIMIT_PASSED for i in within.issues)
+
+
+_YEARLY = AnnualLimits(
+    elastic_hours=Decimal(60),
+    supplementary_hours=Decimal(40),
+    provenance=_ance().provenance,
+)
+
+
+def _part_time(before: str | None, kind: OvertimeKind) -> OvertimeEvent:
+    hours = None if before is None else Decimal(before)
+    return OvertimeEvent(
+        _DAY, hours=Decimal(10), kind=kind, yearly_overtime_hours_before=hours
+    )
+
+
+@pytest.mark.parametrize(
+    ("kind", "last", "code", "word"),
+    [
+        (OvertimeKind.SUPPLEMENTARY, 30, SUPPLEMENTARY_LIMIT_PASSED, "supplementary"),
+        (OvertimeKind.ELASTIC_INCREASE, 50, ELASTIC_LIMIT_PASSED, "elastic"),
+        (
+            OvertimeKind.ELASTIC_INCREASE_SHORT_NOTICE,
+            50,
+            ELASTIC_LIMIT_PASSED,
+            "elastic",
+        ),
+    ],
+)
+def test_a_limit_in_hours_is_passed_by_the_hour_after_it(
+    kind: OvertimeKind, last: int, code: str, word: str
+) -> None:
+    """No notice up to the limit, one past it, none without the hours before."""
+    assert _codes(_part_time(str(last), kind), _YEARLY) == []
+    assert _codes(_part_time(None, kind), _YEARLY) == []
+    (notice,) = limit_notices(_part_time(str(last + 1), kind), _YEARLY)
+    assert (notice.code, notice.blocks) == (code, False)
+    assert notice.message == (
+        f"{word} hours on 2026-03-10: {last + 11} in the year, past the CCNL "
+        f"limit of {last + 10}; paid as worked"
+    )
+
+
+@pytest.mark.parametrize(
+    "kind",
+    [OvertimeKind.ELASTIC_PLACEMENT, OvertimeKind.ELASTIC_PLACEMENT_SHORT_NOTICE],
+)
+def test_the_hours_moved_have_no_limit(kind: OvertimeKind) -> None:
+    """The clause limits the hours added, not those moved."""
+    assert _codes(_part_time("1000", kind), _YEARLY) == []
+
+
+def test_no_limit_on_the_supplementary_hours_without_a_clause() -> None:
+    """Edilizia limits the elastic hours, not the supplementary ones."""
+    assert _codes(_part_time("1000", OvertimeKind.SUPPLEMENTARY), _ance()) == []

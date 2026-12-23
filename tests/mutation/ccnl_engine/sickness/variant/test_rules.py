@@ -169,7 +169,8 @@ _COMMERCIO = load_ccnl("commercio-confcommercio")
         ("OV1", Permanent(), [0, 72]),
         ("OV2", Permanent(), [0, 72]),
         ("4", Permanent(), None),
-        ("OV1", Apprentice(months_elapsed=3), None),
+        ("OV1", Apprentice(months_elapsed=3), [0, 72]),
+        ("4", Apprentice(months_elapsed=3), None),
     ],
 )
 def test_the_rules_of_a_level(
@@ -177,7 +178,8 @@ def test_the_rules_of_a_level(
 ) -> None:
     """Commercio's operatori di vendita take their own rules.
 
-    Level 4 keeps the general rule; an apprentice takes the apprentice's.
+    So do their apprentices (annex 3 on the apprenticeship, point 2); level
+    4 keeps the general rule and its apprentice the apprentice's.
     """
     rules = _rules(
         with_sickness_variant(_COMMERCIO, WorkerCategory.IMPIEGATO, contract, level)

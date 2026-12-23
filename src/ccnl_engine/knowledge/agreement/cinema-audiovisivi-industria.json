@@ -365,6 +365,32 @@
         "findings": [
           "The day of the fifth year took the row 'fino a 5 anni' for either party, while 'da 5 a 10 anni' names it too. A dismissal on that day now takes the longer notice; a resignation keeps the shorter."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-patron-saint-holiday",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The holidays paid on a Sunday: Art. 28 of the signed text of 23 July 2025, PDF p. 23 (page image), and of the 2019 text, PDF p. 20.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+            "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+          },
+          {
+            "url": "https://www.slc-cgil.it/images/CCNL_cineaudiovisivo_09072019.pdf",
+            "sha256": "aa5591694eecf78be4686fe19f5ec97b7667394edd5f3fdb66a40fbda517bdcc"
+          }
+        ],
+        "findings": [
+          "Art. 28 letter B) lists the Santo Patrono as item 5) and San Francesco (4 Ottobre) as item 7), confirms 16 August (San Rocco) as a holiday and pays 'una delle suddette festività' on a Sunday a 26th: the three were missing.",
+          "The rule cited the expired text of 2019; it now cites the signed text of 2025. The treatment of 4 November was not read again."
+        ]
       }
     ]
   },
@@ -2649,7 +2675,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/contratti-collettivi/ccnl.aspx?c=153",
     "verification_status": "unverified",
-    "source_hash": "2b7cffeec354e2e69c28faa847e1259596ea9b5dfccc2150b3e5842d0a5bd334",
+    "source_hash": "644e3c79597c750fa3e7fa5fa338a8d12287e9716e5ff4d6bc91d4f9b9b26674",
     "published_at": "2026-09-18",
     "source_type": "commercial_secondary"
   },
@@ -3425,32 +3451,47 @@
         "12-08",
         "12-25",
         "12-26",
-        "11-04"
+        "11-04",
+        "patron"
+      ],
+      "added_from": [
+        {
+          "valid_from": "2026-01-01",
+          "holidays": [
+            "10-04"
+          ]
+        }
       ],
       "divisor": "26",
+      "ccnl_days": [
+        "08-16"
+      ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "cinema-audiovisivi-industria-ccnl-testo",
-            "title": "CONTRATTO COLLETTIVO NAZIONALE DI LAVORO PER I DIPENDENTI DELL'INDUSTRIA CINEAUDIOVISIVA",
+            "document_id": "anica-ccnl-cineaudiovisivo-2025",
+            "title": "CCNL Cineaudiovisivo 23 luglio 2025, testo definitivo firmato (ANICA)",
             "kind": "associazione",
-            "url": "https://www.slc-cgil.it/images/CCNL_cineaudiovisivo_09072019.pdf",
-            "published_on": "2019-07-09",
-            "sha256": "aa5591694eecf78be4686fe19f5ec97b7667394edd5f3fdb66a40fbda517bdcc"
+            "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+            "published_on": "2025-07-23",
+            "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
           },
-          "page": "20",
-          "section": "Art. 28 - Festività, riposo settimanale diversi dalla domenica; Art. 29",
-          "quote": "Qualora una delle suddette festività cada di domenica ai lavoratori è dovuto, in aggiunta alla normale retribuzione mensile, l'importo di una quota giornaliera della retribuzione di fatto, pari a 1/26 della retribuzione mensile fissa ovvero ragguagliata ad 1/6 dell'orario settimanale normale per i lavoratori non retribuiti in misura fissa. [...] Per quanto riguarda la festività nazionale del 4 novembre la cui celebrazione è spostata alla domenica successiva, resta fermo il disposto di cui alla lett. a) del punto 3) dell'accordo interconfederale 26 gennaio 1977."
+          "page": "23",
+          "section": "Art. 28 - Festività",
+          "quote": "5) il giorno del Santo Patrono (SS Pietro e Paolo per il comune di Roma, 29 giugno); [...] 7) San Francesco (4 Ottobre) [...] Le Parti confermano che la giornata del 16 agosto (San Rocco) è festiva. [...] Qualora una delle suddette festività cada di domenica ai lavoratori è dovuto, in aggiunta alla normale retribuzione mensile, l'importo di una quota giornaliera della retribuzione di fatto, pari a 1/26 della retribuzione mensile fissa ovvero ragguagliata ad 1/6 dell'orario settimanale normale per i lavoratori non retribuiti in misura fissa."
         },
-        "transformation": "The festività of letters A) and B) of art. 28 (Easter Sunday among them, always a Sunday; but the Patrono) on a Sunday: the monthly pay of the chain over 26 (the workers paid a fixed monthly pay). 4 November: the accordo interconfederale 26 January 1977 the article recalls gives it the treatment of a holiday on a Sunday, as the industry CCNLs quoting it (Federmeccanica art. 9, Chimica art. 13) state.",
-        "note": "The 2019 text (valid from 18 January 2018 for three years) is expired and no later renewal was located. The accordo interconfederale of 1977 was not read: its 4 November treatment is inferred from the CCNLs that quote it. The Patrono is not in the national calendar and is not paid. 4 October, a holiday from 2026 (L. 151/2025), is not in the list: its Sunday stays open.",
+        "transformation": "The festività of letters A) and B) of art. 28 (Easter Sunday among them, always a Sunday; 4 October from 2026, L. 151/2025) and 16 August (San Rocco), which the article confirms as a holiday, on a Sunday: the monthly pay of the chain over 26 (the workers paid a fixed monthly pay). The patron saint day of the place of work, 29 June in Rome, is EmployerProfile.patron_saint_day: on a Sunday it pays the same quota. 4 November: the accordo interconfederale 26 January 1977 the 2019 text recalls (art. 29, PDF p. 20, sha256 aa559169...) gives it the treatment of a holiday on a Sunday, as the industry CCNLs quoting it (Federmeccanica art. 9, Chimica art. 13) state.",
+        "note": "Page image of the signed text of 2025; the 2019 text has the same clause without 4 October, and both add to the list the holidays the State recognises later. The accordo interconfederale of 1977 was not read: its 4 November treatment is inferred from the CCNLs that quote it. The company and the RSU may agree by January other days in place of the festività on a Sunday: not modelled. A patron saint of 4 October on a Sunday is two festività of the list and pays two quotas (general criterion, the worker-favourable reading; one quota, for the single day, is the other reading).",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-04T14:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T04:54:00Z",
           "effective_from": "2019-07-09",
-          "verification_status": "unverified"
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T04:54:00Z",
+          "review_id": "2026-12-23-ai-patron-saint-holiday"
         }
       }
     },

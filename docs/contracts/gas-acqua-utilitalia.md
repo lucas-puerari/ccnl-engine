@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-05-08 |
-| **Last review** | 2026-12-19 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2026-07-01 |
 
 ## Review history
@@ -79,6 +79,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-10 | claude-opus-5-5 (ai) | Ordinary holiday work of the staff on shifts and not on shifts (art. 24 c. 10, art. 26 lavoro festivo c. 1). | corrected | Art. 24 c. 10 (p. 97): 31% for each hour worked on a holiday outside the night hours, only for the worker on shifts; U_HOLIDAY_2 now carries the role turnista.<br>Art. 26, lavoro festivo c. 1 (p. 103): the worker not on shifts is paid only the 35% on the hourly quota of the individual monthly pay for the holiday hours within the normal daily work; new band GA_FESTIVO_ORDINARIO without role. Before this the 31% applied to everyone. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The termination notice of art. 43, from a proposal by gpt-6-sol on the integral text of 8 May 2025 and the signed renewal. | confirmed | The bands, the Quadro term, the 8-day term of the pension-eligible worker, the halving and the start match the text layer of PDF p. 123; art. 44 c. 2 n. 8 puts the indemnity in the TFR base. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 32 of the CCNL of 8 May 2025 (integral text, PDF pp. 112-114): comporto and pay during sickness. | corrected | One illness ended at day 180 (max_duration_days): art. 32 keeps the job and the whole pay for 12 continuous months, 18 for a serious illness.<br>The 36-month window gains the 24 months of a serious illness (c. 5). |
+| 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday or on the weekly rest day: Art. 29 c. 4-5, PDF p. 107-108, 118. | corrected | Art. 29 c. 1 lists 4 ottobre (S. Francesco), 'in vigore dal 1° gennaio 2026', and the Santo Patrono; c. 4 pays 'uno dei giorni festivi sopra indicati' on a Sunday or on the fixed rest day.<br>Art. 35, daily pay: the hourly pay times the weekly hours over the working days of the week, as the divisors in force. |
 
 ## Salary table
 

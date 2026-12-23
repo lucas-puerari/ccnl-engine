@@ -4793,7 +4793,7 @@
     "effective_until": "2027-03-31",
     "source": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
     "verification_status": "unverified",
-    "source_hash": "b06d2e5f276e6827de5962e38b5e2bbd7e9e71e22e9786b80d0d67b783dd7654",
+    "source_hash": "72ae43325108d510c9ee6da6b7605a8893299ae65479b3ab54af4929a18dff65",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5386,7 +5386,7 @@
         }
       },
       "ferie_accrual": {
-        "month_credit": null,
+        "month_credit": "half_or_more",
         "provenance": {
           "status": "verified",
           "location": {
@@ -5412,7 +5412,8 @@
             "verification_status": "verified",
             "review_id": "2026-10-19-ai-leave"
           },
-          "note": "Twelfths per month of effective service. The text does not say how a month served in part counts for the ferie (the 15-day rule of the file's accrual_rule comes from the tredicesima, Art. 204): month_credit is left open, so a partial month accrues nothing and the balance is marked inexact."
+          "note": "Twelfths per month of effective service.",
+          "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 204 (PDF p. 152): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the ferie counts the months 'di effettivo servizio prestato' and gives no rule of its own for a month served in part."
         }
       },
       "permits": [
@@ -5423,7 +5424,7 @@
               "hours": "32"
             }
           ],
-          "month_credit": "whole_month",
+          "month_credit": "half_or_more",
           "provenance": {
             "status": "derived",
             "location": {
@@ -5446,7 +5447,7 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             },
-            "transformation": "32 hours = the 4 abolished festivities of comma 1 times a working day of 8 hours: the clause grants the hours in groups of 4 or 8 in place of the 4 festivities and states no total. Whole months only, Art. 158 (p. 126): 'un dodicesimo dei permessi di cui al presente articolo per ogni mese intero di servizio prestato'. Accrued in full by every worker, the hires after 1 March 2011 included."
+            "transformation": "32 hours = the 4 abolished festivities of comma 1 times a working day of 8 hours: the clause grants the hours in groups of 4 or 8 in place of the 4 festivities and states no total. Accrued in full by every worker, the hires after 1 March 2011 included. A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 204 (PDF p. 152): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 158, PDF p. 126) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the parties read the 'mesi interi' of the 13th and of the 14th through it (notes 18 and 19, 'Vedi art. 204'). The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken."
           },
           "week_absorption": [
             {
@@ -5521,7 +5522,7 @@
               "headcount_above": 15
             }
           ],
-          "month_credit": "whole_month",
+          "month_credit": "half_or_more",
           "ramp": {
             "hired_after": "2011-03-01",
             "steps": [
@@ -5588,7 +5589,8 @@
               "verification_status": "verified",
               "review_id": "2026-10-19-ai-leave"
             },
-            "note": "56 hours a year up to 15 employees, 72 above (EmployerProfile.headcount). Whole months only (Art. 158, 'per ogni mese intero di servizio prestato'). Part time: the hours in proportion to the weekly hours (Art. 91 via Art. 86)."
+            "note": "56 hours a year up to 15 employees, 72 above (EmployerProfile.headcount). Part time: the hours in proportion to the weekly hours (Art. 91 via Art. 86).",
+            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 204 (PDF p. 152): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 158, PDF p. 126) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the parties read the 'mesi interi' of the 13th and of the 14th through it (notes 18 and 19, 'Vedi art. 204'). The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken."
           },
           "week_absorption": [
             {
@@ -6176,11 +6178,12 @@
         "12-08",
         "12-25",
         "12-26",
-        "11-04"
+        "11-04",
+        "patron"
       ],
       "divisor": "26",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "confesercenti-tu2019",
@@ -6194,14 +6197,17 @@
           "section": "Art. 154 - Festività; Art. 210 - Quota giornaliera",
           "quote": "In caso di coincidenza di una delle festività sopra elencate con una domenica, in aggiunta alla retribuzione mensile sarà corrisposto ai lavoratori un ulteriore importo pari alla quota giornaliera della retribuzione di fatto di cui all'art. 208. Per la festività civile del 4 novembre la cui celebrazione è stata spostata alla prima domenica del mese, ai sensi dell'art. 1, secondo comma, della Legge 5 marzo 1977, n. 54, il lavoratore beneficerà del trattamento previsto per le festività che coincidono con la domenica. [Art. 210] La quota giornaliera della retribuzione, sia normale che di fatto, si ottiene, in tutti i casi, dividendo l'importo mensile per il divisore convenzionale 26"
         },
-        "transformation": "The national and weekday holidays of art. 154 (but the Patrono) on a Sunday, and 4 November on the first Sunday of November: the retribuzione di fatto of art. 208 (every continuing element of the chain) over 26 (art. 210).",
-        "note": "4 October, a holiday from 2026 (L. 151/2025), is not in the art. 154 list: its Sunday stays open. The Patrono is not in the national calendar and is not paid.",
+        "transformation": "The national and weekday holidays of art. 154 on a Sunday, and 4 November on the first Sunday of November: the retribuzione di fatto of art. 208 (every continuing element of the chain) over 26 (art. 210). The patron saint day of the place of work (item 9) is EmployerProfile.patron_saint_day: on a Sunday it pays the same quota.",
+        "note": "4 October, a holiday from 2026 (L. 151/2025), is not in the art. 154 list: its Sunday stays open.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-03T14:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T04:54:00Z",
           "effective_from": "2019-12-12",
-          "verification_status": "unverified"
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T04:54:00Z",
+          "review_id": "2026-12-23-ai-patron-saint-holiday"
         }
       }
     },
@@ -7107,6 +7113,50 @@
         ],
         "findings": [
           "The enrolment fee of Fon.Te., 11.88 EUR of the employer and 3.62 of the worker, was not modelled; the fund's current instructions confirm the split of the 1997 protocol in euro."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-patron-saint-holiday",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The holidays paid on a Sunday: Art. 154 - Festività; Art. 210 - Quota giornaliera, PDF p. 124, 155.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
+            "sha256": "18a2f10cf41209a56523473660321348214c1d8d54900257cf805ad8488f7ec0"
+          }
+        ],
+        "findings": [
+          "Art. 154 lists 'la solennità del Patrono del luogo ove si svolge il lavoro' among the festività infrasettimanali and pays 'una delle festività sopra elencate' on a Sunday a daily quota; art. 210, divisor 26. The list does not name 4 October."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-month-of-leave",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The month served in part of the ferie and of the permits: Art. 204, PDF p. 152, and the clause of the permits, PDF p. 126 (page images).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.ferie_accrual.month_credit",
+          "work_rules.leave_rules.permits.ex_festivita.month_credit",
+          "work_rules.leave_rules.permits.rol.month_credit"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
+            "sha256": "18a2f10cf41209a56523473660321348214c1d8d54900257cf805ad8488f7ec0"
+          }
+        ],
+        "findings": [
+          "Art. 204 counts as a whole month a fraction of 15 days or more 'a tutti gli effetti contrattuali': the file left it open or asked for a month served whole."
         ]
       }
     ],

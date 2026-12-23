@@ -26,11 +26,11 @@ amounts are `Decimal` values in EUR, validated on construction.
 
 | Event | Fields | Treatment |
 |---|---|---|
-| `OvertimeEvent` | `hours`, `hourly_rate` (default `None`: the CCNL hourly base), `multiplier` (default `None`: from the CCNL band), `kind` (`OvertimeKind`, default `WEEKDAY`) | Pay `hours × hourly_rate × multiplier`; subject to INPS, IRPEF and TFR |
-| `NightShiftEvent` | `supplement_amount` or `hours` | Night-work supplement; INPS and IRPEF |
-| `HolidayWorkEvent` | `supplement_amount` or `hours`, `kind` (`HolidayWorkKind`, default `HOLIDAY`) | Public holiday, Sunday or weekly rest-day supplement; INPS and IRPEF, no TFR |
-| `ShiftWorkEvent` | `supplement_amount` or `hours` and `kind` (`ShiftKind`) | Shift allowance; INPS and IRPEF, no TFR |
-| `AbsenceEvent` | `hours`, `hourly_rate` (default `None`: the CCNL quota), `working_days`, `end_date`, `suspends_accrual` | Unpaid absence deducted from pay; reduces the INPS and TFR base |
+| `OvertimeEvent` | `hours`, `hourly_rate` (default `None`: the CCNL hourly base), `multiplier` (default `None`: from the CCNL band), `kind` (`OvertimeKind`, default `WEEKDAY`) | Pay `hours × hourly_rate × multiplier`; INPS and IRPEF, TFR as [below](#overtime-and-premiums-in-the-tfr-base) |
+| `NightShiftEvent` | `supplement_amount` or `hours` | Night-work supplement; INPS and IRPEF, TFR as below |
+| `HolidayWorkEvent` | `supplement_amount` or `hours`, `kind` (`HolidayWorkKind`, default `HOLIDAY`) | Public holiday, Sunday or weekly rest-day supplement; INPS and IRPEF, TFR as below |
+| `ShiftWorkEvent` | `supplement_amount` or `hours` and `kind` (`ShiftKind`) | Shift allowance; INPS and IRPEF, TFR as below |
+| `AbsenceEvent` | `hours`, `hourly_rate` (default `None`: the CCNL quota), `working_days`, `end_date`, `suspends_accrual`, `reason` | Unpaid absence deducted from pay; reduces the INPS and TFR base |
 | `SicknessEpisode` | `episode_id`, `started_on`, `ended_on`, `relapse_of`, `prior_worked_days` (fixed-term), `hospital_stays`, `serious_illness` | Sickness episode; the engine derives the deduction, INPS indemnity, CCNL integration and carenza pay of the days in the run's month; see [Sickness](#sickness) |
 | `MaternityLeaveEvent` | `started_on`, `ended_on`, `maternity_base_pay` | Compulsory maternity leave; the engine derives the deduction, the INPS indemnity it advances and the CCNL top-up of the days in the run's month; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
 | `PaternityLeaveEvent` | `days`, `paternity_base_pay` | Compulsory paternity leave (10 days, 20 for a multiple birth); the engine derives the deduction and the INPS indemnity it advances for the days in the run's month; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
@@ -214,6 +214,32 @@ caller states is applied as given and reported as a `caller_supplied`
 decision listing only the fields the caller stated. The
 `separate_tax_rate` of arrears comes from the caller; the TFR settlement is
 computed by the engine, its payout and rate are optional overrides.
+
+### Overtime and premiums in the TFR base
+
+Art. 2120 c. 2 c.c. puts in the TFR base every sum paid "a titolo non
+occasionale", unless the CCNL says otherwise. The engine reads, in order:
+
+1. the `tfr` of the band that pays the event, when the CCNL names it;
+2. `work_rules.supplement_tfr`: one value for `overtime` (beyond the normal
+   hours) and one for `premiums` (night, shift, Sunday and holiday work, and
+   the part-time and multi-week hours within the normal week).
+
+| Value | Effect |
+|---|---|
+| `included` | In the base |
+| `excluded` | Out of the base |
+| `if_regular` | The CCNL is silent: in when the work is regular |
+
+The event says whether its work is regular: `NightShiftEvent.regular`,
+`HolidayWorkEvent.regular`, `ShiftWorkEvent.regular` and
+`OvertimeEvent.non_occasional`. A shift is regular unless `regular=False`; the
+others, when not stated, stay out and the run has the notice
+`supplement_regularity_unstated` with the amount left out.
+
+A CCNL without the rule has not been read on this point: its supplements stay
+out of the base, with the notice `supplement_tfr_not_read`. Neither notice
+blocks the payslip.
 
 ### Sickness
 

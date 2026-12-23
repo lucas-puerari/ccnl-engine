@@ -40,7 +40,7 @@ from ccnl_engine.working_time.category.services import (
 from ccnl_engine.working_time.hourly.services import hourly_terms
 from ccnl_engine.working_time.inputs import HolidayWorkKind, OvertimeKind, ShiftKind
 from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
-from ccnl_engine.working_time.services import WorkResolution
+from ccnl_engine.working_time.results import WorkResolution
 from tests.knowledge.ccnl_engine.employment.builders import march_run
 from tests.mutation.ccnl_engine.working_time.category.builders import (
     LATERIZI,
@@ -54,7 +54,7 @@ if TYPE_CHECKING:
     from ccnl_engine.event.types import WorkEvent
     from ccnl_engine.period.results import PeriodResult
     from ccnl_engine.working_time.hourly.policies import HourlyTerms
-    from ccnl_engine.working_time.services import TimeWorkEvent
+    from ccnl_engine.working_time.results import TimeWorkEvent
 
 _D = Decimal
 _SUNDAY = OvertimeEvent(SUNDAY, _D(2), kind=OvertimeKind.SUNDAY)
@@ -234,7 +234,7 @@ def test_a_value_the_caller_states_asks_nothing(event: WorkEvent) -> None:
 
 def test_work_no_category_has_a_premium_for_is_refused() -> None:
     """The refusal of the CCNL without a rule stays, with its own message."""
-    event = OvertimeEvent(WEEKDAY, _D(2), kind=OvertimeKind.ELASTIC_PLACEMENT)
+    event = OvertimeEvent(WEEKDAY, _D(2), kind=OvertimeKind.MULTIWEEK)
 
     with pytest.raises(MissingRuleError, match="no first-tier percentage"):
         march_run(TERME, "4", None, event)

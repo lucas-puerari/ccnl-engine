@@ -211,17 +211,22 @@ class TestWorkInjury:
         """June, days 83-112 after the injury: INAIL pays the worker itself.
 
         The month is deducted in full, 1695.69, and nothing is posted for
-        INAIL; the INAIL measure is still recorded in the decision.
+        INAIL; the INAIL measure is still recorded in the decision.  2 June is
+        a holiday of art. 127, paid whole in an injury: 65.22 less the 60% of
+        INAIL, 39.43, leaves 25.79 to the firm.
         """
         injury = WorkInjuryEvent(date(2026, 3, 10), date(2026, 6, 30))
         result = _run(_TURISMO, injury, 6, FixedTerm())
 
-        assert _lines(result) == {"abs": (Decimal("1695.69"), Decimal(26))}
+        assert _lines(result) == {
+            "abs": (Decimal("1695.69"), Decimal(26)),
+            "intg": (Decimal("25.79"), Decimal(30)),
+        }
         decision = next(
             d for d in result.decisions if d.capability == "workplace_injury"
         )
         assert decision.inputs["indemnity_advanced"] == "no"
-        assert decision.amount == Decimal(0)
+        assert decision.amount == Decimal("25.79")
         assert _minimum_reason(result) == "indemnified_month"
 
     def test_chimica_tops_inail_up_to_the_net_pay(self) -> None:
