@@ -7832,7 +7832,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
     "verification_status": "unverified",
-    "source_hash": "d19c273c1589375a1f5cf71e6485ad1e1eb41db0a57ab3224862069e0f2cdcc5",
+    "source_hash": "8dbb4db1ae3f08bf792e094842e8facb56cf48586931866b2624b622f2bf681a",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -10082,6 +10082,10 @@
           {
             "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
             "sha256": "4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/234754",
+            "sha256": "c48ac1d26759f53553270b626d7acddcb35621707554d8a7e7306f48bf29976d"
           }
         ],
         "findings": [
