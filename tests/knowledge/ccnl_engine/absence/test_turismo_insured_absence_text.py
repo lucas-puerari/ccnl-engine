@@ -110,3 +110,60 @@ def test_first_three_injury_days_pay_60_percent() -> None:
     if injury is None:
         pytest.fail("missing injury")
     assert injury.carenza_rate == Decimal(".60")
+
+
+def _part(first: date, last: date, whole: date | None = None) -> MaternityLeaveEvent:
+    return MaternityLeaveEvent(
+        first,
+        last,
+        maternity_base_pay=InpsSicknessBase(Decimal(1400), recurring_annual=Decimal(0)),
+        first_day_of_leave=whole,
+    )
+
+
+def _top_ups(month: int, *leaves: MaternityLeaveEvent) -> tuple[Decimal, bool]:
+    result = run(
+        "regular",
+        month,
+        events=leaves,
+        employment={"category": WorkerCategory.IMPIEGATO},
+    )
+    paid = [i.amount for i in result.pay_items if i.item_id.endswith("_intg")]
+    asked = any(i.code == "maternity_first_day_assumed" for i in result.issues)
+    return sum(paid, Decimal(0)), asked
+
+
+@pytest.mark.census("turismo-federalberghi")
+def test_a_leave_split_around_the_birth_has_five_months_once() -> None:
+    """Born on 10 May: the part after it counts from 1 March, to 31 July.
+
+    July is the one of the leave in one event, 199.49, with nothing to ask;
+    August, an extension ordered by the labour inspectorate, has no top-up.
+    """
+    first = date(2026, 3, 1)
+    after = _part(date(2026, 5, 11), date(2026, 7, 31), first)
+    extension = _part(date(2026, 8, 1), date(2026, 8, 31), first)
+
+    assert _top_ups(7, after) == (Decimal("199.49"), False)
+    assert _top_ups(8, extension) == (Decimal(0), False)
+
+
+@pytest.mark.census("turismo-federalberghi")
+def test_a_part_that_does_not_say_so_is_asked_for_the_first_day() -> None:
+    """The same extension alone is topped up as a new leave, with a notice."""
+    alone = _part(date(2026, 8, 1), date(2026, 8, 31))
+    assert _top_ups(8, alone) == (Decimal("199.49"), True)
+
+
+@pytest.mark.census("turismo-federalberghi")
+def test_the_month_of_the_birth_holds_the_two_parts() -> None:
+    """May in two events is May in one, but for a cent of rounding."""
+    first = date(2026, 3, 1)
+    whole, _ = _top_ups(5, _part(first, date(2026, 7, 31)))
+    parts, asked = _top_ups(
+        5,
+        _part(first, date(2026, 5, 10), first),
+        _part(date(2026, 5, 11), date(2026, 7, 31), first),
+    )
+    assert abs(whole - parts) <= Decimal("0.01")
+    assert not asked
