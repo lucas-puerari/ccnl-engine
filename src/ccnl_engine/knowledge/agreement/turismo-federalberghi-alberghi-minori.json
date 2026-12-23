@@ -4946,7 +4946,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "96a979351d6902e9fed387a5ee159f75a275114a73e986ca6d869c65c84aae1e",
+    "source_hash": "eda62d5153143af1e813bb840500a2f93ccae0ba7699928d29c4bc8e219720c6",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -6396,7 +6396,8 @@
         "12-08",
         "12-25",
         "12-26",
-        "11-04"
+        "11-04",
+        "patron"
       ],
       "divisor": "26",
       "on_rest_day": true,
@@ -6413,16 +6414,17 @@
           },
           "page": "122-123, 134",
           "section": "Art. 127 c.1, c.4 - Festività; Art. 128 c.4 - IV novembre; Art. 150 - Retribuzione giornaliera",
-          "quote": "(4) A tutto il personale assente nelle giornate di festività, per riposo settimanale, per malattia, infortunio, dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. [Art. 128] (4) Al lavoratore assente nella stessa giornata per riposo settimanale dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. [Art. 150] (1) La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per ventisei."
+          "quote": "[Art. 127] (1) Le festività per le quali viene stabilito il trattamento economico di cui al presente articolo sono le seguenti: [...] Patrono della Città [...] (4) A tutto il personale assente nelle giornate di festività, per riposo settimanale, per malattia, infortunio, dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. [Art. 128] (4) Al lavoratore assente nella stessa giornata per riposo settimanale dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. [Art. 150] (1) La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per ventisei."
         },
-        "transformation": "The national and weekday holidays of art. 127 c.1 (but the Patrono) and 4 November (art. 128) falling on the worker's weekly rest day (Employment.weekly_rest_day): one day of the monthly pay of the chain over 26 (art. 150). The statutory holidays on a Sunday stay paid by L. 260/1949 art. 5 when the rest day is another day.",
-        "note": "OCR text of the 2010 signed agreement; the 2014 renewal (guide of 18 January 2014) and the 2024 ipotesi of 5 July 2024 leave arts. 127-128 unchanged. 4 October, a holiday from 2026 (L. 151/2025), is not in the list: its rest day stays open. The Patrono is not in the national calendar and is not paid. A rotating rest day is not modelled. The absence for sickness or injury on a holiday (same comma) is in sickness_rules.holiday and insured_absence.injury.holiday.",
+        "transformation": "The national and weekday holidays of art. 127 c.1, the Patrono della Città among them (EmployerProfile.patron_saint_day), and 4 November (art. 128) falling on the worker's weekly rest day (Employment.weekly_rest_day): one day of the monthly pay of the chain over 26 (art. 150). The statutory holidays on a Sunday stay paid by L. 260/1949 art. 5 when the rest day is another day.",
+        "note": "OCR text of the 2010 signed agreement; the 2014 renewal (guide of 18 January 2014) and the 2024 ipotesi of 5 July 2024 leave arts. 127-128 unchanged. 4 October, a holiday from 2026 (L. 151/2025), is not in the closed list of c. 1 and is not paid on the rest day. A rotating rest day is not modelled. The absence for sickness or injury on a holiday (same comma) is in sickness_rules.holiday and insured_absence.injury.holiday.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-04T12:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T04:50:28Z",
           "effective_from": "2010-01-01",
-          "verification_status": "unverified"
+          "verification_status": "unverified",
+          "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-perimeter-and-gaps"
         }
       }
     },
@@ -7588,13 +7590,19 @@
         "scope": "Every article of the 2010 text on pay and time, with the renewals of 2014 and 2024 and the apprenticeship agreement of 2012, against the scope of 5 July 2024, for the hotels of one and two stars and the small campsites.",
         "independence": "same_process",
         "checked": [
+          "entry_pay",
           "meta.other_subsectors",
+          "parameters.fourteenth_payment_day",
           "parameters.health_funds",
           "parameters.hourly_pay",
+          "work_rules.board_prices",
           "work_rules.insured_absence",
           "work_rules.notice",
+          "work_rules.paid_training",
           "work_rules.sickness_rules",
-          "work_rules.time_supplements"
+          "work_rules.sunday_holidays",
+          "work_rules.time_supplements",
+          "work_rules.union_dues"
         ],
         "outcome": "corrected",
         "sources": [
@@ -7609,17 +7617,23 @@
           {
             "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
             "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          },
+          {
+            "url": "https://www.lavoro.gov.it/temi-e-priorita/orientamento-e-formazione/focus-on/Apprendistato/Documents/turismo-assoturismo.pdf",
+            "sha256": "9785d1f8ad113da809ed760ddb4339fbfbe61e368c77307c15bc8be18f8db4ac"
           }
         ],
         "findings": [
-          "Perimeter: the scope of 5 July 2024 has the ports, the open-air businesses, the alpine huts and the annexed establishments inside; public establishments, beaches and day hotels that stand alone, collective catering and travel agencies left it. A run accepted an unknown sub-sector as an unsourced one: it is now refused with the CCNL that governs it.",
+          "Perimeter: the scope of 5 July 2024 has the ports, the open-air businesses, the alpine huts and the annexed establishments inside; public establishments, beaches and day hotels that stand alone, collective catering and travel agencies left it. The refusal of such a sub-sector now names the CCNL that governs it.",
           "Art. 188 c. 4: the notice of a dismissal cannot start in a sickness or in the ferie, and the engine started it. The text does not name the injury: general criterion, read with the sickness.",
           "Art. 127 c. 4: a weekday holiday in a sickness or an injury is paid whole; the engine left it at the sickness percentage.",
           "Art. 144 c. 3 (2024): the joining fee of the QuAS was missing.",
           "Art. 155 c. 4 and art. 111 c. 2: the 20% of the extras of the beaches was missing and the 108 hours were kept; whether they reach a beach annexed to a hotel is not said, general criterion, both amounts in the coverage note.",
           "Art. 267: in the open-air businesses the night role has the 25% too; the engine gave the 12% of the hotels.",
           "Coverage note on art. 220: it said that the hours of a festività were not posted, and they are.",
-          "The file lacked clauses of the same texts that the main file had: the entry pay, the day of the fourteenth and the board, the union dues, the paid training, the end of a fixed term, the end of an apprenticeship, the flexible hours, the bank of hours and the Sunday allowance. Now the two files differ only in the pay table of art. 152 c. 2."
+          "The file lacked clauses of the same texts that the main file had: the entry pay, the day of the fourteenth and the board, the union dues, the paid training, the end of a fixed term, the end of an apprenticeship, the flexible hours, the bank of hours and the Sunday allowance. Now the two files differ only in the pay table of art. 152 c. 2.",
+          "The census rows of the open requirements give their amounts on the pay table of turismo-federalberghi and say so.",
+          "Art. 127 cc. 1 and 4: the patron saint's day is in the list and its fall on the weekly rest day was not paid, with a note that it is not in the national calendar. 4 October is not in the list, which is closed."
         ]
       }
     ]

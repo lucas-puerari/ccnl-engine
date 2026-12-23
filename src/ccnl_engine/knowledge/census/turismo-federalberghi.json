@@ -2270,7 +2270,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_turismo_holiday_on_rest_day_text.py::test_a_holiday_on_the_weekly_rest_pays_one_day[rest-on-another-day]",
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_holiday_on_rest_day_text.py::test_a_holiday_on_the_weekly_rest_pays_one_day[rest-on-the-holiday]"
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_holiday_on_rest_day_text.py::test_a_holiday_on_the_weekly_rest_pays_one_day[rest-on-the-holiday]",
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_holiday_on_rest_day_text.py::test_the_fourth_of_october_is_not_in_the_list[turismo-federalberghi]",
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_holiday_on_rest_day_text.py::test_the_patron_saint_on_the_weekly_rest_pays_one_day[monday-turismo-federalberghi]",
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_holiday_on_rest_day_text.py::test_the_patron_saint_on_the_weekly_rest_pays_one_day[sunday-turismo-federalberghi]"
       ],
       "remediation": "Recheck the linked tests against art. 127 c. 4 (2010 text, PDF p. 123) when the text changes"
     },
