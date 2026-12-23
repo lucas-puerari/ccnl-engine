@@ -32,16 +32,32 @@
   },
   "ruleset": {
     "id": "inps/sick-pay-rates",
-    "version": "1.3",
+    "version": "1.4",
     "effective_from": "1980-01-01",
     "effective_until": null,
     "published_at": "2026-12-23",
-    "source": "D.L. 30 dicembre 1979 n. 663, artt. 1-2 (conv. L. 29 febbraio 1980 n. 33) for the waiting period and the indemnity; rates, 180-day annual maximum and cover as summarised by Assolombarda, Lavoro a tempo indeterminato - Tutele previdenziali (secondary, read 2026-10-04); not checked against an INPS circular",
+    "source": "D.L. 30 dicembre 1979 n. 663, artt. 1-2 (conv. L. 29 febbraio 1980 n. 33) for the waiting period and the indemnity; INPS circ. 9/1983, 145/1993 and 120/2004 for the 180 days of a calendar year (annual_max_provenance); cover as summarised by Assolombarda, Lavoro a tempo indeterminato - Tutele previdenziali (secondary, read 2026-10-04)",
     "verification_status": "unverified",
-    "source_hash": "916358ef0e085d7a983447d00e3b6027f6090fe94a72d864562d87869581f507",
+    "source_hash": "f5861234d9f971cf33a8864f8c32ca7a322e642c3647fbdaa725cb618ac89034",
     "source_type": "contracting_party"
   },
   "annual_max_days": 180,
+  "annual_max_provenance": {
+    "status": "derived",
+    "location": {
+      "source_document": {
+        "document_id": "inps-circolare-145-1993",
+        "title": "INPS, circolare n. 145 del 28 giugno 1993",
+        "kind": "inps_circolare",
+        "url": "https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=/Circolari/Circolare+numero+145+del+28-6-1993.htm",
+        "sha256": "8b0746eaad20780f25338b8b6217beb9f9fdc0011b2aaf2415e520c472e24cc6"
+      },
+      "section": "punto 6, Malattia a cavaliere di due anni solari",
+      "quote": "quando nell'anno di insorgenza dell'evento non e' stato raggiunto il massimo assistibile annuo, la malattia in corso al 31 dicembre e' autonomamente indennizzabile a partire dal 1' gennaio successivo, per un massimo di ulteriori 180 giorni"
+    },
+    "transformation": "annual_max_days = 180 days of sickness of a calendar year, the unpaid ones included: circ. 120 of 6 August 2004, annex 2, p. 67 (https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2004/08/Circolare_953/Allegati/395_Circolare-numero-120-del-6-8-2004_Allegato-n-2.pdf, sha256 bf653caece367838a07c9cb0c64980538be7d57a1c3824a0c1a70e21dc6320d9): 'Fino a 180 giorni in un anno solare (giornate comprensive di carenza, domeniche e festività, ritardi, mancata certificazione, etc.)'. A sickness across two years has one waiting period and one rate, the last band going on past day 180 (circ. 9 of 10 January 1983, point 1: 'considerando la malattia stessa - ai fini della misura e della carenza - come unico episodio morboso'). When the 180 days ran out before 31 December the new ones start only 'subordinato alle condizioni previste dalla circolare n. 144/1988 (permanenza del rapporto di lavoro, con oneri retributivi, sia pure limitati, a carico dell'azienda)' (circ. 145/1993, point 6). From the third year work must have been resumed (circ. 9/1983, point 1).",
+    "note": "Circ. 145/1993, 9/1983 (sha256 3cfff8331e5da9247589bc105fac6efaa9f2b692bb312f1bfdbcbcc68a86661a), 160/1983 (c78531b7e85bf804deed7e7aa6818f52ebe9c9bd1834f1563e3533100957f750) and 157/1984 (a2ba774423923d751b16de8bed1d912718e97e3af5eb746b6a5734967d79b8dd) read on 2026-12-23 in the INPS originals. Circ. 144/1988 is not published by INPS and is read through circ. 145/1993 and 102/2005. Annex 2 of circ. 120/2004 is an operating manual; for fixed terms it speaks of an 'anno mobile', where circ. 160/1983 says 'ordinario periodo massimo indennizzabile per anno solare', followed here. Fixed terms: the days of c. 1 are counted 'per ogni evento morboso (alla data iniziale della malattia)', not again in the new year; the 30 days of c. 3 are paid once for a sickness that goes on into it (circ. 160/1983). Agriculture: every day counts and each year has its own days of registration (circ. 157/1984, point 2.4). Spettacolo: 'valgono le istruzioni impartite per la generalità dei lavoratori' (circ. 132/2021, point 2.2). Reading: a job within the comporto on which the employer pays nothing restarts with a provisional notice; another reading asks for a pay of the sick days. Not modelled: the illnesses annex 2 leaves out of the count (linked to a pregnancy, tuberculosis, a third party with a successful recovery), which the episode does not state, and the two thirds INPS pays directly in the first two months of a suspension."
+  },
   "coverage": [
     {
       "ccnls": [
