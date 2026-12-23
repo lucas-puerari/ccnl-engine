@@ -658,11 +658,20 @@
         "section": "Art. 101"
       },
       "discriminant": "four_bands",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/anas.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check the quoted amounts, eligibility and dates against the bundle and engine. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_anas_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_anas_overtime_text.py::test_overtime_by_kind_of_day[level-A1]",
+        "tests/knowledge/ccnl_engine/working_time/test_anas_overtime_text.py::test_overtime_by_kind_of_day[level-A]",
+        "tests/knowledge/ccnl_engine/working_time/test_anas_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_anas_overtime_text.py::test_overtime_by_kind_of_day[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_anas_overtime_text.py::test_overtime_by_kind_of_day[rest-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_anas_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_anas_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_vertical_part_time",
