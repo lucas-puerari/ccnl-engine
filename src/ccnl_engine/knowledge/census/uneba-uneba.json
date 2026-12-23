@@ -2068,11 +2068,13 @@
         "section": "Art. 69"
       },
       "discriminant": "days_18_plus",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.sickness_rules.full_pay_integration_rate",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check the rate and 18th-day boundary and collect an exact uneba-uneba sickness payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_uneba_sickness_text.py::test_the_eighteenth_day_reaches_the_whole_pay"
+      ],
+      "remediation": "Recheck art. 69 at the next renewal"
     },
     {
       "id": "sickness_days_1_17",
@@ -2083,11 +2085,13 @@
         "section": "Art. 69"
       },
       "discriminant": "days_1_17",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Correct bundle sickness_rules: 90% days 1–17, 100% from day 18; current carenza/full rates 100% throughout; add engine test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_uneba_sickness_text.py::test_days_one_to_seventeen_reach_ninety_per_cent"
+      ],
+      "remediation": "Recheck art. 69 at the next renewal"
     },
     {
       "id": "study_leave_annual",

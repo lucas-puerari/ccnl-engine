@@ -55,7 +55,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-03-05 |
-| **Last review** | 2026-12-16 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2026-10-01 |
 
 ## Review history
@@ -80,6 +80,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | Readings the texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_sickness_after_180, travel_daily_divisor. | corrected | After the 180th day the apprentice takes the sickness pay of the category (maintainer decision of 2026-12-05).<br>The retribuzione giornaliera is the monthly pay over 26 (maintainer decision of 2026-12-05). |
 | 2026-12-05 | claude-opus-5-5 (ai) | The INPS rates of the artigianato employees against the INPS tables of 2007 and 2013 and circ. 70/2023. | corrected | The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). |
 | 2026-12-16 | claude-opus-5-5 (ai) | The notice of arts. 91 and 99 of the renewal of 5 March 2024 and art. 86 of the CCNL of 2014. | corrected | The notice was not encoded; the levels that hold operai and impiegati now take the ladder of the worker's category. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 49, Trattamento di malattia ed infortunio, B) Trattamento economico (Legno, arredamento e mobili; Lapidei), PDF pp. 48-49, on the page images: the pay of a work injury. | corrected | Art. 49 pays a work injury in full to the recovery: it was not in the file, and a work injury was paid the measures of the law alone. |
 
 ## Salary table
 
@@ -347,6 +348,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `pension_fund_contribution` applies; the run takes the engine code path.
 
     **Remediation:** Resolved: the extra deduction is an input of the enrolment.
+
+!!! note "inps_minimum_extra_month · inps_employee · impact unknown · resolved"
+    A thirteenth or a fourteenth paid by a run of its own is contributed on its pay, and the ordinary run of the same month is still raised to the minimum daily pay of D.L. 463/1983 art. 7 c. 1 when it is below it. No source found says for every employee whether the extra month counts toward the minimum of the month it is paid in. Reading not taken: it counts, as INPS circ. 196/1995 says for the Fondo Volo, so all or part of the raise of the ordinary run is not due and the contributions shown are too high. The base of the run of the extra month is the same in both readings. Largest difference measured in 2026 (full time, no apprentices): sistemazioni-idraulico-forestali-impiegati level I1, June and December, 438 euros of base each, 38.72 for the worker and 112.26 for the employer.
+
+    **Applies when:** `inps_employee` applies; the run takes the engine code path.
+
+    **Remediation:** Closed as a declared reading, not by a source: general criterion for a silent text. The run of the extra month and the raised ordinary run carry the notice inps_minimum_base_extra_month, which does not block. An INPS text for every employee that counts the extra month in its month would lower the raise of the ordinary run. An adjustment and the ratei settled at termination stay blocked, since there the reading can move the base of the run.
 
 ## Sources
 

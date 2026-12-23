@@ -72,7 +72,8 @@ def _stated(code: str, description: str, amount: Decimal, tfr: bool) -> Allowanc
 
     Returns:
         A cash lodging element out of the absence quota: the TFR counts
-        an indemnity (``tfr``), not a refund, which no extra month pays.
+        an indemnity (``tfr``), not a refund, which no extra month pays and
+        a month without pay still owes.
     """
     return Allowance.model_validate({
         "code": code,
@@ -85,6 +86,7 @@ def _stated(code: str, description: str, amount: Decimal, tfr: bool) -> Allowanc
         "lodging": "energy_substitute" if tfr else "heating_refund",
         "tfr_relevant": tfr,
         "absence_relevant": False,
+        "owed_without_pay": not tfr,
         "months_per_year": None if tfr else 12,
     })
 

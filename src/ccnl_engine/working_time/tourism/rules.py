@@ -67,7 +67,9 @@ _NIGHT_HOLIDAY = frozenset({
 _OVERTIME = frozenset({
     OvertimeKind.NIGHT,
     OvertimeKind.HOLIDAY,
+    OvertimeKind.HOLIDAY_COMPENSATORY_REST,
     OvertimeKind.NIGHT_HOLIDAY,
+    OvertimeKind.NIGHT_HOLIDAY_COMPENSATORY_REST,
 })
 
 type WorkEventOfSupplement = (

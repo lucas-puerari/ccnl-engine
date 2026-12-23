@@ -1,12 +1,21 @@
-"""Maternity indemnity base from the preceding month."""
+"""Maternity indemnity base from the preceding month, and what offsets it."""
 
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.sickness.base.inputs import InpsSicknessBase
+from ccnl_engine.sickness.base.normal.rules import counted_share
 from ccnl_engine.sickness.base.rules import daily_base
+
+if TYPE_CHECKING:
+    from ccnl_engine.absence.insured.models import MaternityRules
+    from ccnl_engine.absence.insured.rules import MonthPay
+
+_ONE = Decimal(1)
+_MONTHS = 12
 
 
 def maternity_daily_base(
@@ -36,3 +45,26 @@ def maternity_daily_base(
     if not computable or base is None or monthly_payments is None:
         return None, computable
     return daily_base(base, category, monthly_payments), True
+
+
+def maternity_offset(
+    insurer: Decimal,
+    rules: MaternityRules,
+    pay: MonthPay,
+    base_pay: InpsSicknessBase | None,
+    rmgg: Decimal | None,
+) -> Decimal:
+    """Return the INPS share of a leave as set against the top-up.
+
+    Without a stated base the run's daily base holds the ratei of the extra
+    months beside a thirtieth of the monthly pay: they are not counted.
+
+    Returns:
+        The share the CCNL counts, grossed up on a net basis.
+    """
+    counted = _ONE
+    if rules.normal_pay_indemnity:
+        counted = counted_share(pay.chain, base_pay, rmgg)
+        if rmgg is None:
+            counted = counted * _MONTHS / (_MONTHS + pay.extra_months)
+    return pay.grossed(insurer * counted, net_basis=rules.net_basis)

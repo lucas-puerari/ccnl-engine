@@ -1,7 +1,7 @@
 """Classification of sick days: waiting period, INPS bands, CCNL tiers.
 
 INPS rules of the tests: waiting period of three days, 50% on days 4-20,
-66.66% on days 21-180, at most 180 paid days per calendar year.  Every
+66.66% from day 21, at most 180 sick days per calendar year.  Every
 expected segment is read off the calendar by hand.
 """
 
@@ -112,11 +112,10 @@ def test_a_relapse_has_no_new_waiting_period() -> None:
 
 
 def test_inps_stops_at_its_annual_maximum() -> None:
-    """A 180-day episode leaves INPS three days of the year.
+    """A 180-day episode leaves INPS no day of the year, the carenza counted.
 
-    1 January - 29 June 2026 is 180 days, INPS pays days 4-180: 177.  The
-    new episode of 10 July has carenza on 10-12 July, INPS on 13-15 July,
-    then the employer pays the whole CCNL target.
+    1 January - 29 June 2026 is 180 days.  The new episode of 10 July has
+    carenza on 10-12 July, then the employer pays the whole CCNL target.
     """
     history = SicknessHistory((_episode("a", date(2026, 1, 1), date(2026, 6, 29)),))
     episode = _episode("b", date(2026, 7, 10), date(2026, 7, 20))
@@ -125,8 +124,7 @@ def test_inps_stops_at_its_annual_maximum() -> None:
     )
     assert _shape(segments) == [
         (date(2026, 7, 10), date(2026, 7, 12), SickDayKind.CARENZA, _ZERO, _ONE),
-        (date(2026, 7, 13), date(2026, 7, 15), SickDayKind.INDEMNIFIED, _HALF, _ONE),
-        (date(2026, 7, 16), date(2026, 7, 20), SickDayKind.INDEMNIFIED, _ZERO, _ONE),
+        (date(2026, 7, 13), date(2026, 7, 20), SickDayKind.INDEMNIFIED, _ZERO, _ONE),
     ]
 
 
@@ -374,6 +372,7 @@ def test_a_hospital_stay_adds_its_share_to_the_inps_rate() -> None:
         ),
         (date(2026, 3, 8), date(2026, 3, 9), SickDayKind.INDEMNIFIED, _HALF, _HALF),
     ]
+    assert [s.ccnl_rate for s in segments] == [None, None, _ZERO]
 
 
 def test_the_probation_leaves_the_inps_share_alone() -> None:
@@ -401,13 +400,14 @@ def test_the_probation_leaves_the_inps_share_alone() -> None:
             _HALF + _SIXTY,
         ),
     ]
+    assert [s.ccnl_rate for s in segments] == [None, _ZERO, None]
 
 
 def test_no_carenza_and_no_stay_share_past_the_comporto() -> None:
     """180 sick days of the year: a new hospital stay is past the comporto.
 
-    The carenza of 10-12 July is unpaid; INPS pays its three days left on
-    13-14 July, with no share of the stay.
+    The carenza of 10-12 July is unpaid, INPS has no days left for 13-14 July
+    and the stay adds no share.
     """
     history = SicknessHistory((
         SicknessEpisode("a", date(2026, 1, 1), date(2026, 6, 29)),
@@ -423,7 +423,7 @@ def test_no_carenza_and_no_stay_share_past_the_comporto() -> None:
     )
     assert [(s.kind, s.worker_rate) for s in segments] == [
         (SickDayKind.CARENZA, _ZERO),
-        (SickDayKind.BEYOND_COMPORTO, _HALF),
+        (SickDayKind.BEYOND_COMPORTO, _ZERO),
     ]
 
 

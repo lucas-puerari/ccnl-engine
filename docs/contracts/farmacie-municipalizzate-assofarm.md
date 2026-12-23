@@ -73,6 +73,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 43 notice and art. 44 c. 2, CCNL 2022-2024 signed text, PDF pp. 31-32. | confirmed | Three service bands per level group, the same for a dismissal and a resignation; start on the 16th or the 1st; sickness and injury suspend the notice; indemnity out of the TFR. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Level 1C from 1 July 2024: Allegato B of the CCNL 2022-2024 (PDF p. 44) and of the renewal of 15 September 2026 (PDF p. 21). | corrected | The base pay of 1C was 2,266.37, the sum of the tranches; both tables print 2,266.38. The other ten levels match the columns of 1 July 2022, 2023 and 2024 on p. 44. |
 | 2026-12-23 | claude-opus-5-6 (ai) | 4 October among the holidays: art. 13 cc. 5-6 of the renewal of 22 October 2026, PDF p. 12, and art. 1 of L. 151/2025. | corrected | The clause names the holidays 'stabiliti dalla legge': 4 October is one from 2026 and its Sunday was missing. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 32 cc. 6, 7 and 9, Trattamento di malattia o infortunio (PDF p. 25, page image), on the pay of a work injury. | corrected | The file had no injury rule: the run paid the waiting days at the 60% of the law, no top-up and no advance.<br>Art. 32 cc. 6 and 7 top the INAIL indemnity up for twelve months, c. 9 has the company advance it. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The end of the advance of the INAIL indemnity, PDF p. 25, on the page image. | confirmed | The clause advances the indemnity with no end: it does not stop with the top-up. |
 
 ## Salary table
 
@@ -284,6 +286,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `pension_fund_contribution` applies; the run takes the engine code path.
 
     **Remediation:** Resolved: the extra deduction is an input of the enrolment.
+
+!!! note "inps_minimum_extra_month · inps_employee · impact unknown · resolved"
+    A thirteenth or a fourteenth paid by a run of its own is contributed on its pay, and the ordinary run of the same month is still raised to the minimum daily pay of D.L. 463/1983 art. 7 c. 1 when it is below it. No source found says for every employee whether the extra month counts toward the minimum of the month it is paid in. Reading not taken: it counts, as INPS circ. 196/1995 says for the Fondo Volo, so all or part of the raise of the ordinary run is not due and the contributions shown are too high. The base of the run of the extra month is the same in both readings. Largest difference measured in 2026 (full time, no apprentices): sistemazioni-idraulico-forestali-impiegati level I1, June and December, 438 euros of base each, 38.72 for the worker and 112.26 for the employer.
+
+    **Applies when:** `inps_employee` applies; the run takes the engine code path.
+
+    **Remediation:** Closed as a declared reading, not by a source: general criterion for a silent text. The run of the extra month and the raised ordinary run carry the notice inps_minimum_base_extra_month, which does not block. An INPS text for every employee that counts the extra month in its month would lower the raise of the ordinary run. An adjustment and the ratei settled at termination stay blocked, since there the reading can move the base of the run.
 
 ## Sources
 

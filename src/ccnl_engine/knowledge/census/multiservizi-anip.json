@@ -1056,11 +1056,13 @@
         "section": "Articolo 51"
       },
       "discriminant": "operai_100",
-      "rule": "ccnl/multiservizi-anip:workplace_injury",
-      "calculation": "workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-anip.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_sickness_measure_text.py::test_multiservizi_operai"
+      ],
+      "remediation": "Recheck art. 51 at the next renewal"
     }
   ]
 }

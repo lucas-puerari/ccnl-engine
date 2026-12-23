@@ -24,7 +24,7 @@ pytestmark = pytest.mark.census("commercio-confcommercio")
     ("month", "event", "average", "paid"),
     [
         (3, text._WEEK, 1000, {"crnz": "255.81", "inps": "66.04", "intg": "104.50"}),
-        (3, text._LONG, 3000, {"inps": "1056.53", "intg": "551.99"}),
+        (3, text._LONG, 3000, {"inps": "1144.58", "intg": "463.94"}),
         (1, text._INJURY, 1000, {"crnz": "170.54", "intg": "672.84"}),
         (3, text._INJURY, 1000, {"intg": "949.70"}),
         (7, text._INJURY, 3000, {"intg": "24.35"}),

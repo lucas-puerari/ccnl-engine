@@ -12,7 +12,8 @@ Testo unico of 25 September 2025 (PDF 99d743d09249):
 
 The worker hired in 2015 has 5 increments: at 3rd Super 1970.37 + 30.00 (EPA) +
 123.95 = 2124.32, a 22nd 96.56 and a 26th 81.70; at C3 1971.61 + 50.00 + 123.95
-= 2145.56, 97.53 and 82.52.  The 10.00 of the EDR of 2021 are never deducted.
+= 2145.56, 97.53 and 82.52.  No quota deducts the EDR of 2021 (10.00
+and 10.04); a month without any pay does.
 """
 
 from __future__ import annotations
@@ -92,8 +93,8 @@ def _off(month: int, first: int, last: int, days: int) -> AbsenceEvent:
     [
         (_STAFF, _off(6, 9, 9, 1), "96.56", "81.70"),
         (_TRAVEL, _off(6, 9, 9, 1), "97.53", "82.52"),
-        (_STAFF, _off(6, 1, 30, 26), "2124.32", "2124.32"),
-        (_TRAVEL, _off(6, 1, 30, 26), "2145.56", "2145.56"),
+        (_STAFF, _off(6, 1, 30, 26), "2134.32", "2134.32"),
+        (_TRAVEL, _off(6, 1, 30, 26), "2155.60", "2155.60"),
         (_STAFF, _off(7, 1, 30, 26), "2027.76", "2042.62"),
         (_STAFF, _off(8, 3, 31, 25), "2124.32", "2042.62"),
         (_TRAVEL, _off(8, 3, 31, 25), "2145.56", "2063.04"),
@@ -105,7 +106,8 @@ def test_a_day_off_is_a_26th_in_section_two(
     """The day, the whole month, and the months one payable day short.
 
     30 July left: 2124.32 less a 22nd, 2027.76, or a 26th, 2042.62.  From
-    Monday 3 August only Saturday 1 is left, a payable day at 1/26 alone.
+    Monday 3 August only Saturday 1 is left, a payable day at 1/26 alone; at
+    1/22 the holiday of Saturday 15 is paid by itself and keeps the EDR.
     """
     month = event.event_date.month
     section_one = _run(ccnl, month, event, legacy=False)

@@ -144,7 +144,9 @@ class CCNLWorkRules(BaseModel):
     ``apprentice_sickness_rules`` hold the sickness rules of the workers a
     CCNL treats apart (Tabacco art. 34: the impiegati; Commercio, operatori
     di vendita art. 12: levels OV1 and OV2; Alimentari art. 21: the
-    apprentices), in place of ``sickness_rules``; ``injury_rules_by_level`` and
+    apprentices), in place of ``sickness_rules``; ``injury_rules_by_category``
+    the injury rules of a category (Metalmeccanica artigianato art. 65: the
+    impiegati); ``injury_rules_by_level`` and
     ``leave_rules_by_level`` the injury and leave rules of a level (the same
     protocol, arts. 12 and 6); ``leave_rules_by_category`` the leave rules of
     a category (Pelli art. 94: the impiegati's fifth week).
@@ -189,6 +191,9 @@ class CCNLWorkRules(BaseModel):
         default_factory=dict
     )
     sickness_rules_by_level: Mapping[str, SicknessRules] = Field(default_factory=dict)
+    injury_rules_by_category: Mapping[WorkerCategory, InjuryRules] = Field(
+        default_factory=dict
+    )
     injury_rules_by_level: Mapping[str, InjuryRules] = Field(default_factory=dict)
     apprentice_sickness_rules: SicknessRules | None = None
     legacy_section_sickness_rules: SicknessRules | None = None
