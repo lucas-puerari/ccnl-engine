@@ -6233,7 +6233,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551",
     "verification_status": "unverified",
-    "source_hash": "9c5a45e2433f152fac1bc1980506744a0773475681236126a9daf5a4e5e487cb",
+    "source_hash": "bd9396bb4fbbf942919fa24df68be7fe1625d083541e140fa6d231c63d424296",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -7354,7 +7354,7 @@
       "maternity": {
         "integration_rate": "1",
         "net_basis": true,
-        "integration_days": 150,
+        "integration_whole_leave": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -7369,18 +7369,18 @@
             "section": "Art. 45 A(2)",
             "quote": "2. Durante il periodo di astensione obbligatoria dal lavoro per gravidanza e puerperio, l'azienda corrisponde alla dipendente una integrazione di quanto la stessa percepisce, in forza di disposizioni legislative e/o di altre norme, no al raggiungimento della intera retribuzione globale mensile netta di sua spettanza."
           },
-          "note": "Text-layer consolidated edition, not signed; checked against image-only signed CNEL 2022 base contract deposit 222972, pp. 117 and 121.",
+          "note": "Text-layer consolidated edition, not signed; checked against image-only signed CNEL 2022 base contract deposit 222972, pp. 117 and 121. The event does not say why a leave is longer: days of early interdiction (D.Lgs. 151/2001 art. 17) that the event includes are topped up too, which is a reading and not in the words of the clause.",
           "extraction": {
             "method": "ai",
-            "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-08T03:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T13:43:42Z",
             "effective_from": null,
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-08T03:00:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T13:43:42Z",
             "verification_status": "verified",
-            "review_id": "2026-11-08-gpt-igiene-ambientale-utilitalia-insured-absence"
+            "review_id": "2026-12-23-ai-igiene-ambientale-utilitalia-maternity-length"
           },
-          "transformation": "integration_days 150: the compulsory leave of art. 16 D.Lgs. 151/2001 (five months) the clause refers to"
+          "transformation": "integration_whole_leave: the top-up lasts as long as the leave. \"Durante il periodo di astensione obbligatoria dal lavoro per gravidanza e puerperio\": the compulsory leave, with no length of its own. The leave of the law is two months before the expected date of birth and three after the birth, with the days in between when the birth is late and the days not taken before an early one (D.Lgs. 151/2001 art. 16 c. 1); art. 22 c. 1 counts in it the extension after the birth of arts. 7 c. 6 and 12 c. 2. net_basis true: the clause measures the retribuzione netta."
         }
       },
       "injury": {
@@ -8543,6 +8543,28 @@
         "findings": [
           "The EDR of 10.33 was stored with 12 payments a year: art. 27 c. 4 lett. d says 13 and art. 31 lett. A leaves only the indennità integrativa out of the thirteenth. Every level now has it there.",
           "The indennità integrativa keeps its 12 payments (art. 27 c. 4 lett. c) and the fourteenth has neither (art. 31 lett. B)."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-igiene-ambientale-utilitalia-maternity-length",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "How long the maternity top-up lasts: Art. 45 A(2), PDF p. 127 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+            "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+          }
+        ],
+        "findings": [
+          "The file counted 150 days of leave, which the clause does not say: \"Durante il periodo di astensione obbligatoria dal lavoro per gravidanza e puerperio\": the compulsory leave, with no length of its own.",
+          "The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone."
         ]
       }
     ]

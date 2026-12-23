@@ -12,12 +12,8 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pay_item.services import _ZERO
-from ccnl_engine.sickness.base.normal.rules import episode_share
-from ccnl_engine.sickness.base.rules import (
-    episode_daily_base,
-    indemnified_days,
-    weekdays_only,
-)
+from ccnl_engine.sickness.base.normal.rules import episode_share, insurer_ratei
+from ccnl_engine.sickness.base.rules import episode_daily_base
 from ccnl_engine.sickness.cumulation.results import (
     CumulationReport,
     cumulation_report,
@@ -33,6 +29,7 @@ from ccnl_engine.sickness.hospital.rules import before_reduction
 from ccnl_engine.sickness.pay.agreed.rules import treatment_pay
 from ccnl_engine.sickness.pay.daily_share import with_daily_share
 from ccnl_engine.sickness.pay.hourly import hourly_segment_pay
+from ccnl_engine.sickness.pay.insurer.rules import inps_share, ratei_of
 from ccnl_engine.sickness.pay.month.rules import month_quota, within_month
 from ccnl_engine.sickness.pay.reduced import reduced_integration
 
@@ -66,6 +63,8 @@ class EpisodePay:
         inps_base: INPS daily base the INPS share is computed on, on
             calendar days; ``None`` when the share falls back to the CCNL
             daily quota.
+        insurer_ratei: Part of the INPS indemnity for the ratei of the extra
+            months, which the CCNL withholds when it pays them.
     """
 
     segments: tuple[SickDaySegment, ...]
@@ -76,6 +75,7 @@ class EpisodePay:
     carenza: Decimal = _ZERO
     report: CumulationReport | None = None
     inps_base: Decimal | None = None
+    insurer_ratei: Decimal = _ZERO
 
     @property
     def paid(self) -> Decimal:
@@ -137,28 +137,6 @@ def _grossed(
     return money(share * counted / (1 - terms.employee_rate))
 
 
-def _inps_share(
-    segment: SickDaySegment,
-    base: Decimal,
-    inps_base: Decimal | None,
-    terms: SicknessTerms,
-) -> Decimal:
-    """Return the INPS share of the days of one segment.
-
-    Returns:
-        The INPS daily base times the days of the segment INPS pays, when
-        known; else the CCNL pay of its units; times the INPS rate.
-    """
-    if inps_base is None:
-        return money(base * segment.inps_rate)
-    first, last = segment.first, segment.last
-    holidays = (
-        frozenset() if terms.holidays is None else terms.holidays.between(first, last)
-    )
-    days = indemnified_days(first, last, holidays, weekdays=weekdays_only(terms))
-    return money(inps_base * days * segment.inps_rate)
-
-
 def _segment_pay(
     segment: SickDaySegment,
     base: Decimal,
@@ -184,7 +162,7 @@ def _segment_pay(
     if segment.kind is SickDayKind.FIXED_TERM_LIMIT:
         return _ZERO, _ZERO, _ZERO
     advanced = (
-        _inps_share(segment, base, inps_base, rules[1])
+        inps_share(segment, base, inps_base, rules[1])
         if segment.kind is not SickDayKind.CARENZA and not segment.inps_direct
         else _ZERO
     )
@@ -192,7 +170,7 @@ def _segment_pay(
         return advanced, _ZERO, _ZERO
     # The integration is measured before a reduction it does not make up.
     segment = before_reduction(segment)
-    share = _inps_share(segment, base, inps_base, rules[1])
+    share = inps_share(segment, base, inps_base, rules[1])
     worker = money(max(base * segment.worker_rate, treatment))
     if segment.kind is SickDayKind.CARENZA:
         return advanced, _ZERO, worker
@@ -244,12 +222,13 @@ def episode_pay(
         terms.counted,
         quota.divisor,
     )
-    absence = inps = integration = carenza = _ZERO
+    absence = inps = integration = carenza = ratei = _ZERO
     excluded = rules.ccnl.apprentices_excluded and terms.apprentice
     inps_base = episode_daily_base(episode, terms)
     counted_part = episode_share(
         episode, terms, chain, inps_base, rules.ccnl.counted_indemnity
     )
+    ratei_part = insurer_ratei(episode, terms, chain, inps_base)
     counted = terms.counted
     before = month_quota(chain, counted, quota.divisor)
     hourly_spec = (
@@ -284,6 +263,7 @@ def episode_pay(
             excluded=excluded,
         )
         paid = with_daily_share(paid, segment, episode, terms, excluded=excluded)
+        ratei += ratei_of(segment, inps_base, terms, paid[1], ratei_part)
         inps, integration, carenza = (
             inps + paid[0],
             integration + paid[1],
@@ -292,5 +272,13 @@ def episode_pay(
     cumulative = rules.cumulative(episode, terms.history)
     report = None if cumulative is None else cumulation_report(cumulative, span)
     return EpisodePay(
-        segments, units, absence, inps, integration, carenza, report, inps_base
+        segments,
+        units,
+        absence,
+        inps,
+        integration,
+        carenza,
+        report,
+        inps_base,
+        money(ratei),
     )

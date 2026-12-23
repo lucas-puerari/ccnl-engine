@@ -535,6 +535,28 @@
           "Not confirmed by the text, nor denied: the clause does not say whether the ratei of the extra months enter. The run counts them by art. 2121 c.c., which the model was not given. Art. 63 A (PDF p. 140) lists the 13th and the 14th in the fixed pay, the monthly base of art. 65 (p. 141) leaves them out.",
           "Confirmed: the TFR list of art. 78 does not name the indemnity."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-poste-italiane-k700-maternity-length",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "How long the maternity top-up lasts: Art. 43 c. IX, PDF p. 119 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://failp.it/wp-content/uploads/2024/09/CCNL-23-luglio-2024.pdf",
+            "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+          }
+        ],
+        "findings": [
+          "The file counted 150 days of leave, which the clause does not say: \"Durante il periodo di congedo di maternità\": the leave of the law, with no length of its own.",
+          "The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone."
+        ]
       }
     ]
   },
@@ -2631,7 +2653,7 @@
     "effective_from": "2024-07-23",
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "6ce80333309ab1f9b14e57114a953150eeda5129905592887e88b1a05f1fd89b",
+    "source_hash": "9073d238a38bff9cbd85e846c3a66e065299a8e1c74cbd76f0c3907dd595823b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3840,7 +3862,7 @@
     "insured_absence": {
       "maternity": {
         "integration_rate": "1",
-        "integration_days": 150,
+        "integration_whole_leave": true,
         "included_variable_kinds": [
           "unit_productivity"
         ],
@@ -3858,16 +3880,18 @@
             "section": "Art. 43 c. IX",
             "quote": "Durante il periodo di congedo di maternità, di paternità alternativo e di paternità obbligatorio è corrisposta un’indennità giornaliera pari al 100% della retribuzione normalmente spettante, fissa e variabile, relativa alla professionalità ed alla produttività dell’unità produttiva di appartenenza, con esclusione di quella legata all’effettivo svolgimento dell’attività lavorativa ed al raggiungimento degli obiettivi di produttività di gruppo o individuali."
           },
-          "transformation": "100% of the daily pay for every day of the maternity leave, the five months of D.Lgs. 151/2001 art. 16 (150 days): the employer integrates the INPS indemnity up to fixed pay plus normally earned unit productivity variable pay prorated by the same CCNL units and divisor as fixed pay. Pay tied to work performed or group or individual productivity targets is excluded. The INPS base is unchanged.",
+          "transformation": "integration_whole_leave: the top-up lasts as long as the leave. \"Durante il periodo di congedo di maternità\": the leave of the law, with no length of its own. The leave of the law is two months before the expected date of birth and three after the birth, with the days in between when the birth is late and the days not taken before an early one (D.Lgs. 151/2001 art. 16 c. 1); art. 22 c. 1 counts in it the extension after the birth of arts. 7 c. 6 and 12 c. 2. The employer integrates the INPS indemnity up to fixed pay plus normally earned unit productivity variable pay prorated by the same CCNL units and divisor as fixed pay. Pay tied to work performed or group or individual productivity targets is excluded. The INPS base is unchanged.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-11T20:11:05Z",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-11T20:11:05Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T13:43:42Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T13:43:42Z",
             "verification_status": "verified",
-            "review_id": "2026-12-11-ai-poste-maternity-variable"
-          }
+            "review_id": "2026-12-23-ai-poste-italiane-k700-maternity-length"
+          },
+          "note": "The event does not say why a leave is longer: days of early interdiction (D.Lgs. 151/2001 art. 17) that the event includes are topped up too, which is a reading and not in the words of the clause."
         }
       },
       "injury": {

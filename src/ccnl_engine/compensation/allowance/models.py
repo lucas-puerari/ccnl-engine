@@ -137,6 +137,9 @@ class Allowance(BaseModel):
     ``absence_relevant=False`` leaves the allowance out of the daily quota of
     an absence or a sickness (Logistica EDR 2021: 'non avrà incidenza su alcun
     istituto contrattuale'): it is neither deducted nor topped up.
+    ``owed_without_pay=True`` keeps such an allowance due in a month wholly
+    without pay too, where every other element is lost (Assaeroporti EDR:
+    "non legati alla presenza, per 12 mensilità annue").
     ``in_kind=True``: a benefit in kind (board and lodging, domestico art. 36),
     unpaid on a regular run but in the TFR base, paid in cash in extra months.
     ``lodging`` marks an element of a service lodging
@@ -182,6 +185,7 @@ class Allowance(BaseModel):
     contribution_relevant: bool = True
     apprenticeship_pct_relevant: bool = True
     absence_relevant: bool = True
+    owed_without_pay: bool = False
     indemnity_relevant: bool = True
     part_time_proportionable: bool = True
     in_kind: bool = False
@@ -245,6 +249,13 @@ class Allowance(BaseModel):
                 f"allowance {self.code}: contribution_relevant false is not "
                 "supported, the INPS base would keep it"
             )
+            raise ValueError(msg)
+        return self
+
+    @model_validator(mode="after")
+    def _check_owed_without_pay(self) -> Self:
+        if self.owed_without_pay and self.absence_relevant:
+            msg = f"allowance {self.code}: owed_without_pay needs no absence_relevant"
             raise ValueError(msg)
         return self
 

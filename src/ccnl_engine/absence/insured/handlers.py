@@ -29,17 +29,17 @@ from ccnl_engine.absence.insured.inputs import (
     PaternityLeaveEvent,
     WorkInjuryEvent,
 )
+from ccnl_engine.absence.insured.issue.rules import no_quota, not_modelled
 from ccnl_engine.absence.insured.posting.services import post_lines
 from ccnl_engine.absence.insured.probation.rules import probation_issues
+from ccnl_engine.absence.insured.ratei.handlers import with_injury_ratei
 from ccnl_engine.absence.insured.rules import InsuredPay, maternity_pay
 from ccnl_engine.calendar.holiday.loaders import load_national_holidays
 from ccnl_engine.compensation.hourly.absence.handlers import post_absence
 from ccnl_engine.compensation.hourly.absence.rules import span_days
 from ccnl_engine.decision.models import (
     CalculationDecision,
-    CalculationIssue,
     CalculationStatus,
-    IssueCause,
 )
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.event.handlers import (
@@ -72,7 +72,6 @@ if TYPE_CHECKING:
 __all__ = [
     "INJURY",
     "MATERNITY",
-    "NOT_MODELLED",
     "_handle_maternity_leave",
     "_handle_work_injury",
 ]
@@ -81,8 +80,6 @@ __all__ = [
 MATERNITY = "maternity_leave"
 #: Capability of a work injury.
 INJURY = "workplace_injury"
-#: Issue of an absence whose CCNL treatment the bundle does not hold.
-NOT_MODELLED = "insured_absence_ccnl_not_modelled"
 #: Maternity paid on the pay of the run: the base of art. 23 is not computed.
 MATERNITY_BASE_LIMITATION = "maternity_daily_base"
 #: INPS pays a maternity indemnity and the leave states no base.
@@ -154,36 +151,6 @@ def _decision(
     )
 
 
-def _not_modelled(capability: str) -> CalculationIssue:
-    return CalculationIssue(
-        code=NOT_MODELLED,
-        message=(
-            "the bundle holds no CCNL treatment of this absence: the run pays "
-            "the statutory amounts only, without the CCNL top-up"
-        ),
-        status=CalculationStatus.PROVISIONAL,
-        capability=capability,
-        cause=IssueCause.RULE,
-    )
-
-
-def _no_quota(capability: str) -> EventEffect:
-    return EventEffect(
-        issues=[
-            CalculationIssue(
-                code="insured_absence_without_daily_quota",
-                message=(
-                    "the CCNL has no daily quota the days of the absence are "
-                    "deducted with: nothing is posted"
-                ),
-                status=CalculationStatus.INCOMPLETE,
-                capability=capability,
-                cause=IssueCause.RULE,
-            )
-        ]
-    )
-
-
 def _handle_maternity_leave(
     event: MaternityLeaveEvent, ctx: _EventHandlerCtx
 ) -> EventEffect:
@@ -195,7 +162,7 @@ def _handle_maternity_leave(
     terms = ctx.insured
     span = _span(event, terms, MATERNITY)
     if terms is None or terms.pay is None:
-        return _no_quota(MATERNITY)
+        return no_quota(MATERNITY)
     rules = None if terms.rules is None else terms.rules.maternity
     base = leave_base(
         event.maternity_base_pay,
@@ -230,7 +197,7 @@ def _handle_maternity_leave(
     effect.decisions = [
         _decision(MATERNITY, terms, span, pay, modelled=modelled, advanced=advanced)
     ]
-    effect.issues = [] if modelled else [_not_modelled(MATERNITY)]
+    effect.issues = [] if modelled else [not_modelled(MATERNITY)]
     effect.issues.extend((*base.issues, *asked, *terms.payer(MATERNITY)))
     effect.issues.extend(
         first_day_notice(event, rules, topped_up=bool(pay.integration))
@@ -248,7 +215,7 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
     terms = ctx.insured
     span = _span(event, terms, INJURY)
     if terms is None or terms.pay is None:
-        return _no_quota(INJURY)
+        return no_quota(INJURY)
     clause = None if terms.rules is None else terms.rules.injury
     rules = None if clause is None else worker_rules(clause, terms, event.injury_on)
     pay = injury_pay(
@@ -291,9 +258,10 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
     effect.decisions = [
         _decision(INJURY, terms, span, pay, modelled=bool(rules), advanced=advanced)
     ]
-    effect.issues = [] if rules is not None else [_not_modelled(INJURY)]
+    effect.issues = [] if rules is not None else [not_modelled(INJURY)]
     effect.issues.extend(section_issues(rules, terms, span))
     effect.issues.extend(probation_issues(rules, terms, event.injury_on))
+    with_injury_ratei(effect, event, span, terms, rules, pay, ctx, advanced=advanced)
     days = span_days(span[0], span[1], event.injury_on, 0)
     post_absence(effect, terms.absence, "injury", days, None, ctx)
     return effect

@@ -17,12 +17,8 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.base.rules import leave_base, run_daily_base
-from ccnl_engine.absence.insured.handlers import (
-    _decision,
-    _no_quota,
-    _not_modelled,
-    _span,
-)
+from ccnl_engine.absence.insured.handlers import _decision, _span
+from ccnl_engine.absence.insured.issue.rules import no_quota, not_modelled
 from ccnl_engine.absence.insured.parental.holiday import (
     covered_parental_holidays,
     parental_holiday_extra,
@@ -135,7 +131,7 @@ def _handle_parental_leave(
     terms = ctx.insured
     span = _span(event, terms, PARENTAL)
     if terms is None or terms.pay is None:
-        return _no_quota(PARENTAL)
+        return no_quota(PARENTAL)
     if terms.rules is not None and terms.rules.parental_unpaid is not None:
         return post_unpaid_leave(PARENTAL, terms, terms.pay, span, ctx)
     rates = terms.rates.parental
@@ -222,7 +218,7 @@ def _handle_parental_leave(
         )
     ]
     effect.issues = [
-        *([] if has_rule else [_not_modelled(PARENTAL)]),
+        *([] if has_rule else [not_modelled(PARENTAL)]),
         *base.issues,
         *terms.payer(PARENTAL),
     ]
