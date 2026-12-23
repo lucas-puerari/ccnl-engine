@@ -113,14 +113,18 @@
       "variant": "absence_actual_hours",
       "source": {
         "document_id": "cnel-245795-lavanderie-2023",
-        "section": "Art. 73"
+        "section": "Art. 73; Art. 105"
       },
       "discriminant": "absence_actual_hours",
-      "rule": "ccnl/lavanderie-industriali-assosistema:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#work_rules.absence_rules",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/absence_actual_hours from Art. 73 including amounts and eligibility; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_lavanderie[a day of July]",
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_lavanderie[all July but a day]",
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_lavanderie[a week of February]"
+      ],
+      "remediation": "Recheck the clause at the next renewal."
     },
     {
       "id": "base_salary_appalto_acquired_pay",
