@@ -787,6 +787,22 @@
       "remediation": "Recheck the cited collected test against the signed clause on renewal."
     },
     {
+      "id": "sickness_ratei_withheld_early",
+      "institute": "sickness",
+      "variant": "all",
+      "discriminant": "applies_when.trigger = run",
+      "rule": "SICKNESS, art. 23: a contractual month is 30 days. The part of the INPS indemnity for the ratei of the 13th and 14th is withheld in the month of the sickness, not when those months are paid (D c. 5): the yearly pay is the same. The indemnity INPS pays for tuberculosis is not computed.",
+      "calculation": "ccnl/autoscuole-unasca:coverage.notes",
+      "state": "absent",
+      "remediation": "Art. 23 D c. 5: carry the part of the INPS indemnity for the ratei of the 13th and 14th in the period state and withhold it in the run that pays those months, or at the end of the employment. Today the run of the sickness withholds it.",
+      "origin": "seeded",
+      "links": {
+        "limitations": [
+          "autoscuole-unasca/sickness_ratei_withheld_early"
+        ]
+      }
+    },
+    {
       "id": "sickness_tbc_exclusion",
       "institute": "sickness",
       "variant": "tbc_exclusion",

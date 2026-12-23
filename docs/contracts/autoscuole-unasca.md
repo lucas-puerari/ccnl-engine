@@ -32,9 +32,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
+| **Limits of this contract** | sickness |
 
-0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -72,7 +72,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 12, 13, 21, 22, 24, 26 and 48 of the CCNL of 28 February 2023 on the page images (pp. 16, 21-22, 28, 30, 58). | corrected | The file held no leave: no ferie or abolished holidays accrued, and the leave left at the end was not paid.<br>The maternity leave had the INPS indemnity alone, without the 100% of the net pay of art. 24 c. 2.<br>The parental leave had the INPS indemnity alone, without the 40% of the monthly pay of the first 30 days of art. 24 c. 6.<br>Art. 48 grants three months at the last pay, the leave INPS already pays by law: the clause adds nothing of the employer. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 7, 8, 14, 20, 23 B, 26, 30, 33, 35, 36, 39 and 42 of the CCNL of 28 February 2023 on the page images (pp. 12-14, 17, 20-21, 24, 30, 34-37, 39, 46-47); Nota informativa of the fund Priamo of 29 October 2026, PDF p. 18. | corrected | The 1% every employer owes Priamo for every worker was missing, with the 1.50% more of a member.<br>The cash allowance, the union dues and the part-time supplements (18% and 15%) were missing: a part-time worker's extra hours stopped the run.<br>The divisor of the days without pay (22, 26 on a six-day week) was right but not verified, so an unpaid absence stopped the run: read again on the page image. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 23 A and D of the CCNL of 28 February 2023 on the page images (pp. 23-25). | corrected | The top-up counted the INPS indemnity at its own amount. Art. 23 D c. 3 raises the part of the monthly pay by the worker's contributions, and c. 5 withholds the part of the 13th and 14th at its amount: a month of sickness at level 4 paid 413.45 of top-up and owes 333.73.<br>The days of tuberculosis, which c. 8 leaves out of the counts, were counted. |
-| 2026-12-23 | claude-opus-5-6 (ai) | The tables of the rectification of 14 March 2023 (page image 1) and arts. 5, 6, 13, 15-19, 22, 43 and 46 of the CCNL of 28 February 2023 on the page images (pp. 7, 11-12, 15-20, 22, 50, 57-58) against every table, allowance, increment and band of the file. | corrected | The eighteen minimi of 2021 and 2022 match the table and its totals to the cent, as do the contingenza, the EDR, the function allowance and the increments of seniority.<br>The overtime a worker banks (art. 16 cc. 8-15) and the pay to the half or the end of the month of an exit in probation (art. 5 c. 5) were not computed.<br>A promotion repriced the increments of seniority already matured; art. 17 c. 5 keeps their amount.<br>The record of 16 December 2026 on the notice lacked what it checked and its independence: both added. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The tables of the rectification of 14 March 2023 (page image 1) and arts. 5, 6, 13, 15-19, 22, 32, 43 and 46 of the CCNL of 28 February 2023 on the page images (pp. 7, 11-12, 15-20, 22, 34, 50, 57-58) against every table, allowance, increment and band of the file. | corrected | The eighteen minimi of 2021 and 2022 match the table and its totals to the cent, as do the contingenza, the EDR, the function allowance and the increments of seniority.<br>The overtime a worker banks (art. 16 cc. 8-15) and the pay to the half or the end of the month of an exit in probation (art. 5 c. 5) were not computed.<br>A promotion repriced the increments of seniority already matured; art. 17 c. 5 keeps their amount.<br>The record of 16 December 2026 on the notice had no 'checked' and no 'independence', which a verified file must state: filled from its scope, the weakest independence. |
 
 ## Salary table
 
@@ -121,6 +121,13 @@ Destination levels: `5`
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
+
+!!! warning "autoscuole-unasca/sickness_ratei_withheld_early · sickness · impact yes · open"
+    SICKNESS, art. 23: a contractual month is 30 days. The part of the INPS indemnity for the ratei of the 13th and 14th is withheld in the month of the sickness, not when those months are paid (D c. 5): the yearly pay is the same. The indemnity INPS pays for tuberculosis is not computed.
+
+    **Applies when:** `sickness` applies.
+
+    **Remediation:** Art. 23 D c. 5: carry the part of the INPS indemnity for the ratei of the 13th and 14th in the period state and withhold it in the run that pays those months, or at the end of the employment. Today the run of the sickness withholds it.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -285,8 +292,6 @@ Each simplification below is a model limitation of the registry. An open limitat
 | Ipotesi di accordo di rinnovo del CCNL Autoscuole 2024/2026, 18 novembre 2026, ratificata il 25 novembre 2026 (UNASCA) | associazione | 2026-11-18 | [↗](https://www.unasca.it/PDF/ccnl/CCNL%20AUT-STU%20IPOTESI%20DI%20ACCORDO%2018-11-2026.pdf) |
 
 ??? note "Coverage notes"
-    SICKNESS, art. 23: a contractual month is 30 days. The part of the INPS indemnity for the ratei of the 13th and 14th is withheld in the month of the sickness, not when those months are paid (D c. 5): the yearly pay is the same. The indemnity INPS pays for tuberculosis is not computed.
-    
     Salary model: SPLIT. Paga base (minimo tabellare) is a time series with 4 tranches (2021-01-01, 2021-09-01, 2022-02-01, 2026-11-01). Contingenza (frozen) and EDR (10.33) are fixed_allowances per level. Q level additionally carries indennità di funzione 25.82 EUR (Art. 6). Source of the first three: verbale di rettifica 14/03/2023 (authoritative; annuls salary table in main CCNL); of the fourth: art. 52 of the renewal of 18 November 2026.
     
     Verbale di rettifica 14/03/2023: level 5 increment per tranche = 34.67 EUR (not 32.67 as printed in first table of both main CCNL and verbale). The second table of the verbale prints derived totals: 1158.53+34.67+34.67+445.84+10.33=1684.04 confirming 34.67. lavoro-economia.it propagated the typo and shows 1680.04 for a-regime; the correct value is 1684.04.

@@ -57,9 +57,14 @@
   "coverage": {
     "notes": [
       {
-        "kind": "info",
+        "kind": "simplification",
         "capability": "sickness",
-        "text": "SICKNESS, art. 23: a contractual month is 30 days. The part of the INPS indemnity for the ratei of the 13th and 14th is withheld in the month of the sickness, not when those months are paid (D c. 5): the yearly pay is the same. The indemnity INPS pays for tuberculosis is not computed."
+        "text": "SICKNESS, art. 23: a contractual month is 30 days. The part of the INPS indemnity for the ratei of the 13th and 14th is withheld in the month of the sickness, not when those months are paid (D c. 5): the yearly pay is the same. The indemnity INPS pays for tuberculosis is not computed.",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "sickness_ratei_withheld_early",
+          "remediation": "Art. 23 D c. 5: carry the part of the INPS indemnity for the ratei of the 13th and 14th in the period state and withhold it in the run that pays those months, or at the end of the employment. Today the run of the sickness withholds it."
+        }
       },
       {
         "kind": "info",
@@ -473,7 +478,7 @@
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The tables of the rectification of 14 March 2023 (page image 1) and arts. 5, 6, 13, 15-19, 22, 43 and 46 of the CCNL of 28 February 2023 on the page images (pp. 7, 11-12, 15-20, 22, 50, 57-58) against every table, allowance, increment and band of the file.",
+        "scope": "The tables of the rectification of 14 March 2023 (page image 1) and arts. 5, 6, 13, 15-19, 22, 32, 43 and 46 of the CCNL of 28 February 2023 on the page images (pp. 7, 11-12, 15-20, 22, 34, 50, 57-58) against every table, allowance, increment and band of the file.",
         "independence": "same_process",
         "checked": [
           "levels",
@@ -481,6 +486,7 @@
           "parameters.seniority_increments",
           "parameters.health_funds",
           "work_rules.time_supplements",
+          "work_rules.notice",
           "work_rules.leave_rules.banked_overtime",
           "work_rules.probation_exit"
         ],
@@ -499,7 +505,7 @@
           "The eighteen minimi of 2021 and 2022 match the table and its totals to the cent, as do the contingenza, the EDR, the function allowance and the increments of seniority.",
           "The overtime a worker banks (art. 16 cc. 8-15) and the pay to the half or the end of the month of an exit in probation (art. 5 c. 5) were not computed.",
           "A promotion repriced the increments of seniority already matured; art. 17 c. 5 keeps their amount.",
-          "The record of 16 December 2026 on the notice lacked what it checked and its independence: both added."
+          "The record of 16 December 2026 on the notice had no 'checked' and no 'independence', which a verified file must state: filled from its scope, the weakest independence."
         ]
       }
     ],
@@ -541,10 +547,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "extraction_timestamp": "2026-12-23T02:21:19Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:14:34Z",
+              "verified_at": "2026-12-23T02:21:19Z",
               "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2021-01-01"
             }
@@ -575,10 +581,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T02:14:34Z",
+          "extraction_timestamp": "2026-12-23T02:21:19Z",
           "verification_status": "verified",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T02:14:34Z",
+          "verified_at": "2026-12-23T02:21:19Z",
           "review_id": "2026-12-23-ai-autoscuole-tables",
           "effective_from": "2021-01-01"
         }
@@ -658,14 +664,14 @@
             "section": "Art. 17 cc. 5-6",
             "quote": "In caso di passaggio di livello, il lavoratore manterrà l'importo degli scatti di anzianità maturati nel livello di provenienza. Tale importo, ai fini della individuazione del numero di scatti, o frazioni di numero di scatti, che a quel momento si considererà maturato dal lavoratore, sarà diviso per il valore dello scatto corrispondente al nuovo livello."
           },
-          "transformation": "The increments matured keep the amount of the level of origin, the later ones take that of the new level (SeniorityFact.promotion). The amount kept counts as a number of new increments, with fractions: the later ones add up to five times the new amount, the last one in part. After a move to a lower level the amount kept above that maximum stays.",
+          "transformation": "The increments matured keep the amount of the level of origin, the later ones take that of the new level (SeniorityFact.promotion). The amount kept counts as a number of new increments, with fractions: the later ones add up to five times the new amount, the last one in part. After a move to a lower level the amount kept above that maximum stays. The other reading, five increments counted by number whatever their amount, would leave out the last part; the division the clause orders has no other use.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T02:14:34Z",
+            "extraction_timestamp": "2026-12-23T02:21:19Z",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T02:14:34Z",
+            "verified_at": "2026-12-23T02:21:19Z",
             "review_id": "2026-12-23-ai-autoscuole-tables",
             "effective_from": "2023-02-28"
           }
@@ -765,10 +771,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T02:14:34Z",
+            "extraction_timestamp": "2026-12-23T02:21:19Z",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T02:14:34Z",
+            "verified_at": "2026-12-23T02:21:19Z",
             "review_id": "2026-12-23-ai-autoscuole-tables",
             "effective_from": "2023-02-28"
           }
@@ -824,10 +830,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T02:14:34Z",
+            "extraction_timestamp": "2026-12-23T02:21:19Z",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T02:14:34Z",
+            "verified_at": "2026-12-23T02:21:19Z",
             "review_id": "2026-12-23-ai-autoscuole-tables",
             "effective_from": "2023-02-28"
           }
@@ -1143,10 +1149,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-23T02:14:34Z",
+                "extraction_timestamp": "2026-12-23T02:21:19Z",
                 "verification_status": "verified",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T02:14:34Z",
+                "verified_at": "2026-12-23T02:21:19Z",
                 "review_id": "2026-12-23-ai-autoscuole-tables",
                 "effective_from": "2021-01-01"
               }
@@ -1175,10 +1181,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-23T02:14:34Z",
+                "extraction_timestamp": "2026-12-23T02:21:19Z",
                 "verification_status": "verified",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T02:14:34Z",
+                "verified_at": "2026-12-23T02:21:19Z",
                 "review_id": "2026-12-23-ai-autoscuole-tables",
                 "effective_from": "2021-09-01"
               }
@@ -1207,10 +1213,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-23T02:14:34Z",
+                "extraction_timestamp": "2026-12-23T02:21:19Z",
                 "verification_status": "verified",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T02:14:34Z",
+                "verified_at": "2026-12-23T02:21:19Z",
                 "review_id": "2026-12-23-ai-autoscuole-tables",
                 "effective_from": "2022-02-01"
               }
@@ -1282,10 +1288,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "extraction_timestamp": "2026-12-23T02:21:19Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:14:34Z",
+              "verified_at": "2026-12-23T02:21:19Z",
               "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2021-01-01"
             }
@@ -1322,10 +1328,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "extraction_timestamp": "2026-12-23T02:21:19Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:14:34Z",
+              "verified_at": "2026-12-23T02:21:19Z",
               "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2021-01-01"
             }
@@ -1362,10 +1368,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "extraction_timestamp": "2026-12-23T02:21:19Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:14:34Z",
+              "verified_at": "2026-12-23T02:21:19Z",
               "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2021-01-01"
             }
@@ -1493,10 +1499,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T02:14:34Z",
+          "extraction_timestamp": "2026-12-23T02:21:19Z",
           "verification_status": "verified",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T02:14:34Z",
+          "verified_at": "2026-12-23T02:21:19Z",
           "review_id": "2026-12-23-ai-autoscuole-tables",
           "effective_from": "2021-01-01"
         }
@@ -1531,10 +1537,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-23T02:14:34Z",
+                "extraction_timestamp": "2026-12-23T02:21:19Z",
                 "verification_status": "verified",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T02:14:34Z",
+                "verified_at": "2026-12-23T02:21:19Z",
                 "review_id": "2026-12-23-ai-autoscuole-tables",
                 "effective_from": "2021-01-01"
               }
@@ -1563,10 +1569,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-23T02:14:34Z",
+                "extraction_timestamp": "2026-12-23T02:21:19Z",
                 "verification_status": "verified",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T02:14:34Z",
+                "verified_at": "2026-12-23T02:21:19Z",
                 "review_id": "2026-12-23-ai-autoscuole-tables",
                 "effective_from": "2021-09-01"
               }
@@ -1595,10 +1601,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-23T02:14:34Z",
+                "extraction_timestamp": "2026-12-23T02:21:19Z",
                 "verification_status": "verified",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T02:14:34Z",
+                "verified_at": "2026-12-23T02:21:19Z",
                 "review_id": "2026-12-23-ai-autoscuole-tables",
                 "effective_from": "2022-02-01"
               }
@@ -1670,10 +1676,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "extraction_timestamp": "2026-12-23T02:21:19Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:14:34Z",
+              "verified_at": "2026-12-23T02:21:19Z",
               "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2021-01-01"
             }
@@ -1710,10 +1716,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "extraction_timestamp": "2026-12-23T02:21:19Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:14:34Z",
+              "verified_at": "2026-12-23T02:21:19Z",
               "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2021-01-01"
             }
@@ -1841,10 +1847,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T02:14:34Z",
+          "extraction_timestamp": "2026-12-23T02:21:19Z",
           "verification_status": "verified",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T02:14:34Z",
+          "verified_at": "2026-12-23T02:21:19Z",
           "review_id": "2026-12-23-ai-autoscuole-tables",
           "effective_from": "2021-01-01"
         }
@@ -1879,10 +1885,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-23T02:14:34Z",
+                "extraction_timestamp": "2026-12-23T02:21:19Z",
                 "verification_status": "verified",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T02:14:34Z",
+                "verified_at": "2026-12-23T02:21:19Z",
                 "review_id": "2026-12-23-ai-autoscuole-tables",
                 "effective_from": "2021-01-01"
               }
@@ -1911,10 +1917,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-23T02:14:34Z",
+                "extraction_timestamp": "2026-12-23T02:21:19Z",
                 "verification_status": "verified",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T02:14:34Z",
+                "verified_at": "2026-12-23T02:21:19Z",
                 "review_id": "2026-12-23-ai-autoscuole-tables",
                 "effective_from": "2021-09-01"
               }
@@ -1943,10 +1949,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-23T02:14:34Z",
+                "extraction_timestamp": "2026-12-23T02:21:19Z",
                 "verification_status": "verified",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T02:14:34Z",
+                "verified_at": "2026-12-23T02:21:19Z",
                 "review_id": "2026-12-23-ai-autoscuole-tables",
                 "effective_from": "2022-02-01"
               }
@@ -2018,10 +2024,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "extraction_timestamp": "2026-12-23T02:21:19Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:14:34Z",
+              "verified_at": "2026-12-23T02:21:19Z",
               "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2021-01-01"
             }
@@ -2058,10 +2064,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "extraction_timestamp": "2026-12-23T02:21:19Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:14:34Z",
+              "verified_at": "2026-12-23T02:21:19Z",
               "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2021-01-01"
             }
@@ -2189,10 +2195,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T02:14:34Z",
+          "extraction_timestamp": "2026-12-23T02:21:19Z",
           "verification_status": "verified",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T02:14:34Z",
+          "verified_at": "2026-12-23T02:21:19Z",
           "review_id": "2026-12-23-ai-autoscuole-tables",
           "effective_from": "2021-01-01"
         }
@@ -2227,10 +2233,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-23T02:14:34Z",
+                "extraction_timestamp": "2026-12-23T02:21:19Z",
                 "verification_status": "verified",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T02:14:34Z",
+                "verified_at": "2026-12-23T02:21:19Z",
                 "review_id": "2026-12-23-ai-autoscuole-tables",
                 "effective_from": "2021-01-01"
               }
@@ -2259,10 +2265,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-23T02:14:34Z",
+                "extraction_timestamp": "2026-12-23T02:21:19Z",
                 "verification_status": "verified",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T02:14:34Z",
+                "verified_at": "2026-12-23T02:21:19Z",
                 "review_id": "2026-12-23-ai-autoscuole-tables",
                 "effective_from": "2021-09-01"
               }
@@ -2291,10 +2297,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-23T02:14:34Z",
+                "extraction_timestamp": "2026-12-23T02:21:19Z",
                 "verification_status": "verified",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T02:14:34Z",
+                "verified_at": "2026-12-23T02:21:19Z",
                 "review_id": "2026-12-23-ai-autoscuole-tables",
                 "effective_from": "2022-02-01"
               }
@@ -2366,10 +2372,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "extraction_timestamp": "2026-12-23T02:21:19Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:14:34Z",
+              "verified_at": "2026-12-23T02:21:19Z",
               "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2021-01-01"
             }
@@ -2406,10 +2412,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "extraction_timestamp": "2026-12-23T02:21:19Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:14:34Z",
+              "verified_at": "2026-12-23T02:21:19Z",
               "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2021-01-01"
             }
@@ -2537,10 +2543,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T02:14:34Z",
+          "extraction_timestamp": "2026-12-23T02:21:19Z",
           "verification_status": "verified",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T02:14:34Z",
+          "verified_at": "2026-12-23T02:21:19Z",
           "review_id": "2026-12-23-ai-autoscuole-tables",
           "effective_from": "2021-01-01"
         }
@@ -2575,10 +2581,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-23T02:14:34Z",
+                "extraction_timestamp": "2026-12-23T02:21:19Z",
                 "verification_status": "verified",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T02:14:34Z",
+                "verified_at": "2026-12-23T02:21:19Z",
                 "review_id": "2026-12-23-ai-autoscuole-tables",
                 "effective_from": "2021-01-01"
               }
@@ -2607,10 +2613,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-23T02:14:34Z",
+                "extraction_timestamp": "2026-12-23T02:21:19Z",
                 "verification_status": "verified",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T02:14:34Z",
+                "verified_at": "2026-12-23T02:21:19Z",
                 "review_id": "2026-12-23-ai-autoscuole-tables",
                 "effective_from": "2021-09-01"
               }
@@ -2639,10 +2645,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-23T02:14:34Z",
+                "extraction_timestamp": "2026-12-23T02:21:19Z",
                 "verification_status": "verified",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T02:14:34Z",
+                "verified_at": "2026-12-23T02:21:19Z",
                 "review_id": "2026-12-23-ai-autoscuole-tables",
                 "effective_from": "2022-02-01"
               }
@@ -2714,10 +2720,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "extraction_timestamp": "2026-12-23T02:21:19Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:14:34Z",
+              "verified_at": "2026-12-23T02:21:19Z",
               "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2021-01-01"
             }
@@ -2754,10 +2760,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "extraction_timestamp": "2026-12-23T02:21:19Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:14:34Z",
+              "verified_at": "2026-12-23T02:21:19Z",
               "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2021-01-01"
             }
@@ -2885,10 +2891,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T02:14:34Z",
+          "extraction_timestamp": "2026-12-23T02:21:19Z",
           "verification_status": "verified",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T02:14:34Z",
+          "verified_at": "2026-12-23T02:21:19Z",
           "review_id": "2026-12-23-ai-autoscuole-tables",
           "effective_from": "2021-01-01"
         }
@@ -2923,10 +2929,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-23T02:14:34Z",
+                "extraction_timestamp": "2026-12-23T02:21:19Z",
                 "verification_status": "verified",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T02:14:34Z",
+                "verified_at": "2026-12-23T02:21:19Z",
                 "review_id": "2026-12-23-ai-autoscuole-tables",
                 "effective_from": "2021-01-01"
               }
@@ -2955,10 +2961,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-23T02:14:34Z",
+                "extraction_timestamp": "2026-12-23T02:21:19Z",
                 "verification_status": "verified",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T02:14:34Z",
+                "verified_at": "2026-12-23T02:21:19Z",
                 "review_id": "2026-12-23-ai-autoscuole-tables",
                 "effective_from": "2021-09-01"
               }
@@ -2987,10 +2993,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-23T02:14:34Z",
+                "extraction_timestamp": "2026-12-23T02:21:19Z",
                 "verification_status": "verified",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T02:14:34Z",
+                "verified_at": "2026-12-23T02:21:19Z",
                 "review_id": "2026-12-23-ai-autoscuole-tables",
                 "effective_from": "2022-02-01"
               }
@@ -3062,10 +3068,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "extraction_timestamp": "2026-12-23T02:21:19Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:14:34Z",
+              "verified_at": "2026-12-23T02:21:19Z",
               "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2021-01-01"
             }
@@ -3102,10 +3108,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "extraction_timestamp": "2026-12-23T02:21:19Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:14:34Z",
+              "verified_at": "2026-12-23T02:21:19Z",
               "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2021-01-01"
             }
@@ -3233,10 +3239,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T02:14:34Z",
+          "extraction_timestamp": "2026-12-23T02:21:19Z",
           "verification_status": "verified",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T02:14:34Z",
+          "verified_at": "2026-12-23T02:21:19Z",
           "review_id": "2026-12-23-ai-autoscuole-tables",
           "effective_from": "2021-01-01"
         }
@@ -3357,7 +3363,7 @@
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "6b44aca037549f03c066059587d2c430b8ca05f0cccd90a5f5dfd902b62a114d",
+    "source_hash": "420f1a068ec218e522472a6a119b7a27222fe57144eadb0ef17a1a2228b04f88",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
@@ -3621,10 +3627,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "extraction_timestamp": "2026-12-23T02:21:19Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:14:34Z",
+              "verified_at": "2026-12-23T02:21:19Z",
               "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2023-02-28"
             }
@@ -3664,10 +3670,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "extraction_timestamp": "2026-12-23T02:21:19Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:14:34Z",
+              "verified_at": "2026-12-23T02:21:19Z",
               "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2023-02-28"
             }
@@ -3706,10 +3712,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "extraction_timestamp": "2026-12-23T02:21:19Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:14:34Z",
+              "verified_at": "2026-12-23T02:21:19Z",
               "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2023-02-28"
             }
@@ -3821,10 +3827,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "extraction_timestamp": "2026-12-23T02:21:19Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:14:34Z",
+              "verified_at": "2026-12-23T02:21:19Z",
               "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2023-02-28"
             }
@@ -3865,10 +3871,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "extraction_timestamp": "2026-12-23T02:21:19Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:14:34Z",
+              "verified_at": "2026-12-23T02:21:19Z",
               "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2023-02-28"
             }
@@ -3910,10 +3916,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "extraction_timestamp": "2026-12-23T02:21:19Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:14:34Z",
+              "verified_at": "2026-12-23T02:21:19Z",
               "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2023-02-28"
             }
@@ -3999,10 +4005,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "extraction_timestamp": "2026-12-23T02:21:19Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:14:34Z",
+              "verified_at": "2026-12-23T02:21:19Z",
               "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2023-02-28"
             }
@@ -4043,10 +4049,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "extraction_timestamp": "2026-12-23T02:21:19Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:14:34Z",
+              "verified_at": "2026-12-23T02:21:19Z",
               "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2023-02-28"
             }
@@ -4299,10 +4305,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T02:14:34Z",
+          "extraction_timestamp": "2026-12-23T02:21:19Z",
           "verification_status": "verified",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T02:14:34Z",
+          "verified_at": "2026-12-23T02:21:19Z",
           "review_id": "2026-12-23-ai-autoscuole-tables",
           "effective_from": "2023-02-28"
         }
@@ -4359,10 +4365,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T02:14:34Z",
+            "extraction_timestamp": "2026-12-23T02:21:19Z",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T02:14:34Z",
+            "verified_at": "2026-12-23T02:21:19Z",
             "review_id": "2026-12-23-ai-autoscuole-tables",
             "effective_from": "2023-02-28"
           }
@@ -4627,10 +4633,10 @@
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-12-16T15:55:00Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-16T15:55:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T02:21:19Z",
           "verification_status": "verified",
-          "review_id": "2026-12-16-ai-autoscuole-notice"
+          "review_id": "2026-12-23-ai-autoscuole-tables"
         }
       }
     },
@@ -4927,10 +4933,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T02:14:34Z",
+            "extraction_timestamp": "2026-12-23T02:21:19Z",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T02:14:34Z",
+            "verified_at": "2026-12-23T02:21:19Z",
             "review_id": "2026-12-23-ai-autoscuole-tables",
             "effective_from": "2023-02-28"
           }
@@ -5067,14 +5073,14 @@
           "section": "Art. 5 cc. 1 e 5",
           "quote": "Qualora la risoluzione avvenga durante il periodo di prova al lavoratore sarà corrisposta la retribuzione fino alla metà o alla fine del mese in corso, a seconda che la risoluzione avvenga entro la prima o la seconda quindicina del mese stesso."
         },
-        "transformation": "An employment that ends by the 15th is paid to the 15th, after it to the end of the month, whichever party ends it. The longest probation is six months, for the quadri.",
+        "transformation": "An employment that ends by the 15th is paid to the 15th, after it to the end of the month, whichever party ends it: the clause says 'la risoluzione' and c. 4 gives it to both. The other reading, the dismissal alone, is not in the text. The longest probation is six months, for the quadri.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T02:14:34Z",
+          "extraction_timestamp": "2026-12-23T02:21:19Z",
           "verification_status": "verified",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T02:14:34Z",
+          "verified_at": "2026-12-23T02:21:19Z",
           "review_id": "2026-12-23-ai-autoscuole-tables",
           "effective_from": "2023-02-28"
         }
