@@ -5421,6 +5421,121 @@
           "quote": "Le Parti convengono un aumento dei minimi tabellari con riferimento al livello C della Sezione 1 in misura pari a € 250,00 con le seguenti decorrenze: € 65,00 con la retribuzione del mese di agosto 2026"
         }
       }
+    ],
+    "una_tantum": [
+      {
+        "code": "UT_2026",
+        "covers_from": "2025-07-01",
+        "covers_until": "2026-06-30",
+        "month_min_days": 16,
+        "in_service_on": "2026-06-26",
+        "permanent_only": true,
+        "part_time_shares": {
+          "share": "0.60",
+          "above_monthly_hours": "80",
+          "above_share": "0.70"
+        },
+        "paid_on_exit": true,
+        "period_reductions": true,
+        "installments": [
+          {
+            "paid_in": "2026-07-01",
+            "amounts": {
+              "D": "472.97",
+              "C1": "638.51",
+              "C": "700.00",
+              "C+": "733.11",
+              "B1": "799.32",
+              "B1+": "832.43",
+              "B": "875.00",
+              "B+": "908.11",
+              "A1": "993.24",
+              "A": "1111.49",
+              "AQ": "1111.49"
+            }
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "autostrade-trafori-rinnovo-2026-06-26",
+              "title": "Accordo di rinnovo del CCNL della filiera autostradale, 26 giugno 2026",
+              "kind": "associazione",
+              "url": "https://www.filtcgil.it/images/CCNL_Filiera_AT_Accordo_rinnovo_26062026.pdf",
+              "published_on": "2026-06-26",
+              "sha256": "17fb36b98ed7359b9b46111225a4cc30936fb97e8e62e6cbffbad71341bdddd7"
+            },
+            "page": "49",
+            "section": "Una tantum 26 giugno 2026",
+            "quote": "Ai lavoratori a tempo indeterminato in forza al 26 giugno 2026 verrà corrisposto a integrale copertura del periodo 1/7/2025-30/6/2026 un importo forfettario lordo pro-capite nelle misure e modalità di seguito riportate. Tali importi, che saranno corrisposti unitamente alla retribuzione del mese di luglio 2026"
+          },
+          "transformation": "The table of Sezione 1, the section of this file (sections 2 to 5, pp. 49-50, have lower amounts). The table has no row for the quadri AQ: they take the row of level A, parameter 235, whose minimo they share. An apprentice takes the whole amount: art. 10 c. 1 (stesura of 5 July 2024, p. 20) makes the apprenticeship 'un contratto di lavoro a tempo indeterminato', and c. 8 (p. 21) gives the apprentices, beyond the 80, 85 and 95% of the pay of art. 32, 'ogni altro istituto economico-normativo [...] per i lavoratori a tempo indeterminato'. A worker in force on 26 June who leaves by 30 June takes it with the last pay, 'in forza al 26 giugno 2026' being the only condition of service; the other reading, the payment with the pay of July alone, pays that worker nothing in the engine (level C: 700.00).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T23:00:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T23:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-autostrade-una-tantum",
+            "effective_from": "2026-07-01"
+          }
+        },
+        "readings": {
+          "months": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "autostrade-trafori-rinnovo-2026-06-26",
+                "title": "Accordo di rinnovo del CCNL della filiera autostradale, 26 giugno 2026",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/CCNL_Filiera_AT_Accordo_rinnovo_26062026.pdf",
+                "published_on": "2026-06-26",
+                "sha256": "17fb36b98ed7359b9b46111225a4cc30936fb97e8e62e6cbffbad71341bdddd7"
+              },
+              "page": "49",
+              "section": "Una tantum 26 giugno 2026",
+              "quote": "verranno proporzionalmente determinati in funzione dei mesi di applicazione del presente c.c.n.l. e di effettivo servizio prestati nel periodo 1/7/2025-30/6/2026. La frazione di mese superiore a 15 giorni viene computata come mese intero. [...] Le giornate di assenza dal lavoro per malattia, infortunio, gravidanza, puerperio e congedo matrimoniale, intervenute nel periodo 1/7/2025-30/6/2026, che hanno dato luogo al pagamento di indennità a carico dell'istituto competente e/o di integrazione a carico delle aziende, saranno considerate utili"
+            },
+            "transformation": "Twelfths of the months from July 2025 to June 2026; 16 days make a month. The absences named count as service. The months lost to the others (unpaid leave, suspensions) and those under another contract are stated by the caller (Employment.una_tantum_reduced_months, zero none), without the part time, which has its own share; while they are not stated the run pays none and its decision is incomplete."
+          },
+          "part_time": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "autostrade-trafori-rinnovo-2026-06-26",
+                "title": "Accordo di rinnovo del CCNL della filiera autostradale, 26 giugno 2026",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/CCNL_Filiera_AT_Accordo_rinnovo_26062026.pdf",
+                "published_on": "2026-06-26",
+                "sha256": "17fb36b98ed7359b9b46111225a4cc30936fb97e8e62e6cbffbad71341bdddd7"
+              },
+              "page": "49",
+              "section": "Una tantum 26 giugno 2026",
+              "quote": "Per il personale a tempo parziale tali importi verranno erogati nella misura del 60%. Tale misura è elevata al 70% quando la durata mensile, o rapportata al mese in caso di prestazione su base annua, risulti superiore ad 80 ore."
+            },
+            "transformation": "A flat 60% of the amount, 70% above 80 hours a month, whatever the exact hours: the weekly hours of the run times 52 over 12, so 70% above 18.46 hours a week."
+          },
+          "taxation": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "autostrade-trafori-rinnovo-2026-06-26",
+                "title": "Accordo di rinnovo del CCNL della filiera autostradale, 26 giugno 2026",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/CCNL_Filiera_AT_Accordo_rinnovo_26062026.pdf",
+                "published_on": "2026-06-26",
+                "sha256": "17fb36b98ed7359b9b46111225a4cc30936fb97e8e62e6cbffbad71341bdddd7"
+              },
+              "page": "49",
+              "section": "Una tantum 26 giugno 2026",
+              "quote": "a integrale copertura del periodo 1/7/2025-30/6/2026 [...] Gli importi forfettari di cui sopra non saranno considerati utili ai fini dei vari istituti contrattuali e di legge, né ai fini della determinazione del trattamento di fine rapporto."
+            },
+            "transformation": "Six of the twelve months are of 2025: their share is arrears of an earlier year, taxed apart (art. 17 c. 1 lett. b TUIR); the months of 2026 are taxed with the run. The months lost reduce both shares alike, whatever their year. The 5% of L. 199/2025 art. 1 c. 7 does not apply: the circolare 2/E of 24 February 2026, pp. 5-6 (https://www.agenziaentrate.gov.it/portale/documents/20143/9680913/Circolare+n.+2+del+24+febbraio+2026.pdf/a340d513-97f7-061b-108f-cbf31ceb21d9, sha256 5847d45c1c1c7f21b4574bf2487289ac4268fb14b661f5165efe2a73030109d1) leaves out 'le somme che, seppur disposte dal rinnovo contrattuale, sono erogate una tantum al fine di dare integrale copertura al periodo di carenza contrattuale'. The whole is in the INPS base and out of the TFR base."
+          }
+        }
+      }
     ]
   },
   "apprenticeship": [
@@ -5498,7 +5613,7 @@
     "effective_until": null,
     "source": "https://www.aiscat.it/contratto-collettivo-autostrade-trafori",
     "verification_status": "unverified",
-    "source_hash": "91bfce2d990ee8f01e78ffee8919e68a45349bd79c1cd3dae2a8d5971027365e",
+    "source_hash": "461def1dbb7e4927c6a2467f3257b3b5af57768c45c01e9542a3ca8423450986",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6577,6 +6692,32 @@
         "findings": [
           "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
           "The tables of 2024 and 2025 are tranches of the CCNL of 18 July 2023, signed before the window: no 5% tax before August 2026."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-autostrade-una-tantum",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The una tantum of the renewal of 26 June 2026, pp. 49-50, read on the page images, and art. 10 of the stesura of 5 July 2024, pp. 20-21.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.una_tantum"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/CCNL_Filiera_AT_Accordo_rinnovo_26062026.pdf",
+            "sha256": "17fb36b98ed7359b9b46111225a4cc30936fb97e8e62e6cbffbad71341bdddd7"
+          },
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_AUTOSTRADE_stesura_5luglio2024_firmato.pdf",
+            "sha256": "a15133d6a3db6a0dbc9d8b48934d607ec4f3fe56c96f2c8aaf207d3f7212c2d5"
+          }
+        ],
+        "findings": [
+          "The one-off of July 2026 was missing: 700.00 at level C for the months from July 2025 to June 2026, 60 or 70% to a part time.",
+          "Not a share of the hours: a part time of 20 hours takes 70%, one of 10 hours 60%."
         ]
       }
     ]

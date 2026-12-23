@@ -154,7 +154,7 @@
       },
       {
         "kind": "info",
-        "text": "BOARD AND LODGING: every level carries the allowance vitto_alloggio, the valore convenzionale of board and lodging provided in kind (Art. 36 c. 3, Tabella F 2026: 2,33 + 2,33 + 2,00 per day, x 30 = 199,80 per month). A regular run pays no cash for it and counts it in the TFR base (Art. 41 c. 1); the tredicesima pays it in cash (Art. 39 c. 1, chiarimento a verbale 5). It is not reduced for reduced hours (Art. 14 c. 2: intera retribuzione in natura). A shared job (Art. 8): each worker keeps the whole value, right when both live in: level B at 30 of 54 hours has 746.00 of tredicesima and 55.26 of TFR a month. Scaled by the hours, the other reading, they are 657.20 and 48.68. The run is not told who lives in: a worker who does not is owed no such value."
+        "text": "BOARD AND LODGING: every level carries the allowance vitto_alloggio, the valore convenzionale of board and lodging provided in kind (Art. 36 c. 3, Tabella F 2026: 2,33 + 2,33 + 2,00 per day, x 30 = 199,80 per month: 'I valori mensili si ottengono moltiplicando per 30 quelli giornalieri', PDF p. 44). A regular run pays no cash for it and counts it in the TFR base (Art. 41 c. 1); the tredicesima pays it in cash (Art. 39 c. 1, chiarimento a verbale 5). It is not reduced for reduced hours (Art. 14 c. 2: intera retribuzione in natura). A shared job (Art. 8): each worker keeps the whole value, right when both live in: level B at 30 of 54 hours has 746.00 of tredicesima and 55.26 of TFR a month. Scaled by the hours, the other reading, they are 657.20 and 48.68. The run is not told who lives in: a worker who does not is owed no such value."
       },
       {
         "kind": "info",
@@ -310,7 +310,7 @@
       },
       {
         "kind": "info",
-        "text": "TREDICESIMA IN MATERNITY AND INJURY (Art. 39 c. 3): it is due 'per la parte non liquidata dagli enti preposti'. The part in the INPS and INAIL indemnities is not known to the family, so the engine pays the tredicesima whole: an upper bound of what is owed. In maternity the INPS indemnity rests on the conventional hourly pay, which holds its share of the tredicesima (D.P.R. 1403/1971 arts. 4 and 5): 6.20 above 24 weekly hours (INPS circ. 47/2026, point 4 of part A, p. 3), below the pay of most levels, so the part left to the family is not a fixed 20%."
+        "text": "TREDICESIMA IN MATERNITY AND INJURY (Art. 39 c. 3): it accrues whole and the family pays it whole (maintainer decision of 23 December 2026 for the maternity: the clause sets no deduction, and the reading favours the worker). The other reading takes off the part in the INPS indemnity, since the tredicesima is due 'per la parte non liquidata dagli enti preposti': five months of leave of level C super on 54 hours are 580.68 as here, 134.28 by the other. That amount is an estimate: INPS pays 80% of a sixth of the weekly conventional pay (D.P.R. 1403/1971 art. 4), 6.20 an hour above 24 weekly hours (INPS circ. 47/2026, point 4 of part A, p. 3), which holds 'la quota della tredicesima mensilità' (art. 5), taken as one thirteenth of it on 26 days a month: no text gives the share. The same reading holds for an injury, whose INAIL part is not known to the family: no amount is given for the other."
       },
       {
         "kind": "info",
@@ -3341,7 +3341,7 @@
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "3856022d0a652cc3c14c5e07638e09b3c9074dcb9b39623a5a0fe5c2ab912704",
+    "source_hash": "67a178a4a374e46d15a4ef4c6a940f4dff238b0a9f9fad0b8caa08a5297d099c",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },
@@ -4564,9 +4564,10 @@
   },
   "verification": {
     "confidence": "verified",
-    "readiness": "reviewed",
+    "readiness": "production",
     "owner": "maintainer",
     "verified_cases": 0,
+    "generated_cases": 1,
     "reviews": [
       {
         "id": "2026-09-18-human",
@@ -5294,6 +5295,56 @@
           "Same amounts: pay tables (Tabella B, level B: 702,35 on the printed CCNL, settled at 702,25 by the table signed on 11 February 2026), overtime and night bands, leave, sickness, injury, notice, TFR and its advance, INPS and Cassacolf contributions, 1% and 0.55% to the fund, 2.58 each on joining.",
           "The reader prefers, on a text that leaves it open: no 10% on the fee of the employer; days of 1/26 for the transfer; the baby-sitter allowance once for each child; two payments for a holiday on a Sunday of an hourly worker, which its first reading paid once. The notes declare them with their amounts. Fifteen days of transfer at 1/26 are more than the pay of the period, of which art. 32 c. 2 takes the 20%; for the Sunday of the hourly worker the signatory Assindatcolf (21 September 2026) states the sixth of the week alone.",
           "A protected resignation: the reader chooses the indemnity, 15 days and not doubled, and names the reading by which nothing is owed."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-domestic-maternity-thirteenth",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The tredicesima of a maternity leave, paid whole: the choice, the other reading and its amount.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          }
+        ],
+        "findings": [
+          "Art. 39 c. 3 (PDF p. 45) accrues the tredicesima in the maternity 'per la parte non liquidata dagli enti preposti' and gives no rule to take a part off. The maintainer chose the whole amount on 23 December 2026; the amounts do not change.",
+          "D.P.R. 1403/1971 arts. 4 and 5 read on Normattiva, text in force (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1971-12-31;1403~art4 and https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1971-12-31;1403~art5)."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-domestic-maternity-thirteenth",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The tredicesima in a compulsory maternity leave and in an injury, read by a separate model on the pages of the CCNL and the laws, with no value of this file. The one difference was then read on the page image by the process that keeps this file.",
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes"
+        ],
+        "outcome": "confirmed",
+        "rechecks": [
+          "2026-12-23-ai-domestic-maternity-thirteenth"
+        ],
+        "sources": [
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          }
+        ],
+        "findings": [
+          "Same reading of the accrual: five months of maternity leave are five twelfths, also when the contract ends in the leave or after it.",
+          "The reader has the household pay what the public body has not paid as tredicesima, and takes nothing off without proof of such an amount: no text it was given separates it, and D.P.R. 1403/1971 art. 5 says only that the conventional pay holds a share. The file pays the whole, as the maintainer chose, and declares the other reading.",
+          "The estimate of the INPS share is the same as here (one thirteenth, 26 days a month): 446.40 at 54 weekly hours, 330.67 at 40, 248.00 at 30. The reader calls it a hypothesis and not a rule.",
+          "An injury: the same words, up to the end of the job protection; the part of INAIL is not quantified.",
+          "One difference, settled on the text: the reader took board and lodging for 26 days a month (173.16). Its pages did not include art. 36 c. 3 (PDF p. 44), which sets 30: 'I valori mensili si ottengono moltiplicando per 30 quelli giornalieri', 199.80. No amount changes."
         ]
       }
     ],

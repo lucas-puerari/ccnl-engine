@@ -31,6 +31,7 @@ from ccnl_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
 )
+from ccnl_engine.employment.apprentice.inputs import Apprentice, ApprenticeshipProgramme
 from ccnl_engine.employment.full_time.rules import part_time_ratio
 from ccnl_engine.employment.inputs import FixedTerm, Permanent
 from ccnl_engine.leave.accrual.abolished.rules import festivities_served
@@ -99,8 +100,7 @@ def _accrual_facts(ctx: RunContext) -> AccrualFacts:
 
     Returns:
         The days served, the employer size, the hire date, the seniority,
-        the part-time ratio, the full-time week and the patron day of the
-        run.
+        the part-time ratio, the full-time week and the patron day.
     """
     request = ctx.request
     absences = [e for e in request.events if isinstance(e, AbsenceEvent)]
@@ -124,9 +124,7 @@ def _accrual_facts(ctx: RunContext) -> AccrualFacts:
         festivities=festivities_served(competence, period, unpaid.whole | suspended),
         headcount=request.employer.headcount.value,
         hired_on=None if period is None else period.started_on,
-        seniority_months=seniority_months_at(
-            request.seniority, ctx.contract.tctx.competence
-        ),
+        seniority_months=seniority_months_at(request.seniority, competence),
         part_time_ratio=part_time_ratio(ctx.request),
         full_time_week=None if week is None else week.value,
         subsector=request.employer.subsector,
@@ -140,6 +138,8 @@ def _accrual_facts(ctx: RunContext) -> AccrualFacts:
         else False,
         apprentice_half=request_half(ctx.contract.ccnl, request),
         apprenticeship_over=ctx.completed_apprentice is not None,
+        first_level=isinstance(request.contract_type, Apprentice)
+        and request.contract_type.programme is ApprenticeshipProgramme.FIRST_LEVEL,
         patron=patron_permit_day(
             ctx.contract.ccnl.parameters.employer_options,
             request.employer,

@@ -35,6 +35,8 @@ from ccnl_engine.events import (
     PaternityLeaveEvent,
     PollingDutyEvent,
     SicknessEpisode,
+    StandbyEvent,
+    StandbyKind,
 )
 from ccnl_engine.inputs import (
     CommissionFacts,
@@ -1026,6 +1028,23 @@ def _by_commission(
     return run
 
 
+def _called(travel_hours: Decimal | None) -> PeriodInput:
+    """Return the June run of a worker called on a day of standby.
+
+    Returns:
+        The run, the hours of travel of the call given.
+    """
+    day = StandbyEvent(
+        date(2026, 6, 9), StandbyKind.WORKED_DAY, Decimal(1), 1, travel_hours
+    )
+    return replace(
+        _march(PeriodState.zero()),
+        run=PayrollRun.regular(2026, 6),
+        payment_date=date(2026, 6, 26),
+        facts=PeriodFacts(events=(day,)),
+    )
+
+
 def _fined(absence: bool | None) -> PeriodInput:
     """Return the March run of an operatore fined 20.00.
 
@@ -1419,6 +1438,9 @@ def sickness_cases[C](
                 _notice(TerminationCause.RESIGNATION, False, None),
                 "withheld_from_worker",
             ),
+        ),
+        "StandbyEvent.travel_hours": (
+            case(_called(Decimal(1)), _called(None), "travel_hours"),
         ),
         "DisciplinaryFineEvent.unjustified_absence": (
             case(_fined(True), _fined(None)),

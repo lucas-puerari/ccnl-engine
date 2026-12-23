@@ -23,7 +23,7 @@ from ccnl_engine import (
     PeriodInput,
 )
 from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.compensation.renewal_minimum.borne.services import settled_renewal
+from ccnl_engine.compensation.renewal_minimum.borne.services import borne_by_employer
 from ccnl_engine.events import (
     AbsenceEvent,
     LeaveBucket,
@@ -188,16 +188,12 @@ def _deducted(item_id: str) -> AbsenceDeduction:
 
 
 def _taxed(
-    run: PayrollRun,
-    item_id: str = "x",
-    *,
-    taxable: str = "1500",
-    ended: date | None = None,
+    run: PayrollRun, item_id: str = "x", *, ended: date | None = None
 ) -> Decimal:
     """Return what a run taxes with a tenth of its 1,695.69 deducted.
 
     Returns:
-        The increment taken out of the ordinary base.
+        The increment inside the pay the employer bears.
     """
     ctx = build_context(
         PeriodCalculationRequest(
@@ -218,18 +214,7 @@ def _taxed(
         bundled_policies(),
     )
     assert ctx.renewal is not None
-    settled = settled_renewal(ctx, ctx.renewal, (_deducted(item_id),), _D(taxable))
-    assert settled.irpef_base == -settled.renewal_taxed
-    return settled.renewal_taxed
-
-
-def test_never_above_the_taxable_of_the_run() -> None:
-    """130.50 when the taxable holds it, else the taxable, never below zero."""
-    july = PayrollRun.regular(2026, 7)
-    assert _taxed(july) == _D("130.50")
-    assert _taxed(july, taxable="130.49") == _D("130.49")
-    assert _taxed(july, taxable="0.50") == _D("0.50")
-    assert _taxed(july, taxable="-20") == 0
+    return borne_by_employer(ctx, ctx.renewal, (_deducted(item_id),))
 
 
 def test_the_ratei_an_insurer_paid_belong_to_the_extra_month() -> None:
@@ -243,6 +228,7 @@ def test_the_ratei_an_insurer_paid_belong_to_the_extra_month() -> None:
 def test_the_ferie_an_insurer_paid_belong_to_the_month_they_are_taken() -> None:
     """They take a tenth of July, nothing at the end of the employment."""
     july, ferie = PayrollRun.regular(2026, 7), "insurer_ferie_x"
+    assert _taxed(july) == _D("130.50")
     assert _taxed(july, ferie) == _D("130.50")
     assert _taxed(july, ferie, ended=date(2026, 7, 31)) == _D("145.00")
 
