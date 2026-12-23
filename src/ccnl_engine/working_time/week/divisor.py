@@ -28,11 +28,12 @@ class WeekDivisor(BaseModel):
     discontinuous worker is paid the 40-hour pay plus "tante quote orarie
     quante sono le ore retribuibili oltre le 40", 50/40 at 50 hours);
     ``None`` keeps the pay of the CCNL week.  ``direct_proportion`` gives the
-    same share to the scatti and to the hours of the permits (Federmeccanica
-    Sez. IV Tit. II art. 6: "ai fini di tutti gli istituti contrattuali si
-    applica il principio della proporzionalità diretta").  ``role_rate`` adds a
-    maggiorazione of the hours past the CCNL week for the holders of a role
-    (Laterizi art. 68: 5% for "mansioni collegate col ciclo produttivo").
+    same share to the scatti, to the hours of the permits and to the elemento
+    perequativo (Federmeccanica Sez. IV Tit. II art. 6: "ai fini di tutti gli
+    istituti contrattuali si applica il principio della proporzionalità
+    diretta").  ``role_rate`` adds a maggiorazione of the hours past the CCNL
+    week for the holders of a role (Laterizi art. 68: 5% for "mansioni
+    collegate col ciclo produttivo").
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
