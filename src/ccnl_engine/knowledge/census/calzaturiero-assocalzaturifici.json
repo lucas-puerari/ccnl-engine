@@ -2094,11 +2094,13 @@
         "section": "Art. 55"
       },
       "discriminant": "inail net 100 percent; Al lavoratore sarà riconosciuto inoltre, a partire dal primo giorno di assenza e fino a guarigione clinica un trattamento assistenziale ad integrazione dell’indennità corrisposta dall’INAIL, fino a raggiungere il l00% della retribuzione netta di fatto.",
-      "rule": "No executable bundle value for inail_net_100_percent (Al lavoratore sarà riconosciuto inoltre, a partire dal primo giorno di assenza e fino a guarigione clinica un trattamento assistenziale ad integrazione dell’indennità corrisposta dall’INAIL, fino a raggiungere il l00% della retribuzione netta di fatto.)",
-      "calculation": "No clause-specific engine calculation is backed by bundle data",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Art. 55 inail_net_100_percent in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_net_pay_text.py::test_calzaturiero"
+      ],
+      "remediation": "Recheck art. 55 at the next renewal"
     }
   ]
 }

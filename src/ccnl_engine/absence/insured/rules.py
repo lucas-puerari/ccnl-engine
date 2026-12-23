@@ -154,6 +154,8 @@ class InsuredPay:
         integration: Employer top-up of the insurer share.
         carenza: Employer pay of the waiting period (injury only).
         carenza_units: Payable units of the waiting period.
+        topped_up: Days of the insurer in the bands with a top-up (injury
+            only).
     """
 
     units: Decimal
@@ -163,6 +165,7 @@ class InsuredPay:
     integration: Decimal = _ZERO
     carenza: Decimal = _ZERO
     carenza_units: Decimal = _ZERO
+    topped_up: frozenset[date] = frozenset()
 
 
 def _days(first: date, last: date) -> int:

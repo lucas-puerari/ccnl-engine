@@ -374,6 +374,7 @@ def test_a_hospital_stay_adds_its_share_to_the_inps_rate() -> None:
         ),
         (date(2026, 3, 8), date(2026, 3, 9), SickDayKind.INDEMNIFIED, _HALF, _HALF),
     ]
+    assert [s.ccnl_rate for s in segments] == [None, None, _ZERO]
 
 
 def test_the_probation_leaves_the_inps_share_alone() -> None:
@@ -401,6 +402,7 @@ def test_the_probation_leaves_the_inps_share_alone() -> None:
             _HALF + _SIXTY,
         ),
     ]
+    assert [s.ccnl_rate for s in segments] == [None, _ZERO, None]
 
 
 def test_no_carenza_and_no_stay_share_past_the_comporto() -> None:

@@ -90,7 +90,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP (2024 RENEWAL): art. 75 of the signed ipotesi of 29 March 2024 (CNEL 183889, p. 43, scanned page read by OCR) keeps the under-classification of the 2020 text: 'di due livelli inferiori [...] per i primi 24 mesi dal 4° livello al 1° livello e di un livello inferiore [...] per la restante durata dello stesso'; 'di un livello inferiore [...] per l'intera durata del percorso di apprendistato per il 5° livello'. Tracks livelli_1_a_4 (1, 2, 3S, 3, 4S, 4) and livello_5 unchanged."
+        "text": "APPRENTICESHIP (2024 RENEWAL): art. 75 of the signed ipotesi of 29 March 2024 (CNEL 183889, p. 43, read on the image of the page) keeps the under-classification of the 2020 text: 'di due livelli inferiori [...] per i primi 24 mesi dal 4° livello al 1° livello e di un livello inferiore [...] per la restante durata dello stesso'; 'di un livello inferiore [...] per l'intera durata del percorso di apprendistato per il 5° livello'. Tracks livelli_1_a_4 (1, 2, 3S, 3, 4S, 4) and livello_5 unchanged. The text does not settle whether 4S and 3S are levels of the count: they are counted, the reading more favourable to the worker, and the other one is declared with its amounts in the provenance of the track."
       },
       {
         "kind": "info",
@@ -697,6 +697,27 @@
         "findings": [
           "Art. 181 c. 1 counts as a whole month a fraction of more than 15 days 'a tutti gli effetti contrattuali': the file left it open or asked for a month served whole."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-ancc-apprentice-levels",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 44 note 1 (PDF p. 34) and arts. 75 (p. 43), 80 (pp. 44-45) and 185 (p. 70) of the agreement of 29 March 2024, read on the images of the pages.",
+        "independence": "same_process",
+        "checked": [
+          "apprenticeship"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+            "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+          }
+        ],
+        "findings": [
+          "No amount changes. The text gives two ways to count the levels below the destination: the one in use pays the apprentice more, and the other one is now declared."
+        ]
       }
     ]
   },
@@ -1109,7 +1130,32 @@
           "months_until": null,
           "levels_below": 1
         }
-      ]
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-h016-183889",
+            "title": "Ipotesi di accordo di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, Roma 29 marzo 2024 (deposito CNEL, accordo 183889, scansione firmata)",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+            "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+          },
+          "page": "43",
+          "section": "Art. 75 c. 1; art. 80",
+          "quote": "di due livelli inferiori rispetto a quello in cui è inquadrata la qualifica professionale per cui è svolto l’apprendistato per i primi 24 mesi dal 4° livello al 1° livello e di un livello inferiore [...] per la restante durata dello stesso; [p. 44-45] 3° livello super 36 mesi, 3° livello 36 mesi, 4° livello super 36 mesi, 4° livello 36 mesi"
+        },
+        "transformation": "Each row of the pay table is a level of the count: 6, 5, 4, 4S, 3, 3S, 2, 1. Art. 80 lists the '3° livello super' and the '4° livello super' among the levels of the apprentices, and the table of art. 185 (p. 70) has 3S and 4S in the column 'LIVELLO'. Reading not taken: note 1 to the classification (p. 34) says that the double pay parameter creates no 'livello superiore di mansioni', 'a tutti gli effetti contrattuali', so 4S and 3S would be levels 4 and 3 of the count. The text does not settle the point, and the reading more favourable to the worker is taken. The other one pays less a month in the first 24 months and then in the rest (March 2026): to 4S 262.51 and 122.54, to 3 122.54 and 95.89, to 3S 218.43 and 201.29, to 2 201.29 and 113.31, to 1 113.31 and nothing; to 4 the same.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T15:14:27Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T15:14:27Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-ancc-apprentice-levels"
+        }
+      }
     },
     {
       "type": "under_classification",
@@ -3568,7 +3614,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
     "verification_status": "unverified",
-    "source_hash": "49a49ecd88f8ca16646f3274a8ee898bddaab87e85d85fb944391ed22ab8c0ee",
+    "source_hash": "cd2f7c0f4aa571e4275e4848ad89cc5f2ca63eac68e65d0b919fc18d147115d6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

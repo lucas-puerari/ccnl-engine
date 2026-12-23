@@ -74,7 +74,8 @@ employment dates and never from the runs already closed:
   giorni", Terziario Confcommercio, art. 204). Some CCNLs accrue days
   instead, with no threshold (`min_days` left out): `working_days_26`, a
   month not worked in full accrues its days from Monday to Saturday in
-  twenty-sixths of a rateo (Turismo 2024, art. 160 c. 2); `days_365` and
+  twenty-sixths of a rateo (Turismo 2024, art. 160 c. 2; for the fixed
+  terms alone, `parameters.accrual_rule_fixed_term`, Terme art. 37 III); `days_365` and
   `days_360`, a twelfth per whole month and a 365th or 360th of the year
   per day of a month served in part (Sanità 2022-2024 art. 60 c. 4; Area I
   dirigenza 2006 art. 63 c. 4); `service_days_365`, a 365th of the year for
