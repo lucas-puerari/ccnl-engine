@@ -204,6 +204,10 @@ def check_rules(root: Path = payable_rules.KNOWLEDGE_DIR) -> bool:
         *provenance_labels.readiness_errors(rules, root),
         *reference_cases.production_errors(root),
         *reference_cases.verified_count_errors(root),
+        *reference_cases.generated_kind_errors({
+            replay["inputs"]["ccnl_id"]
+            for replay in replays.credited_records(datetime.now(tz=UTC).date()).values()
+        }),
         *(
             [
                 *readiness_matrix.readiness_errors(),

@@ -36,6 +36,7 @@ from ccnl_engine.pay_item.models import (
     WelfareItem,
     WorkInjuryItem,
 )
+from ccnl_engine.pay_item.presence.models import PresenceWorkEarning
 from ccnl_engine.pay_item.selection.policies import (
     CompetencePeriod,
     ContributionTreatment,
@@ -71,6 +72,7 @@ __all__ = [
     "PayItem",
     "PayItemPolicy",
     "PolicyDecision",
+    "PresenceWorkEarning",
     "ProductivityBonusEarning",
     "PublicTfrReduction",
     "RaccordoElementEarning",

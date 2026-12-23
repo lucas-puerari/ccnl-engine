@@ -21,6 +21,8 @@ import pytest
 
 from ccnl_engine.inputs import InailCoverage
 from scripts.documentation.validation_matrix.generate import matrix
+from scripts.provenance.reference_case.check import CASES_DIR, load_case
+from scripts.provenance.reference_case.generated import is_generated, packet_of
 from scripts.provenance.replay.check import input_errors
 from scripts.provenance.validation_packet.check import (
     SCENARIOS,
@@ -141,6 +143,16 @@ def test_the_engine_reproduces_the_provisional_values(name: str) -> None:
     for output in outputs:
         gap = abs(found[output["output"]] - Decimal(output["value"]))
         assert gap <= Decimal(output["tolerance"]), (output["output"], found)
+
+
+def test_the_packet_of_a_reference_case_is_pinned_to_the_cent() -> None:
+    """Its causes explain an exact difference, so no cent of the engine moves."""
+    cases = [load_case(path) for path in sorted(CASES_DIR.glob("*.json"))]
+    packets = [packet_of(case) for case in cases if is_generated(case)]
+
+    for packet in packets:
+        stated = {o["output"]: Decimal(o["value"]) for o in packet["outputs"]}
+        assert compute(packet["inputs"], list(stated)) == stated
 
 
 def test_the_packets_cover_every_production_ccnl() -> None:

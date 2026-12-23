@@ -6,15 +6,29 @@ retribuzione giornaliera per i tre giorni successivi (periodo di
 carenza)"; c. 4: "una integrazione dell'indennità corrisposta dall'INAIL
 fino a raggiungere il cento per cento della retribuzione".  Art. 193: the
 INAIL indemnity advanced to the workers with an open-ended contract.
+
+The article is in the general part: collective catering has no other rule.
+Level 4 in September 2026, 1,692.69, hurt on Monday 7 and absent to Friday 18:
+
+- ten payable days taken off, 1,692.69 x 10 / 26 = 651.03;
+- 8, 9 and 10 September, 0.60 x 1,692.69 x 3 / 26 = 0.60 x 195.31 = 117.19;
+- INAIL for the eight days from the 11th, 0.60 of 1,692.69 / 172 x 40 / 6 =
+  65.6081 a day, 314.92 in all;
+- the employer brings the seven payable days of them to 100%:
+  651.03 - 195.31 = 455.72, less 314.92 = 140.80.
 """
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.events import WorkInjuryEvent
+from ccnl_engine.inputs import WorkerCategory
+from tests.knowledge.ccnl_engine.fipe_cases import CATERING, MAIN, amount, run
 
 _WORK = load_ccnl("pubblici-esercizi-fipe-angem").work_rules
 
@@ -33,3 +47,19 @@ def test_the_injury_of_arts_191_and_193() -> None:
         injury.advanced,
         injury.advanced_permanent_only,
     ) == (Decimal("0.60"), Decimal(1), True, True)
+
+
+@pytest.mark.parametrize("ccnl", [MAIN, CATERING])
+def test_an_injury_of_ten_payable_days(ccnl: str) -> None:
+    """The carenza at 60%, the days INAIL pays brought to 100%."""
+    injury = WorkInjuryEvent(date(2026, 9, 7), date(2026, 9, 18))
+    operaio = {"category": WorkerCategory.OPERAIO}
+    result = run(9, ccnl=ccnl, events=(injury,), employment=operaio)
+
+    parts = [amount(result, part) for part in ("_abs", "_crnz", "_inail", "_intg")]
+    assert parts == [
+        Decimal("651.03"),
+        Decimal("117.19"),
+        Decimal("314.92"),
+        Decimal("140.80"),
+    ]

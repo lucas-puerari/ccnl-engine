@@ -8,7 +8,9 @@ engine, the hand oracles of each contribution sector, and the
 divergences of the review log. `primary` evidence checks the
 transcription of a signed source; a `hand oracle` recomputes the
 pipeline from the same sources; only a `provider output` (a real
-payslip, an official worked example) is independent of them.
+payslip, an official worked example, the output of another payroll
+program) is independent of them. A `payslip generated on fictitious
+data` is weaker than a real one: nobody was paid with it.
 `Totals` lists the complete outputs compared; `Components` the parts
 of a total (fixed allowances, bases, tax components) and `Rates and
 rules` the rates compared: neither covers the total it belongs to.
@@ -37,7 +39,7 @@ output, or list what it still misses at each level in
 | `metalmeccanico-federmeccanica` | C3 | termination, 2026-04, synthetic inputs | PagheOpen 02.80.34 | base_salary | gross, employee_contributions, tax, net, tfr | employer_contributions, employer_cost |
 | `turismo-federalberghi` | 5 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34 | gross, tfr | employee_contributions, employer_contributions, tax, net, employer_cost | base_salary |
 
-Totals matched against any independent output (provider packets, real payslips, official worked examples), per CCNL:
+Totals matched against any independent output (provider packets, real or generated payslips, official worked examples), per CCNL:
 
 - `commercio-confcommercio`: base_salary, gross, tax, net, tfr
 - `cooperative-sociali`: base_salary, gross, tax, net, tfr

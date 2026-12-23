@@ -29,34 +29,36 @@ from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 
 
 @pytest.mark.parametrize(
-    ("slug", "level", "deduction", "insurer", "top_up"),
+    ("slug", "level", "one", "two"),
     [
         (
             "logistica-trasporto-confetra",
             "4",
-            Decimal("504.60"),
-            Decimal("336.37"),
-            Decimal("138.84"),
+            {"abs": "504.60", "inps": "336.37"},
+            {"abs": "498.14", "inps": "332.06", "intg": "136.24"},
         ),
         (
             "logistica-trasporto-confetra-viaggiante",
             "B3",
-            Decimal("548.28"),
-            Decimal("365.48"),
-            Decimal("30.47"),
+            {"abs": "548.28", "inps": "365.48"},
+            {"abs": "541.25", "inps": "360.80", "intg": "25.78"},
         ),
     ],
 )
 def test_legacy_section_holiday_in_sickness(
-    slug: str, level: str, deduction: Decimal, insurer: Decimal, top_up: Decimal
+    slug: str, level: str, one: dict[str, str], two: dict[str, str]
 ) -> None:
-    """May 1 is one of six paid days May 1-8, at two-thirds INPS.
+    """May 1-8, at two-thirds INPS: six days at 1/22, seven at 1/26.
 
+    Section one divides by 22 the Mondays to Fridays (art. 61 c. 3), section
+    two by 26 the Mondays to Saturdays (art. 73 c. 5): 1,850.23 x 7 / 26 =
+    498.14, and x 6 / 22 504.60, a stretch of one day and one of five; 2,010.36
+    x 7 / 26 = 541.25 and x 6 / 22 = 548.28.
     Non-travelling: the employer of section two takes the sickness of art.
     77 c. 8, the whole net pay for the first six months, so days 121-128
-    are topped up in full (138.85), the holiday of art. 71 c. 5 within it.
-    Travelling: 548.28 / 6 = 91.38, 365.48 / 6 = 60.91,
-    and 91.38 - 60.91 = 30.47. Without eligibility no top-up is due.
+    are topped up in full (136.24), the holiday of art. 71 c. 5 within it.
+    Travelling: 541.25 / 7 = 77.32, 360.80 / 7 = 51.54,
+    and 77.32 - 51.54 = 25.78. Without eligibility no top-up is due.
     """
     for fact in (False, True, None):
         result = calculate_period(
@@ -84,19 +86,19 @@ def test_legacy_section_holiday_in_sickness(
             for item in result.pay_items
             if "_evt" in item.item_id
         }
-        expected = {"abs": deduction, "inps": insurer}
-        if fact is True:
-            expected["intg"] = top_up
-        assert items == expected
+        expected = two if fact else one
+        assert items == {code: Decimal(value) for code, value in expected.items()}
         blockers = [
             issue
             for issue in result.issues
             if issue.fact == "legacy_section_applicable"
         ]
-        assert len(blockers) == (1 if fact is None else 0)
-        if fact is None:
-            assert blockers[0].code == "missing_fact"
-            assert blockers[0].capability == "sickness"
+        asked = [(b.code, b.capability) for b in blockers]
+        assert sorted(asked) == (
+            [("missing_fact", "absence"), ("missing_fact", "sickness")]
+            if fact is None
+            else []
+        )
 
 
 @pytest.mark.census("logistica-trasporto-confetra")
