@@ -4,8 +4,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
+
+if TYPE_CHECKING:
+    from collections.abc import Collection
 
 
 @dataclass(frozen=True)
@@ -43,6 +47,21 @@ class HourlyBase:
         if self.hour_divisor is None:
             return self.rate
         return self.monthly / self.hour_divisor
+
+    def without(self, codes: Collection[str]) -> HourlyBase:
+        """Return the base without the elements of ``codes``.
+
+        Returns:
+            The rate and the monthly pay of the other elements, the base
+            unchanged when it has none of them.
+        """
+        parts = tuple((code, v) for code, v in self.components if code not in codes)
+        if parts == self.components:
+            return self
+        monthly = sum((v for _, v in parts), Decimal(0))
+        return replace(
+            self, components=parts, monthly=monthly, rate=monthly / self.divisor
+        )
 
     def over(self, premium_divisor: Decimal | None) -> HourlyBase:
         """Return the base of a maggiorazione with a divisor of its own.

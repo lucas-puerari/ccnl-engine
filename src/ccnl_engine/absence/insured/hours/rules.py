@@ -2,7 +2,8 @@
 
 An hour is the hourly base of the CCNL on its day
 (:class:`~ccnl_engine.working_time.hourly.policies.HourlyTerms`), deducted
-and paid back alike.  Where the engine cannot derive that base the hours
+and paid back alike, without the benefits in kind of the global pay: the run
+pays them no cash to take off.  Where the engine cannot derive that base the hours
 post nothing and the caller records an ``incomplete`` rule issue.
 """
 
@@ -14,6 +15,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.working_time.hourly.components import in_kind
 
 if TYPE_CHECKING:
     from datetime import date
@@ -46,6 +48,7 @@ def hours_pay(
             continue
         try:
             base = hourly.base(item.day, _BASE_FIELD, capability)
+            cash = base.without(in_kind(hourly.chain))
         except MissingRuleError as error:
             return CalculationIssue(
                 code=code,
@@ -54,5 +57,5 @@ def hours_pay(
                 capability=capability,
                 cause=IssueCause.RULE,
             )
-        total += base.rate * item.hours
+        total += cash.rate * item.hours
     return money(total)
