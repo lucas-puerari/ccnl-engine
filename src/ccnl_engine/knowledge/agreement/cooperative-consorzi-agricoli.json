@@ -2072,7 +2072,7 @@
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Cooperative-e-consorzi-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "9f3cb0fa30b130cb60b387e0b9b4afa887a4db7e8e5623d8a99f95c92dd3dc1c",
+    "source_hash": "c6630eeb4b6fb1fc5d2ca1331d0d2e667b5acd2d71403dd76b42bdcabfaec9ba",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3139,7 +3139,8 @@
           "extraction_timestamp": "2026-11-14T00:00:00Z",
           "effective_from": "2022-08-03",
           "verification_status": "unverified"
-        }
+        },
+        "note": "4 October searched on 23 December 2026: the print of July 2026 (PDF p. 67, sha256 2a3ccfd2...) has a closed list of holidays without it."
       }
     },
     "capability_basis": {
@@ -3696,6 +3697,27 @@
         ],
         "findings": [
           "The full 2024-2027 consolidated agreement retains Art. 39: separate notice lengths for each cause and three level groups, beginning when communication is received."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-fourth-of-october",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "4 October in the list of the holidays, print of July 2026, PDF p. 67.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+            "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+          }
+        ],
+        "findings": [
+          "4 October searched on 23 December 2026: the print of July 2026 (PDF p. 67, sha256 2a3ccfd2...) has a closed list of holidays without it."
         ]
       }
     ],

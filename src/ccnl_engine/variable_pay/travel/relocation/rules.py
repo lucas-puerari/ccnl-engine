@@ -1,4 +1,4 @@
-"""The diaria of a transfer (trasferimento) and its exempt part, art. 51 c. 7 TUIR."""
+"""The pay of a transfer (trasferimento) and its exempt part, art. 51 c. 7 TUIR."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ if TYPE_CHECKING:
     from ccnl_engine.variable_pay.models import RelocationRules, TravelAllowanceRules
     from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
     from ccnl_engine.variable_pay.travel.terms import TravelTerms
+    from ccnl_engine.working_time.travel.relocation.models import RelocationMonths
 
 __all__ = ["RelocationAssessment", "family_daily", "relocated", "relocation_assessment"]
 
@@ -30,12 +31,13 @@ def relocated(
     "per giorni 10" without dependants living with them, "per giorni 20 oltre
     un giorno per ogni figlio a carico" with a family; none for the family.
     A CCNL that pays a share of the monthly pay (:class:`RelocationShare`)
-    sets the diaria of its first days.
+    sets the diaria of its first days; one that pays months of pay
+    (:class:`RelocationMonths`) pays them as one day.
 
     Returns:
         ``event`` with the clause's days and no family when it is a transfer
         of a level the clause names, or with the diaria and the days of the
-        share; else ``event`` unchanged.
+        share or of the months; else ``event`` unchanged.
     """
     if not event.relocation or terms is None or terms.hourly is None:
         return _trip(event, terms)
@@ -44,6 +46,8 @@ def relocated(
     if share is not None and event.daily_amount is None:
         daily = terms.monthly("pay") * share.rate / share.divisor
         return replace(event, days=min(event.days, share.max_days), daily_amount=daily)
+    if rules is not None and rules.relocation_months and event.daily_amount is None:
+        return _months_paid(event, rules.relocation_months, terms.monthly("pay"))
     clause = None if rules is None else rules.relocation_days
     if clause is None or terms.hourly.level_code not in clause.levels:
         return event
@@ -54,6 +58,25 @@ def relocated(
         else clause.alone
     )
     return replace(event, days=days, dependants=0, dependent_children=0)
+
+
+def _months_paid(
+    event: TravelAllowanceEvent, clause: RelocationMonths, monthly: Decimal
+) -> TravelAllowanceEvent:
+    """Return the transfer as one day worth the months of pay of the clause.
+
+    Returns:
+        ``event`` with the amount of the months due with or without
+        dependants, reduced with a lodging given by the employer.
+    """
+    family = event.dependants or event.dependent_children
+    months = clause.family if family else clause.alone
+    if event.meals_lodging != "none":
+        months *= clause.lodged_share
+    amount = money(months * monthly)
+    return replace(
+        event, days=1, daily_amount=amount, dependants=0, dependent_children=0
+    )
 
 
 def _trip(

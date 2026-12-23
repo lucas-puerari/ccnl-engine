@@ -35,6 +35,7 @@ def ccnl_axes(ccnl: CCNL) -> AssuranceAxes:
         source_checked=verification.confidence is VerificationStatus.VERIFIED
         and any(review.sources for review in reviews),
         externally_compared=verification.verified_cases > 0,
+        program_compared=verification.generated_cases > 0,
         human_signed_off=any(
             review.independence is ReviewIndependence.HUMAN for review in reviews
         ),

@@ -755,6 +755,9 @@ def _two_november_quotas(monthly: Decimal) -> Decimal:
 
 def _terziario_year() -> tuple[Pay, ...]:
     pays = [Pay(_run(m), _iv(m), _iv(m)) for m in range(1, 13)]
+    #: 4 October 2026, item 4 of the list of art. 157 of the definitive text,
+    #: falls on a Sunday: a 26th.
+    _with_quota(pays, 10, _cents(_iv(10) / 26))
     _with_quota(pays, 11, _two_november_quotas(_iv(11)))
     #: Quattordicesima: one twelfth for each month from July to June (Art.
     #: 221 of the Testo Unico 2019), six for a hire on 1 January, paid on 1

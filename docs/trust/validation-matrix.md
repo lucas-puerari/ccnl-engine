@@ -8,7 +8,9 @@ engine, the hand oracles of each contribution sector, and the
 divergences of the review log. `primary` evidence checks the
 transcription of a signed source; a `hand oracle` recomputes the
 pipeline from the same sources; only a `provider output` (a real
-payslip, an official worked example) is independent of them.
+payslip, an official worked example, the output of another payroll
+program) is independent of them. A `payslip generated on fictitious
+data` is weaker than a real one: nobody was paid with it.
 `Totals` lists the complete outputs compared; `Components` the parts
 of a total (fixed allowances, bases, tax components) and `Rates and
 rules` the rates compared: neither covers the total it belongs to.
@@ -29,6 +31,7 @@ output, or list what it still misses at each level in
 
 | CCNL | Level | Scenario | Compared with | Totals matched | Difference explained | Not compared |
 |---|---|---|---|---|---|---|
+| `autoscuole-unasca` | 4 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | tax, tfr | net | base_salary, gross, employee_contributions, employer_contributions, employer_cost |
 | `commercio-confcommercio` | 4 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34 | gross, tfr | tax, net | base_salary, employee_contributions, employer_contributions, employer_cost |
 | `cooperative-sociali` | C1 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34 | gross, tfr | tax, net | base_salary, employee_contributions, employer_contributions, employer_cost |
 | `edilizia-ance-impiegati` | 4 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34 | gross | tax, net, tfr | base_salary, employee_contributions, employer_contributions, employer_cost |
@@ -37,8 +40,9 @@ output, or list what it still misses at each level in
 | `metalmeccanico-federmeccanica` | C3 | termination, 2026-04, synthetic inputs | PagheOpen 02.80.34 | base_salary | gross, employee_contributions, tax, net, tfr | employer_contributions, employer_cost |
 | `turismo-federalberghi` | 5 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34 | gross, tfr | employee_contributions, employer_contributions, tax, net, employer_cost | base_salary |
 
-Totals matched against any independent output (provider packets, real payslips, official worked examples), per CCNL:
+Totals matched against any independent output (provider packets, real or generated payslips, official worked examples), per CCNL:
 
+- `autoscuole-unasca`: tax, net, tfr
 - `commercio-confcommercio`: base_salary, gross, tax, net, tfr
 - `cooperative-sociali`: base_salary, gross, tax, net, tfr
 - `edilizia-ance-impiegati`: base_salary, gross, tax, net, tfr
@@ -67,7 +71,7 @@ Totals with an independent match: 0 of 0; net 0 of 0; employer cost 0 of 0.
 | CCNL | Readiness | Source | Cycle | Relationship | Variables | Thresholds | Totals | Components | Rates and rules | Outcome | Last review | Review due |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `alimentari-federalimentare` | reviewed | primary | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 16-50, trattamento integrativo and somma esente bands | base_salary (source-linked), employee_contributions (hand oracle), employer_contributions (hand oracle), employer_cost (hand oracle), gross (hand oracle), net (hand oracle), tax (hand oracle), tfr (hand oracle) | — | — | match | 2026-12-23 | 2027-04-30 |
-| `autoscuole-unasca` | reviewed | primary | ordinary month | permanent, full time | — | — | base_salary (source-linked), gross (source-linked) | fixed_allowances (source-linked) | — | match | 2026-12-23 | 2027-01-31 |
+| `autoscuole-unasca` | reviewed | payslip generated on fictitious data, primary, validation packet | ordinary month | permanent, full time | — | — | base_salary (source-linked), gross (source-linked), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (source-linked) | — | explained variance, match | 2026-12-23 | 2027-01-31 |
 | `aziende-termali-federterme` | exploratory | primary | ordinary month | permanent, full time | — | — | base_salary (source-linked), gross (source-linked) | fixed_allowances (source-linked) | — | match | 2026-12-23 | — |
 | `chimica-farmaceutica-federchimica` | reviewed | primary | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 16-50, minimo tranche of July, trattamento integrativo and somma esente bands | base_salary (source-linked), employee_contributions (hand oracle), employer_contributions (hand oracle), employer_cost (hand oracle), gross (hand oracle), net (hand oracle), tax (hand oracle), tfr (hand oracle) | — | — | match | 2026-12-23 | 2027-04-30 |
 | `commercio-confcommercio` | reviewed | payslip or official example, primary, real payslip, validation packet | conguaglio, extra month, ordinary month, termination | permanent, full time, permanent, hours not stated | — | headcount 10, headcount 50, headcount 60, headcount above 15, provincial element in force, tranche of November, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (hand oracle), employer_contributions (hand oracle), employer_cost (hand oracle), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (provider output) | employee_inps_rate (provider output) | engine bug fixed, explained variance, match | 2026-12-23 | 2027-03-31 |
