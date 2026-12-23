@@ -4181,7 +4181,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "de921b748c1d20ab4142880aa9dcd2a646efd5581a582d25b48f003e05112561",
+      "source_hash": "9b3a2e4be0fb42c3b10ee0f39853496bf0d4a195a000cc012210c3620bd05a00",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/metalmeccanico-federmeccanica.json.gz",

@@ -344,9 +344,12 @@
       "discriminant": "Employment.weekly_hours",
       "rule": "parameters.equalisation_element",
       "calculation": "special_supplement",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The text does not say whether the 485 of June are cut for a part time. The engine pays 485 to everybody. The other reading, by the proportion of D.Lgs. 81/2015 art. 7 c. 2, pays 242.50 at 20 hours of 40, 291 at 24 of 40 and 582 at 48. The CCNL writes it when a sum is not to be cut (welfare 250, p. 142) and is silent here; published guides go both ways."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_equalising_element_follows_the_week[20-of-40]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_equalising_element_follows_the_week[24-of-40]"
+      ],
+      "remediation": "Recheck the whole 485 of a part time. The clause cuts it only by the months of service and says nothing of the hours: general criterion, the reading more favourable to the worker. The other reading cuts it by the hours, from 'un trattamento riproporzionato in ragione della ridotta entità della prestazione' (p. 49), a rule on the treatment in general, and from the welfare sums, which alone are said to be 'non riproporzionabili' (p. 142): 242.50 at 20 hours of 40, 291 at 24. The weeks of 44 and 48 hours follow another rule, written for them alone: 'ai fini di tutti gli istituti contrattuali si applica il principio della proporzionalità diretta' (art. 6 c. III, p. 75)."
     },
     {
       "id": "workplace_injury_apprentice_in_probation",

@@ -117,6 +117,8 @@ def test_the_thirteenth_follows_the_week() -> None:
         pytest.param(_44, "533.50", id="44"),
         pytest.param(_48, "582.00", id="48"),
         pytest.param((24, 48), "582.00", id="half-of-48"),
+        pytest.param((20, 40), "485.00", id="20-of-40"),
+        pytest.param((24, 40), "485.00", id="24-of-40"),
     ],
 )
 def test_the_equalising_element_follows_the_week(
