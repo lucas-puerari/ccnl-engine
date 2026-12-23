@@ -416,6 +416,66 @@
         "findings": [
           "The fund was not modelled: 1.56% each of the TFR pay, 1.78% of the employer from 2027, and the one-off fee of 3.62 EUR of the worker."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-gomma-plastica-federazione-gomma-plastica-month-hours",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 18, 20 and 50 c. 2 of the CCNL (CNEL 138012, p. 46, and the stesura of 12 April 2021, pp. 30 and 31, page images), with the articles the renewals of 2023 and of 2026-2028 amend, on the deduction of an unpaid absence; Arts. 38 and 39 (pp. 64-66 of CNEL 138012, page images), on the daily quota of a sick or injured day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category.impiegato",
+          "work_rules.sickness_rules_by_category.quadro"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.studiobergonzini.it/uploads/3004241047572021-04-12-ccnlpdf.pdf",
+            "sha256": "31758caf2480d3645bf46c30b70c28c921d0eb13e36d52ca49d9d858f960adb8"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf",
+            "sha256": "64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573"
+          }
+        ],
+        "findings": [
+          "The file held 1/26 from an aggregator and no clause of the CCNL states it: an unpaid absence was refused.",
+          "Art. 20 cc. 8-9 divides the monthly pay by the working hours of the month, weekday holidays included.",
+          "The sickness and injury clauses state no daily quota: the sick day keeps 1/26, declared, so the amounts of sickness and injury stay as they were.",
+          "Art. 38 c. 4 gives the injury at work the treatment of art. 39, the net pay with the insurer's indemnity: the file has no injury rule yet."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-gomma-injury-net-pay",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 38 c. 4; art. 39 cc. 8-9 e chiarimento a verbale n. 1 (PDF pp. 64-67), on the page images: the pay of a work injury.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "The top-up of the INAIL indemnity to the whole net pay was not in the file: a work injury was paid the measures of the law alone."
+        ]
       }
     ]
   },
@@ -3447,7 +3507,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "133ef8bbaa94c7867b773901ef992d0773b6b9ffeb90f731847212959c3f7ce8",
+    "source_hash": "f5bc41ee223a57ccbcd45295eada705cd9ae8e370cb4fae53b1b1d58e13fe70e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5022,25 +5082,33 @@
       ]
     },
     "absence_rules": {
-      "daily_divisor_method": "by_26",
+      "daily_divisor_method": "by_month_hours",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-gomma-plastica-industria",
-            "title": "CCNL Gomma e Plastica — Industria (Federazione Gomma Plastica)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.contratticcnl.it/gomma-plastica/"
+            "document_id": "cnel-b371-138012",
+            "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
           },
-          "section": "Art. orario — divisore mensile standard"
+          "page": "46",
+          "section": "Art. 20 cc. 6-9 - Corresponsione della retribuzione",
+          "quote": "Le quote relative alle ore normali non lavorate, o comunque non retribuibili, nell'ambito dell'orario contrattuale, saranno calcolate applicando al suddetto numero di ore il coefficiente risultante dal seguente rapporto (riferito al singolo lavoratore): 173 / ore lavorative del mese"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T14:04:24Z",
+          "effective_from": "2023-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T14:04:24Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-gomma-plastica-federazione-gomma-plastica-month-hours"
+        },
+        "transformation": "An unworked hour is the hourly pay of art. 18 (the month over 173) times 173 over the working hours of the month, so the monthly pay over those hours: by_month_hours. Art. 20 c. 9 counts the hours of the whole schedule 'come se non ci fossero state assenze di alcun genere (malattia, ferie, festività, ecc.)', weekday holidays included; art. 20 c. 7 b) applies it to a period shorter than a month too. A day is 8 hours of the 40-hour week on five days (art. 8): July 2026 has 23, February 20. The renewals of 26 January 2023 and of 10 December 2025 do not amend art. 20. It replaces a daily divisor of 26 no clause stated."
       }
     },
     "leave_rules": {
@@ -5073,6 +5141,7 @@
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
+      "daily_divisor_method": "by_26",
       "provenance": {
         "status": "verified",
         "location": {
@@ -5087,7 +5156,7 @@
           "section": "Art. 39 cc. 8-10 e chiarimento a verbale n. 2 (Gruppo 3, operai)",
           "quote": "anticipazione, alle normali scadenze dei periodi di paga, delle indennità a carico dei competenti istituti [...] corresponsione di un’integrazione della predetta indennità sino a raggiungere complessivamente l’importo netto dell’intera retribuzione [...] nei primi 3, 4 o 5 mesi, rispettivamente nella ipotesi di cui ai punti a), b) e c) del comma 8 [...] qualora la corresponsione delle indennità a carico degli istituti di cui sopra venisse a cessare esclusivamente per il superamento dei limiti temporali previsti dalle rispettive regolamentazioni, corresponsione della metà della retribuzione di cui sopra [...] Il trattamento economico di cui al precedente comma ricomincia ex novo in caso di malattia intervenuta dopo un periodo di 4 mesi senza alcuna assenza per malattia. [...] I periodi di conservazione del posto di cui al 8° comma, nel caso di più assenze, si intendono riferiti ad un arco temporale di 36 mesi."
         },
-        "transformation": "Operai (Gruppo 3): the employer tops the INPS indemnity up to the net pay for 3, 4 or 5 months (91, 122, 152 days) by seniority up to 3, 6 or over 6 years; then only INPS until it stops at the 180th day; then half the pay until the comporto of 6, 9 or 12 months (183, 274, 365 days) over 36 months. The count starts anew after 4 months (122 days) without sickness.",
+        "transformation": "Operai (Gruppo 3): the employer tops the INPS indemnity up to the net pay for 3, 4 or 5 months (91, 122, 152 days) by seniority up to 3, 6 or over 6 years; then only INPS until it stops at the 180th day; then half the pay until the comporto of 6, 9 or 12 months (183, 274, 365 days) over 36 months. The count starts anew after 4 months (122 days) without sickness. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level F, sick 2-6 February 2026, would have 2,024.39 instead of 2,026.85. In a month partly employed the day is one of its working days, as its pay is.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -5213,6 +5282,7 @@
       "impiegato": {
         "carenza_integration_rate": "1",
         "full_pay_integration_rate": "1",
+        "daily_divisor_method": "by_26",
         "provenance": {
           "status": "verified",
           "location": {
@@ -5227,7 +5297,7 @@
             "section": "Art. 39 c. 9 (Gruppi 1 e 2)",
             "quote": "Appartenenti ai Gruppi 1) e 2) di cui all’art. 4: – corresponsione della retribuzione calcolata come sopra secondo le seguenti misure: a) intera nei primi 3, 4 o 5 mesi, rispettivamente nell’ipotesi di cui ai punti a), b) e c) del comma 8; b) due terzi nei successivi 3, 5 e 7 mesi, sempreché non risultino superati i limiti temporali delle prestazioni economiche di malattia dell’istituto assicuratore; c) metà quando non risulti applicabile, sempre nei limiti di conservazione del posto sopra indicati, quanto previsto dai precedenti punti a) e b)."
           },
-          "transformation": "Impiegati and intermedi (Gruppi 1 and 2): full pay for 3, 4 or 5 months, two thirds for the next 3, 5 or 7 months, then half, within the comporto of 6, 9 or 12 months over 36 months; the count starts anew after 4 months without sickness. The proviso on the INPS time limits is not modelled: the industry impiegati have no INPS sickness indemnity.",
+          "transformation": "Impiegati and intermedi (Gruppi 1 and 2): full pay for 3, 4 or 5 months, two thirds for the next 3, 5 or 7 months, then half, within the comporto of 6, 9 or 12 months over 36 months; the count starts anew after 4 months without sickness. The proviso on the INPS time limits is not modelled: the industry impiegati have no INPS sickness indemnity. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level F, sick 2-6 February 2026, would have 2,024.39 instead of 2,026.85. In a month partly employed the day is one of its working days, as its pay is.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -5287,6 +5357,7 @@
       "quadro": {
         "carenza_integration_rate": "1",
         "full_pay_integration_rate": "1",
+        "daily_divisor_method": "by_26",
         "provenance": {
           "status": "verified",
           "location": {
@@ -5301,7 +5372,7 @@
             "section": "Art. 39 c. 9 (Gruppi 1 e 2)",
             "quote": "Appartenenti ai Gruppi 1) e 2) di cui all’art. 4: – corresponsione della retribuzione calcolata come sopra secondo le seguenti misure: a) intera nei primi 3, 4 o 5 mesi, rispettivamente nell’ipotesi di cui ai punti a), b) e c) del comma 8; b) due terzi nei successivi 3, 5 e 7 mesi, sempreché non risultino superati i limiti temporali delle prestazioni economiche di malattia dell’istituto assicuratore; c) metà quando non risulti applicabile, sempre nei limiti di conservazione del posto sopra indicati, quanto previsto dai precedenti punti a) e b)."
           },
-          "transformation": "Impiegati and intermedi (Gruppi 1 and 2): full pay for 3, 4 or 5 months, two thirds for the next 3, 5 or 7 months, then half, within the comporto of 6, 9 or 12 months over 36 months; the count starts anew after 4 months without sickness. The proviso on the INPS time limits is not modelled: the industry impiegati have no INPS sickness indemnity.",
+          "transformation": "Impiegati and intermedi (Gruppi 1 and 2): full pay for 3, 4 or 5 months, two thirds for the next 3, 5 or 7 months, then half, within the comporto of 6, 9 or 12 months over 36 months; the count starts anew after 4 months without sickness. The proviso on the INPS time limits is not modelled: the industry impiegati have no INPS sickness indemnity. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level F, sick 2-6 February 2026, would have 2,024.39 instead of 2,026.85. In a month partly employed the day is one of its working days, as its pay is.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -5752,6 +5823,81 @@
           "quote": "In caso di licenziamento, i termini di preavviso, con decorrenza dalla metà o dalla fine di ciascun mese, sono i seguenti: [...] fino a 5 anni compiuti 2 mesi 1 mese e 1/2 1 mese 3 settimane 2 settimane [...] oltre 5 anni e fino a 10 anni compiuti 3 mesi 2 mesi 1 mese e 1/2 1 mese 3 settimane [...] oltre 10 anni 4 mesi 3 mesi 2 mesi 1 mese e 1/2 1 mese. In caso di dimissioni, i termini di cui sopra sono ridotti alla metà, con un minimo di due mesi per il livello Q e A, di 1,5 mesi per i livelli B, C e D, di un mese per i livelli E e F, di tre settimane per i livelli G e H e di due settimane per il livello I."
         },
         "transformation": "Art. 56 c. 6 for a dismissal by level group (Q-A, B-C-D, E-F, G-H, I) and service up to 5, 10 years and beyond, from the middle or end of the month (the next 1st or 16th, as for the same words elsewhere). A resignation takes half, with the minimum of the first band for each group: half of 1 month and a half for G-H beyond ten years is 22.5 days, rounded down to 22 (above the 21-day minimum; worker-favourable reading). Weeks are 7 calendar days. The renewals of 2023 and of 10 December 2025 (1 January 2026 to 31 December 2028) do not replace art. 56. The indemnity enters the TFR only when the employer releases the worker, on the elements of art. 57: not expressible, left unset."
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 3,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 36,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 4,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 72,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 5,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
+        "after_probation": "everyone",
+        "net_basis": true,
+        "advanced": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-b371-138012",
+              "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+              "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+            },
+            "page": "64-67",
+            "section": "Art. 38 c. 4; art. 39 cc. 8-9 e chiarimento a verbale n. 1",
+            "quote": "Nel caso di malattia o di infortunio professionali, il lavoratore dovrà attenersi alle istruzioni previste dall'art. 39 [...] mentre a lui compete il trattamento dallo stesso articolo stabilito [...] corresponsione di un'integrazione della predetta indennità sino a raggiungere complessivamente l'importo netto dell'intera retribuzione [...] nei primi 3, 4 o 5 mesi [...] L'azienda anticiperà ai lavoratori, anche se in prova, le indennità a carico dell'Inail"
+          },
+          "transformation": "Art. 38 c. 4 gives a work injury the treatment of art. 39 c. 9: the INAIL indemnity topped up to the net of the whole pay for the first 3 months up to three years of seniority, 4 up to six, 5 beyond, a worker in the probation left out. The waiting days are in the 3, 4 or 5 months, so they are paid in full too. After those months Gruppo 3 has no top-up, and Gruppi 1 and 2 are owed two thirds or half of the pay: INAIL pays 75% by then, which is more, so nothing is added. The company advances the INAIL indemnity (chiarimento 1). Each injury is counted alone: the restart after 4 months without sickness (c. 10) is of the sickness.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T15:14:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T15:14:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-gomma-injury-net-pay"
+          }
+        }
       }
     }
   }

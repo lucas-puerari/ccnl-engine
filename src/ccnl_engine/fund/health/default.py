@@ -22,6 +22,7 @@ from ccnl_engine.decision.models import (
     IssueCause,
 )
 from ccnl_engine.fund.health.enrolment.rules import first_enrolment_notice
+from ccnl_engine.fund.health.fixed_term.rules import idle_year_notice
 
 if TYPE_CHECKING:
     from ccnl_engine.fund.health.models import ContractualFund
@@ -140,27 +141,31 @@ def fund_notices(
 
     Returns:
         Those of :func:`default_notice`, :func:`statement_notice`,
-        :func:`idle_notice`, :func:`province_notice` and
-        :func:`~ccnl_engine.fund.health.enrolment.rules.first_enrolment_notice`,
+        :func:`idle_notice`, :func:`province_notice`,
+        :func:`~ccnl_engine.fund.health.enrolment.rules.first_enrolment_notice`
+        and :func:`~ccnl_engine.fund.health.fixed_term.rules.idle_year_notice`,
         the funds of the CCNL ``on_statement`` that cover the work province
-        and the level included.
+        and the level and are charged in the month included.
     """
     listed, province = (
         ctx.contract.ccnl.parameters.health_funds,
         ctx.request.work_province,
     )
-    level = ctx.contract.level.code
+    level, day = ctx.contract.level.code, ctx.contract.tctx.competence
+    paid = tuple(f for f in funds if f.code in (stated or ()))
     here = tuple(
         f
         for f in listed
         if (f.provinces is None or province in f.provinces)
         and (f.levels is None or level in f.levels)
+        and f.charged_on(day) is not False
     )
     return (
         *default_notice(funds, stated),
         *statement_notice(here, stated),
         *idle_notice(funds, ctx.proration.idle),
         *first_enrolment_notice(funds, ctx),
+        *idle_year_notice(paid, ctx),
         *province_notice(listed, province),
     )
 
@@ -204,7 +209,9 @@ def idle_notice(funds: _Funds, idle: bool) -> tuple[CalculationIssue, ...]:
     vertical part time not worked included (Fondo Est, FAQ "part time
     verticale": "sia per i mesi di effettivo svolgimento dell'attività
     lavorativa, sia per i mesi non lavorati"); the payslip of such a month
-    has no pay to withhold the worker's share from.
+    has no pay to withhold the worker's share from.  A month without pay for
+    the events is read alike for a fund that does not suspend its
+    contribution (``fund.health.suspension.rules``).
 
     Returns:
         A provisional, non-blocking notice naming the funds whose worker's
@@ -217,10 +224,11 @@ def idle_notice(funds: _Funds, idle: bool) -> tuple[CalculationIssue, ...]:
         CalculationIssue(
             code=IDLE_SHARE,
             message=(
-                f"the month is not worked: the funds {', '.join(named)} are "
-                "owed by the employer, and the worker's share is not withheld "
-                "from a payslip without pay; recover it as agreed with the "
-                "worker"
+                "the month has no pay: the employer owes its fixed share of "
+                f"the funds {', '.join(named)} it pays, and the share of the "
+                "worker is not withheld. The texts are silent and this is our "
+                "reading; in the other one the share stays a debt of the "
+                "worker, to recover as agreed with the worker"
             ),
             status=CalculationStatus.PROVISIONAL,
             cause=IssueCause.RULE,

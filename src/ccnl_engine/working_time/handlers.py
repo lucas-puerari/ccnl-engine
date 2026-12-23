@@ -5,11 +5,10 @@ from __future__ import annotations
 from dataclasses import replace
 from decimal import Decimal
 
-from ccnl_engine.absence.policies import in_kind_unpaid
-from ccnl_engine.decision.models import (
-    CalculationDecision,
-    CalculationIssue,
-)
+from ccnl_engine.absence.month.services import nothing_left
+from ccnl_engine.absence.named.rules import tfr_goes_on
+from ccnl_engine.absence.tfr.rules import tfr_beside_deduction
+from ccnl_engine.decision.models import CalculationDecision, CalculationIssue
 from ccnl_engine.event.facade import (
     AbsenceEvent,
     BonusEvent,
@@ -123,6 +122,20 @@ def _premium(event: object) -> bool:
     }
 
 
+def _tfr_delta(event: object, change: Decimal, ctx: _EventHandlerCtx) -> Decimal:
+    """Return the change of the TFR base for the pay and the board of ``event``.
+
+    Autoscuole art. 23 A c. 11 (p. 23): past the leave the employment "rimane
+    sospeso, salvo la decorrenza dell'anzianità agli effetti del preavviso e
+    del T.F.R.", so the whole pay of the month, board and lodging in it, stays
+    in the base.
+
+    Returns:
+        ``change``, zero for a leave whose months count for the TFR.
+    """
+    return _ZERO if tfr_goes_on(ctx.hourly.ccnl, event) else change
+
+
 def _handle_standard(
     event: OvertimeEvent
     | NightShiftEvent
@@ -144,18 +157,18 @@ def _handle_standard(
     decisions: list[CalculationDecision] = []
     issues: list[CalculationIssue] = []
     limitations: tuple[str, ...] = ()
-    apart = in_kind = _ZERO
+    apart = beside = _ZERO
     share = TfrShare()
     if not isinstance(event, (SickLeaveEvent, BonusEvent)):
         resolved = resolve_worked_event(event, ctx.overtime_bands, ctx.hourly)
-        event = resolved.event
         decisions.extend(resolved.decisions)
         issues.extend(resolved.issues)
         limitations = resolved.limitations
         apart = resolved.apart
         share = TfrShare() if ctx.hourly.tfs else resolved.tfr
-        if isinstance(event, AbsenceEvent):
-            in_kind = in_kind_unpaid(event, ctx.hourly)
+        if isinstance(event, AbsenceEvent) and isinstance(resolved.event, AbsenceEvent):
+            beside = tfr_beside_deduction(event, resolved.event, ctx.hourly)
+        event = resolved.event
     gross = _standard_event_gross(event)
     item, kind = _standard_event_item(
         event, gross, ctx.evt_id, ctx.cp, ctx.payment_date
@@ -174,14 +187,14 @@ def _handle_standard(
     ]
     substitute_delta = _ZERO
 
-    cap_used = _ZERO
+    cap_used = renewal_taxed = _ZERO
     regime = apply_preferential_regime(
         event, kind, treatment.substitute, ctx, gross, resolution.policy_id
     )
     if regime is not None:
         intents.extend(regime.intents)
         dirpef = regime.ordinary_amount
-        cap_used = regime.cap_used
+        cap_used, renewal_taxed = regime.cap_used, regime.renewal_taxed
         decisions.append(regime.decision)
         if regime.issue is not None:
             issues.append(regime.issue)
@@ -196,13 +209,27 @@ def _handle_standard(
         items=[item, *special.items, *hours.items],
         intents=[*intents, *special.intents, *hours.intents],
         inps_delta=di + hours.inps_delta,
-        tfr_delta=dt + share.included - in_kind,
+        tfr_delta=share.included + _tfr_delta(event, dt - beside, ctx),
         work_tfr=share,
         irpef_delta=dirpef + hours.irpef_delta,
         separate_irpef_delta=dirpef if _premium(event) else _ZERO,
         substitute_delta=substitute_delta,
         regime_cap_used=cap_used,
+        renewal_taxed=renewal_taxed,
         decisions=decisions,
         issues=issues,
         limitations=limitations,
     )
+
+
+def _handle_absence(event: AbsenceEvent, ctx: _EventHandlerCtx) -> EventEffect:
+    """Deduct an unpaid absence, or record that the month has nothing left.
+
+    Returns:
+        The decision alone when the other suspensions of the month deduct all
+        of its pay, the effect of :func:`_handle_standard` otherwise.
+    """
+    nothing = nothing_left(event, ctx.hourly)
+    if nothing is not None:
+        return EventEffect(decisions=[nothing])
+    return _handle_standard(event, ctx)

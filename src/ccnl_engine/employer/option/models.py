@@ -25,6 +25,7 @@ __all__ = [
     "EQUALISATION",
     "EQUALISATION_NOT_DUE",
     "EQUALISATION_NO_AGREEMENT",
+    "EQUALISATION_SPECIAL_TRANSPORT",
     "GUARANTEE",
     "GUARANTEE_CASH",
     "GUARANTEE_NOT_DUE",
@@ -106,6 +107,9 @@ EQUALISATION_NOT_DUE = "not_due"
 #: Choice of :data:`EQUALISATION`: the terms passed without an agreement, the
 #: element is owed.
 EQUALISATION_NO_AGREEMENT = "no_agreement"
+#: Choice of :data:`EQUALISATION`: a special transport firm, which no territorial
+#: agreement covers, owes a larger allowance instead (Logistica art. 45 c. 2).
+EQUALISATION_SPECIAL_TRANSPORT = "special_transport"
 #: The options the engine applies, with the choices it knows for each.
 KNOWN_OPTIONS: Mapping[str, frozenset[str]] = MappingProxyType({
     PATRON_PERMITS: frozenset({PATRON_HOLIDAY, PATRON_REPLACED}),
@@ -116,7 +120,11 @@ KNOWN_OPTIONS: Mapping[str, frozenset[str]] = MappingProxyType({
         INTEGRATIVE_NO_AGREEMENT,
         INTEGRATIVE_LEAVE,
     }),
-    EQUALISATION: frozenset({EQUALISATION_NOT_DUE, EQUALISATION_NO_AGREEMENT}),
+    EQUALISATION: frozenset({
+        EQUALISATION_NOT_DUE,
+        EQUALISATION_NO_AGREEMENT,
+        EQUALISATION_SPECIAL_TRANSPORT,
+    }),
     SEASONAL: frozenset({SEASONAL_ORDINARY, SEASONAL_SEASONAL}),
 })
 
