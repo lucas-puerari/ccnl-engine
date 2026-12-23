@@ -113,7 +113,7 @@
         "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_the_quota_of_a_permanent_worker[OV2]",
         "tests/knowledge/ccnl_engine/fund/test_commercio_omitted_fund_text.py::test_the_element_is_paid_as_pay_of_the_month[fondo-est]"
       ],
-      "remediation": "Recheck the linked tests against art. 106 when the text changes or the Fondo EST quota is renewed. The one-off quota of 30 EUR is due since 1 March 2011 only from an employer enrolling its workers in the fund for the first time, a fact of the employer outside the run: the employer posts it"
+      "remediation": "Recheck the linked tests against art. 106 when the text changes or the Fondo EST quota is renewed. The one-off quota of 30 EUR is due since 1 March 2011 only from an employer enrolling its workers in the fund for the first time: the run charges it in the month EmployerProfile.funds_joined_on states"
     },
     {
       "id": "assistance_contribution_lazio",

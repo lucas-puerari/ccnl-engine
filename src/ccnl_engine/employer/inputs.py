@@ -135,7 +135,7 @@ class EmployerProfile:
             CCNL with such funds posts neither and has a ``missing_fact``
             blocker; an empty set states that the employer pays none.
         funds_joined_on: Day the firm first joined each fund that charges a fee
-            for it, by fund code (Fondo Est in Autoscuole: 30 EUR for each worker
+            for it, by fund code (Fondo Est in Commercio: 30 EUR for each worker
             in force that month).  A fund not named gives a non-blocking notice
             in the month of a hiring, and no fee.
         patron_saint_day: Local patron saint holiday as ``MM-DD``. ``None``

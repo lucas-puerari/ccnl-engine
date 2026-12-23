@@ -404,7 +404,7 @@
                     "section": "Art. 77 III",
                     "quote": "Dal 1° gennaio 2025 saranno iscritti le lavoratrici/i lavoratori assunti con contratto a tempo indeterminato; all’atto dell’iscrizione sarà dovuta al Fondo una quota una tantum per ciascun iscritto di euro 15 a carico dell’azienda."
                   },
-                  "transformation": "Employer only, once for each worker, in the run of the month of hiring. The regulation of the fund (art. 2 c. 5, p. 1, sha256 e9d91808...) owes it 'all’atto della prima iscrizione': a worker an earlier employer enrolled owes none again (first_only, Employment.funds_joined_before). OUR READING: 'prima' is of the worker, since the clause goes on 'per ciascun iscritto a carico del datore di lavoro'; in the other one, a first enrolment with each firm, the fee is owed at every hiring. Full time and part time alike, apprentices included (art. 2 c. 2). The INPS solidarity contribution of 10% is owed on it, 1.50, as on every sum the employer pays to a health fund (L. 166/1991 art. 9-bis). LIMIT: a worker in service on 1 January 2025 was enrolled that day and the firm owed 15.00 then: no run charges it. The enrolment may follow the hiring by a month (art. 2 c. 4): the run of the month of hiring has the fee.",
+                  "transformation": "Employer only, once for each worker, in the run of the month of hiring. The regulation of the fund (art. 2 c. 5, p. 1, sha256 e9d91808...) owes it 'all’atto della prima iscrizione': a worker an earlier employer enrolled owes none again (first_only, Employment.funds_joined_before). OUR READING: 'prima' is of the worker, since the clause goes on 'per ciascun iscritto a carico del datore di lavoro'; in the other one, a first enrolment with each firm, the fee is owed at every hiring. Full time and part time alike, apprentices included (art. 2 c. 2). The INPS solidarity contribution of 10% is owed on it, 1.50, as on every sum the employer pays to a health fund (L. 166/1991 art. 9-bis). LIMIT: a worker in service on 1 January 2025 was enrolled that day and the firm owed 15.00 then: no run charges it. The enrolment may follow the hiring by a month (art. 2 c. 4): the run of the month of hiring has the fee. The maintainer chose on 2026-12-23 to compute the first-enrolment fees.",
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
@@ -3724,7 +3724,7 @@
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "eb16dea85f8fd751a2e789948822ae546908dc53d3953e0a1a3b45a27ff40a02",
+    "source_hash": "74d10830cb24ea4b4cecabb42827910bcfd0c11dd03b919c0418b8b2e7b20df5",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },

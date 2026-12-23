@@ -120,7 +120,7 @@
       },
       {
         "kind": "info",
-        "text": "QUADRI AND FONDO EST: art. 46 (p. 57) enrols 'tutti i lavoratori assunti a tempo indeterminato', quadri included, so a quadro has the 15 euro of the employer and the 2 of the worker. The regulation of the fund in force from 26 November 2026 leaves the quadri of every CCNL out (art. 2, p. 2: 'ad esclusione dei Quadri'): the fund may refuse the enrolment, so check with it first. On its reading the quadro keeps the 2 euro a month and the firm spends 16.50 less."
+        "text": "QUADRI AND FONDO EST: art. 46 (p. 57) enrols 'tutti i lavoratori assunti a tempo indeterminato', quadri included, so a quadro has the 15 euro of the employer and the 2 of the worker. The regulation of the fund in force from 26 November 2026 leaves the quadri of every CCNL out (art. 2, p. 2: 'ad esclusione dei Quadri'): the fund may refuse the enrolment, so check with it first. On its reading the quadro keeps the 2 euro a month and the firm spends 16.50 less. The 30.00 of the enrolment, owed when the firm first joins, have the same doubt: the engine charges them for a quadro too, 33.00 with the solidarity contribution, and on the reading of the fund the firm owes none for him."
       }
     ]
   },
@@ -1545,7 +1545,7 @@
                     "section": "4.1.7, CCNL Autoscuole (IC91)",
                     "quote": "a far data dal 1° gennaio 2018 la quota una tantum dovrà essere versata esclusivamente all’atto della prima iscrizione dell’azienda al Fondo. L’importo dovuto è di 30 euro per ciascun dipendente a tempo pieno e a tempo parziale, con contratto a tempo indeterminato o apprendista, in forza all’azienda medesima nel mese di iscrizione, ad esclusione di quei dipendenti già iscritti in precedenza al Fondo."
                   },
-                  "transformation": "Employer only, for the staff in force in the month the firm first joins the fund (EmployerProfile.funds_joined_on), a worker enrolled before left out (Employment.funds_joined_before). A worker hired later by a firm of the fund owes none. The CCNL of 16 December 2016 has the same fee: 'Qualora prevista, è inoltre dovuta al Fondo una quota una tantum, a carico delle aziende che per la prima volta iscrivano i propri lavoratori al Fondo, pari a 30 euro per ciascun lavoratore' (extract of the fund, sha256 828fb850...). LIMIT: art. 46 of the CCNL of 28 February 2023 (pp. 57-58) sets the 15 and 2 euro a month and does not name the fee, which rests on the regulation of the fund. A firm that holds art. 46 to have replaced it owes none. The INPS solidarity contribution of 10% is owed on it, 3.00 (L. 166/1991 art. 9-bis). The fund enrols no quadri (art. 2): the fee of a quadro follows his enrolment, to check with the fund.",
+                  "transformation": "Employer only, for the staff in force in the month the firm first joins the fund (EmployerProfile.funds_joined_on), a worker enrolled before left out (Employment.funds_joined_before). A worker hired later by a firm of the fund owes none. The CCNL of 16 December 2016 has the same fee: 'Qualora prevista, è inoltre dovuta al Fondo una quota una tantum, a carico delle aziende che per la prima volta iscrivano i propri lavoratori al Fondo, pari a 30 euro per ciascun lavoratore' (extract of the fund, sha256 828fb850...). LIMIT: art. 46 of the CCNL of 28 February 2023 (pp. 57-58) sets the 15 and 2 euro a month and does not name the fee, which rests on the regulation of the fund. A firm that holds art. 46 to have replaced it owes none. The INPS solidarity contribution of 10% is owed on it, 3.00 (L. 166/1991 art. 9-bis). The fund enrols no quadri (art. 2): the fee of a quadro follows his enrolment, to check with the fund. The maintainer chose on 2026-12-23 to compute the first-enrolment fees.",
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
@@ -4188,7 +4188,7 @@
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "9386411af7e0a1845ea43128926003d6524480308f572542b6e0f38d1e4b36c5",
+    "source_hash": "ea9f40765c95deb3f61febc5aacd9418b03da614ce156a136e2f57efe4c3de4f",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },

@@ -69,7 +69,7 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         "employer.funds_joined_on",
         FactEnforcement.REPORTED,
         "unknown day the firm joined a fund that charges a fee for it (Fondo "
-        "Est, Autoscuole): no fee, with a non-blocking "
+        "Est, Commercio): no fee, with a non-blocking "
         "fund_firm_joining_unknown notice of the amount in the month of hiring",
     ),
     "Employment.roles": requires_fact(

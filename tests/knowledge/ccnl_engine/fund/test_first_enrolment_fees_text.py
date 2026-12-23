@@ -1,4 +1,4 @@
-"""The quota una tantum of Fontur (Terme) and of Fondo Est (Autoscuole).
+"""The quota una tantum of Fontur (Terme) and of Fondo Est (four CCNLs).
 
 Terme, CCNL of 8 October 2024 art. 77 III (PDF p. 67): "all'atto
 dell'iscrizione sarà dovuta al Fondo una quota una tantum per ciascun iscritto
@@ -10,6 +10,14 @@ della prima iscrizione dell'azienda al Fondo [...] 30 euro per ciascun
 dipendente [...] in forza all'azienda medesima nel mese di iscrizione, ad
 esclusione di quei dipendenti già iscritti in precedenza al Fondo".  A hiring
 by a firm of the fund owes none.
+
+Commercio, 2026 text art. 106 (PDF p. 103): 30 euro "esclusivamente dalle
+aziende che per la prima volta iscrivano i propri lavoratori al Fondo"; the
+same rule in par. 4.1.1 (p. 5) of the regulation.
+
+Pubblici esercizi FIPE and agenzie di viaggio FIAVET, regulation of Fondo Est
+par. 4.1.2 and 4.1.3 (p. 5): 15 euro "per ogni nuovo dipendente assunto, ad
+esclusione di quei dipendenti già iscritti in precedenza al Fondo".
 
 The employer pays the fee and the 10% of L. 166/1991 art. 9-bis on it: 16.50
 and 33.00.  The pay of the worker is the same with the fee and without.
@@ -51,8 +59,11 @@ if TYPE_CHECKING:
 
 _TERME = "aziende-termali-federterme"
 _AUTOSCUOLE = "autoscuole-unasca"
-_FUND = {_TERME: "fontur_terme", _AUTOSCUOLE: "fondo_est"}
-_LEVEL = {_TERME: "5", _AUTOSCUOLE: "4"}
+_COMMERCIO = "commercio-confcommercio"
+_FIPE, _FIAVET = "pubblici-esercizi-fipe-angem", "agenzie-viaggio-fiavet"
+_EST = dict.fromkeys((_AUTOSCUOLE, _COMMERCIO, _FIPE, _FIAVET), "fondo_est")
+_FUND = {_TERME: "fontur_terme", **_EST}
+_LEVEL = {_TERME: "5", **dict.fromkeys(_EST, "4")}
 _HIRED = date(2026, 3, 2)
 _NONE: frozenset[str] = frozenset()
 _WORKER, _FIRM = "fund_first_enrolment_unknown", "fund_firm_joining_unknown"
@@ -245,3 +256,64 @@ def test_an_unpaid_first_month_keeps_the_notice_of_the_firm() -> None:
 
     assert _fee(result, _AUTOSCUOLE, "0.00") == 0
     assert _codes(result) == {_FIRM}
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "monthly"),
+    [
+        pytest.param(_FIPE, "12.00", marks=pytest.mark.census(_FIPE), id="fipe"),
+        pytest.param(_FIAVET, "10.00", marks=pytest.mark.census(_FIAVET), id="fiavet"),
+    ],
+)
+@pytest.mark.parametrize(
+    ("joined", "fee", "codes"),
+    [
+        (None, "15.00", {_WORKER}),
+        (_NONE, "15.00", set()),
+        (frozenset({"fondo_est"}), "0.00", set()),
+    ],
+    ids=["unstated", "first", "enrolled-before"],
+)
+def test_a_worker_of_the_fund_owes_no_second_fee(
+    ccnl: str, monthly: str, joined: frozenset[str] | None, fee: str, codes: set[str]
+) -> None:
+    """Charged unless the worker was in the fund; told when not stated."""
+    result = _run(ccnl, joined=joined)
+
+    assert _fee(result, ccnl, monthly) == Decimal(fee)
+    assert _codes(result) == codes
+
+
+@pytest.mark.parametrize(
+    ("hired", "joined", "firm", "fee", "codes"),
+    [
+        (_HIRED, _NONE, None, "0.00", {_FIRM}),
+        (_HIRED, None, date(2006, 1, 1), "0.00", set()),
+        (_HIRED, _NONE, _HIRED, "30.00", set()),
+        (date(2024, 5, 6), _NONE, _HIRED, "30.00", set()),
+        (_HIRED, frozenset({"fondo_est"}), _HIRED, "0.00", set()),
+        (date(2024, 5, 6), None, None, "0.00", set()),
+    ],
+    ids=[
+        "firm-unstated",
+        "firm-in-the-fund",
+        "firm-joins-hiring",
+        "firm-joins-in-service",
+        "enrolled-before",
+        "in-service",
+    ],
+)
+@pytest.mark.census(_COMMERCIO)
+def test_commercio_owes_the_fee_when_the_firm_joins(
+    hired: date,
+    joined: frozenset[str] | None,
+    firm: date | None,
+    fee: str,
+    codes: set[str],
+) -> None:
+    """30.00 on top of the 13.00 of the month, for the staff of that month."""
+    days = {} if firm is None else {"fondo_est": firm}
+    result = _run(_COMMERCIO, hired=hired, joined=joined, firm=days)
+
+    assert _fee(result, _COMMERCIO, "13.00") == Decimal(fee)
+    assert _codes(result) == codes
