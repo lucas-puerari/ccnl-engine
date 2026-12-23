@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 53 verified / 18 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 59 verified / 17 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -80,6 +80,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-16 | claude-opus-5-5 (ai) | The termination notice of art. 43, from a proposal by gpt-6-sol on the integral text of 8 May 2025 and the signed renewal. | confirmed | The bands, the Quadro term, the 8-day term of the pension-eligible worker, the halving and the start match the text layer of PDF p. 123; art. 44 c. 2 n. 8 puts the indemnity in the TFR base. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 32 of the CCNL of 8 May 2025 (integral text, PDF pp. 112-114): comporto and pay during sickness. | corrected | One illness ended at day 180 (max_duration_days): art. 32 keeps the job and the whole pay for 12 continuous months, 18 for a serious illness.<br>The 36-month window gains the 24 months of a serious illness (c. 5). |
 | 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday or on the weekly rest day: Art. 29 c. 4-5, PDF p. 107-108, 118. | corrected | Art. 29 c. 1 lists 4 ottobre (S. Francesco), 'in vigore dal 1° gennaio 2026', and the Santo Patrono; c. 4 pays 'uno dei giorni festivi sopra indicati' on a Sunday or on the fixed rest day.<br>Art. 35, daily pay: the hourly pay times the weekly hours over the working days of the week, as the divisors in force. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Overtime: art. 27, PDF p. 104 and 105 (p. 105 as a page image); art. 29, p. 107 (text layer). | corrected | Levels 7, 8 and Q were paid every hour of overtime: art. 27 c. 16 leaves out the levels above the 6th.<br>Overtime of a worker on shifts on a holiday of the turn was 38%: it is feriale, 30%, and the rest day is festivo.<br>Overtime on a Sunday with the rest on another day took the weekday rate: 38% and 45% off shifts.<br>30%, 35%, 38% and 45% match the text; the source was a company summary. |
 
 ## Salary table
 
