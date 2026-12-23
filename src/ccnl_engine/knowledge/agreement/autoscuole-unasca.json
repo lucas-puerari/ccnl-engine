@@ -778,7 +778,7 @@
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The claims of a reading by a separate model, checked on the page images: arts. 12, 14, 16, 23, 24, 42, 46 and 50 of the CCNL of 28 February 2023 (pp. 16-19, 25, 28, 47, 57, 58, 60), the renewal of 18 November 2026, art. 34 D.Lgs. 151/2001 and art. 7 D.Lgs. 104/2022 on Normattiva.",
+        "scope": "The claims of two readings by separate models, checked on the page images: arts. 12 to 16, 23, 24, 42, 46 and 50 of the CCNL of 28 February 2023 (pp. 16-19, 25, 28, 45-47, 57, 58, 60), the rectification of 14 March 2023 (p. 1), the renewal of 18 November 2026, art. 34 D.Lgs. 151/2001 and art. 7 D.Lgs. 104/2022 on Normattiva.",
         "independence": "same_process",
         "checked": [
           "work_rules.leave_rules.banked_overtime",
@@ -789,7 +789,8 @@
           "parameters.health_funds",
           "levels[*].fixed_allowances",
           "work_rules.insured_absence.injury",
-          "work_rules.fixed_term_probation"
+          "work_rules.fixed_term_probation",
+          "work_rules.time_supplements.supplement_bands"
         ],
         "outcome": "corrected",
         "sources": [
@@ -805,7 +806,10 @@
           "The note on the parental leave by the hour said the CCNL has no rule on it: art. 24 cc. 4-5 allows it and refers to the law. Declared.",
           "Declared with the other reading and its amount: the base of the cash allowance, the workers owed the element for the 4 November, the parental top-up for a child over six and to the father.",
           "Corrected: the pay of a work injury in the probation. Art. 23 D c. 1 gives it to the 'lavoratori non in prova': before the end of the trial the worker has the day of the injury and the share of the law for the waiting days, and INAIL.",
-          "Declared: a third of a fixed term as its probation is above the limit of D.Lgs. 104/2022 art. 7 c. 2, read on Normattiva."
+          "Declared: a third of a fixed term as its probation is above the limit of D.Lgs. 104/2022 art. 7 c. 2, read on Normattiva.",
+          "Declared with the other reading and its amount: the first supplementary hour of the week, the night of a holiday, the pay on which the banked hours are paid and their TFR, the EDR in the extra months and in the quotas.",
+          "Declared: art. 46 enrols the quadri in Fondo Est, the regulation of the fund does not.",
+          "The note on the parental leave by the hour named a document that has nothing on it: taken out."
         ]
       }
     ],
@@ -1072,14 +1076,14 @@
             "section": "Art. 46 - Fondo EST",
             "quote": "A decorrere dal 1° gennaio 2018 le parti hanno individuato il Fondo EST come fondo di riferimento, integrativo rispetto alle prestazioni garantite dal SSN, al quale sono iscritti tutti i lavoratori assunti a tempo indeterminato. La contribuzione è pari ad € 15,00 mensili a carico dell'azienda ed € 2,00 mensili a carico del lavoratore. L'azienda che omette il versamento del contributo, è tenuta ad erogare al lavoratore un Elemento Distintivo della Retribuzione non assorbibile di importo pari ad € 16,00 lordi per 14 mensilità, che rientra nella retribuzione globale di fatto."
           },
-          "transformation": "15 euro a month from the employer and 2 from the worker, for the permanent workers. 1 January 2018 is the day the fund was chosen ('A decorrere dal 1° gennaio 2018 le parti hanno individuato il Fondo EST'); art. 50 (p. 60) gives the 2023 text effect from 1 January 2021. Before it the employer owed 10: extract of the CCNL of 16 December 2016 published by the fund (sha256 828fb850...), '10 euro mensili a carico del datore di lavoro, e di 2 euro a carico del lavoratore'. The renewal of 18 November 2026 does not touch art. 46. The fund has not taken the change in: par. 4.1.7 of its regulation in force from 26 November 2026 (p. 6, sha256 813e3b86...) still applies the CCNL of December 2016 and asks for 12 euro, 10 and 2. The signed CCNL sets the amount, since the regulation itself leaves it to the parties ('potrà essere modificata solo ad opera delle parti stipulanti'). An employer that pays what the fund asks for spends 3.30 a month less, solidarity contribution included; the pay of the worker is the same. The regulation also asks for 30 euro a worker, once, when the firm first joins: the text of 2023 does not name them and they are not posted. The worker share leaves the IRPEF base and the employer share owes the 10% INPS solidarity contribution, as for any health fund (TUIR art. 51 c. 2 lett. a; L. 166/1991 art. 9-bis). A firm that does not pay owes the element of 16 euro on 14 months, in the retribuzione globale di fatto and so in the TFR base.",
+          "transformation": "15 euro a month from the employer and 2 from the worker, for the permanent workers. 1 January 2018 is the day the fund was chosen ('A decorrere dal 1° gennaio 2018 le parti hanno individuato il Fondo EST'); art. 50 (p. 60) gives the 2023 text effect from 1 January 2021. Before it the employer owed 10: extract of the CCNL of 16 December 2016 published by the fund (sha256 828fb850...), '10 euro mensili a carico del datore di lavoro, e di 2 euro a carico del lavoratore'. The renewal of 18 November 2026 does not touch art. 46. The fund has not taken the change in: par. 4.1.7 of its regulation in force from 26 November 2026 (p. 6, sha256 813e3b86...) still applies the CCNL of December 2016 and asks for 12 euro, 10 and 2. The signed CCNL sets the amount, since the regulation itself leaves it to the parties ('potrà essere modificata solo ad opera delle parti stipulanti'). An employer that pays what the fund asks for spends 3.30 a month less, solidarity contribution included; the pay of the worker is the same. The quadri are in: art. 46 enrols 'tutti i lavoratori assunti a tempo indeterminato', where the CCNL of 2016 had 'con esclusione dei quadri'. The regulation still leaves them out (art. 2, p. 2): on it a quadro keeps the 2 euro a month and the firm spends 16.50 less. The regulation also asks for 30 euro a worker, once, when the firm first joins: the text of 2023 does not name them and they are not posted. The worker share leaves the IRPEF base and the employer share owes the 10% INPS solidarity contribution, as for any health fund (TUIR art. 51 c. 2 lett. a; L. 166/1991 art. 9-bis). A firm that does not pay owes the element of 16 euro on 14 months, in the retribuzione globale di fatto and so in the TFR base.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T12:09:00Z",
+            "extraction_timestamp": "2026-12-23T12:39:00Z",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T12:09:00Z",
+            "verified_at": "2026-12-23T12:39:00Z",
             "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
             "effective_from": "2023-02-28"
           }
@@ -1670,15 +1674,15 @@
               "section": "Punto 2, seconda tabella, colonna 'EDR'",
               "quote": "200 Quadri 1.488,32 44,44 44,44 [...] 452,81 10,33 1.995,90 2.040,34"
             },
-            "transformation": "10.33 a month for every level, in the totals the table prints.",
+            "transformation": "10.33 a month for every level, in the totals the table prints. Art. 13 c. 1 does not list it among the five items of the retribuzione globale, but the table has it inside the 'Minimo tabellare a regime', and so does the 'Nuovo minimo tabellare' of the renewal of 18 November 2026: it enters the 13th, the 14th and the quotas of a day and of an hour with item 1. Read on the five items alone it stays out of them: 20.66 less a year, 0.47 a day, 0.06 an hour.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:21:19Z",
+              "extraction_timestamp": "2026-12-23T12:39:00Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:21:19Z",
-              "review_id": "2026-12-23-ai-autoscuole-tables",
+              "verified_at": "2026-12-23T12:39:00Z",
+              "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
               "effective_from": "2021-01-01"
             }
           }
@@ -2058,15 +2062,15 @@
               "section": "Punto 2, seconda tabella, colonna 'EDR'",
               "quote": "156 5° 1.158,53 34,67 34,67 [...] 445,84 10,33 1.649,37 1.684,04"
             },
-            "transformation": "10.33 a month for every level, in the totals the table prints.",
+            "transformation": "10.33 a month for every level, in the totals the table prints. Art. 13 c. 1 does not list it among the five items of the retribuzione globale, but the table has it inside the 'Minimo tabellare a regime', and so does the 'Nuovo minimo tabellare' of the renewal of 18 November 2026: it enters the 13th, the 14th and the quotas of a day and of an hour with item 1. Read on the five items alone it stays out of them: 20.66 less a year, 0.47 a day, 0.06 an hour.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:21:19Z",
+              "extraction_timestamp": "2026-12-23T12:39:00Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:21:19Z",
-              "review_id": "2026-12-23-ai-autoscuole-tables",
+              "verified_at": "2026-12-23T12:39:00Z",
+              "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
               "effective_from": "2021-01-01"
             }
           }
@@ -2406,15 +2410,15 @@
               "section": "Punto 2, seconda tabella, colonna 'EDR'",
               "quote": "135 4° 997,07 30 30 [...] 442,41 10,33 1.479,81 1.509,81"
             },
-            "transformation": "10.33 a month for every level, in the totals the table prints.",
+            "transformation": "10.33 a month for every level, in the totals the table prints. Art. 13 c. 1 does not list it among the five items of the retribuzione globale, but the table has it inside the 'Minimo tabellare a regime', and so does the 'Nuovo minimo tabellare' of the renewal of 18 November 2026: it enters the 13th, the 14th and the quotas of a day and of an hour with item 1. Read on the five items alone it stays out of them: 20.66 less a year, 0.47 a day, 0.06 an hour.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:21:19Z",
+              "extraction_timestamp": "2026-12-23T12:39:00Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:21:19Z",
-              "review_id": "2026-12-23-ai-autoscuole-tables",
+              "verified_at": "2026-12-23T12:39:00Z",
+              "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
               "effective_from": "2021-01-01"
             }
           }
@@ -2754,15 +2758,15 @@
               "section": "Punto 2, seconda tabella, colonna 'EDR'",
               "quote": "125 3° 931,48 27,78 27,78 [...] 439,83 10,33 1.409,42 1.437,20"
             },
-            "transformation": "10.33 a month for every level, in the totals the table prints.",
+            "transformation": "10.33 a month for every level, in the totals the table prints. Art. 13 c. 1 does not list it among the five items of the retribuzione globale, but the table has it inside the 'Minimo tabellare a regime', and so does the 'Nuovo minimo tabellare' of the renewal of 18 November 2026: it enters the 13th, the 14th and the quotas of a day and of an hour with item 1. Read on the five items alone it stays out of them: 20.66 less a year, 0.47 a day, 0.06 an hour.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:21:19Z",
+              "extraction_timestamp": "2026-12-23T12:39:00Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:21:19Z",
-              "review_id": "2026-12-23-ai-autoscuole-tables",
+              "verified_at": "2026-12-23T12:39:00Z",
+              "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
               "effective_from": "2021-01-01"
             }
           }
@@ -3102,15 +3106,15 @@
               "section": "Punto 2, seconda tabella, colonna 'EDR'",
               "quote": "119 2° 885,53 26,44 26,44 [...] 439,83 10,33 1.362,13 1.388,57"
             },
-            "transformation": "10.33 a month for every level, in the totals the table prints.",
+            "transformation": "10.33 a month for every level, in the totals the table prints. Art. 13 c. 1 does not list it among the five items of the retribuzione globale, but the table has it inside the 'Minimo tabellare a regime', and so does the 'Nuovo minimo tabellare' of the renewal of 18 November 2026: it enters the 13th, the 14th and the quotas of a day and of an hour with item 1. Read on the five items alone it stays out of them: 20.66 less a year, 0.47 a day, 0.06 an hour.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:21:19Z",
+              "extraction_timestamp": "2026-12-23T12:39:00Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:21:19Z",
-              "review_id": "2026-12-23-ai-autoscuole-tables",
+              "verified_at": "2026-12-23T12:39:00Z",
+              "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
               "effective_from": "2021-01-01"
             }
           }
@@ -3450,15 +3454,15 @@
               "section": "Punto 2, seconda tabella, colonna 'EDR'",
               "quote": "100 1° 744,17 22,22 22,22 [...] 437,56 10,33 1.214,28 1.236,50"
             },
-            "transformation": "10.33 a month for every level, in the totals the table prints.",
+            "transformation": "10.33 a month for every level, in the totals the table prints. Art. 13 c. 1 does not list it among the five items of the retribuzione globale, but the table has it inside the 'Minimo tabellare a regime', and so does the 'Nuovo minimo tabellare' of the renewal of 18 November 2026: it enters the 13th, the 14th and the quotas of a day and of an hour with item 1. Read on the five items alone it stays out of them: 20.66 less a year, 0.47 a day, 0.06 an hour.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:21:19Z",
+              "extraction_timestamp": "2026-12-23T12:39:00Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:21:19Z",
-              "review_id": "2026-12-23-ai-autoscuole-tables",
+              "verified_at": "2026-12-23T12:39:00Z",
+              "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
               "effective_from": "2021-01-01"
             }
           }
@@ -3709,7 +3713,7 @@
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "9129f820f6fd9a435accb9d2bd2646bcd68cb15e4d9464673a504e70dd02b4b7",
+    "source_hash": "fad3168ef29c5a6f9a400710ec861cbf21063ce5f5a6c1662b7b66245daef380",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
@@ -3843,7 +3847,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "Art. 24 cc. 4-5 (p. 28) allows the leave by the hour 'secondo quanto previsto dalle vigenti disposizioni di legge', with a notice of 2 days. It does not say how many hours make a day of leave, so the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b)."
+        "transformation": "Art. 24 cc. 4-5 (p. 28) allows the leave by the hour 'secondo quanto previsto dalle vigenti disposizioni di legge', with a notice of 2 days. It does not say how many hours make a day of leave, so the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies."
       }
     },
     "time_supplements": {
@@ -4085,15 +4089,15 @@
               "section": "Art. 15 c. 5; art. 16 c. 7",
               "quote": "lavoro nelle festività nazionali e infrasettimanali (prestato, nell'ambito dell'orario normale): maggiorazione 50%. [...] 7. Le suddette percentuali, come quelle dell'art. 14, non sono cumulabili, intendendo che la maggiore assorbe la minore."
             },
-            "transformation": "The night hours of a holiday take the greater of the holiday 50% and the night 20%: 50%. The 'art. 14' of the clause is the art. 15 of this edition.",
+            "transformation": "The night hours of a holiday take the greater of the holiday 50% and the night 20%: 50%. The 'art. 14' of the clause is the art. 15 of this edition: art. 16 keeps the numbers of an older one, since c. 6 takes the items of the pay from 'art. 12' and they are in art. 13; the art. 14 of today, the cash allowance, has no percentage on the hours. Added together the two would be 70%, 1.78 an hour more at level 4 in June 2026.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:21:19Z",
+              "extraction_timestamp": "2026-12-23T12:39:00Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:21:19Z",
-              "review_id": "2026-12-23-ai-autoscuole-tables",
+              "verified_at": "2026-12-23T12:39:00Z",
+              "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
               "effective_from": "2023-02-28"
             }
           }
@@ -4602,15 +4606,15 @@
               "section": "Art. 42, opening sentence and c. 17",
               "quote": "A decorrere dal presente rinnovo, la maggiorazione del 18% sul lavoro supplementare di cui al comma 11 del suddetto articolo si applica dalla seconda ora settimanale di lavoro supplementare."
             },
-            "transformation": "18% (c. 17) from the second supplementary hour of the week, Monday to Sunday, the share of the other institutes included. The 'comma 11' of the sentence is the c. 17 of this edition. Read alone, c. 17 pays 18% on every hour: the opening sentence limits it in words. The hours beyond 30% of the agreed ones of the year are not allowed: the engine does not count them.",
+            "transformation": "18% (c. 17) from the second supplementary hour of the week, Monday to Sunday, the share of the other institutes included. The 'comma 11' of the sentence is the c. 17 of this edition. Read alone, c. 17 pays 18% on every hour: the opening sentence limits it in words. On the other reading the first hour of the week has the 18% too, 1.60 at level 4 in June 2026. The hours beyond 30% of the agreed ones of the year are not allowed: the engine does not count them.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T03:53:04Z",
+              "extraction_timestamp": "2026-12-23T12:39:00Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T03:53:04Z",
-              "review_id": "2026-12-23-ai-autoscuole-supplementary-hours",
+              "verified_at": "2026-12-23T12:39:00Z",
+              "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
               "effective_from": "2023-02-28"
             }
           }
@@ -5648,14 +5652,14 @@
             "section": "Art. 16 c. 14",
             "quote": "Le ore non godute come permessi compensativi dovranno essere retribuite alla fine di ogni anno."
           },
-          "transformation": "The hours left are paid at the hourly quota with the December pay of their year: 19.41 for two hours at level 4 in December 2026. Not in January with the permits of the abolished holidays, for which art. 12 c. 3 says so in words ('entro il mese di gennaio successivo'). C. 14 ends the account also for the hours whose six months (c. 8) are not over. The hours worked after the December pay was prepared enter by calculating December again, since a run takes the events of its own month alone; hours of an earlier year in the opening balances are paid by the first run. Out of the TFR base, as the overtime they are (work_rules.supplement_tfr).",
+          "transformation": "The hours left are paid at the hourly quota with the December pay of their year: 19.41 for two hours at level 4 in December 2026. Not in January with the permits of the abolished holidays, for which art. 12 c. 3 says so in words ('entro il mese di gennaio successivo'). C. 14 ends the account also for the hours whose six months (c. 8) are not over. The hours worked after the December pay was prepared enter by calculating December again, since a run takes the events of its own month alone; hours of an earlier year in the opening balances are paid by the first run. The pay is the one in force in December, as art. 12 c. 3 says for the permits ('con la retribuzione in atto al momento della scadenza'); c. 14 is silent. At the pay of the month of the work, two hours of June 2026 would be 17.76, 1.65 less. Out of the TFR base, as the overtime they are (work_rules.supplement_tfr): read as a sum 'fissa e continuativa' (art. 33 c. 8), when the firm pays such hours every year, the two hours would add 1.44 to the TFR.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T12:09:00Z",
+            "extraction_timestamp": "2026-12-23T12:39:00Z",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T12:09:00Z",
+            "verified_at": "2026-12-23T12:39:00Z",
             "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
             "effective_from": "2023-02-28"
           }
