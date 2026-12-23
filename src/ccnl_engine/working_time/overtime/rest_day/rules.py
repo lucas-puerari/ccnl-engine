@@ -27,6 +27,8 @@ if TYPE_CHECKING:
     from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
     from ccnl_engine.working_time.overtime.policies import OvertimeRate
 
+    type Pay = tuple[Decimal, Decimal | None, tuple[Decimal, ...]]
+
 __all__ = ["SUNDAY_IS_REST_DAY", "rest_day_notices"]
 
 #: Issue of overtime on the rest day sent as the Sunday of who rests elsewhere.
@@ -60,7 +62,7 @@ def rest_day_notices(
     right, unless = _ON_THE_REST_DAY[event.kind]
     if not rest.is_day_of(event.event_date):
         return ()
-    if _paid_as(replace(event, kind=right), bands) == _pay(rate):
+    if _paid_as(event, right, bands) == _pay(rate):
         return ()
     message = (
         f"{event.event_date.isoformat()} is the weekly rest day of the run "
@@ -80,19 +82,31 @@ def rest_day_notices(
     )
 
 
-def _pay(rate: OvertimeRate) -> tuple[Decimal, Decimal | None]:
-    return rate.multiplier, rate.hourly_amount
+def _pay(rate: OvertimeRate) -> Pay:
+    """Return what sets the pay of ``rate``, with the tiers it leaves out.
+
+    Returns:
+        The multiplier weighted on the tiers the hours reach, the hourly
+        amount, and the supplement of each unplaced tier.
+    """
+    return rate.multiplier, rate.hourly_amount, tuple(r for _, r in rate.tiers)
 
 
 def _paid_as(
-    event: OvertimeEvent, bands: CCNLOvertimeBands
-) -> tuple[Decimal, Decimal | None] | None:
-    """Return the multiplier and the hourly amount ``event`` would have.
+    event: OvertimeEvent, kind: OvertimeKind, bands: CCNLOvertimeBands
+) -> Pay | None:
+    """Return the pay ``event`` would have as work of ``kind``.
+
+    The event takes its own place among those of the day, which its daily
+    tiers need.
 
     Returns:
         ``None`` when the CCNL has no rate for it or needs the worker's roles.
     """
+    other = replace(event, kind=kind)
+    overtime = tuple(other if e is event else e for e in bands.day.overtime)
+    placed = replace(bands, day=replace(bands.day, overtime=overtime))
     try:
-        return _pay(resolve_overtime_rate(event, bands))
+        return _pay(resolve_overtime_rate(other, placed))
     except (MissingRuleError, MissingRequiredFactError):
         return None
