@@ -27,7 +27,13 @@ if TYPE_CHECKING:
     from ccnl_engine.absence.insured.injury_models import InjuryRules
     from ccnl_engine.absence.insured.services import InsuredTerms
 
-__all__ = ["PROBATION_UNKNOWN", "probation_issues", "probation_rules"]
+__all__ = [
+    "PROBATION_UNKNOWN",
+    "fixed_term_left_out",
+    "law_alone",
+    "probation_issues",
+    "probation_rules",
+]
 
 #: The CCNL treats the injury after the probation, whose end is not stated.
 PROBATION_UNKNOWN = "injury_probation_unknown"
@@ -36,6 +42,34 @@ PROBATION_UNKNOWN = "injury_probation_unknown"
 def _reached(rules: InjuryRules, terms: InsuredTerms) -> bool:
     scope = rules.after_probation
     return scope == "everyone" or (scope == "apprentices" and terms.apprentice)
+
+
+def fixed_term_left_out(rules: InjuryRules, terms: InsuredTerms) -> bool:
+    """Whether the CCNL keeps its pay from this worker, employed for a term.
+
+    Returns:
+        True for a fixed-term worker of a clause for the permanent ones; an
+        apprentice is one of them (D.Lgs. 81/2015 art. 41 c. 1).
+    """
+    return rules.not_fixed_term and not (terms.permanent or terms.apprentice)
+
+
+def law_alone(rules: InjuryRules) -> InjuryRules:
+    """Return ``rules`` without the pay the CCNL adds to the law.
+
+    Returns:
+        A copy with no top-up and no advance; the holiday keeps its clause.
+    """
+    return rules.model_copy(
+        update={
+            "carenza_rate": None,
+            "integration_rate": None,
+            "integration_bands": (),
+            "hourly_integration": None,
+            "advanced": False,
+            "extra_months_withheld": False,
+        }
+    )
 
 
 def probation_rules(
@@ -50,16 +84,7 @@ def probation_rules(
     until = None if terms.period is None else terms.period.probation_until
     if not _reached(rules, terms) or until is None or injury_on > until:
         return rules
-    return rules.model_copy(
-        update={
-            "carenza_rate": None,
-            "integration_rate": None,
-            "integration_bands": (),
-            "hourly_integration": None,
-            "advanced": False,
-            "extra_months_withheld": False,
-        }
-    )
+    return law_alone(rules)
 
 
 def probation_issues(
@@ -71,7 +96,7 @@ def probation_issues(
         The missing fact for a worker injured within the longest
         probation of the law, the CCNL paying after it; nothing otherwise.
     """
-    if rules is None or not _reached(rules, terms):
+    if rules is None or not _reached(rules, terms) or fixed_term_left_out(rules, terms):
         return ()
     period = terms.period
     if period is not None and (

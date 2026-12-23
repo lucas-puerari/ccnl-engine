@@ -1019,10 +1019,12 @@
       },
       "discriminant": "seniority, injury duration, INAIL coordination",
       "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.insured_absence.injury",
-      "calculation": "workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify injury 100%/50% RGM seniority bands and INAIL offset, with collected tests."
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_sickness_measure_text.py::test_energia_petrolio"
+      ],
+      "remediation": "Recheck arts. 45-47 at the next renewal"
     },
     {
       "id": "workplace_injury_rescue_overtime_hours",

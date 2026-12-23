@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-11-23 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2026-03-01 |
 
 ## Review history
@@ -86,6 +86,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | The sickness note called the 48-month counting of art. 66 c. 2 unmodelled (limitation sickness_cumulation_window, resolved); it is sickness_rules.window_alternative, chosen by EmployerProfile.sickness_window_counting. |
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 86-87 and allegato 6, CCNL 23 November 2023, PDF pp. 121, 171-172. | confirmed | Allegato 6 point 3 gives the notice of a dismissal for justified reason by area and four service bands; points 1-2 depend on the supplementary pension treatment and are left out. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 66 cc. 1 and 2 of the coordinated text (PDF p. 101): the seniority of the two tables of months. | corrected | Corrected: 'da oltre 5 anni e fino a 10 anni' to 'oltre i 25 anni', in both tables: 61, 121, 181, 241 and 301 to 60, 120, 180, 240 and 300 months. The minimum of the last period already changed at 120.<br>The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 62 cc. 1, 2 and 10, Malattie e infortuni (art. 66 of the coordinated text of the CCNL of 23 November 2023), PDF pp. 136-137, on the page images: the pay of a work injury. | corrected | Art. 62 keeps the whole pay in a work injury less what INAIL pays (c. 10): it was not in the file, and a work injury was paid the measures of the law alone. |
 
 ## Salary table
 

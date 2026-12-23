@@ -16,6 +16,7 @@ from ccnl_engine.absence.insured.injury_integration import (
     netted_apart,
     part_integration,
 )
+from ccnl_engine.absence.insured.payer.rules import advanced_part
 from ccnl_engine.absence.insured.rules import InsuredPay, MonthPay
 from ccnl_engine.pay_item.rounding.policies import money
 
@@ -117,4 +118,5 @@ def injury_pay(
         carenza,
         carenza_units,
         topped_up,
+        advanced_part(rules, injury_on, shares),
     )
