@@ -106,10 +106,20 @@ def _base(entries: tuple[LedgerEntry, ...]) -> tuple[Decimal, Decimal]:
     return run_net(entries) - tfr_net, tfr_net
 
 
+def _ends(ctx: RunContext) -> bool:
+    """Return whether the run holds the pay of the end of the employment.
+
+    Returns:
+        ``True`` for the last run and for the run of the month the employment
+        ends in, also when the runs before it are not in the opening state.
+    """
+    return ctx.installment_run.final or ctx.closes_employment
+
+
 def _applies(ctx: RunContext, withholding: PersonalWithholding) -> bool:
     if withholding.starts_on > ctx.request.payment_date:
         return False
-    if settled_whole(withholding, final=ctx.installment_run.final):
+    if settled_whole(withholding, final=_ends(ctx)):
         return True
     if withholding.kind in INSTALLMENT_KINDS:
         return ctx.run_kind is RunKind.REGULAR
@@ -169,7 +179,7 @@ def _allocated(
     year = ctx.request.payment_date.year
     allocated = list(zip(others, allocate(base, dues, year), strict=True))
     left = base - sum((w.amount for _, w in allocated), _ZERO)
-    final = ctx.installment_run.final
+    final = _ends(ctx)
     for advance in active[len(others) :]:
         withheld = advance_withheld(
             advance, residuals[advance.withholding_id], left, tfr_net, final=final
@@ -272,7 +282,7 @@ def post_personal_withholdings(
         *(
             residual_issue(w, residuals[w.withholding_id], tfr_net)
             for w in stated
-            if final and residuals[w.withholding_id]
+            if (_ends(ctx) if is_advance(w) else final) and residuals[w.withholding_id]
         ),
     )
     return PersonalWithholdingPostings(

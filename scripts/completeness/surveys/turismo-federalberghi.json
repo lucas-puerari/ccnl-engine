@@ -1368,13 +1368,475 @@
       "text": 3,
       "page": 42,
       "quote": "4° livello — durata massima 42 mesi"
+    },
+    {
+      "id": "termination_notice",
+      "variant": "start_after_sickness_or_ferie",
+      "clause": "Art. 188 comma 4",
+      "requirement_ids": [
+        "termination_notice_start_after_sickness_or_ferie"
+      ],
+      "text": 0,
+      "page": 159,
+      "quote": "Nei casi di licenziamento il preavviso non può avere Ìluzio né dmante la mll)\"ttìa né dwnnte le tèrie."
+    },
+    {
+      "id": "termination_notice",
+      "variant": "just_cause_resignation",
+      "clause": "Art. 190",
+      "requirement_ids": [
+        "termination_notice_just_cause_resignation"
+      ],
+      "text": 0,
+      "page": 159,
+      "quote": "auche aU1illdennità sostinltiva del preavvL')"
+    },
+    {
+      "id": "termination_notice",
+      "variant": "probation_no_notice",
+      "clause": "Art. 107 commi 1-2",
+      "requirement_ids": [
+        "termination_notice_probation_no_notice"
+      ],
+      "text": 0,
+      "page": 112,
+      "quote": "senza obbligo di preaV\\iso e con <liritto al trattamento di fine rapport"
+    },
+    {
+      "id": "termination_notice",
+      "variant": "employer_ends_resignation_notice",
+      "clause": "Art. 189 comma 2",
+      "requirement_ids": [
+        "termination_notice_employer_ends_resignation_notice"
+      ],
+      "text": 0,
+      "page": 159,
+      "quote": "cOITlspondelldo però al dimiSSIonano"
+    },
+    {
+      "id": "termination_notice",
+      "variant": "job_search_hours",
+      "clause": "Art. 187 comma 2",
+      "requirement_ids": [
+        "termination_notice_job_search_hours"
+      ],
+      "text": 0,
+      "page": 159,
+      "quote": "pCl1uesso ~Iraordinacio di due OIe giomaliere per le pmtiche rdative alla ricerca di altra occupazione ."
+    },
+    {
+      "id": "fixed_term_end",
+      "variant": "worker_leaves_early",
+      "clause": "Art. 211 commi 2-3; art. 262 commi 2-3",
+      "requirement_ids": [
+        "fixed_term_end_worker_leaves_early"
+      ],
+      "text": 0,
+      "page": 180,
+      "quote": "in caso di constatato ingiusto allontanamento da pmte del personale."
+    },
+    {
+      "id": "sunday_holidays",
+      "variant": "weekday_holiday_in_sickness_or_injury",
+      "clause": "Art. 127 commi 1, 4",
+      "requirement_ids": [
+        "sunday_holidays_weekday_holiday_in_sickness_or_injury"
+      ],
+      "text": 0,
+      "page": 123,
+      "quote": "A tutto il personale assente nelle giomate di festivilà. per tiposo ,)cttimanale. per malattia, tllforhlui"
+    },
+    {
+      "id": "sunday_holidays",
+      "variant": "november_fourth_in_sickness_or_injury",
+      "clause": "Art. 128 comma 5",
+      "requirement_ids": [
+        "sunday_holidays_november_fourth_in_sickness_or_injury"
+      ],
+      "text": 0,
+      "page": 124,
+      "quote": "Al lavoratore assente nella suddetta giomata per malattia. infortunio, gravidanza 0 puerperio,"
+    },
+    {
+      "id": "sunday_holidays",
+      "variant": "disciplinary_suspension",
+      "clause": "Art. 127 comma 6",
+      "requirement_ids": [
+        "sunday_holidays_disciplinary_suspension"
+      ],
+      "text": 0,
+      "page": 123,
+      "quote": "coincidenza delle festività sopra elencate \\:011 uno dei gio11li di sospensi"
+    },
+    {
+      "id": "holiday_work",
+      "variant": "november_fourth_no_premium",
+      "clause": "Art. 128 comma 2",
+      "requirement_ids": [
+        "holiday_work_november_fourth_no_premium"
+      ],
+      "text": 0,
+      "page": 123,
+      "quote": "effettivamente prestato senza alclUla maggiorazion"
+    },
+    {
+      "id": "disciplinary_fine",
+      "variant": "three_hours_cap",
+      "clause": "Art. 138 comma 1 lettera c",
+      "requirement_ids": [
+        "disciplinary_fine_three_hours_cap"
+      ],
+      "text": 0,
+      "page": 130,
+      "quote": "nmlt<J non superiore all'imp011o di tre ore di Itwor"
+    },
+    {
+      "id": "disciplinary_fine",
+      "variant": "unjustified_absence_cap",
+      "clause": "Art. 139 comma 2",
+      "requirement_ids": [
+        "disciplinary_fine_unjustified_absence_cap"
+      ],
+      "text": 0,
+      "page": 131,
+      "quote": "nel caso di assenza fino a tre giorni"
+    },
+    {
+      "id": "sickness",
+      "variant": "not_recognised_by_inps",
+      "clause": "Art. 228 commi 4-5; art. 278 commi 4-5",
+      "requirement_ids": [
+        "sickness_not_recognised_by_inps"
+      ],
+      "text": 0,
+      "page": 184,
+      "quote": "L'integrazione non è dovuta 'le l'INPS non llconosce per ql1i1lsiasi mot"
+    },
+    {
+      "id": "sickness",
+      "variant": "reduced_inps_indemnity",
+      "clause": "Art. 228 comma 4, second sentence; art. 278 comma 4",
+      "requirement_ids": [
+        "sickness_reduced_inps_indemnity"
+      ],
+      "text": 0,
+      "page": 184,
+      "quote": "in misura ridotta. il datore di lavoro non è tenu10 ad integrare la ptlCt"
+    },
+    {
+      "id": "sickness",
+      "variant": "seasonal_paid_by_inps",
+      "clause": "Art. 228 comma 1 lettera a",
+      "requirement_ids": [
+        "sickness_seasonal_paid_by_inps"
+      ],
+      "text": 0,
+      "page": 184,
+      "quote": ":1uticipilfl1 dnl datore di ,\",yoro nllaYOfiltore con cOlllmtto a tempo in,Jetenn"
+    },
+    {
+      "id": "maternity",
+      "variant": "seasonal_paid_by_inps",
+      "clause": "Art. 178 comma 10 (2024)",
+      "requirement_ids": [
+        "maternity_seasonal_paid_by_inps"
+      ],
+      "text": 2,
+      "page": 54,
+      "quote": "Nei confronti delle lavoratrici assunte a tempo determinato per i lavori stagionali, l'INPS provvede direttamente"
+    },
+    {
+      "id": "work_injury",
+      "variant": "inail_advance_recovery",
+      "clause": "Art. 172 commi 3-4",
+      "requirement_ids": [
+        "work_injury_inail_advance_recovery"
+      ],
+      "text": 0,
+      "page": 149,
+      "quote": "Qualara INAIL non riconosca il diritto all'indennità o"
+    },
+    {
+      "id": "health_funds",
+      "variant": "quas_joining_fee",
+      "clause": "Art. 144 commi 3 and 5 (2024)",
+      "requirement_ids": [
+        "health_funds_quas_joining_fee"
+      ],
+      "text": 2,
+      "page": 49,
+      "quote": "ometta il versamento della quota costitutiva una tantum"
+    },
+    {
+      "id": "hourly_pay",
+      "variant": "extras_of_an_annexed_beach",
+      "clause": "Art. 155 comma 4",
+      "requirement_ids": [
+        "hourly_pay_extras_of_an_annexed_beach"
+      ],
+      "text": 0,
+      "page": 139,
+      "quote": "personale extra asslUlto negli :-;tabilimeuti balneari"
+    },
+    {
+      "id": "paid_permits",
+      "variant": "annexed_beach_108_hours",
+      "clause": "Art. 111 comma 2",
+      "requirement_ids": [
+        "paid_permits_annexed_beach_108_hours"
+      ],
+      "text": 0,
+      "page": 114,
+      "quote": "Per gli Stabilimenti Balneari la riduzione"
+    },
+    {
+      "id": "paid_permits",
+      "variant": "left_at_the_deadline",
+      "clause": "Art. 111 comma 7",
+      "requirement_ids": [
+        "paid_permits_left_at_the_deadline"
+      ],
+      "text": 0,
+      "page": 114,
+      "quote": "I permessi non goduti entro"
+    },
+    {
+      "id": "night_work",
+      "variant": "open_air_night_role",
+      "clause": "Art. 267; art. 269 comma 2",
+      "requirement_ids": [
+        "night_work_open_air_night_role"
+      ],
+      "text": 0,
+      "page": 200,
+      "quote": "Le ore di lavoro svolto dalle ore ventiquattro aUe ore 'lei verr:uUlO retribuit"
+    },
+    {
+      "id": "overtime",
+      "variant": "open_air",
+      "clause": "Art. 270",
+      "requirement_ids": [
+        "overtime_open_air"
+      ],
+      "text": 0,
+      "page": 201,
+      "quote": "mag.gionda del .lO per cento se"
+    },
+    {
+      "id": "holiday_work",
+      "variant": "open_air",
+      "clause": "Art. 271",
+      "requirement_ids": [
+        "holiday_work_open_air"
+      ],
+      "text": 0,
+      "page": 201,
+      "quote": "con la maggiornzìolle del 20 per cento per lavoro festivo."
+    },
+    {
+      "id": "seasonal_supplement",
+      "variant": "open_air",
+      "clause": "Art. 260",
+      "requirement_ids": [
+        "seasonal_supplement_open_air"
+      ],
+      "text": 0,
+      "page": 199,
+      "quote": "ddenuinemnno le quote di maggiorazione della retribuzione p"
+    },
+    {
+      "id": "termination_notice",
+      "variant": "seasonal_open_air_open_ended",
+      "clause": "Art. 261",
+      "requirement_ids": [
+        "termination_notice_seasonal_open_air_open_ended"
+      ],
+      "text": 0,
+      "page": 199,
+      "quote": "Belle aziende 'ltagionali è di quindici giorn"
+    },
+    {
+      "id": "fixed_term_end",
+      "variant": "open_air_unjustified_dismissal",
+      "clause": "Art. 262 comma 1",
+      "requirement_ids": [
+        "fixed_term_end_open_air_unjustified_dismissal"
+      ],
+      "text": 0,
+      "page": 199,
+      "quote": "a\\Tà diritto ad un lll{lennizzo pa"
+    },
+    {
+      "id": "leave_accrual",
+      "variant": "open_air_partial_month",
+      "clause": "Art. 272 comma 4; art. 277",
+      "requirement_ids": [
+        "leave_accrual_open_air_partial_month"
+      ],
+      "text": 0,
+      "page": 203,
+      "quote": "relativi .1Ile frazioni lli mese Ilon interamente lavor"
+    },
+    {
+      "id": "sickness",
+      "variant": "open_air_bands",
+      "clause": "Art. 278 commi 1-3",
+      "requirement_ids": [
+        "sickness_open_air_bands"
+      ],
+      "text": 0,
+      "page": 203,
+      "quote": "Durante il periodo di malattia"
+    },
+    {
+      "id": "joint_commission_contribution",
+      "variant": "open_air",
+      "clause": "Arts. 282-287",
+      "requirement_ids": [
+        "joint_commission_contribution_open_air"
+      ],
+      "text": 0,
+      "page": 205,
+      "quote": "nella misura dello 0,20 per cento"
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "after_marriage_or_sickness",
+      "clause": "Art. 133 comma 5; arts. 174-175; arts. 221 and 272",
+      "requirement_ids": [
+        "unpaid_leave_after_marriage_or_sickness"
+      ],
+      "text": 0,
+      "page": 126,
+      "quote": "giomì senza renìlmzìone."
+    },
+    {
+      "id": "part_time",
+      "variant": "pay_in_proportion",
+      "clause": "Art. 69 comma 1",
+      "requirement_ids": [
+        "part_time_pay_in_proportion"
+      ],
+      "text": 0,
+      "page": 96,
+      "quote": "illmlfamento economico e normolh'o secondo i criteri (Il propor::ionalifà"
+    },
+    {
+      "id": "part_time",
+      "variant": "clause_premiums_out_of_other_institutes",
+      "clause": "Art. 76 comma 1",
+      "requirement_ids": [
+        "part_time_clause_premiums_out_of_other_institutes"
+      ],
+      "text": 0,
+      "page": 99,
+      "quote": "non rientrano IleI/a rell ibu::ioJle Ild escludono II co"
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "net_pay_cap",
+      "clause": "Art. 9 comma 3 (2012), as art. 58 comma 3",
+      "requirement_ids": [
+        "apprenticeship_net_pay_cap"
+      ],
+      "text": 3,
+      "page": 6,
+      "quote": "La retribuzione netta"
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "rules_of_the_qualified_staff",
+      "clause": "Art. 65 comma 1",
+      "requirement_ids": [
+        "apprenticeship_rules_of_the_qualified_staff"
+      ],
+      "text": 0,
+      "page": 95,
+      "quote": "mede.Hllli trattamenti u01'11wtil'i prel'isli per j Im'oratori quali"
+    },
+    {
+      "id": "classification",
+      "variant": "commis_first_fifteen_months",
+      "clause": "Art. 48 (2024)",
+      "requirement_ids": [
+        "classification_commis_first_fifteen_months"
+      ],
+      "text": 2,
+      "page": 31,
+      "quote": "per i primi quindici mesi di servizio"
+    },
+    {
+      "id": "overtime",
+      "variant": "directive_staff",
+      "clause": "Art. 108 comma 3",
+      "requirement_ids": [
+        "overtime_directive_staff"
+      ],
+      "text": 0,
+      "page": 113,
+      "quote": "limitazion.i dell'orario di lavoro non 'ii applicano ilgli impiegati di cui all'articol"
+    },
+    {
+      "id": "sub_sector",
+      "variant": "ports_and_moorings",
+      "clause": "Art. 1 III (2024); art. 242 comma 1 (2010)",
+      "requirement_ids": [
+        "sub_sector_ports_and_moorings"
+      ],
+      "text": 2,
+      "page": 4,
+      "quote": "PORTI E APPRODI TURISTICI"
+    },
+    {
+      "id": "sub_sector",
+      "variant": "alpine_huts",
+      "clause": "Art. 1 IV (2024)",
+      "requirement_ids": [
+        "sub_sector_alpine_huts"
+      ],
+      "text": 2,
+      "page": 4,
+      "quote": "RIFUGI ALPINI"
+    },
+    {
+      "id": "sub_sector",
+      "variant": "hostels_residences_villages",
+      "clause": "Art. 1 I a, c, d (2024)",
+      "requirement_ids": [
+        "sub_sector_hostels_residences_villages"
+      ],
+      "text": 2,
+      "page": 4,
+      "quote": "servizi di alloggio per vacanze e altri soggiorni di breve durata"
+    },
+    {
+      "id": "sub_sector",
+      "variant": "annexed_restaurants_and_bars",
+      "clause": "Art. 1 I b (2024)",
+      "requirement_ids": [
+        "sub_sector_annexed_restaurants_and_bars"
+      ],
+      "text": 2,
+      "page": 4,
+      "quote": "gestione diretta dell'albergatore"
+    },
+    {
+      "id": "sub_sector",
+      "variant": "left_for_another_ccnl",
+      "clause": "Art. 1 (2024); parties",
+      "requirement_ids": [
+        "sub_sector_left_for_another_ccnl"
+      ],
+      "text": 2,
+      "page": 4,
+      "quote": "SFERA DI APPLICAZIONE"
     }
   ],
   "exclusions": [
     {
       "institute": "port_tourism_special_section",
       "clause": "Arts. 234–242",
-      "reason": "Port and tourist-mooring occupations and historical rules belong to a separate sector, not hotel employees under this survey's hotel bundle.",
+      "reason": "Inside the scope (art. 1 III of 2024) and at the hotel rules by art. 242 c. 1: the rest of the chapter lists jobs and the passage from the CCNL applied before 1 August 1995, with no amount in force. Row sub_sector_ports_and_moorings.",
       "text": 0,
       "page": 186,
       "quote": "('Ia:j~ificaziolle del personale"
@@ -1413,24 +1875,24 @@
     },
     {
       "institute": "termination_and_dismissal_procedure",
-      "clause": "Arts. 186, 189, 191–192",
-      "reason": "Formal notice, resignation, marriage confirmation and dismissal grounds; actual notice durations and substitute wages are recorded as economic variants.",
+      "clause": "Arts. 186, 191-192",
+      "reason": "Formal notice, resignation at marriage and dismissal grounds, no amount. The amounts of arts. 187-190 have their rows.",
       "text": 0,
       "page": 158,
       "quote": "RISOLUZIONE DEL RAPPORTO DI LAVORO"
     },
     {
       "institute": "illness_and_injury_administration",
-      "clause": "Arts. 166–169, 171–174",
-      "reason": "Sickness definitions, certification, visits and job-protection rules; payable sickness/injury benefits must be counted separately under their specific parts.",
+      "clause": "Arts. 166-169, 171, 173",
+      "reason": "Sickness definitions, certification, visits and job protection, no amount. The advance of the INAIL indemnity and its recovery (art. 172) and the unpaid leave (arts. 174-175) have their rows.",
       "text": 0,
       "page": 147,
       "quote": "Alticolo 166 - Defullzione"
     },
     {
       "institute": "conduct_uniforms_and_payroll_procedure",
-      "clause": "Arts. 139–143, 148–149, 156–157",
-      "reason": "Disciplinary deductions and material damages depend on culpability and local settlement; uniform supply and payroll timing are operational, not separate monetary entitlements.",
+      "clause": "Arts. 140-143, 148-149, 156-157",
+      "reason": "Breakages and theft are charged in the measure of the territorial agreements (art. 141 c. 3); uniforms, pay items and payroll timing set no amount. The fine for an unjustified absence (art. 139) has its row.",
       "text": 0,
       "page": 132,
       "quote": "COiTedo e abiti di servizio"
@@ -1445,8 +1907,8 @@
     },
     {
       "institute": "employee_conduct_and_discipline",
-      "clause": "Arts. 137–138",
-      "reason": "Behaviour and disciplinary procedure including discretionary fines, not a regular contractual pay entitlement.",
+      "clause": "Arts. 137-138",
+      "reason": "Conduct and the procedure of the measures. The cap of the fine (art. 138 c. 1 c) has its row.",
       "text": 0,
       "page": 129,
       "quote": "Sanzioni disciplinari"
@@ -1454,7 +1916,7 @@
     {
       "institute": "foreign_staff_and_probation_procedure",
       "clause": "Arts. 104–106, 109–110, 112–113, 116–121",
-      "reason": "Translation, reservation, hiring, scheduling and night-work conditions; separately inventoried probation travel, ordinary permits and overtime.",
+      "reason": "Translation, reservation, hiring, scheduling and night-work conditions; the notice in probation, the travel, the permits and the overtime have their rows.",
       "text": 0,
       "page": 111,
       "quote": "Quote di riserva"
@@ -1477,7 +1939,7 @@
     },
     {
       "institute": "apprentice_training_administration",
-      "clause": "Arts. 59–63, 65, 67",
+      "clause": "Arts. 59-63, 67",
       "reason": "Training plans, certification and regional liaison; paid off-shift hours and duration are separately inventoried.",
       "text": 0,
       "page": 93,
@@ -1485,7 +1947,7 @@
     },
     {
       "institute": "part_time_contract_form",
-      "clause": "Arts. 68–69, 71–73, 77",
+      "clause": "Arts. 68, 69 commi 2-4, 71-73, 77",
       "reason": "Forms, minimum hours, preference and written flexibility clauses; premiums and pro-rata wages have separate institute rows.",
       "text": 0,
       "page": 96,
@@ -1622,7 +2084,7 @@
     {
       "institute": "trasferta_imprese_viaggi",
       "clause": "Art. 395",
-      "reason": "Applies to travel agencies in another special part, not hotel workers of this bundle.",
+      "reason": "Special part of the travel agencies, which left this CCNL (file agenzie-viaggio-fiavet).",
       "text": 0,
       "page": 261,
       "quote": "Articolo 395 — Missione temporanea\n\n(1) L'impresa ha facoltà di inviare il personale in missione temporanea fitori\ndalla prop"
@@ -1750,7 +2212,7 @@
     {
       "institute": "sanzioni_disciplinari",
       "clause": "Art. 138",
-      "reason": "Disciplinary procedure; not a contractual economic entitlement.",
+      "reason": "Procedure of the disciplinary measures; the cap of the fine is the row disciplinary_fine_three_hours_cap.",
       "text": 0,
       "page": 129,
       "quote": "tifolo V - mppol'ro di !o\\'OnJ"
@@ -1758,7 +2220,7 @@
     {
       "institute": "complessi_aria_aperta",
       "clause": "Titolo XI",
-      "reason": "Special part for open-air accommodation, not hotel workers of this bundle.",
+      "reason": "Inside the scope (art. 1 II of 2024). The clauses with an amount have their rows (variants open_air); the others set the jobs, the probation, the trainees and the procedures as the hotel part does, or a pay table replaced in 2024.",
       "text": 0,
       "page": 193,
       "quote": "TITOLO XI - CO-'oIPLESSI ITRISTICO - RICETTIVI DELL'ARIA"
@@ -1766,7 +2228,7 @@
     {
       "institute": "pubblici_esercizi",
       "clause": "Titolo XII",
-      "reason": "Special part for restaurants/public establishments, not hotel workers of this bundle.",
+      "reason": "Special part of the public establishments, which left this CCNL: the CCNL of 8 February 2018 (file pubblici-esercizi-fipe-angem). Those annexed to a hotel under its direct management take the hotel rules (art. 1 I b of 2024).",
       "text": 0,
       "page": 208,
       "quote": "TITOLO XII ~ 1't:BBLICI ESERCIZI"
@@ -1774,7 +2236,7 @@
     {
       "institute": "stabilimenti_balneari",
       "clause": "Titolo XIII",
-      "reason": "Special part for beach establishments, not hotel workers of this bundle.",
+      "reason": "Special part of the beaches that stand alone, which left this CCNL: the CCNL of 8 February 2018 (file pubblici-esercizi-fipe-angem). An annexed beach takes the hotel rules, with arts. 111 c. 2 and 155 c. 4.",
       "text": 0,
       "page": 239,
       "quote": ",Iecreto l luglio 1926, Il. J 130, siano in pOS'iesso di idoneo titolo dì !;tudìo o"
@@ -1782,7 +2244,7 @@
     {
       "institute": "alberghi_diurni",
       "clause": "Titolo XIV",
-      "reason": "Special part for day hotels, not hotel lodging businesses of this bundle.",
+      "reason": "Special part of the day hotels, which left this CCNL (struck from art. 50 in 2024): the CCNL of 8 February 2018 (file pubblici-esercizi-fipe-angem).",
       "text": 0,
       "page": 247,
       "quote": "decreto l luglio 1926, n. 1130, si \"no in pOS'ies'lO di idoneo titolo dì studio o"
@@ -1790,7 +2252,7 @@
     {
       "institute": "imprese_viaggi",
       "clause": "Titolo XV",
-      "reason": "Special part for travel agencies, not hotel workers of this bundle.",
+      "reason": "Special part of the travel agencies, which left this CCNL: Fiavet signed neither the renewal of 2014 nor that of 2024; its CCNL of 24 July 2019 is the file agenzie-viaggio-fiavet.",
       "text": 0,
       "page": 255,
       "quote": "TITOLO XV - [\\IPRESE DI VL\\GGI E Tl'RISMO"
@@ -1902,12 +2364,12 @@
     {
       "institute": "stabilimenti_balneari_2012",
       "clause": "Allegato 1.3",
-      "reason": "Apprenticeship training profiles for beach establishments concern a separate sector and specify no hotel pay award.",
+      "reason": "Apprenticeship profiles of the beaches: training contents, no amount.",
       "text": 3,
       "page": 33,
       "quote": "PROFILI FORMATIVI STABILIMENTI BALNEARI"
     }
   ],
   "perimeter_verified": true,
-  "perimeter_reason": "Every physical page of the four supplied texts (272 + 29 + 58 + 42 = 401) was manually re-read in text order and the scripted read.log entries replaced in ten-page checkpoints (final one-page remainder). This certifies the documentary page perimeter only, not implementation, OCR-disputed amounts, external annexes absent from the PDFs, or test coverage."
+  "perimeter_reason": "Every physical page of the four supplied texts (272 + 29 + 58 + 42 = 401) was manually re-read in text order and the scripted read.log entries replaced in ten-page checkpoints (final one-page remainder). This certifies the documentary page perimeter only, not implementation, OCR-disputed amounts, external annexes absent from the PDFs, or test coverage. On 2026-12-23 the articles were read again against the scope of 5 July 2024: ports, open-air businesses, alpine huts and annexed establishments are inside, and every clause found with an amount and no row has one."
 }

@@ -247,7 +247,12 @@ names the fact), and the run then takes them off the net pay left after every
 other line, the TFR settled included, without moving the INPS base, the
 IRPEF taxable income or the TFR accrued (a provisional decision: no INPS or
 Agenzia delle Entrate text rules on it); what the net does not cover is
-reported (`notice_worker_debt_residual`); its resignation band needs the
+reported (`notice_worker_debt_residual`); when the employer ended the notice of
+the resignation early by its own choice
+(`NoticeIndemnityEvent.ended_by_employer`), the worker owes nothing and the
+employer owes the days left where the CCNL says so (`early_end_indemnity`;
+Commercio art. 256), else the run raises `notice_early_end_rule_missing`; a
+resignation's resignation band needs the
 same facts as a dismissal (a CCNL notice, the service, the role when a band
 of the level is for roles), else the issue of the missing fact and no debt
 stated. Where the CCNL makes the worker who leaves a fixed-term contract

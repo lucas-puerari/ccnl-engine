@@ -29,6 +29,9 @@ class HourlyBaseMethod(StrEnum):
             the lavoro straordinario "su entrambe le voci salariali").
         MINIMO_E_ANZIANITA: The base salary and the seniority increments,
             no allowance (CCNL chimica art. 15 punto 1 leaves the EDR out).
+        MINIMO_ANZIANITA_E_CONTINGENZA: The base salary, the seniority
+            increments and the contingenza (Terme art. 24 c. XII lists them
+            for its maggiorazioni and not the EDR).
         GROSS_INCL_ALLOWANCES: The base salary, the seniority increments
             and every fixed allowance paid in cash.
     """
@@ -37,6 +40,7 @@ class HourlyBaseMethod(StrEnum):
     MINIMO_E_CONTINGENZA = "minimo_e_contingenza"
     MINIMO_E_SECONDO_LIVELLO = "minimo_e_secondo_livello"
     MINIMO_E_ANZIANITA = "minimo_e_anzianita"
+    MINIMO_ANZIANITA_E_CONTINGENZA = "minimo_anzianita_e_contingenza"
     GROSS_INCL_ALLOWANCES = "gross_incl_allowances"
 
 

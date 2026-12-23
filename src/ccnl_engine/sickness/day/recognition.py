@@ -64,7 +64,7 @@ def unrecognised(day: _Day) -> _Day:
 
 
 def denied_day(day: _Day, index: int, on: date, rules: SickPayRules) -> _Day:
-    """Return the treatment of a day of an illness INPS has denied.
+    """Return the treatment of a day, after a denial of INPS.
 
     A CCNL may owe the integration for a recognised illness only
     (:attr:`.SicknessRules.integration_follows_indemnity`).  Turismo art. 228
@@ -78,13 +78,15 @@ def denied_day(day: _Day, index: int, on: date, rules: SickPayRules) -> _Day:
         day: The treatment as if INPS had recognised the illness.
         index: Episode day index.
         on: The date of the day.
-        rules: The INPS and CCNL rules, marked ``inps_denied``.
+        rules: The INPS and CCNL rules, marked ``inps_denied`` by a denial.
 
     Returns:
-        The treatment of :func:`unrecognised`; for such a CCNL nothing after
-        the waiting period and on its first day, the whole target on a
-        holiday the CCNL pays.
+        ``day`` without a denial; else the treatment of :func:`unrecognised`;
+        for such a CCNL nothing after the waiting period and on its first day,
+        the whole target on a holiday the CCNL pays.
     """
+    if not rules.inps_denied:
+        return day
     own = unrecognised(day)
     if not rules.ccnl.integration_follows_indemnity:
         return own

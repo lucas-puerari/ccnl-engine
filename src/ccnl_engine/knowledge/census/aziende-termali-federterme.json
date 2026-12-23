@@ -231,11 +231,19 @@
         "section": "Art. 62 II b"
       },
       "discriminant": "disciplinary fine <= three hours",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.fine_caps",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute disciplinary fine <= three hours; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_is_withheld_up_to_three_hours[None-full-time]",
+        "tests/mutation/ccnl_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_is_withheld_up_to_three_hours[None-part-time]",
+        "tests/mutation/ccnl_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_is_withheld_up_to_three_hours[True-full-time]",
+        "tests/mutation/ccnl_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_is_withheld_up_to_three_hours[True-part-time]",
+        "tests/mutation/ccnl_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_is_withheld_up_to_three_hours[False-full-time]",
+        "tests/mutation/ccnl_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_is_withheld_up_to_three_hours[False-part-time]",
+        "tests/mutation/ccnl_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_lowers_the_net_alone"
+      ],
+      "remediation": "Recheck art. 62 II b (PDF p. 61) at the next renewal: a net deduction of up to three hours of the hourly base"
     },
     {
       "id": "disciplinary_deduction_suspension",
@@ -246,11 +254,11 @@
         "section": "Art. 62 II c"
       },
       "discriminant": "disciplinary suspension <= three days",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.absence_rules",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Compute disciplinary suspension <= three days; collect exact test."
+      "remediation": "Art. 62 II c (PDF p. 61), up to three days without pay: an AbsenceEvent deducts the hours, tests/mutation/ccnl_engine/personal_withholding/fine/test_hours_cap.py, but does not state its reason, so the three days are not checked. Check them when the event states a disciplinary suspension, then link the test."
     },
     {
       "id": "domestic_violence_leave_protected_worker",
@@ -892,11 +900,20 @@
         "section": "Art. 44 4 III"
       },
       "discriminant": "fixed term <=4 months third event follows fifth rule",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.sickness_rules.carenza_by_event.short_term_months",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute fixed term <=4 months third event follows fifth rule; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_termali_short_contract_text.py::test_the_first_days_of_each_event[four-months-operaio]",
+        "tests/knowledge/ccnl_engine/sickness/test_termali_short_contract_text.py::test_the_first_days_of_each_event[four-months-impiegato]",
+        "tests/knowledge/ccnl_engine/sickness/test_termali_short_contract_text.py::test_the_first_days_of_each_event[five-months-operaio]",
+        "tests/knowledge/ccnl_engine/sickness/test_termali_short_contract_text.py::test_the_first_days_of_each_event[five-months-impiegato]",
+        "tests/knowledge/ccnl_engine/sickness/test_termali_short_contract_text.py::test_the_first_days_of_each_event[permanent-operaio]",
+        "tests/knowledge/ccnl_engine/sickness/test_termali_short_contract_text.py::test_the_first_days_of_each_event[permanent-impiegato]",
+        "tests/knowledge/ccnl_engine/sickness/test_termali_short_contract_text.py::test_an_unstated_length_is_asked_from_the_third_event",
+        "tests/knowledge/ccnl_engine/sickness/test_termali_short_contract_text.py::test_an_exempt_event_is_paid_in_full[short]"
+      ],
+      "remediation": "Recheck art. 44 point 4 c. III (PDF p. 54) at the next renewal"
     },
     {
       "id": "sickness_waiting_days",
@@ -990,9 +1007,11 @@
       "discriminant": "Sunday work with other weekly rest 10%",
       "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected value-specific payroll test for sunday_holiday_sunday_ordinary; verify the cited bundle values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/hourly/test_contingenza_base.py::test_the_base_of_each_premium[sunday]"
+      ],
+      "remediation": "Recheck art. 24 X (PDF p. 40) at the next renewal: 10% of paga base and contingenza for each hour"
     },
     {
       "id": "supplementary_work_first_60",
@@ -1270,9 +1289,14 @@
       "discriminant": "1SA/1SB professional profiles",
       "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#levels[code=1SA|1SB].description,category,base_salary; engine level lookup",
       "calculation": "worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected test for this CCNL selecting both 1SA and 1SB and asserting their profiles, category and salary; the engine does not infer a level from duties."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_termali_quadri_text.py::test_the_two_parameters_are_of_the_quadri[1SA-2595.04-stated]",
+        "tests/knowledge/ccnl_engine/employment/test_termali_quadri_text.py::test_the_two_parameters_are_of_the_quadri[1SA-2595.04-level]",
+        "tests/knowledge/ccnl_engine/employment/test_termali_quadri_text.py::test_the_two_parameters_are_of_the_quadri[1SB-2470.57-stated]",
+        "tests/knowledge/ccnl_engine/employment/test_termali_quadri_text.py::test_the_two_parameters_are_of_the_quadri[1SB-2470.57-level]"
+      ],
+      "remediation": "Recheck arts. 15, 82 and 83 at the next renewal; the profile of the worker is the level the employer states"
     },
     {
       "id": "worker_category_operai_impiegati_intermedi",
@@ -1306,11 +1330,18 @@
         "section": "Art. 15, quadri I-II"
       },
       "discriminant": "quadri level 1SA and 1SB",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#levels[code=1SA|1SB].category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement or verify quadri level 1SA and 1SB with a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_termali_quadri_text.py::test_the_two_parameters_are_of_the_quadri[1SA-2595.04-stated]",
+        "tests/knowledge/ccnl_engine/employment/test_termali_quadri_text.py::test_the_two_parameters_are_of_the_quadri[1SA-2595.04-level]",
+        "tests/knowledge/ccnl_engine/employment/test_termali_quadri_text.py::test_the_two_parameters_are_of_the_quadri[1SB-2470.57-stated]",
+        "tests/knowledge/ccnl_engine/employment/test_termali_quadri_text.py::test_the_two_parameters_are_of_the_quadri[1SB-2470.57-level]",
+        "tests/knowledge/ccnl_engine/employment/test_termali_quadri_text.py::test_the_premiums_of_the_impiegati[overtime]",
+        "tests/knowledge/ccnl_engine/employment/test_termali_quadri_text.py::test_the_premiums_of_the_impiegati[night]"
+      ],
+      "remediation": "Recheck art. 15, Quadri and nota a verbale (PDF pp. 31-32) at the next renewal: levels 1SA and 1SB are of the quadri, with the rules of the impiegati. The passage after six months of the duties (V) is the level the employer states; the insurance of the civil liability (III) is no pay"
     },
     {
       "id": "workplace_injury_day_of_injury",

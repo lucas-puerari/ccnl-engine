@@ -1,15 +1,16 @@
 """Turismo, the INPS indemnity in hospital and of the seasonal workers.
 
-2010 scan pp. 153 and 183-184.  Art. 228 c. 1 a) (art. 278, same words): the
-indemnity is "anticipata dal datore di lavoro al lavoratore con contratto a
-tempo indeterminato"; c. 4: "se l'indennità stessa è riconosciuta dall'INPS in
-misura ridotta, il datore di lavoro non è tenuto ad integrare la parte di
-indennità non corrisposta dall'Istituto".  Art. 178 c. 9: "Nei confronti delle
-lavoratrici assunte a tempo determinato per i lavori stagionali, l'INPS provvede
-direttamente al pagamento delle prestazioni di maternità".  INPS circ. 132/2021
-point 2.3: in hospital "ai lavoratori non aventi familiari a carico, l'indennità
-di malattia viene ridotta a 2/5 delle misure normali", the day of the discharge
-whole.
+2010 scan pp. 183-184. Art. 228 c. 1 a) (art. 278, same words): the indemnity
+is "anticipata dal datore di lavoro al lavoratore con contratto a tempo
+indeterminato"; c. 4: "se l'indennità stessa è riconosciuta dall'INPS in misura
+ridotta, il datore di lavoro non è tenuto ad integrare la parte di indennità
+non corrisposta dall'Istituto". Art. 178 c. 10 of the renewal of 2024, p. 54:
+"Nei confronti delle lavoratrici assunte a tempo determinato per i lavori
+stagionali, l'INPS provvede direttamente al pagamento delle prestazioni di
+maternità"; the parental leave by D.Lgs. 151/2001 art. 34. INPS circ. 132/2021
+point 2.3: in hospital "ai lavoratori non aventi familiari a carico,
+l'indennità di malattia viene ridotta a 2/5 delle misure normali", the day of
+the discharge whole.
 
 Level 4 operaio, 1,660.69 a month (small hotels 1,653.98), sick from Monday 2 to
 Sunday 15 March 2026.  A day is 1660.69 / 26 = 63.8727, and the INPS base of the
@@ -50,6 +51,8 @@ from tests.knowledge.ccnl_engine.turismo_cases import MAIN, SMALL, run
 if TYPE_CHECKING:
     from ccnl_engine.events import WorkEvent
     from ccnl_engine.period.results import PeriodResult
+
+pytestmark = pytest.mark.census("turismo-federalberghi")
 
 _MONTH = {MAIN: Decimal("1660.69"), SMALL: Decimal("1653.98")}
 _STAY = ((date(2026, 3, 2), date(2026, 3, 10)),)
@@ -110,6 +113,7 @@ def _notices(result: PeriodResult) -> list[tuple[str, bool]]:
         (MAIN, True, "337.25", "57.43", []),
         (MAIN, None, "337.25", "57.43", [(_DEPENDANTS, False)]),
     ],
+    ids=[f"{MAIN}-alone", f"{SMALL}-alone", "dependants", "unstated"],
 )
 def test_the_reduction_in_hospital_stays_on_the_worker(
     ccnl: str,
@@ -139,7 +143,7 @@ def test_the_reduction_in_hospital_stays_on_the_worker(
             [(_PAYER, False)],
         ),
     ],
-    ids=["seasonal", "small-seasonal", "peak", "ordinary", "unstated"],
+    ids=["seasonal", f"{SMALL}-seasonal", "peak", "ordinary", "unstated"],
 )
 def test_inps_pays_the_sickness_of_a_seasonal_worker(
     ccnl: str,
