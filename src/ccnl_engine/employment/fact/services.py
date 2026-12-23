@@ -41,9 +41,9 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
 )
 from ccnl_engine.employment.fact.cigo import cigo_activity_issue
-from ccnl_engine.employment.fact.diaria.rules import diaria_issue
 from ccnl_engine.employment.fact.premium import premium_issue
 from ccnl_engine.employment.fact.province import province_issues
+from ccnl_engine.employment.fact.reflection.services import reflected_issues
 from ccnl_engine.employment.fact.roles import ROLES_FACT, roles_issue
 from ccnl_engine.employment.fact.subsector import SUBSECTOR_FACT, subsector_issues
 from ccnl_engine.employment.inputs import Apprentice
@@ -289,7 +289,7 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         sector_issue(ctx),
         cigo_activity_issue(ctx),
         *subsector_issues(ctx),
-        diaria_issue(ctx),
+        *reflected_issues(ctx),
         *province_issues(ctx),
         *sunday_holiday_issues(ctx),
         seasonal_business_issue(ctx),

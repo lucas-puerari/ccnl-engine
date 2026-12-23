@@ -33,6 +33,7 @@ from ccnl_engine.run.types import PeriodId
 from ccnl_engine.seniority.inputs import SeniorityFact
 from ccnl_engine.severance.provision.models import TfrFundBalance
 from ccnl_engine.validators import FieldSpec
+from ccnl_engine.variable_pay.commission.inputs import CommissionFacts
 
 if TYPE_CHECKING:
     from ccnl_engine.period.requests import PeriodCalculationRequest
@@ -62,8 +63,7 @@ def period_field_specs(request: PeriodCalculationRequest) -> tuple[FieldSpec, ..
         ),
         ("paid_holiday_days", request.paid_holiday_days, PaidHolidayDays, True),
         ("hourly_pay_elements", request.hourly_pay_elements, Decimal, True),
-        ("commission_average", request.commission_average, Decimal, True),
-        ("commission_fixed_part", request.commission_fixed_part, Decimal, True),
+        ("commission", request.commission, CommissionFacts, True),
         ("agreed_diaria_average", request.agreed_diaria_average, Decimal, True),
         ("agreed_diaria_days", request.agreed_diaria_days, Decimal, True),
         ("service_percentage_pay", request.service_percentage_pay, Decimal, True),
