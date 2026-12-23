@@ -244,7 +244,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 115 | HV51 | [CCNL Vigilanza Privata e Servizi Fiduciari FEDERDAT — SF](vigilanza-privata-federdat-sf.md) | vigilanza privata — servizi fiduciari (SF) | — | 2026 | ✅ | — | 31 / 0 / 0 / 0 | 🧪 | ⚙️ |
 | 116 | H0B1 | [CCNL per i dipendenti da agenti immobiliari professionali e mandatari a titolo oneroso](agenti-immobiliari-fiaip.md) | agenzie immobiliari | — | 2025 | ✅ | — | 45 / 2 / 0 / 0 | 🧪 | ⚙️ |
 | 117 | IC91 | [CCNL per i dipendenti da autoscuole, scuole nautiche e studi di consulenza automobilistica](autoscuole-unasca.md) | autoscuole e consulenza automobilistica | — | 2023 | ✅ | — | 6 / 41 / 0 / 0 | 🧪 | ⚙️ |
-| 118 | H05Y | [CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo](pubblici-esercizi-fipe-angem.md) | turismo | ~350k | — | ✅ | — | 79 / 0 / 0 / 0 | 🔍 | 🤖 |
+| 118 | H05Y | [CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo](pubblici-esercizi-fipe-angem.md) | turismo | ~350k | — | ✅ | — | 80 / 0 / 0 / 0 | 🔍 | 🤖 |
 | 119 | H05Y | [CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo - Ristorazione collettiva (aziende dell'art. 1 c. 1 par. II)](pubblici-esercizi-fipe-angem-ristorazione-collettiva.md) | turismo | ~350k | — | ✅ | — | 66 / 5 / 0 / 0 | 🔍 | 🤖 |
 | 120 | E042 | [CCNL per i dipendenti dalle aziende di lavorazione della foglia di tabacco secco allo stato sciolto](tabacco-apti.md) | lavorazione foglia di tabacco | ~2k | 2025 | ✅ | — | 44 / 29 / 0 / 0 | 🧪 | 🟡 |
 | 121 | H442 | [CCNL per i dipendenti degli studi e delle attività professionali (Confprofessioni)](studi-professionali-confprofessioni.md) | terziario | ~350k | — | ✅ | — | 53 / 3 / 0 / 0 | 🔍 | 🤖 |
@@ -259,7 +259,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 130 | J271 | [CCNL per i lavoratori delle Banche di Credito Cooperativo, Casse Rurali ed Artigiane](bcc-credito-cooperativo.md) | credito | ~33k | — | ✅ | — | 39 / 8 / 0 / 0 | 🧪 | ⚙️ |
 | 131 | K051 | [CCNL per i lavoratori delle imprese produttrici, distributrici di energia elettrica (Elettricita Futura)](elettrico-elettricita-futura.md) | industria | ~60k | — | ✅ | — | 85 / 1 / 0 / 0 | 🧪 | ⚙️ |
 | 132 | J241 | [CCNL per i lavoratori dipendenti dalle aziende di credito (ABI)](bancari-abi.md) | credito | ~270k | 2023 | ✅ | — | 52 / 2 / 0 / 0 | 🧪 | ⚙️ |
-| 133 | K461 | [CCNL per i lavoratori dipendenti delle aziende termali](aziende-termali-federterme.md) | turismo termale | — | — | ✅ | — | 19 / 66 / 0 / 0 | 🧪 | ⚙️ |
+| 133 | K461 | [CCNL per i lavoratori dipendenti delle aziende termali](aziende-termali-federterme.md) | turismo termale | — | — | ✅ | — | 24 / 66 / 0 / 0 | 🧪 | ⚙️ |
 | 134 | J121 | [CCNL per il personale dipendente non dirigente delle imprese di assicurazione (ANIA)](assicurazioni-ania.md) | assicurazioni | ~45k | 2026 | ✅ | — | 58 / 11 / 0 / 0 | 🧪 | ⚙️ |
 | 135 | N/A | [DPR 24 marzo 2025, n. 53 — Forze di Polizia ad ordinamento civile (Triennio 2022-2024)](forze-polizia-ordinamento-civile.md) | Pubblica Sicurezza — Forze di Polizia ad ordinamento civile | ~130k | 2025 | ✅ | termination_notice | 73 / 130 / 0 / 0 | 🧪 | ⚙️ |
 | 136 | H008 | [Distribuzione Moderna Organizzata — Federdistribuzione](dmo-federdistribuzione.md) | terziario | ~460k | — | ✅ | — | 109 / 3 / 0 / 0 | 🔍 | 🤖 |

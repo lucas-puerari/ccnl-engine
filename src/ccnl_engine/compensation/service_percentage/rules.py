@@ -3,8 +3,10 @@
 Pubblici esercizi: an overtime hour pays the premium alone, the percentage
 paying the hour (art. 126 c. 5); a holiday worked pays the 20% alone, the
 percentage paying the hours and ``paid_holiday_days`` the day (art. 132
-c. 3); the quattordicesima is 70% of a monthly pay (art. 178); the ordinary
-night work of the night venues is in their percentage (art. 270 c. 2).
+c. 3); the quattordicesima is 70% of a monthly pay (art. 178), scatti
+included: art. 179 c. 1 lists them and art. 184 c. 1, which leaves them out,
+is "salvo quanto previsto dagli articoli 167 e seguenti"; the ordinary night
+work of the night venues is in their percentage (art. 270 c. 2).
 """
 
 from __future__ import annotations
@@ -69,7 +71,8 @@ def with_service_percentage(
     Returns:
         ``ccnl`` unchanged for any other worker; else a copy with the
         premiums alone on the overtime and holiday hours, no night
-        supplement in a night venue, and the share of the quattordicesima.
+        supplement in a night venue, and the share of the quattordicesima
+        with the scatti in it.
     """
     spec = service_percentage(ccnl, roles, level_code)
     if spec is None or ccnl.work_rules is None:
@@ -85,12 +88,18 @@ def with_service_percentage(
             for p in ccnl.parameters.additional_months.periods
         )
     )
+    scatti = ccnl.parameters.seniority_increments.model_copy(
+        update={"excluded_from_extra_months": ()}
+    )
     times = ccnl.work_rules.time_supplements
     night_paid = spec.night_role in (roles or frozenset())
     return ccnl.model_copy(
         update={
             "parameters": ccnl.parameters.model_copy(
-                update={"additional_months": months}
+                update={
+                    "additional_months": months,
+                    "seniority_increments": scatti,
+                }
             ),
             "work_rules": ccnl.work_rules.model_copy(
                 update={

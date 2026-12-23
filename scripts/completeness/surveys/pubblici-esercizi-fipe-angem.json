@@ -458,13 +458,13 @@
     },
     {
       "id": "termination_pay",
-      "variant": "contract_catering_change",
+      "variant": "station_cafe_tfr_policy",
       "clause": "Articolo 238",
       "text": 0,
       "page": 161,
-      "quote": "Articolo 238 - Anzianità di servizio e trattamenti di fine rapporto\n\n(1) In relazione al Decreto del Ministero dei Trasporti del 22 giugno 1971,",
+      "quote": "accantonati, mediante polizza di capitalizzazione da stipularsi nei modi e nei",
       "requirement_ids": [
-        "termination_pay_contract_catering_change"
+        "termination_pay_station_cafe_tfr_policy"
       ]
     },
     {
@@ -1301,6 +1301,17 @@
       "quote": "indennità supplementare",
       "requirement_ids": [
         "seniority_increments_catering_historical_supplement"
+      ]
+    },
+    {
+      "id": "seniority_increments",
+      "variant": "station_cafe_recognised_service",
+      "clause": "Articolo 238",
+      "text": 0,
+      "page": 161,
+      "quote": "dell'anzianità di servizio prestato in via\ncontinuativa nello stesso caffè ristoratore",
+      "requirement_ids": [
+        "seniority_increments_station_cafe_recognised_service"
       ]
     },
     {

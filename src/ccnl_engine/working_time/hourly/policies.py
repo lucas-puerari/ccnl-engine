@@ -66,6 +66,7 @@ if TYPE_CHECKING:
     from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.compensation.models import Level
     from ccnl_engine.provenance.source.models import SourceLocation
+    from ccnl_engine.working_time.category.models import CategoryPremiums
     from ccnl_engine.working_time.models import TimeSupplements
 
 __all__ = ["BASE_PATH", "HourlyBase", "HourlyTerms", "Unstated", "reject_underived"]
@@ -91,8 +92,8 @@ class HourlyTerms:
         part_time: Whether the employment is part time.
         apprentice: Whether the worker is an apprentice.
         work_province: ISO 3166-2:IT province of work, when stated.
-        ruleset: Ruleset identifier of the CCNL.
-        version: Ruleset version.
+        ruleset, version: Ruleset identifier of the CCNL, and its version.
+        by_category: The premiums of each category, when it is not known.
     """
 
     ccnl: CCNL | None = None
@@ -106,6 +107,7 @@ class HourlyTerms:
     work_province: str | None = None
     ruleset: str = "ccnl"
     version: str = "none"
+    by_category: tuple[CategoryPremiums, ...] = ()
 
     @property
     def supplements(self) -> TimeSupplements | None:

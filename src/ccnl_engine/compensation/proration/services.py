@@ -49,6 +49,7 @@ from ccnl_engine.compensation.proration.hourly import (
 from ccnl_engine.compensation.proration.hourly_rules import (
     hourly_ratio,
     paid_holiday_hours,
+    paid_hourly_rate,
     reject_deducted_absences,
     selected_hourly_rate,
     service_hours,
@@ -358,17 +359,17 @@ def _hourly_basis(
         provenance,
     )
     holiday_hours, holiday_rule = paid_holiday_hours(request, spec, ratio, name)
-    elements = request.hourly_pay_elements
+    paid, rise = paid_hourly_rate(rate, request, spec, name)
     return RunProration(
         span=span,
-        rules=(pay, _hourly_rule(ccnl, name, day)[1], *holiday_rule, *minimum),
+        rules=(pay, _hourly_rule(ccnl, name, day)[1], *rise, *holiday_rule, *minimum),
         source=provenance.location,
         hourly=HourlyBasis(
             hours,
             divisor,
             holiday_hours,
-            None if rate is None else rate + (elements or _ZERO),
-            elements_unknown=rate is not None and elements is None,
+            paid,
+            elements_unknown=rate is not None and request.hourly_pay_elements is None,
         ),
     )
 

@@ -136,10 +136,16 @@ def test_a_ccnl_without_sub_sectors_is_unchanged() -> None:
     assert with_subsector(tabacco, None, _IMPIEGATO) == (tabacco, False)
 
 
-def test_a_table_by_category_needs_the_category() -> None:
-    """Vini-liquori pays operai and impiegati apart."""
-    with pytest.raises(InvalidInputError, match=r"Employment\.category"):
-        with_subsector(_CCNL, "vini_liquori", None)
+def test_a_table_by_category_is_left_out_without_the_category() -> None:
+    """Vini-liquori pays operai and impiegati apart: only the common rows stay."""
+    ccnl, unknown = with_subsector(_CCNL, "vini_liquori", None)
+
+    assert not unknown
+    assert ccnl.work_rules is not None
+    supplements = ccnl.work_rules.time_supplements
+    assert supplements is not None
+    assert all(not b.categories for b in supplements.overtime_bands)
+    assert all(not b.categories for b in supplements.supplement_bands)
 
 
 def _with_bands(*bands: OvertimeBand) -> CCNL:
@@ -191,21 +197,13 @@ def test_the_first_sub_sector_named_prices_an_unstated_one() -> None:
     assert [b.code for b in kept.work_rules.time_supplements.overtime_bands] == ["OT_A"]
 
 
-@pytest.mark.parametrize(
-    ("subsector", "category", "field", "feature"),
-    [
-        ("tessile", _OPERAIO, "EmployerProfile.subsector", "employer_facts"),
-        ("vini_liquori", None, "Employment.category", "overtime"),
-    ],
-)
-def test_the_errors_name_their_field(
-    subsector: str, category: WorkerCategory | None, field: str, feature: str
-) -> None:
+def test_the_error_names_its_field() -> None:
     """The input error points at the field to state."""
     with pytest.raises(InvalidInputError) as raised:
-        with_subsector(_CCNL, subsector, category)
+        with_subsector(_CCNL, "tessile", _OPERAIO)
 
-    assert (raised.value.field, raised.value.feature) == (field, feature)
+    assert raised.value.field == "EmployerProfile.subsector"
+    assert raised.value.feature == "employer_facts"
 
 
 def _supplements(subsector: str, category: WorkerCategory) -> dict[str, Decimal]:

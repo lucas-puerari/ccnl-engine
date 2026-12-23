@@ -14,6 +14,10 @@ Level 5 from June 2026: 15.93 an hour.
 
 - Two services of 2 and 5 hours: (4 + 5) x 15.93 = 143.37.
 - One service of 5 hours with a territorial 1.07 more: 5 x 17.00 = 85.00.
+- Art. 164 c. 4 (p. 120): "Il personale extra assunto negli stabilimenti
+  balneari [...] ha diritto alla retribuzione maggiorata del 20 per cento".
+  Eight hours of a level 4: 8 x 16.74 x 1.20 = 160.704, EUR 160.70; five
+  hours of a level 5 with 1.07 more: 5 x 17.00 x 1.20 = 102.00.
 """
 
 from __future__ import annotations
@@ -57,6 +61,8 @@ def _extra(
     *,
     elements: Decimal = Decimal(0),
     options: dict[str, str] | None = None,
+    level: str = "5",
+    subsector: str | None = None,
 ) -> PeriodResult:
     hours = ContributableHours(sum(services, Decimal(0)), services=services)
     return PayrollEngine.bundled().calculate_period(
@@ -65,14 +71,16 @@ def _extra(
             payment_date=date(2026, 6, 27),
             employment=Employment(
                 ccnl_id=_CCNL,
-                level_code="5",
+                level_code=level,
                 contract_type=FixedTerm(renewals=0),
                 employment_period=EmploymentPeriod(date(2026, 6, 1)),
                 seniority=new_hire(2026),
                 pension_fund=NoPensionFund(),
                 roles=frozenset({"extra"}),
             ),
-            employer=EmployerProfile(headcount=Headcount(20), options=options or {}),
+            employer=EmployerProfile(
+                headcount=Headcount(20), options=options or {}, subsector=subsector
+            ),
             facts=PeriodFacts(
                 regione="IT-25",
                 comune_belfiore="A005",
@@ -138,3 +146,27 @@ def test_a_seasonal_business_adds_no_supplement_to_the_rate() -> None:
     seasonal = _extra(options={"seasonal_business": "seasonal"})
     assert seasonal.period_gross == Decimal("143.37")
     assert seasonal.period_net == _extra().period_net
+
+
+@pytest.mark.parametrize(
+    ("level", "hours", "elements", "subsector", "expected"),
+    [
+        ("4", 8, "0", "stabilimenti_balneari", "160.70"),
+        ("5", 5, "1.07", "stabilimenti_balneari", "102.00"),
+        ("4", 8, "0", "stabilimenti_balneari_terza_quarta_categoria", "160.70"),
+        ("4", 8, "0", "alberghi_diurni", "133.92"),
+    ],
+    ids=["level-4", "elements", "low-category", "day-hotel"],
+)
+def test_the_extra_staff_of_the_balneari_is_paid_a_fifth_more(
+    level: str, hours: int, elements: str, subsector: str, expected: str
+) -> None:
+    """Art. 164 c. 4: 20% on the rate and on what the caller adds to it."""
+    result = _extra(
+        (Decimal(hours),),
+        elements=Decimal(elements),
+        level=level,
+        subsector=subsector,
+    )
+
+    assert result.period_gross == Decimal(expected)

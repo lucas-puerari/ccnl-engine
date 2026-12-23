@@ -1079,7 +1079,7 @@
     "effective_until": null,
     "source": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
     "verification_status": "unverified",
-    "source_hash": "fefa241fb9e5fd507c6dbb443d87e79a5f9fccac371e12efe0ddefde3da7547e",
+    "source_hash": "106b6bdac14f85da2da141221aa6c11c0c4436493c72654f568f3a5b5f758116",
     "published_at": "2026-10-08",
     "source_type": "commercial_secondary"
   },
@@ -1999,14 +1999,14 @@
           "section": "Art. 32 c. 2; art. 41 c. 1; chiarimenti a verbale 2 e 5",
           "quote": "Al lavoratore trasferito deve essere corrisposta, per i primi 15 giorni di assegnazione alla nuova sede di lavoro, una diaria pari al 20% della retribuzione globale di fatto afferente tale periodo."
         },
-        "transformation": "A transfer to another comune (TravelAllowanceEvent with relocation) pays 20% of the global pay of its days, at most the first 15, board and lodging included (chiarimento 5). The 15 days are calendar days, thirtieths of the month (chiarimento 2): the diaria is the monthly global pay x 20% / 30 x the days, rounded once. State the whole transfer in one event. It enters the TFR whole ('retribuzioni percepite nell'anno'). The refund of the travel and transport costs (c. 3) is the documented cost, not pay: the household refunds it apart.",
+        "transformation": "A transfer to another comune (TravelAllowanceEvent with relocation) pays 20% of the global pay of its days, at most the first 15, board and lodging included (chiarimento 5). The 15 days are calendar days, thirtieths of the month (chiarimento 2): the diaria is the monthly global pay x 20% / 30 x the days, rounded once. State the whole transfer in one event. Open reading: it enters the TFR whole ('retribuzioni percepite nell'anno', art. 41 c. 1), which no clause says of the diaria of a transfer. The refund of the travel and transport costs (c. 3) is the documented cost, not pay: the household refunds it apart.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T02:55:16Z",
+          "extraction_timestamp": "2026-12-23T03:30:19Z",
           "effective_from": "2025-11-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T02:55:16Z",
+          "verified_at": "2026-12-23T03:30:19Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-domestic-night-tables"
         }

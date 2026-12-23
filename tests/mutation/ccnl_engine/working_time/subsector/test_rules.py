@@ -97,6 +97,7 @@ def test_a_subsector_level_without_a_subsector_names_the_employer_field() -> Non
     ) as exc:
         with_subsector(_PMI, None, None, level_code="4s")
     assert exc.value.field == "EmployerProfile.subsector"
+    assert exc.value.feature == "employer_facts"
 
 
 def test_a_subsector_level_of_another_subsector_names_the_level_field() -> None:
@@ -104,6 +105,7 @@ def test_a_subsector_level_of_another_subsector_names_the_level_field() -> None:
     with pytest.raises(InvalidInputError, match="not for 'chimica'") as exc:
         with_subsector(_ART, "chimica", None, level_code="A")
     assert exc.value.field == "Employment.level_code"
+    assert exc.value.feature == "employer_facts"
 
 
 def test_an_unknown_level_is_left_to_the_level_lookup() -> None:
@@ -175,3 +177,28 @@ def test_a_sub_sector_pays_its_own_monthly_payments(
     assert subsector_months(ccnl, subsector).parameters.additional_months.value_at(
         as_of
     ) == Decimal(months)
+
+
+def test_a_level_the_table_of_the_subsector_leaves_out_is_refused() -> None:
+    """The message names the level, the CCNL and the sub-sector."""
+    level = next(lv for lv in _ART.levels if lv.absent_subsectors)
+    absent = level.absent_subsectors[0]
+
+    with pytest.raises(InvalidInputError) as exc:
+        with_subsector(_ART, absent, None, level_code=level.code)
+
+    assert str(exc.value) == (
+        f"level {level.code!r} of {_ART.meta.ccnl_id} is not in the table "
+        f"of the sub-sector {absent!r}"
+    )
+    assert exc.value.field == "Employment.level_code"
+    assert exc.value.feature == "employer_facts"
+
+
+def test_an_unknown_subsector_is_an_employer_fact() -> None:
+    """A code the CCNL does not name is refused on the employer's field."""
+    with pytest.raises(InvalidInputError, match="expected one of") as exc:
+        with_subsector(_PMI, "vini", None)
+
+    assert exc.value.field == "EmployerProfile.subsector"
+    assert exc.value.feature == "employer_facts"

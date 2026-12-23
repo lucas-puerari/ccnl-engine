@@ -127,7 +127,12 @@
       },
       {
         "kind": "source",
-        "text": "EXTRA AND SURROGA (arts. 104 and 164 of the CCNL of 8 February 2018, https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf, sha256 32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85, PDF pp. 90 and 119-120, read on the page images; table replaced by the accordo integrativo of 26 June 2024, https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf, sha256 0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922, PDF p. 7): art. 104 c. 1 allows the direct hire 'per una durata non superiore a tre giorni' for special services; art. 164 c. 1 leaves the pay to the territorial agreements and c. 3 sets the national hourly rate 'in mancanza', saving better conditions. The caller states the role extra, the level (4 to 7) and the hours of each service (ContributableHours.services of PeriodFacts.ordinary_hours_worked): each service is paid at least four hours. The rate pays every institute, 'diretti ed indiretti': no extra month, no leave, no paid holiday, no TFR and no seasonal supplement of art. 95. A territorial or better rate is a fact of the employer: the caller states the hourly amount it adds as PeriodFacts.hourly_pay_elements; not stated, the run pays the national rate with a non-blocking notice. The share of the service percentage of c. 2 belongs to the percentage-paid staff, not modelled. The 20% of c. 4 for the extra staff of the stabilimenti balneari is not applied by itself: the caller states it as an hourly element. Example, June 2026, level 5 at 15.93: services of 2 and 5 hours pay (4 + 5) x 15.93 = 143.37."
+        "text": "EXTRA AND SURROGA (arts. 104 and 164 of the CCNL of 8 February 2018, https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf, sha256 32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85, PDF pp. 90 and 119-120, read on the page images; table replaced by the accordo integrativo of 26 June 2024, https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf, sha256 0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922, PDF p. 7): art. 104 c. 1 allows the direct hire 'per una durata non superiore a tre giorni' for special services; art. 164 c. 1 leaves the pay to the territorial agreements and c. 3 sets the national hourly rate 'in mancanza', saving better conditions. The caller states the role extra, the level (4 to 7) and the hours of each service (ContributableHours.services of PeriodFacts.ordinary_hours_worked): each service is paid at least four hours. The rate pays every institute, 'diretti ed indiretti': no extra month, no leave, no paid holiday, no TFR and no seasonal supplement of art. 95. A territorial or better rate is a fact of the employer: the caller states the hourly amount it adds as PeriodFacts.hourly_pay_elements; not stated, the run pays the national rate with a non-blocking notice. By c. 2 the surroga staff of the percentage-paid rooms also shares the percentage above the fixed pay: the engine pays the hourly rate, the caller states what exceeds it as PeriodFacts.hourly_pay_elements. The 20% of c. 4 for the extra staff of the stabilimenti balneari raises the hourly rate, the element stated by the caller included, when the employer states the sub-sector: do not state it again. Example, June 2026, level 5 at 15.93: services of 2 and 5 hours pay (4 + 5) x 15.93 = 143.37."
+      },
+      {
+        "kind": "info",
+        "text": "SERVICE PERCENTAGE (arts. 166-179 and 270 of the CCNL of 8 February 2018, PDF pp. 120-125 and 178): the amount stated in PeriodFacts.service_percentage_pay is the gross pay owed for the month, whether the worker or the employer collects it (art. 171 c. 1). A percentage the worker collects directly from the customers is paid in the run like any other gross pay: net money already in the worker's hands is not handled, so the net of the run still counts it and the caller has to take it off what is left to pay.",
+        "capability": "base_salary"
       }
     ]
   },
@@ -1076,7 +1081,7 @@
             "section": "Titolo IV, Capo IV, Art. 89 c. 1 - Stagionalità",
             "quote": "(1) Si considerano aziende di stagione quelle che osservano, nel corso dell'anno, uno o più periodi di chiusura al pubblico, nel rispetto delle vigenti disposizioni in materia."
           },
-          "transformation": "A business with one or more periods of closing to the public in the year is a seasonal business ('seasonal'): the half pay left of art. 96 c. 1 is owed only by it. The ordinary business is the default; the notice of art. 208 has no seasonal schedule, so the option does not change it. The option also selects the supplement of art. 95 and, for a seasonal fixed term, the rest of art. 127.",
+          "transformation": "A business with one or more periods of closing to the public in the year is a seasonal business ('seasonal'): the half pay left of art. 96 c. 1 is owed only by it, the balneari and the alberghi diurni apart (arts. 241 and 255 c. 1). The ordinary business is the default; the notice of art. 208 has no seasonal schedule, so the option does not change it. The option also selects the supplement of art. 95 and, for a seasonal fixed term, the rest of art. 127.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -1932,6 +1937,41 @@
           }
         }
       ],
+      "subsector_rise": {
+        "subsectors": [
+          "stabilimenti_balneari",
+          "stabilimenti_balneari_terza_quarta_categoria"
+        ],
+        "rate": "0.20",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fipe-ccnl-2018-02-08",
+              "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+              "published_on": "2018-02-08",
+              "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+            },
+            "page": "120",
+            "section": "Art. 164 c. 4 - Retribuzione dei lavoratori extra e di surroga",
+            "quote": "(4) Il personale extra assunto negli stabilimenti balneari per prestazioni temporanee, per rinforzi o sostituzioni, ha diritto alla retribuzione maggiorata del 20 per cento."
+          },
+          "transformation": "The hourly rate of art. 164 c. 3, with the hourly elements the caller states on top (a territorial agreement, c. 1), raised by 20% for an employer of the sub-sector.",
+          "note": "The clause does not name the pay it raises. It is read as the pay the same article sets for the extra staff, also the reading more favourable to the worker: the ordinary hour of level 4 in June 2026, 8.91 over 190, raised by 20% is less than the 16.74 of c. 3.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T02:11:35Z",
+            "effective_from": "2018-02-08",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T02:11:35Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-last-rows"
+          }
+        }
+      },
       "minimum_service_hours": "4",
       "minimum_service_provenance": {
         "status": "verified",
@@ -2004,7 +2044,7 @@
           },
           "page": "88, 99, 103, 116, 120-125, 178",
           "section": "Arts. 98, 126 c. 5, 132 cc. 2-4, 157 c. 2, 159, 166-179 and 270",
-          "quote": "Art. 157 (2) Per il personale tavoleggiante dei pubblici esercizi la retribuzione è costituita di norma, dalla percentuale di servizio secondo le misure e le modalità previste agli articoli 167 e seguenti. Art. 166 (1) L'indennità di contingenza non spetta al personale dei pubblici esercizi retribuito a percentuale. Art. 126 (5) Per il personale retribuito con la percentuale di servizio il compenso per il lavoro straordinario è dato dalla percentuale stessa e dalle maggiorazioni sopra indicate calcolate sulla quota oraria della retribuzione stabilita ai sensi dell'articolo 179. Art. 179 (1) La liquidazione dei trattamenti normativi previsti dal presente Contratto per il personale retribuito in tutto od in parte con la percentuale di servizio avverrà in base alla retribuzione in atto provincialmente o aziendalmente relativa al livello di appartenenza. Art. 270 (2) Per il personale tavoleggiante, le percentuali di servizio di cui sopra sono comprensive della maggiorazione per il lavoro notturno di cui all'articolo 124."
+          "quote": "Art. 157 (2) Per il personale tavoleggiante dei pubblici esercizi la retribuzione è costituita di norma, dalla percentuale di servizio secondo le misure e le modalità previste agli articoli 167 e seguenti. Art. 166 (1) L'indennità di contingenza non spetta al personale dei pubblici esercizi retribuito a percentuale. Art. 126 (5) Per il personale retribuito con la percentuale di servizio il compenso per il lavoro straordinario è dato dalla percentuale stessa e dalle maggiorazioni sopra indicate calcolate sulla quota oraria della retribuzione stabilita ai sensi dell'articolo 179. Art. 179 (1) La liquidazione dei trattamenti normativi previsti dal presente Contratto per il personale retribuito in tutto od in parte con la percentuale di servizio avverrà in base alla retribuzione in atto provincialmente o aziendalmente relativa al livello di appartenenza (paga base nazionale, indennità di contingenza, eventuali terzi elementi, eventuali trattamenti integrativi salariali aziendali, eventuali scatti di anzianità). Art. 270 (2) Per il personale tavoleggiante, le percentuali di servizio di cui sopra sono comprensive della maggiorazione per il lavoro notturno di cui all'articolo 124."
         },
         "transformation": "The percentage received in the month (PeriodFacts.service_percentage_pay) takes the place of the paga base and of the contingenza, which the tables of the bundle print as one amount. The days of ferie and the holidays, worked or not, are paid a 26th of the table (arts. 132 and 159), the permits an hour of it (arts. 141 and 160). An overtime hour is paid the premium alone, a holiday worked the 20% alone, on the hour of the table. The staff of the night venues (night_role) is not paid the 25% of art. 124 apart.",
         "note": "Limits of the percentage on the net bills (arts. 168-170 and 270; the points of each worker are left to the territorial agreements, art. 167, so the engine does not check the amount received against them): restaurants extra 12-15%, first class 11-13%, second and third 11-12%, fourth 10%; bars extra 18-22%, first and second 16-20%, third 14-17%, fourth 10%; in both, bottiglierie and fiaschetterie 12%, birrerie 17%, rooms with billiards 15%; banquets of at least ten persons 12%; night venues 16% on restaurant and 18% on other consumption. No article from 166 to 179 sets a guaranteed minimum. Scatti: art. 182 c. 1 gives them 'a tutto il personale', so they are paid whole on top of the percentage and the days on the table leave them out (worker-favourable: art. 157 c. 2 may be read as a pay made of the percentage alone). The seasonal supplement of art. 95 is taken on the table pay: art. 98 (PDF p. 88) measures the sums of arts. 95, 96 and 97 owed to this staff ('saranno ragguagliati alla retribuzione di cui all'articolo179'), and art. 244 (p. 166) does the same in the balneari.",
@@ -2030,20 +2070,20 @@
             "published_on": "2018-02-08",
             "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
           },
-          "page": "125",
-          "section": "Articolo 178 - Mensilità supplementari",
-          "quote": "(1) Al personale retribuito con la percentuale di servizio verranno corrisposte la tredicesima mensilità nell'intera misura e la quattordicesima mensilità nella misura del 70 per cento con le modalità di cui all'articolo 179."
+          "page": "125, 128",
+          "section": "Articoli 178, 179 c. 1 e 184 c. 1 - Mensilità supplementari",
+          "quote": "Art. 178 (1) Al personale retribuito con la percentuale di servizio verranno corrisposte le tredicesima mensilità nell'intera misura e la quattordicesima mensilità nella misura del 70 per cento con le modalità di cui all'articolo 179. Art. 184 (1) Salvo quanto previsto dagli articoli 167 e seguenti a tutto il personale sarà corrisposta una mensilità della retribuzione in atto al 30 giugno di ciascun anno [...] esclusi gli assegni familiari e gli scatti di anzianità maturati."
         },
-        "transformation": "The tredicesima is a whole monthly table pay, the quattordicesima 0.70 of it: 13.70 monthly payments a year.",
+        "transformation": "The tredicesima is a whole monthly table pay, the quattordicesima 0.70 of it: 13.70 monthly payments a year. The scatti are in both: art. 179 c. 1 lists them in the pay, and the exclusion of art. 184 c. 1 is without prejudice to arts. 167 and following.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-22T21:36:36Z",
+          "extraction_timestamp": "2026-12-23T02:11:35Z",
           "effective_from": "2018-02-08",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-22T21:36:36Z",
+          "verified_at": "2026-12-23T02:11:35Z",
           "verification_status": "verified",
-          "review_id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-service-percentage"
+          "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-last-rows"
         }
       }
     }
@@ -7351,7 +7391,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "5b78af9e1087b246aa9b93b0ecac0a755fc4edc29a746749cc7cd06aa2712972",
+    "source_hash": "1465df7a8ff26c5dfd4e97c71548b0c789ed3ee254ceadd1ea89da1cdd67b898",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8468,6 +8508,11 @@
       "apprentice_end_days": 30,
       "fixed_term_end": {
         "closure_share": "0.5",
+        "closure_subsectors": [
+          "stabilimenti_balneari",
+          "stabilimenti_balneari_terza_quarta_categoria",
+          "alberghi_diurni"
+        ],
         "provenance": {
           "status": "verified",
           "location": {
@@ -8479,19 +8524,20 @@
               "published_on": "2018-02-08",
               "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
             },
-            "page": "87-88",
-            "section": "Titolo IV, Capo IV, Art. 96 c. 1 - Cessazione anticipata dell'attività nelle aziende di stagione; Art. 97 c. 1 - Risoluzione anticipata del contratto a termine in aziende di stagione",
-            "quote": "Articolo 96 (1) Qualora il datore di lavoro, per giusta causa, sia costretto a chiudere anticipatamente l'esercizio o a ridurre il personale, competerà ai dipendenti un indennizzo pari alla metà della retribuzione che essi avrebbero dovuto percepire per effetto del contratto a termine, a meno che non provveda ad altra analoga occupazione per uguale durata e medesima retribuzione. [...] Articolo 97 (1) Nel caso di ingiustificata risoluzione anticipata del contratto a termine, il personale avrà diritto ad una indennità pari all'ammontare della retribuzione che avrebbe percepito dalla data di risoluzione fino al termine stabilito, a meno che il datore di lavoro non provveda ad altra analoga occupazione per uguale e medesima retribuzione."
+            "page": "87-88, 165-166, 173",
+            "section": "Titolo IV, Capo IV, Art. 96 c. 1 - Cessazione anticipata dell'attività nelle aziende di stagione; Art. 97 c. 1 - Risoluzione anticipata del contratto a termine in aziende di stagione; Arts. 241 c. 1 and 242 c. 1 (stabilimenti balneari); Arts. 255 c. 1 and 256 c. 1 (alberghi diurni)",
+            "quote": "Articolo 96 (1) Qualora il datore di lavoro, per giusta causa, sia costretto a chiudere anticipatamente l'esercizio o a ridurre il personale, competerà ai dipendenti un indennizzo pari alla metà della retribuzione che essi avrebbero dovuto percepire per effetto del contratto a termine, a meno che non provveda ad altra analoga occupazione per uguale durata e medesima retribuzione. [...] Articolo 97 (1) Nel caso di ingiustificata risoluzione anticipata del contratto a termine, il personale avrà diritto ad una indennità pari all'ammontare della retribuzione che avrebbe percepito dalla data di risoluzione fino al termine stabilito, a meno che il datore di lavoro non provveda ad altra analoga occupazione per uguale e medesima retribuzione. [...] Articolo 241 - Cessazione anticipata dell'attività (1) Qualora il datore di lavoro, per giusta causa, sia costretto a chiudere anticipatamente l'esercizio o a ridurre il personale, competerà ai dipendenti un indennizzo pari alla metà della retribuzione che essi avrebbero dovuto percepire per effetto del contratto a termine"
           },
-          "transformation": "Art. 97 c. 1: a fixed-term contract ended by a dismissal without just cause before its term (FixedTerm.term_ends_on) pays the pay left from the day after the last day to the term: the monthly pay of the notice indemnity with the rateo of the extra months, times the months and days left, a day a thirtieth; read for every fixed-term contract (worker-favourable: the civil law owes the same damages). Art. 96 c. 1: a seasonal business (option seasonal_business 'seasonal', art. 89 c. 1) that closes early or reduces the staff for just cause (a dismissal with just cause on the ground closure or justified_reason) pays half of the same pay left (closure_share 0.5): the pay 'che essi avrebbero dovuto percepire per effetto del contratto a termine' is the pay the closure takes away, as art. 97 counts it; half of the pay of the whole contract would pay a closure for just cause in the last week more than art. 97 pays an unjustified one. Another like occupation for the same time and pay owes nothing: the employer states no event. Art. 96 c. 2 (epidemics, left to the unions) is not modelled.",
+          "transformation": "Art. 97 c. 1: a fixed-term contract ended by a dismissal without just cause before its term (FixedTerm.term_ends_on) pays the pay left from the day after the last day to the term: the monthly pay of the notice indemnity with the rateo of the extra months, times the months and days left, a day a thirtieth; read for every fixed-term contract: its c. 1 names no kind of business, while its heading reads 'in aziende di stagione', the argument against; the text is ambiguous and the general criterion of 2026-12-06 takes the reading more favourable to the worker. Arts. 242 c. 1 and 256 c. 1 owe the same to the balneari and the alberghi diurni, under headings that name no seasonal business. Art. 96 c. 1: a seasonal business (option seasonal_business 'seasonal', art. 89 c. 1) that closes early or reduces the staff for just cause (a dismissal with just cause on the ground closure or justified_reason) pays half of the same pay left (closure_share 0.5): the pay 'che essi avrebbero dovuto percepire per effetto del contratto a termine' is the pay the closure takes away, as art. 97 counts it; half of the pay of the whole contract would pay a closure for just cause in the last week more than art. 97 pays an unjustified one. Arts. 241 c. 1 and 255 c. 1 owe the same half in the balneari and the alberghi diurni without naming a seasonal business: there it is paid whatever the option (closure_subsectors). Another like occupation for the same time and pay owes nothing: the employer states no event. Arts. 96, 241 and 255 c. 2 (epidemics, left to the unions) is not modelled.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-19T10:00:00Z",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-19T10:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T02:11:35Z",
+            "effective_from": "2018-02-08",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T02:11:35Z",
             "verification_status": "verified",
-            "review_id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-fixed-term-end"
+            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-last-rows"
           }
         }
       },
@@ -10096,6 +10142,57 @@
           "Arts. 126 c. 5, 132 c. 3 and 270 c. 2: the overtime and holiday hours pay the premium alone, the night venues no night supplement.",
           "Art. 178: the quattordicesima is 70% of a monthly pay for this staff.",
           "Art. 98: the seasonal supplement of art. 95 and the indemnities of arts. 96-97 of this staff are measured on the pay of art. 179, the table, as the engine computes them."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-last-rows",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The early end of a fixed term, arts. 96-97, 241-242 and 255-256, the pay of the extra staff of the balneari, art. 164 c. 4, and the caffè ristoratori of the stations, art. 238: CCNL of 8 February 2018, PDF pp. 87-88, 120, 161, 165-166 and 173, all on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice.fixed_term_end",
+          "parameters.hourly_pay.subsector_rise"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Arts. 241 c. 1 and 255 c. 1 name no seasonal business: an ordinary albergo diurno or stabilimento balneare that closes early for just cause was paid nothing, half of the pay left is owed (level 4 dismissed on 15 August 2026 with a term of 30 September: 1,481.10 EUR).",
+          "Art. 164 c. 4 raises by 20% the pay of the extra staff of the balneari: the rate of c. 3 was paid without it (level 4 in June 2026: 16.74 EUR an hour instead of 20.088).",
+          "Arts. 97, 242 and 256 cc. 2-3 leave the measure of the caution withholding to the territorial agreements: the CCNL sets no amount."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-pubblici-esercizi-fipe-angem-service-percentage-recheck",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Independent reading, by a separate model, of arts. 98, 126, 132, 141, 157-160, 164-179 and 270 on the page images (PDF pp. 88, 99, 103, 108, 116, 119-125 and 178), asked what each clause says and leaves open, without the reading of the engine.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.service_percentage"
+        ],
+        "rechecks": [
+          "2026-12-22-ai-pubblici-esercizi-fipe-angem-service-percentage"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Art. 179 c. 1 lists 'eventuali scatti di anzianità' in the pay the treatments of this staff are settled on: the quattordicesima left them out (level 4 with two scatti: 1,184.88 EUR instead of 1,231.15).",
+          "The same text: the premium alone on overtime (art. 126 c. 5), a day of table pay for a holiday and 20% on the hours worked (art. 132 cc. 2-3), the permits on the table pay (art. 141), the percentages of arts. 168-170 and 270, the points left to the territorial agreements (art. 167), no contingenza (art. 166).",
+          "Not verifiable for the separate model, so not confirmed: whether the scatti are paid each month on top of the percentage; that no minimum pay is guaranteed for the month (it found none in arts. 166-179); a rule of its own for a holiday on a Sunday; what an apprentice is owed.",
+          "Art. 164 c. 4 does not name the pay it raises."
         ]
       }
     ],

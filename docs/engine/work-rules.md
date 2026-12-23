@@ -190,6 +190,13 @@ RATE AND SUPPLEMENTS" what is derived and what stays the caller's:
 | metalmeccanico-federmeccanica | caller (window, shift column) | 50% | compensatory rest 10% | caller (rule derived) |
 | studi-professionali-confprofessioni | caller (unconfirmed) | 30% | | 1/26 |
 
+A CCNL may print a column of premiums for each category (Terme art. 24:
+Sunday overtime 50% for the operai, 65% for the impiegati). At a level that
+holds both, without `Employment.category`, the event is priced in each
+category: a premium they share is paid; one that differs, or that only one
+of them has, is left out, the hours are paid without it and the run is
+`incomplete` with issue `premium_category_unknown`, for that event only.
+
 Where the CCNL sets no value the engine applies, the event is rejected
 with `MissingRuleError` naming the reason, its remediation the field to
 pass; where the value depends on an input the request leaves out (the

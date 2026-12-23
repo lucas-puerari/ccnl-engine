@@ -12,13 +12,17 @@ from ccnl_engine.event.facade import (
     OvertimeEvent,
     ShiftWorkEvent,
 )
+from ccnl_engine.working_time.category.services import (
+    premium_terms,
+    resolve_worked_event,
+)
 from ccnl_engine.working_time.hourly.policies import BASE_PATH
 from ccnl_engine.working_time.hourly.services import hourly_terms
 from ccnl_engine.working_time.overtime.policies import (
     CCNLOvertimeBands,
     resolve_overtime_rate,
 )
-from ccnl_engine.working_time.services import HOURLY_RATE_DERIVED, resolve_work_event
+from ccnl_engine.working_time.services import HOURLY_RATE_DERIVED
 from ccnl_engine.working_time.supplement.policies import (
     resolve_supplement,
     supplement_rule,
@@ -45,11 +49,12 @@ def _overtime_rules(ctx: RunContext) -> tuple[Rule, ...]:
     rules: dict[str, Rule] = {}
     events = ctx.request.events
     for event in (e for e in events if isinstance(e, OvertimeEvent)):
-        band = resolve_overtime_rate(event, bands).derived_band
+        terms = premium_terms(event, bands, hourly)
+        band = terms and resolve_overtime_rate(event, terms[0]).derived_band
         if band is not None:
             rule = bands.rule_of(band)
             rules.setdefault(rule, (rule, band.provenance))
-        decisions = resolve_work_event(event, bands, hourly).decisions
+        decisions = resolve_worked_event(event, bands, hourly).decisions
         if any(d.reason_code == HOURLY_RATE_DERIVED for d in decisions):
             rules.update((_hourly_base_rule(ctx),))
     return tuple(rules.values())
@@ -85,7 +90,10 @@ def _supplement_rules(ctx: RunContext, event_type: type) -> tuple[Rule, ...]:
             and isinstance(event, event_type)
             and event.supplement_amount is None
         ):
-            band = resolve_supplement(event, hourly).band
+            terms = premium_terms(event, CCNLOvertimeBands(), hourly)
+            if terms is None:
+                continue
+            band = resolve_supplement(event, terms[1]).band
             rule = supplement_rule(hourly, band)
             rules.setdefault(rule, (rule, band.provenance))
             rules.update((_hourly_base_rule(ctx),))
