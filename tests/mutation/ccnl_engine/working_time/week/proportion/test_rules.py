@@ -58,6 +58,20 @@ def test_annual_and_extra_permits_are_scaled() -> None:
     assert {h.hours for h in permit.extra_hours} == {Decimal("9.6"), Decimal("4.8")}
 
 
+def test_the_figure_of_a_role_is_scaled() -> None:
+    """Turismo art. 114 c. 5: 116 hours become 139.2; no CCNL has both rules."""
+    rules = load_ccnl("turismo-federalberghi").work_rules
+    assert rules is not None
+    assert rules.leave_rules is not None
+    raised = [p for p in rules.leave_rules.permits if p.raises]
+    assert [r.hours for p in raised for r in p.raises] == [Decimal(116)]
+
+    longer = proportional_permits(rules.leave_rules, _SHARE)
+
+    found = [r.hours for p in longer.permits for r in p.raises]
+    assert found == [Decimal("139.2")]
+
+
 def test_a_week_without_direct_proportion_keeps_scatti_and_permits() -> None:
     """Laterizi art. 68 scales the monthly pay only."""
     ccnl = load_ccnl("laterizi-industria-f021")
