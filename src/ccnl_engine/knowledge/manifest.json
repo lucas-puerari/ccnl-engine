@@ -320,7 +320,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/bcc-credito-cooperativo",
       "ruleset_version": "2026.2",
-      "source_hash": "2bfcc5a0a1c25f4143c4a5c6db95f7540023bc955ec39215ca65c44e16ac5523",
+      "source_hash": "106d1184c084bcf331a2653a7796454fa29688afe1d17f9d296e76e30c399a78",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/bcc-credito-cooperativo.json.gz"
@@ -2761,7 +2761,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "0e32f7b4a947547582b9e3f991320661994869ef3e30ac469163187b4cb75ff8",
+      "source_hash": "a97bd94e2a52e0b299cf49a2bacd70769571b0a431fd490bb876d6dbf8eacf27",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/bcc-credito-cooperativo.json.gz",

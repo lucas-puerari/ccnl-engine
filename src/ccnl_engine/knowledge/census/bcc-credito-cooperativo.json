@@ -845,11 +845,13 @@
         "section": "Art. 128"
       },
       "discriminant": "overtime_holiday_night_65_percent",
-      "rule": "ccnl/bcc-credito-cooperativo:/work_rules/time_supplements/overtime_bands/3/rate/periods/0/value",
+      "rule": "src/ccnl_engine/knowledge/agreement/bcc-credito-cooperativo.json#work_rules.time_supplements.overtime_bands",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle /work_rules/time_supplements/overtime_bands/3/rate/periods/0/value: No collected BCC-specific test proves this exact clause; add one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_bcc_aree_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "night_work_overtime_night_55_percent",
@@ -860,11 +862,13 @@
         "section": "Art. 128"
       },
       "discriminant": "overtime_night_55_percent",
-      "rule": "ccnl/bcc-credito-cooperativo:/work_rules/time_supplements/overtime_bands/1",
+      "rule": "src/ccnl_engine/knowledge/agreement/bcc-credito-cooperativo.json#work_rules.time_supplements.overtime_bands",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle /work_rules/time_supplements/overtime_bands/1 partly models this clause, but no variant-specific collected pytest node confirms all values/eligibility; add missing dimensions and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_bcc_aree_overtime_text.py::test_overtime_by_kind_of_day[night]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "night_work_quadri_night_shift",
@@ -1004,11 +1008,13 @@
         "section": "Art. 128"
       },
       "discriminant": "saturday_monday_30_percent",
-      "rule": "ccnl/bcc-credito-cooperativo:/work_rules/time_supplements/overtime_bands/2/rate/periods/0/value",
+      "rule": "src/ccnl_engine/knowledge/agreement/bcc-credito-cooperativo.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle /work_rules/time_supplements/overtime_bands/2/rate/periods/0/value: No collected BCC-specific test proves this exact clause; add one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_bcc_aree_overtime_text.py::test_overtime_by_kind_of_day[saturday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_weekday_25_percent",
@@ -1019,11 +1025,13 @@
         "section": "Art. 128"
       },
       "discriminant": "weekday_25_percent",
-      "rule": "ccnl/bcc-credito-cooperativo:/work_rules/time_supplements/overtime_bands/0",
+      "rule": "src/ccnl_engine/knowledge/agreement/bcc-credito-cooperativo.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle /work_rules/time_supplements/overtime_bands/0 partly models this clause, but no variant-specific collected pytest node confirms all values/eligibility; add missing dimensions and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_bcc_aree_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "paid_leave_former_holidays_areas",
@@ -1623,11 +1631,14 @@
         "section": "Art. 128"
       },
       "discriminant": "non_overtime_25_percent",
-      "rule": "ccnl/bcc-credito-cooperativo:/work_rules/time_supplements/supplement_bands/0/rate/periods/0/value",
+      "rule": "src/ccnl_engine/knowledge/agreement/bcc-credito-cooperativo.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle /work_rules/time_supplements/supplement_bands/0/rate/periods/0/value: No collected BCC-specific test proves this exact clause; add one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_bcc_aree_overtime_text.py::test_ordinary_hours_are_paid_with_the_premium[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_bcc_aree_overtime_text.py::test_ordinary_hours_are_paid_with_the_premium[rest-day]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "sunday_holiday_quadri_holiday_on_rest",

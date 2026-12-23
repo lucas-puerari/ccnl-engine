@@ -1798,7 +1798,7 @@
     "effective_until": null,
     "source": "https://www.fabi.it/wp-content/uploads/2025/01/CCNL-BCC-testo-coordinato-19-dicembre-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "2bfcc5a0a1c25f4143c4a5c6db95f7540023bc955ec39215ca65c44e16ac5523",
+    "source_hash": "106d1184c084bcf331a2653a7796454fa29688afe1d17f9d296e76e30c399a78",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -1808,7 +1808,7 @@
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario feriale diurno",
+          "description": "Straordinario in giorno feriale",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -1824,21 +1824,30 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "bcc-credito-cooperativo",
-                "title": "CCNL per i lavoratori delle Banche di Credito Cooperativo, Casse Rurali ed Artigiane",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/banche-di-credito-cooperativo---casse-rurali-ed-artigiane"
+                "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+                "title": "CCNL Federcasse 9 luglio 2024, testo coordinato 19 dicembre 2024 (FIRST CISL)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/creditocooperativo/wp-content/uploads/sites/18/2025/10/20241219-CCNL-Federcasse-Testo-coordinato-AP-QD.pdf",
+                "published_on": "2024-12-19",
+                "sha256": "3246e5ed065ca4a53d6369ff751e0b0314c86a8f7cdc685d588e8782dd01a429"
               },
-              "section": "Straordinario — 25% feriale diurno"
+              "page": "138",
+              "section": "Art. 128",
+              "quote": "25% se il lavoro straordinario è prestato in giorno feriale"
             },
+            "transformation": "Overtime on a working day: 25%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-07-09"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:24:22Z",
+              "effective_from": "2024-07-09",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:24:22Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-aree-overtime"
             }
           },
           "levels": [
@@ -1852,8 +1861,62 @@
           ]
         },
         {
+          "code": "OT_SABATO",
+          "description": "Straordinario di sabato (o lunedì, con settimana martedì-sabato)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-09",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "saturday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+                "title": "CCNL Federcasse 9 luglio 2024, testo coordinato 19 dicembre 2024 (FIRST CISL)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/creditocooperativo/wp-content/uploads/sites/18/2025/10/20241219-CCNL-Federcasse-Testo-coordinato-AP-QD.pdf",
+                "published_on": "2024-12-19",
+                "sha256": "3246e5ed065ca4a53d6369ff751e0b0314c86a8f7cdc685d588e8782dd01a429"
+              },
+              "page": "138",
+              "section": "Art. 128",
+              "quote": "30% se il lavoro straordinario è prestato il sabato o il lunedì, qualora l'orario di lavoro settimanale sia distribuito da lunedì a venerdì o da martedì a sabato"
+            },
+            "transformation": "Overtime on the free Saturday, or on the free Monday: 30%.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:24:22Z",
+              "effective_from": "2024-07-09",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:24:22Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-aree-overtime"
+            }
+          },
+          "levels": [
+            "3AP4",
+            "3AP3",
+            "3AP2",
+            "3AP1",
+            "2AP2",
+            "2AP1",
+            "1AP"
+          ],
+          "hour_paid": true
+        },
+        {
           "code": "OT_NOTTURNO",
-          "description": "Straordinario notturno (22-06h)",
+          "description": "Straordinario notturno (22-6), non in turni",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -1869,21 +1932,30 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "bcc-credito-cooperativo",
-                "title": "CCNL per i lavoratori delle Banche di Credito Cooperativo, Casse Rurali ed Artigiane",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/banche-di-credito-cooperativo---casse-rurali-ed-artigiane"
+                "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+                "title": "CCNL Federcasse 9 luglio 2024, testo coordinato 19 dicembre 2024 (FIRST CISL)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/creditocooperativo/wp-content/uploads/sites/18/2025/10/20241219-CCNL-Federcasse-Testo-coordinato-AP-QD.pdf",
+                "published_on": "2024-12-19",
+                "sha256": "3246e5ed065ca4a53d6369ff751e0b0314c86a8f7cdc685d588e8782dd01a429"
               },
-              "section": "Straordinario — 55% notturno (22-06h)"
+              "page": "138",
+              "section": "Art. 128",
+              "quote": "55% se il lavoro straordinario è prestato (non in turni) nelle ore notturne comprese fra le 22 e le 6"
             },
+            "transformation": "Overtime at night: 55%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-07-09"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:24:22Z",
+              "effective_from": "2024-07-09",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:24:22Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-aree-overtime"
             }
           },
           "levels": [
@@ -1898,13 +1970,13 @@
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Straordinario sabato",
+          "description": "Straordinario diurno nei giorni festivi e nel giorno di riposo",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2024-07-09",
-                "value": "0.30",
+                "value": "0.25",
                 "provenance": null,
                 "valid_until": null
               }
@@ -1917,18 +1989,27 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "bcc-credito-cooperativo",
-                "title": "CCNL per i lavoratori delle Banche di Credito Cooperativo, Casse Rurali ed Artigiane",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/banche-di-credito-cooperativo---casse-rurali-ed-artigiane"
+                "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+                "title": "CCNL Federcasse 9 luglio 2024, testo coordinato 19 dicembre 2024 (FIRST CISL)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/creditocooperativo/wp-content/uploads/sites/18/2025/10/20241219-CCNL-Federcasse-Testo-coordinato-AP-QD.pdf",
+                "published_on": "2024-12-19",
+                "sha256": "3246e5ed065ca4a53d6369ff751e0b0314c86a8f7cdc685d588e8782dd01a429"
               },
-              "section": "Straordinario sabato — 30%"
+              "page": "137, 138",
+              "section": "Artt. 127 e 128",
+              "quote": "25% se il lavoro (non straordinario) è prestato nei giorni festivi previsti dalle vigenti disposizioni di legge, [...] ovvero nel giorno destinato al riposo settimanale"
             },
+            "transformation": "Art. 128 prints no rate for daytime overtime on a holiday: the 25% of the work on a holiday and the 25% of the overtime are the same, and the larger is taken once, as the night rates are one figure (65% on a holiday, not 55% and 25%). The other reading adds them: 50%. The 30% is of the Saturday or Monday alone.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-07-09"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:24:22Z",
+              "effective_from": "2024-07-09",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:24:22Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-aree-overtime"
             }
           },
           "levels": [
@@ -1959,21 +2040,30 @@
             "night_holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "bcc-credito-cooperativo",
-                "title": "CCNL per i lavoratori delle Banche di Credito Cooperativo, Casse Rurali ed Artigiane",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/banche-di-credito-cooperativo---casse-rurali-ed-artigiane"
+                "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+                "title": "CCNL Federcasse 9 luglio 2024, testo coordinato 19 dicembre 2024 (FIRST CISL)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/creditocooperativo/wp-content/uploads/sites/18/2025/10/20241219-CCNL-Federcasse-Testo-coordinato-AP-QD.pdf",
+                "published_on": "2024-12-19",
+                "sha256": "3246e5ed065ca4a53d6369ff751e0b0314c86a8f7cdc685d588e8782dd01a429"
               },
-              "section": "Straordinario notturno festivo — 65%"
+              "page": "138",
+              "section": "Art. 128",
+              "quote": "65% se il lavoro straordinario è prestato (non in turni) nelle ore notturne comprese fra le 22 e le 6 nei giorni festivi previsti dalle vigenti disposizioni di legge"
             },
+            "transformation": "Overtime at night on a holiday: 65%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-07-09"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:24:22Z",
+              "effective_from": "2024-07-09",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:24:22Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-aree-overtime"
             }
           },
           "levels": [
@@ -2135,7 +2225,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2174,7 +2264,7 @@
         },
         {
           "code": "U_REST_DAY_1",
-          "description": "Prestazione non straordinaria nel giorno destinato al riposo settimanale, con riposo compensativo in altro giorno (anche domenica, se giorno di riposo).",
+          "description": "Lavoro non straordinario nel giorno di riposo settimanale: ore e 25%, oltre al riposo compensativo.",
           "work": "rest_day",
           "rate": {
             "periods": [
@@ -2185,31 +2275,32 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": true,
           "provenance": {
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "zie-allegato-f571390d-5db7-457d-bde1-59ed2112e1e9-ccnl-2009-07-2024-pdf-download",
-                "title": "https://apilavoro.eutekne.it/v1/notizie/allegato/f571390d-5db7-457d-bde1-59ed2112e1e9/CCNL%2009.07.2024.pdf/download",
+                "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+                "title": "CCNL Federcasse 9 luglio 2024, testo coordinato 19 dicembre 2024 (FIRST CISL)",
                 "kind": "associazione",
-                "url": "https://apilavoro.eutekne.it/v1/notizie/allegato/f571390d-5db7-457d-bde1-59ed2112e1e9/CCNL%2009.07.2024.pdf/download",
-                "sha256": "ee5226432d4ddd461678ff46776cf0acd7a9a850dd34b4af33201351aee36827"
+                "url": "https://www.firstcisl.it/creditocooperativo/wp-content/uploads/sites/18/2025/10/20241219-CCNL-Federcasse-Testo-coordinato-AP-QD.pdf",
+                "published_on": "2024-12-19",
+                "sha256": "3246e5ed065ca4a53d6369ff751e0b0314c86a8f7cdc685d588e8782dd01a429"
               },
-              "page": "142",
-              "section": "Art. 128, comma 1, primo trattino; Art. 126, comma 3",
-              "quote": "− 25% se il lavoro (non straordinario) è prestato nei giorni festivi previsti dalle vigenti disposizioni di legge, o nei giorni semifestivi oltre i limiti ordinati dall’art. 126, ovvero nel giorno destinato al riposo settimanale fermo restando quanto previsto, circa il riposo compensativo in altro giorno, all’art. 126;"
+              "page": "137, 138",
+              "section": "Artt. 127 e 128",
+              "quote": "Il lavoro eventualmente chiesto nel giorno destinato al riposo settimanale dà diritto a riposo compensativo in altro giorno, oltre che al compenso di cui all'art. 128"
             },
-            "transformation": "Prestazione non straordinaria nel giorno destinato al riposo settimanale, con riposo compensativo in altro giorno (anche domenica, se giorno di riposo).",
+            "transformation": "Art. 128 pays the hour with the 25% ('il compenso [...] è calcolato sulla base della retribuzione oraria maggiorata'), on top of the time off on another day. ABI art. 115 c. 3 has the same clause. Hours put in the Banca delle Ore (art. 126) are not to be stated here.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:24:22Z",
               "effective_from": "2024-07-09",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-28T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:24:22Z",
               "verification_status": "verified",
-              "review_id": "2026-11-28-ai-bcc-credito-cooperativo-time-supplements"
+              "review_id": "2026-12-23-ai-aree-overtime"
             }
           },
           "levels": [
@@ -3987,6 +4078,30 @@
         "findings": [
           "The four levels of the quadri direttivi took the overtime of the aree professionali, hour and premium, and the premiums of the ordinary hours on a holiday, a rest day or a Sunday, which stand in the same part of the text.",
           "Past the normal hours of a working day nothing is due; the hours of a holiday, a rest day or a Saturday are stated only when they are not given back with time off, and are paid without a premium. A Sunday with the weekly rest on another day has been given back."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-aree-overtime",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime and holiday work of the aree professionali: artt. 126, 127 and 128, PDF p. 136, 137 and 138 (page images).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.firstcisl.it/creditocooperativo/wp-content/uploads/sites/18/2025/10/20241219-CCNL-Federcasse-Testo-coordinato-AP-QD.pdf",
+            "sha256": "3246e5ed065ca4a53d6369ff751e0b0314c86a8f7cdc685d588e8782dd01a429"
+          }
+        ],
+        "findings": [
+          "Overtime on a free Saturday took the 25% of a weekday: art. 128 has 30%. The 30% stood on the holidays, for which the article has no such rate: 25%, one premium for the day and the overtime.",
+          "Ordinary hours on the weekly rest day took the 25% alone: art. 127 gives the time off 'oltre che al compenso di cui all'art. 128', which is the hour with the 25%.",
+          "The bands were read from a secondary table: now from the signed text. 25%, 55% and 65% match."
         ]
       }
     ],
