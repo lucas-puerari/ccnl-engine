@@ -280,7 +280,7 @@ it continues for a relapse. The index sets:
 | 1-3 (carenza) | nothing | CCNL `carenza_integration_rate`, only past `carenza_min_days` of sickness when the CCNL sets it |
 | 4-20 | 50% | the CCNL tier rate of the pay, or the INPS indemnity when it is higher: a tier below INPS, such as a half pay, then has no top-up |
 | 21-180 | 66.66% | the same |
-| past the comporto | its band, within its 180 days a year | the INPS share alone, deducted like the other sick days, no CCNL top-up, `provisional` issue: the comporto ends the CCNL treatment and the protection of the job, not the INPS indemnity (art. 2110 c.c.) |
+| past the comporto | its band, within its 180 days of sickness a year | the INPS share alone, deducted like the other sick days, no CCNL top-up, `provisional` issue: the comporto ends the CCNL treatment and the protection of the job, not the INPS indemnity (art. 2110 c.c.) |
 
 In a hospital stay (`SicknessEpisode.hospital_stays`) INPS pays a worker without
 dependants two fifths of the band until the day before the discharge (INPS circ.
@@ -309,10 +309,12 @@ days directly (c. 5), so their share is not on the payslip. The operai agricoli
 a tempo determinato (`inps_regime` `agricoltura`, operai agricoli e
 florovivaisti) are paid by INPS directly from the first indemnified day and
 the days of c. 1 do not apply: INPS pays them for the days of their
-registration in the elenchi, with 51 days of agricultural work the year
-before and in the year, which the request does not state
-(`sickness_agricultural_fixed_term_days`; INPS, Indennità di malattia). The days past
-the limit are unpaid sickness (`fixed_term_limit`, deducted). Without
+registration in the elenchi (`SicknessEpisode.agricultural_days`), 51 at
+least: those of the year before the illness, and for a sickness that goes on
+into the next year those of the year it started in (INPS circ. 157/1984,
+point 2.4). Every sick day counts, the unpaid ones too. A new year does not
+start the days of c. 1 or the 30 of c. 3 again for the same sickness (INPS
+circ. 160/1983). The days past the limit are unpaid sickness (`fixed_term_limit`, deducted). Without
 `prior_worked_days` the limit is not applied and the run has a provisional
 `sickness_fixed_term_prior_work_unknown` issue. The 30 days of c. 3 and
 the source are the `fixed_term` record of `sickness/indemnity/rates.json`,
@@ -331,8 +333,23 @@ for `pubblici_esercizi`, in the terziario tables), and every run adds it to
 the employer contributions as the `sick_pay_supplement_employer` component.
 A year whose table has no supplement for the regime is a data error.
 
-INPS pays at most 180 days a calendar year, counted over every recorded
-episode. INPS covers the worker by the rules of
+INPS pays the days of at most 180 days of sickness in a calendar year. Every
+sick day of every recorded episode counts, the waiting period, Sundays and
+holidays included (INPS circ. 120/2004, annex 2); sick days the state does not
+record are not seen. A sickness that goes on into the next year is one
+episode for the waiting period and the rate, and has up to 180 days more
+(INPS circ. 9/1983 point 1 and 145/1993 point 6):
+
+- when the 180 days had not run out before 31 December, from 1 January;
+- when they had, from 1 January only while the job goes on with a pay, even
+  small, borne by the employer. If the comporto had ended, INPS pays nothing
+  and the run has the provisional issue `sickness_inps_new_year_suspended`;
+  if the job is within the comporto and the CCNL pays nothing, the share is
+  computed and the provisional issue `sickness_inps_new_year_unpaid` gives it
+  with the other reading, 0.00;
+- in the third year, only after work was resumed: a day between two episodes.
+
+INPS covers the worker by the rules of
 `knowledge/sickness/indemnity/rates.json`: operai of industry and the
 terziario and impiegati of the terziario (secondary source), operai of the
 building and artisan sectors, quadri of the terziario and apprentices

@@ -142,6 +142,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | The commissions in the institutes on the retribuzione di fatto and in the minimum of the staff paid by commission. | corrected | Corrected: an average stated for a worker of levels 1 to 7 was dropped with no message; art. 224 puts it in the tredicesima and art. 225 in the quattordicesima.<br>Corrected: the ratei of the extra months paid at the end to an operatore di vendita left the average out.<br>Added: the average in the ferie (art. 164), the premiums on the hour (art. 152), the notice (art. 252 with art. 2121 c.c.), the sickness, the injury, the maternity, the permits, the holidays on a Sunday and the residual leave (art. 212).<br>Corrected: the minimum of art. 221 did not count the commissions the days off are paid with.<br>OPEN: arts. 157, 161, 165, 194, 195 and 204 name no window for the average; twelve months are taken.<br>OPEN: the quattordicesima holds the fixed part in force, not its average of twelve months (art. 225). |
 | 2026-12-23 | claude-opus-5-6 (ai) | Overtime and premiums in the TFR base: Art. 253 - Trattamento di fine rapporto (p. 245-246). | corrected | Every overtime and premium stayed out of the TFR base, with a notice that the clause was not read.<br>Overtime is out. Of the premiums on ordinary hours the list names the 'lavoro festivo' alone, so the holiday band (art. 158) is out by its own value; night work (art. 154), Sunday work (art. 156) and the weekly rest day (art. 159) are not in the list, and art. 2120 c. 2 c.c. puts them in when regular. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Regulation of Fondo Est, arts. 3, 4.1 and 4.2, on the contribution in a month without pay. | corrected | A month of 2026 wholly in an unpaid leave charged the employer 13.0 EUR and the 10% of solidarity, and the worker 2.0 EUR. Nothing is due: the regulation suspends the contribution. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Annexed apprenticeship protocols of the revisione legale (PDF pp. 461-463) and of the consulenza specialistica (PDF pp. 469-471), read on the text of the PDF. | corrected | The two-year apprentice, at the third level throughout, had no track: on the general one the run paid the fourth level for the first 18 months.<br>The apprentice of the revisione legale had the sickness pay of the apprentices, not the one of the qualified workers of art. 5. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The elemento distinto of a fund the employer omits, in the retribuzione di fatto. | corrected | Corrected: the element of an omitted fund was a line of the month and of the extra months only; arts. 24 and 106 to 108 put it in the retribuzione di fatto, so it now reaches the notice, the leave left, the twelfths, the quotas of a day and of an hour and the sickness. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The points the text leaves open in three sickness clauses: protocol 2 art. 9 (PDF p. 515), Allegato 4 (PDF p. 289) and protocol 1 art. 12 (PDF pp. 498-499). | confirmed | Declared in the notes of the provenance: the reading taken and the other one, with its amount, for the betting agencies, for Trieste and Gorizia and for the operatori di vendita. No value changes.<br>Confirmed on the text: for the operatori di vendita the months of full pay add up over several illnesses, because the duties of the whole table cease when the worker reaches 'in complesso' the 'limiti massimi previsti alla lettera a)', 'anche in caso di diverse malattie' (PDF pp. 498-499). This answers the point the review of 22 December left open. |
 
@@ -205,6 +206,18 @@ Destination levels: `OV1`
 
 **operatori_vendita_2** (type: `under_classification`)  
 Destination levels: `OV2`
+
+**revisione_legale_24_mesi** (type: `under_classification`)  
+Destination levels: `2`  
+under-level: `1`
+
+**revisione_legale_36_mesi** (type: `under_classification`)  
+Destination levels: `2`  
+under-level: `1`
+
+**consulenza_24_mesi** (type: `under_classification`)  
+Destination levels: `2`  
+under-level: `1`
 
 ## Known simplifications
 
