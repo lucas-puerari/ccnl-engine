@@ -274,7 +274,7 @@ INPS pays the sickness and the maternity, paternity, parental and gender-violenc
 leave of a seasonal worker itself, unless the CCNL has the employer advance them
 (D.L. 663/1979 art. 1 c. 6). A contract is seasonal when `FixedTerm` states
 `naspi_exclusion` `SEASONAL` or `peak_period`. Where the clause of the CCNL was
-read (`seasonal_advanced`, today the two Turismo files) the payslip leaves the
+read (`seasonal_advanced`, today the Turismo and the Pubblici Esercizi files) the payslip leaves the
 indemnity out and keeps the integration; elsewhere the employer advances it with
 an `inps_seasonal_payer_unknown` notice.
 

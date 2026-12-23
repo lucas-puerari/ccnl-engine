@@ -1219,6 +1219,72 @@
       "requirement_ids": [
         "workplace_injury_waiting_period"
       ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "start_after_sickness_or_ferie",
+      "clause": "Articolo 209 comma 4",
+      "text": 0,
+      "page": 145,
+      "quote": "Nei casi di licenziamento il preavviso non può avere inizio né durante la malattia né durante le ferie.",
+      "requirement_ids": [
+        "termination_notice_start_after_sickness_or_ferie"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "in_sickness",
+      "clause": "Articolo 131 commi 1 e 4",
+      "text": 0,
+      "page": 102,
+      "quote": "per malattia, infortunio, dovrà essere corrisposta una giornata di retribuzione contrattuale",
+      "requirement_ids": [
+        "sunday_holiday_in_sickness"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "november_fourth_in_sickness",
+      "clause": "Articolo 133 comma 5",
+      "text": 0,
+      "page": 104,
+      "quote": "fino a raggiungere il cento per cento della retribuzione giornaliera",
+      "requirement_ids": [
+        "sunday_holiday_november_fourth_in_sickness"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "disciplinary_suspension",
+      "clause": "Articolo 131 comma 6",
+      "text": 0,
+      "page": 103,
+      "quote": "sospensione dal servizio o dalla retribuzione per provvedimenti disciplinari.",
+      "requirement_ids": [
+        "sunday_holiday_disciplinary_suspension"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "seasonal_paid_by_inps",
+      "clause": "Articolo 190 comma 3 lettera a",
+      "text": 0,
+      "page": 134,
+      "quote": "anticipata dal datore di lavoro al lavoratore con contratto a tempo indeterminato",
+      "requirement_ids": [
+        "sickness_seasonal_paid_by_inps"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "seasonal_paid_by_inps",
+      "clause": "Articolo 199 comma 10, rinnovo 2024",
+      "text": 1,
+      "page": 21,
+      "quote": "direttamente al pagamento delle prestazioni di maternità",
+      "requirement_ids": [
+        "maternity_leave_seasonal_paid_by_inps"
+      ]
     }
   ],
   "exclusions": [
