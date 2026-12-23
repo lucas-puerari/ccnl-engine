@@ -86,11 +86,14 @@
         "section": "Art. 13 c. 3"
       },
       "discriminant": "daily_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.absence_rules.daily_divisor_method,work_rules.absence_rules.week_days_methods",
-      "calculation": "not computed",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle specifies 22 for five-day and 26 for six-day weeks; src/ccnl_engine/compensation/proration/services.py and absence/policies.py read these fields. Collect a CCNL-specific pytest node computing both daily rates (22/26) against Art. 13 c. 3; no exact clause test collected."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.absence_rules.week_days_methods",
+      "calculation": "src/ccnl_engine/compensation/sunday_holiday/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_monthly_clauses_text.py::test_a_holiday_on_a_saturday_or_a_sunday[fourth-october]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_monthly_clauses_text.py::test_a_holiday_on_a_saturday_or_a_sunday[six-day-week]"
+      ],
+      "remediation": "Recheck art. 13 c. 3 on a renewal."
     },
     {
       "id": "base_salary_fourth_november_cohort",
@@ -101,11 +104,14 @@
         "section": "Art. 12"
       },
       "discriminant": "fourth_november_cohort",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay nonabsorbable €4.44/Q, €3.47/5, €3/4, €2.78/3, €2.64/2, €2.22/1 monthly for eligible incumbent cohort; test eligibility and per-level amounts. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine/compensation/allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_monthly_clauses_text.py::test_the_element_of_the_fourth_of_november[in-service]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_monthly_clauses_text.py::test_the_element_of_the_fourth_of_november[hired-later]"
+      ],
+      "remediation": "Recheck art. 12 on a renewal."
     },
     {
       "id": "base_salary_hourly_divisor",
@@ -466,11 +472,13 @@
         "section": "Art. 16 c. 9"
       },
       "discriminant": "saturday_five_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add exact collected text-value regression test for overtime_saturday_five_day."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine/working_time/overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_monthly_clauses_text.py::test_saturday_of_a_five_day_week"
+      ],
+      "remediation": "Recheck art. 16 c. 9 on a renewal."
     },
     {
       "id": "overtime_weekday_tiers",
@@ -713,10 +721,15 @@
       },
       "discriminant": "overlapping_festivity",
       "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.sunday_holidays",
-      "calculation": "not computed",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle lists Art. 11 b holidays and enables Saturday and coincident-holiday payments; src/ccnl_engine/compensation/sunday_holiday/coincidence.py and rules.py read these fields. Collect an exact autoscuole-unasca pytest node for one additional daily remuneration on Saturday, Sunday and overlapping holidays, checking five/six-day divisors; none collected."
+      "calculation": "src/ccnl_engine/compensation/sunday_holiday/services.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_monthly_clauses_text.py::test_a_holiday_on_a_saturday_or_a_sunday[saturday]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_monthly_clauses_text.py::test_a_holiday_on_a_saturday_or_a_sunday[fourth-october]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_monthly_clauses_text.py::test_a_holiday_on_a_saturday_or_a_sunday[six-day-week]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_monthly_clauses_text.py::test_a_holiday_on_a_saturday_or_a_sunday[no-holiday]"
+      ],
+      "remediation": "Recheck arts. 11 and 13 on a renewal."
     },
     {
       "id": "termination_notice_impiegati_resignation",
@@ -918,11 +931,15 @@
         "section": "Art. 23 D"
       },
       "discriminant": "integration",
-      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add exact collected text-value regression test for workplace_injury_integration."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine/absence/insured/injury_pay.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_monthly_clauses_text.py::test_a_work_injury[first-month]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_monthly_clauses_text.py::test_a_work_injury[fifth-month]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_monthly_clauses_text.py::test_a_work_injury[fifth-month-senior]"
+      ],
+      "remediation": "Withhold the ratei and the ferie in the INAIL indemnity (art. 23 D c. 5) when the engine counts them in the INAIL base."
     },
     {
       "id": "workplace_injury_outside_office_uninsured",

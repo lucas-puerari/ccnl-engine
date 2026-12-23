@@ -87,7 +87,7 @@
       },
       {
         "kind": "info",
-        "text": "EDR: 10.33 EUR/month, uniform all levels. Elemento Distinto della Retribuzione from 1992 interconfederale CGIL/CISL/UIL/Confindustria (ITL 20,000 converted). Confirmed absorbed in verbale totals: per-level Art. 12 EDR amounts do not appear as additive — verbale derived totals match paga base + contingenza + 10.33 + (Q: 25.82) exactly."
+        "text": "EDR: 10.33 EUR/month, uniform all levels. Elemento Distinto della Retribuzione from 1992 interconfederale CGIL/CISL/UIL/Confindustria (ITL 20,000 converted). The Art. 12 element (EDR_4_NOVEMBRE) is another one, paid only to the workers in service on 3 July 2013 and so out of the table — verbale derived totals match paga base + contingenza + 10.33 + (Q: 25.82) exactly."
       },
       {
         "kind": "info",
@@ -319,6 +319,35 @@
           "Added the table of 1 November 2026: each level reconciles to the printed total with the contingenza and the EDR.",
           "Added the una tantum of January and March 2027 and the renewal for the 5% regime of its increments.",
           "Open: the clause of the una tantum names neither its period nor the share of a hire within it; the reading is in its provenance."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-autoscuole-2023-clauses",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 11, 12, 13, 16 and 23 of the CCNL of 28 February 2023 on the page images (pp. 15-18 and 22-25) against the file.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.sunday_holidays",
+          "work_rules.insured_absence.injury",
+          "work_rules.sickness_rules.after_probation",
+          "levels[*].fixed_allowances"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "The Saturday of a five-day week (art. 16 c. 9, 40%) was not in the file: its overtime had no band and was left out of the pay.",
+          "4 October 2026 is a Sunday and art. 11 c. 2 brings into the list the holidays the law adds: the further day was not paid.",
+          "The treatment of art. 23 D covers the work injury too: the file had the sickness alone and an injured worker got the statutory pay.",
+          "Art. 23 D c. 1 names the workers 'non in prova': the sickness rule paid the days of the probation too.",
+          "The element of 4 November of the workers in service on 3 July 2013 (art. 12) was not in the file."
         ]
       }
     ]
@@ -956,6 +985,47 @@
               "effective_from": "2021-01-01"
             }
           }
+        },
+        {
+          "code": "EDR_4_NOVEMBRE",
+          "description": "Elemento distinto della retribuzione per la soppressione del 4 novembre, lavoratori in servizio al 3 luglio 2013",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "4.44"
+              }
+            ]
+          },
+          "in_service_on": "2013-07-03",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "16",
+              "section": "Art. 12, Soppressione del 4 novembre dai giorni festivi",
+              "quote": "Ai lavoratori in servizio alla data di sottoscrizione del presente rinnovo è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a € 3 mensili al IV livello da riparametrare come da tabella seguente. Tale importo, da erogarsi a decorrere dal mese di agosto 2013, incide su tutti gli istituti legali e contrattuali."
+            },
+            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:28:51Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:28:51Z",
+              "review_id": "2026-12-23-ai-autoscuole-2023-clauses",
+              "effective_from": "2013-08-01"
+            }
+          }
         }
       ],
       "category": "quadro",
@@ -1147,6 +1217,47 @@
               "extraction_timestamp": "2026-09-12T00:00:00",
               "verification_status": "verified",
               "effective_from": "2021-01-01"
+            }
+          }
+        },
+        {
+          "code": "EDR_4_NOVEMBRE",
+          "description": "Elemento distinto della retribuzione per la soppressione del 4 novembre, lavoratori in servizio al 3 luglio 2013",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "3.47"
+              }
+            ]
+          },
+          "in_service_on": "2013-07-03",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "16",
+              "section": "Art. 12, Soppressione del 4 novembre dai giorni festivi",
+              "quote": "Ai lavoratori in servizio alla data di sottoscrizione del presente rinnovo è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a € 3 mensili al IV livello da riparametrare come da tabella seguente. Tale importo, da erogarsi a decorrere dal mese di agosto 2013, incide su tutti gli istituti legali e contrattuali."
+            },
+            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:28:51Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:28:51Z",
+              "review_id": "2026-12-23-ai-autoscuole-2023-clauses",
+              "effective_from": "2013-08-01"
             }
           }
         }
@@ -1342,6 +1453,47 @@
               "effective_from": "2021-01-01"
             }
           }
+        },
+        {
+          "code": "EDR_4_NOVEMBRE",
+          "description": "Elemento distinto della retribuzione per la soppressione del 4 novembre, lavoratori in servizio al 3 luglio 2013",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "3.00"
+              }
+            ]
+          },
+          "in_service_on": "2013-07-03",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "16",
+              "section": "Art. 12, Soppressione del 4 novembre dai giorni festivi",
+              "quote": "Ai lavoratori in servizio alla data di sottoscrizione del presente rinnovo è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a € 3 mensili al IV livello da riparametrare come da tabella seguente. Tale importo, da erogarsi a decorrere dal mese di agosto 2013, incide su tutti gli istituti legali e contrattuali."
+            },
+            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:28:51Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:28:51Z",
+              "review_id": "2026-12-23-ai-autoscuole-2023-clauses",
+              "effective_from": "2013-08-01"
+            }
+          }
         }
       ],
       "category": "impiegato",
@@ -1533,6 +1685,47 @@
               "extraction_timestamp": "2026-09-12T00:00:00",
               "verification_status": "verified",
               "effective_from": "2021-01-01"
+            }
+          }
+        },
+        {
+          "code": "EDR_4_NOVEMBRE",
+          "description": "Elemento distinto della retribuzione per la soppressione del 4 novembre, lavoratori in servizio al 3 luglio 2013",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "2.78"
+              }
+            ]
+          },
+          "in_service_on": "2013-07-03",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "16",
+              "section": "Art. 12, Soppressione del 4 novembre dai giorni festivi",
+              "quote": "Ai lavoratori in servizio alla data di sottoscrizione del presente rinnovo è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a € 3 mensili al IV livello da riparametrare come da tabella seguente. Tale importo, da erogarsi a decorrere dal mese di agosto 2013, incide su tutti gli istituti legali e contrattuali."
+            },
+            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:28:51Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:28:51Z",
+              "review_id": "2026-12-23-ai-autoscuole-2023-clauses",
+              "effective_from": "2013-08-01"
             }
           }
         }
@@ -1728,6 +1921,47 @@
               "effective_from": "2021-01-01"
             }
           }
+        },
+        {
+          "code": "EDR_4_NOVEMBRE",
+          "description": "Elemento distinto della retribuzione per la soppressione del 4 novembre, lavoratori in servizio al 3 luglio 2013",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "2.64"
+              }
+            ]
+          },
+          "in_service_on": "2013-07-03",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "16",
+              "section": "Art. 12, Soppressione del 4 novembre dai giorni festivi",
+              "quote": "Ai lavoratori in servizio alla data di sottoscrizione del presente rinnovo è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a € 3 mensili al IV livello da riparametrare come da tabella seguente. Tale importo, da erogarsi a decorrere dal mese di agosto 2013, incide su tutti gli istituti legali e contrattuali."
+            },
+            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:28:51Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:28:51Z",
+              "review_id": "2026-12-23-ai-autoscuole-2023-clauses",
+              "effective_from": "2013-08-01"
+            }
+          }
         }
       ],
       "category": "impiegato",
@@ -1921,6 +2155,47 @@
               "effective_from": "2021-01-01"
             }
           }
+        },
+        {
+          "code": "EDR_4_NOVEMBRE",
+          "description": "Elemento distinto della retribuzione per la soppressione del 4 novembre, lavoratori in servizio al 3 luglio 2013",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "2.22"
+              }
+            ]
+          },
+          "in_service_on": "2013-07-03",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "16",
+              "section": "Art. 12, Soppressione del 4 novembre dai giorni festivi",
+              "quote": "Ai lavoratori in servizio alla data di sottoscrizione del presente rinnovo è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a € 3 mensili al IV livello da riparametrare come da tabella seguente. Tale importo, da erogarsi a decorrere dal mese di agosto 2013, incide su tutti gli istituti legali e contrattuali."
+            },
+            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:28:51Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:28:51Z",
+              "review_id": "2026-12-23-ai-autoscuole-2023-clauses",
+              "effective_from": "2013-08-01"
+            }
+          }
         }
       ],
       "category": null,
@@ -2053,12 +2328,12 @@
   ],
   "ruleset": {
     "id": "ccnl/autoscuole-unasca",
-    "version": "2026.2",
+    "version": "2026.3",
     "effective_from": "2022-02-01",
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "2ae18f4b3d0d9aec0da619e951ff1a3d9ac3ffea8f1e067a9c39a32637e5b5a6",
+    "source_hash": "7930e493d523e6a45d78afdc659e5366988fac244d2818f6a859acc5fc019e60",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
@@ -2108,7 +2383,8 @@
           "verification_status": "verified",
           "review_id": "2026-12-22-ai-autoscuole-unasca-seniority-threshold"
         }
-      }
+      },
+      "after_probation": true
     },
     "parental_hourly": {
       "provenance": {
@@ -2453,6 +2729,50 @@
           "hour_threshold_per_week": "42"
         },
         {
+          "code": "OT_SABATO",
+          "description": "Lavoro del sabato con orario settimanale su 5 giorni",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-02-28",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "saturday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "18",
+              "section": "Art. 16 c. 9",
+              "quote": "Nelle aziende con orario settimanale distribuito su 5 giorni lavorativi, il lavoro prestato nella giornata del sabato sarà considerato straordinario feriale diurno con la maggiorazione del 40%."
+            },
+            "transformation": "The Saturday of a five-day week is the saturday kind of the overtime event, at 40% whatever the hours of the week; the 15%, 25% and 30% of c. 6 stay for the other weekday hours. On a six-day week the Saturday is a working day: its overtime is of the weekday kind.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:28:51Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:28:51Z",
+              "review_id": "2026-12-23-ai-autoscuole-2023-clauses",
+              "effective_from": "2023-02-28"
+            }
+          }
+        },
+        {
           "code": "OT_FERIALE_NOTTURNO",
           "description": "Straordinario feriale notturno",
           "kind": "percentage",
@@ -2663,25 +2983,37 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "autoscuole-unasca-2023-02-28",
-            "title": "CCNL Autoscuole, Scuole Nautiche e Studi di Consulenza Automobilistica, firmato il 28 febbraio 2023",
+            "document_id": "ccnl-autoscuole-2023",
+            "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
             "kind": "associazione",
             "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "published_on": "2023-02-28",
             "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
           },
-          "page": "15",
-          "section": "art. 11, comma 4",
-          "quote": "Per le festività di cui al punto b) cadenti di sabato o di domenica o in altre festività è dovuta, in aggiunta alla retribuzione mensile, la retribuzione globale di una giornata, calcolata ai sensi del comma 1 del successivo art.12."
+          "page": "15-16",
+          "section": "Art. 11 cc. 1, 2 e 4; art. 13 c. 3",
+          "quote": "2. Fermo restando il minimo di 12 festività, qualsiasi variazione in aumento, stabilita dall'autorità nell'elenco dei giorni festivi, si intenderà riportata nell'elenco di cui al punto b) di cui sopra. [...] 4. Per le festività di cui al punto b) cadenti di sabato o di domenica o in altre festività è dovuta, in aggiunta alla retribuzione mensile, la retribuzione globale di una giornata"
         },
-        "transformation": "L'art. 11, comma 4, paga le festività elencate all'art. 11, comma 1, lettera b), quando cadono di domenica, sabato o in altra festività: 1 e 6 gennaio, lunedì dopo Pasqua, 25 aprile, 1 maggio, 2 giugno, 15 agosto, 1 novembre, 8, 25 e 26 dicembre e festa del Patrono. L'art. 13, comma 3, definisce la quota giornaliera come retribuzione mensile divisa per 22 su cinque giorni o per 26 su sei giorni: i divisori dipendono quindi dai giorni settimanali, non da un divisore unico. Il 4 novembre è escluso dall'elenco; l'art. 12 prevede invece un distinto elemento retributivo mensile per i lavoratori aventi diritto. Il rinvio dell'art. 11 all'art. 12 è letterale nel PDF, ma la definizione della retribuzione giornaliera è all'art. 13, comma 3.",
+        "transformation": "The twelve holidays of c. 1 b), the patron saint among them, on a Saturday, on a Sunday or on another holiday: one day of the monthly pay, over 22 on a five-day week and over 26 on a six-day week (art. 13 c. 3; c. 4 recalls art. 12 c. 1 by a number of an earlier edition). C. 2 brings into the list any holiday the law adds: 4 October, a national holiday from 1 January 2026 (L. 151/2025). 4 November is not in the list: art. 12 pays the workers of 2013 a monthly element instead.",
         "extraction": {
           "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-14T00:00:00Z",
-          "effective_from": "2023-02-28",
-          "verification_status": "unverified"
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T01:28:51Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T01:28:51Z",
+          "review_id": "2026-12-23-ai-autoscuole-2023-clauses",
+          "effective_from": "2023-02-28"
         }
-      }
+      },
+      "added_from": [
+        {
+          "valid_from": "2026-01-01",
+          "holidays": [
+            "10-04"
+          ]
+        }
+      ]
     },
     "absence_rules": {
       "daily_divisor_method": "by_22",
@@ -2862,6 +3194,76 @@
           "verified_at": "2026-12-16T15:55:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-autoscuole-notice"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "net_basis": true,
+        "advanced": true,
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 91,
+                "rate": "0.5"
+              },
+              {
+                "day_from": 241,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 60,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 151,
+                "rate": "0.5"
+              },
+              {
+                "day_from": 361,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-autoscuole-2023",
+              "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+              "published_on": "2023-02-28",
+              "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+            },
+            "page": "24-25",
+            "section": "Art. 23 B cc. 5-6; art. 23 D, disposizioni economiche comuni, cc. 1-3 e 7",
+            "quote": "1) corresponsione dell'intera retribuzione globale mensile per 3 mesi e della metà di essa per altri 5 mesi, se aventi anzianità di servizio non superiore a 5 anni; 2) corresponsione dell'intera retribuzione globale mensile per 5 mesi e della metà di essa per altri 7, se aventi anzianità di servizio superiore a 5 anni. 2. Il trattamento sopra stabilito non si cumula con le indennità dovute dall'INPS e dall'INAIL ma le integra per differenza"
+          },
+          "transformation": "The treatment is common to sickness and work injury ('Malattia ed infortunio sul lavoro'). Full pay for 3 months and half for 5 up to five years of service, 5 and 7 months beyond, a month of 30 days as in the sickness rules: 90 and 240 days, 150 and 360. The waiting days are in full, no clause taking them out. C. 3 sets against it the indemnity 'aumentata figurativamente dall'incidenza contributiva a carico del dipendente': the INAIL share over one less the worker's INPS rate (net_basis). C. 7: the employer pays the whole treatment, the indemnity included, and c. 8 lets it recover the advance. Each injury is counted alone: B c. 6 keeps it out of the periods of the sickness. Not modelled: 'lavoratori non in prova' (c. 1), and the ratei and the ferie in the INAIL indemnity that c. 5 withholds when they are paid (the engine measures the INAIL share on the monthly pay alone, without them).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T01:28:51Z",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T01:28:51Z",
+            "review_id": "2026-12-23-ai-autoscuole-2023-clauses",
+            "effective_from": "2023-02-28"
+          }
         }
       }
     }
