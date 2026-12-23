@@ -46,6 +46,7 @@ from ccnl_engine.inputs import (
     PriorYearTaxFacts,
     SeniorityFact,
     SenioritySource,
+    TaxSector,
     WeeklyHours,
     WorkerCategory,
 )
@@ -125,6 +126,7 @@ def _not_production(ccnl_id: str) -> frozenset[Blocker]:
 #: production, so operational mode does not pay it.
 _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
     "autoscuole-unasca": frozenset(),
+    "aziende-termali-federterme": frozenset(),
     "chimica-farmaceutica-federchimica": _not_production(
         "chimica-farmaceutica-federchimica"
     ),
@@ -157,6 +159,7 @@ _SURTAX_PRIOR_THRESHOLD: Final[frozenset[Blocker]] = frozenset({
 #: comunale is a provisional zero.
 _UNDER_MILAN_THRESHOLD: Final = frozenset({
     "autoscuole-unasca",
+    "aziende-termali-federterme",
     "turismo-federalberghi",
     "pubblici-esercizi-fipe-angem",
     "studi-professionali-confprofessioni",
@@ -201,6 +204,7 @@ def engine() -> PayrollEngine:
 
 
 _CHIMICA = "chimica-farmaceutica-federchimica"
+_TERME = "aziende-termali-federterme"
 
 
 def _base_case(
@@ -234,6 +238,8 @@ def _base_case(
                 # Chimica: the premio di partecipazione in place of the
                 # elemento perequativo (renewal of 2015, p. 9).
                 second_level_premium=True if ccnl_id == _CHIMICA else None,
+                # Terme: INPS puts the spas in the terziario or the industria.
+                inps_sector=TaxSector.TERZIARIO if ccnl_id == _TERME else None,
                 contractual_funds=_FUNDS_PAID,
                 permit_carryover=False,
             ),

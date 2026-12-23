@@ -109,6 +109,8 @@ equal pay, which was typed into the program, so its pay and its INPS stay
 `pending`. `autoscuole-unasca_ordinary_month_own_table` runs the same worker
 on the pay table and the INPS row of the program, with nothing typed: it
 explains the base salary, the gross, the INPS totals, the TFR and the employer cost.
+`aziende-termali-federterme` has the same two packets, at level 3 and at level 1.
+Its CCNL has no pension fund (art. 76 II), so its `employer_cost` packet has none.
 
 The three ordinary months of domestic work run on the pay table and the INPS
 rows of the program: no amount was typed. The INPS band was, and the hours of
