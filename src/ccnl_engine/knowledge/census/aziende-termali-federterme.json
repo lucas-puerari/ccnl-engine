@@ -393,9 +393,11 @@
       "discriminant": "night impiegati 50%",
       "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected value-specific payroll test for night_work_impiegati; verify the cited bundle values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_termali_levels_text.py::test_the_ordinary_night_of_each_qualifica[impiegato-of-4]"
+      ],
+      "remediation": "Recheck the table of art. 24 when the text changes."
     },
     {
       "id": "night_work_operai",
@@ -408,9 +410,12 @@
       "discriminant": "night operai 45%",
       "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected value-specific payroll test for night_work_operai; verify the cited bundle values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_termali_levels_text.py::test_the_ordinary_night_of_each_qualifica[operaio-of-4]",
+        "tests/knowledge/ccnl_engine/employment/test_termali_levels_text.py::test_the_ordinary_night_of_each_qualifica[intermedio-of-2]"
+      ],
+      "remediation": "Recheck the table of art. 24 when the text changes."
     },
     {
       "id": "overtime_discontinuous_45",
@@ -444,7 +449,10 @@
         "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_impiegati_column[holiday]",
         "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_impiegati_column[night]",
         "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_ten_hours_of_overtime_on_the_rest_day[impiegato]",
-        "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_overtime_after_eight_hours_of_holiday_work[impiegato]"
+        "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_overtime_after_eight_hours_of_holiday_work[impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_impiegato_of_an_operai_level[day]",
+        "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_impiegato_of_an_operai_level[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_impiegato_of_an_operai_level[night]"
       ],
       "remediation": "Recheck the overtime table of art. 24 when the text changes."
     },
@@ -1246,11 +1254,19 @@
         "section": "Art. 15, nota a verbale"
       },
       "discriminant": "category determined from assignment and work profile",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#levels[*].category; work_rules.time_supplements.overtime_bands",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement or verify category determined from assignment and work profile with a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_termali_levels_text.py::test_the_sunday_premium_of_each_qualifica[operaio-of-4]",
+        "tests/knowledge/ccnl_engine/employment/test_termali_levels_text.py::test_the_sunday_premium_of_each_qualifica[impiegato-of-4]",
+        "tests/knowledge/ccnl_engine/employment/test_termali_levels_text.py::test_the_sunday_premium_of_each_qualifica[intermedio-of-2]",
+        "tests/knowledge/ccnl_engine/employment/test_termali_levels_text.py::test_the_sunday_premium_of_each_qualifica[intermedio-of-3]",
+        "tests/knowledge/ccnl_engine/employment/test_termali_levels_text.py::test_the_sunday_premium_of_each_qualifica[operaio-of-3]",
+        "tests/knowledge/ccnl_engine/employment/test_termali_levels_text.py::test_the_sunday_premium_of_each_qualifica[both-of-3]",
+        "tests/knowledge/ccnl_engine/employment/test_termali_levels_text.py::test_a_category_not_stated_is_asked_for[4]"
+      ],
+      "remediation": "The declared category and the role 'intermedio' select the premiums of art. 24 at levels 2 to 5; the INPS category of an intermedio is not in the CCNL."
     },
     {
       "id": "worker_category_quadri",
