@@ -7,7 +7,8 @@ at: the monthly pay of the hourly base over the days of the CCNL absence
 rule (:mod:`~ccnl_engine.absence.policies`).  The 10% is read on one day of
 pay whatever the days of the absence, up to three: the clause refers it to
 "la retribuzione giornaliera di fatto", not to the sum withheld, and the
-lower cap is the reading more favourable to the worker.
+lower cap is the reading more favourable to the worker.  Terme caps every
+fine at three hours of the hourly base (art. 62 II b).
 """
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.policies import DAILY_DIVISORS, verified_rules
+from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from decimal import Decimal
@@ -24,7 +26,7 @@ if TYPE_CHECKING:
     from ccnl_engine.personal_withholding.fine.models import FineCap
     from ccnl_engine.working_time.hourly.policies import HourlyBase, HourlyTerms
 
-__all__ = ["CcnlFineCap", "ccnl_cap", "daily_pay"]
+__all__ = ["CcnlFineCap", "cap_amount", "cap_name", "ccnl_cap", "daily_pay"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -46,8 +48,8 @@ def ccnl_cap(event: DisciplinaryFineEvent, terms: HourlyTerms) -> CcnlFineCap | 
 
     Returns:
         The cap of the reason of the fine, the one of the other fines when
-        the reason is not stated; ``None`` when the CCNL caps no fine of the
-        level.
+        the reason is not stated or has no cap of its own; ``None`` when the
+        CCNL caps no fine of the level.
     """
     work = None if terms.ccnl is None else terms.ccnl.work_rules
     caps = {
@@ -55,7 +57,7 @@ def ccnl_cap(event: DisciplinaryFineEvent, terms: HourlyTerms) -> CcnlFineCap | 
         for cap in (() if work is None else work.fine_caps)
         if terms.level_code in cap.levels
     }
-    rule = caps.get(bool(event.unjustified_absence))
+    rule = caps.get(bool(event.unjustified_absence), caps.get(False))
     if rule is None:
         return None
     unstated = event.unjustified_absence is None
@@ -76,3 +78,29 @@ def daily_pay(
         return None
     days = DAILY_DIVISORS.get(rules.daily_divisor_method)
     return None if days is None else base.monthly / days
+
+
+def cap_amount(
+    cap: FineCap, event: DisciplinaryFineEvent, terms: HourlyTerms, base: HourlyBase
+) -> Decimal | None:
+    """Return the most the fine may reach under ``cap``, to the cent.
+
+    Returns:
+        The hours of the cap at the hourly base, or its share of a day of
+        pay; ``None`` for a share without a verified daily rule.
+    """
+    if cap.hours is not None:
+        return money(cap.hours * base.rate)
+    day = daily_pay(event, terms, base)
+    return None if day is None else money((cap.daily_share or 0) * day)
+
+
+def cap_name(cap: FineCap) -> str:
+    """Return what ``cap`` measures, for a notice.
+
+    Returns:
+        The hours of pay, or the share of a day of pay.
+    """
+    if cap.hours is not None:
+        return f"{cap.hours} hours of pay"
+    return f"{cap.daily_share:.0%} of a day of pay"

@@ -148,7 +148,8 @@ the value from the CCNL, only from a rule whose source is verified:
 `hourly_base_method` names the elements of the worker's full-time monthly
 pay (the CCNL divisor is a full-time divisor; an apprentice's chain is
 reduced by the percentage): `minimo_tabellare` (base salary),
-`minimo_e_anzianita` (base salary and seniority, chimica art. 15 punto 1)
+`minimo_e_anzianita` (base salary and seniority, chimica art. 15 punto 1),
+`minimo_anzianita_e_contingenza` (the same with the contingenza, Terme art. 24)
 or `gross_incl_allowances` (base salary, seniority and every fixed
 allowance paid in cash). The individual elements of the worker
 (`Employment.individual_elements`: superminimi, merito, assegni ad
