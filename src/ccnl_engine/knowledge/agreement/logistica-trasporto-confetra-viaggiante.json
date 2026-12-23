@@ -801,6 +801,7 @@
           "permits"
         ],
         "default": "holiday",
+        "in_force_section_only": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -816,15 +817,15 @@
             "section": "Art. 60 c. 1 b) 12), c. 7 - Giorni festivi",
             "quote": "E’ facoltà dell’azienda sostituire per il personale viaggiante la festività del Santo Patrono del luogo dove si trova la sede, filiale o agenzia presso la quale il lavoratore presta la sua opera con 10 ore di permessi retribuiti in ragione di anno."
           },
-          "transformation": "Art. 60 c. 1 b) 12) lists the patron saint of the place of work among the holidays; c. 7 leaves the employer the faculty of replacing it, for the travelling staff, with 10 hours of paid permits a year. Choice 'holiday': the patron is a holiday (the base case of the text, and the default by maintainer decision of 2026-12-06). Choice 'permits': the patron day is a working day and pays no coincidence quota of art. 60 c. 2. The faculty is of Sezione prima: the art. 71 holidays of Sezione seconda (the legacy section, whose sickness and injury top-ups list the patron) are not affected.",
+          "transformation": "Art. 60 c. 1 b) 12) lists the patron saint of the place of work among the holidays; c. 7 leaves the employer the faculty of replacing it, for the travelling staff, with 10 hours of paid permits a year. Choice 'holiday': the patron is a holiday (the base case of the text, and the default by maintainer decision of 2026-12-06). Choice 'permits': the patron day is a working day and pays no coincidence quota of art. 60 c. 2. The faculty is of Sezione prima: the art. 71 holidays of Sezione seconda (the legacy section, whose sickness and injury top-ups list the patron) are not affected, and a firm of that section that states the permits is refused: art. 71 (p. 93) has no such faculty.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-06T00:00:00Z",
-            "verified_at": "2026-12-06T00:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T04:02:55Z",
+            "verified_at": "2026-12-23T04:02:55Z",
             "verification_status": "verified",
-            "verified_by": "claude-opus-5-5",
-            "review_id": "2026-12-06-ai-logistica-trasporto-confetra-viaggiante-patron-permits"
+            "verified_by": "claude-opus-5-6",
+            "review_id": "2026-12-23-ai-logistica-viaggiante-section-leave-options"
           }
         }
       },
@@ -8572,7 +8573,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "20f43bc96526057ba9d40d66ecd14bb7bbcff5c35424d76a52408ecfdc5e022c",
+    "source_hash": "bad672d39775d255d7ce706ccee7008b061fb52b88fa0dd55c495fe3c38b0984",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9359,15 +9360,15 @@
             "section": "Art. 61 c. 3 - Retribuzione; art. 24 c. 4 p. 45",
             "quote": "La retribuzione giornaliera del personale si ottiene dividendo la retribuzione mensile per 22. Per il personale non viaggiante, in caso di orario di lavoro settimanale distribuito su 6 giorni la retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 26. La retribuzione oraria si ottiene dividendo la retribuzione mensile per 168."
           },
-          "transformation": "The travelling staff has the daily pay over 22 (the 26 is for the non-travelling staff on six days) and the hourly pay over 168. Art. 24 c. 4 pays the ferie accrued and not taken at the end of the employment. The permit days and hours left at the end of the employment are paid at the same daily and hourly pay, in the run that closes it: maintainer decision of 2026-12-06 (general criterion: worker-favourable reading), the payment is due at once rather than at the next deadline.",
+          "transformation": "The travelling staff has the daily pay over 22 (the 26 is for the non-travelling staff on six days) and the hourly pay over 168. Art. 24 c. 4 pays the ferie accrued and not taken at the end of the employment. The permit days and hours left at the end of the employment are paid at the same daily and hourly pay, in the run that closes it: maintainer decision of 2026-12-06 (general criterion: worker-favourable reading), the payment is due at once rather than at the next deadline. An employer of Sezione seconda pays the ferie left at the same 1/22: art. 73 c. 5 (p. 94) sets its day at 1/26, which on the 22 working days a year of art. 24 c. 1 would lower the pay below that of the days taken, and the text does not say how the two are read together. The higher amount is kept (general criterion: worker-favourable reading).",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-06T00:00:00Z",
-            "verified_at": "2026-12-06T00:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T04:02:55Z",
+            "verified_at": "2026-12-23T04:02:55Z",
             "verification_status": "verified",
-            "verified_by": "claude-opus-5-5",
-            "review_id": "2026-12-06-ai-logistica-trasporto-confetra-viaggiante-leave-ledger"
+            "verified_by": "claude-opus-5-6",
+            "review_id": "2026-12-23-ai-logistica-viaggiante-section-leave-options"
           }
         }
       },
@@ -11062,6 +11063,29 @@
           "A run that does not state Employment.roles is now incomplete, as in the other CCNLs with a role allowance.",
           "Open in the text and read for the worker: the elemento perequativo of art. 38 is in the base; an apprentice takes the rate on the own pay, with the EPA whole.",
           "Known limits: in a sickness the indemnity is topped up with the rest of the pay, and the leave left at the termination counts it, where art. 61 c. 2 leaves it out of the retribuzione of Sezione prima: one flag of the engine covers the notice and the leave."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-logistica-viaggiante-section-leave-options",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What Sezione seconda says on the pay of the ferie left (arts. 24, 61 c. 3 and 73 c. 5) and on the patron holiday (arts. 60 c. 7 and 71) of the testo unico.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.termination",
+          "parameters.employer_options.patron_permits"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Sezione seconda, ferie left at the termination: the 1/22 of art. 61 c. 3 is kept over the 1/26 of art. 73 c. 5, which on 22 working days would lower the pay; both are now in the provenance. The amounts do not change.",
+          "A firm of Sezione seconda could replace the patron holiday with the 10 hours of permits of art. 60 c. 7, which art. 71 does not give it: now refused."
         ]
       },
       {
