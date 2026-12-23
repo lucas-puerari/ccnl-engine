@@ -271,7 +271,10 @@ twelve. An allowance paid twelve times a year adds no rateo, an EDR paid in
 the 13th and not in the 14th adds one, and the seniority none for an extra
 month it does not enter. It is taxed apart (art. 17 c. 1 lett. a
 TUIR), net of its employee INPS, at the rate of the TFR settlement of the
-run (art. 19 c. 2); its INPS is no deduction of the ordinary taxable.
+run (art. 19 c. 2); its INPS is no deduction of the ordinary taxable. That
+INPS is the share of the employee INPS of the run in proportion to the
+indemnity, not a second computation: an indemnity that is all the pay of the
+run takes the whole of it, and the ordinary taxable is zero.
 Without a TFR settlement taxed in the run, nothing is withheld on it and the
 run raises `notice_indemnity_tax_rate_unknown`. An employer that is not a
 withholding agent (a household, for the domestic CCNLs) withholds nothing on
