@@ -11,11 +11,20 @@
         "section": "Art. 31 I"
       },
       "discriminant": "160 hours annual leave",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.leave_rules.ferie_accrual",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute 160 hours annual leave; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_termali_leave_text.py::test_a_year_matures_the_leave_of_the_clauses",
+        "tests/knowledge/ccnl_engine/leave/test_termali_leave_text.py::test_a_hire_in_may_matures_by_each_rule[sixteen-days]",
+        "tests/knowledge/ccnl_engine/leave/test_termali_leave_text.py::test_a_hire_in_may_matures_by_each_rule[fifteen-days]",
+        "tests/knowledge/ccnl_engine/leave/test_termali_leave_text.py::test_a_hire_in_may_matures_by_each_rule[hired-on-the-ascension]",
+        "tests/knowledge/ccnl_engine/leave/test_termali_leave_text.py::test_leave_taken_keeps_the_pay_whole",
+        "tests/knowledge/ccnl_engine/leave/test_termali_leave_text.py::test_a_day_without_pay_loses_what_it_would_mature",
+        "tests/knowledge/ccnl_engine/leave/test_termali_leave_text.py::test_what_is_left_is_paid_by_the_hour[five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_termali_leave_text.py::test_what_is_left_is_paid_by_the_hour[six-days]"
+      ],
+      "remediation": "Recheck art. 31 (PDF p. 43) at the next renewal: 160 hours a year in twelfths, a month over 15 days whole"
     },
     {
       "id": "base_salary_apprentice_fifth",
@@ -559,11 +568,21 @@
         "section": "Art. 32"
       },
       "discriminant": "four abolished holidays paid days",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.leave_rules.permits.1",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute four abolished holidays paid days; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_termali_leave_text.py::test_a_year_matures_the_leave_of_the_clauses",
+        "tests/knowledge/ccnl_engine/leave/test_termali_leave_text.py::test_a_hire_in_may_matures_by_each_rule[sixteen-days]",
+        "tests/knowledge/ccnl_engine/leave/test_termali_leave_text.py::test_a_hire_in_may_matures_by_each_rule[fifteen-days]",
+        "tests/knowledge/ccnl_engine/leave/test_termali_leave_text.py::test_a_hire_in_may_matures_by_each_rule[hired-on-the-ascension]",
+        "tests/knowledge/ccnl_engine/leave/test_termali_leave_text.py::test_leave_taken_keeps_the_pay_whole",
+        "tests/knowledge/ccnl_engine/leave/test_termali_leave_text.py::test_a_day_without_pay_loses_what_it_would_mature",
+        "tests/knowledge/ccnl_engine/leave/test_termali_leave_text.py::test_what_is_left_is_paid_by_the_hour[five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_termali_leave_text.py::test_what_is_left_is_paid_by_the_hour[six-days]",
+        "tests/knowledge/ccnl_engine/leave/test_termali_leave_text.py::test_a_parental_leave_matures_the_rests"
+      ],
+      "remediation": "Recheck art. 32 (PDF pp. 43-44) at the next renewal: 8 hours for each of the four days of the employment"
     },
     {
       "id": "paid_leave_marriage",
@@ -589,11 +608,21 @@
         "section": "Art. 18 4 I"
       },
       "discriminant": "64 paid hours per year proportional",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.leave_rules.permits.0",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute 64 paid hours per year proportional; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_termali_leave_text.py::test_a_year_matures_the_leave_of_the_clauses",
+        "tests/knowledge/ccnl_engine/leave/test_termali_leave_text.py::test_a_hire_in_may_matures_by_each_rule[sixteen-days]",
+        "tests/knowledge/ccnl_engine/leave/test_termali_leave_text.py::test_a_hire_in_may_matures_by_each_rule[fifteen-days]",
+        "tests/knowledge/ccnl_engine/leave/test_termali_leave_text.py::test_a_hire_in_may_matures_by_each_rule[hired-on-the-ascension]",
+        "tests/knowledge/ccnl_engine/leave/test_termali_leave_text.py::test_leave_taken_keeps_the_pay_whole",
+        "tests/knowledge/ccnl_engine/leave/test_termali_leave_text.py::test_a_day_without_pay_loses_what_it_would_mature",
+        "tests/knowledge/ccnl_engine/leave/test_termali_leave_text.py::test_what_is_left_is_paid_by_the_hour[five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_termali_leave_text.py::test_what_is_left_is_paid_by_the_hour[six-days]",
+        "tests/knowledge/ccnl_engine/leave/test_termali_leave_text.py::test_a_parental_leave_matures_the_rests"
+      ],
+      "remediation": "Recheck art. 18 point 4 (PDF p. 33) at the next renewal: 64 hours a year in twelfths of whole months"
     },
     {
       "id": "paid_leave_student_exams",
@@ -694,11 +723,13 @@
         "section": "Art. 20 VIII"
       },
       "discriminant": "additional hours 4 days 25%",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.time_supplements.overtime_bands",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute additional hours 4 days 25%; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_termali_part_time_text.py::test_eight_hours_of_each_kind[added]"
+      ],
+      "remediation": "Recheck art. 20 VIII (PDF p. 35) at the next renewal: 25% on the hours added, up to 60 a year"
     },
     {
       "id": "part_time_elastic_hours_short",
@@ -709,11 +740,13 @@
         "section": "Art. 20 VIII"
       },
       "discriminant": "additional hours shorter notice 30%",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.time_supplements.overtime_bands",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute additional hours shorter notice 30%; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_termali_part_time_text.py::test_eight_hours_of_each_kind[added-short]"
+      ],
+      "remediation": "Recheck art. 20 VIII (PDF p. 35) at the next renewal: 30% on the hours added with less than four days of notice"
     },
     {
       "id": "part_time_elastic_schedule_4_days",
@@ -724,11 +757,13 @@
         "section": "Art. 20 V"
       },
       "discriminant": "schedule change 4 days 1.5%",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.time_supplements.overtime_bands",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute schedule change 4 days 1.5%; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_termali_part_time_text.py::test_eight_hours_of_each_kind[moved]"
+      ],
+      "remediation": "Recheck art. 20 V (PDF p. 35) at the next renewal: 1.5% on the hours moved"
     },
     {
       "id": "part_time_elastic_schedule_short",
@@ -739,11 +774,13 @@
         "section": "Art. 20 V"
       },
       "discriminant": "schedule change shorter notice 3%",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.time_supplements.overtime_bands",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute schedule change shorter notice 3%; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_termali_part_time_text.py::test_eight_hours_of_each_kind[moved-short]"
+      ],
+      "remediation": "Recheck art. 20 V (PDF p. 35) at the next renewal: 3% on the hours moved with less than four days of notice"
     },
     {
       "id": "part_time_proportional",
@@ -756,9 +793,11 @@
       "discriminant": "part-time pay proportional to hours",
       "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#levels.*.base_salary; src/ccnl_engine/compensation/element/services.py (weekly_hours / full_time_weekly_hours)",
       "calculation": "part_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected payroll test for this CCNL asserting proportional base pay and allowances at stated part-time hours; check Art. 20 XI 3 against the output."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_termali_part_time_text.py::test_the_pay_is_proportional"
+      ],
+      "remediation": "Recheck art. 20 XI 3 (PDF p. 36) at the next renewal: each element in proportion to the hours"
     },
     {
       "id": "seasonal_bonus_levels_1_3",
@@ -1022,11 +1061,13 @@
         "section": "Art. 20 XI D"
       },
       "discriminant": "first 60 additional hours ordinary pay",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.time_supplements.overtime_bands",
       "calculation": "supplementary_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute first 60 additional hours ordinary pay; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_termali_part_time_text.py::test_eight_hours_of_each_kind[supplementary]"
+      ],
+      "remediation": "Recheck art. 20 XI 3 D (PDF p. 36) at the next renewal: the normal hour, up to 60 a year"
     },
     {
       "id": "termination_notice_general",

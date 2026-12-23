@@ -33,6 +33,7 @@ from ccnl_engine.decision.models import (
 )
 from ccnl_engine.employment.full_time.rules import part_time_ratio
 from ccnl_engine.employment.inputs import FixedTerm, Permanent
+from ccnl_engine.leave.accrual.abolished.rules import festivities_served
 from ccnl_engine.leave.accrual.banked import accrue_banked
 from ccnl_engine.leave.accrual.patron import patron_permit_day
 from ccnl_engine.leave.accrual.rules import AccrualFacts, accrue_month, month_service
@@ -116,6 +117,7 @@ def _accrual_facts(ctx: RunContext) -> AccrualFacts:
         permit_service=permit_service(
             ccnl, request.contract_type, period, competence, suspended, known=known
         ),
+        festivities=festivities_served(competence, period, suspended),
         headcount=request.employer.headcount.value,
         hired_on=None if period is None else period.started_on,
         seniority_months=seniority_months_at(

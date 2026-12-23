@@ -91,6 +91,9 @@ class PermitRules(BaseModel):
             (Logistica art. 60 c. 7: "matureranno al momento della
             festività"), instead of a twelfth a month; the hours of any
             other employer accrue nothing.
+        abolished_festivities: Whether a quarter of the yearly hours accrues
+            on the day of each of the four festivities L. 54/1977 abolished
+            (Terme art. 32), instead of a twelfth a month.
         excluded_roles: Roles (``Employment.roles``) whose holders accrue
             none of the hours (Chimica art. 13 A: the reductions go to the
             "lavoratori giornalieri e turnisti non a ciclo continuo").
@@ -111,6 +114,7 @@ class PermitRules(BaseModel):
     extra_hours: tuple[PermitExtraHours, ...] = ()
     raises: tuple[PermitRaise, ...] = ()
     patron_day: bool = False
+    abolished_festivities: bool = False
     excluded_roles: tuple[str, ...] = ()
     provenance: RuleProvenance | None = None
 

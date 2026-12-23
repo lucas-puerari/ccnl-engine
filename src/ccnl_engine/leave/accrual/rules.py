@@ -24,6 +24,7 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.leave.accrual.abolished.rules import festivity_twelfths
 from ccnl_engine.leave.accrual.credit.rules import month_credit
 from ccnl_engine.leave.accrual.ramp import ramp_factor
 from ccnl_engine.leave.types import LeaveBucket
@@ -100,11 +101,10 @@ class AccrualFacts:
         apprentice_half: Whether an apprentice has served half the
             apprenticeship; ``None`` for any other worker.
         apprenticeship_over: Whether the worker is an apprentice whose
-            training has ended (the run continues it as a permanent
-            contract).
-        permit_service: Days served toward the permits when they differ
-            from :attr:`service` (a rest extension, Turismo art. 114 bis
-            c. 5), ``None`` otherwise.
+            training has ended (the run goes on as a permanent contract).
+        festivities: Abolished festivities of the month served.
+        permit_service: Days served toward the permits when they differ from
+            :attr:`service` (Turismo art. 114 bis c. 5), ``None`` otherwise.
     """
 
     year: int
@@ -125,6 +125,7 @@ class AccrualFacts:
     apprentice_half: bool | None = None
     apprenticeship_over: bool = False
     permit_service: MonthService | None = None
+    festivities: int = 0
 
     @property
     def last_day(self) -> date:
@@ -213,12 +214,14 @@ def _permit(
         The yearly hours of the employer size, times the share of a new
         hire and the part-time ratio of a bucket counted in hours, when the
         month is credited; the hours of a year at once on the patron day of
-        a bucket accrued then.
+        a bucket accrued then, a quarter on each abolished festivity.
     """
     if permit.patron_day:
         return (*_patron(permit, facts), before)
     service = facts.permit_service or facts.service
     credited, exact, summed = month_credit(permit.month_credit, service, before)
+    if permit.abolished_festivities:
+        credited, exact = festivity_twelfths(facts.festivities), service.known
     hours = permit.hours_for(
         facts.headcount,
         facts.full_time_week,

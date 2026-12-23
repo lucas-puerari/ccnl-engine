@@ -53,7 +53,9 @@ class WorkKind(StrEnum):
     SUNDAY = "sunday"
     SUPPLEMENTARE = "supplementare"
     ELASTICA_COLLOCAZIONE = "elastica_collocazione"
+    ELASTICA_COLLOCAZIONE_BREVE_PREAVVISO = "elastica_collocazione_breve_preavviso"
     ELASTICA_AUMENTO = "elastica_aumento"
+    ELASTICA_AUMENTO_BREVE_PREAVVISO = "elastica_aumento_breve_preavviso"
     PLURISETTIMANALE = "plurisettimanale"
     PLURISETTIMANALE_SABATO = "plurisettimanale_sabato"
     PLURISETTIMANALE_IMPROVVISO = "plurisettimanale_improvviso"
@@ -87,8 +89,7 @@ class OvertimeBand(BaseModel):
     ``False`` (Federmeccanica art. 7: a column for each); ``None``, to all;
     ``after_night_shift`` to that following a night shift of so many hours;
     ``role``, to an ``Employment.roles`` code, replacing the general band;
-    ``occasional`` to occasional overtime (``OvertimeEvent.non_occasional``
-    false) when ``True``, to the other when ``False``, to all when ``None``.
+    ``occasional`` alike (``OvertimeEvent.non_occasional`` is its contrary).
     ``hour_paid`` false pays the premium alone (Commercio art. 149, quadri).
     ``premium_on_actual_pay``: the individual elements count in the premium of
     an ``hour_only`` CCNL too (Commercio art. 96 and FIMAA art. 8).
@@ -183,9 +184,8 @@ class TimeSupplements(BaseModel):
     ``supplementary_excess`` the rate of the part-time supplementary hours
     past a share of the agreed annual hours (:class:`SupplementaryExcess`);
     ``multiweek_excess`` the points added to the multi-week premiums past a
-    threshold of hours (:class:`MultiweekExcess`); ``annual_limits`` the
-    yearly limits of the overtime and elastic hours (:class:`AnnualLimits`);
-    ``elastic_allowance`` the allowance agreed in place of clause premiums.
+    threshold of hours (:class:`MultiweekExcess`); ``annual_limits`` those of
+    the year (:class:`AnnualLimits`); ``elastic_allowance`` what replaces them.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
