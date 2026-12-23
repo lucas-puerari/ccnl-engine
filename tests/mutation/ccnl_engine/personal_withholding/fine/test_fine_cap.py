@@ -236,7 +236,7 @@ def test_the_law_caps_a_fine_under_a_higher_share_of_the_absence() -> None:
         bands=(AbsenceFineBand(days_to=5, share=Decimal("0.2")),),
         provenance=work.fine_caps[0].provenance,
     )
-    changed = work.model_copy(update={"absence_fine_cap": clause})
+    changed = work.model_copy(update={"absence_fine_cap": clause, "fine_caps": ()})
     effect = _handled(
         _CCNL.model_copy(update={"work_rules": changed}),
         DisciplinaryFineEvent(_DAY, Decimal(50), True, 5),

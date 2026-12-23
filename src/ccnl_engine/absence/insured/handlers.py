@@ -16,6 +16,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.base.rules import leave_base
+from ccnl_engine.absence.insured.count.rules import counted_from, first_day_notice
 from ccnl_engine.absence.insured.holiday.rules import leave_holidays
 from ccnl_engine.absence.insured.injury_hourly import with_hourly_injury
 from ccnl_engine.absence.insured.injury_integration import (
@@ -29,6 +30,7 @@ from ccnl_engine.absence.insured.inputs import (
     WorkInjuryEvent,
 )
 from ccnl_engine.absence.insured.posting.services import post_lines
+from ccnl_engine.absence.insured.probation.rules import probation_issues
 from ccnl_engine.absence.insured.rules import InsuredPay, maternity_pay
 from ccnl_engine.calendar.holiday.loaders import load_national_holidays
 from ccnl_engine.compensation.hourly.absence.handlers import post_absence
@@ -207,7 +209,7 @@ def _handle_maternity_leave(
     holidays, asked = leave_holidays(rules, span, terms.employer, terms.category)
     pay = maternity_pay(
         *span,
-        event.started_on,
+        counted_from(event),
         terms.pay,
         terms.rates.maternity,
         rules,
@@ -230,6 +232,9 @@ def _handle_maternity_leave(
     ]
     effect.issues = [] if modelled else [_not_modelled(MATERNITY)]
     effect.issues.extend((*base.issues, *asked, *terms.payer(MATERNITY)))
+    effect.issues.extend(
+        first_day_notice(event, rules, topped_up=bool(pay.integration))
+    )
     effect.limitations = base.limitations
     return effect
 
@@ -289,6 +294,7 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
     ]
     effect.issues = [] if rules is not None else [_not_modelled(INJURY)]
     effect.issues.extend(section_issues(rules, terms, span))
+    effect.issues.extend(probation_issues(rules, terms, event.injury_on))
     days = span_days(span[0], span[1], event.injury_on, 0)
     post_absence(effect, terms.absence, "injury", days, None, ctx)
     return effect

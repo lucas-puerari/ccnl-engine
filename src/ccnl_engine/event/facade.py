@@ -67,6 +67,7 @@ from ccnl_engine.working_time.inputs import (
     ShiftKind,
     ShiftWorkEvent,
 )
+from ccnl_engine.working_time.presence.inputs import PresenceWorkEvent
 from ccnl_engine.working_time.standby.inputs import StandbyEvent, StandbyKind
 from ccnl_engine.working_time.training.inputs import TrainingHoursEvent
 
@@ -105,6 +106,7 @@ __all__ = [
     "ParentalLeaveTaken",
     "PaternityLeaveEvent",
     "PollingDutyEvent",
+    "PresenceWorkEvent",
     "ShiftKind",
     "ShiftWorkEvent",
     "SickLeaveEvent",

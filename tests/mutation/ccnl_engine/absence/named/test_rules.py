@@ -1,0 +1,244 @@
+"""The leaves a CCNL keeps out of the seniority, by their reason."""
+
+from __future__ import annotations
+
+from dataclasses import replace
+from datetime import date
+from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
+
+import pytest
+from pydantic import ValidationError
+
+from ccnl_engine.absence.named.rules import (
+    leave_seniority_issue,
+    tfr_goes_on,
+    with_named_leaves,
+)
+from ccnl_engine.absence.paid import AbsenceReason
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.decision.models import CalculationStatus, IssueCause
+from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.events import AbsenceEvent, BonusEvent, WorkEvent
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    SeniorityFact,
+    SenioritySource,
+    WorkerCategory,
+)
+from ccnl_engine.period.services import bundled_policies, bundled_repository
+from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+from ccnl_engine.run.types import PeriodId
+from ccnl_engine.year.competence.services import calculate_competence_year
+from tests.unit.ccnl_engine.builders import year_plan
+
+if TYPE_CHECKING:
+    from ccnl_engine.period.context.services import RunContext
+
+_CCNL = load_ccnl("autoscuole-unasca")
+_LEAVE = AbsenceEvent(
+    date(2026, 6, 1),
+    Decimal(8),
+    end_date=date(2026, 6, 29),
+    reason="drug_rehabilitation",
+)
+_SENIORITY = SeniorityFact.since(date(2020, 1, 1), SenioritySource.EMPLOYER_RECORDS)
+
+
+def _context(
+    *events: WorkEvent, seniority: SeniorityFact | None = _SENIORITY
+) -> RunContext:
+    return cast(
+        "RunContext",
+        SimpleNamespace(
+            contract=SimpleNamespace(ccnl=_CCNL),
+            request=SimpleNamespace(
+                period_id=PeriodId(2026, 6), events=events, seniority=seniority
+            ),
+        ),
+    )
+
+
+def test_the_named_leave_suspends_the_accrual() -> None:
+    """Left out or stated, it is True; the other events are as they were."""
+    bonus = BonusEvent(date(2026, 6, 1), Decimal(100))
+    other = replace(_LEAVE, reason="other")
+    hours = replace(_LEAVE, reason=None, suspends_accrual=False)
+    stated = replace(_LEAVE, suspends_accrual=True)
+
+    events = with_named_leaves((bonus, _LEAVE, other, hours, stated), _CCNL)
+
+    assert events == (bonus, stated, other, hours, stated)
+
+
+def test_a_leave_paid_in_part_suspends_nothing() -> None:
+    """Confapi names the child sickness for its pay alone."""
+    event = replace(_LEAVE, reason="child_sickness", suspends_accrual=False)
+    assert with_named_leaves((event,), load_ccnl("metalmeccanico-confapi")) == (event,)
+
+
+@pytest.mark.parametrize(
+    "update", [{"work_rules": None}, {"absence_rules": None}], ids=["work", "absence"]
+)
+def test_a_ccnl_that_names_none(update: dict[str, None]) -> None:
+    """Without the rules the event is as it was."""
+    work = _CCNL.work_rules
+    assert work is not None
+    changed = (
+        update
+        if "work_rules" in update
+        else {"work_rules": work.model_copy(update=update)}
+    )
+    ccnl = _CCNL.model_copy(update=changed)
+    assert with_named_leaves((_LEAVE,), ccnl) == (_LEAVE,)
+
+
+def test_a_leave_said_to_accrue_is_refused() -> None:
+    """The caller cannot contradict the clause."""
+    with pytest.raises(InvalidInputError) as error:
+        with_named_leaves((replace(_LEAVE, suspends_accrual=False),), _CCNL)
+    assert error.value.field == "AbsenceEvent.suspends_accrual"
+    assert error.value.feature == "absence"
+    assert str(error.value).startswith(
+        "AbsenceEvent.suspends_accrual is False for the leave 'drug_rehabilitation', "
+        "which the CCNL keeps out of the seniority: leave it out or state True"
+    )
+
+
+def test_the_notice() -> None:
+    """It names the leave and its end, and blocks nothing."""
+    other = replace(_LEAVE, reason="other")
+    issue = leave_seniority_issue(_context(other, _LEAVE))
+
+    assert issue is not None
+    assert (issue.code, issue.capability) == ("leave_in_seniority", "seniority")
+    assert (issue.status, issue.cause, issue.blocks) == (
+        CalculationStatus.PROVISIONAL,
+        IssueCause.CONDITION,
+        False,
+    )
+    assert issue.message == (
+        "the leave 'drug_rehabilitation' ended on 2026-06-29 is out of the "
+        "seniority: state Employment.seniority without its months, or the "
+        "increments and the notice count them"
+    )
+    assert issue.source is not None
+    assert issue.source.page == "25, 26, 27"
+
+
+def test_the_notice_of_a_leave_with_the_tfr() -> None:
+    """The notice indemnity keeps the months: the increments alone lose them."""
+    event = replace(_LEAVE, reason="suspension_after_leave")
+    issue = leave_seniority_issue(_context(event))
+    assert issue is not None
+    assert issue.message.endswith("without its months, or the increments count them")
+
+
+def test_no_notice_while_the_leave_may_go_on() -> None:
+    """To the last day of the month, or without a seniority to correct."""
+    on = replace(_LEAVE, end_date=date(2026, 6, 30))
+    assert leave_seniority_issue(_context(on)) is None
+    assert leave_seniority_issue(_context(on, _LEAVE)) is not None
+    assert leave_seniority_issue(_context(_LEAVE, seniority=None)) is None
+    assert leave_seniority_issue(_context()) is None
+
+
+@pytest.mark.parametrize(
+    "fields",
+    [
+        {},
+        {
+            "suspends_accrual": True,
+            "shares": [{"valid_from": "2026-01-01", "share": "0.5"}],
+        },
+    ],
+    ids=["none", "both"],
+)
+def test_a_reason_has_one_effect(fields: dict[str, object]) -> None:
+    """Paid in part or out of the seniority."""
+    provenance = RuleProvenance(status=ProvenanceStatus.MISSING)
+    with pytest.raises(ValidationError, match="one of the two"):
+        AbsenceReason.model_validate({
+            "reason": "leave",
+            "provenance": provenance,
+            **fields,
+        })
+
+
+@pytest.mark.parametrize(
+    ("reason", "suspends", "thirteenth"),
+    [("other", False, "1649.81"), ("drug_rehabilitation", None, "1512.32")],
+    ids=["other", "named"],
+)
+def test_the_13th_of_a_year_with_the_leave(
+    reason: str, suspends: bool | None, thirteenth: str
+) -> None:
+    """March on leave takes a twelfth off the 13th without the caller saying so.
+
+    Level 4 in December 2026: 1197.07 + 442.41 + 10.33 = 1649.81; at 11/12,
+    each rounded, 1097.31 + 405.54 + 9.47 = 1512.32.
+    """
+    march = AbsenceEvent(
+        date(2026, 3, 2),
+        Decimal("163.8"),
+        end_date=date(2026, 3, 31),
+        working_days=21,
+        suspends_accrual=suspends,
+        no_pay_due=True,
+        reason=reason,
+    )
+    hired = date(2025, 1, 1)
+    year = calculate_competence_year(
+        year_plan(
+            2026,
+            "autoscuole-unasca",
+            "4",
+            events={3: (march,)},
+            category=WorkerCategory.IMPIEGATO,
+            employment_period=EmploymentPeriod(hired, None),
+        ),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+    (run,) = (
+        r
+        for r in year.period_results
+        if r.run is not None and r.run.run_kind.value == "thirteenth"
+    )
+    assert run.period_gross == Decimal(thirteenth)
+
+
+def test_the_tfr_is_of_a_suspending_reason() -> None:
+    """A reason paid in part has no TFR of its own."""
+    with pytest.raises(ValidationError, match="tfr_accrues is for a reason"):
+        AbsenceReason.model_validate({
+            "reason": "leave",
+            "shares": [{"valid_from": "2026-01-01", "share": "0.5"}],
+            "tfr_accrues": True,
+            "provenance": RuleProvenance(status=ProvenanceStatus.MISSING),
+        })
+
+
+@pytest.mark.parametrize(
+    ("event", "goes_on"),
+    [
+        (
+            AbsenceEvent(date(2026, 6, 1), Decimal(8), reason="suspension_after_leave"),
+            True,
+        ),
+        (
+            AbsenceEvent(date(2026, 6, 1), Decimal(8), reason="leave_after_comporto"),
+            False,
+        ),
+        (AbsenceEvent(date(2026, 6, 1), Decimal(8), reason="other"), False),
+        (BonusEvent(date(2026, 6, 1), Decimal(100)), False),
+    ],
+    ids=["suspension", "leave", "unnamed", "bonus"],
+)
+def test_the_tfr_goes_on_in_the_suspension_alone(
+    event: WorkEvent, goes_on: bool
+) -> None:
+    """Art. 23 A c. 11: past the leave, never during it."""
+    assert tfr_goes_on(_CCNL, event) is goes_on
+    assert tfr_goes_on(None, event) is False

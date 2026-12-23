@@ -33,6 +33,7 @@ from ccnl_engine.working_time.inputs import (
     OvertimeEvent,
     ShiftWorkEvent,
 )
+from ccnl_engine.working_time.presence.inputs import PresenceWorkEvent
 from ccnl_engine.working_time.standby.inputs import StandbyEvent
 
 if TYPE_CHECKING:
@@ -62,6 +63,7 @@ WORK_DAY_EVENTS = (
     LeaveTakenEvent,
     NightShiftEvent,
     OvertimeEvent,
+    PresenceWorkEvent,
     ShiftWorkEvent,
     StandbyEvent,
     StudyPermitEvent,

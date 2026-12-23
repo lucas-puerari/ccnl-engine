@@ -9,7 +9,7 @@ whether the superminimo enters the hourly base (work_rules.time_supplements
 | CCNL | Monthly base / divisor | Multiplier | Superminimo in | Without | With |
 |---|---|---:|---|---:|---:|
 | chimica (art. 15 punto 1) | 2360.26 / 175 | 1.10 | both | 29.67 | 32.19 |
-| turismo (art. 148) | 1660.69 / 172 | 1.30 | neither | 25.10 | 25.10 |
+| turismo (arts. 148, 151) | 1660.69 / 172 | 1.30 | both | 25.10 | 28.13 |
 | FIPE (art. 157) | 1757.14 / 172 | 1.30 | neither | 26.56 | 26.56 |
 | terziario (art. 149) | 1781.68 / 168 | 1.15 | hour only | 24.39 | 26.77 |
 | confapi (art. 38) | (2195.87 + EDR 10.33) / 173 | 1.20 | both | 30.61 | 33.38 |
@@ -87,7 +87,7 @@ def _overtime(ccnl_id: str, level: str, *, with_element: bool) -> Decimal:
     ("ccnl_id", "level", "without", "with_"),
     [
         ("chimica-farmaceutica-federchimica", "D1", "29.67", "32.19"),
-        ("turismo-federalberghi", "4", "25.10", "25.10"),
+        ("turismo-federalberghi", "4", "25.10", "28.13"),
         ("pubblici-esercizi-fipe-angem", "3", "26.56", "26.56"),
         ("terziario-confesercenti", "IV", "24.39", "26.77"),
         ("metalmeccanico-confapi", "5", "30.61", "33.38"),

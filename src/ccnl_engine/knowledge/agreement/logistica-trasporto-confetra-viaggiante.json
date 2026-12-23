@@ -8577,7 +8577,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "0c71768de65a0f923cd10b4f4e9af2013facad4b5b6d6f1748aae51f8774027b",
+    "source_hash": "e1cb06ecdedf4a92ebdcdc454545aef257e8531d9660ea58697e491246ba41e5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9174,37 +9174,6 @@
           "verified_at": "2026-10-11T19:57:35Z",
           "review_id": "2026-10-11-ai"
         }
-      }
-    },
-    "legacy_section_absence_rules": {
-      "daily_divisor_method": "by_26",
-      "daily_hours": null,
-      "provenance": {
-        "status": "verified",
-        "location": {
-          "source_document": {
-            "document_id": "ccnl-logistica-testo-unico-2025",
-            "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
-            "kind": "associazione",
-            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
-            "published_on": "2025-09-25",
-            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
-          },
-          "page": "94",
-          "section": "Art. 73 c. 5 (Sezione seconda)",
-          "quote": "La quota oraria di retribuzione è fissata nella misura di 1/168 mentre quella giornaliera è fissata nella misura di 1/26."
-        },
-        "extraction": {
-          "method": "ai",
-          "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T06:19:39Z",
-          "verification_status": "verified",
-          "effective_from": "2023-05-01",
-          "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T06:19:39Z",
-          "review_id": "2026-12-23-ai-logistica-viaggiante-section-day"
-        },
-        "transformation": "An employer of Sezione seconda divides the month by 26 wherever the CCNL pays or deducts a day: absences, sick and insured days, polling days, a month partly employed or with a change of level. Art. 61 c. 3 (1/22) is of Sezione prima. A day of ferie left at the termination is 1/22: art. 24 c. 1 counts the 22 days without the Saturday, which the 26 count."
       }
     },
     "leave_rules": {
@@ -9944,7 +9913,7 @@
           "verification_status": "verified",
           "review_id": "2026-12-18-ai-logistica-travel-six-hours"
         },
-        "transformation": "Territorio nazionale 23.80, 35.02, 43.16 and estero 31.94, 45.05, 62.49 for 6-12, 12-18, 18-24 hours away (c. 3); six hours or less no allowance (c. 8: 'qualora la durata del servizio non superi nel complesso le sei ore continuative'), so the first band starts above 6 hours. C. 7: 'Le differenze in più rispetto ai valori esenti dall'IRPEF hanno natura retributiva e sono computabili esclusivamente nel T.F.R.': the part above the exemption enters the TFR base (above_exempt). Art. 16 c. 1 (p. 40): 'una indennità di euro 0,93 per ciascuna indennità di trasferta da 18 a 24 ore [...] L'indennità di lavoro notturno ha natura retributiva e viene computata esclusivamente ai fini del T.F.R.': 0.93 for each day of 18 hours or more, taxable and in the TFR base. Not modelled: the same allowance for a shorter trasferta overlapping the night hours. Art. 16 also pays the 0.93 for each trasferta allowance of an absence overlapping, even in part, the night hours (TravelAllowanceEvent.night_overlap).",
+        "transformation": "Territorio nazionale 23.80, 35.02, 43.16 and estero 31.94, 45.05, 62.49 for 6-12, 12-18, 18-24 hours away (c. 3); six hours or less no allowance (c. 8: 'qualora la durata del servizio non superi nel complesso le sei ore continuative'), so the first band starts above 6 hours. C. 7: 'Le differenze in più rispetto ai valori esenti dall'IRPEF hanno natura retributiva e sono computabili esclusivamente nel T.F.R.': the part above the exemption enters the TFR base (above_exempt). Art. 16 c. 1 (p. 40): 'una indennità di euro 0,93 per ciascuna indennità di trasferta da 18 a 24 ore [...] L'indennità di lavoro notturno ha natura retributiva e viene computata esclusivamente ai fini del T.F.R.': 0.93 for each day of 18 hours or more, taxable and in the TFR base. Art. 16 also pays the 0.93 for each trasferta allowance of an absence overlapping, even in part, the night hours (TravelAllowanceEvent.night_overlap).",
         "note": "Not modelled: the hours abroad and in Italy of one day cumulated (c. 5), and the sum of several short services (c. 9): the caller states the hours of the span."
       },
       "night_allowance": {
@@ -10133,6 +10102,69 @@
       },
       "reference": "month",
       "payments": 14
+    },
+    "supplement_tfr": {
+      "overtime": "excluded",
+      "premiums": "excluded",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-logistica-testo-unico-2025",
+            "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+            "kind": "associazione",
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "published_on": "2025-09-25",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          "page": "54",
+          "section": "Art. 37 c. 2 - Trattamento di fine rapporto",
+          "quote": "La retribuzione annua da prendere in considerazione agli effetti del T.F.R. è quella composta tassativamente dai seguenti elementi"
+        },
+        "transformation": "Art. 37 c. 2 is a closed list ('tassativamente') and names neither the overtime nor the premiums of arts. 9, 10, 12, 13 and 56: all out, regular or not. The 'indennità di lavoro notturno a norma del precedente art. 16' of the list is the 0.93 of the travelling staff (p. 40), paid and counted by TravelAllowanceEvent, not the night premium of art. 12.",
+        "note": "Read on the text layer. Cass. order 30331 of 17 November 2025 (read in full in a republication) holds that a list of some pays does not by itself leave the others out: it needs an express will. Taken: 'composta tassativamente' is that will. The other reading, a list that is only an example, would put the regular premiums in. Eight regular hours of holiday work of an I110 (123.47) would then add 9.15 to the 128.68 of the month; the night premium of art. 12 is 0% for the travelling staff.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T07:09:02Z",
+          "effective_from": "2025-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T07:09:02Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-supplement-tfr"
+        }
+      }
+    },
+    "legacy_section_absence_rules": {
+      "daily_divisor_method": "by_26",
+      "daily_hours": null,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-logistica-testo-unico-2025",
+            "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+            "kind": "associazione",
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "published_on": "2025-09-25",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          "page": "94",
+          "section": "Art. 73 c. 5 (Sezione seconda)",
+          "quote": "La quota oraria di retribuzione è fissata nella misura di 1/168 mentre quella giornaliera è fissata nella misura di 1/26."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T06:19:39Z",
+          "verification_status": "verified",
+          "effective_from": "2023-05-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T06:19:39Z",
+          "review_id": "2026-12-23-ai-logistica-viaggiante-section-day"
+        },
+        "transformation": "An employer of Sezione seconda divides the month by 26 wherever the CCNL pays or deducts a day: absences, sick and insured days, polling days, a month partly employed or with a change of level. Art. 61 c. 3 (1/22) is of Sezione prima. A day of ferie left at the termination is 1/22: art. 24 c. 1 counts the 22 days without the Saturday, which the 26 count."
+      }
     }
   },
   "verification": {
@@ -11199,6 +11231,28 @@
           "The section prints its own levels for the travelling staff (art. 71 c. 6, p. 94: C3 to G1) and art. 73 c. 5 has no exception for them.",
           "An employer that does not state its section is now asked for it when the run divides the month by days.",
           "The ferie left at the termination stay at 1/22: the reason now rests on art. 24 cc. 1 and 1 bis and art. 24 bis a), which count the days without or with the Saturday. No amount changes."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-supplement-tfr",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime and premiums in the TFR base: Art. 37 c. 2 - Trattamento di fine rapporto (p. 54).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.supplement_tfr"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Every overtime and premium stayed out of the TFR base, with a notice that the clause was not read.",
+          "Art. 37 c. 2 is a closed list ('tassativamente') and names neither the overtime nor the premiums of arts. 9, 10, 12, 13 and 56: all out, regular or not. The 'indennità di lavoro notturno a norma del precedente art. 16' of the list is the 0.93 of the travelling staff (p. 40), paid and counted by TravelAllowanceEvent, not the night premium of art. 12."
         ]
       }
     ],

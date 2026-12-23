@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-07-22 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2028-06-01 |
 
 ## Review history
@@ -78,6 +78,7 @@ fatte salve diverse intese fra le Parti contraenti. |
 | 2026-12-19 | claude-opus-5-5 (ai) | The Dircoop Open health fund of art. 16 and Allegati 6 and 6-bis. | corrected | The bundle had no health fund. Art. 16 and Allegato 6 set Dircoop Open at 156 EUR a year from October 2017, 180 from 2025, 215.4 from 2026, 243 from 2027 and 270.6 from 2028, all from the employer. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 7 of the CCNL of 22 July 2025 (PDF p. 101), the banca ore. | corrected | The bundle had no rule for the overtime hours the worker banks: art. 7 pays 'la maggiorazione onnicomprensiva pari al 50% di quella prevista', the hours going to the Conto ore. |
 | 2026-12-22 | claude-opus-5-6 (ai) | The daily hour threshold of the overtime bands: which hours of the day it counts. | corrected | Art. 7 (p. 100): overtime is the work 'eseguito dopo l'orario giornaliero', so the 'prime due ore' (25%, turnisti at night 40%) and the 'ore successive' (30%, 45%) are those of a day; the engine now places them from the events of the day.<br>Saturday overtime (p. 100) had no band and took the weekday one: past two hours the clause pays 50%, not 30%. OT_SABATO and OT_SABATO_OLTRE_2_ORE added. |
+| 2026-12-23 | claude-opus-5-6 (ai) | 4 October in the list of the holidays, edition of February 2026, PDF p. 102. | confirmed | 4 October searched on 23 December 2026: the edition of February 2026 (PDF p. 102, sha256 50e98d09...) has a closed list of holidays without it. |
 
 ## Salary table
 
