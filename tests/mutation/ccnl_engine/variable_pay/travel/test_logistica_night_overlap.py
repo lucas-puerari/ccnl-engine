@@ -33,7 +33,7 @@ from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 _DAY = date(2026, 3, 10)
 
 
-def _night(hours: str, overlap: bool | None) -> object:
+def _night(hours: str, overlap: bool | None, level: str = "C3") -> object:
     event = TravelAllowanceEvent(
         event_date=_DAY,
         days=1,
@@ -48,7 +48,7 @@ def _night(hours: str, overlap: bool | None) -> object:
         payment_date=date(2026, 3, 28),
         ccnl_id="logistica-trasporto-confetra-viaggiante",
         roles=frozenset(),
-        level_code="C3",
+        level_code=level,
         opening_state=PeriodState.zero(),
         events=(event,),
     )
@@ -81,3 +81,8 @@ def test_under_18_hours_the_overlap_must_be_stated() -> None:
     """A trasferta under 18 hours without the night fact is refused."""
     with pytest.raises(MissingRuleError, match="night_overlap"):
         _night("10", None)
+
+
+def test_a_rider_has_no_night_allowance() -> None:
+    """Art. 6: no trasferta, so none of the 0.93 that goes with each."""
+    assert str(_night("20", None, "L116")) == "0"
