@@ -12,8 +12,8 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | terziario | 44 | 5 131 055 | 0 | 757 | 2499 | 4 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
 | industria | 47 | 5 087 600 | 0 | 1335 | 3951 | 13 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 1 800 000 | 0 | 20 | 112 | 0 | `lavoro-domestico-non-convivente` |
-| artigianato | 8 | 1 244 505 | 0 | 164 | 460 | 2 | `metalmeccanico-artigianato` |
-| agricoltura | 8 | 748 860 | 0 | 74 | 298 | 5 | `operai-agricoli-florovivaisti` |
+| artigianato | 8 | 1 244 505 | 0 | 163 | 462 | 2 | `metalmeccanico-artigianato` |
+| agricoltura | 8 | 748 860 | 0 | 77 | 295 | 5 | `operai-agricoli-florovivaisti` |
 | edilizia | 4 | 710 000 | 0 | 66 | 260 | 0 | `edilizia-ance` |
 | credito | 3 | 348 000 | 0 | 21 | 149 | 0 | `bancari-abi` |
 | spettacolo | 4 | 8 300 | 0 | 18 | 224 | 1 | none |
@@ -154,7 +154,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`edilizia-artigianato-cna`](../contracts/edilizia-artigianato-cna.md) | 350 000 | exploratory | 0 | 40 | 53 | party or official | none | none |
 | [`metalmeccanico-artigianato`](../contracts/metalmeccanico-artigianato.md) (anchor) | 350 000 | exploratory | 0 | 14 | 76 | party or official | maintainer | 2027-01-31 |
 | [`tessile-moda-artigianato-confartigianato`](../contracts/tessile-moda-artigianato-confartigianato.md) | 120 000 | exploratory | 0 | 8 | 89 | aggregator | none | none |
-| [`acconciatura-estetica-confartigianato`](../contracts/acconciatura-estetica-confartigianato.md) | 95 000 | exploratory | 0 | 10 | 26 | party or official | none | none |
+| [`acconciatura-estetica-confartigianato`](../contracts/acconciatura-estetica-confartigianato.md) | 95 000 | exploratory | 0 | 9 | 28 | party or official | none | none |
 | [`legno-lapidei-artigianato-confartigianato`](../contracts/legno-lapidei-artigianato-confartigianato.md) | 95 000 | exploratory | 0 | 3 | 75 | aggregator | none | none |
 | [`panificazione-artigianato-confartigianato`](../contracts/panificazione-artigianato-confartigianato.md) | 90 000 | exploratory | 0 | 47 | 6 | party or official | maintainer | 2027-01-31 |
 | [`pulizia-artigianato-confartigianato`](../contracts/pulizia-artigianato-confartigianato.md) | 84 505 | exploratory | 0 | 33 | 93 | party or official | none | none |

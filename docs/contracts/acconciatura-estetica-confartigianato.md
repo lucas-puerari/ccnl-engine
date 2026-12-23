@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 26 verified / 10 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 28 verified / 9 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-05-20 |
-| **Last review** | 2026-12-11 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2026-10-01 |
 
 ## Review history
@@ -71,6 +71,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:night]: the bundle already has a night band; bands[1:holiday]: the bundle already has a holiday band; bands[2:rest_day]: the bundle already has a rest_day band; bands[3:sunday]: the bundle already has a sunday band; travel: kind none applied by hand; none.shift_work: skipped.<br>Night band U_NIGHT_0: hours_paid_apart set to false. Art. 14 (PDF p. 22) fixes 40 weekly hours and the hourly pay as the monthly pay divided by 173, so an ordinary night hour is already in the monthly pay; art. 16 (PDF p. 23) adds 35%, not a second hourly pay. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The INPS rates of the artigianato employees against the INPS tables of 2007 and 2013 and circ. 70/2023. | corrected | The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). |
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 38 notice, verbale integrativo of 21 May 2024, PDF p. 3. | confirmed | Read on the OCR of the page: 20 working days for levels 1-3, 15 for level 4, from any day of the month, for a dismissal or a resignation. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Overtime: art. 16, PDF p. 23 (page image). | corrected | Overtime on a Sunday with the rest on another day took the 25%: the Sunday is festivo, 50%.<br>Night overtime on a holiday had no rate and was refused: 50%.<br>25% and 50% match the text; they were cited to a secondary table. |
 
 ## Salary table
 
