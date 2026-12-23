@@ -69,9 +69,10 @@ def _run(
 
 def _sanimpresa(result: PeriodResult) -> dict[str, Decimal]:
     return {
-        e.entry_id.split("_2026-")[0] + e.entry_id.rsplit("regular", 1)[1]: e.amount
+        e.entry_id.removeprefix("allowance_").split("_2026-")[0]
+        + e.entry_id.rsplit("regular", 1)[1]: e.amount
         for e in result.ledger_entries
-        if e.entry_id.startswith("sanimpresa")
+        if e.entry_id.removeprefix("allowance_").startswith("sanimpresa")
     }
 
 
@@ -103,7 +104,11 @@ def test_the_quota_of_the_work_in_lazio(
 def test_the_element_is_paid_on_the_extra_months() -> None:
     """Art. 108: 'per quattordici mensilità': the thirteenth carries it too."""
     entries = _run("IT-RM", _FUNDS, PayrollRun.thirteenth(2026, 12)).ledger_entries
-    element = [e.amount for e in entries if e.entry_id.startswith("sanimpresa")]
+    element = [
+        e.amount
+        for e in entries
+        if e.entry_id.removeprefix("allowance_").startswith("sanimpresa")
+    ]
 
     assert element == [Decimal("19.00")]
 

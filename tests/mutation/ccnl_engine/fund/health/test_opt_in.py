@@ -87,6 +87,27 @@ def test_an_unstated_choice_posts_nothing_for_fasa() -> None:
     assert "fasa" in issue.message
 
 
+def test_the_issue_names_every_fund_waiting_for_the_choice() -> None:
+    """Two funds with a choice: one issue of the fund capability names both."""
+    second = _MATERNITY.model_copy(update={"opt_in_from": _FASA.opt_in_from})
+    ctx = SimpleNamespace(
+        contract=SimpleNamespace(tctx=SimpleNamespace(competence=date(2029, 6, 1))),
+        request=SimpleNamespace(fund_opt_ins=None),
+    )
+
+    outcome = with_opt_ins(
+        cast("RunContext", ctx), (_FASA, second), _PAID, lambda *_: FundOutcome()
+    )
+
+    (issue,) = outcome.issues
+    assert issue.capability == "contractual_funds"
+    assert issue.message == (
+        "the worker of the funds cassa_maternita, fasa chooses whether to pay "
+        "their worker share, and without it leaves them: nothing is posted for "
+        "them; state Employment.fund_opt_ins"
+    )
+
+
 def test_an_employer_outside_fasa_asks_no_choice() -> None:
     """The EDR path: no worker is enrolled, so no choice is read."""
     seen, outcome = _posted(date(2029, 6, 1), None, frozenset({"cassa_maternita"}))
