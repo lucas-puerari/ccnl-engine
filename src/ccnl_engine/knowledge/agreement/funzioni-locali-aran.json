@@ -1359,7 +1359,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
     "verification_status": "unverified",
-    "source_hash": "4012d34a2891406b0042dfed0efca164fceb99818fdb6faf0f4b606776aeb64a",
+    "source_hash": "283c5c2a0e4b56d2a5cd68b0523d9525ec84a362530765b8dbbbe736f8a154e7",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2042,7 +2042,7 @@
           "section": "Art. 39, commi 1–4 e 9",
           "quote": "a) due mesi per dipendenti con anzianità di servizio fino a cinque anni; b) tre mesi per dipendenti con anzianità di servizio fino a dieci anni; c) quattro mesi per dipendenti con anzianità di servizio oltre dieci anni. 2. In caso di dimissioni del dipendente i termini di cui al comma 1 sono ridotti alla metà. 3. I termini di preavviso decorrono dal giorno successivo a quello di comunicazione della risoluzione del rapporto di lavoro."
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. A start day the text does not set is read as the day after the notice; the ratei of the extra months and the TFR treatment are set only where the text states them.",
+        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. A start day the text does not set is read as the day after the notice. C. 9 (p. 56) lists the pay of the indemnity and names 'il rateo della tredicesima mensilità maturato'. The other items it names (family allowance, indennità di comparto, the items already in the TFR) count as far as the run knows them. The notice is computed in the service 'a tutti gli effetti', which does not name the indemnity in the TFR base: tfr_base unset, out of it.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -2288,6 +2288,27 @@
         ],
         "rechecks": [
           "2026-11-07-ai-fl-2025-2027"
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-funzioni-locali-aran-notice-ratei",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 39 cc. 4, 7 and 9 (PDF p. 56): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+            "sha256": "b08e21d819f677203e914f4925afbdf0dcd916fc92c1cdb260a1144f4656cd08"
+          }
+        ],
+        "findings": [
+          "The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause names the rateo of the 13th. The amount does not change."
         ]
       }
     ],

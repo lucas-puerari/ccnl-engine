@@ -611,6 +611,27 @@
         "findings": [
           "The enrolment fee of art. 15, 11.88 EUR of the employer and 3.62 of the worker, was recorded as not modelled: it is now charged in the month of joining."
         ]
+      },
+      {
+        "id": "2026-12-22-ai-agenti-immobiliari-fiaip-notice-ratei",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 177 and 178 (PDF p. 103): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ebnaip.it/download.aspx?file=/public/ccnl/1_CCNL_CONTRATTO_COLLETTIVO_NAZIONALE_LAVORO_2025.pdf",
+            "sha256": "560d16410d3e41dc0bfb00bfe2a40ef65f2cd900234aeaee92018ed9fa21ead5"
+          }
+        ],
+        "findings": [
+          "The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause names both ratei. The amount does not change."
+        ]
       }
     ]
   },
@@ -2383,7 +2404,7 @@
     "source": "https://www.fiaip.it/wp-content/uploads/2025/06/250519-Ipotesi-di-accordo-Fiaip-OOSS-firmata-1.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "4c52a5856d763d55e3e1bccd522a8c2590d2b052183b54a3af2d62f32d245120"
+    "source_hash": "332eb4e144668e733da240df927475abf7a5254935b7ab8fbbbc49995f3a7589"
   },
   "work_rules": {
     "sickness_rules": {
@@ -2587,7 +2608,7 @@
           "section": "Art. 176 (table); art. 177 (indemnity); art. 178 (TFR); art. 181 (resignations)",
           "quote": "I termini di preavviso, a decorrere dal primo o dal sedicesimo giorno di ciascun mese, sono i seguenti:\na) fino a cinque anni di servizio compiuti:\nLivelli Giorni di calendario\nQuadri e 1° 60\n2° e 3° 30\n4° e 5° 20\n6° 15\nb) oltre i cinque anni e fino a dieci anni di servizio compiuti:\nLivelli Giorni di calendario\nQuadri e 1° 90\n2° e 3° 45\n4° e 5 30\n6° 20\ne) oltre i dieci anni di servizio compiuti:\nLivelli Giorni di calendario\nQuadri e 1° 120\n2° e 3° 60\n4° e 5 45\n6° 20"
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice; the ratei of the extra months and the TFR treatment are set only where the text states them.",
+        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice. Art. 177 (p. 103) pays the 'retribuzione di fatto di cui all'art. 160' of the period, 'comprensiva dei ratei di tredicesima e quattordicesima mensilità'. Art. 178 (p. 103) keeps the indemnity out of the TFR.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",

@@ -57,7 +57,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-01-19 |
-| **Last review** | 2026-11-29 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -73,6 +73,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Whether and how apprentices accrue seniority increments. | corrected | Scatti di anzianità (PDF p. 34): Ai lavoratori dipendenti sono riconosciuti aumenti periodici di anzianità (“scatti di anzianità”) con periodicità triennale, nella misura dell’ 1% del minimo retributivo mensile previsto per il livello di inquadramento applicato.<br>The apprentice_seniority limitation is replaced by the rule the text gives. |
 | 2026-11-29 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:night_shift], bands[2:holiday], bands[3:night_holiday], none.shift_work.<br>Left out: travel: kind bands applied by hand; none.sunday: skipped.<br>Art. 35 (PDF p. 75, OCR checked on the page): the trasferta allowance outside the comune is granted at the employer's discretion up to 45.00 a day: capability basis employer_discretion. Art. 18 (p. 54): overtime 15% from the 41st to the 48th hour, 20% past the 48th, 25% at night, 40% on a holiday night; no rate for daytime holiday overtime. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Art. 43 (PDF pp. 83-84, page images): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva). | corrected | The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause does not name the extra months: the ratei rest on the civil code. The amount does not change.<br>The indemnity was out of the TFR base while the text counts the notice there: it is now in it. |
 
 ## Salary table
 
