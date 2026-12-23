@@ -353,7 +353,7 @@ unpaid absences of the run together, those without `hourly_rate`:
   For a worker hired or leaving in the month it is the pay of the days
   employed. An element that absences do not reduce (`absence_relevant`
   false, the Logistica EDR of 2021) is still paid. An absence the employer
-  pays in part (`paid_reasons`) never counts. The decision is
+  pays in part (`AbsenceRules.reasons`) never counts. The decision is
   `whole_month_without_pay`. The payable days are those the divisor counts:
   an absence from Monday 2 to 28 February 2026 leaves out a Sunday, on which
   nothing is due, and is a whole month. A Saturday counts with 26 and with a

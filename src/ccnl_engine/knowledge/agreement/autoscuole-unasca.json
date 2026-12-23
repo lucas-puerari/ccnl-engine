@@ -130,7 +130,6 @@
     "confidence": "verified",
     "readiness": "reviewed",
     "verified_cases": 0,
-    "generated_cases": 1,
     "reviews": [
       {
         "id": "2026-10-18-ai-accrual-rule",
@@ -743,10 +742,78 @@
             "review_by": "2027-06-23"
           }
         ]
+      },
+      {
+        "id": "2026-12-23-ai-autoscuole-leaves",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 23 A cc. 9-11, 23 E, 23 F and 34 of the CCNL of 28 February 2023.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules.reasons",
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "The unpaid leaves of art. 23 counted for the ratei unless the caller knew they do not: named now by their reason.",
+          "The suspension of art. 23 A c. 11, past the six months of leave, is a clause of its own: out of the seniority, with the TFR, on the full monthly pay by the general criterion.",
+          "The notice indemnity of a death (art. 34) was already computed: only its test was missing."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-autoscuole-supplement-tfr",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime and premiums in the TFR base: art. 33 c. 8 (p. 35), art. 16 c. 1 (p. 18) and art. 15 cc. 1 and 5 (p. 17) of the CCNL of 28 February 2023.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.supplement_tfr"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "The review 2026-12-23-ai-autoscuole-tfr-element confirmed the premiums of night, Sunday, holiday and supplementary work out of the TFR base as not fixed and continuous. The text does not settle it: regular work can pay a sum 'erogato in maniera fissa e continuativa'. They are now in when the work is regular.",
+          "Overtime stays out: the list of art. 33 c. 8 is closed ('tassativamente') and art. 16 c. 1 calls overtime 'saltuario o eccezionale'."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-autoscuole-march-2023",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether the verbale of 14 March 2023 raises the minimi a third time in March 2023 (points 1 to 5, page images 1 and 2).",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].base_salary"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+            "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
+          }
+        ],
+        "findings": [
+          "No value moves. A reading by a separate model took the 60 euro of point 4 as an increase the file lacked. They are the 30 + 30 of point 1, unpaid until then, brought into the pay: the table of point 2 has them in the 1509.81 'a regime dal 01/02/2022', and the renewal of 2026 adds its 140.00 to that figure."
+        ]
       }
     ],
     "owner": "maintainer",
-    "review_due": "2027-01-31"
+    "review_due": "2027-01-31",
+    "generated_cases": 1
   },
   "parameters": {
     "hourly_divisor": {
@@ -1486,7 +1553,7 @@
                 "section": "Punto 2, seconda tabella",
                 "quote": "200 Quadri 1.488,32 44,44 44,44 [...] 452,81 10,33 1.995,90 2.040,34"
               },
-              "transformation": "1.532,76 + 44,44 = 1.577,20 from 1 February 2022; with the contingenza and the EDR 2.040,34, the total the table prints.",
+              "transformation": "1.532,76 + 44,44 = 1.577,20 from 1 February 2022; with the contingenza and the EDR 2.040,34, the total the table prints. No further increase in March 2023. Point 4 of the same verbale (p. 2) brings the tables up to date 'con la busta paga del mese di marzo', by 60 euro at level 4 'secondo la parametrazione indicata nella tabella al punto 1)': these are the two increases of 2021 and 2022 together (88.89 at this level), which wrong tables had left unpaid ('mancata erogazione, di fatto', p. 1). Point 2 gives the figure 'a regime dal 01/02/2022', and point 3 pays the arrears. The renewal of 2026 starts from it: 1509.81 + 140.00 = 1649.81 at level 4. Read as a third increase, the pay of level 4 would be 60 euro a month higher from March 2023 to October 2026.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -1874,7 +1941,7 @@
                 "section": "Punto 2, seconda tabella",
                 "quote": "156 5° 1.158,53 34,67 34,67 [...] 445,84 10,33 1.649,37 1.684,04"
               },
-              "transformation": "1.193,20 + 34,67 = 1.227,87 from 1 February 2022; with the contingenza and the EDR 1.684,04, the total the table prints. The first table prints 32,67 for the 5°: its own sum (69,34) and the second table give 34,67.",
+              "transformation": "1.193,20 + 34,67 = 1.227,87 from 1 February 2022; with the contingenza and the EDR 1.684,04, the total the table prints. The first table prints 32,67 for the 5°: its own sum (69,34) and the second table give 34,67. No further increase in March 2023. Point 4 of the same verbale (p. 2) brings the tables up to date 'con la busta paga del mese di marzo', by 60 euro at level 4 'secondo la parametrazione indicata nella tabella al punto 1)': these are the two increases of 2021 and 2022 together (69.33 at this level), which wrong tables had left unpaid ('mancata erogazione, di fatto', p. 1). Point 2 gives the figure 'a regime dal 01/02/2022', and point 3 pays the arrears. The renewal of 2026 starts from it: 1509.81 + 140.00 = 1649.81 at level 4. Read as a third increase, the pay of level 4 would be 60 euro a month higher from March 2023 to October 2026.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -2222,7 +2289,7 @@
                 "section": "Punto 2, seconda tabella",
                 "quote": "135 4° 997,07 30 30 [...] 442,41 10,33 1.479,81 1.509,81"
               },
-              "transformation": "1.027,07 + 30 = 1.057,07 from 1 February 2022; with the contingenza and the EDR 1.509,81, the total the table prints.",
+              "transformation": "1.027,07 + 30 = 1.057,07 from 1 February 2022; with the contingenza and the EDR 1.509,81, the total the table prints. No further increase in March 2023. Point 4 of the same verbale (p. 2) brings the tables up to date 'con la busta paga del mese di marzo', by 60 euro at level 4 'secondo la parametrazione indicata nella tabella al punto 1)': these are the two increases of 2021 and 2022 together (60 at this level), which wrong tables had left unpaid ('mancata erogazione, di fatto', p. 1). Point 2 gives the figure 'a regime dal 01/02/2022', and point 3 pays the arrears. The renewal of 2026 starts from it: 1509.81 + 140.00 = 1649.81 at level 4. Read as a third increase, the pay of level 4 would be 60 euro a month higher from March 2023 to October 2026.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -2570,7 +2637,7 @@
                 "section": "Punto 2, seconda tabella",
                 "quote": "125 3° 931,48 27,78 27,78 [...] 439,83 10,33 1.409,42 1.437,20"
               },
-              "transformation": "959,26 + 27,78 = 987,04 from 1 February 2022; with the contingenza and the EDR 1.437,20, the total the table prints.",
+              "transformation": "959,26 + 27,78 = 987,04 from 1 February 2022; with the contingenza and the EDR 1.437,20, the total the table prints. No further increase in March 2023. Point 4 of the same verbale (p. 2) brings the tables up to date 'con la busta paga del mese di marzo', by 60 euro at level 4 'secondo la parametrazione indicata nella tabella al punto 1)': these are the two increases of 2021 and 2022 together (55.56 at this level), which wrong tables had left unpaid ('mancata erogazione, di fatto', p. 1). Point 2 gives the figure 'a regime dal 01/02/2022', and point 3 pays the arrears. The renewal of 2026 starts from it: 1509.81 + 140.00 = 1649.81 at level 4. Read as a third increase, the pay of level 4 would be 60 euro a month higher from March 2023 to October 2026.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -2918,7 +2985,7 @@
                 "section": "Punto 2, seconda tabella",
                 "quote": "119 2° 885,53 26,44 26,44 [...] 439,83 10,33 1.362,13 1.388,57"
               },
-              "transformation": "911,97 + 26,44 = 938,41 from 1 February 2022; with the contingenza and the EDR 1.388,57, the total the table prints.",
+              "transformation": "911,97 + 26,44 = 938,41 from 1 February 2022; with the contingenza and the EDR 1.388,57, the total the table prints. No further increase in March 2023. Point 4 of the same verbale (p. 2) brings the tables up to date 'con la busta paga del mese di marzo', by 60 euro at level 4 'secondo la parametrazione indicata nella tabella al punto 1)': these are the two increases of 2021 and 2022 together (52.89 at this level), which wrong tables had left unpaid ('mancata erogazione, di fatto', p. 1). Point 2 gives the figure 'a regime dal 01/02/2022', and point 3 pays the arrears. The renewal of 2026 starts from it: 1509.81 + 140.00 = 1649.81 at level 4. Read as a third increase, the pay of level 4 would be 60 euro a month higher from March 2023 to October 2026.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -3266,7 +3333,7 @@
                 "section": "Punto 2, seconda tabella",
                 "quote": "100 1° 744,17 22,22 22,22 [...] 437,56 10,33 1.214,28 1.236,50"
               },
-              "transformation": "766,39 + 22,22 = 788,61 from 1 February 2022; with the contingenza and the EDR 1.236,50, the total the table prints.",
+              "transformation": "766,39 + 22,22 = 788,61 from 1 February 2022; with the contingenza and the EDR 1.236,50, the total the table prints. No further increase in March 2023. Point 4 of the same verbale (p. 2) brings the tables up to date 'con la busta paga del mese di marzo', by 60 euro at level 4 'secondo la parametrazione indicata nella tabella al punto 1)': these are the two increases of 2021 and 2022 together (44.44 at this level), which wrong tables had left unpaid ('mancata erogazione, di fatto', p. 1). Point 2 gives the figure 'a regime dal 01/02/2022', and point 3 pays the arrears. The renewal of 2026 starts from it: 1509.81 + 140.00 = 1649.81 at level 4. Read as a third increase, the pay of level 4 would be 60 euro a month higher from March 2023 to October 2026.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -3635,12 +3702,12 @@
   ],
   "ruleset": {
     "id": "ccnl/autoscuole-unasca",
-    "version": "2026.12",
+    "version": "2026.13",
     "effective_from": "2022-02-01",
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "dd6c17f616007bcf5e0547ee4427ed2abe7b474833323c2f24c9247c7c3e7824",
+    "source_hash": "9c8edaaf4d34ba2152c85ac53582351195d72c87708890c3a4b4996f367dad4d",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
@@ -4949,7 +5016,134 @@
           "review_id": "2026-12-23-ai-autoscuole-elements",
           "effective_from": "2023-02-28"
         }
-      }
+      },
+      "reasons": [
+        {
+          "reason": "leave_after_comporto",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "23",
+              "section": "Art. 23 A c. 9",
+              "quote": "verrà accordato, previa richiesta scritta, un periodo di aspettativa per malattia, nella misura massima di 6 mesi non retribuiti. Tale aspettativa non è computabile ad alcun effetto contrattuale nell'anzianità di servizio."
+            },
+            "transformation": "Up to six months, which the run does not count. The days leave the ratei and the ferie; the increments follow the seniority the caller states, and a notice asks for it without the leave.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T04:24:07Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T04:24:07Z",
+              "review_id": "2026-12-23-ai-autoscuole-leaves",
+              "effective_from": "2023-02-28"
+            }
+          }
+        },
+        {
+          "reason": "suspension_after_leave",
+          "suspends_accrual": true,
+          "tfr_accrues": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "23",
+              "section": "Art. 23 A c. 11",
+              "quote": "rimane sospeso, salvo la decorrenza dell'anzianità agli effetti del preavviso e del T.F.R."
+            },
+            "transformation": "Past the leave of c. 9, when nobody ends the employment. The clause does not say on which pay the TFR accrues: the full monthly pay, the reading more favourable to the worker (general criterion), 111.84 a month at level 4 in 2026; the other reading, no pay and so no TFR (art. 2120 c. 2 c.c.), gives nothing. The value of board and lodging, where the worker has it, stays in the TFR base with the pay for the same words. The notice of art. 32 does not go by seniority.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T05:26:11Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T05:26:11Z",
+              "review_id": "2026-12-23-ai-autoscuole-leaves",
+              "effective_from": "2023-02-28"
+            }
+          }
+        },
+        {
+          "reason": "drug_rehabilitation",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "25, 26, 27",
+              "section": "Art. 23 E cc. 1-2, 6-8, 18",
+              "quote": "L'assenza di lungo periodo per il trattamento terapeutico-riabilitativo è considerata, ai fini normativi, economici e previdenziali, quale aspettativa non retribuita, senza corresponsione della retribuzione e senza decorrenza di anzianità."
+            },
+            "transformation": "Two lengths in one article, twelve months in c. 1 and eighteen in c. 6: eighteen is the reading more favourable to the worker (general criterion); the run does not count them. C. 8 lets the company pay half for six months: the caller states what it pays. C. 18 extends the article to alcoholism. The days leave the ratei and the ferie; the increments follow the seniority the caller states, and a notice asks for it without the leave.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T04:24:07Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T04:24:07Z",
+              "review_id": "2026-12-23-ai-autoscuole-leaves",
+              "effective_from": "2023-02-28"
+            }
+          }
+        },
+        {
+          "reason": "alcohol_rehabilitation",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "27, 28",
+              "section": "Art. 23 F cc. 1 e 3",
+              "quote": "L'aspettativa prevista dal comma 1 costituisce interruzione dal servizio. Pertanto durante i suddetti periodi non decorrerà retribuzione, né si avrà decorrenza di anzianità di servizio per alcun istituto di legge e/o di contratto."
+            },
+            "transformation": "Once, up to three months, which the run does not count. The days leave the ratei and the ferie; the increments follow the seniority the caller states, and a notice asks for it without the leave.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T04:24:07Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T04:24:07Z",
+              "review_id": "2026-12-23-ai-autoscuole-leaves",
+              "effective_from": "2023-02-28"
+            }
+          }
+        }
+      ]
     },
     "notice": {
       "bands": [
@@ -5609,6 +5803,38 @@
           "verified_at": "2026-12-23T04:15:21Z",
           "review_id": "2026-12-23-ai-autoscuole-welfare-limits",
           "effective_from": "2023-02-28"
+        }
+      }
+    },
+    "supplement_tfr": {
+      "overtime": "excluded",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-autoscuole-2023",
+            "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "published_on": "2023-02-28",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          },
+          "page": "17-18, 35",
+          "section": "Art. 33 c. 8; art. 16 c. 1; art. 15 cc. 1 and 5",
+          "quote": "La retribuzione annua da prendere in considerazione agli effetti del T.F.R. è quella composta tassativamente dai seguenti elementi: minimo tabellare; aumenti periodici di anzianità; aumenti di merito o superminimi; contingenza; 13° e 14° mensilità; indennità di funzione per i quadri; qualsiasi importo erogato in maniera fissa e continuativa. | Il lavoro straordinario ha carattere saltuario o eccezionale. | Il lavoratore non può rifiutarsi [...] di compiere, nell'ambito del proprio orario normale, lavoro notturno, lavoro domenicale con riposo compensativo e lavoro nelle festività nazionali e infrasettimanali. | Per il lavoro notturno, il lavoro domenicale con riposo compensativo e il lavoro nelle festività nazionali e infrasettimanali, saranno corrisposte le seguenti maggiorazioni sulla retribuzione globale"
+        },
+        "transformation": "The list is closed ('tassativamente') and its last element is a category, the sums paid 'in maniera fissa e continuativa'. Overtime is out: art. 16 c. 1 calls it 'saltuario o eccezionale'. The premiums on normal hours are in when the work is regular: art. 15 puts that work in the normal hours and no clause leaves its pay out, as art. 14 c. 3 does for the cash allowance.",
+        "note": "Two readings on the premiums: a sum that changes with the hours is not 'fissa' (out), or regular work pays a continuous sum (in). The general criterion of 2026-12-06 takes the one favourable to the worker. Level 4, September 2026: five nights of 8 hours at 20% are 71.05 and add 5.26 to the TFR of the month, lost in the other reading. Overtime in the base would add 9.21 for ten hours of Saturday at 40%, 124.34. Overtime that is regular in fact stays out even when the employer states it as not occasional, because art. 2120 c. 2 c.c. lets the CCNL set the base; a court could look at the facts.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T09:15:30Z",
+          "effective_from": "2023-02-28",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T09:15:30Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-autoscuole-supplement-tfr"
         }
       }
     }
