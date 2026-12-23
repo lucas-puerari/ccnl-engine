@@ -4894,7 +4894,7 @@
     "effective_until": "2027-03-31",
     "source": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
     "verification_status": "unverified",
-    "source_hash": "2b28a8e4a181802f80fb8894a7cc3842852d7d9df67a3997ae05a3739e3a5467",
+    "source_hash": "9287a5615c81e8a4520a16f2e969153ff3052d4e8f76ea7e877af50c3063d335",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5625,7 +5625,7 @@
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-terziario-confesercenti-2026-text"
         },
-        "transformation": "Same rule in the Testo Unico of 12 December 2019, Art. 210 - Quota giornaliera (p. 155). Each day of absence deducts 1/26 in a month of 27 working days too: the daily quota is a twenty-sixth 'in tutti i casi', with 'l’equivalenza di trattamento sia per le trattenute sia per il pagamento delle giornate lavorative' (art. 214 with its Chiarimento; art. 210, pp. 155-156, in 2019). Art. 239 (PDF p. 159; art. 235, p. 165, in 2019) deducts 'tante quote giornaliere [...] quante sono le giornate di assenza' for the unjustified absences: that it holds for the others is our reading. The clause prices a day of absence and leaves no work unpaid (art. 36 Cost., art. 2094 c.c.): absent on 26 working days of the 27 of July 2026 the 4th level keeps one quota, 70.91, for the day worked. The other reading deducts 26/26 and pays nothing for it."
+        "transformation": "Same rule in the Testo Unico of 12 December 2019, Art. 210 - Quota giornaliera (p. 155). Each day of absence deducts 1/26 in a month of 27 working days too: the daily quota is a twenty-sixth 'in tutti i casi', with 'l’equivalenza di trattamento sia per le trattenute sia per il pagamento delle giornate lavorative' (art. 214 with its Chiarimento; art. 210, pp. 155-156, in 2019). Art. 239 (PDF p. 159; art. 235, p. 165, in 2019) deducts 'tante quote giornaliere [...] quante sono le giornate di assenza' for the unjustified absences: that it holds for the others is our reading. The clause prices a day of absence and does not speak of the day worked: that it is paid is our reading, from the law (art. 36 Cost., art. 2094 c.c.), and not the clause's. Absent on 26 working days of the 27 of July 2026 the 4th level keeps one quota, 70.91, for the day worked. The clause taken alone deducts 26/26 and pays nothing for it."
       },
       "quota_per_absent_day": true
     },
@@ -7697,7 +7697,8 @@
         ],
         "findings": [
           "An unpaid absence of 1 to 20 July 2026 (17 working days) deducted 1,134.56 EUR at the 4th level, one quota less than the days: the clause deducts 17/26, 1,205.47 EUR.",
-          "The text of 2026 repeats the two clauses with other numbers. That art. 235 holds for the justified absences too rests on art. 210 and is declared."
+          "The text of 2026 repeats the two clauses with other numbers. That art. 235 holds for the justified absences too rests on art. 210 and is declared.",
+          "The note took the pay of the day worked from the clause: it is our reading, from art. 36 Cost. and art. 2094 c.c., and the note now says so. The clause taken alone deducts 26/26 for 26 days of absence. No amount changes."
         ]
       }
     ],

@@ -4988,7 +4988,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "e21cab6890defe4803ccce66facc61ba36c730ce21ed5ef36c4502fcf872bd3c",
+    "source_hash": "416393540cf6d98d2605b56fe369bc58d182d9f4fec3984ccd92eff6dda24948",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -5722,7 +5722,7 @@
           "section": "Art. 150 c.1-2 - Determinazione della retribuzione giornaliera",
           "quote": "(1) La retribuzione giomaliera si ottiene dividendo la retribuzione mensile [...] per venti'iei."
         },
-        "note": "Valid for every contractual purpose, deductions for unpaid absences included (c. 2: 'Tale indice è valido a tutti i fini contrattuali ivi compresi i casi di trattenuta per assenze non retribuite'): each day of absence deducts 1/26 in a month of 27 working days too. The clause prices a day of absence and leaves no work unpaid (art. 36 Cost., art. 2094 c.c.): absent on 26 working days of the 27 of July 2026 the 4th level keeps one quota, 68.77, for the day worked. The other reading deducts 26/26 and pays nothing for it.",
+        "note": "Valid for every contractual purpose, deductions for unpaid absences included (c. 2: 'Tale indice è valido a tutti i fini contrattuali ivi compresi i casi di trattenuta per assenze non retribuite'): each day of absence deducts 1/26 in a month of 27 working days too. The clause prices a day of absence and does not speak of the day worked: that it is paid is our reading, from the law (art. 36 Cost., art. 2094 c.c.), and not the clause's. Absent on 26 working days of the 27 of July 2026 the 4th level keeps one quota, 68.77, for the day worked. The clause taken alone deducts 26/26 and pays nothing for it.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -8333,7 +8333,8 @@
         ],
         "findings": [
           "An unpaid absence of 1 to 20 July 2026 (17 working days) deducted 1,100.39 EUR at the 4th level, one quota less than the days: the clause deducts 17/26, 1,169.16 EUR.",
-          "Neither renewal replaces art. 150."
+          "Neither renewal replaces art. 150.",
+          "The note took the pay of the day worked from the clause: it is our reading, from art. 36 Cost. and art. 2094 c.c., and the note now says so. The clause taken alone deducts 26/26 for 26 days of absence. No amount changes."
         ]
       }
     ]

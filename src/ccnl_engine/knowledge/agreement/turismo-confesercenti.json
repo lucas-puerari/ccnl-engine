@@ -7397,7 +7397,7 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=257",
     "verification_status": "unverified",
-    "source_hash": "f39a00cf60799a6e1254cc35e1c7ded54cef9d3d75c3ec6c7c51460a5e268971",
+    "source_hash": "387bb0d403b20221bd296b95a8c7c0a73ac7056518d33c6811e256e909d9b169",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -7893,7 +7893,7 @@
           "verified_at": "2026-12-23T13:21:20Z",
           "review_id": "2026-12-23-ai-turismo-confesercenti-quota-per-absent-day"
         },
-        "transformation": "Art. 157 c. 2: 'Tale indice è valido a tutti i fini contrattuali ivi compresi i casi di trattenuta per assenze non retribuite', as art. 142 c. 2 of the 2003 text: each day of absence deducts 1/26 in a month of 27 working days too. The clause prices a day of absence and leaves no work unpaid (art. 36 Cost., art. 2094 c.c.): absent on 26 working days of the 27 of July 2026 the 4th level keeps one quota, 69.03, for the day worked. The other reading deducts 26/26 and pays nothing for it."
+        "transformation": "Art. 157 c. 2: 'Tale indice è valido a tutti i fini contrattuali ivi compresi i casi di trattenuta per assenze non retribuite', as art. 142 c. 2 of the 2003 text: each day of absence deducts 1/26 in a month of 27 working days too. The clause prices a day of absence and does not speak of the day worked: that it is paid is our reading, from the law (art. 36 Cost., art. 2094 c.c.), and not the clause's. Absent on 26 working days of the 27 of July 2026 the 4th level keeps one quota, 69.03, for the day worked. The clause taken alone deducts 26/26 and pays nothing for it."
       },
       "quota_per_absent_day": true
     },
@@ -8778,7 +8778,8 @@
         ],
         "findings": [
           "The divisor came from a web table and was derived: an unpaid absence was refused. The signed text states it.",
-          "An unpaid absence of 1 to 20 July 2026 (17 working days) now deducts 17/26, 1,173.55 EUR at the 4th level."
+          "An unpaid absence of 1 to 20 July 2026 (17 working days) now deducts 17/26, 1,173.55 EUR at the 4th level.",
+          "The note took the pay of the day worked from the clause: it is our reading, from art. 36 Cost. and art. 2094 c.c., and the note now says so. The clause taken alone deducts 26/26 for 26 days of absence. No amount changes."
         ]
       }
     ]
