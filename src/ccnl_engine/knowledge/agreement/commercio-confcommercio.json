@@ -1242,7 +1242,9 @@
           "4": "1122.46",
           "5": "1014.11",
           "6": "910.44",
-          "7": "779.47"
+          "7": "779.47",
+          "OV1": "1059.56",
+          "OV2": "887.96"
         },
         "minimum_before_source": {
           "source_document": {
@@ -1255,7 +1257,7 @@
           },
           "page": "64",
           "section": "Accordo integrativo 28/03/2024, table 'Paga base dal 1/4/2023'",
-          "quote": "IV 1122,46 524,22 1646,68"
+          "quote": "IV 1122,46 524,22 1646,68 [...] Operatori di vendita I categoria 1059,56 530,04 1589,60 II categoria 887,96 526,11 1414,07"
         }
       }
     ],
@@ -5147,7 +5149,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "7ac41e54ec1cca89d9614bf495848859fcd2d27dffe3d4e9c90e229deac2d878",
+    "source_hash": "4b61bd241a7dd443a2babda890c6aa159b5a4e3204a7ece36554f53a2b27d66d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11595,6 +11597,27 @@
         "findings": [
           "The two-year apprentice, at the third level throughout, had no track: on the general one the run paid the fourth level for the first 18 months.",
           "The apprentice of the revisione legale had the sickness pay of the apprentices, not the one of the qualified workers of art. 5."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-commercio-operators-renewal",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Paga base of the operatori di vendita before the renewal of 22 March 2024 (accordo integrativo of 28 March 2024, PDF p. 64), read on the page image.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2024/07/Ccnl_Tds_Confcommercio_2023-2027_e_accordo_integrativo.pdf",
+            "sha256": "980356a766c5fad7450dd234052a9f311a2b66d732cb72b6632b354ffaf18001"
+          }
+        ],
+        "findings": [
+          "The table 'Paga base dal 1/4/2023' lists the two categories of operatori di vendita below the levels; the file had copied the levels only, so their increment was not measured and the 5% tax of L. 199/2025 not applied."
         ]
       }
     ],
