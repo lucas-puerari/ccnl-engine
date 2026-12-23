@@ -22,6 +22,8 @@ Rules of every example:
   first category that is;
 - seniority: recognised from 1 September 2026, a new hire, so the run
   states the fact its increments need and no increment is due;
+- roles: an empty set on the CCNLs of ``NO_ROLES``, whose cash indemnity
+  needs the roles of every worker; not stated on the others;
 - domestic CCNLs: weekly hours, stated as the full time too, and
   contributable hours of a full-time month, both derived from the
   ``hourly_divisor`` of the CCNL.
@@ -65,6 +67,11 @@ REGION = "IT-25"
 MUNICIPALITY = "F205"
 WEEKS_PER_MONTH = Decimal(52) / Decimal(12)
 DOCSTRING_WIDTH = 76
+#: CCNLs whose example states that the worker holds no role.
+NO_ROLES = frozenset({
+    "logistica-trasporto-confetra",
+    "logistica-trasporto-confetra-viaggiante",
+})
 
 
 @dataclass(frozen=True)
@@ -227,6 +234,11 @@ def _docstring(spec: ExampleSpec) -> str:
             f"The worker category is declared ({spec.category.lower()}): the "
             "INPS employer rate or the seniority increments depend on it."
         )
+    if spec.slug in NO_ROLES:
+        paragraphs.append(
+            "The worker holds no role (roles is an empty set): the indemnity "
+            "of those who handle money is not due."
+        )
     if not spec.domestic:
         paragraphs.append(
             "The employer's INAIL position is not stated: no rate is inferred "
@@ -301,6 +313,8 @@ def _call(spec: ExampleSpec) -> str:
     headcount = HEADCOUNT
     if spec.category is not None:
         employment.append(f"category=WorkerCategory.{spec.category}")
+    if spec.slug in NO_ROLES:
+        employment.append("roles=frozenset()")
     if spec.domestic:
         hours = f"WeeklyHours(Decimal({spec.weekly_hours}))"
         employment.extend((

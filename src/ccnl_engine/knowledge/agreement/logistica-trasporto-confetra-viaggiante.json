@@ -12,6 +12,7 @@
     },
     "tax_sector": "industria",
     "inps_sectors": [
+      "artigianato",
       "industria",
       "terziario"
     ],
@@ -137,11 +138,11 @@
       },
       {
         "kind": "info",
-        "text": "INPS: meta.inps_sectors lists industria (contribution/2026/industria.json) and terziario (contribution/2026/terziario.json); EmployerProfile.inps_sector chooses, and without it the run reads the industria with a missing_fact inps_sector blocker (see the INPS SECTOR OF THE EMPLOYER note) (review of 2026-10-30)"
+        "text": "INPS: meta.inps_sectors lists industria (contribution/2026/industria.json), terziario (contribution/2026/terziario.json) and artigianato (contribution/2026/artigianato.json, the artisan firms of Sezione quarta); EmployerProfile.inps_sector chooses, and without it the run reads the industria with a missing_fact inps_sector blocker (see the INPS SECTOR OF THE EMPLOYER note) (review of 2026-10-30)"
       },
       {
         "kind": "source",
-        "text": "INPS SECTOR OF THE EMPLOYER: INPS classifies an employer by the activity it carries out (art. 49 L. 88/1989), not by the CCNL it applies. The Manuale di classificazione dei datori di lavoro of May 2021 (ATECO 2007, PDF pp. 199-206) gives CSC 11501 (industria, trasporti) to 49.41.00 trasporto di merci su strada and 49.42.00 traslochi, 11505 (industria) to 52.24 movimento merci and 52.21.90, 11506 to 52.21.40 interporti, 11507 to 53.20.00 corrieri, and 70401 (terziario, intermediari) to 52.10.10 magazzini di custodia e deposito, 52.29.10 spedizionieri, 52.29.21 intermediari dei trasporti and 52.29.22 servizi logistici. The employers of this CCNL are therefore in the industria or in the terziario: meta.inps_sectors lists both and EmployerProfile.inps_sector chooses; without it the run reads the industria and has a missing_fact inps_sector blocker. INPS circ. 71/2025 moved the classification to ATECO 2025 from 1 April 2025 and announced a new edition of the manual, not found in this review: the CSC above are those of the 2021 edition."
+        "text": "INPS SECTOR OF THE EMPLOYER: INPS classifies an employer by the activity it carries out (art. 49 L. 88/1989), not by the CCNL it applies. The Manuale di classificazione dei datori di lavoro of May 2021 (ATECO 2007, PDF pp. 199-206) gives CSC 11501 (industria, trasporti) to 49.41.00 trasporto di merci su strada and 49.42.00 traslochi, 11505 (industria) to 52.24 movimento merci and 52.21.90, 11506 to 52.21.40 interporti, 11507 to 53.20.00 corrieri, and 70401 (terziario, intermediari) to 52.10.10 magazzini di custodia e deposito, 52.29.10 spedizionieri, 52.29.21 intermediari dei trasporti and 52.29.22 servizi logistici. The employers of this CCNL are therefore in the industria or in the terziario, and the artisan firms of Sezione quarta in the artigianato: meta.inps_sectors lists the three and EmployerProfile.inps_sector chooses; without it the run reads the industria and has a missing_fact inps_sector blocker. INPS circ. 71/2025 moved the classification to ATECO 2025 from 1 April 2025 and announced a new edition of the manual, not found in this review: the CSC above are those of the 2021 edition."
       },
       {
         "kind": "source",
@@ -158,7 +159,7 @@
       },
       {
         "kind": "info",
-        "text": "HEALTH AND BILATERAL FUNDS (arts. 51-52, pp. 64-65; Sezione quarta arts. 1-2, pp. 103-107): an employer of the artisan section (EmployerProfile.subsector artigianato) pays EBNA and SAN.ARTI. in place of the Ebilog and the Sanilog; the FSBA (0.45% + 0.15%) is not modelled. An artisan firm that does not state its sub-sector is charged the Sanilog and the Ebilog of the main sector with no notice: state EmployerProfile.subsector."
+        "text": "HEALTH AND BILATERAL FUNDS (arts. 51-52, pp. 64-65; Sezione quarta arts. 1-2, pp. 103-107): an employer of the artisan section (EmployerProfile.subsector artigianato) pays EBNA and SAN.ARTI. in place of the Ebilog and the Sanilog; one of the INPS sector artigianato (EmployerProfile.inps_sector) pays the FSBA too (0.45% + 0.15%, 0.75% + 0.25% above 15 employees). An employer of the INPS sector artigianato that does not state its sub-sector is charged the funds of the main sector with a blocking missing fact."
       }
     ]
   },
@@ -800,6 +801,7 @@
           "permits"
         ],
         "default": "holiday",
+        "in_force_section_only": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -815,15 +817,15 @@
             "section": "Art. 60 c. 1 b) 12), c. 7 - Giorni festivi",
             "quote": "E’ facoltà dell’azienda sostituire per il personale viaggiante la festività del Santo Patrono del luogo dove si trova la sede, filiale o agenzia presso la quale il lavoratore presta la sua opera con 10 ore di permessi retribuiti in ragione di anno."
           },
-          "transformation": "Art. 60 c. 1 b) 12) lists the patron saint of the place of work among the holidays; c. 7 leaves the employer the faculty of replacing it, for the travelling staff, with 10 hours of paid permits a year. Choice 'holiday': the patron is a holiday (the base case of the text, and the default by maintainer decision of 2026-12-06). Choice 'permits': the patron day is a working day and pays no coincidence quota of art. 60 c. 2. The faculty is of Sezione prima: the art. 71 holidays of Sezione seconda (the legacy section, whose sickness and injury top-ups list the patron) are not affected.",
+          "transformation": "Art. 60 c. 1 b) 12) lists the patron saint of the place of work among the holidays; c. 7 leaves the employer the faculty of replacing it, for the travelling staff, with 10 hours of paid permits a year. Choice 'holiday': the patron is a holiday (the base case of the text, and the default by maintainer decision of 2026-12-06). Choice 'permits': the patron day is a working day and pays no coincidence quota of art. 60 c. 2. The faculty is of Sezione prima: the art. 71 holidays of Sezione seconda (the legacy section, whose sickness and injury top-ups list the patron) are not affected, and a firm of that section that states the permits is refused: art. 71 (p. 93) has no such faculty.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-06T00:00:00Z",
-            "verified_at": "2026-12-06T00:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T04:02:55Z",
+            "verified_at": "2026-12-23T04:02:55Z",
             "verification_status": "verified",
-            "verified_by": "claude-opus-5-5",
-            "review_id": "2026-12-06-ai-logistica-trasporto-confetra-viaggiante-patron-permits"
+            "verified_by": "claude-opus-5-6",
+            "review_id": "2026-12-23-ai-logistica-viaggiante-section-leave-options"
           }
         }
       },
@@ -861,7 +863,54 @@
           }
         }
       }
-    }
+    },
+    "solidarity_funds": [
+      {
+        "code": "FSBA",
+        "covers_fixed_term": true,
+        "sectors": [
+          "artigianato"
+        ],
+        "top_up_tiers": [
+          {
+            "max_employees": 15,
+            "employer_rate": "0.0045",
+            "employee_rate": "0.0015"
+          },
+          {
+            "max_employees": null,
+            "employer_rate": "0.0075",
+            "employee_rate": "0.0025"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fsba-regolamento-2024",
+              "title": "Regolamento FSBA 11 settembre 2024",
+              "kind": "associazione",
+              "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
+              "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+            },
+            "page": "2",
+            "section": "Art. 3 Aliquote contributive",
+            "quote": "Datori di lavoro sino a 15 lavoratori 0,60% in relazione alla RIP – retribuzione imponibile ai fini previdenziali di cui 1/4 per il lavoratore e 3/4 per il datore di lavoro; Datori di lavoro - più di 15 lavoratori 0,60% + 0,40%"
+          },
+          "transformation": "Sezione quarta - artigiana, art. 1 points 8 f) and 9 (p. 104) and the table of the agreement of 17 December 2021 (p. 107): 'FSBA 0,45% (a carico dei datori di lavoro) + 0,15% (a carico dei lavoratori) della retribuzione imponibile previdenziale'. The CCNL prints one rate for every firm; the Regolamento of the fund, art. 3 c. 1 (from 1 January 2023), adds 0.40 above 15 employees, three quarters to the employer and one quarter to the worker: 0.75% and 0.25%. Art. 1 binds the employers of the artigianato (CSC 4, code 7B), so the fund holds for EmployerProfile.inps_sector artigianato alone, fixed terms included. Art. 3 c. 3 measures the headcount on the previous semester: the engine uses the employer headcount of the run. The additional 4% on the pay lost to ACIGS is not modelled.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T03:07:14Z",
+            "effective_from": "2023-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T03:07:14Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-logistica-viaggiante-fsba"
+          }
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -1270,6 +1319,107 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_rate": "0.04",
+          "percentage_base_allowances": [
+            "EPA",
+            "ELEMENTO_PEREQUATIVO"
+          ],
+          "percentage_include_seniority": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "apprenticeship_pct_relevant": true,
+          "legacy_section": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 2 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "Agli altri lavoratori, che hanno normalmente maneggio di denaro, verrà corrisposta un'indennità di cassa nella misura del 4% della retribuzione mensile di cui al precedente comma."
+            },
+            "transformation": "4% of the monthly pay with the role 'maneggio_denaro' of Employment.roles. The base is the minimo, the scatti, the individual increases, the EPA (effect 'su tutti gli istituti contrattuali e di Legge', p. 82) and the EDR of the workers in service on 26 January 2011 ('incide su tutti gli istituti legali e contrattuali'); the EDR of 2021 is out, without effect on any institute (p. 83). The text leaves open whether the elemento perequativo of art. 38 is among the 'altri aumenti comunque denominati': the worker-favourable reading keeps it in. Not owed when the firm exempted the worker in writing and in advance from the shortfalls (c. 3): the caller then does not state the role. Out of the TFR: the list of art. 37 c. 2 is 'tassativamente' closed and does not name it. Art. 61 c. 2 keeps the indemnity of art. 15 out of the retribuzione of Sezione prima: 12 payments a year, out of the hourly base and of the holiday quota. An apprentice takes the rate on the pay of the apprentice: the minimo at the percentage of art. 57 c. 8 and the EPA whole. The text is open here too: read on the minimo of the level it would be the whole amount (at 3rd Super and 75%, 100.02 and not 75.39); the 'retribuzione mensile' of the worker is the one kept. An absence takes the indemnity off with the rest of the month. Sickness is measured on the retribuzione globale (art. 63) or di fatto (art. 77), which leave it out: the engine cannot take it off alone and tops it up with the rest (worker-favourable). The notice indemnity counts it, art. 2121 c.c. ('ogni altro compenso di carattere continuativo'); the leave left at the termination takes the same base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:02Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:02Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
+        },
+        {
+          "code": "MANEGGIO_DENARO_SEZIONE_SECONDA",
+          "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_rate": "0.04",
+          "percentage_base_allowances": [
+            "EPA",
+            "ELEMENTO_PEREQUATIVO"
+          ],
+          "percentage_include_seniority": true,
+          "tfr_relevant": false,
+          "apprenticeship_pct_relevant": true,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 2 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "Agli altri lavoratori, che hanno normalmente maneggio di denaro, verrà corrisposta un'indennità di cassa nella misura del 4% della retribuzione mensile di cui al precedente comma."
+            },
+            "transformation": "4% of the monthly pay with the role 'maneggio_denaro' of Employment.roles. The base is the minimo, the scatti, the individual increases, the EPA (effect 'su tutti gli istituti contrattuali e di Legge', p. 82) and the EDR of the workers in service on 26 January 2011 ('incide su tutti gli istituti legali e contrattuali'); the EDR of 2021 is out, without effect on any institute (p. 83). The text leaves open whether the elemento perequativo of art. 38 is among the 'altri aumenti comunque denominati': the worker-favourable reading keeps it in. Not owed when the firm exempted the worker in writing and in advance from the shortfalls (c. 3): the caller then does not state the role. Out of the TFR: the list of art. 37 c. 2 is 'tassativamente' closed and does not name it. Sezione seconda (EmployerProfile.legacy_section_applicable true): art. 74 names it in the retribuzione globale, so it is paid in the 13th and the 14th (arts. 18 and 19) and is in the hourly base (arts. 12 and 13); it is not in the retribuzione di fatto, which the holiday quota of art. 71 c. 2 is measured on. An apprentice takes the rate on the pay of the apprentice: the minimo at the percentage of art. 57 c. 8 and the EPA whole. The text is open here too: read on the minimo of the level it would be the whole amount (at 3rd Super and 75%, 100.02 and not 75.39); the 'retribuzione mensile' of the worker is the one kept. An absence takes the indemnity off with the rest of the month. Sickness is measured on the retribuzione globale (art. 63) or di fatto (art. 77), which leave it out: the engine cannot take it off alone and tops it up with the rest (worker-favourable). The notice indemnity counts it, art. 2121 c.c. ('ogni altro compenso di carattere continuativo'); the leave left at the termination takes the same base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:02Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:02Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
         }
       ],
       "provenance": {
@@ -1703,6 +1853,107 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_rate": "0.04",
+          "percentage_base_allowances": [
+            "EPA",
+            "ELEMENTO_PEREQUATIVO"
+          ],
+          "percentage_include_seniority": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "apprenticeship_pct_relevant": true,
+          "legacy_section": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 2 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "Agli altri lavoratori, che hanno normalmente maneggio di denaro, verrà corrisposta un'indennità di cassa nella misura del 4% della retribuzione mensile di cui al precedente comma."
+            },
+            "transformation": "4% of the monthly pay with the role 'maneggio_denaro' of Employment.roles. The base is the minimo, the scatti, the individual increases, the EPA (effect 'su tutti gli istituti contrattuali e di Legge', p. 82) and the EDR of the workers in service on 26 January 2011 ('incide su tutti gli istituti legali e contrattuali'); the EDR of 2021 is out, without effect on any institute (p. 83). The text leaves open whether the elemento perequativo of art. 38 is among the 'altri aumenti comunque denominati': the worker-favourable reading keeps it in. Not owed when the firm exempted the worker in writing and in advance from the shortfalls (c. 3): the caller then does not state the role. Out of the TFR: the list of art. 37 c. 2 is 'tassativamente' closed and does not name it. Art. 61 c. 2 keeps the indemnity of art. 15 out of the retribuzione of Sezione prima: 12 payments a year, out of the hourly base and of the holiday quota. An apprentice takes the rate on the pay of the apprentice: the minimo at the percentage of art. 57 c. 8 and the EPA whole. The text is open here too: read on the minimo of the level it would be the whole amount (at 3rd Super and 75%, 100.02 and not 75.39); the 'retribuzione mensile' of the worker is the one kept. An absence takes the indemnity off with the rest of the month. Sickness is measured on the retribuzione globale (art. 63) or di fatto (art. 77), which leave it out: the engine cannot take it off alone and tops it up with the rest (worker-favourable). The notice indemnity counts it, art. 2121 c.c. ('ogni altro compenso di carattere continuativo'); the leave left at the termination takes the same base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:02Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:02Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
+        },
+        {
+          "code": "MANEGGIO_DENARO_SEZIONE_SECONDA",
+          "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_rate": "0.04",
+          "percentage_base_allowances": [
+            "EPA",
+            "ELEMENTO_PEREQUATIVO"
+          ],
+          "percentage_include_seniority": true,
+          "tfr_relevant": false,
+          "apprenticeship_pct_relevant": true,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 2 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "Agli altri lavoratori, che hanno normalmente maneggio di denaro, verrà corrisposta un'indennità di cassa nella misura del 4% della retribuzione mensile di cui al precedente comma."
+            },
+            "transformation": "4% of the monthly pay with the role 'maneggio_denaro' of Employment.roles. The base is the minimo, the scatti, the individual increases, the EPA (effect 'su tutti gli istituti contrattuali e di Legge', p. 82) and the EDR of the workers in service on 26 January 2011 ('incide su tutti gli istituti legali e contrattuali'); the EDR of 2021 is out, without effect on any institute (p. 83). The text leaves open whether the elemento perequativo of art. 38 is among the 'altri aumenti comunque denominati': the worker-favourable reading keeps it in. Not owed when the firm exempted the worker in writing and in advance from the shortfalls (c. 3): the caller then does not state the role. Out of the TFR: the list of art. 37 c. 2 is 'tassativamente' closed and does not name it. Sezione seconda (EmployerProfile.legacy_section_applicable true): art. 74 names it in the retribuzione globale, so it is paid in the 13th and the 14th (arts. 18 and 19) and is in the hourly base (arts. 12 and 13); it is not in the retribuzione di fatto, which the holiday quota of art. 71 c. 2 is measured on. An apprentice takes the rate on the pay of the apprentice: the minimo at the percentage of art. 57 c. 8 and the EPA whole. The text is open here too: read on the minimo of the level it would be the whole amount (at 3rd Super and 75%, 100.02 and not 75.39); the 'retribuzione mensile' of the worker is the one kept. An absence takes the indemnity off with the rest of the month. Sickness is measured on the retribuzione globale (art. 63) or di fatto (art. 77), which leave it out: the engine cannot take it off alone and tops it up with the rest (worker-favourable). The notice indemnity counts it, art. 2121 c.c. ('ogni altro compenso di carattere continuativo'); the leave left at the termination takes the same base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:02Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:02Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2133,6 +2384,107 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_rate": "0.04",
+          "percentage_base_allowances": [
+            "EPA",
+            "ELEMENTO_PEREQUATIVO"
+          ],
+          "percentage_include_seniority": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "apprenticeship_pct_relevant": true,
+          "legacy_section": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 2 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "Agli altri lavoratori, che hanno normalmente maneggio di denaro, verrà corrisposta un'indennità di cassa nella misura del 4% della retribuzione mensile di cui al precedente comma."
+            },
+            "transformation": "4% of the monthly pay with the role 'maneggio_denaro' of Employment.roles. The base is the minimo, the scatti, the individual increases, the EPA (effect 'su tutti gli istituti contrattuali e di Legge', p. 82) and the EDR of the workers in service on 26 January 2011 ('incide su tutti gli istituti legali e contrattuali'); the EDR of 2021 is out, without effect on any institute (p. 83). The text leaves open whether the elemento perequativo of art. 38 is among the 'altri aumenti comunque denominati': the worker-favourable reading keeps it in. Not owed when the firm exempted the worker in writing and in advance from the shortfalls (c. 3): the caller then does not state the role. Out of the TFR: the list of art. 37 c. 2 is 'tassativamente' closed and does not name it. Art. 61 c. 2 keeps the indemnity of art. 15 out of the retribuzione of Sezione prima: 12 payments a year, out of the hourly base and of the holiday quota. An apprentice takes the rate on the pay of the apprentice: the minimo at the percentage of art. 57 c. 8 and the EPA whole. The text is open here too: read on the minimo of the level it would be the whole amount (at 3rd Super and 75%, 100.02 and not 75.39); the 'retribuzione mensile' of the worker is the one kept. An absence takes the indemnity off with the rest of the month. Sickness is measured on the retribuzione globale (art. 63) or di fatto (art. 77), which leave it out: the engine cannot take it off alone and tops it up with the rest (worker-favourable). The notice indemnity counts it, art. 2121 c.c. ('ogni altro compenso di carattere continuativo'); the leave left at the termination takes the same base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:02Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:02Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
+        },
+        {
+          "code": "MANEGGIO_DENARO_SEZIONE_SECONDA",
+          "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_rate": "0.04",
+          "percentage_base_allowances": [
+            "EPA",
+            "ELEMENTO_PEREQUATIVO"
+          ],
+          "percentage_include_seniority": true,
+          "tfr_relevant": false,
+          "apprenticeship_pct_relevant": true,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 2 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "Agli altri lavoratori, che hanno normalmente maneggio di denaro, verrà corrisposta un'indennità di cassa nella misura del 4% della retribuzione mensile di cui al precedente comma."
+            },
+            "transformation": "4% of the monthly pay with the role 'maneggio_denaro' of Employment.roles. The base is the minimo, the scatti, the individual increases, the EPA (effect 'su tutti gli istituti contrattuali e di Legge', p. 82) and the EDR of the workers in service on 26 January 2011 ('incide su tutti gli istituti legali e contrattuali'); the EDR of 2021 is out, without effect on any institute (p. 83). The text leaves open whether the elemento perequativo of art. 38 is among the 'altri aumenti comunque denominati': the worker-favourable reading keeps it in. Not owed when the firm exempted the worker in writing and in advance from the shortfalls (c. 3): the caller then does not state the role. Out of the TFR: the list of art. 37 c. 2 is 'tassativamente' closed and does not name it. Sezione seconda (EmployerProfile.legacy_section_applicable true): art. 74 names it in the retribuzione globale, so it is paid in the 13th and the 14th (arts. 18 and 19) and is in the hourly base (arts. 12 and 13); it is not in the retribuzione di fatto, which the holiday quota of art. 71 c. 2 is measured on. An apprentice takes the rate on the pay of the apprentice: the minimo at the percentage of art. 57 c. 8 and the EPA whole. The text is open here too: read on the minimo of the level it would be the whole amount (at 3rd Super and 75%, 100.02 and not 75.39); the 'retribuzione mensile' of the worker is the one kept. An absence takes the indemnity off with the rest of the month. Sickness is measured on the retribuzione globale (art. 63) or di fatto (art. 77), which leave it out: the engine cannot take it off alone and tops it up with the rest (worker-favourable). The notice indemnity counts it, art. 2121 c.c. ('ogni altro compenso di carattere continuativo'); the leave left at the termination takes the same base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:02Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:02Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2566,6 +2918,107 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_rate": "0.04",
+          "percentage_base_allowances": [
+            "EPA",
+            "ELEMENTO_PEREQUATIVO"
+          ],
+          "percentage_include_seniority": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "apprenticeship_pct_relevant": true,
+          "legacy_section": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 2 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "Agli altri lavoratori, che hanno normalmente maneggio di denaro, verrà corrisposta un'indennità di cassa nella misura del 4% della retribuzione mensile di cui al precedente comma."
+            },
+            "transformation": "4% of the monthly pay with the role 'maneggio_denaro' of Employment.roles. The base is the minimo, the scatti, the individual increases, the EPA (effect 'su tutti gli istituti contrattuali e di Legge', p. 82) and the EDR of the workers in service on 26 January 2011 ('incide su tutti gli istituti legali e contrattuali'); the EDR of 2021 is out, without effect on any institute (p. 83). The text leaves open whether the elemento perequativo of art. 38 is among the 'altri aumenti comunque denominati': the worker-favourable reading keeps it in. Not owed when the firm exempted the worker in writing and in advance from the shortfalls (c. 3): the caller then does not state the role. Out of the TFR: the list of art. 37 c. 2 is 'tassativamente' closed and does not name it. Art. 61 c. 2 keeps the indemnity of art. 15 out of the retribuzione of Sezione prima: 12 payments a year, out of the hourly base and of the holiday quota. An apprentice takes the rate on the pay of the apprentice: the minimo at the percentage of art. 57 c. 8 and the EPA whole. The text is open here too: read on the minimo of the level it would be the whole amount (at 3rd Super and 75%, 100.02 and not 75.39); the 'retribuzione mensile' of the worker is the one kept. An absence takes the indemnity off with the rest of the month. Sickness is measured on the retribuzione globale (art. 63) or di fatto (art. 77), which leave it out: the engine cannot take it off alone and tops it up with the rest (worker-favourable). The notice indemnity counts it, art. 2121 c.c. ('ogni altro compenso di carattere continuativo'); the leave left at the termination takes the same base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:02Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:02Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
+        },
+        {
+          "code": "MANEGGIO_DENARO_SEZIONE_SECONDA",
+          "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_rate": "0.04",
+          "percentage_base_allowances": [
+            "EPA",
+            "ELEMENTO_PEREQUATIVO"
+          ],
+          "percentage_include_seniority": true,
+          "tfr_relevant": false,
+          "apprenticeship_pct_relevant": true,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 2 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "Agli altri lavoratori, che hanno normalmente maneggio di denaro, verrà corrisposta un'indennità di cassa nella misura del 4% della retribuzione mensile di cui al precedente comma."
+            },
+            "transformation": "4% of the monthly pay with the role 'maneggio_denaro' of Employment.roles. The base is the minimo, the scatti, the individual increases, the EPA (effect 'su tutti gli istituti contrattuali e di Legge', p. 82) and the EDR of the workers in service on 26 January 2011 ('incide su tutti gli istituti legali e contrattuali'); the EDR of 2021 is out, without effect on any institute (p. 83). The text leaves open whether the elemento perequativo of art. 38 is among the 'altri aumenti comunque denominati': the worker-favourable reading keeps it in. Not owed when the firm exempted the worker in writing and in advance from the shortfalls (c. 3): the caller then does not state the role. Out of the TFR: the list of art. 37 c. 2 is 'tassativamente' closed and does not name it. Sezione seconda (EmployerProfile.legacy_section_applicable true): art. 74 names it in the retribuzione globale, so it is paid in the 13th and the 14th (arts. 18 and 19) and is in the hourly base (arts. 12 and 13); it is not in the retribuzione di fatto, which the holiday quota of art. 71 c. 2 is measured on. An apprentice takes the rate on the pay of the apprentice: the minimo at the percentage of art. 57 c. 8 and the EPA whole. The text is open here too: read on the minimo of the level it would be the whole amount (at 3rd Super and 75%, 100.02 and not 75.39); the 'retribuzione mensile' of the worker is the one kept. An absence takes the indemnity off with the rest of the month. Sickness is measured on the retribuzione globale (art. 63) or di fatto (art. 77), which leave it out: the engine cannot take it off alone and tops it up with the rest (worker-favourable). The notice indemnity counts it, art. 2121 c.c. ('ogni altro compenso di carattere continuativo'); the leave left at the termination takes the same base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:02Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:02Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2996,6 +3449,107 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_rate": "0.04",
+          "percentage_base_allowances": [
+            "EPA",
+            "ELEMENTO_PEREQUATIVO"
+          ],
+          "percentage_include_seniority": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "apprenticeship_pct_relevant": true,
+          "legacy_section": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 2 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "Agli altri lavoratori, che hanno normalmente maneggio di denaro, verrà corrisposta un'indennità di cassa nella misura del 4% della retribuzione mensile di cui al precedente comma."
+            },
+            "transformation": "4% of the monthly pay with the role 'maneggio_denaro' of Employment.roles. The base is the minimo, the scatti, the individual increases, the EPA (effect 'su tutti gli istituti contrattuali e di Legge', p. 82) and the EDR of the workers in service on 26 January 2011 ('incide su tutti gli istituti legali e contrattuali'); the EDR of 2021 is out, without effect on any institute (p. 83). The text leaves open whether the elemento perequativo of art. 38 is among the 'altri aumenti comunque denominati': the worker-favourable reading keeps it in. Not owed when the firm exempted the worker in writing and in advance from the shortfalls (c. 3): the caller then does not state the role. Out of the TFR: the list of art. 37 c. 2 is 'tassativamente' closed and does not name it. Art. 61 c. 2 keeps the indemnity of art. 15 out of the retribuzione of Sezione prima: 12 payments a year, out of the hourly base and of the holiday quota. An apprentice takes the rate on the pay of the apprentice: the minimo at the percentage of art. 57 c. 8 and the EPA whole. The text is open here too: read on the minimo of the level it would be the whole amount (at 3rd Super and 75%, 100.02 and not 75.39); the 'retribuzione mensile' of the worker is the one kept. An absence takes the indemnity off with the rest of the month. Sickness is measured on the retribuzione globale (art. 63) or di fatto (art. 77), which leave it out: the engine cannot take it off alone and tops it up with the rest (worker-favourable). The notice indemnity counts it, art. 2121 c.c. ('ogni altro compenso di carattere continuativo'); the leave left at the termination takes the same base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:02Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:02Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
+        },
+        {
+          "code": "MANEGGIO_DENARO_SEZIONE_SECONDA",
+          "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_rate": "0.04",
+          "percentage_base_allowances": [
+            "EPA",
+            "ELEMENTO_PEREQUATIVO"
+          ],
+          "percentage_include_seniority": true,
+          "tfr_relevant": false,
+          "apprenticeship_pct_relevant": true,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 2 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "Agli altri lavoratori, che hanno normalmente maneggio di denaro, verrà corrisposta un'indennità di cassa nella misura del 4% della retribuzione mensile di cui al precedente comma."
+            },
+            "transformation": "4% of the monthly pay with the role 'maneggio_denaro' of Employment.roles. The base is the minimo, the scatti, the individual increases, the EPA (effect 'su tutti gli istituti contrattuali e di Legge', p. 82) and the EDR of the workers in service on 26 January 2011 ('incide su tutti gli istituti legali e contrattuali'); the EDR of 2021 is out, without effect on any institute (p. 83). The text leaves open whether the elemento perequativo of art. 38 is among the 'altri aumenti comunque denominati': the worker-favourable reading keeps it in. Not owed when the firm exempted the worker in writing and in advance from the shortfalls (c. 3): the caller then does not state the role. Out of the TFR: the list of art. 37 c. 2 is 'tassativamente' closed and does not name it. Sezione seconda (EmployerProfile.legacy_section_applicable true): art. 74 names it in the retribuzione globale, so it is paid in the 13th and the 14th (arts. 18 and 19) and is in the hourly base (arts. 12 and 13); it is not in the retribuzione di fatto, which the holiday quota of art. 71 c. 2 is measured on. An apprentice takes the rate on the pay of the apprentice: the minimo at the percentage of art. 57 c. 8 and the EPA whole. The text is open here too: read on the minimo of the level it would be the whole amount (at 3rd Super and 75%, 100.02 and not 75.39); the 'retribuzione mensile' of the worker is the one kept. An absence takes the indemnity off with the rest of the month. Sickness is measured on the retribuzione globale (art. 63) or di fatto (art. 77), which leave it out: the engine cannot take it off alone and tops it up with the rest (worker-favourable). The notice indemnity counts it, art. 2121 c.c. ('ogni altro compenso di carattere continuativo'); the leave left at the termination takes the same base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:02Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:02Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
         }
       ],
       "provenance": {
@@ -3509,6 +4063,109 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_rate": "0.04",
+          "percentage_base_allowances": [
+            "EPA",
+            "EDR_2011",
+            "ELEMENTO_PEREQUATIVO"
+          ],
+          "percentage_include_seniority": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "apprenticeship_pct_relevant": true,
+          "legacy_section": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 2 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "Agli altri lavoratori, che hanno normalmente maneggio di denaro, verrà corrisposta un'indennità di cassa nella misura del 4% della retribuzione mensile di cui al precedente comma."
+            },
+            "transformation": "4% of the monthly pay with the role 'maneggio_denaro' of Employment.roles. The base is the minimo, the scatti, the individual increases, the EPA (effect 'su tutti gli istituti contrattuali e di Legge', p. 82) and the EDR of the workers in service on 26 January 2011 ('incide su tutti gli istituti legali e contrattuali'); the EDR of 2021 is out, without effect on any institute (p. 83). The text leaves open whether the elemento perequativo of art. 38 is among the 'altri aumenti comunque denominati': the worker-favourable reading keeps it in. Not owed when the firm exempted the worker in writing and in advance from the shortfalls (c. 3): the caller then does not state the role. Out of the TFR: the list of art. 37 c. 2 is 'tassativamente' closed and does not name it. Art. 61 c. 2 keeps the indemnity of art. 15 out of the retribuzione of Sezione prima: 12 payments a year, out of the hourly base and of the holiday quota. An apprentice takes the rate on the pay of the apprentice: the minimo at the percentage of art. 57 c. 8 and the EPA whole. The text is open here too: read on the minimo of the level it would be the whole amount (at 3rd Super and 75%, 100.02 and not 75.39); the 'retribuzione mensile' of the worker is the one kept. An absence takes the indemnity off with the rest of the month. Sickness is measured on the retribuzione globale (art. 63) or di fatto (art. 77), which leave it out: the engine cannot take it off alone and tops it up with the rest (worker-favourable). The notice indemnity counts it, art. 2121 c.c. ('ogni altro compenso di carattere continuativo'); the leave left at the termination takes the same base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:02Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:02Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
+        },
+        {
+          "code": "MANEGGIO_DENARO_SEZIONE_SECONDA",
+          "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_rate": "0.04",
+          "percentage_base_allowances": [
+            "EPA",
+            "EDR_2011_SEZIONE_SECONDA",
+            "ELEMENTO_PEREQUATIVO"
+          ],
+          "percentage_include_seniority": true,
+          "tfr_relevant": false,
+          "apprenticeship_pct_relevant": true,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 2 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "Agli altri lavoratori, che hanno normalmente maneggio di denaro, verrà corrisposta un'indennità di cassa nella misura del 4% della retribuzione mensile di cui al precedente comma."
+            },
+            "transformation": "4% of the monthly pay with the role 'maneggio_denaro' of Employment.roles. The base is the minimo, the scatti, the individual increases, the EPA (effect 'su tutti gli istituti contrattuali e di Legge', p. 82) and the EDR of the workers in service on 26 January 2011 ('incide su tutti gli istituti legali e contrattuali'); the EDR of 2021 is out, without effect on any institute (p. 83). The text leaves open whether the elemento perequativo of art. 38 is among the 'altri aumenti comunque denominati': the worker-favourable reading keeps it in. Not owed when the firm exempted the worker in writing and in advance from the shortfalls (c. 3): the caller then does not state the role. Out of the TFR: the list of art. 37 c. 2 is 'tassativamente' closed and does not name it. Sezione seconda (EmployerProfile.legacy_section_applicable true): art. 74 names it in the retribuzione globale, so it is paid in the 13th and the 14th (arts. 18 and 19) and is in the hourly base (arts. 12 and 13); it is not in the retribuzione di fatto, which the holiday quota of art. 71 c. 2 is measured on. An apprentice takes the rate on the pay of the apprentice: the minimo at the percentage of art. 57 c. 8 and the EPA whole. The text is open here too: read on the minimo of the level it would be the whole amount (at 3rd Super and 75%, 100.02 and not 75.39); the 'retribuzione mensile' of the worker is the one kept. An absence takes the indemnity off with the rest of the month. Sickness is measured on the retribuzione globale (art. 63) or di fatto (art. 77), which leave it out: the engine cannot take it off alone and tops it up with the rest (worker-favourable). The notice indemnity counts it, art. 2121 c.c. ('ogni altro compenso di carattere continuativo'); the leave left at the termination takes the same base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:02Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:02Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
         }
       ],
       "provenance": {
@@ -4022,6 +4679,109 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_rate": "0.04",
+          "percentage_base_allowances": [
+            "EPA",
+            "EDR_2011",
+            "ELEMENTO_PEREQUATIVO"
+          ],
+          "percentage_include_seniority": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "apprenticeship_pct_relevant": true,
+          "legacy_section": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 2 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "Agli altri lavoratori, che hanno normalmente maneggio di denaro, verrà corrisposta un'indennità di cassa nella misura del 4% della retribuzione mensile di cui al precedente comma."
+            },
+            "transformation": "4% of the monthly pay with the role 'maneggio_denaro' of Employment.roles. The base is the minimo, the scatti, the individual increases, the EPA (effect 'su tutti gli istituti contrattuali e di Legge', p. 82) and the EDR of the workers in service on 26 January 2011 ('incide su tutti gli istituti legali e contrattuali'); the EDR of 2021 is out, without effect on any institute (p. 83). The text leaves open whether the elemento perequativo of art. 38 is among the 'altri aumenti comunque denominati': the worker-favourable reading keeps it in. Not owed when the firm exempted the worker in writing and in advance from the shortfalls (c. 3): the caller then does not state the role. Out of the TFR: the list of art. 37 c. 2 is 'tassativamente' closed and does not name it. Art. 61 c. 2 keeps the indemnity of art. 15 out of the retribuzione of Sezione prima: 12 payments a year, out of the hourly base and of the holiday quota. An apprentice takes the rate on the pay of the apprentice: the minimo at the percentage of art. 57 c. 8 and the EPA whole. The text is open here too: read on the minimo of the level it would be the whole amount (at 3rd Super and 75%, 100.02 and not 75.39); the 'retribuzione mensile' of the worker is the one kept. An absence takes the indemnity off with the rest of the month. Sickness is measured on the retribuzione globale (art. 63) or di fatto (art. 77), which leave it out: the engine cannot take it off alone and tops it up with the rest (worker-favourable). The notice indemnity counts it, art. 2121 c.c. ('ogni altro compenso di carattere continuativo'); the leave left at the termination takes the same base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:02Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:02Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
+        },
+        {
+          "code": "MANEGGIO_DENARO_SEZIONE_SECONDA",
+          "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_rate": "0.04",
+          "percentage_base_allowances": [
+            "EPA",
+            "EDR_2011_SEZIONE_SECONDA",
+            "ELEMENTO_PEREQUATIVO"
+          ],
+          "percentage_include_seniority": true,
+          "tfr_relevant": false,
+          "apprenticeship_pct_relevant": true,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 2 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "Agli altri lavoratori, che hanno normalmente maneggio di denaro, verrà corrisposta un'indennità di cassa nella misura del 4% della retribuzione mensile di cui al precedente comma."
+            },
+            "transformation": "4% of the monthly pay with the role 'maneggio_denaro' of Employment.roles. The base is the minimo, the scatti, the individual increases, the EPA (effect 'su tutti gli istituti contrattuali e di Legge', p. 82) and the EDR of the workers in service on 26 January 2011 ('incide su tutti gli istituti legali e contrattuali'); the EDR of 2021 is out, without effect on any institute (p. 83). The text leaves open whether the elemento perequativo of art. 38 is among the 'altri aumenti comunque denominati': the worker-favourable reading keeps it in. Not owed when the firm exempted the worker in writing and in advance from the shortfalls (c. 3): the caller then does not state the role. Out of the TFR: the list of art. 37 c. 2 is 'tassativamente' closed and does not name it. Sezione seconda (EmployerProfile.legacy_section_applicable true): art. 74 names it in the retribuzione globale, so it is paid in the 13th and the 14th (arts. 18 and 19) and is in the hourly base (arts. 12 and 13); it is not in the retribuzione di fatto, which the holiday quota of art. 71 c. 2 is measured on. An apprentice takes the rate on the pay of the apprentice: the minimo at the percentage of art. 57 c. 8 and the EPA whole. The text is open here too: read on the minimo of the level it would be the whole amount (at 3rd Super and 75%, 100.02 and not 75.39); the 'retribuzione mensile' of the worker is the one kept. An absence takes the indemnity off with the rest of the month. Sickness is measured on the retribuzione globale (art. 63) or di fatto (art. 77), which leave it out: the engine cannot take it off alone and tops it up with the rest (worker-favourable). The notice indemnity counts it, art. 2121 c.c. ('ogni altro compenso di carattere continuativo'); the leave left at the termination takes the same base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:02Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:02Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
         }
       ],
       "provenance": {
@@ -4535,6 +5295,109 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_rate": "0.04",
+          "percentage_base_allowances": [
+            "EPA",
+            "EDR_2011",
+            "ELEMENTO_PEREQUATIVO"
+          ],
+          "percentage_include_seniority": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "apprenticeship_pct_relevant": true,
+          "legacy_section": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 2 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "Agli altri lavoratori, che hanno normalmente maneggio di denaro, verrà corrisposta un'indennità di cassa nella misura del 4% della retribuzione mensile di cui al precedente comma."
+            },
+            "transformation": "4% of the monthly pay with the role 'maneggio_denaro' of Employment.roles. The base is the minimo, the scatti, the individual increases, the EPA (effect 'su tutti gli istituti contrattuali e di Legge', p. 82) and the EDR of the workers in service on 26 January 2011 ('incide su tutti gli istituti legali e contrattuali'); the EDR of 2021 is out, without effect on any institute (p. 83). The text leaves open whether the elemento perequativo of art. 38 is among the 'altri aumenti comunque denominati': the worker-favourable reading keeps it in. Not owed when the firm exempted the worker in writing and in advance from the shortfalls (c. 3): the caller then does not state the role. Out of the TFR: the list of art. 37 c. 2 is 'tassativamente' closed and does not name it. Art. 61 c. 2 keeps the indemnity of art. 15 out of the retribuzione of Sezione prima: 12 payments a year, out of the hourly base and of the holiday quota. An apprentice takes the rate on the pay of the apprentice: the minimo at the percentage of art. 57 c. 8 and the EPA whole. The text is open here too: read on the minimo of the level it would be the whole amount (at 3rd Super and 75%, 100.02 and not 75.39); the 'retribuzione mensile' of the worker is the one kept. An absence takes the indemnity off with the rest of the month. Sickness is measured on the retribuzione globale (art. 63) or di fatto (art. 77), which leave it out: the engine cannot take it off alone and tops it up with the rest (worker-favourable). The notice indemnity counts it, art. 2121 c.c. ('ogni altro compenso di carattere continuativo'); the leave left at the termination takes the same base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:02Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:02Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
+        },
+        {
+          "code": "MANEGGIO_DENARO_SEZIONE_SECONDA",
+          "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_rate": "0.04",
+          "percentage_base_allowances": [
+            "EPA",
+            "EDR_2011_SEZIONE_SECONDA",
+            "ELEMENTO_PEREQUATIVO"
+          ],
+          "percentage_include_seniority": true,
+          "tfr_relevant": false,
+          "apprenticeship_pct_relevant": true,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 2 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "Agli altri lavoratori, che hanno normalmente maneggio di denaro, verrà corrisposta un'indennità di cassa nella misura del 4% della retribuzione mensile di cui al precedente comma."
+            },
+            "transformation": "4% of the monthly pay with the role 'maneggio_denaro' of Employment.roles. The base is the minimo, the scatti, the individual increases, the EPA (effect 'su tutti gli istituti contrattuali e di Legge', p. 82) and the EDR of the workers in service on 26 January 2011 ('incide su tutti gli istituti legali e contrattuali'); the EDR of 2021 is out, without effect on any institute (p. 83). The text leaves open whether the elemento perequativo of art. 38 is among the 'altri aumenti comunque denominati': the worker-favourable reading keeps it in. Not owed when the firm exempted the worker in writing and in advance from the shortfalls (c. 3): the caller then does not state the role. Out of the TFR: the list of art. 37 c. 2 is 'tassativamente' closed and does not name it. Sezione seconda (EmployerProfile.legacy_section_applicable true): art. 74 names it in the retribuzione globale, so it is paid in the 13th and the 14th (arts. 18 and 19) and is in the hourly base (arts. 12 and 13); it is not in the retribuzione di fatto, which the holiday quota of art. 71 c. 2 is measured on. An apprentice takes the rate on the pay of the apprentice: the minimo at the percentage of art. 57 c. 8 and the EPA whole. The text is open here too: read on the minimo of the level it would be the whole amount (at 3rd Super and 75%, 100.02 and not 75.39); the 'retribuzione mensile' of the worker is the one kept. An absence takes the indemnity off with the rest of the month. Sickness is measured on the retribuzione globale (art. 63) or di fatto (art. 77), which leave it out: the engine cannot take it off alone and tops it up with the rest (worker-favourable). The notice indemnity counts it, art. 2121 c.c. ('ogni altro compenso di carattere continuativo'); the leave left at the termination takes the same base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:02Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:02Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
         }
       ],
       "provenance": {
@@ -5048,6 +5911,109 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_rate": "0.04",
+          "percentage_base_allowances": [
+            "EPA",
+            "EDR_2011",
+            "ELEMENTO_PEREQUATIVO"
+          ],
+          "percentage_include_seniority": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "apprenticeship_pct_relevant": true,
+          "legacy_section": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 2 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "Agli altri lavoratori, che hanno normalmente maneggio di denaro, verrà corrisposta un'indennità di cassa nella misura del 4% della retribuzione mensile di cui al precedente comma."
+            },
+            "transformation": "4% of the monthly pay with the role 'maneggio_denaro' of Employment.roles. The base is the minimo, the scatti, the individual increases, the EPA (effect 'su tutti gli istituti contrattuali e di Legge', p. 82) and the EDR of the workers in service on 26 January 2011 ('incide su tutti gli istituti legali e contrattuali'); the EDR of 2021 is out, without effect on any institute (p. 83). The text leaves open whether the elemento perequativo of art. 38 is among the 'altri aumenti comunque denominati': the worker-favourable reading keeps it in. Not owed when the firm exempted the worker in writing and in advance from the shortfalls (c. 3): the caller then does not state the role. Out of the TFR: the list of art. 37 c. 2 is 'tassativamente' closed and does not name it. Art. 61 c. 2 keeps the indemnity of art. 15 out of the retribuzione of Sezione prima: 12 payments a year, out of the hourly base and of the holiday quota. An apprentice takes the rate on the pay of the apprentice: the minimo at the percentage of art. 57 c. 8 and the EPA whole. The text is open here too: read on the minimo of the level it would be the whole amount (at 3rd Super and 75%, 100.02 and not 75.39); the 'retribuzione mensile' of the worker is the one kept. An absence takes the indemnity off with the rest of the month. Sickness is measured on the retribuzione globale (art. 63) or di fatto (art. 77), which leave it out: the engine cannot take it off alone and tops it up with the rest (worker-favourable). The notice indemnity counts it, art. 2121 c.c. ('ogni altro compenso di carattere continuativo'); the leave left at the termination takes the same base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:02Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:02Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
+        },
+        {
+          "code": "MANEGGIO_DENARO_SEZIONE_SECONDA",
+          "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_rate": "0.04",
+          "percentage_base_allowances": [
+            "EPA",
+            "EDR_2011_SEZIONE_SECONDA",
+            "ELEMENTO_PEREQUATIVO"
+          ],
+          "percentage_include_seniority": true,
+          "tfr_relevant": false,
+          "apprenticeship_pct_relevant": true,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 2 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "Agli altri lavoratori, che hanno normalmente maneggio di denaro, verrà corrisposta un'indennità di cassa nella misura del 4% della retribuzione mensile di cui al precedente comma."
+            },
+            "transformation": "4% of the monthly pay with the role 'maneggio_denaro' of Employment.roles. The base is the minimo, the scatti, the individual increases, the EPA (effect 'su tutti gli istituti contrattuali e di Legge', p. 82) and the EDR of the workers in service on 26 January 2011 ('incide su tutti gli istituti legali e contrattuali'); the EDR of 2021 is out, without effect on any institute (p. 83). The text leaves open whether the elemento perequativo of art. 38 is among the 'altri aumenti comunque denominati': the worker-favourable reading keeps it in. Not owed when the firm exempted the worker in writing and in advance from the shortfalls (c. 3): the caller then does not state the role. Out of the TFR: the list of art. 37 c. 2 is 'tassativamente' closed and does not name it. Sezione seconda (EmployerProfile.legacy_section_applicable true): art. 74 names it in the retribuzione globale, so it is paid in the 13th and the 14th (arts. 18 and 19) and is in the hourly base (arts. 12 and 13); it is not in the retribuzione di fatto, which the holiday quota of art. 71 c. 2 is measured on. An apprentice takes the rate on the pay of the apprentice: the minimo at the percentage of art. 57 c. 8 and the EPA whole. The text is open here too: read on the minimo of the level it would be the whole amount (at 3rd Super and 75%, 100.02 and not 75.39); the 'retribuzione mensile' of the worker is the one kept. An absence takes the indemnity off with the rest of the month. Sickness is measured on the retribuzione globale (art. 63) or di fatto (art. 77), which leave it out: the engine cannot take it off alone and tops it up with the rest (worker-favourable). The notice indemnity counts it, art. 2121 c.c. ('ogni altro compenso di carattere continuativo'); the leave left at the termination takes the same base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:02Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:02Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
         }
       ],
       "provenance": {
@@ -5548,6 +6514,109 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_rate": "0.04",
+          "percentage_base_allowances": [
+            "EPA",
+            "EDR_2011",
+            "ELEMENTO_PEREQUATIVO"
+          ],
+          "percentage_include_seniority": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "apprenticeship_pct_relevant": true,
+          "legacy_section": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 2 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "Agli altri lavoratori, che hanno normalmente maneggio di denaro, verrà corrisposta un'indennità di cassa nella misura del 4% della retribuzione mensile di cui al precedente comma."
+            },
+            "transformation": "4% of the monthly pay with the role 'maneggio_denaro' of Employment.roles. The base is the minimo, the scatti, the individual increases, the EPA (effect 'su tutti gli istituti contrattuali e di Legge', p. 82) and the EDR of the workers in service on 26 January 2011 ('incide su tutti gli istituti legali e contrattuali'); the EDR of 2021 is out, without effect on any institute (p. 83). The text leaves open whether the elemento perequativo of art. 38 is among the 'altri aumenti comunque denominati': the worker-favourable reading keeps it in. Not owed when the firm exempted the worker in writing and in advance from the shortfalls (c. 3): the caller then does not state the role. Out of the TFR: the list of art. 37 c. 2 is 'tassativamente' closed and does not name it. Art. 61 c. 2 keeps the indemnity of art. 15 out of the retribuzione of Sezione prima: 12 payments a year, out of the hourly base and of the holiday quota. An apprentice takes the rate on the pay of the apprentice: the minimo at the percentage of art. 57 c. 8 and the EPA whole. The text is open here too: read on the minimo of the level it would be the whole amount (at 3rd Super and 75%, 100.02 and not 75.39); the 'retribuzione mensile' of the worker is the one kept. An absence takes the indemnity off with the rest of the month. Sickness is measured on the retribuzione globale (art. 63) or di fatto (art. 77), which leave it out: the engine cannot take it off alone and tops it up with the rest (worker-favourable). The notice indemnity counts it, art. 2121 c.c. ('ogni altro compenso di carattere continuativo'); the leave left at the termination takes the same base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:02Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:02Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
+        },
+        {
+          "code": "MANEGGIO_DENARO_SEZIONE_SECONDA",
+          "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_rate": "0.04",
+          "percentage_base_allowances": [
+            "EPA",
+            "EDR_2011_SEZIONE_SECONDA",
+            "ELEMENTO_PEREQUATIVO"
+          ],
+          "percentage_include_seniority": true,
+          "tfr_relevant": false,
+          "apprenticeship_pct_relevant": true,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 2 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "Agli altri lavoratori, che hanno normalmente maneggio di denaro, verrà corrisposta un'indennità di cassa nella misura del 4% della retribuzione mensile di cui al precedente comma."
+            },
+            "transformation": "4% of the monthly pay with the role 'maneggio_denaro' of Employment.roles. The base is the minimo, the scatti, the individual increases, the EPA (effect 'su tutti gli istituti contrattuali e di Legge', p. 82) and the EDR of the workers in service on 26 January 2011 ('incide su tutti gli istituti legali e contrattuali'); the EDR of 2021 is out, without effect on any institute (p. 83). The text leaves open whether the elemento perequativo of art. 38 is among the 'altri aumenti comunque denominati': the worker-favourable reading keeps it in. Not owed when the firm exempted the worker in writing and in advance from the shortfalls (c. 3): the caller then does not state the role. Out of the TFR: the list of art. 37 c. 2 is 'tassativamente' closed and does not name it. Sezione seconda (EmployerProfile.legacy_section_applicable true): art. 74 names it in the retribuzione globale, so it is paid in the 13th and the 14th (arts. 18 and 19) and is in the hourly base (arts. 12 and 13); it is not in the retribuzione di fatto, which the holiday quota of art. 71 c. 2 is measured on. An apprentice takes the rate on the pay of the apprentice: the minimo at the percentage of art. 57 c. 8 and the EPA whole. The text is open here too: read on the minimo of the level it would be the whole amount (at 3rd Super and 75%, 100.02 and not 75.39); the 'retribuzione mensile' of the worker is the one kept. An absence takes the indemnity off with the rest of the month. Sickness is measured on the retribuzione globale (art. 63) or di fatto (art. 77), which leave it out: the engine cannot take it off alone and tops it up with the rest (worker-favourable). The notice indemnity counts it, art. 2121 c.c. ('ogni altro compenso di carattere continuativo'); the leave left at the termination takes the same base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:02Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:02Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
         }
       ],
       "provenance": {
@@ -6061,6 +7130,109 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_rate": "0.04",
+          "percentage_base_allowances": [
+            "EPA",
+            "EDR_2011",
+            "ELEMENTO_PEREQUATIVO"
+          ],
+          "percentage_include_seniority": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "apprenticeship_pct_relevant": true,
+          "legacy_section": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 2 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "Agli altri lavoratori, che hanno normalmente maneggio di denaro, verrà corrisposta un'indennità di cassa nella misura del 4% della retribuzione mensile di cui al precedente comma."
+            },
+            "transformation": "4% of the monthly pay with the role 'maneggio_denaro' of Employment.roles. The base is the minimo, the scatti, the individual increases, the EPA (effect 'su tutti gli istituti contrattuali e di Legge', p. 82) and the EDR of the workers in service on 26 January 2011 ('incide su tutti gli istituti legali e contrattuali'); the EDR of 2021 is out, without effect on any institute (p. 83). The text leaves open whether the elemento perequativo of art. 38 is among the 'altri aumenti comunque denominati': the worker-favourable reading keeps it in. Not owed when the firm exempted the worker in writing and in advance from the shortfalls (c. 3): the caller then does not state the role. Out of the TFR: the list of art. 37 c. 2 is 'tassativamente' closed and does not name it. Art. 61 c. 2 keeps the indemnity of art. 15 out of the retribuzione of Sezione prima: 12 payments a year, out of the hourly base and of the holiday quota. An apprentice takes the rate on the pay of the apprentice: the minimo at the percentage of art. 57 c. 8 and the EPA whole. The text is open here too: read on the minimo of the level it would be the whole amount (at 3rd Super and 75%, 100.02 and not 75.39); the 'retribuzione mensile' of the worker is the one kept. An absence takes the indemnity off with the rest of the month. Sickness is measured on the retribuzione globale (art. 63) or di fatto (art. 77), which leave it out: the engine cannot take it off alone and tops it up with the rest (worker-favourable). The notice indemnity counts it, art. 2121 c.c. ('ogni altro compenso di carattere continuativo'); the leave left at the termination takes the same base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:02Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:02Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
+        },
+        {
+          "code": "MANEGGIO_DENARO_SEZIONE_SECONDA",
+          "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_rate": "0.04",
+          "percentage_base_allowances": [
+            "EPA",
+            "EDR_2011_SEZIONE_SECONDA",
+            "ELEMENTO_PEREQUATIVO"
+          ],
+          "percentage_include_seniority": true,
+          "tfr_relevant": false,
+          "apprenticeship_pct_relevant": true,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 2 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "Agli altri lavoratori, che hanno normalmente maneggio di denaro, verrà corrisposta un'indennità di cassa nella misura del 4% della retribuzione mensile di cui al precedente comma."
+            },
+            "transformation": "4% of the monthly pay with the role 'maneggio_denaro' of Employment.roles. The base is the minimo, the scatti, the individual increases, the EPA (effect 'su tutti gli istituti contrattuali e di Legge', p. 82) and the EDR of the workers in service on 26 January 2011 ('incide su tutti gli istituti legali e contrattuali'); the EDR of 2021 is out, without effect on any institute (p. 83). The text leaves open whether the elemento perequativo of art. 38 is among the 'altri aumenti comunque denominati': the worker-favourable reading keeps it in. Not owed when the firm exempted the worker in writing and in advance from the shortfalls (c. 3): the caller then does not state the role. Out of the TFR: the list of art. 37 c. 2 is 'tassativamente' closed and does not name it. Sezione seconda (EmployerProfile.legacy_section_applicable true): art. 74 names it in the retribuzione globale, so it is paid in the 13th and the 14th (arts. 18 and 19) and is in the hourly base (arts. 12 and 13); it is not in the retribuzione di fatto, which the holiday quota of art. 71 c. 2 is measured on. An apprentice takes the rate on the pay of the apprentice: the minimo at the percentage of art. 57 c. 8 and the EPA whole. The text is open here too: read on the minimo of the level it would be the whole amount (at 3rd Super and 75%, 100.02 and not 75.39); the 'retribuzione mensile' of the worker is the one kept. An absence takes the indemnity off with the rest of the month. Sickness is measured on the retribuzione globale (art. 63) or di fatto (art. 77), which leave it out: the engine cannot take it off alone and tops it up with the rest (worker-favourable). The notice indemnity counts it, art. 2121 c.c. ('ogni altro compenso di carattere continuativo'); the leave left at the termination takes the same base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:02Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:02Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
         }
       ],
       "provenance": {
@@ -6574,6 +7746,109 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_rate": "0.04",
+          "percentage_base_allowances": [
+            "EPA",
+            "EDR_2011",
+            "ELEMENTO_PEREQUATIVO"
+          ],
+          "percentage_include_seniority": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "apprenticeship_pct_relevant": true,
+          "legacy_section": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 2 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "Agli altri lavoratori, che hanno normalmente maneggio di denaro, verrà corrisposta un'indennità di cassa nella misura del 4% della retribuzione mensile di cui al precedente comma."
+            },
+            "transformation": "4% of the monthly pay with the role 'maneggio_denaro' of Employment.roles. The base is the minimo, the scatti, the individual increases, the EPA (effect 'su tutti gli istituti contrattuali e di Legge', p. 82) and the EDR of the workers in service on 26 January 2011 ('incide su tutti gli istituti legali e contrattuali'); the EDR of 2021 is out, without effect on any institute (p. 83). The text leaves open whether the elemento perequativo of art. 38 is among the 'altri aumenti comunque denominati': the worker-favourable reading keeps it in. Not owed when the firm exempted the worker in writing and in advance from the shortfalls (c. 3): the caller then does not state the role. Out of the TFR: the list of art. 37 c. 2 is 'tassativamente' closed and does not name it. Art. 61 c. 2 keeps the indemnity of art. 15 out of the retribuzione of Sezione prima: 12 payments a year, out of the hourly base and of the holiday quota. An apprentice takes the rate on the pay of the apprentice: the minimo at the percentage of art. 57 c. 8 and the EPA whole. The text is open here too: read on the minimo of the level it would be the whole amount (at 3rd Super and 75%, 100.02 and not 75.39); the 'retribuzione mensile' of the worker is the one kept. An absence takes the indemnity off with the rest of the month. Sickness is measured on the retribuzione globale (art. 63) or di fatto (art. 77), which leave it out: the engine cannot take it off alone and tops it up with the rest (worker-favourable). The notice indemnity counts it, art. 2121 c.c. ('ogni altro compenso di carattere continuativo'); the leave left at the termination takes the same base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:02Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:02Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
+        },
+        {
+          "code": "MANEGGIO_DENARO_SEZIONE_SECONDA",
+          "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_rate": "0.04",
+          "percentage_base_allowances": [
+            "EPA",
+            "EDR_2011_SEZIONE_SECONDA",
+            "ELEMENTO_PEREQUATIVO"
+          ],
+          "percentage_include_seniority": true,
+          "tfr_relevant": false,
+          "apprenticeship_pct_relevant": true,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 2 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "Agli altri lavoratori, che hanno normalmente maneggio di denaro, verrà corrisposta un'indennità di cassa nella misura del 4% della retribuzione mensile di cui al precedente comma."
+            },
+            "transformation": "4% of the monthly pay with the role 'maneggio_denaro' of Employment.roles. The base is the minimo, the scatti, the individual increases, the EPA (effect 'su tutti gli istituti contrattuali e di Legge', p. 82) and the EDR of the workers in service on 26 January 2011 ('incide su tutti gli istituti legali e contrattuali'); the EDR of 2021 is out, without effect on any institute (p. 83). The text leaves open whether the elemento perequativo of art. 38 is among the 'altri aumenti comunque denominati': the worker-favourable reading keeps it in. Not owed when the firm exempted the worker in writing and in advance from the shortfalls (c. 3): the caller then does not state the role. Out of the TFR: the list of art. 37 c. 2 is 'tassativamente' closed and does not name it. Sezione seconda (EmployerProfile.legacy_section_applicable true): art. 74 names it in the retribuzione globale, so it is paid in the 13th and the 14th (arts. 18 and 19) and is in the hourly base (arts. 12 and 13); it is not in the retribuzione di fatto, which the holiday quota of art. 71 c. 2 is measured on. An apprentice takes the rate on the pay of the apprentice: the minimo at the percentage of art. 57 c. 8 and the EPA whole. The text is open here too: read on the minimo of the level it would be the whole amount (at 3rd Super and 75%, 100.02 and not 75.39); the 'retribuzione mensile' of the worker is the one kept. An absence takes the indemnity off with the rest of the month. Sickness is measured on the retribuzione globale (art. 63) or di fatto (art. 77), which leave it out: the engine cannot take it off alone and tops it up with the rest (worker-favourable). The notice indemnity counts it, art. 2121 c.c. ('ogni altro compenso di carattere continuativo'); the leave left at the termination takes the same base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:02Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:02Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
         }
       ],
       "provenance": {
@@ -7087,6 +8362,109 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_rate": "0.04",
+          "percentage_base_allowances": [
+            "EPA",
+            "EDR_2011",
+            "ELEMENTO_PEREQUATIVO"
+          ],
+          "percentage_include_seniority": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "apprenticeship_pct_relevant": true,
+          "legacy_section": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 2 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "Agli altri lavoratori, che hanno normalmente maneggio di denaro, verrà corrisposta un'indennità di cassa nella misura del 4% della retribuzione mensile di cui al precedente comma."
+            },
+            "transformation": "4% of the monthly pay with the role 'maneggio_denaro' of Employment.roles. The base is the minimo, the scatti, the individual increases, the EPA (effect 'su tutti gli istituti contrattuali e di Legge', p. 82) and the EDR of the workers in service on 26 January 2011 ('incide su tutti gli istituti legali e contrattuali'); the EDR of 2021 is out, without effect on any institute (p. 83). The text leaves open whether the elemento perequativo of art. 38 is among the 'altri aumenti comunque denominati': the worker-favourable reading keeps it in. Not owed when the firm exempted the worker in writing and in advance from the shortfalls (c. 3): the caller then does not state the role. Out of the TFR: the list of art. 37 c. 2 is 'tassativamente' closed and does not name it. Art. 61 c. 2 keeps the indemnity of art. 15 out of the retribuzione of Sezione prima: 12 payments a year, out of the hourly base and of the holiday quota. An apprentice takes the rate on the pay of the apprentice: the minimo at the percentage of art. 57 c. 8 and the EPA whole. The text is open here too: read on the minimo of the level it would be the whole amount (at 3rd Super and 75%, 100.02 and not 75.39); the 'retribuzione mensile' of the worker is the one kept. An absence takes the indemnity off with the rest of the month. Sickness is measured on the retribuzione globale (art. 63) or di fatto (art. 77), which leave it out: the engine cannot take it off alone and tops it up with the rest (worker-favourable). The notice indemnity counts it, art. 2121 c.c. ('ogni altro compenso di carattere continuativo'); the leave left at the termination takes the same base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:02Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:02Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
+        },
+        {
+          "code": "MANEGGIO_DENARO_SEZIONE_SECONDA",
+          "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_rate": "0.04",
+          "percentage_base_allowances": [
+            "EPA",
+            "EDR_2011_SEZIONE_SECONDA",
+            "ELEMENTO_PEREQUATIVO"
+          ],
+          "percentage_include_seniority": true,
+          "tfr_relevant": false,
+          "apprenticeship_pct_relevant": true,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 2 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "Agli altri lavoratori, che hanno normalmente maneggio di denaro, verrà corrisposta un'indennità di cassa nella misura del 4% della retribuzione mensile di cui al precedente comma."
+            },
+            "transformation": "4% of the monthly pay with the role 'maneggio_denaro' of Employment.roles. The base is the minimo, the scatti, the individual increases, the EPA (effect 'su tutti gli istituti contrattuali e di Legge', p. 82) and the EDR of the workers in service on 26 January 2011 ('incide su tutti gli istituti legali e contrattuali'); the EDR of 2021 is out, without effect on any institute (p. 83). The text leaves open whether the elemento perequativo of art. 38 is among the 'altri aumenti comunque denominati': the worker-favourable reading keeps it in. Not owed when the firm exempted the worker in writing and in advance from the shortfalls (c. 3): the caller then does not state the role. Out of the TFR: the list of art. 37 c. 2 is 'tassativamente' closed and does not name it. Sezione seconda (EmployerProfile.legacy_section_applicable true): art. 74 names it in the retribuzione globale, so it is paid in the 13th and the 14th (arts. 18 and 19) and is in the hourly base (arts. 12 and 13); it is not in the retribuzione di fatto, which the holiday quota of art. 71 c. 2 is measured on. An apprentice takes the rate on the pay of the apprentice: the minimo at the percentage of art. 57 c. 8 and the EPA whole. The text is open here too: read on the minimo of the level it would be the whole amount (at 3rd Super and 75%, 100.02 and not 75.39); the 'retribuzione mensile' of the worker is the one kept. An absence takes the indemnity off with the rest of the month. Sickness is measured on the retribuzione globale (art. 63) or di fatto (art. 77), which leave it out: the engine cannot take it off alone and tops it up with the rest (worker-favourable). The notice indemnity counts it, art. 2121 c.c. ('ogni altro compenso di carattere continuativo'); the leave left at the termination takes the same base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:02Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:02Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
         }
       ],
       "provenance": {
@@ -7195,7 +8573,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "0212ad2121b0e18b8d16dc251ffd2ebd401f81d0f035dc06eeb883774b876b8f",
+    "source_hash": "2fd5fd71c52e2bd522dd083505df896a6c4052d07c6809fbcd68f6505249325f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7260,7 +8638,8 @@
         }
       },
       "hourly_base_excluded": [
-        "EDR_2021"
+        "EDR_2021",
+        "MANEGGIO_DENARO"
       ],
       "overtime_bands": [
         {
@@ -7981,15 +9360,15 @@
             "section": "Art. 61 c. 3 - Retribuzione; art. 24 c. 4 p. 45",
             "quote": "La retribuzione giornaliera del personale si ottiene dividendo la retribuzione mensile per 22. Per il personale non viaggiante, in caso di orario di lavoro settimanale distribuito su 6 giorni la retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 26. La retribuzione oraria si ottiene dividendo la retribuzione mensile per 168."
           },
-          "transformation": "The travelling staff has the daily pay over 22 (the 26 is for the non-travelling staff on six days) and the hourly pay over 168. Art. 24 c. 4 pays the ferie accrued and not taken at the end of the employment. The permit days and hours left at the end of the employment are paid at the same daily and hourly pay, in the run that closes it: maintainer decision of 2026-12-06 (general criterion: worker-favourable reading), the payment is due at once rather than at the next deadline.",
+          "transformation": "The travelling staff has the daily pay over 22 (the 26 is for the non-travelling staff on six days) and the hourly pay over 168. Art. 24 c. 4 pays the ferie accrued and not taken at the end of the employment. The permit days and hours left at the end of the employment are paid at the same daily and hourly pay, in the run that closes it: maintainer decision of 2026-12-06 (general criterion: worker-favourable reading), the payment is due at once rather than at the next deadline. An employer of Sezione seconda pays the ferie left at the same 1/22: art. 73 c. 5 (p. 94) sets its day at 1/26, which on the 22 working days a year of art. 24 c. 1 would lower the pay below that of the days taken, and the text does not say how the two are read together. The higher amount is kept (general criterion: worker-favourable reading).",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-06T00:00:00Z",
-            "verified_at": "2026-12-06T00:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T04:02:55Z",
+            "verified_at": "2026-12-23T04:02:55Z",
             "verification_status": "verified",
-            "verified_by": "claude-opus-5-5",
-            "review_id": "2026-12-06-ai-logistica-trasporto-confetra-viaggiante-leave-ledger"
+            "verified_by": "claude-opus-5-6",
+            "review_id": "2026-12-23-ai-logistica-viaggiante-section-leave-options"
           }
         }
       },
@@ -8152,7 +9531,8 @@
       ],
       "divisor": "22",
       "excluded": [
-        "EDR_2021"
+        "EDR_2021",
+        "MANEGGIO_DENARO"
       ],
       "on_saturday": true,
       "on_coincident_holiday": true,
@@ -8200,7 +9580,8 @@
         ],
         "divisor": "26",
         "excluded": [
-          "EDR_2021"
+          "EDR_2021",
+          "MANEGGIO_DENARO_SEZIONE_SECONDA"
         ],
         "provenance": {
           "status": "verified",
@@ -9628,6 +11009,136 @@
           "The base of the elemento perequativo (art. 38 c. 5) is not defined by the text: both readings on the EPA are now in its provenance; the amounts do not change.",
           "Not corrected here: art. 73 c. 5 sets the daily pay of Sezione seconda at 1/26, while the absences are deducted at 1/22 for both sections.",
           "The EBNA and SAN.ARTI. of the artisan section were missing for the travelling staff: added, in place of the Ebilog and the Sanilog an artisan firm was charged. The FSBA stays open."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-logistica-viaggiante-recheck-cash",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "What art. 15 of the testo unico, with arts. 61 and 74, says and leaves open on the cash indemnity, read on the pages alone, without the data or our reasoning.",
+        "independence": "separate_model",
+        "checked": [
+          "levels[*].fixed_allowances[MANEGGIO_DENARO]",
+          "levels[*].fixed_allowances[MANEGGIO_DENARO_SEZIONE_SECONDA]"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Agrees: 5% to the cassiere and 4% to the others, the travelling staff not excluded; the minimo, the increments, the superminimo, the EPA and the EDR of 2011 are in the base, the EDR of 2021 is not; not owed only with a prior written exemption; out of the pay of art. 61 and in the retribuzione globale of art. 74, not in the retribuzione di fatto.",
+          "OPEN: whether the function allowance of the quadri and the 1.5% of art. 38 are in the base (the data: in); whether the base of an apprentice is the own pay or the minimo of the level (the data: the own pay, the lower of the two).",
+          "OPEN: whether a non-cashier who keeps the 5% also takes the 4% (the data: one percentage), and the payment in the 13th, the 14th and the months without work, which art. 15 does not name (the data: arts. 61 c. 2 and 74 by section).",
+          "NOT THERE: the earlier conditions the workers of the ex magazzini generali keep from 29 January 2005."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-logistica-viaggiante-cash-handling",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The cash and money-handling indemnity: arts. 15, 37 c. 2, 61 and 74 of the testo unico (pp. 40, 54, 85-86, 94).",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[MANEGGIO_DENARO]",
+          "levels[*].fixed_allowances[MANEGGIO_DENARO_SEZIONE_SECONDA]",
+          "work_rules.time_supplements.hourly_base_excluded",
+          "work_rules.sunday_holidays.excluded",
+          "work_rules.sunday_holidays.legacy_section.excluded"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The cash indemnity of art. 15 was missing: 4% for the travelling staff who normally handle money (c. 2, Parte comune: 'agli altri lavoratori'): added as role allowances.",
+          "Sezione prima pays it on 12 months, outside the retribuzione (art. 61 c. 2); Sezione seconda also in the 13th and the 14th (art. 74).",
+          "A run that does not state Employment.roles is now incomplete, as in the other CCNLs with a role allowance.",
+          "Open in the text and read for the worker: the elemento perequativo of art. 38 is in the base; an apprentice takes the rate on the own pay, with the EPA whole.",
+          "Known limits: in a sickness the indemnity is topped up with the rest of the pay, and the leave left at the termination counts it, where art. 61 c. 2 leaves it out of the retribuzione of Sezione prima: one flag of the engine covers the notice and the leave."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-logistica-viaggiante-section-leave-options",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What Sezione seconda says on the pay of the ferie left (arts. 24, 61 c. 3 and 73 c. 5) and on the patron holiday (arts. 60 c. 7 and 71) of the testo unico.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.termination",
+          "parameters.employer_options.patron_permits"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Sezione seconda, ferie left at the termination: the 1/22 of art. 61 c. 3 is kept over the 1/26 of art. 73 c. 5, which on 22 working days would lower the pay; both are now in the provenance. The amounts do not change.",
+          "A firm of Sezione seconda could replace the patron holiday with the 10 hours of permits of art. 60 c. 7, which art. 71 does not give it: now refused."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-logistica-viaggiante-recheck-artisan",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "What arts. 1 and 2 of Sezione quarta - artigiana of the testo unico (pp. 103-107) say and leave open, read on the pages alone, without the data or our reasoning.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.solidarity_funds",
+          "parameters.health_funds"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Agrees: the section applies to every artisan firm, the travelling staff included; FSBA 0.45% and 0.15% of the INPS base, with no rate by headcount in the CCNL; SAN.ARTI. 10.42 on 12 months for the permanent workers, the apprentices and the fixed terms of at least 12 months, and 25.00 on 14 payments when not enrolled.",
+          "OPEN: whether the 11.65 of the agreement of 2021 replaces the earlier fixed amounts (the data: it does), and the 30.00 on 13 payments the earlier 25.00 on 14 (the data: it does, the later clause and the higher yearly amount).",
+          "OPEN: whether the funds of the section replace the Sanilog and the Ebilog; a note of p. 103 lets the firms of other employer associations join 'gli altri istituti bilaterali' (the data: they replace them).",
+          "OPEN: who bears the fixed amounts, which the firms pay (the data: the employer). NOT THERE: whether a cooperative can be artisan too and which section prevails."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-logistica-viaggiante-fsba",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The FSBA of the artisan firms: Sezione quarta art. 1 points 8 and 9 and the table of the agreement of 17 December 2021 (pp. 104, 107), against art. 3 of the Regolamento of the fund.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.solidarity_funds",
+          "meta.inps_sectors"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          {
+            "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
+            "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+          }
+        ],
+        "findings": [
+          "The FSBA was missing, and the CCNL did not accept the INPS sector artigianato, so an artisan firm was charged the INPS rates of another sector: both added.",
+          "The CCNL prints 0.45% + 0.15% alone; the tier above 15 employees comes from the Regolamento of the fund.",
+          "A firm of the INPS sector artigianato that does not state its sub-sector is now a blocking missing fact: it was charged the Sanilog and the Ebilog with no notice."
         ]
       }
     ],

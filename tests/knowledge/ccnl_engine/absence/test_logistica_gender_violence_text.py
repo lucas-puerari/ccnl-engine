@@ -61,6 +61,7 @@ def _run(*events: WorkEvent) -> PeriodResult:
             payment_date=date(2026, 3, 27),
             employment=Employment(
                 ccnl_id=_LOGISTICA,
+                roles=frozenset(),
                 level_code="3",
                 category=WorkerCategory.IMPIEGATO,
                 contract_type=Permanent(),

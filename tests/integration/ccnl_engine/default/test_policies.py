@@ -310,6 +310,10 @@ _NAMES_NOT_SHOWN: dict[str, str] = {
         "honoured by the non-blocking service_lodging notice, not a blocker; "
         "test_lodging_rules shows the notice",
     ),
+    "Employment.work_pattern": (
+        "honoured by the non-blocking holiday_weekdays_unknown notice, not a "
+        "blocker; test_domestic_night_text shows the notice"
+    ),
     "Employment.holiday_company_offset": (
         "honoured by the non-blocking legacy_holiday_company_offset_unstated "
         "notice, not a blocker; the legacy holiday tests show the notice"

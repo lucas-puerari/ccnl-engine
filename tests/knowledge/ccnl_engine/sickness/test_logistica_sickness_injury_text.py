@@ -98,6 +98,7 @@ def _paid(
             payment_date=date(2026, month, 27),
             employment=Employment(
                 ccnl_id=ccnl,
+                roles=frozenset(),
                 level_code=level,
                 category=(
                     WorkerCategory.OPERAIO

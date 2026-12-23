@@ -22,7 +22,7 @@ if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.compensation.models import Allowance
 
-__all__ = ["role_supplements"]
+__all__ = ["apprentice_supplements", "role_supplements"]
 
 type Elements = tuple[tuple[Allowance, Decimal], ...]
 
@@ -154,3 +154,42 @@ def role_supplements(
         if shortfall:
             allowances = (*allowances, _integration(allowance, shortfall))
     return allowances
+
+
+def apprentice_supplements(
+    ccnl: CCNL, allowances: Elements, base: Decimal, seniority: Decimal, as_of: date
+) -> Elements:
+    """Price the percentages of an apprentice's own pay, partly paid whole.
+
+    The apprenticeship percentage reduces a supplement as it reduces the
+    base salary; a supplement that names an element the apprentice is paid
+    whole is the rate on the apprentice's own elements instead (Logistica
+    art. 15 on the minimo at the percentage and the whole EPA).
+
+    Args:
+        ccnl: The CCNL of the run.
+        allowances: Elements at the apprenticeship percentage, or whole.
+        base: Base salary at the percentage.
+        seniority: Seniority of the apprentice.
+        as_of: Day the hourly rates are read on.
+
+    Returns:
+        The allowances, each such supplement on the apprentice's own pay.
+    """
+    whole = {a.code for a, _ in allowances if not a.apprenticeship_pct_relevant}
+    return tuple(
+        (
+            item,
+            percentage_supplement(
+                item,
+                base,
+                seniority,
+                allowances,
+                (as_of, _hours(ccnl, item, allowances, as_of)),
+            )[1],
+        )
+        if item.apprenticeship_pct_relevant
+        and whole.intersection(item.percentage_base_allowances)
+        else (item, value)
+        for item, value in allowances
+    )

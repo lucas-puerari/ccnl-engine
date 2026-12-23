@@ -61,6 +61,28 @@ def test_the_default_is_one_of_the_choices() -> None:
         _option("holiday", "permits", default="x")
 
 
+def test_an_option_of_one_section_needs_a_default() -> None:
+    """The firms of the other section take the default."""
+    provenance = _option("holiday", "permits").provenance
+    kept = EmployerOption(
+        choices=("holiday", "permits"),
+        default="holiday",
+        in_force_section_only=True,
+        provenance=provenance,
+    )
+    assert kept.in_force_section_only
+    assert not _option("holiday", "permits").in_force_section_only
+    with pytest.raises(
+        ValidationError,
+        match="an option of the section in force needs a default for the other",
+    ):
+        EmployerOption(
+            choices=("holiday", "permits"),
+            in_force_section_only=True,
+            provenance=provenance,
+        )
+
+
 def test_the_choices_are_distinct_and_at_least_two() -> None:
     """A repeated choice, or a single one, is no alternative."""
     with pytest.raises(ValidationError, match=r"choices must be distinct; got"):

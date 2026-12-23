@@ -102,6 +102,7 @@ def test_period_uses_promoted_level_without_entry_date() -> None:
             payment_date=date(2026, 1, 25),
             employment=Employment(
                 ccnl_id="logistica-trasporto-confetra",
+                roles=frozenset(),
                 level_code="6J",
                 contract_type=Permanent(),
                 category=WorkerCategory.OPERAIO,
@@ -174,6 +175,7 @@ def test_period_selects_hire_cohort_from_employment_period() -> None:
             payment_date=date(2025, 7, 25),
             employment=Employment(
                 ccnl_id="logistica-trasporto-confetra",
+                roles=frozenset(),
                 level_code="6J",
                 contract_type=Permanent(),
                 category=WorkerCategory.OPERAIO,
@@ -236,6 +238,7 @@ def test_period_refuses_matured_steps_after_cutoff() -> None:
                 payment_date=date(2026, 1, 25),
                 employment=Employment(
                     ccnl_id="logistica-trasporto-confetra",
+                    roles=frozenset(),
                     level_code="6J",
                     contract_type=Permanent(),
                     category=WorkerCategory.OPERAIO,
@@ -259,6 +262,7 @@ def test_stated_earned_junior_step_survives_cutoff() -> None:
             payment_date=date(2026, 1, 25),
             employment=Employment(
                 ccnl_id="logistica-trasporto-confetra",
+                roles=frozenset(),
                 level_code="6J",
                 contract_type=Permanent(),
                 category=WorkerCategory.OPERAIO,
@@ -301,6 +305,7 @@ def test_level_start_date_validation() -> None:
     with pytest.raises(InvalidInputError, match=r"Employment\.level_started_on"):
         Employment(
             ccnl_id="logistica-trasporto-confetra",
+            roles=frozenset(),
             level_code="6J",
             contract_type=Permanent(),
             employment_period=EmploymentPeriod(started_on=date(2025, 7, 1)),
@@ -312,6 +317,7 @@ def test_level_start_date_validation() -> None:
             payment_date=date(2025, 6, 25),
             employment=Employment(
                 ccnl_id="logistica-trasporto-confetra",
+                roles=frozenset(),
                 level_code="6J",
                 contract_type=Permanent(),
                 level_started_on=date(2025, 7, 1),

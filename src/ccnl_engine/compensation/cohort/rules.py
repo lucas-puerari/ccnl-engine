@@ -1,4 +1,4 @@
-"""Take the base salary of the hire cohort of the worker."""
+"""Take the base salary and the allowances of the hire cohort of the worker."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.models import Level
+    from ccnl_engine.compensation.models import Allowance, Level
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
     from ccnl_engine.run.types import PeriodId
     from ccnl_engine.seniority.inputs import SeniorityFact
@@ -27,12 +27,15 @@ def with_hire_cohort(
     on or after the hire date pays that cohort's salary (the earliest one);
     a level with ``class_tables`` pays the class of the worker's service
     in the table of the cohort, and the CCNL increments are then not paid.
+    An allowance of the workers in service on a day leaves the levels of a
+    worker hired after it, so no percentage allowance counts it.
 
     Returns:
         ``ccnl`` unchanged without a hire date or a cohort table, else a
         copy whose levels carry the cohort salaries.
     """
     ccnl = _with_in_service_cohort(ccnl, period)
+    ccnl = _with_in_service_allowances(ccnl, period)
     hired_on = hire_date(period, seniority)
     if hired_on is None or not any(
         lv.base_salary_by_cohort or lv.class_tables for lv in ccnl.levels
@@ -81,6 +84,37 @@ def _with_in_service_cohort(ccnl: CCNL, period: EmploymentPeriod | None) -> CCNL
             )
         }
     )
+
+
+def _with_in_service_allowances(ccnl: CCNL, period: EmploymentPeriod | None) -> CCNL:
+    """Return ``ccnl`` without the allowances of a cohort the worker is not in.
+
+    One gated by a role stays: the pay chain leaves it out by the hire date,
+    and the missing roles are named first when the hire date is unknown.
+
+    Returns:
+        ``ccnl`` with the allowances whose ``in_service_on`` is unset or on
+        or after the hire date, the same object when no level loses one.
+    """
+    hired_on = None if period is None else period.started_on
+
+    def kept(allowance: Allowance) -> bool:
+        day = allowance.in_service_on
+        return (
+            day is None
+            or allowance.role_gated
+            or (hired_on is not None and hired_on <= day)
+        )
+
+    if all(kept(a) for level in ccnl.levels for a in level.fixed_allowances):
+        return ccnl
+    levels = tuple(
+        level.model_copy(
+            update={"fixed_allowances": tuple(filter(kept, level.fixed_allowances))}
+        )
+        for level in ccnl.levels
+    )
+    return ccnl.model_copy(update={"levels": levels})
 
 
 def in_service_on(period: EmploymentPeriod | None, day: date) -> bool:

@@ -12,6 +12,9 @@ municipality F205), seniority recognised from 1 September 2026.
 The worker category is declared (operaio): the INPS employer rate or the
 seniority increments depend on it.
 
+The worker holds no role (roles is an empty set): the indemnity of those who
+handle money is not due.
+
 The employer's INAIL position is not stated: no rate is inferred from the
 CCNL. Employer cost remains incomplete until the employer supplies its rate
 or documents that no premium is owed.
@@ -50,6 +53,7 @@ result = engine.calculate_period(
             contract_type=Permanent(),
             seniority=SENIORITY,
             category=WorkerCategory.OPERAIO,
+            roles=frozenset(),
         ),
         employer=EmployerProfile(headcount=Headcount(50)),
         facts=PeriodFacts(

@@ -231,11 +231,14 @@
         "section": "Sezione artigiana art. 1"
       },
       "discriminant": "artisan_ebna_fsba",
-      "rule": "ccnl/logistica-trasporto-confetra:bilateral_funds",
-      "calculation": "bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "EBNA (11.65 a month, whole for a part-timer) is in parameters.health_funds and tested. Open: the FSBA (0.45% of the firm and 0.15% of the worker, p. 106), which needs the craft INPS sector among the sectors of the CCNL"
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.solidarity_funds",
+      "calculation": "src/ccnl_engine/fund/solidarity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_logistica_fsba_text.py::test_the_staff_of_an_artisan_firm",
+        "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_ebna_is_whole_for_a_part_timer"
+      ],
+      "remediation": "Recheck the Regolamento FSBA art. 3 and art. 1 of the artisan section at the next renewal"
     },
     {
       "id": "bilateral_funds_ebilog",
@@ -308,11 +311,15 @@
         "section": "Art. 15"
       },
       "discriminant": "cassiere_and_others",
-      "rule": "ccnl/logistica-trasporto-confetra:cash_handling",
-      "calculation": "cash_handling",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 15 cc. 1-3 (p. 40): 5% for the cassiere and 4% for the others who normally handle money, on the minimo, the scatti and the other increases; not owed when the firm exempted the worker in writing. Open: art. 61 c. 2 keeps it out of the retribuzione of Sezione prima (12 months, out of the hourly base) while art. 74 counts it in the retribuzione globale of Sezione seconda (13th and 14th): two role allowances by section"
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels.fixed_allowances[MANEGGIO_DENARO]",
+      "calculation": "src/ccnl_engine/compensation/element/supplement",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_cash_handling_text.py::test_the_cashier_takes_five_per_cent[section-one]",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_cash_handling_text.py::test_the_others_take_four_per_cent[section-one-logistica-trasporto-confetra]",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_cash_handling_text.py::test_only_section_two_pays_it_in_the_extra_months[13th-logistica-trasporto-confetra]"
+      ],
+      "remediation": "Recheck arts. 15, 61 and 74 at the next renewal; the earlier conditions of the ex magazzini generali workers in service on 29 January 2005 are not in the text"
     },
     {
       "id": "disciplinary_deduction_damage_caps_and_fifths",
