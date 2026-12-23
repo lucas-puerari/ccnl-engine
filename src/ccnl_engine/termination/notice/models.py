@@ -107,6 +107,11 @@ class NoticeRules(BaseModel):
         fixed_term_resignation: The notice a fixed-term worker owes who
             resigns before the term; ``None`` when the CCNL sets none, and
             the notice of art. 2118 c.c. ends an open-ended contract only.
+        worker_debt_without_ratei: Whether the worker who resigns without
+            notice owes the monthly pay alone, without the ratei of the
+            extra months (Farmacie private art. 75: "una somma corrispondente
+            alla retribuzione di fatto del periodo", where art. 69 adds the
+            ratei for the employer); ``False`` owes the same pay.
         provenance: Source of the clause.
     """
 
@@ -129,6 +134,7 @@ class NoticeRules(BaseModel):
     apprentice_end_by_level: bool = False
     fixed_term_end: FixedTermEnd | None = None
     fixed_term_resignation: FixedTermResignation | None = None
+    worker_debt_without_ratei: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")
