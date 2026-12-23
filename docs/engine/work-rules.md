@@ -511,7 +511,9 @@ its payable days differ from the divisor, so the run raises the
 `provisional` issue `sickness_month_quota_mismatch` when every payable day
 of a fully posted month is sick yet part of the pay is left (24/26 of a
 February by 26), or a payable day is worked yet the sick days deduct the
-whole pay (sick 1 to 30 of a 31-day month by 30).
+whole pay (sick 1 to 30 of a 31-day month by 30). The days of another suspension,
+or of an unpaid absence deducted at the CCNL quota, are not worked:
+[they take the rest of the month](work-rules-events.md#unpaid-absences-and-the-pay-of-the-month).
 
 `SickLeaveEvent` remains as an explicit override: an amount the caller
 computed. It records a caller-supplied `sickness` decision, so the result is
