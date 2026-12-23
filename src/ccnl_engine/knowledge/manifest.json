@@ -881,7 +881,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/esercizi-cinematografici-anec",
       "ruleset_version": "2026.2",
-      "source_hash": "9c13b1626455f12c08d64beb0eff1ab12554a6e6a41cf8d344f7a679a30852d6",
+      "source_hash": "0981057dbdf3347a2e53a8535b3c007605a9d2345e1271224fc6e241b03a1783",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/esercizi-cinematografici-anec.json.gz"
@@ -1972,7 +1972,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/servizi-postali-appalto-fise",
       "ruleset_version": "2026.2",
-      "source_hash": "c674b1c81831141ff3019055bbca8367932ff6d190a26abf4aace754c893155d",
+      "source_hash": "89a0ad30268c9c6b66d139daf44e8aaabf04aaa10b5ec109672440c070e6c32f",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/servizi-postali-appalto-fise.json.gz"
