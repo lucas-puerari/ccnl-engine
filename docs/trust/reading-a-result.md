@@ -173,7 +173,8 @@ on `code`, `feature` and `detail`, not on the sentence.
 
 A result is payable when every fact it reads is stated and every rule it
 executes is at least `derived`. Two CCNLs reach it in CI: Metalmeccanico
-Federmeccanica, the `production` ruleset, in `operational` mode, and Concia
+Federmeccanica, a `reviewed` ruleset the tests read as `production`, in
+`operational` mode, and Concia
 UNIC, a `reviewed` one, in `simulation`
 (`tests/integration/ccnl_engine/api/test_engine_modes.py`, whose employer
 owes no INAIL premium). The ordinary month of the Federmeccanica validation
