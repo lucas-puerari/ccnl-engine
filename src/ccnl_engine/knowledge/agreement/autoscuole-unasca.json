@@ -349,6 +349,40 @@
           "Art. 23 D c. 1 names the workers 'non in prova': the sickness rule paid the days of the probation too.",
           "The element of 4 November of the workers in service on 3 July 2013 (art. 12) was not in the file."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-autoscuole-pay-elements",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 2, 6, 13-19, 42 c. 13 and 43 c. 5 of the CCNL of 28 February 2023 on the page images (pp. 7, 12, 16-20, 46, 50), with the tables of the rectification of 14 March 2023, against the file and the pay the engine computes.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].base_salary",
+          "levels[*].fixed_allowances",
+          "parameters.additional_months",
+          "parameters.seniority_increments",
+          "parameters.health_funds",
+          "work_rules.time_supplements",
+          "apprenticeship"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          },
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+            "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
+          }
+        ],
+        "findings": [
+          "Sunday overtime (art. 16 c. 4) was paid at the weekday 15%: the 55% and 80% bands named the holidays alone.",
+          "The night hours of a holiday and of a Sunday with a rest on another day had no band under their own event kinds and stopped the run.",
+          "The Ente bilaterale is owed for the workers 'non in prova' (art. 2 punto 2): the months of the probation were charged.",
+          "Minimi, contingenza, function allowance, increments, extra months and apprentice levels match the signed text."
+        ]
       }
     ]
   },
@@ -599,24 +633,30 @@
           "status": "derived",
           "location": {
             "source_document": {
-              "document_id": "ccnl-autoscuole-2023-02-28",
-              "title": "CCNL Autoscuole, Scuole nautiche e Studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+              "document_id": "ccnl-autoscuole-2023",
+              "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
               "kind": "associazione",
               "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+              "published_on": "2023-02-28",
               "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
             },
             "page": "7",
-            "section": "Ente bilaterale, punti 2, 4 e 8",
-            "quote": "Le attività dell'Ente saranno finanziate da un contributo a carico delle aziende, avente decorrenza dal 1° gennaio 2012, pari a 1 euro mensile per 12 mensilità per ciascun dipendente a tempo indeterminato non in prova. [...] l'azienda che ometta il versamento delle suddette quote è tenuta a corrispondere al lavoratore un elemento distinto della retribuzione non assorbibile di importo pari a euro 3 lordi mensili per 12 mensilità direttamente in busta paga. [...] A far data dal 01 settembre 2021 si conviene di adeguare la quota da versare in favore di ciascun dipendente a 2 euro."
+            "section": "Costituzione dell'Ente Bilaterale, punti 2, 3, 4 e 8",
+            "quote": "2) Le attività dell'Ente saranno finanziate da un contributo a carico delle aziende, avente decorrenza dal 1° gennaio 2012, pari a 1 euro mensile per 12 mensilità per ciascun dipendente a tempo indeterminato non in prova. [...] 4) Conseguentemente, con la medesima decorrenza, l'azienda che ometta il versamento delle suddette quote è tenuta a corrispondere al lavoratore un elemento distinto della retribuzione non assorbibile di importo pari a euro 3 lordi mensili per 12 mensilità direttamente in busta paga. [...] 8) A far data dal 01 settembre 2021 si conviene di adeguare la quota da versare in favore di ciascun dipendente a 2 euro."
           },
-          "transformation": "1 EUR a month on 12 months from 1 January 2012, 2 EUR from 1 September 2021, from the employer for each permanent worker; a firm that does not pay owes an element of 3 EUR a month on 12 months from 1 January 2017 (punto 4, 'con la medesima decorrenza' of punto 3), out of the TFR base as the clause does not put it there. The probation the clause leaves out is not modelled: the contribution is owed from the first month. Read by OCR of the signed scan and checked on the image.",
+          "transformation": "1 EUR a month on 12 months from 1 January 2012, 2 EUR from 1 September 2021, from the employer for each permanent worker; a firm that does not pay owes an element of 3 EUR a month on 12 months from 1 January 2017 (punto 4, 'con la medesima decorrenza' of punto 3), out of the TFR base as the clause does not put it there. A month that starts within the probation owes neither (punto 2: 'non in prova').",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-01T15:25:25Z",
-            "verification_status": "unverified"
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T01:36:03Z",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T01:36:03Z",
+            "review_id": "2026-12-23-ai-autoscuole-pay-elements",
+            "effective_from": "2012-01-01"
           }
-        }
+        },
+        "excludes_probation": true
       }
     ],
     "renewals": [
@@ -2328,12 +2368,12 @@
   ],
   "ruleset": {
     "id": "ccnl/autoscuole-unasca",
-    "version": "2026.3",
+    "version": "2026.4",
     "effective_from": "2022-02-01",
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "7930e493d523e6a45d78afdc659e5366988fac244d2818f6a859acc5fc019e60",
+    "source_hash": "9b282a429c36f3a8a4ee8295eb57c678a8194f18ac131edeca0d4460d1ab5f19",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
@@ -2593,6 +2633,90 @@
             },
             "transformation": "The driving instructor's night work is paid 10%: role istruttore_guida.",
             "note": "Scanned PDF: the quote is read from the OCR of the page."
+          }
+        },
+        {
+          "code": "NOTTURNO_FESTIVO",
+          "description": "Lavoro notturno nelle festività nazionali e infrasettimanali entro l'orario normale",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-02-28",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "17-18",
+              "section": "Art. 15 c. 5; art. 16 c. 7",
+              "quote": "lavoro nelle festività nazionali e infrasettimanali (prestato, nell'ambito dell'orario normale): maggiorazione 50%. [...] 7. Le suddette percentuali, come quelle dell'art. 14, non sono cumulabili, intendendo che la maggiore assorbe la minore."
+            },
+            "transformation": "The night hours of a holiday take the greater of the holiday 50% and the night 20%: 50%. The 'art. 14' of the clause is the art. 15 of this edition.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:03Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:03Z",
+              "review_id": "2026-12-23-ai-autoscuole-pay-elements",
+              "effective_from": "2023-02-28"
+            }
+          }
+        },
+        {
+          "code": "NOTTURNO_DOMENICALE",
+          "description": "Lavoro domenicale notturno con riposo compensativo",
+          "work": "night_sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-02-28",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "17",
+              "section": "Art. 15 c. 5, lett. b)",
+              "quote": "lavoro domenicale con riposo compensativo: a) diurno: maggiorazione 20% b) notturno: maggiorazione 50%"
+            },
+            "transformation": "Night work on a Sunday with the rest on another day: 50%, the same band as U_NIGHT_HOLIDAY_COMPENSATORY_REST_3 under the Sunday kind of the event.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:03Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:03Z",
+              "review_id": "2026-12-23-ai-autoscuole-pay-elements",
+              "effective_from": "2023-02-28"
+            }
           }
         }
       ],
@@ -2855,24 +2979,35 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-autoscuole-2023",
-                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA)",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
                 "kind": "associazione",
                 "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
                 "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
               },
               "page": "18",
-              "section": "Art. 16 c. 6",
-              "quote": "lavoro straordinario festivo diurno: maggiorazione 55%"
+              "section": "Art. 16 cc. 4 e 6",
+              "quote": "4. E' considerato lavoro straordinario festivo quello eseguito la domenica. E' altresì considerato lavoro straordinario festivo quello eseguito oltre l'orario normale, nei giorni festivi di cui alla lettera b) dell'art. 10. [...] lavoro straordinario festivo diurno: maggiorazione 55%"
             },
-            "transformation": "Overtime on Sunday or beyond the normal hours of a holiday (art. 16 c. 4): 55%.",
-            "note": "Scanned PDF: the quote is read from the OCR of the page."
+            "transformation": "Overtime on a Sunday, or beyond the normal hours on a holiday (c. 4): 55%.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:03Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:03Z",
+              "review_id": "2026-12-23-ai-autoscuole-pay-elements",
+              "effective_from": "2023-02-28"
+            }
           }
         },
         {
@@ -2889,24 +3024,35 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday"
+            "night_holiday",
+            "night_sunday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-autoscuole-2023",
-                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA)",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
                 "kind": "associazione",
                 "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
                 "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
               },
               "page": "18",
-              "section": "Art. 16 c. 6",
-              "quote": "lavoro straordinario festivo notturno: maggiorazione 80%."
+              "section": "Art. 16 cc. 4 e 6",
+              "quote": "4. E' considerato lavoro straordinario festivo quello eseguito la domenica. E' altresì considerato lavoro straordinario festivo quello eseguito oltre l'orario normale, nei giorni festivi di cui alla lettera b) dell'art. 10. [...] lavoro straordinario festivo notturno: maggiorazione 80%"
             },
-            "transformation": "Night holiday overtime: 80%.",
-            "note": "Scanned PDF: the quote is read from the OCR of the page."
+            "transformation": "Night overtime on a Sunday or on a holiday (c. 4): 80%.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:36:03Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:36:03Z",
+              "review_id": "2026-12-23-ai-autoscuole-pay-elements",
+              "effective_from": "2023-02-28"
+            }
           }
         }
       ]
