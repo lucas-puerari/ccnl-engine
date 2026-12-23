@@ -368,6 +368,27 @@
         "findings": [
           "Row g) (p. 135) pays the turnisti 40% for the 'prime 2 ore' of night overtime and 45% for the 'ore successive'; overtime is the work past the weekly or the agreed daily schedule and is kept within two hours a day: the two hours are read per day and the engine now places them from the events of the day. Daytime overtime is a flat 20%, with no daily tier."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-confimi-pmi-work-injury-pay",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 47, Infortuni sul lavoro e malattie professionali; art. 48, Trattamento economico, PDF pp. 170-171, 173-175, on the page images: the pay of a work injury.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+            "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+          }
+        ],
+        "findings": [
+          "Art. 47 brings the pay of a work injury to the whole net pay and has the firm advance the INAIL indemnity: neither was in the file, and a work injury was paid the measures of the law alone."
+        ]
       }
     ]
   },
@@ -2370,7 +2391,7 @@
     "effective_until": null,
     "source": "https://www.fim-cisl.it/2025/10/29/metalmeccanica-piccola-industria-firmato-il-rinnovo-del-ccnl-confimi/",
     "verification_status": "unverified",
-    "source_hash": "2a2c2694a9bf77c860ef521c118fffd5ba204f5fe7fe05af53d36d87a4f7f25b",
+    "source_hash": "90ede93fbed5c632d7fdcf8b1351d36efe9a98e3dfae8b3b0210fafef19ea279",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -3697,6 +3718,99 @@
           "verified_at": "2026-12-16T20:10:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-confimi-notice"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "advanced": true,
+        "net_basis": true,
+        "after_probation": "everyone",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 123,
+                "rate": "0.80",
+                "open_point": "From this day art. 48 pays the sickness at 80%, and the run does the same for the injury. Art. 47 sends to art. 48 for the length of the period (\"per un periodo pari a quanto previsto ai fini del trattamento economico\"): on the other reading the top-up stays at 100% of the net pay."
+              },
+              {
+                "day_from": 184,
+                "rate": "0",
+                "open_point": "The top-up ends with the shorter job retention of art. 48 (183, 274 or 365 days). With the prolonged one (274, 411 or 548 days, one unbroken absence among its cases) the 80% goes on."
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 36,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 154,
+                "rate": "0.80",
+                "open_point": "From this day art. 48 pays the sickness at 80%, and the run does the same for the injury. Art. 47 sends to art. 48 for the length of the period (\"per un periodo pari a quanto previsto ai fini del trattamento economico\"): on the other reading the top-up stays at 100% of the net pay."
+              },
+              {
+                "day_from": 275,
+                "rate": "0",
+                "open_point": "The top-up ends with the shorter job retention of art. 48 (183, 274 or 365 days). With the prolonged one (274, 411 or 548 days, one unbroken absence among its cases) the 80% goes on."
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 72,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 215,
+                "rate": "0.80",
+                "open_point": "From this day art. 48 pays the sickness at 80%, and the run does the same for the injury. Art. 47 sends to art. 48 for the length of the period (\"per un periodo pari a quanto previsto ai fini del trattamento economico\"): on the other reading the top-up stays at 100% of the net pay."
+              },
+              {
+                "day_from": 366,
+                "rate": "0",
+                "open_point": "The top-up ends with the shorter job retention of art. 48 (183, 274 or 365 days). With the prolonged one (274, 411 or 548 days, one unbroken absence among its cases) the 80% goes on."
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "metalmeccanico-confimi-pmi-tables-53af5610",
+              "title": "metalmeccanico-confimi-pmi: tabelle retributive (ccnl-2021.pdf)",
+              "kind": "associazione",
+              "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+              "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+            },
+            "page": "170-171, 173-175",
+            "section": "Art. 47, Infortuni sul lavoro e malattie professionali; art. 48, Trattamento economico",
+            "quote": "Il lavoratore infortunato ha diritto all'intera retribuzione per la prima giornata nella quale abbandona il lavoro. Inoltre, le aziende corrisponderanno al lavoratore assente per infortunio o malattia professionale una integrazione di quanto egli percepisce, in forza di disposizioni legislative e/o di altre norme, fino al raggiungimento del normale trattamento economico complessivo netto che il lavoratore, se avesse lavorato per un periodo pari a quanto previsto ai fini del trattamento economico dall'art. 48 [...] al lavoratore assente per infortunio sul lavoro sarà garantita l'erogazione delle spettanze come avviene per le assenze per malattia. A compensazione delle anticipazioni così effettuate, gli importi delle prestazioni di competenza dell'ente assicurativo vengono liquidati direttamente all'azienda. [art. 48] A tal fine il lavoratore non in prova avrà diritto, nei limiti massimi di conservazione del posto di lavoro [...] alla intera retribuzione globale per i primi 122 giorni di calendario e all'80% della retribuzione globale per i giorni residui, per anzianità di servizio fino a tre anni compiuti; [...] 153 giorni [...] 214 giorni"
+          },
+          "transformation": "The whole net pay for 122, 153 or 214 calendar days by seniority, then 80% to 183, 274 or 365 days, then INAIL alone. Art. 47 names the level of the top-up (the whole net pay) and takes only the length from art. 48: on the other reading the top-up stays at 100% on the days art. 48 pays 80%. The firm advances the INAIL indemnity, which INAIL pays to it. Probation: \"il lavoratore non in prova avrà diritto [...] al seguente trattamento economico\" governs the pay of art. 48, whose period art. 47 takes, so a worker in the probation has none; on the other reading, art. 47 speaking of the \"lavoratore assente per infortunio\", he has it too. The renewal hypothesis of 6 August 2026 changes the job retention of the disabled from 2027 and leaves both articles' pay (\"omissis\").",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T18:08:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T18:08:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-metalmeccanico-confimi-pmi-work-injury-pay"
+          }
         }
       }
     }

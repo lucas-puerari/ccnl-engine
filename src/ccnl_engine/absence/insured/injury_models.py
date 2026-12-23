@@ -21,6 +21,9 @@ class InjuryIntegrationBand(BaseModel):
     calendar months from the day after it, on which the top-up starts
     (Commercio, operatori di vendita, art. 12: "fino a mesi 5"); a band has
     one of them.  ``rate`` holds until the next band, ``0`` ending the top-up.
+    ``open_point`` is what the text leaves open from that day on, which the
+    run of an injury that reaches it says (Metalmeccanica artigianato arts. 71
+    and 86: 150 days in two of the sectors, no limit in the other).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -28,6 +31,7 @@ class InjuryIntegrationBand(BaseModel):
     day_from: int | None = Field(default=None, ge=1)
     month_from: int | None = Field(default=None, ge=1)
     rate: Decimal = Field(ge=Decimal(0), le=Decimal(1))
+    open_point: str | None = Field(default=None, min_length=1)
 
     @model_validator(mode="after")
     def _check_start(self) -> Self:
