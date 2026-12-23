@@ -14,6 +14,8 @@ share of the pay the days lose (art. 139 c. 2).  Art. 138 c. 7 a) names those
 absences among the cases of its own fine and art. 139 sets aside none of it: the
 two caps hold together and the lower one stops the fine, the reading more
 favourable to the worker.  Past the days of art. 139 the three hours hold alone.
+Federmeccanica counts its three hours on the minimo tabellare alone (Titolo VII
+art. 8 c).
 """
 
 from __future__ import annotations
@@ -114,17 +116,22 @@ def daily_pay(
     return None if days is None else base.monthly / days
 
 
+def _of_minimum(base: HourlyBase) -> HourlyBase:
+    return base.without({code for code, _ in base.components} - {"base_salary"})
+
+
 def cap_amount(
     cap: FineCap, event: DisciplinaryFineEvent, terms: HourlyTerms, base: HourlyBase
 ) -> Decimal | None:
     """Return the most the fine may reach under ``cap``, to the cent.
 
     Returns:
-        The hours of the cap at the hourly base, or its share of a day of
-        pay; ``None`` for a share without a verified daily rule.
+        The hours of the cap at the hourly base, or at its minimo alone, or
+        the share of a day of pay; ``None`` for a share without a verified
+        daily rule.
     """
     if cap.hours is not None:
-        return money(cap.hours * base.rate)
+        return money(cap.hours * (_of_minimum(base) if cap.of_minimum else base).rate)
     day = daily_pay(event, terms, base)
     return None if day is None else money((cap.daily_share or 0) * day)
 
@@ -157,5 +164,5 @@ def cap_name(cap: FineCap) -> str:
         The hours of pay, or the share of a day of pay.
     """
     if cap.hours is not None:
-        return f"{cap.hours} hours of pay"
+        return f"{cap.hours} hours of {'the minimo' if cap.of_minimum else 'pay'}"
     return f"{cap.daily_share:.0%} of a day of pay"
