@@ -22,7 +22,7 @@ overtime hours on 10 July:
 A contract that ends on Saturday 3 October, three days past its term, is an
 employment of four months and three days like any other.  The October run
 pays the days, 1,695.69 x 3 / 26 = 195.656, EUR 195.66, and settles the 13th
-on June-September and 3/26 of October, 1,695.69 x (4 + 3/26) / 12 = 581.531,
+on June-September and 3/26 of October, 1,695.69 x (4 + 3/26) / 12 = 581.535,
 EUR 581.53, the 14th (from July) 1,695.69 x (3 + 3/26) / 12 = 440.227, EUR
 440.23, the ferie of October, 26 x 3/26 / 12 = 0.25 days at 1/26 of the
 month, EUR 16.30, and its permits, 104 x 3/26 / 12 = 1 hour at 1/172, EUR
