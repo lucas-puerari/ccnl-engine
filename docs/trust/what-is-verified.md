@@ -11,7 +11,7 @@ layer explicit so you know which questions you can answer and which you cannot.
 
 ## Layer 2 : Source correctness
 
-**The modelled rules correspond to the current authoritative sources.** A bug-free implementation of an outdated table is still source-incorrect. Only CCNL rulesets carry a [readiness tier](#ruleset-readiness); tax, INPS and surtax rules report per-rule [provenance](provenance.md). The bundle has <!-- trust:readiness-production -->1<!-- /trust:readiness-production --> production CCNL rulesets and <!-- trust:rules-verified -->8841<!-- /trust:rules-verified --> verified payable rules. In simulation mode the tier is reported, not enforced; in operational mode a CCNL below production blocks payability.
+**The modelled rules correspond to the current authoritative sources.** A bug-free implementation of an outdated table is still source-incorrect. Only CCNL rulesets carry a [readiness tier](#ruleset-readiness); tax, INPS and surtax rules report per-rule [provenance](provenance.md). The bundle has <!-- trust:readiness-production -->1<!-- /trust:readiness-production --> production CCNL rulesets and <!-- trust:rules-verified -->9013<!-- /trust:rules-verified --> verified payable rules. In simulation mode the tier is reported, not enforced; in operational mode a CCNL below production blocks payability.
 
 ---
 
@@ -105,7 +105,7 @@ before paying them.
 ### Current status
 
 Distribution across the
-<!-- trust:ccnl-total -->136<!-- /trust:ccnl-total --> bundled CCNL rulesets,
+<!-- trust:ccnl-total -->137<!-- /trust:ccnl-total --> bundled CCNL rulesets,
 generated from the data by `scripts/documentation/trust_count/generate.py` (CI fails when
 it drifts):
 
@@ -113,7 +113,7 @@ it drifts):
 
 | Readiness | CCNL rulesets |
 |---|---:|
-| `exploratory` | 112 |
+| `exploratory` | 113 |
 | `reviewed` | 23 |
 | `production` | 1 |
 
@@ -135,7 +135,7 @@ hold an entry in the review log, and
 <!-- trust:reviewed-confidence-verified -->23<!-- /trust:reviewed-confidence-verified -->
 set `verification.confidence = "verified"` (the [promotion criteria](../contributing/quality-and-review.md#promotion-criteria)).
 A per-value review is recorded only by the provenance status `verified` of a
-payable rule, and <!-- trust:rules-verified -->8841<!-- /trust:rules-verified -->
+payable rule, and <!-- trust:rules-verified -->9013<!-- /trust:rules-verified -->
 payable rules of the bundle have it (see
 [Provenance](provenance.md#provenance-status)).
 
