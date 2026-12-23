@@ -215,6 +215,21 @@ def _reason(
     return "residual_leave_paid" if paid else "no_residual_leave"
 
 
+def _settled(
+    residuals: dict[LeaveBucket, Decimal], terms: SettlementTerms
+) -> dict[LeaveBucket, Decimal]:
+    """Return the residuals the run pays or withholds.
+
+    Returns:
+        Those above zero, and the excess when the employer recovers it.
+    """
+    return {
+        bucket: value
+        for bucket, value in residuals.items()
+        if value > _ZERO or (value < _ZERO and terms.recover_excess)
+    }
+
+
 def settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettlement:
     """Pay the residual leave of ``account`` on the run that closes the employment.
 
@@ -240,16 +255,15 @@ def settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettleme
     items: list[PayItem] = []
     entries: list[LedgerEntry] = []
     tfr_base = _ZERO
-    for bucket, twelfths in residuals.items():
-        if twelfths > _ZERO or (twelfths < _ZERO and terms.recover_excess):
-            item, entry, divisor = _posting(
-                bucket, twelfths, rules, terms, resolution.policy_id
-            )
-            inputs[f"{bucket}_divisor"] = divisor
-            items.append(item)
-            entries.append(entry)
-            if rules.settlement_in_tfr(bucket, policy=treatment.tfr):
-                tfr_base += item.amount
+    for bucket, twelfths in _settled(residuals, terms).items():
+        item, entry, divisor = _posting(
+            bucket, twelfths, rules, terms, resolution.policy_id
+        )
+        inputs[f"{bucket}_divisor"] = divisor
+        items.append(item)
+        entries.append(entry)
+        if rules.settlement_in_tfr(bucket, policy=treatment.tfr):
+            tfr_base += item.amount
     total = sum((i.amount for i in items), _ZERO)
     inputs["monthly_pay"] = terms.monthly_pay
     if terms.deadline is not None and terms.deadline.hourly_elements:
