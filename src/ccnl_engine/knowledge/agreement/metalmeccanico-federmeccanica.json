@@ -482,9 +482,9 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-23T18:08:58Z",
+                "extraction_timestamp": "2026-12-23T19:01:37Z",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T18:08:58Z",
+                "verified_at": "2026-12-23T19:01:37Z",
                 "verification_status": "verified",
                 "effective_from": "2021-06-01",
                 "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-permits-by-days"
@@ -1312,9 +1312,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T16:49:39Z",
+              "extraction_timestamp": "2026-12-23T19:00:10Z",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T16:49:39Z",
+              "verified_at": "2026-12-23T19:00:10Z",
               "verification_status": "verified",
               "effective_from": "2025-11-22",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-level-passages"
@@ -1344,9 +1344,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T16:49:39Z",
+              "extraction_timestamp": "2026-12-23T19:00:10Z",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T16:49:39Z",
+              "verified_at": "2026-12-23T19:00:10Z",
               "verification_status": "verified",
               "effective_from": "2025-11-22",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-level-passages"
@@ -2352,7 +2352,7 @@
           "to": "C3",
           "category": "impiegato",
           "after_months": 24,
-          "condition": "hired with a five-year secondary diploma (level 4 QEQ), who spent all of those months in work of that diploma",
+          "condition": "hired with a five-year secondary diploma (level 4 QEQ), who spent all of those months in work of that diploma; for one kept in service after a professional apprenticeship the training counts for 12 of them, so the passage is due 12 months after its end",
           "provenance": {
             "status": "verified",
             "location": {
@@ -2367,13 +2367,13 @@
               "section": "Sez. Quarta, Titolo II, Art. 1, punto 1.2, lettera B) b)",
               "quote": "Tali lavoratori passeranno in ogni caso al Livello C3 dopo 24 mesi di ininterrotta permanenza in attività inerenti al diploma conseguito"
             },
-            "transformation": "Read on the page image. The diploma and the work it is of are facts the run does not know, so it gives a notice and the level stays the caller's fact. The company agreements the article saves do not reach this point: the opening names letter A) and point c) of letter B) alone.",
+            "transformation": "Read on the page image. The diploma and the work it is of are facts the run does not know, so it gives a notice and the level stays the caller's fact. The company agreements the article saves do not reach this point: the opening names letter A) and point c) of letter B) alone. The apprenticeship annex, art. 13 (p. 227), says of the worker with the diploma kept in service: 'ai fini della mobilità professionale di cui all'articolo 1, lett. B), punto IV [...] il periodo di apprendistato sarà considerato utile in misura pari a 12 mesi'. The article has no point IV: read as this point b), the one passage of a diploma. The run counts 24 months from the start it knows, so for such a worker with the start stated at the end of the training the notice comes 12 months after the passage is due.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T16:49:39Z",
+              "extraction_timestamp": "2026-12-23T19:00:10Z",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T16:49:39Z",
+              "verified_at": "2026-12-23T19:00:10Z",
               "verification_status": "verified",
               "effective_from": "2025-11-22",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-level-passages"
@@ -4511,7 +4511,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "ab6ce4e4beaaeddd7b46a59e1a929e1f28abde9ee3d60d3828211e1536b7f23c",
+    "source_hash": "9d1e61905bafca1c60401d9238ec691f08b2da0ad6872d9616b5ef6eb15b7f33",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -6192,9 +6192,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T18:16:39Z",
+          "extraction_timestamp": "2026-12-23T19:01:37Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T18:16:39Z",
+          "verified_at": "2026-12-23T19:01:37Z",
           "verification_status": "verified",
           "effective_from": "2021-06-01",
           "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-whole-contract"
@@ -6264,9 +6264,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T18:08:58Z",
+              "extraction_timestamp": "2026-12-23T19:01:37Z",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T18:08:58Z",
+              "verified_at": "2026-12-23T19:01:37Z",
               "verification_status": "verified",
               "effective_from": "2021-06-01",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-permits-by-days"
@@ -6698,7 +6698,7 @@
             "section": "Sez. Quarta, Titolo III, Art. 9 - Festività",
             "quote": "Qualora le festività di cui ai punti b) e c) ricorrano nel periodo di assenza dovuta a malattia, gravidanza e puerperio, o ad infortunio compensati con retribuzione ridotta, l’azienda integrerà tale trattamento fino a raggiungere per la giornata festiva l’intera retribuzione globale."
           },
-          "transformation": "On a non-Sunday national-calendar holiday listed in art. 9(b), top up reduced sickness pay to 100% of global daily pay; exclude art. 9(a): 25 April, 1 May, 2 June. The stated local patron saint day of letter c) is covered on weekdays; the substitute and Rome-only SS. Pietro e Paolo remain outside the national calendar. Injury (INAIL) and maternity are outside the sickness target. Basis: art. 9 reaches 'l’intera retribuzione globale' of the day and does not say net, as arts. 1 and 2 of Titolo VI do for the ordinary top-up: the holiday is read on the gross pay, the insurer's share not grossed up, the reading more favourable to the worker (general criterion of 2026-12-06). On the net reading a day already whole takes nothing more. C3 with one scatto, an operaio sick from 1 December 2025: the integration of April 2026 is 178.51 on this reading and 172.63 on the net one; an impiegato, without INPS, has the same on both. Letter b) lists '6) S. Francesco (4 ottobre)' (p. 123, new in the renewal): from 2026, when it is a national holiday (L. 151/2025), it is covered as the others. Source: the definitive text of the contract of 22 November 2025, a signed scan; the CCNL of 5 February 2021 has the same words but for 4 October (PDF pp. 164-165), so the rule also holds before the renewal.",
+          "transformation": "On a non-Sunday national-calendar holiday listed in art. 9(b), top up reduced sickness pay to 100% of global daily pay; exclude art. 9(a): 25 April, 1 May, 2 June. The stated local patron saint day of letter c) is covered on weekdays; the substitute and Rome-only SS. Pietro e Paolo remain outside the national calendar. Injury (INAIL) and maternity are outside the sickness target. Basis: art. 9 reaches 'l’intera retribuzione globale' of the day and does not say net, as arts. 1 and 2 of Titolo VI do for the ordinary top-up: the holiday is read on the gross pay, the insurer's share not grossed up, the reading more favourable to the worker (general criterion of 2026-12-06). On the net reading a day already whole takes nothing more. C3 with one scatto, an operaio sick from 1 December 2025: the integration of April 2026 is 178.51 on this reading and 172.63 on the net one; an impiegato, without INPS, has the same on both. Letter b) lists '6) S. Francesco (4 ottobre)' (p. 123, new in the renewal): from 2026, when it is a national holiday (L. 151/2025), it is covered as the others. Source: the definitive text of the contract of 22 November 2025, a signed scan; the CCNL of 5 February 2021 has the same words but for 4 October (PDF pp. 164-165), so the rule also holds before the renewal. 25 April, 1 May and 2 June, letter a) of art. 9, stay at the reduced share: the clause tops up letters b) and c) alone, and for the others the law speaks. L. 90/1954 art. 2 a) gives a worker absent for injury, sickness or maternity the whole pay of L. 260/1949 art. 5, which is owed to those 'retribuiti non in misura fissa, ma in relazione alle ore di lavoro' (Normattiva, both in force on 23 December 2026, sha256 823ec9f5a6c5 and b2d38cb89be2); here 'la retribuzione dei lavoratori è determinata in misura fissa mensile' (p. 132, art. 3 - Mensilizzazione). Neither a ruling nor an INPS text on these days for monthly pay was found. The other reading, in favour of the worker, extends the law to the monthly pay and pays the three days whole: for a C3 with one scatto sick at 80%, 16.83 more for 1 May 2026 (17.48 for an operaio with the INPS base stated, as INPS pays nothing on a holiday) and 17.23 for 2 June; in the short absences 28.61 at 66% and 42.08 at 50%.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -8300,7 +8300,7 @@
               "section": "Sez. Quarta, Titolo III, Art. 9 - Festività",
               "quote": "Qualora le festività di cui ai punti b) e c) ricorrano nel periodo di assenza dovuta a malattia, gravidanza e puerperio, o ad infortunio compensati con retribuzione ridotta, l’azienda integrerà tale trattamento fino a raggiungere per la giornata festiva l’intera retribuzione globale."
             },
-            "transformation": "The same clause covers 'gravidanza e puerperio': during the compulsory maternity leave a weekday holiday of art. 9(b) and the stated local patron saint day of letter c) reach 100% of the global daily pay, INPS indemnity and the art. 4 integration included; art. 9(a) (25 April, 1 May, 2 June) are excluded. The substitute festivity agreed locally in place of the patron saint and, for Rome, SS. Pietro e Paolo (29 June, letter b point 4) are the date the employer states as EmployerProfile.patron_saint_day. Letter b) lists '6) S. Francesco (4 ottobre)' (p. 123, new in the renewal): from 2026, when it is a national holiday (L. 151/2025), it is covered as the others. Source: the definitive text of the contract of 22 November 2025, a signed scan; the CCNL of 5 February 2021 has the same words but for 4 October (PDF pp. 164-165), so the rule also holds before the renewal.",
+            "transformation": "The same clause covers 'gravidanza e puerperio': during the compulsory maternity leave a weekday holiday of art. 9(b) and the stated local patron saint day of letter c) reach 100% of the global daily pay, INPS indemnity and the art. 4 integration included; art. 9(a) (25 April, 1 May, 2 June) are excluded. The substitute festivity agreed locally in place of the patron saint and, for Rome, SS. Pietro e Paolo (29 June, letter b point 4) are the date the employer states as EmployerProfile.patron_saint_day. Letter b) lists '6) S. Francesco (4 ottobre)' (p. 123, new in the renewal): from 2026, when it is a national holiday (L. 151/2025), it is covered as the others. Source: the definitive text of the contract of 22 November 2025, a signed scan; the CCNL of 5 February 2021 has the same words but for 4 October (PDF pp. 164-165), so the rule also holds before the renewal. 25 April, 1 May and 2 June, letter a) of art. 9, stay at the reduced share: the clause tops up letters b) and c) alone, and for the others the law speaks. L. 90/1954 art. 2 a) gives a worker absent for injury, sickness or maternity the whole pay of L. 260/1949 art. 5, which is owed to those 'retribuiti non in misura fissa, ma in relazione alle ore di lavoro' (Normattiva, both in force on 23 December 2026, sha256 823ec9f5a6c5 and b2d38cb89be2); here 'la retribuzione dei lavoratori è determinata in misura fissa mensile' (p. 132, art. 3 - Mensilizzazione). Neither a ruling nor an INPS text on these days for monthly pay was found. The other reading pays them whole here too.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -8367,7 +8367,7 @@
               "section": "Sez. Quarta, Titolo III, Art. 9 - Festività, letters b) and c)",
               "quote": "Qualora le festività di cui ai punti b) e c) ricorrano nel periodo di assenza dovuta a malattia, gravidanza e puerperio, o ad infortunio compensati con retribuzione ridotta, l’azienda integrerà tale trattamento fino a raggiungere per la giornata festiva l’intera retribuzione globale."
             },
-            "transformation": "Letter b) national weekday holidays and the stated local patron saint day of letter c) are covered; letter a) is excluded. The substitute and Rome-only SS. Pietro e Paolo remain outside the national calendar. The target is 100% of the daily pay, less the INAIL benefit and ordinary CCNL integration already due. Full-pay days need no additional payment. Basis: art. 9 reaches 'l’intera retribuzione globale' of the day and does not say net, as arts. 1 and 2 of Titolo VI do for the ordinary top-up: the holiday is read on the gross pay, the insurer's share not grossed up, the reading more favourable to the worker (general criterion of 2026-12-06). On the net reading a day already whole takes nothing more. C3 with one scatto, injured on 1 December 2025: the top-up of April 2026 is 20.92 on this reading and 14.29 on the net one; in the band of the whole pay Easter Monday adds 5.30 gross (3.70 net) against nothing. Letter b) lists '6) S. Francesco (4 ottobre)' (p. 123, new in the renewal): from 2026, when it is a national holiday (L. 151/2025), it is covered as the others. Source: the definitive text of the contract of 22 November 2025, a signed scan; the CCNL of 5 February 2021 has the same words but for 4 October (PDF pp. 164-165), so the rule also holds before the renewal.",
+            "transformation": "Letter b) national weekday holidays and the stated local patron saint day of letter c) are covered; letter a) is excluded. The substitute and Rome-only SS. Pietro e Paolo remain outside the national calendar. The target is 100% of the daily pay, less the INAIL benefit and ordinary CCNL integration already due. Full-pay days need no additional payment. Basis: art. 9 reaches 'l’intera retribuzione globale' of the day and does not say net, as arts. 1 and 2 of Titolo VI do for the ordinary top-up: the holiday is read on the gross pay, the insurer's share not grossed up, the reading more favourable to the worker (general criterion of 2026-12-06). On the net reading a day already whole takes nothing more. C3 with one scatto, injured on 1 December 2025: the top-up of April 2026 is 20.92 on this reading and 14.29 on the net one; in the band of the whole pay Easter Monday adds 5.30 gross (3.70 net) against nothing. Letter b) lists '6) S. Francesco (4 ottobre)' (p. 123, new in the renewal): from 2026, when it is a national holiday (L. 151/2025), it is covered as the others. Source: the definitive text of the contract of 22 November 2025, a signed scan; the CCNL of 5 February 2021 has the same words but for 4 October (PDF pp. 164-165), so the rule also holds before the renewal. 25 April, 1 May and 2 June, letter a) of art. 9, stay at the reduced share: the clause tops up letters b) and c) alone, and for the others the law speaks. L. 90/1954 art. 2 a) gives a worker absent for injury, sickness or maternity the whole pay of L. 260/1949 art. 5, which is owed to those 'retribuiti non in misura fissa, ma in relazione alle ore di lavoro' (Normattiva, both in force on 23 December 2026, sha256 823ec9f5a6c5 and b2d38cb89be2); here 'la retribuzione dei lavoratori è determinata in misura fissa mensile' (p. 132, art. 3 - Mensilizzazione). Neither a ruling nor an INPS text on these days for monthly pay was found. The other reading pays them whole here too.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -8573,9 +8573,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T18:16:39Z",
+          "extraction_timestamp": "2026-12-23T19:01:37Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T18:16:39Z",
+          "verified_at": "2026-12-23T19:01:37Z",
           "verification_status": "verified",
           "effective_from": "2021-06-01",
           "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-whole-contract"
