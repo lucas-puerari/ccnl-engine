@@ -22,7 +22,6 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.inputs import WorkerCategory
 from tests.knowledge.ccnl_engine.employment.builders import (
     dismissed,
@@ -59,7 +58,11 @@ def test_the_notice_of_each_category(
 
 
 @pytest.mark.parametrize("level", ["2", "3", "4", "5", "6"])
-def test_a_run_without_the_category_is_refused(level: str) -> None:
-    """The scatti differ by category, so the run asks for it."""
-    with pytest.raises(InvalidInputError, match="worker category is required"):
-        march_run(_CCNL, level, None)
+def test_a_run_without_the_category_asks_for_it(level: str) -> None:
+    """The scatti differ by category: none is paid, and the run names the fact."""
+    result = march_run(_CCNL, level, None)
+
+    (asked,) = (i for i in result.issues if i.code == "seniority_category_unknown")
+    assert asked.fact == "category"
+    (paid,) = (d.amount for d in result.decisions if d.capability == "seniority")
+    assert paid is None

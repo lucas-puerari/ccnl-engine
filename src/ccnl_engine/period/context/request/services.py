@@ -151,7 +151,7 @@ def build_context(
     request = with_contract_full_time(request, contract)
     competence, fiscal_year = contract.tctx.competence, contract.tctx.fiscal_year
     worker_category = resolve_worker_category(
-        contract.ccnl, contract.level, request.category, seniority=request.seniority
+        contract.ccnl, contract.level, request.category
     )
     request, completed = _completed_request(request, contract)
     chain, apprenticeship = base_chain(request, contract, worker_category)
