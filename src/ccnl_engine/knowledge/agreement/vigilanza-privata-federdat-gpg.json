@@ -1275,7 +1275,7 @@
     "effective_until": null,
     "source": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
     "verification_status": "unverified",
-    "source_hash": "8238ef0617f5a67f42c3230fd1123d7ddbd7d754fbb08b7efe31348d7a73f4cc",
+    "source_hash": "e2460798f203ab2b040aa3f2f6470b7cffe7b627074f2f9d090eaa7c49613023",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
