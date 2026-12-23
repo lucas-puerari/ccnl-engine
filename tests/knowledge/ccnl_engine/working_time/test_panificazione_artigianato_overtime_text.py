@@ -19,7 +19,7 @@ import pytest
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.errors import MissingRequiredFactError
+from ccnl_engine.errors import InvalidInputError, MissingRequiredFactError
 from ccnl_engine.inputs import EmploymentPeriod
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.results import PeriodResult
@@ -29,15 +29,28 @@ from ccnl_engine.period.services import (
     calculate_period,
 )
 from ccnl_engine.run.types import PeriodId
-from ccnl_engine.working_time.inputs import OvertimeEvent, OvertimeKind
+from ccnl_engine.working_time.inputs import (
+    HolidayWorkEvent,
+    HolidayWorkKind,
+    OvertimeEvent,
+    OvertimeKind,
+)
 
 _NONE: frozenset[str] = frozenset()
 _BREAD = frozenset({"addetto_pane"})
 _K = OvertimeKind
 _DAY = date(2026, 3, 12)
+_SUNDAY = date(2026, 3, 15)
 
 
-def _paid(kind: OvertimeKind, roles: frozenset[str] | None) -> Decimal:
+def _paid(
+    kind: OvertimeKind | HolidayWorkKind, roles: frozenset[str] | None
+) -> Decimal:
+    event = (
+        OvertimeEvent(_DAY, Decimal(4), kind=kind)
+        if isinstance(kind, OvertimeKind)
+        else HolidayWorkEvent(_SUNDAY, hours=Decimal(8), kind=kind)
+    )
     result = calculate_period(
         PeriodCalculationRequest(
             employer=EmployerProfile(headcount=Headcount(20)),
@@ -49,7 +62,7 @@ def _paid(kind: OvertimeKind, roles: frozenset[str] | None) -> Decimal:
             opening_state=PeriodState.zero(),
             employment_period=EmploymentPeriod(date(2025, 1, 1), None),
             roles=roles,
-            events=(OvertimeEvent(_DAY, Decimal(4), kind=kind),),
+            events=(event,),
         ),
         repo=bundled_repository(),
         resolver=bundled_policies(),
@@ -96,8 +109,31 @@ def test_overtime_by_kind_of_day(
     assert _paid(kind, roles) == Decimal(pay)
 
 
-@pytest.mark.parametrize("kind", [_K.SUNDAY, _K.REST_DAY], ids=["sunday", "rest-day"])
-def test_a_sunday_needs_the_roles(kind: OvertimeKind) -> None:
-    """The rate depends on the goods the worker makes, so the roles are asked."""
-    with pytest.raises(MissingRequiredFactError, match="roles"):
+@pytest.mark.parametrize(
+    ("kind", "roles", "pay"),
+    [
+        (HolidayWorkKind.SUNDAY, _NONE, "26.12"),
+        (HolidayWorkKind.SUNDAY, _BREAD, "65.31"),
+        (HolidayWorkKind.NIGHT_SUNDAY, _NONE, "47.90"),
+        (HolidayWorkKind.NIGHT_SUNDAY, _BREAD, "65.31"),
+    ],
+    ids=["other-goods", "bread", "night-other-goods", "night-bread"],
+)
+def test_ordinary_hours_of_a_sunday(
+    kind: HolidayWorkKind, roles: frozenset[str], pay: str
+) -> None:
+    """Eight hours, 87.0832: 30% or 75%, at night 55% or 75%, the premium alone."""
+    assert _paid(kind, roles) == Decimal(pay)
+
+
+@pytest.mark.parametrize(
+    "kind",
+    [_K.SUNDAY, _K.REST_DAY, HolidayWorkKind.SUNDAY],
+    ids=["sunday", "rest-day", "ordinary-sunday"],
+)
+def test_a_sunday_needs_the_roles(kind: OvertimeKind | HolidayWorkKind) -> None:
+    """The rate goes by the goods the worker makes: the run names the role."""
+    with pytest.raises(
+        (InvalidInputError, MissingRequiredFactError), match="addetto_pane"
+    ):
         _paid(kind, None)
