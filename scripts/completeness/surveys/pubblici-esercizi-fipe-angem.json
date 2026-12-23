@@ -1533,6 +1533,138 @@
       "requirement_ids": [
         "health_fund_nonpayment_renewal_16"
       ]
+    },
+    {
+      "id": "disciplinary_fine",
+      "variant": "three_hours",
+      "clause": "Articolo 144",
+      "text": 0,
+      "page": 110,
+      "quote": "multa non superiore all'importo di tre ore di lavoro;",
+      "requirement_ids": [
+        "disciplinary_fine_three_hours"
+      ]
+    },
+    {
+      "id": "disciplinary_fine",
+      "variant": "unjustified_absence",
+      "clause": "Articolo 145",
+      "text": 0,
+      "page": 112,
+      "quote": "una multa non eccedente l'importo del cinque per cento della retribuzione non corrisposta",
+      "requirement_ids": [
+        "disciplinary_fine_unjustified_absence"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "permits_left_at_the_deadline",
+      "clause": "Articolo 114 comma 12",
+      "text": 0,
+      "page": 95,
+      "quote": "saranno pagati con la retribuzione in atto al momento",
+      "requirement_ids": [
+        "leave_permits_left_at_the_deadline"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "start_after_sickness_or_ferie",
+      "clause": "Articolo 209 comma 4",
+      "text": 0,
+      "page": 145,
+      "quote": "Nei casi di licenziamento il preavviso non può avere inizio né durante la malattia né durante le ferie.",
+      "requirement_ids": [
+        "termination_notice_start_after_sickness_or_ferie"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "resignation_early_release",
+      "clause": "Articolo 210 comma 3",
+      "text": 0,
+      "page": 145,
+      "quote": "l'indennità relativa al periodo di anticipata risoluzione del rapporto.",
+      "requirement_ids": [
+        "termination_notice_resignation_early_release"
+      ]
+    },
+    {
+      "id": "protected_leave",
+      "variant": "violence_extra_ninety",
+      "clause": "Congedi per le donne vittime di violenza di genere",
+      "text": 1,
+      "page": 3,
+      "quote": "sarà prorogato per ulteriori 90 giorni con diritto al pagamento di un'indennità",
+      "requirement_ids": [
+        "protected_leave_violence_extra_ninety"
+      ]
+    },
+    {
+      "id": "holiday_pay",
+      "variant": "in_sickness_or_injury",
+      "clause": "Articolo 131 commi 1 e 4",
+      "text": 0,
+      "page": 102,
+      "quote": "per malattia, infortunio, dovrà essere corrisposta una giornata di retribuzione contrattuale",
+      "requirement_ids": [
+        "holiday_pay_in_sickness_or_injury"
+      ]
+    },
+    {
+      "id": "holiday_pay",
+      "variant": "november_fourth_in_absence",
+      "clause": "Articolo 133 comma 5",
+      "text": 0,
+      "page": 104,
+      "quote": "fino a raggiungere il cento per cento della retribuzione giornaliera",
+      "requirement_ids": [
+        "holiday_pay_november_fourth_in_absence"
+      ]
+    },
+    {
+      "id": "holiday_pay",
+      "variant": "disciplinary_suspension",
+      "clause": "Articolo 131 comma 6",
+      "text": 0,
+      "page": 103,
+      "quote": "sospensione dal servizio o dalla retribuzione per provvedimenti disciplinari.",
+      "requirement_ids": [
+        "holiday_pay_disciplinary_suspension"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "seasonal_paid_by_inps",
+      "clause": "Articolo 190 comma 3 lettera a",
+      "text": 0,
+      "page": 134,
+      "quote": "anticipata dal datore di lavoro al lavoratore con contratto a tempo indeterminato",
+      "requirement_ids": [
+        "sickness_seasonal_paid_by_inps"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "seasonal_paid_by_inps",
+      "clause": "Articolo 199 comma 10, rinnovo 2024",
+      "text": 1,
+      "page": 21,
+      "quote": "direttamente al pagamento delle prestazioni di maternità",
+      "requirement_ids": [
+        "maternity_seasonal_paid_by_inps"
+      ]
+    },
+    {
+      "id": "severance",
+      "variant": "overtime_and_premiums_in_base",
+      "clause": "Articolo 217",
+      "text": 0,
+      "page": 148,
+      "quote": "verrà calcolato in base a quanto",
+      "requirement_ids": [
+        "severance_overtime_and_premiums_in_base"
+      ]
     }
   ],
   "exclusions": [
@@ -1759,22 +1891,6 @@
       "text": 0,
       "page": 109,
       "quote": "Articolo 143 — Doveri del lavoratore\n\n(1) Il lavoratore deve tenere un contegno rispondente ai doveri inerenti\nall'esplicazione de"
-    },
-    {
-      "institute": "article_144",
-      "clause": "Articolo 144",
-      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
-      "text": 0,
-      "page": 110,
-      "quote": "Articolo 144 — Sanzioni disciplinari\n\n(1) Le inadempienze del personale potranno essere sanzionate in rapporto alla\nrelativa gravi"
-    },
-    {
-      "institute": "article_145",
-      "clause": "Articolo 145",
-      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
-      "text": 0,
-      "page": 112,
-      "quote": "Articolo 145 — Assenze non giustificate\n\n(1) Salvo i casi di legittimo impedimento, di cui sempre incombe al\ndipendente l'onere de"
     },
     {
       "institute": "article_146",

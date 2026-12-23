@@ -23,9 +23,11 @@ from ccnl_engine.compensation.loyalty.models import LoyaltyPremium
 from ccnl_engine.compensation.payment_day.models import PaymentDay
 from ccnl_engine.compensation.presence.models import DailyPresenceAllowance
 from ccnl_engine.compensation.renewal_minimum.models import RenewalAgreement
+from ccnl_engine.compensation.season_end.models import SeasonEndBonus
 from ccnl_engine.compensation.seasonal.models import SeasonalSupplement
 from ccnl_engine.compensation.service_percentage.models import ServicePercentage
 from ccnl_engine.compensation.una_tantum.models import UnaTantum
+from ccnl_engine.compensation.welfare.models import WelfareCredit
 from ccnl_engine.contribution.fpls.models import FplsDiscontinuousWorkers
 from ccnl_engine.contribution.special_fund.models import SpecialPensionFund
 from ccnl_engine.employer.option.models import EmployerOption, check_declared
@@ -69,6 +71,7 @@ class CCNLParameters(BaseModel):
     ``solidarity_fund``: D.Lgs. 148/2015 art. 26, ``solidarity_funds`` the
     funds by INPS sector and date the run selects it from; ``raccordo_element``: ERC;
     ``holiday_bonus``: a yearly share of the minimo (Ceramica gratifica feriale);
+    ``season_end_bonus``: an amount by month of a season (Terme art. 38);
     ``enam_levels``: ex ENAM; ``enam_iis_monthly``: the IIS conglobata in the
     tabellare of a level, which the ENAM stipendio leaves out; ``renewals``:
     raising the minimo (L. 199/2025);
@@ -105,6 +108,8 @@ class CCNLParameters(BaseModel):
     art. 12 c. 6: 15%), on the provincial fund rates and the caller's
     ``BilateralFundEvent``, the worker's sums leaving the base in full;
     ``None`` for a CCNL without a Cassa Edile.
+    ``welfare_credit``: the welfare the employer makes available each year,
+    noticed in January (Autoscuole art. 51).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -149,10 +154,12 @@ class CCNLParameters(BaseModel):
     renewals: tuple[RenewalAgreement, ...] = ()
     health_funds: tuple[ContractualFund, ...] = ()
     una_tantum: tuple[UnaTantum, ...] = ()
+    welfare_credit: WelfareCredit | None = None
     equalisation_element: EqualisationElement | None = None
     equalisation_elements: tuple[EqualisationElement, ...] = ()
     loyalty_premium: LoyaltyPremium | None = None
     holiday_bonus: HolidayBonus | None = None
+    season_end_bonus: SeasonEndBonus | None = None
     daily_presence_allowances: tuple[DailyPresenceAllowance, ...] = ()
     meal_benefit_daily: TimeSeries | None = None
     meal_benefit_min_headcount: int | None = Field(default=None, ge=1)

@@ -82,6 +82,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | The corrections of the independent recheck: the unpaid absence of a worker with board and lodging, the notice of a housed worker, and the readings the text leaves open (arts. 19, 32 and 40), against the signed CCNL of 28 October 2025. | corrected | The unpaid absence at the night levels (art. 19 c. 6, PDF p. 32; chiarimento a verbale 1, PDF p. 56): the deduction took the value of board and lodging in kind from the cash pay.<br>Art. 32 c. 2 (PDF p. 41): the provenance gave 'calendar days' as the text of chiarimento 2, which explains another phrase of the contract; it is a reading. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The taxes of the TFR a household pays: art. 41 c. 1 of the signed CCNL of 28 October 2025 (PDF p. 47), art. 11 D.Lgs. 47/2000 and art. 23 D.P.R. 600/1973 on Normattiva, text in force on 2026-06-01. | corrected | The TFR settlement asked for the facts of a separate taxation the household does not withhold, and blocked.<br>It took 17% off the revaluation of the year: art. 11 c. 4 D.Lgs. 47/2000 has the worker pay it with the tax return. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The advance on the TFR of art. 41 c. 2, against the signed CCNL of 28 October 2025 (PDF p. 47) and art. 2120 c.c. on Normattiva. | confirmed | Open: the text does not say how the revaluation of the year treats an advance; the general criterion favourable to the worker gives it the months before its payment. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The work asked for in a night of presence: arts. 11 c. 2, 13 c. 4, 14 c. 6 and 16 c. 3 and Tabella C of the signed CCNL of 28 October 2025 (PDF pp. 22, 23, 26, 28 and 59). | corrected | The work was not computed: an OvertimeEvent on level PRESENZA_NOTTE paid it at the pay of the presence with the premiums of overtime, outside the TFR, against art. 11 c. 2.<br>Open: the text does not name the premiums due; the reading favourable to the worker pays the 20% of the hours between 22 and 6 (17.88 EUR for two hours at level BS, 14.90 without it). |
 
 ## Salary table
 
@@ -363,7 +364,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     TRANSFER (Art. 32): TravelAllowanceEvent with relocation pays 20% of the global pay of the first 15 calendar days, once for the whole transfer. The refund of the travel and transport costs is not computed.
     
-    NIGHT CARE AND RELIEF (Arts. 10, 11, 14 c. 9; Tabelle D, E, G): levels BS_NOTTE, CS_NOTTE and DS_NOTTE (night assistance, 20-8), PRESENZA_NOTTE (night presence, 21-8) and CS_RIPOSI, DS_RIPOSI (cover of the rests of the full-time carers, paid by the hour). The night levels have monthly values: state the conventional weekly hours, 48 and 30 (eight and five a day on six days); the 20% of night work does not apply to them (Art. 14 c. 6). The work asked for in a night of presence (Art. 11 c. 2, Tabella C) is not computed.
+    NIGHT CARE AND RELIEF (Arts. 10, 11, 14 c. 9; Tabelle D, E, G): levels BS_NOTTE, CS_NOTTE and DS_NOTTE (night assistance, 20-8), PRESENZA_NOTTE (night presence, 21-8) and CS_RIPOSI, DS_RIPOSI (cover of the rests of the full-time carers, paid by the hour). The night levels have monthly values: state the conventional weekly hours, 48 and 30 (eight and five a day on six days); the 20% of night work does not apply to them (Art. 14 c. 6).
     
     HOLIDAYS OF THE HOURLY WORKER (Art. 16 c. 2): a holiday from Monday to Saturday on a day without hours pays 1/26 of the monthly pay on top of the month, for every level but the night ones; the days are read from Employment.work_pattern, and a notice says when it is missing.
     
@@ -372,6 +373,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     TAXES OF THE TFR: the household is not a withholding agent (D.P.R. 600/1973 art. 23), so the settlement is paid without the separate tax and without the 17% on the revaluations, which the worker settles with the tax return (D.Lgs. 47/2000 art. 11 c. 4). The tfr_revaluation decision gives the 17% on the revaluation of the year as worker_substitute_tax, for information; the 17% on the revaluations of the earlier years and the separate tax are not computed.
     
     TFR (Art. 41): a TfrAdvanceEvent pays an advance of c. 2, takes it off the settlement of the year, revalues it up to its payment (a month counts from its 15th day), and reports one above 70% of the TFR accrued or a second one in the year.
+    
+    WORK IN A PRESENCE (Art. 11 c. 2): a PresenceWorkEvent on level PRESENZA_NOTTE pays the hours of other work at Tabella C, by the level of that work, plus 20% between 22 and 6, or 60% on a Sunday or a holiday; an OvertimeEvent on that level is rejected. The hours of contribution of such work (Art. 11 c. 3) are stated with the others in contributable_hours. Not computed: the unpaid rest of the next day after Sunday work (Art. 13 c. 4), which changes no amount of the run.
     
 
 ## Raw data

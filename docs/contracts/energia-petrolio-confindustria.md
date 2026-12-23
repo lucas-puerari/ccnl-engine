@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-04-16 |
-| **Last review** | 2026-12-16 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2027-07-01 |
 
 ## Review history
@@ -67,6 +67,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-04 | claude-opus-5-5 (ai) | Overtime coefficients of art. 28 c. 2 (CNEL 239758, p. 89, text layer). | corrected | Was {'OT_DIURNO': 0.1, 'OT_DIURNO_EXTRA': 0.25, 'OT_NOTTURNO': 0.5, 'OT_FESTIVO': 0.5}; now weekday 10% (37h40'-39h) and 25% (from 39h), night 65%, holiday 60%, Sunday 55%, night holiday 85%.<br>Sunday night overtime (75%) declared as a limitation.<br>Sunday night overtime 75% on the night_sunday work kind (the limitation of #2046 removed). |
 | 2026-12-10 | claude-opus-5-5 (ai) | The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text. | corrected | Art. 28 c. 2 (p. 89): 'Diurno feriale (dalla 37h 40’ alla 39h settimanali) 1,10 Diurno feriale (dalla 39h settimanali) 1,25'. OT_DIURNO_EXTRA had threshold 8 where the engine reads total weekly hours: now 39. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The notice of art. 50 of the consolidated CCNL 2025-2027. | corrected | Art. 50 (pp. 108-109): the notice was not encoded; a dismissal adds the days missing to the 15th or the month's end. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 30, PDF pp. 90-91, on 4 October. | confirmed | 4 October: art. 30 adds to its list the holidays 'eventualmente riconosciute a norma di legge', so from 2026 (L. 151/2025) a 4 October on a Sunday gives the rest day, as the other holidays do, and no pay. |
+| 2026-12-23 | claude-opus-5-6 (ai) | How long the maternity top-up lasts: Art. 59 - Genitorialità, PDF p. 48 (page image). | corrected | The file counted 150 days of leave, which the clause does not say: "Per i mesi di assenza obbligatoria": the compulsory leave, with no number of months.<br>The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone. |
 
 ## Salary table
 

@@ -50,6 +50,10 @@ class UnionDues(BaseModel):
         allowances: Codes of the fixed allowances the base also counts, at
             the amount the run pays them (a frozen contingenza has one
             value at every date).
+        whole_pay: Whether the base is the whole monthly pay, the seniority
+            and the individual elements included (Terme art. 69 V: "non potrà
+            essere inferiore all'1% della retribuzione globale di fatto"), in
+            place of the base salary; ``allowances`` is then empty.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -58,3 +62,4 @@ class UnionDues(BaseModel):
     reference: UnionDuesReference = UnionDuesReference.MONTH
     payments: Literal[12, 13, 14] = 12
     allowances: tuple[str, ...] = ()
+    whole_pay: bool = False

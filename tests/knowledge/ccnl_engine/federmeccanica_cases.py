@@ -52,6 +52,7 @@ def run(
     earlier: tuple[SicknessEpisode, ...] = (),
     week: tuple[int, int] | None = None,
     thirteenth: bool = False,
+    company_premium: bool | None = None,
 ) -> PeriodResult:
     """Calculate a run of 2026 of a firm of 60 employees.
 
@@ -86,7 +87,9 @@ def run(
                 weekly_hours=WeeklyHours(Decimal(week[0])) if week else None,
                 full_time_weekly_hours=WeeklyHours(Decimal(week[1])) if week else None,
             ),
-            employer=EmployerProfile(headcount=Headcount(60)),
+            employer=EmployerProfile(
+                headcount=Headcount(60), second_level_premium=company_premium
+            ),
             facts=PeriodFacts(events=events),
             opening_state=replace(
                 zero, accrual=replace(zero.accrual, sickness_episodes=earlier)

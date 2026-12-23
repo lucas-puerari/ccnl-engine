@@ -31,6 +31,10 @@ September: one month (16 August - 15 September) and 15 days, 1 + 15/30 =
   1,692.69 x 8% = 135.4152, EUR 135.42; (1,692.69 + 135.42) x 14 / 12 =
   2,132.795; x 1.5 = 3,199.1925; the half of art. 96, 1,599.59625, EUR
   1,599.60.
+- Collective catering, arts. 96-97 of the same text: level 4 stays at EUR
+  1,652.69 to August 2026; 1,652.69 x 14 / 12 x 1.5 = 2,892.2075, EUR 2,892.21;
+  the half 1,446.10375, EUR 1,446.10, without the 8% of art. 95, of the
+  Pubblici Esercizi alone.
 """
 
 from __future__ import annotations
@@ -67,6 +71,7 @@ _ENDED = date(2026, 8, 15)
 _TERM = date(2026, 9, 30)
 _TURISMO = "turismo-federalberghi"
 _FIPE = "pubblici-esercizi-fipe-angem"
+_CATERING = "pubblici-esercizi-fipe-angem-ristorazione-collettiva"
 
 
 def _run(
@@ -181,6 +186,37 @@ def test_fipe_pays_half_on_a_seasonal_closure_for_just_cause(
         _FIPE,
         just_cause=True,
         ground=ground,
+        options={"seasonal_business": business},
+    )
+
+    assert _end(result) == (expected[0], Decimal(expected[1]))
+
+
+@pytest.mark.census("pubblici-esercizi-fipe-angem-ristorazione-collettiva")
+def test_collective_catering_pays_the_term_left() -> None:
+    """Art. 97 c. 1, in a business that does not say it is seasonal."""
+    result = _run(_CATERING, just_cause=False)
+
+    assert _end(result) == ("fixed_term_end_indemnity_due", Decimal("2892.21"))
+
+
+@pytest.mark.census("pubblici-esercizi-fipe-angem-ristorazione-collettiva")
+@pytest.mark.parametrize(
+    ("business", "expected"),
+    [
+        ("seasonal", ("fixed_term_end_indemnity_due", "1446.10")),
+        ("ordinary", ("fixed_term_end_not_owed", "0")),
+    ],
+    ids=["seasonal", "ordinary"],
+)
+def test_collective_catering_pays_half_on_a_seasonal_closure(
+    business: str, expected: tuple[str, str]
+) -> None:
+    """Art. 96 c. 1: half the pay left, only in a seasonal business."""
+    result = _run(
+        _CATERING,
+        just_cause=True,
+        ground=DismissalGround.CLOSURE,
         options={"seasonal_business": business},
     )
 

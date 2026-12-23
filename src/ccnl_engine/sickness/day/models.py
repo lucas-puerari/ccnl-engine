@@ -171,7 +171,9 @@ class SickPayRules:
         sickness (``carenza_min_days``) pays no waiting day of a shorter
         episode, one that pays the first waiting day only past a minimum
         (``carenza_first_day_min_days``) does not pay that day; the length
-        is the one of the certificates the run knows.
+        is the one of the certificates the run knows.  A holiday the CCNL
+        pays in a sickness is due on such a day too: it is the pay of the
+        holiday, not of the waiting period (Turismo art. 127 c. 4).
 
         Returns:
             A function of the relapse-chain index and the date of a day.
@@ -183,19 +185,18 @@ class SickPayRules:
                 self.ccnl, episode, index, base_treatment(index, day)
             )
 
-        treatment = self._with_holidays(with_episode_length)
         length = (episode.ended_on - episode.started_on).days
         unpaid_from = _unpaid_carenza_from(self.ccnl, length)
         if unpaid_from is None:
-            return treatment
+            return self._with_holidays(with_episode_length)
 
         def unpaid_carenza(index: int, day: date) -> CcnlDay:
-            ccnl_day = treatment(index, day)
+            ccnl_day = with_episode_length(index, day)
             if index > unpaid_from:
                 return ccnl_day
             return replace(ccnl_day, carenza_rate=Decimal(0))
 
-        return unpaid_carenza
+        return self._with_holidays(unpaid_carenza)
 
     def _with_holidays(self, treatment: DayTreatment) -> DayTreatment:
         """Return ``treatment`` with the holiday target on the holidays.
