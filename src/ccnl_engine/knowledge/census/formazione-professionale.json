@@ -835,6 +835,7 @@
       "calculation": "src/ccnl_engine: overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_formazione_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
         "tests/knowledge/ccnl_engine/working_time/test_formazione_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
       ],
       "remediation": "Recheck at the next renewal."
@@ -868,8 +869,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_formazione_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_formazione_overtime_text.py::test_overtime_by_kind_of_day[rest-day]",
-        "tests/knowledge/ccnl_engine/working_time/test_formazione_overtime_text.py::test_overtime_by_kind_of_day[sunday]"
+        "tests/knowledge/ccnl_engine/working_time/test_formazione_overtime_text.py::test_overtime_by_kind_of_day[rest-day]"
       ],
       "remediation": "Recheck at the next renewal."
     },

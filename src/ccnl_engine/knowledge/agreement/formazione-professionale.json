@@ -1190,7 +1190,7 @@
               "section": "Art. 38 c. 5",
               "quote": "Il compenso orario per lavoro straordinario è determinato secondo la seguente formula: retribuzione mensile di cui all’art. 28, comma 3 / 156 maggiorato del 15%."
             },
-            "transformation": "Overtime by day: 15%.",
+            "transformation": "Overtime by day: 15%. Open question: is a Sunday with the rest on another day a holiday 'per legge'? Art. 2 of law 260/1949 lists 'tutte le domeniche' (Normattiva), and the CCNL does not say it for this worker. Paid as a working day. The other reading, for four hours in March 2026, is 30%: 68.59 against 60.67 at level V.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1234,7 +1234,7 @@
               "section": "Art. 38 c. 6",
               "quote": "Per il lavoro straordinario, prestato in orario notturno o nei giorni considerati festivi per legge, detto compenso è maggiorato del 30%;"
             },
-            "transformation": "Overtime at night: 30%.",
+            "transformation": "Overtime at night: 30%. Open question: is a Sunday with the rest on another day a holiday 'per legge'? Art. 2 of law 260/1949 lists 'tutte le domeniche' (Normattiva), and the CCNL does not say it for this worker. Paid as a working day. The other reading, for four hours in March 2026, is 50% at night: 79.14 against 68.59 at level V.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1322,94 +1322,6 @@
               "quote": "per il lavoro straordinario, prestato in orario notturno nei giorni considerati festivi per legge, il compenso è maggiorato del 50%."
             },
             "transformation": "Overtime at night on a holiday: 50%. It had no rate and was refused.",
-            "extraction": {
-              "method": "ai",
-              "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T15:27:11Z",
-              "effective_from": "2024-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T15:27:11Z",
-              "verification_status": "verified",
-              "review_id": "2026-12-23-ai-overtime-rates"
-            }
-          },
-          "hour_paid": true
-        },
-        {
-          "code": "OT_DOMENICA",
-          "description": "Straordinario di domenica con il riposo in altro giorno",
-          "kind": "percentage",
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2024-01-01",
-                "valid_until": null,
-                "value": "0.30"
-              }
-            ]
-          },
-          "applies_to_kinds": [
-            "sunday"
-          ],
-          "provenance": {
-            "status": "derived",
-            "location": {
-              "source_document": {
-                "document_id": "cnel-236584-estratto.pdf",
-                "title": "Art. 26",
-                "kind": "associazione",
-                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/236584",
-                "sha256": "9b42f827613b72c414f475c30a8aaf0ff107baafc954b5c178feffb12a3990cf"
-              },
-              "page": "48",
-              "section": "Art. 38 c. 6",
-              "quote": "Per il lavoro straordinario, prestato in orario notturno o nei giorni considerati festivi per legge, detto compenso è maggiorato del 30%;"
-            },
-            "transformation": "30%. The Sundays are 'giorni festivi' by art. 2 of law 260/1949, 'tutte le domeniche' (Normattiva), also with the rest on another day. The other reading, a working day, is 15%.",
-            "extraction": {
-              "method": "ai",
-              "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T15:27:11Z",
-              "effective_from": "2024-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T15:27:11Z",
-              "verification_status": "verified",
-              "review_id": "2026-12-23-ai-overtime-rates"
-            }
-          },
-          "hour_paid": true
-        },
-        {
-          "code": "OT_DOMENICA_NOTTE",
-          "description": "Straordinario notturno di domenica con il riposo in altro giorno",
-          "kind": "percentage",
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2024-01-01",
-                "valid_until": null,
-                "value": "0.50"
-              }
-            ]
-          },
-          "applies_to_kinds": [
-            "night_sunday"
-          ],
-          "provenance": {
-            "status": "derived",
-            "location": {
-              "source_document": {
-                "document_id": "cnel-236584-estratto.pdf",
-                "title": "Art. 26",
-                "kind": "associazione",
-                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/236584",
-                "sha256": "9b42f827613b72c414f475c30a8aaf0ff107baafc954b5c178feffb12a3990cf"
-              },
-              "page": "49",
-              "section": "Art. 38 c. 6",
-              "quote": "per il lavoro straordinario, prestato in orario notturno nei giorni considerati festivi per legge, il compenso è maggiorato del 50%."
-            },
-            "transformation": "50%. The Sundays are 'giorni festivi' by art. 2 of law 260/1949, 'tutte le domeniche' (Normattiva), also with the rest on another day. The other reading, a working day, is 30%.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2230,7 +2142,7 @@
         ],
         "findings": [
           "Overtime on a holiday at night had no rate and was refused: 50%.",
-          "Overtime on a Sunday was that of a working day: 30%, as the Sundays are holidays by law.",
+          "Overtime on a Sunday with the rest on another day stays that of a working day: open question.",
           "15% and 30% match."
         ]
       }

@@ -2,8 +2,8 @@
 
 CCNL 2024, PDF p. 48 and 49: "maggiorato del 15%"; "in orario notturno o nei
 giorni considerati festivi per legge [...] 30%"; "in orario notturno nei giorni
-considerati festivi per legge [...] 50%".  Law 260/1949 art. 2 lists "tutte le
-domeniche".
+considerati festivi per legge [...] 50%".  A Sunday with the rest on another day
+is paid as a working day: whether it is a holiday "per legge" is open.
 
 Level V, March 2026: 2,057.63 / 156 = 13.1899 an hour, 52.7597 for four hours.
 """
@@ -60,12 +60,12 @@ def _paid(kind: OvertimeKind) -> Decimal:
     ("kind", "pay"),
     [
         (_K.WEEKDAY, "60.67"),
-        (_K.SUNDAY, "68.59"),
+        (_K.SUNDAY, "60.67"),
         (_K.NIGHT, "68.59"),
         (_K.HOLIDAY, "68.59"),
         (_K.REST_DAY, "68.59"),
         (_K.NIGHT_HOLIDAY, "79.14"),
-        (_K.NIGHT_SUNDAY, "79.14"),
+        (_K.NIGHT_SUNDAY, "68.59"),
     ],
     ids=[
         "weekday",

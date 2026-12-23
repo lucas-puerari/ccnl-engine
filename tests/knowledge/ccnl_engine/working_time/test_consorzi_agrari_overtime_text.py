@@ -73,7 +73,7 @@ def _paid(kind: OvertimeKind, level: str, superminimo: Decimal = Decimal(0)) -> 
     ("kind", "level", "pay"),
     [
         (_K.WEEKDAY, "4", "56.29"),
-        (_K.SUNDAY, "4", "67.55"),
+        (_K.SUNDAY, "4", "56.29"),
         (_K.NIGHT, "4", "67.55"),
         (_K.HOLIDAY, "4", "67.55"),
         (_K.REST_DAY, "4", "67.55"),
