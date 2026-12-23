@@ -22,7 +22,8 @@ without overtime and premiums.  Level 3S 2,010.37: 148.92; I110 1,737.24:
 Federmeccanica, Sez. IV Tit. VIII art. 5 (p. 193): out the pay 'oltre il
 normale orario'.  C3 2,211.43, over 173: 12.782832.  Month 163.81; nights
 30%: 30.68 x 10, 2,518.23 / 13.5 = 186.54; ten supplementary hours at 1.10:
-140.61, 174.23.
+140.61, 174.23.  Eight hours of holiday work at 1.50: 153.39, 175.17; the
+hours after them are 'straordinario festivo' and stay out (p. 119-120).
 """
 
 from __future__ import annotations
@@ -169,6 +170,12 @@ def _notices(result: PeriodResult) -> list[str]:
         ),
         pytest.param(_CATERING, _nights(), "139.96", id="catering-nights"),
         pytest.param(_CATERING, _overtime(), "134.86", id="catering-overtime"),
+        pytest.param(
+            _CATERING,
+            _overtime(OvertimeKind.SUPPLEMENTARY),
+            "125.38",
+            id="catering-supplementary",
+        ),
         pytest.param(_LOGISTICA, _nights(), "148.92", id="logistica-nights"),
         pytest.param(_LOGISTICA, _overtime(), "148.92", id="logistica-overtime"),
         pytest.param(_LOGISTICA, _HOLIDAY, "148.92", id="logistica-holiday"),
@@ -177,6 +184,19 @@ def _notices(result: PeriodResult) -> list[str]:
         pytest.param(_METAL, (), "163.81", id="metal-month"),
         pytest.param(_METAL, _nights(), "186.54", id="metal-nights"),
         pytest.param(_METAL, _overtime(), "163.81", id="metal-overtime"),
+        pytest.param(_METAL, _HOLIDAY, "175.17", id="metal-holiday"),
+        pytest.param(
+            _METAL,
+            _overtime(OvertimeKind.HOLIDAY),
+            "163.81",
+            id="metal-holiday-overtime",
+        ),
+        pytest.param(
+            _METAL,
+            (*_HOLIDAY, *_overtime(OvertimeKind.HOLIDAY)),
+            "175.17",
+            id="metal-holiday-and-overtime",
+        ),
         pytest.param(
             _METAL,
             _overtime(OvertimeKind.SUPPLEMENTARY),

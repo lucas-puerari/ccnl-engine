@@ -1394,7 +1394,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra-viaggiante",
       "ruleset_version": "2026.2",
-      "source_hash": "9b3b5a3289e6931bc36fe8d8c0211036b7f07614680f418a12fd4922da9c6b25",
+      "source_hash": "70667aabce42933e7d183e7f45da6fe80f213c0766562070b068823b7beda803",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra-viaggiante.json.gz"
@@ -1411,7 +1411,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra",
       "ruleset_version": "2026.2",
-      "source_hash": "09523152e064852693ed145d2eda364e00b59bc28328c5556260fda1d6666658",
+      "source_hash": "57b735754b7c082bf6d784f30b14c1b3bf3bf3f398428c264d787936bc5608b9",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra.json.gz"
@@ -1530,7 +1530,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-federmeccanica",
       "ruleset_version": "2026.3",
-      "source_hash": "c9b27f2c3eb4869c2d6f56c6218fc02232935282454d48d6520d07180a9c4198",
+      "source_hash": "73d31a7c2df70524fcd8894b5d685467e5a30a5b5bcb4ae0512994e24ebcbc94",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-federmeccanica.json.gz"
@@ -1768,7 +1768,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva",
       "ruleset_version": "2026.2",
-      "source_hash": "fff0f0a87107a946639c0868e7e4212fa225dea40b69d593ac2927f5817adfb8",
+      "source_hash": "50a637e55b9fe03c1c2c41c713802f4b14fd0d9efc3e0f824ad163c31667afdf",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json.gz"
@@ -4181,7 +4181,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "4a3262bce3c604d389a79c7c071c38e23aecc58dab837605654b0bf34b831183",
+      "source_hash": "7c06dbf363e3ea205def889b4320993e127213e307a86c039c132b37ab644fa6",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/metalmeccanico-federmeccanica.json.gz",
@@ -4461,7 +4461,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "d308647576adee7296820d7de1c72b94a62d4377e17476dfe38879916ee34153",
+      "source_hash": "2f07568e568f500190fa152dd3c778b52becf1712247ec8aa34ec470490b8a16",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json.gz",
