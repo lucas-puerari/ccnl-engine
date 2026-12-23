@@ -39,6 +39,7 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "permit_carryover": "EmployerProfile.permit_carryover",
     "subsector": "EmployerProfile.subsector",
     "options": "EmployerProfile.options",
+    "patron_saint_day": "EmployerProfile.patron_saint_day",
     "territorial_shares": "EmployerProfile.territorial_shares",
     "inps_sector": "EmployerProfile.inps_sector",
     "just_cause": "EmploymentPeriod.just_cause",

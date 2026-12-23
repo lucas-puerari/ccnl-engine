@@ -1850,7 +1850,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/employment/test_turismo_part_time_text.py::test_supplementary_hours_carry_the_flat_thirty_percent[2-25.10]",
-        "tests/knowledge/ccnl_engine/employment/test_turismo_part_time_text.py::test_supplementary_hours_carry_the_flat_thirty_percent[5-62.76]"
+        "tests/knowledge/ccnl_engine/employment/test_turismo_part_time_text.py::test_supplementary_hours_carry_the_flat_thirty_percent[5-62.76]",
+        "tests/knowledge/ccnl_engine/working_time/test_turismo_supplement_tfr_text.py::test_the_part_time_hours_stay_out[art-70]"
       ],
       "remediation": "Recheck the linked tests against arts. 70 and 74-76 when the text changes"
     },
@@ -2082,6 +2083,29 @@
         "tests/knowledge/ccnl_engine/severance/test_turismo_hotel_tfr_text.py::test_hotel_service_accrues_tfr_under_law_297"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
+    },
+    {
+      "id": "severance_overtime_and_premiums_in_base",
+      "institute": "severance",
+      "variant": "overtime_and_premiums_in_base",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 196"
+      },
+      "discriminant": "OvertimeEvent.non_occasional; .regular of NightShiftEvent, HolidayWorkEvent and ShiftWorkEvent",
+      "rule": "ccnl/turismo-federalberghi:work_rules.supplement_tfr",
+      "calculation": "severance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_turismo_supplement_tfr_text.py::test_the_nights_are_in_the_tfr_when_regular[permanent-nights]",
+        "tests/knowledge/ccnl_engine/working_time/test_turismo_supplement_tfr_text.py::test_the_nights_are_in_the_tfr_when_regular[occasional-nights]",
+        "tests/knowledge/ccnl_engine/working_time/test_turismo_supplement_tfr_text.py::test_unstated_nights_stay_out_with_one_notice",
+        "tests/knowledge/ccnl_engine/working_time/test_turismo_supplement_tfr_text.py::test_the_night_staff_needs_no_fact",
+        "tests/knowledge/ccnl_engine/working_time/test_turismo_supplement_tfr_text.py::test_regular_overtime_is_in_the_tfr",
+        "tests/knowledge/ccnl_engine/working_time/test_turismo_supplement_tfr_text.py::test_the_pension_fund_takes_the_same_base",
+        "tests/knowledge/ccnl_engine/working_time/test_turismo_supplement_tfr_text.py::test_the_year_adds_up_the_months"
+      ],
+      "remediation": "Art. 196 names no pay left out and sends the TFR to L. 297/1982: overtime and premiums are in its base when they are not occasional (art. 2120 c. 2 c.c.). The caller states it; when it does not, the sum stays out with one notice that names the amount. Recheck the linked tests when the text changes."
     },
     {
       "id": "sickness_hotel_disease_bands",

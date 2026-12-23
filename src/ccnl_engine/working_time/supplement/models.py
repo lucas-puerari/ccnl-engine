@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from ccnl_engine.working_time.tfr.models import SupplementTfr
 
 #: Work on a public holiday the worker is not given another day of rest for.
 PUBLIC_HOLIDAY_WORK = frozenset({"holiday", "night_holiday", "night_holiday_shift"})
@@ -189,6 +190,9 @@ class SupplementBand(BaseModel):
             the event takes, chosen apart from it (Gomma Plastica art. 12 c.
             5: a fixed amount by level for each night shift besides the 28%);
             ``False`` for the band of the work.
+        tfr: Whether its pay enters the TFR base, in place of what
+            :class:`~ccnl_engine.working_time.tfr.models.SupplementTfrRule`
+            says of the premiums; ``None`` takes the rule.
         provenance: Source of the band.
     """
 
@@ -214,6 +218,7 @@ class SupplementBand(BaseModel):
     no_premium_days: tuple[str, ...] = ()
     added: bool = False
     premium_on_actual_pay: bool = False
+    tfr: SupplementTfr | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")

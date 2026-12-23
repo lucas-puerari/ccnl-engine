@@ -1393,11 +1393,13 @@
         "section": "Verbale 18 marzo 2026; art. 31"
       },
       "discriminant": "4 October national holiday 2026 onward",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-pmi-unionalimentari.json#work_rules.sunday_holidays.holidays",
-      "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The calendar omits 10-04 and incorrectly treats 11-04 as an ordinary holiday. Compare all cited amounts, percentages, days and hours with the signed text; correct any mismatch and add a collected pytest test exercising exactly alimentari-pmi-unionalimentari and this clause (including its boundaries)."
+      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-pmi-unionalimentari.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_patron_saint_sunday_text.py::test_the_fourth_of_october_on_a_sunday_pays_a_day_more[alimentari-pmi-unionalimentari]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes. The bakery levels, whose quota leaves the EGR out, are not in the test."
     },
     {
       "id": "sunday_holiday_sunday_coincidence_one_twenty_sixth",

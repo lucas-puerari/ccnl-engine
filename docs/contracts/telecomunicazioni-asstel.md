@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-11-11 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2028-12-01 |
 
 ## Review history
@@ -69,6 +69,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Fondo TLC: D.I. 4 agosto 2023 art. 7 and 10, D.I. 1 settembre 2026 art. 1, INPS circ. 107/2023, read in the cited files by sha256. | corrected | Applied: the Fondo TLC by INPS sector and date.<br>The INPS sector is the employer's: industria or terziario. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Art. 43 Trasferte (PDF p. 84) read in the cited file by sha256; the renewal of 11 November 2025 checked for changes. | corrected | Applied: travel delegated to the company level. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 50 of the coordinated text of 29 October 2026 (PDF p. 116), with art. 20 c. 8 (p. 32), the 5S scale (pp. 46-47), the quadri (p. 53) and the table of confluence (p. 203). | corrected | Art. 50 now prints two tables, by levels until 30 June 2026 and by areas from 1 July 2026; the table of confluence of the same text settles the mapping the earlier reading could not.<br>Only the old level 5 changes (1 1/2, 2, 2 1/2 months before, 2, 3, 4 after); every other column keeps its terms. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday: Art. 28 - Giorni festivi, PDF p. 78-79. | corrected | Art. 28 of the coordinated text lists San Francesco (4 ottobre) under letter B) and the Santo Patrono under C); point 4 pays 'una delle suddette festività' on a Sunday a 26th. |
 
 ## Salary table
 

@@ -58,9 +58,9 @@ def _paid(
 
 
 def test_patron_day_in_work_injury_needs_a_stated_employer_day() -> None:
-    """March 19: INAIL pays 60 of daily 100; the stated patron adds 40.
+    """March 19: INAIL pays 60 of daily 100, the net top-up 100 - 60 / 0.9081.
 
-    Without the employer fact there is no additional holiday payment.
+    That is 33.93; the stated patron brings the day to the gross 100, 40.
     """
     first = last = date(2026, 3, 19)
     injury_on = date(2026, 3, 15)
@@ -73,7 +73,7 @@ def test_patron_day_in_work_injury_needs_a_stated_employer_day() -> None:
         injury_on,
         EmployerProfile(headcount=Headcount(50), patron_saint_day="03-19"),
     )
-    assert (absent.indemnity, absent.integration) == (Decimal(60), Decimal(0))
+    assert (absent.indemnity, absent.integration) == (Decimal(60), Decimal("33.93"))
     assert (stated.indemnity, stated.integration) == (Decimal(60), Decimal(40))
 
 
@@ -114,11 +114,12 @@ def test_studi_ordinary_integration_is_netted_on_each_holiday() -> None:
 
 
 def test_metal_only_letter_b_and_reduced_days() -> None:
-    """Only letter b qualifies and reduced-pay days get an extra.
+    """Only letter b qualifies and the days INAIL pays get an extra.
 
-    Jan 1 waiting pay already reaches 100 so adds zero; Jan 6
-    (letter b) pays INAIL 60 of 100 and adds 40. April 25 (letter a)
-    never qualifies; the ordinary injury integration is not encoded.
+    Jan 1 waiting pay already reaches 100 so adds zero; Jan 2-7 the net
+    top-up is 600 - 360 / 0.9081 = 203.57 and Jan 6 (letter b) reaches the
+    gross 100, 60 / 0.9081 - 60 = 6.07 more. April 25 (letter a) never
+    qualifies.
     """
     paid = _paid(
         "metalmeccanico-federmeccanica",
@@ -126,7 +127,7 @@ def test_metal_only_letter_b_and_reduced_days() -> None:
         date(2026, 1, 7),
         date(2025, 12, 29),
     )
-    assert paid.integration == Decimal(40)
+    assert paid.integration == Decimal("209.64")
     rules = load_ccnl("metalmeccanico-federmeccanica").work_rules
     assert rules is not None
     assert rules.insured_absence is not None
@@ -310,17 +311,17 @@ def test_banded_integration_is_netted_on_the_holiday() -> None:
 def test_sunday_and_excluded_code_are_not_topped_up() -> None:
     """No extra is due on Sundays or excluded holiday codes.
 
-    Nov 1, 2026 is Sunday under CED; Oct 4, 2027 is left out of the closed
-    list of Federmeccanica: neither increases the ordinary integration due
-    on those days.
+    Nov 1, 2026 is Sunday under CED; 2 June, letter a) of art. 9, is left out
+    of the Federmeccanica clause: neither increases the ordinary integration
+    due on those days.
     """
     for slug, first, last, injury_on in [
         ("ced-assoced", date(2026, 11, 1), date(2026, 11, 2), date(2026, 10, 28)),
         (
             "metalmeccanico-federmeccanica",
-            date(2027, 10, 4),
-            date(2027, 10, 5),
-            date(2027, 9, 30),
+            date(2026, 6, 2),
+            date(2026, 6, 3),
+            date(2026, 5, 28),
         ),
     ]:
         paid = _paid(slug, first, last, injury_on)
@@ -329,7 +330,9 @@ def test_sunday_and_excluded_code_are_not_topped_up() -> None:
         assert rules.insured_absence is not None
         injury = rules.insured_absence.injury
         assert injury is not None
-        without_holiday = injury.model_copy(update={"holiday": None})
+        without_holiday = injury.for_worker(apprentice=False).model_copy(
+            update={"holiday": None}
+        )
         baseline = injury_pay(
             first,
             last,
@@ -454,3 +457,15 @@ def test_the_agreed_share_of_an_injury(*, bands: bool) -> None:
 
     assert (paid.deduction, paid.indemnity) == (Decimal(700), Decimal(240))
     assert (paid.carenza, paid.integration) == (Decimal(330), Decimal(200))
+
+
+def test_federmeccanica_covers_the_fourth_of_october() -> None:
+    """Monday 4 October 2027, item 6 of letter b) (PDF p. 123).
+
+    INAIL pays 60 of the daily 100 and the employer 40: the net top-up 33.93
+    and 6.07 of the holiday.
+    """
+    day = date(2027, 10, 4)
+    paid = _paid("metalmeccanico-federmeccanica", day, day, date(2027, 9, 28))
+
+    assert (paid.indemnity, paid.integration) == (Decimal(60), Decimal(40))

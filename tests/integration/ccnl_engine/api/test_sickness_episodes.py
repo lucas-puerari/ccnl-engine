@@ -4,7 +4,7 @@ Episode of a metalmeccanico C3 operaio from Friday 20 February to Friday 13
 March 2026.  The March run pays days 10 to 22 of the episode; it gives the
 same sickness amounts when the whole competence year is computed, when the
 runs are chained by hand, and when March resumes from opening balances
-imported from another provider (INPS 484.22, employer 428.89, deduction
+imported from another provider (INPS 484.22, employer 378.12, deduction
 913.11: see the integration tests of the handler for the hand computation).
 
 Sick days suspend the pay of the month (art. 2110 c.c.): the run deducts at
@@ -56,7 +56,7 @@ _EPISODE = sickness_episode("2026-02-20", date(2026, 2, 20), date(2026, 3, 13))
 _FACTS = PeriodFacts(events=(_EPISODE,))
 _MARCH = {
     "sickness_inps_item": Decimal("484.22"),
-    "sickness_item": Decimal("428.89"),
+    "sickness_item": Decimal("378.12"),
     "absence_deduction": Decimal("913.11"),
 }
 

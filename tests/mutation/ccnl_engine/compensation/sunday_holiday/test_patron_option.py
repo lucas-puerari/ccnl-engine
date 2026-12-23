@@ -89,7 +89,7 @@ def _quota(result: PeriodResult) -> Decimal:
 
 
 def _option_issues(result: PeriodResult) -> list[str]:
-    return [i.code for i in result.issues if "patron" in i.code]
+    return [i.code for i in result.issues if "option_patron" in i.code]
 
 
 @pytest.mark.parametrize(

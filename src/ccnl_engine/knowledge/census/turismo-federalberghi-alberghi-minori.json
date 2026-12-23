@@ -2048,6 +2048,24 @@
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
     {
+      "id": "severance_overtime_and_premiums_in_base",
+      "institute": "severance",
+      "variant": "overtime_and_premiums_in_base",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 196"
+      },
+      "discriminant": "OvertimeEvent.non_occasional; .regular of NightShiftEvent, HolidayWorkEvent and ShiftWorkEvent",
+      "rule": "ccnl/turismo-federalberghi-alberghi-minori:work_rules.supplement_tfr",
+      "calculation": "severance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_turismo_supplement_tfr_text.py::test_the_small_hotels_have_the_same_rule",
+        "tests/knowledge/ccnl_engine/agreement/test_turismo_small_hotels_shared_rules.py::test_the_block_is_the_one_of_the_main_file[work_rules.supplement_tfr]"
+      ],
+      "remediation": "Art. 196 names no pay left out and sends the TFR to L. 297/1982: overtime and premiums are in its base when they are not occasional (art. 2120 c. 2 c.c.). The caller states it; when it does not, the sum stays out with one notice that names the amount. Recheck the linked tests when the text changes."
+    },
+    {
       "id": "sickness_hotel_disease_bands",
       "institute": "sickness",
       "variant": "hotel_disease_bands",

@@ -129,6 +129,9 @@ def test_a_fourteenth_deferred_past_the_termination_keeps_its_ratei() -> None:
     The run paid after the termination is dropped, so the July payslip
     liquidates both the closed window (six twelfths, 891.88) and the
     twelfth of the new one (148.65): the gross of the year is unchanged.
+    July is served fifteen days and counts whole (art. 208): the ferie are
+    those of seven months, 15.17 days at 1/26 = 1,040.52, and the ex
+    festivita 18.67 hours at 1/168 = 198.19.
     """
     engine = PayrollEngine.bundled()
     employment = commercio_l4(EmploymentPeriod(date(2026, 1, 1), date(2026, 7, 15)))
@@ -156,7 +159,7 @@ def test_a_fourteenth_deferred_past_the_termination_keeps_its_ratei() -> None:
         "extra_month_fourteenth_2026-07-regular",
         "extra_month_thirteenth_2026-07-regular",
     ]
-    assert gross(deferred) == gross(ordinary) == Decimal("14737.20")
+    assert gross(deferred) == gross(ordinary) == Decimal("14914.15")
     assert fourteenths == [
         (Decimal(1) / 12, Decimal("148.65")),
         (Decimal(6) / 12, Decimal("891.88")),

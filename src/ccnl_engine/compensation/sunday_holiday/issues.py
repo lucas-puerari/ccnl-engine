@@ -10,14 +10,24 @@ or another holiday, art. 71 c. 2 (Sezione seconda) a 26th for a Sunday only.
 
 A worker paid by the hour is owed the holidays on the weekdays without hours
 (Lavoro domestico art. 16 c. 2), which only the work pattern tells.
+
+The patron saint day is a fact of the place of work: a clause that pays it on
+a Sunday (Metalmeccanici art. 9 lett. c) pays nothing for a day not stated,
+and the run says so.
 """
 
 from __future__ import annotations
 
+import calendar as months
+import datetime as dt
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.sunday_holiday.coincidence import patron_day
+from ccnl_engine.compensation.sunday_holiday.coincidence import (
+    PATRON,
+    patron_day,
+    unworked_weekdays,
+)
 from ccnl_engine.compensation.sunday_holiday.rules import (
     clause_of,
     employed,
@@ -35,8 +45,12 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.employer.option.models import PATRON_PERMITS
-from ccnl_engine.employer.option.rules import option_issue, option_unknown
+from ccnl_engine.employer.option.models import PATRON_HOLIDAY, PATRON_PERMITS
+from ccnl_engine.employer.option.rules import (
+    option_choice,
+    option_issue,
+    option_unknown,
+)
 
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
@@ -73,6 +87,49 @@ def patron_option_issue(ctx: RunContext) -> CalculationIssue | None:
         PATRON_PERMITS,
         CAPABILITY,
         "the coincidence quota of the patron saint holiday is left out",
+    )
+
+
+def _patron_day_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Return the notice of a patron saint day the employer does not state.
+
+    Returns:
+        A notice naming ``patron_saint_day`` when the clause pays the patron
+        saint holiday on some day of the month within the employment; else
+        ``None``, also on an extra-month run, for a worker paid the holidays
+        as hours and where the employer replaces the holiday with permits.
+    """
+    clause, employer = clause_of(ctx), ctx.request.employer
+    if clause is None or no_quota(ctx) or employer.patron_saint_day is not None:
+        return None
+    declared = ctx.contract.ccnl.parameters.employer_options
+    choice = option_choice(declared, employer.options, PATRON_PERMITS)
+    if choice not in {None, PATRON_HOLIDAY}:
+        return None
+    year, month = ctx.request.period_id.year, ctx.request.period_id.month
+    calendar = ctx.repo.load_national_holidays().holidays
+    dated = [(holiday, holiday.on(year)) for holiday in calendar]
+    rest, unworked = rest_day(ctx, clause), unworked_weekdays(clause, ctx.request)
+    last = months.monthrange(year, month)[1]
+    if not any(
+        PATRON in clause.holidays_on(day)
+        and employed(ctx, day)
+        and patron_day(clause, f"{day:%m-%d}", year, dated, rest, unworked)
+        for day in (dt.date(year, month, n) for n in range(1, last + 1))
+    ):
+        return None
+    return CalculationIssue(
+        code="patron_saint_day_unknown",
+        capability=CAPABILITY,
+        message=(
+            "the CCNL pays a further quota for the patron saint holiday of the "
+            "place of work on a Sunday, or on the other days its clause names, "
+            "and the day is not stated: the run pays none; state "
+            "EmployerProfile.patron_saint_day"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        fact="patron_saint_day",
+        blocks=False,
     )
 
 
@@ -165,8 +222,8 @@ def sunday_holiday_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...
     """Return the missing facts of the holiday quota of the run.
 
     Returns:
-        The patron option, the section, the weekdays worked and the reason of
-        an absence, each ``None`` where absent.
+        The patron option and day, the section, the weekdays worked and the
+        reason of an absence, each ``None`` where absent.
     """
     suspension = (
         None
@@ -177,6 +234,7 @@ def sunday_holiday_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...
     )
     return (
         patron_option_issue(ctx),
+        _patron_day_issue(ctx),
         _section_issue(ctx),
         _weekdays_issue(ctx),
         suspension,

@@ -24,14 +24,18 @@ def test_letters_b_and_c_reach_the_whole_pay() -> None:
     assert (holiday.rate, holiday.includes_patron_saint) == (Decimal(1), True)
 
 
-def test_letter_a_and_4_october_are_left_out() -> None:
-    """April to October 2026: Easter Monday, 15 August and Rome's 29 June."""
+def test_only_letter_a_is_left_out() -> None:
+    """April to October 2026: letter b) lists 4 October since 2026 (PDF p. 123).
+
+    With Easter Monday, 15 August and Rome's 29 June.
+    """
     days = _holiday().holidays(date(2026, 4, 1), date(2026, 10, 31), "06-29")
 
     assert sorted(days) == [
         date(2026, 4, 6),
         date(2026, 6, 29),
         date(2026, 8, 15),
+        date(2026, 10, 4),
     ]
 
 

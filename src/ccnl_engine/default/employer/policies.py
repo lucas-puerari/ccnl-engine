@@ -118,11 +118,12 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
         "paid apart there (Logistica art. 79) is rejected naming it",
     ),
     "EmployerProfile.patron_saint_day": requires_fact(
-        "sickness",
+        "sunday_holiday",
         "employer.patron_saint_day",
-        FactEnforcement.PENDING,
-        "unknown local holiday: no patron saint holiday target or blocker; "
-        "other holidays are unchanged",
+        _REPORTED,
+        "unknown local holiday: a CCNL that pays the patron saint holiday on a "
+        "Sunday pays no quota for it, with a patron_saint_day notice that does "
+        "not block the payment; no holiday target in sickness either",
     ),
     "EmployerProfile.flexibility_programme_month": requires_fact(
         "leave",
