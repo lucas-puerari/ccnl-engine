@@ -2822,7 +2822,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "401a40885bbe10afd1b4e0453a24581bdc6194430445db2514a8995d94df2b25",
+    "source_hash": "0ac829322763c67c3fad39aec0eedaeb009ef3c8a04004c8b85e6e5ee1157e5a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2999,6 +2999,144 @@
             },
             "note": "Art. 126 sets the overtime rate by time of day only (night: from midnight to 6, c. 2), so it covers overtime on a holiday: 30% by day, 60% by night. Whether the 20% of art. 132 (work on a festività, p. 103) is added is not stated: the overtime rate absorbs it (maintainer decision of 2026-12-05, note HOLIDAY OVERTIME)."
           }
+        },
+        {
+          "code": "OT_SUPPLEMENTARE_PT",
+          "description": "Lavoro supplementare a tempo parziale: 30% forfettario per tredicesima, quattordicesima, ferie e TFR (art. 79 c. 5)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-01",
+                "value": "0.30",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fipe-ccnl-2018-02-08",
+                "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                "published_on": "2018-02-08",
+                "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+              },
+              "page": "80",
+              "section": "Articolo 79 - Caratteristiche del rapporto",
+              "quote": "il conguaglio relativo alla tredicesima mensilità, alla quattordicesima mensilità, alla retribuzione del periodo di ferie ed al trattamento di fine rapporto avverrà, in via forfetaria, applicando al compenso per il lavoro supplementare la maggiorazione percentuale del trenta per cento"
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-23T07:25:48Z",
+              "verification_status": "verified",
+              "effective_from": "2024-06-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T07:25:48Z",
+              "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-supplement-tfr",
+              "model": "claude-opus-5-6"
+            },
+            "transformation": "Part-time supplementary hours paid at the hourly pay plus the flat 30% of art. 79 c. 5; the renewal of 5 June 2024 adds c. 6 only. Out of the TFR base: the 30% already settles the 'conguaglio relativo [...] al trattamento di fine rapporto', so the hours in the base would pay it twice."
+          },
+          "tfr": "excluded"
+        },
+        {
+          "code": "OT_CLAUSOLA_FLESSIBILE",
+          "description": "Part-time hours moved under an elastic clause: 1.5% of the hourly quota (art. 82 c. 6)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-01",
+                "value": "0.015",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fipe-ccnl-2018-02-08",
+                "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                "published_on": "2018-02-08",
+                "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+              },
+              "page": "81",
+              "section": "Articolo 82 - Clausole elastiche",
+              "quote": "verranno retribuite, per le sole ore in cui la variazione stessa viene effettuata, in misura non inferiore alla sola maggiorazione dell'1,5% da calcolare sulla quota oraria della retribuzione"
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-23T07:25:48Z",
+              "verification_status": "verified",
+              "effective_from": "2024-06-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T07:25:48Z",
+              "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-supplement-tfr",
+              "model": "claude-opus-5-6"
+            },
+            "transformation": "Hours moved under the clause are already in the pay (OvertimeKind.ELASTIC_PLACEMENT, premium only): 1.5% of the hourly quota. Art. 83 c. 1 keeps the premium out of every other institute. Out of the TFR base by art. 83 c. 1 (p. 82): 'Le maggiorazioni previste dal precedente articolo non rientrano nella retribuzione ed escludono il computo del compenso per la prestazione di lavoro a seguito dell’applicazione di clausole elastiche su ogni altro istituto'."
+          },
+          "tfr": "excluded"
+        },
+        {
+          "code": "OT_CLAUSOLA_ELASTICA",
+          "description": "Part-time hours added under an elastic clause: the hour plus 30% and 1.5% (art. 82 c. 7)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-01",
+                "value": "0.315",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fipe-ccnl-2018-02-08",
+                "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                "published_on": "2018-02-08",
+                "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+              },
+              "page": "81",
+              "section": "Articolo 82 - Clausole elastiche",
+              "quote": "variazione in aumento della durata della prestazione verranno retribuite, per le sole ore in cui la variazione stessa viene effettuata, in misura non inferiore alla sola maggiorazione del 30% + 1,5% da calcolare sulla quota oraria della retribuzione"
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-23T07:25:48Z",
+              "verification_status": "verified",
+              "effective_from": "2024-06-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T07:25:48Z",
+              "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-supplement-tfr",
+              "model": "claude-opus-5-6"
+            },
+            "transformation": "An added hour is not in the monthly pay, so it is paid with 30% + 1.5% = 31.5% on the hourly quota (OvertimeKind.ELASTIC_INCREASE); maintainer decision of 2026-12-06 (general criterion: worker-favourable reading) reads 'sola maggiorazione' as the premium over the paid hour, as for Multiservizi. Out of the TFR base by art. 83 c. 1 (p. 82): 'Le maggiorazioni previste dal precedente articolo non rientrano nella retribuzione ed escludono il computo del compenso per la prestazione di lavoro a seguito dell’applicazione di clausole elastiche su ogni altro istituto'."
+          },
+          "tfr": "excluded"
         }
       ],
       "week_divisors": [
@@ -3870,6 +4008,38 @@
         "note": "Scanned PDF: the quote is read from the OCR of the page."
       }
     },
+    "supplement_tfr": {
+      "overtime": "if_regular",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-ccnl-2018-02-08",
+            "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "published_on": "2018-02-08",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          "page": "148",
+          "section": "Articolo 217 - Trattamento di fine rapporto",
+          "quote": "Il trattamento di cui al comma precedente verrà calcolato in base a quanto stabilito dalla legge 29 maggio 1982 n. 297."
+        },
+        "transformation": "Art. 217 names neither overtime nor premiums (c. 5 left out the scatti only, from 1 January 2018 to 31 October 2021) and c. 2 sends the calculation to L. 297/1982, so art. 2120 c. 2 c.c. decides: every sum paid 'a titolo non occasionale' is in, regular overtime too. The part-time bands of arts. 79 (p. 80) and 82 (p. 81) have their own rule: arts. 79 c. 5 and 83 c. 1 keep them out.",
+        "note": "Read on the scan (OCR checked). The renewal of 5 June 2024 does not amend art. 217 and cites it (p. 20). Arts. 77-84 are in the general part and art. 1 (II) names the ristorazione collettiva; its own title (Titolo X, from p. 152) says nothing of part time or of the TFR.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T07:09:02Z",
+          "effective_from": "2018-02-08",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T07:09:02Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-supplement-tfr"
+        }
+      }
+    },
     "fine_caps": [
       {
         "levels": [
@@ -4626,6 +4796,30 @@
           "A fixed term ended early paid nothing: arts. 96-97 are in the general part and cover collective catering too. The INPS base of the indemnity is the maintainer decision of 2026-12-23, the reading not taken in the provenance.",
           "The readings not taken are stated with their amount: a holiday in a disciplinary suspension (65.10 EUR), 4 October in a sickness or an injury (nobody under the rule is paid by the hour).",
           "A work injury had the statutory treatment alone: arts. 191 and 193 are in the general part, and the special part of collective catering (arts. 222-235) has no rule of its own. The top-up to 100% of the days INAIL pays was missing."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-supplement-tfr",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime and premiums in the TFR base: Articolo 217 - Trattamento di fine rapporto (p. 147).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Every overtime and premium stayed out of the TFR base, with a notice that the clause was not read.",
+          "Art. 217 names neither overtime nor premiums (c. 5 left out the scatti only, from 1 January 2018 to 31 October 2021) and c. 2 sends the calculation to L. 297/1982, so art. 2120 c. 2 c.c. decides: every sum paid 'a titolo non occasionale' is in, regular overtime too.",
+          "The bands of the part-time supplementary hours (30%, art. 79 c. 5, p. 80) and of the elastic clauses (art. 82, p. 81) were missing: without a multiplier the run was refused, and with one the hours would have entered the TFR base."
         ]
       }
     ],

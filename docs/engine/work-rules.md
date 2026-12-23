@@ -248,7 +248,8 @@ others, when not stated, stay out and the run has the notice
 
 A CCNL without the rule has not been read on this point: its supplements stay
 out of the base, with the notice `supplement_tfr_not_read`. Neither notice
-blocks the payslip.
+blocks the payslip. A public employee under the TFS accrues no TFR and has
+neither.
 
 ### Sickness
 
