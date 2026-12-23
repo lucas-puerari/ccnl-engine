@@ -8,7 +8,11 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.sickness.window.rules import months_after, window_start
+from ccnl_engine.sickness.window.rules import (
+    day_after_months,
+    months_after,
+    window_start,
+)
 
 __all__ = [
     "ApprenticeWindow",
@@ -140,7 +144,7 @@ class ComportoBand(BaseModel):
         """
         if self.comporto_days is not None:
             return self.comporto_days
-        return (months_after(first, self.comporto_months or 0) - first).days
+        return (day_after_months(first, self.comporto_months or 0) - first).days
 
 
 class ComportoWindow(ComportoBand):
