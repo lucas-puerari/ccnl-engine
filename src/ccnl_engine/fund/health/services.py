@@ -213,12 +213,12 @@ def _paid(ctx: RunContext, fund: ContractualFund) -> ExtraMonthSettlement:
     employer_share = fund.reduced_employer if reduced else None
     employee_share = fund.reduced_employee if reduced else None
     employer = _monthly(ctx, fund, employer_share or fund.employer, share=share)
-    employer += enrolment_fee(fund, ctx)
     employee = _monthly(ctx, fund, employee_share or fund.employee, share=share)
     if ctx.proration.idle:  # owed for the month, no pay to withhold the share
         employee = _ZERO
     if months := idle_months(fund, ctx):  # a fixed term bears the months left whole
         employee += months * (employer + _monthly(ctx, fund, fund.employee))
+    employer += enrolment_fee(fund, ctx)  # of the firm: no month left repeats it
     solidarity = money(employer * fund.solidarity_rate)
     if fund.welfare:
         return _welfare(ctx, fund, employer)

@@ -252,7 +252,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autoscuole-unasca",
       "ruleset_version": "2026.13",
-      "source_hash": "6b197e0543d0114fa116f15d2f64cf720c025b493035ea26a137f6c76e5b2d02",
+      "source_hash": "9386411af7e0a1845ea43128926003d6524480308f572542b6e0f38d1e4b36c5",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/autoscuole-unasca.json.gz"
@@ -286,7 +286,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/aziende-termali-federterme",
       "ruleset_version": "2024.1",
-      "source_hash": "005088b49f51909252efaf90889fbe3956a8c85fa10d3b248a444a93f8821b0a",
+      "source_hash": "eb16dea85f8fd751a2e789948822ae546908dc53d3953e0a1a3b45a27ff40a02",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/aziende-termali-federterme.json.gz"

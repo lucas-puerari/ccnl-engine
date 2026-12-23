@@ -64,6 +64,14 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         "hiring with a non-blocking fund_first_enrolment_unknown notice; an "
         "empty set states that the worker was in none",
     ),
+    "EmployerProfile.funds_joined_on": requires_fact(
+        "contractual_funds",
+        "employer.funds_joined_on",
+        FactEnforcement.REPORTED,
+        "unknown day the firm joined a fund that charges a fee for it (Fondo "
+        "Est, Autoscuole): no fee, with a non-blocking "
+        "fund_firm_joining_unknown notice of the amount in the month of hiring",
+    ),
     "Employment.roles": requires_fact(
         "base_salary",
         "employment.roles",

@@ -97,7 +97,7 @@
       },
       {
         "kind": "source",
-        "text": "BILATERAL FUNDS (art. 1 declaration, PDF p. 10; art. 77, PDF pp. 67-68): the Osservatorio levy of 0.20% of paga base and contingenza (0.10% worker, 0.10% employer) and the health contribution of 10 euro employer and 2 euro worker are accrued. No EBITERME contribution beyond the 0.20% Osservatorio levy is owed: the signed text names the payments to EBITERME but fixes no separate amount; the 15 euro first-enrolment fee of art. 77 III is an enrolment event outside the ordinary payslip (maintainer decision of 2026-12-05)."
+        "text": "BILATERAL FUNDS (art. 1 declaration, PDF p. 10; art. 77, PDF pp. 67-68): the Osservatorio levy of 0.20% of paga base and contingenza (0.10% worker, 0.10% employer) and the health contribution of 10 euro employer and 2 euro worker are accrued. No EBITERME contribution beyond the 0.20% Osservatorio levy is owed: the signed text names the payments to EBITERME but fixes no separate amount (maintainer decision of 2026-12-05). The 15 euro of art. 77 III are a cost of the employer in the month of hiring, for a worker no earlier employer enrolled in the fund."
       },
       {
         "kind": "simplification",
@@ -339,7 +339,7 @@
             "section": "Art. 2(2,5), Art. 3(2,3,3.1), Art. 4(4); CCNL Art. 77(III, IV, VIII), pp. 67-68",
             "quote": "è obbligatoria l’iscrizione in relazione ai rapporti di lavoro a tempo indeterminato, compresi gli apprendisti. [...] A decorrere dal 1° gennaio 2025 il contributo annuale è pari a centoquarantaquattro euro (€ 144), di cui centoventi euro a carico del datore di lavoro, per ciascun lavoratore assunto sia a tempo pieno sia a tempo parziale, e ventiquattro euro a carico del lavoratore. [...] la quota a carico del lavoratore, che sarà trattenuta mensilmente dalla retribuzione del dipendente. [...] Di norma nei periodi di aspettativa non retribuita [...] l'Azienda non ha l'obbligo della contribuzione al Fondo Fontur, salvo che l'Azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti"
           },
-          "transformation": "Accrue the annual EUR 120/24 as EUR 10/2 per ordinary month; the regulation requires one annual advance payment and prorates first-year enrolments, neither of which is represented by this accrual. CCNL Art. 77(VIII), PDF pp. 67-68, provides a EUR 16 gross non-absorbable element for 14 payments when the employer omits fund payments; it enters remuneration under Arts. 82-83. The EUR 15 first-enrolment fee is not a recurring amount and remains a limitation. Art. 77 V (p. 67): 'I contributi saranno versati al Fondo con la periodicità e le modalità stabilite nella regolamentazione dello stesso': the CCNL hands the periodicity of the 10 and 2 EUR of comma IV to the fund regulation, whose 120 and 24 EUR a year are these shares a month (maintainer check of 2026-12-19). A health fund: the employer owes the INPS solidarity contribution of 10% on its share (L. 166/1991 art. 9-bis), as for FONTUR in Turismo. At the end of the employment the fund regulation (art. 3.2) lets the employer withhold the shares paid in advance for the months after it, 12.00 a month: 'e' facolta' dell'Azienda', so the run withholds nothing for permanent staff. A month wholly in an unpaid leave owes no share: regulation art. 4 c. 4 (p. 2), 'Di norma nei periodi di aspettativa non retribuita [...] l'Azienda non ha l'obbligo della contribuzione al Fondo Fontur, salvo che l'Azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti'. LIMIT: the year is paid by 31 January (art. 3 c. 3) and no clause gives an instalment back; a firm that paid it before the leave has borne 11.00 EUR for the month, the solidarity contribution included. The worker's 2.00 is withheld 'mensilmente dalla retribuzione' (c. 3.1) and not from a month without pay; in the other reading it stays a debt, withheld when the pay starts again. OUR READING of the leaves, which the regulation does not list: a parental leave with the INPS indemnity and a sickness past the job protection (CCNL art. 44, point 3 VII, p. 53: 'il rapporto rimane sospeso') are such periods; in the other one the employer owes 11.00 a month. The element of 16.00 (art. 77 VIII) is not paid in a month wholly without pay: it 'rientra nella retribuzione' and follows it. In the other reading a firm that never joined the fund owes 16.00 gross for that month too, as the clause has no exception.",
+          "transformation": "Accrue the annual EUR 120/24 as EUR 10/2 per ordinary month; the regulation requires one annual advance payment and prorates first-year enrolments, neither of which is represented by this accrual. CCNL Art. 77(VIII), PDF pp. 67-68, provides a EUR 16 gross non-absorbable element for 14 payments when the employer omits fund payments; it enters remuneration under Arts. 82-83. The EUR 15 of the enrolment are in enrolment_fee. Art. 77 V (p. 67): 'I contributi saranno versati al Fondo con la periodicità e le modalità stabilite nella regolamentazione dello stesso': the CCNL hands the periodicity of the 10 and 2 EUR of comma IV to the fund regulation, whose 120 and 24 EUR a year are these shares a month (maintainer check of 2026-12-19). A health fund: the employer owes the INPS solidarity contribution of 10% on its share (L. 166/1991 art. 9-bis), as for FONTUR in Turismo. At the end of the employment the fund regulation (art. 3.2) lets the employer withhold the shares paid in advance for the months after it, 12.00 a month: 'e' facolta' dell'Azienda', so the run withholds nothing for permanent staff. A month wholly in an unpaid leave owes no share: regulation art. 4 c. 4 (p. 2), 'Di norma nei periodi di aspettativa non retribuita [...] l'Azienda non ha l'obbligo della contribuzione al Fondo Fontur, salvo che l'Azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti'. LIMIT: the year is paid by 31 January (art. 3 c. 3) and no clause gives an instalment back; a firm that paid it before the leave has borne 11.00 EUR for the month, the solidarity contribution included. The worker's 2.00 is withheld 'mensilmente dalla retribuzione' (c. 3.1) and not from a month without pay; in the other reading it stays a debt, withheld when the pay starts again. OUR READING of the leaves, which the regulation does not list: a parental leave with the INPS indemnity and a sickness past the job protection (CCNL art. 44, point 3 VII, p. 53: 'il rapporto rimane sospeso') are such periods; in the other one the employer owes 11.00 a month. The element of 16.00 (art. 77 VIII) is not paid in a month wholly without pay: it 'rientra nella retribuzione' and follows it. In the other reading a firm that never joined the fund owes 16.00 gross for that month too, as the clause has no exception.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -382,7 +382,45 @@
           }
         },
         "solidarity_rate": "0.1",
-        "suspended_in_unpaid_leave": true
+        "suspended_in_unpaid_leave": true,
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "15.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aziende-termali-ccnl-2024-pdf",
+                      "title": "CCNL Aziende Termali 2024-2027",
+                      "kind": "associazione",
+                      "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                      "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+                    },
+                    "page": "67",
+                    "section": "Art. 77 III",
+                    "quote": "Dal 1° gennaio 2025 saranno iscritti le lavoratrici/i lavoratori assunti con contratto a tempo indeterminato; all’atto dell’iscrizione sarà dovuta al Fondo una quota una tantum per ciascun iscritto di euro 15 a carico dell’azienda."
+                  },
+                  "transformation": "Employer only, once for each worker, in the run of the month of hiring. The regulation of the fund (art. 2 c. 5, p. 1, sha256 e9d91808...) owes it 'all’atto della prima iscrizione': a worker an earlier employer enrolled owes none again (first_only, Employment.funds_joined_before). OUR READING: 'prima' is of the worker, since the clause goes on 'per ciascun iscritto a carico del datore di lavoro'; in the other one, a first enrolment with each firm, the fee is owed at every hiring. Full time and part time alike, apprentices included (art. 2 c. 2). The INPS solidarity contribution of 10% is owed on it, 1.50, as on every sum the employer pays to a health fund (L. 166/1991 art. 9-bis). LIMIT: a worker in service on 1 January 2025 was enrolled that day and the firm owed 15.00 then: no run charges it. The enrolment may follow the hiring by a month (art. 2 c. 4): the run of the month of hiring has the fee.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-23T19:17:10Z",
+                    "effective_from": "2025-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-23T19:17:10Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-23-ai-termali-fontur-enrolment-fee"
+                  }
+                }
+              }
+            ]
+          },
+          "first_only": true
+        }
       }
     ],
     "seniority_increments": {
@@ -3686,7 +3724,7 @@
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "005088b49f51909252efaf90889fbe3956a8c85fa10d3b248a444a93f8821b0a",
+    "source_hash": "eb16dea85f8fd751a2e789948822ae546908dc53d3953e0a1a3b45a27ff40a02",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -6908,6 +6946,32 @@
           "Readings and limits of the text were missing from the notes and are written with their amounts.",
           "A second blind reading by another model, without the data, moved no value. Its other readings of arts. 24 and 37 are declared with their amounts.",
           "Fontur, regulation arts. 3 and 4: the contribution is suspended in a month wholly in an unpaid leave. It was charged to the employer, 10.00 and 1.00."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-termali-fontur-enrolment-fee",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 77 III (p. 67) and the regulation of Fontur for the thermal sector, arts. 2 to 4: who owes the 15 euro of the enrolment, when, and whether twice.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          },
+          {
+            "url": "https://www.fontur.it/Fontur.PORTAL.WEB/Upload/docs/REGOLAMENTO_FONTUR_CCNL_TERME_2025.pdf",
+            "sha256": "e9d91808f8484356bc9126ac044eb9f55b7edade0f188c7b29a1a209e29ccb95"
+          }
+        ],
+        "findings": [
+          "The 15 euro were left out as an event outside the payslip. They are a cost of the employer and the run of the month of hiring charges them, with 1.50 of solidarity contribution; the pay of the worker does not change.",
+          "Art. 2 c. 5 of the regulation, 'all’atto della prima iscrizione': read as the first of the worker in the fund. A worker already enrolled by an earlier employer owes none; not stated, the fee is charged with a notice."
         ]
       }
     ]
