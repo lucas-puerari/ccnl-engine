@@ -220,6 +220,17 @@
       ]
     },
     {
+      "id": "workplace_injury",
+      "variant": "top_up",
+      "clause": "Art. 32 cc. 6, 7 and 9",
+      "text": 0,
+      "page": 25,
+      "quote": "Le prestazioni economiche a carico dell'INAIL saranno anticipate dalle aziende",
+      "requirement_ids": [
+        "workplace_injury_top_up"
+      ]
+    },
+    {
       "id": "sunday_holiday",
       "variant": "diurnal_96_hour_threshold",
       "clause": "Art. 13 cc. 3, 3 bis",
