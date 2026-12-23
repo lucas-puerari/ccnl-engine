@@ -3109,7 +3109,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "aa2f7284eb3c3c6fae30f9ab8d72d21a078e31b8d06d7dd819bb5eba3ac70a93",
+    "source_hash": "79395395b52795088364a0c988077372760f68fdc87036774c2735d779ab0b5b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4247,32 +4247,41 @@
         "12-26",
         "patron"
       ],
+      "added_from": [
+        {
+          "valid_from": "2026-01-01",
+          "holidays": [
+            "10-04"
+          ]
+        }
+      ],
       "provenance": {
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-edilizia-industria-2010-fillea",
-            "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+            "document_id": "ance-ccnl-edilizia-testo-coordinato-2025",
+            "title": "CCNL edilizia industria 21 febbraio 2025, testo coordinato (ANCE)",
             "kind": "associazione",
-            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
-            "published_on": "2010-04-19",
-            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025-.pdf",
+            "sha256": "0d94693b313ed1723fd1f1701b16f980edf7c8920d825d0953983a083db38e7d",
+            "published_on": "2025-02-21"
           },
-          "page": "36-37",
+          "page": "18-19",
           "section": "Art. 17 Festività (operai)",
-          "quote": "3) le seguenti festività nazionali ed infrasettimanali: 1° gennaio – Capodanno; [...] Per le festività di cui al punto 3), il trattamento economico è corrisposto dall’impresa all’operaio nella misura di otto ore degli elementi della retribuzione di cui al punto 4) dell’art. 24. [...] Il trattamento economico per le festività di cui al punto 3) è dovuto anche nel caso in cui tali festività coincidano con il sabato o la domenica."
+          "quote": "3) le seguenti festività nazionali ed infrasettimanali: 1° gennaio – Capodanno; [...] 4 ottobre – S. Francesco (dall’anno 2026); [...] Per le festività di cui al punto 3), il trattamento economico è corrisposto dall’impresa all’operaio nella misura di otto ore degli elementi della retribuzione di cui al punto 4) dell’art. 24. [...] Il trattamento economico per le festività di cui al punto 3) è dovuto anche nel caso in cui tali festività coincidano con il sabato o la domenica."
         },
-        "transformation": "The operai are paid by the hour: each holiday of Art. 17 point 3 (1 and 6 January, Easter Monday, 25 April, 1 May, 2 June, 15 August, 1 November, 8, 25 and 26 December and the patron saint of the site or of the company), on a Saturday or Sunday too, is the 8 hours of the holiday treatment the run states (PeriodFacts.paid_holiday_days), with the 4.95% and the 18.5% on them: no daily quota is paid apart.",
+        "transformation": "The operai are paid by the hour: each holiday of Art. 17 point 3 (1 and 6 January, Easter Monday, 25 April, 1 May, 2 June, 15 August, 4 October from 2026, 1 November, 8, 25 and 26 December and the patron saint of the site or of the company), on a Saturday or Sunday too, is the 8 hours of the holiday treatment the run states (PeriodFacts.paid_holiday_days), with the 4.95% and the 18.5% on them: no daily quota is paid apart.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-07T23:45:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T04:54:00Z",
           "effective_from": null,
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-07T23:45:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T04:54:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-07-ai-edilizia-ance-sunday-holidays"
-        }
+          "review_id": "2026-12-23-ai-patron-saint-holiday"
+        },
+        "note": "4 October 2026 was a Sunday: its 8 hours are among the paid holiday days the caller states for October. The 2010 text (PDF pp. 36-37, sha256 ddd11bb8...) has the same clause without 4 October."
       }
     },
     "travel_allowance": {
@@ -6041,6 +6050,27 @@
         ],
         "findings": [
           "The annex starts the seven or ten working days of art. 32 from the end of the training; the run started them from the act."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-patron-saint-holiday",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The holidays paid on a Sunday: Art. 17 Festività (operai), PDF p. 18-19.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025-.pdf",
+            "sha256": "0d94693b313ed1723fd1f1701b16f980edf7c8920d825d0953983a083db38e7d"
+          }
+        ],
+        "findings": [
+          "Art. 17 point 3) lists '4 ottobre – S. Francesco (dall’anno 2026)', owed as 8 hours on a Saturday or Sunday too: the hours stay a fact of the caller, no amount of the engine changes."
         ]
       }
     ],

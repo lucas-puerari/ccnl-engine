@@ -155,6 +155,7 @@ class TestBundledRun:
             level_code="IV",
             employer=EmployerProfile(
                 inail_rate=InailCoverage.NOT_APPLICABLE,
+                patron_saint_day="06-24",
                 headcount=Headcount(50),
                 contractual_funds=frozenset({"ebnaip_qsc", "ebnaip_quota_forfetaria"}),
             ),
