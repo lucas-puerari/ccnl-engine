@@ -228,8 +228,10 @@ artigianato).
 - A level reserved to one category (e.g. a `quadro` level) supplies it when
   you omit it; declaring a different category raises `InvalidInputError`.
 - When increments for the level exist only per category and you pass
-  `seniority` without a category, the calculation raises
-  `InvalidInputError` instead of silently dropping the increment.
+  `seniority` without a category, the increments that *operai* and
+  *impiegati* share are paid (none is due yet, for example). When they
+  differ they are left out and the run is `incomplete` with issue
+  `seniority_category_unknown`, which names `Employment.category`.
 
 ## TFR
 

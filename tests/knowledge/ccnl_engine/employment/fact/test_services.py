@@ -220,18 +220,21 @@ def test_worker_category_selects_the_seniority_increment(
     assert result.period_gross == _FISE_BASE_GROSS + increment
 
 
-def test_missing_required_worker_category_is_rejected() -> None:
-    """FISE increments exist only per category, so no category cannot be priced."""
-    with pytest.raises(InvalidInputError, match="category"):
-        regular_period(
-            employment=Employment(
-                ccnl_id=POSTAL_FISE,
-                level_code="2",
-                seniority=_SIXTY_MONTHS,
-                category=None,
-                contract_type=Permanent(),
-            )
-        )
+def test_a_missing_worker_category_leaves_the_increment_out() -> None:
+    """FISE increments exist only per category: without one the base alone."""
+    result = regular_period(
+        employment=Employment(
+            ccnl_id=POSTAL_FISE,
+            level_code="2",
+            seniority=_SIXTY_MONTHS,
+            category=None,
+            contract_type=Permanent(),
+        ),
+        employer=POSTAL_EMPLOYER,
+    )
+
+    assert result.period_gross == _FISE_BASE_GROSS
+    assert "seniority_category_unknown" in {i.code for i in result.issues}
 
 
 def _negative_headcount() -> None:
