@@ -600,6 +600,27 @@
           "The file counted 150 days of leave, which the clause does not say: \"Per il periodo di astensione obbligatoria\": the compulsory leave, with no length of its own.",
           "The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-legno-arredamento-federlegno-sunday-rest",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The Sunday of a worker who rests on another day: art. 27 of the ipotesi of 3 September 2026 (PDF pp. 18-20) and of the text of 2020 (PDF p. 29), page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+            "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+          }
+        ],
+        "findings": [
+          "The ordinary hours on the Sunday of who rests on another day were paid 50%, the rate of the festive work. Art. 27 says they are not festive work: no premium. The overtime of that Sunday was already paid as on a weekday."
+        ]
       }
     ]
   },
@@ -6237,7 +6258,7 @@
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "394c0a3400c32130044315ab696a34a48a947a886efaa121e59fe4b051ed7591",
+    "source_hash": "0711153f94acc18d32861ec30dcf645ea939c9c1b6a0707fc52e763d8c29056b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6680,14 +6701,14 @@
         },
         {
           "code": "U_SUNDAY_3",
-          "description": "Domenica senza riposo compensativo in altro giorno",
+          "description": "Domenica con riposo compensativo in altro giorno: nessuna maggiorazione",
           "work": "sunday",
           "rate": {
             "periods": [
               {
                 "valid_from": "2026-01-01",
                 "valid_until": null,
-                "value": "0.50"
+                "value": "0"
               }
             ]
           },
@@ -6702,21 +6723,22 @@
                 "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
                 "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
               },
-              "page": "20",
-              "section": "Art. 27, commi sulle maggiorazioni",
-              "quote": "2) lavoro festivo anche a turni avvicendati compreso il ciclo continuo (compiuto nelle domeniche o nei giorni di riposo compensativo 50 50 50 delle stesse e nei giorni festivi)"
+              "page": "18",
+              "section": "Art. 27",
+              "quote": "Non si considera festivo il lavoro prestato nei giorni di domenica dai lavoratori che godono del riposo compensativo in altro giorno della settimana a norma di legge."
             },
-            "transformation": "Domenica senza riposo compensativo in altro giorno",
+            "transformation": "The hours are ordinary hours of the monthly pay: no premium.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
+              "extraction_timestamp": "2026-12-23T15:38:56Z",
               "effective_from": "2026-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:38:56Z",
               "verification_status": "verified",
-              "review_id": "2026-11-15-ai-legno-arredamento-federlegno-time-supplements"
-            }
+              "review_id": "2026-12-23-ai-legno-arredamento-federlegno-sunday-rest"
+            },
+            "note": "The same sentence is in the text of 2020 (CNEL 134696, PDF p. 29). The Sunday without a rest on another day is work on the rest day (U_REST_DAY_4), 50%."
           }
         },
         {

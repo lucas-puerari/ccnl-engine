@@ -2063,7 +2063,7 @@
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/News/news/9409/calzaturieri-industria-e-minimi-retributivi",
     "verification_status": "unverified",
-    "source_hash": "03788ade949de94cea7295d3eab16c4fc762ff5b121e773d5d9222d7077ac18f",
+    "source_hash": "9f0a97c151025b965e378cc148b38e4c6d25f58588fbbc23badedf52886c7b1c",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2263,7 +2263,8 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -2284,13 +2285,14 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "extraction_timestamp": "2026-12-23T15:38:56Z",
               "effective_from": "2024-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-28T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:38:56Z",
               "verification_status": "verified",
-              "review_id": "2026-11-28-ai-calzaturiero-arts-23-34-47-83"
-            }
+              "review_id": "2026-12-23-ai-calzaturiero-assocalzaturifici-sunday-rest"
+            },
+            "note": "The Sunday of who rests on another day is festive work: art. 34 (PDF p. 87) 'È considerato lavoro festivo quello prestato nelle giornate di domenica o di riposo compensativo e nelle giornate festive', and art. 41 (PDF p. 94) gives 'per il lavoro prestato nella domenica, oltre alla paga normale la maggiorazione prevista per il lavoro festivo' together with another day of rest. The 38% of the workers of discontinuous work on that Sunday (PDF p. 123) is not modelled."
           }
         },
         {
@@ -2307,7 +2309,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday"
+            "night_holiday",
+            "night_sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -2328,13 +2331,14 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "extraction_timestamp": "2026-12-23T15:38:56Z",
               "effective_from": "2024-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-28T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:38:56Z",
               "verification_status": "verified",
-              "review_id": "2026-11-28-ai-calzaturiero-arts-23-34-47-83"
-            }
+              "review_id": "2026-12-23-ai-calzaturiero-assocalzaturifici-sunday-rest"
+            },
+            "note": "The Sunday of who rests on another day is festive work: art. 34 (PDF p. 87) 'È considerato lavoro festivo quello prestato nelle giornate di domenica o di riposo compensativo e nelle giornate festive', and art. 41 (PDF p. 94) gives 'per il lavoro prestato nella domenica, oltre alla paga normale la maggiorazione prevista per il lavoro festivo' together with another day of rest. The 38% of the workers of discontinuous work on that Sunday (PDF p. 123) is not modelled."
           }
         },
         {
@@ -3377,6 +3381,27 @@
         ],
         "findings": [
           "The fund was not modelled: employer 2.00% plus 0.24% of insurance, worker 1.50%, and the one-off fee of 5 EUR each."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-calzaturiero-assocalzaturifici-sunday-rest",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The Sunday of a worker who rests on another day: arts. 34 (PDF pp. 87-88), 41 and 42 (PDF p. 94), page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+            "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+          }
+        ],
+        "findings": [
+          "The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days of the CCNL with no exception for a rest on another day: 50% by day, 60% at night."
         ]
       }
     ]

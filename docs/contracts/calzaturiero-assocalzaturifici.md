@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-17 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2026-08-01 |
 
 ## Review history
@@ -68,6 +68,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-10 | claude-opus-5-5 (ai) | Art. 58 B (renewal of 17 July 2024, PDF pp. 16-17, OCR) and arts. 86 and 108 (text of 2013, PDF pp. 143 and 158): comporto of one illness and the pay past the sixth month. | corrected | The sickness_rules provenance said 'comporto 13 mesi (390 giorni); usato 270 giorni come stima conservativa' from a commercial page; the clause sets 394 days ('pari a 394 giorni di calendario') for one illness and within 909 days for several, hospital stays out of both. Provenance repointed to the renewal of 2024 with the quote.<br>max_duration_days 270 cut the integration at day 270; now 909, so the hospital-excluded window of 394 days decides the comporto of one illness too.<br>The pay was 100% to the end of the comporto; arts. 86 (operai) and 108 (impiegati, quadri) pay 50% past the sixth month: added the tier of 50% from month 7.<br>Not modelled, recorded in the note: the operai rates of the first 16 days of a short illness, the 60 more days of a certified disability, the aspettativa.<br>The coverage note of the comporto named operai pay bands the file does not hold: reworded. |
 | 2026-12-10 | gpt-6 (ai) | Art. 86 of CNEL 1299 p. 143 and art. 58 B of CNEL 194333 pp. 16-17: worker sickness pay and certified disability. | corrected | Operai: 50% for days 1-3, 90% for days 4-16, 100% from day one if the episode exceeds 16 days; otherwise 100% from day 17.<br>The renewal states 60 extra days but explicitly calls the extended 394-day limit 455 days, not 454; use 455. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Previmoda: Protocollo n. 2 (PDF pp. 150-152) and art. 43 of the CCNL 2024 text, with the enrolment fee of the fund's nota informativa in force from 1 July 2026 (p. 8). | corrected | The fund was not modelled: employer 2.00% plus 0.24% of insurance, worker 1.50%, and the one-off fee of 5 EUR each. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The Sunday of a worker who rests on another day: arts. 34 (PDF pp. 87-88), 41 and 42 (PDF p. 94), page images. | corrected | The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days of the CCNL with no exception for a rest on another day: 50% by day, 60% at night. |
 
 ## Salary table
 

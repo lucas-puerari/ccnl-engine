@@ -892,6 +892,23 @@
       "remediation": "Implement supplemental not overtime 37-40h and collect a variant-specific test."
     },
     {
+      "id": "overtime_sunday_rest_on_another_day",
+      "institute": "overtime",
+      "variant": "sunday_rest_on_another_day",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Arts. 36 and 39, PDF pp. 56 and 58"
+      },
+      "discriminant": "OvertimeEvent.kind",
+      "rule": "work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_sunday[tessile-smi]"
+      ],
+      "remediation": "Recheck 61% and 66%, the rates of the festive overtime. The half hour of the workers in teams (67%, 72%) and the 38% of the workers of discontinuous work are not modelled."
+    },
+    {
       "id": "overtime_teleworker_unmeasured_zero",
       "institute": "overtime",
       "variant": "teleworker_unmeasured_zero",

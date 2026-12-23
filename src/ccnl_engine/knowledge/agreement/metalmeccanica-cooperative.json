@@ -491,6 +491,27 @@
         "findings": [
           "4 October searched on 23 December 2026: the edition of February 2026 (PDF p. 102, sha256 50e98d09...) has a closed list of holidays without it."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanica-cooperative-sunday-rest",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The Sunday of a worker who rests on another day: Art. 7, rows d), f) and m), PDF pp. 100, and art. 9, PDF p. 101 (page images).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+            "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
+          }
+        ],
+        "findings": [
+          "The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days, and the table has rows of its own for the festive overtime with a compensatory rest: 35% by day, 55% at night, 50% at night in shifts."
+        ]
       }
     ]
   },
@@ -2422,7 +2443,7 @@
     "effective_until": null,
     "source": "https://geps.it/rinnovo-ccnl-metalmeccanica-cooperative-2025-2028-10377/",
     "verification_status": "unverified",
-    "source_hash": "510b66f31dbbc24619085915b297d1d90f9ee2d0952898328b7196c76220e9a0",
+    "source_hash": "7c1dda1ddf5dce06d8b33181be59e9c9ff2471de90a0a19ff27ddaf880e402be",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2860,6 +2881,143 @@
               "verified_at": "2026-12-19T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-19-ai-metalcoop-overtime-bands"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_RIPOSO",
+          "description": "Straordinario festivo con riposo compensativo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-11-01",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "sunday",
+            "holiday_compensatory_rest"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-242519-decoded.pdf",
+                "title": "Sezione quarta, Titolo IV, Art. 7",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+                "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
+              },
+              "page": "100",
+              "section": "Art. 7, rate table, row f)",
+              "quote": "f) Straordinario festivo con riposo compensativo (oltre le 8 ore) 35% 35%"
+            },
+            "transformation": "Same percentage in both columns.",
+            "note": "art. 9 (PDF p. 101) counts 'le domeniche o i giorni di riposo settimanale compensativo' among the festive days: the Sunday of a worker who rests on another day is festive work with a compensatory rest. The row names no day: it is also the row of a holiday of the week whose overtime gives a compensatory rest.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:38:56Z",
+              "verification_status": "verified",
+              "effective_from": "2024-11-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:38:56Z",
+              "review_id": "2026-12-23-ai-metalmeccanica-cooperative-sunday-rest"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO_RIPOSO",
+          "description": "Straordinario notturno festivo con riposo compensativo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-11-01",
+                "valid_until": null,
+                "value": "0.55"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_sunday",
+            "night_holiday_compensatory_rest"
+          ],
+          "shift_workers": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-242519-decoded.pdf",
+                "title": "Sezione quarta, Titolo IV, Art. 7",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+                "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
+              },
+              "page": "100",
+              "section": "Art. 7, rate table, row m)",
+              "quote": "m) Straordinario notturno festivo con riposo compensativo (oltre le 8 ore) 55% 50%"
+            },
+            "transformation": "Column of the work out of shifts.",
+            "note": "art. 9 (PDF p. 101) counts 'le domeniche o i giorni di riposo settimanale compensativo' among the festive days: the Sunday of a worker who rests on another day is festive work with a compensatory rest. The row names no day: it is also the row of a holiday of the week whose overtime gives a compensatory rest.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:38:56Z",
+              "verification_status": "verified",
+              "effective_from": "2024-11-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:38:56Z",
+              "review_id": "2026-12-23-ai-metalmeccanica-cooperative-sunday-rest"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO_RIPOSO_TURNI",
+          "description": "Straordinario notturno festivo con riposo compensativo dei turnisti",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-11-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_sunday",
+            "night_holiday_compensatory_rest"
+          ],
+          "shift_workers": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-242519-decoded.pdf",
+                "title": "Sezione quarta, Titolo IV, Art. 7",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+                "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
+              },
+              "page": "100",
+              "section": "Art. 7, rate table, row m)",
+              "quote": "m) Straordinario notturno festivo con riposo compensativo (oltre le 8 ore) 55% 50%"
+            },
+            "transformation": "Column of the work in shifts.",
+            "note": "art. 9 (PDF p. 101) counts 'le domeniche o i giorni di riposo settimanale compensativo' among the festive days: the Sunday of a worker who rests on another day is festive work with a compensatory rest. The row names no day: it is also the row of a holiday of the week whose overtime gives a compensatory rest.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:38:56Z",
+              "verification_status": "verified",
+              "effective_from": "2024-11-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:38:56Z",
+              "review_id": "2026-12-23-ai-metalmeccanica-cooperative-sunday-rest"
             }
           }
         }

@@ -368,6 +368,29 @@
         "findings": [
           "Row g) (p. 135) pays the turnisti 40% for the 'prime 2 ore' of night overtime and 45% for the 'ore successive'; overtime is the work past the weekly or the agreed daily schedule and is kept within two hours a day: the two hours are read per day and the engine now places them from the events of the day. Daytime overtime is a flat 20%, with no daily tier."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-confimi-pmi-sunday-rest",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The Sunday of a worker who rests on another day: Art. 27, rows d), f) and m), PDF pp. 135-136, and art. 29, PDF p. 138 (page images).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+            "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+          }
+        ],
+        "findings": [
+          "The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days, and the table has rows of its own for the festive overtime with a compensatory rest: 35% by day, 55% at night, 50% at night in shifts.",
+          "The ordinary hours of that Sunday had no rate and stopped the run: row d) pays them 10%."
+        ]
       }
     ]
   },
@@ -2370,7 +2393,7 @@
     "effective_until": null,
     "source": "https://www.fim-cisl.it/2025/10/29/metalmeccanica-piccola-industria-firmato-il-rinnovo-del-ccnl-confimi/",
     "verification_status": "unverified",
-    "source_hash": "2a2c2694a9bf77c860ef521c118fffd5ba204f5fe7fe05af53d36d87a4f7f25b",
+    "source_hash": "17aba0743d841e6bc75a1fe3924e9f77ee3d47c18aefca6f22a7daf728b78eaf",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -2687,6 +2710,143 @@
               "review_id": "2026-11-28-ai-metalmeccanico-confimi-pmi-travel"
             }
           }
+        },
+        {
+          "code": "OT_FESTIVO_RIPOSO",
+          "description": "Straordinario festivo con riposo compensativo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-10-28",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "sunday",
+            "holiday_compensatory_rest"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "metalmeccanico-confimi-pmi-tables-53af5610",
+                "title": "metalmeccanico-confimi-pmi: tabelle retributive (ccnl-2021.pdf)",
+                "kind": "associazione",
+                "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+                "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+              },
+              "page": "135",
+              "section": "Art. 27, rate table, row f)",
+              "quote": "f) straordinario festivo con riposo compensativo oltre le 8 ore 35% 35%"
+            },
+            "transformation": "Same percentage in both columns.",
+            "note": "art. 29 (PDF p. 138) counts 'le domeniche o i giorni di riposo settimanale compensativo' among the festive days: the Sunday of a worker who rests on another day is festive work with a compensatory rest. The note of the row, 'Il lavoro festivo in giorni di domenica con riposo compensativo è consentito solo nei casi previsti dalla legge', names the same Sunday. The row names no day: it is also the row of a holiday of the week whose overtime gives a compensatory rest.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:38:56Z",
+              "verification_status": "verified",
+              "effective_from": "2025-10-28",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:38:56Z",
+              "review_id": "2026-12-23-ai-metalmeccanico-confimi-pmi-sunday-rest"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO_RIPOSO",
+          "description": "Straordinario notturno festivo con riposo compensativo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-10-28",
+                "valid_until": null,
+                "value": "0.55"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_sunday",
+            "night_holiday_compensatory_rest"
+          ],
+          "shift_workers": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "metalmeccanico-confimi-pmi-tables-53af5610",
+                "title": "metalmeccanico-confimi-pmi: tabelle retributive (ccnl-2021.pdf)",
+                "kind": "associazione",
+                "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+                "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+              },
+              "page": "136",
+              "section": "Art. 27, rate table, row m)",
+              "quote": "m) straordinario notturno festivo con riposo compensativo oltre le 8 ore 55% 50%"
+            },
+            "transformation": "Column of the work out of shifts.",
+            "note": "art. 29 (PDF p. 138) counts 'le domeniche o i giorni di riposo settimanale compensativo' among the festive days: the Sunday of a worker who rests on another day is festive work with a compensatory rest. The note of the row, 'Il lavoro festivo in giorni di domenica con riposo compensativo è consentito solo nei casi previsti dalla legge', names the same Sunday. The row names no day: it is also the row of a holiday of the week whose overtime gives a compensatory rest.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:38:56Z",
+              "verification_status": "verified",
+              "effective_from": "2025-10-28",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:38:56Z",
+              "review_id": "2026-12-23-ai-metalmeccanico-confimi-pmi-sunday-rest"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO_RIPOSO_TURNI",
+          "description": "Straordinario notturno festivo con riposo compensativo dei turnisti",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-10-28",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_sunday",
+            "night_holiday_compensatory_rest"
+          ],
+          "shift_workers": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "metalmeccanico-confimi-pmi-tables-53af5610",
+                "title": "metalmeccanico-confimi-pmi: tabelle retributive (ccnl-2021.pdf)",
+                "kind": "associazione",
+                "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+                "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+              },
+              "page": "136",
+              "section": "Art. 27, rate table, row m)",
+              "quote": "m) straordinario notturno festivo con riposo compensativo oltre le 8 ore 55% 50%"
+            },
+            "transformation": "Column of the work in shifts.",
+            "note": "art. 29 (PDF p. 138) counts 'le domeniche o i giorni di riposo settimanale compensativo' among the festive days: the Sunday of a worker who rests on another day is festive work with a compensatory rest. The note of the row, 'Il lavoro festivo in giorni di domenica con riposo compensativo è consentito solo nei casi previsti dalla legge', names the same Sunday. The row names no day: it is also the row of a holiday of the week whose overtime gives a compensatory rest.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:38:56Z",
+              "verification_status": "verified",
+              "effective_from": "2025-10-28",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:38:56Z",
+              "review_id": "2026-12-23-ai-metalmeccanico-confimi-pmi-sunday-rest"
+            }
+          }
         }
       ],
       "supplement_bands": [
@@ -2769,6 +2929,48 @@
               "extraction_timestamp": "2026-11-02T08:42:01Z",
               "verification_status": "unverified",
               "effective_from": "2025-10-28"
+            }
+          }
+        },
+        {
+          "code": "CONFIMI_DOMENICA_RIPOSO",
+          "description": "Lavoro di domenica con riposo compensativo (Art. 27 riga d)",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-10-28",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "metalmeccanico-confimi-pmi-tables-53af5610",
+                "title": "metalmeccanico-confimi-pmi: tabelle retributive (ccnl-2021.pdf)",
+                "kind": "associazione",
+                "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+                "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+              },
+              "page": "135",
+              "section": "Art. 27, rate table, row d)",
+              "quote": "d) festivo con riposo compensativo 10% 10%"
+            },
+            "transformation": "Same percentage in both columns; the hours are in the monthly pay of the week worked, so the premium alone.",
+            "note": "art. 29 (PDF p. 138) counts 'le domeniche o i giorni di riposo settimanale compensativo' among the festive days: the Sunday of a worker who rests on another day is festive work with a compensatory rest. The note of the row, 'Il lavoro festivo in giorni di domenica con riposo compensativo è consentito solo nei casi previsti dalla legge', names the same Sunday.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:38:56Z",
+              "verification_status": "verified",
+              "effective_from": "2025-10-28",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:38:56Z",
+              "review_id": "2026-12-23-ai-metalmeccanico-confimi-pmi-sunday-rest"
             }
           }
         },

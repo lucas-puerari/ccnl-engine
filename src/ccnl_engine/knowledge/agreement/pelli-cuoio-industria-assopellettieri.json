@@ -2423,7 +2423,7 @@
     "effective_until": null,
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
     "verification_status": "unverified",
-    "source_hash": "18d7029681ff94e9b45cf92ef800d6225020bfdfec56b7e785fb5ad367a6a2dd",
+    "source_hash": "df8c106f68ecf529dc140446734198edda8ecbac6780b5be217c40f839d08895",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2534,7 +2534,8 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -2554,13 +2555,14 @@
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "extraction_timestamp": "2026-12-23T15:38:56Z",
               "effective_from": "2023-04-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:38:56Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
-            }
+              "review_id": "2026-12-23-ai-pelli-cuoio-industria-assopellettieri-sunday-rest"
+            },
+            "note": "The Sunday of who rests on another day is festive work: art. 43 (PDF p. 76) gives 'per il lavoro prestato nella domenica, oltre alla paga normale, la maggiorazione prevista per il lavoro festivo' together with another day of rest, and art. 44 (PDF p. 76) counts the Sundays among the festive days. The 38% of the workers of discontinuous work on that Sunday (art. 76) is not modelled."
           }
         },
         {
@@ -2578,7 +2580,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday"
+            "night_holiday",
+            "night_sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -2598,13 +2601,14 @@
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "extraction_timestamp": "2026-12-23T15:38:56Z",
               "effective_from": "2023-04-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:38:56Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
-            }
+              "review_id": "2026-12-23-ai-pelli-cuoio-industria-assopellettieri-sunday-rest"
+            },
+            "note": "The Sunday of who rests on another day is festive work: art. 43 (PDF p. 76) gives 'per il lavoro prestato nella domenica, oltre alla paga normale, la maggiorazione prevista per il lavoro festivo' together with another day of rest, and art. 44 (PDF p. 76) counts the Sundays among the festive days. The 38% of the workers of discontinuous work on that Sunday (art. 76) is not modelled."
           }
         }
       ],
@@ -2771,7 +2775,7 @@
               }
             ]
           },
-          "hours_paid_apart": true,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2790,13 +2794,14 @@
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "extraction_timestamp": "2026-12-23T15:38:56Z",
               "effective_from": "2023-09-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-05T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:38:56Z",
               "verification_status": "verified",
-              "review_id": "2026-12-19-ai-pelli-assopellettieri-sources"
-            }
+              "review_id": "2026-12-23-ai-pelli-cuoio-industria-assopellettieri-sunday-rest"
+            },
+            "note": "The rest of that week falls on another day: the Sunday is a working day of the monthly pay, the 'paga normale' of the clause, and the premium alone is due on top."
           }
         },
         {
@@ -4429,6 +4434,29 @@
         ],
         "findings": [
           "A fixed term of exactly 12 months owes nothing: the contribution of art. 106 starts 'dal 13mo mese'. The start from the 13th month of a longer term stays unmodelled."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pelli-cuoio-industria-assopellettieri-sunday-rest",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The Sunday of a worker who rests on another day: the rate table of art. 38 (PDF p. 71) and arts. 43 and 44 (PDF p. 76), page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+          }
+        ],
+        "findings": [
+          "The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days of the CCNL with no exception for a rest on another day: 50% by day, 70% at night.",
+          "The ordinary hours of that Sunday were paid a second time on top of the monthly pay: art. 43 gives 'oltre alla paga normale, la maggiorazione' and another day of rest, and the monthly pay is the 'paga normale' of a week worked."
         ]
       }
     ]

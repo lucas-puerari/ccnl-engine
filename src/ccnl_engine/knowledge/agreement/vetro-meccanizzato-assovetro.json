@@ -20010,6 +20010,29 @@
           "Art. 11, table: E is 'I-O', E2, D and D2 'I-QS-O'; the file reserved the four positions to operai, so an impiegato was refused.",
           "Checked and kept: F, E3 and D3 ('O'), C2, B and B2 ('I'), A and A2 ('Q'); the levels of the tables B, C and D."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-vetro-meccanizzato-assovetro-sunday-rest",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The Sunday of a worker who rests on another day: arts. 19 (PDF p. 86), 20 (PDF p. 88) and 22 (PDF p. 90).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+            "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
+          }
+        ],
+        "findings": [
+          "The overtime on the Sunday of who rests on another day was paid as festive overtime, 65%. Art. 19 counts as festive the Sunday 'senza riposo compensativo' only: out of the shifts the rate of a weekday, 18%, 22% and 30%, at night 50%; in the shifts 38%, at night 58%, the higher premium absorbing the lower.",
+          "The ordinary hours of that Sunday had no rate and stopped the run: 10%, and 38% in shifts."
+        ]
       }
     ]
   },
@@ -20022,7 +20045,7 @@
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "448c610f1fc464986f1f5e3dcaf6bd0eb66323ac4c66d9cfe26358f79185a8ac"
+    "source_hash": "293b7b113d44854e3cdd6fedc6770d9842ec3ef6596b4de9ec6ea339d91cb8d2"
   },
   "work_rules": {
     "parental_hourly": {
@@ -20212,6 +20235,91 @@
               "verified_at": "2026-12-05T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-05-ai-vetro-meccanizzato-assovetro-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY",
+          "description": "Lavoro ordinario di domenica con riposo compensativo, fuori dai turni avvicendati",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "vetro-256b910b",
+                "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
+              },
+              "page": "86",
+              "section": "Art. 19, elenco maggiorazioni",
+              "quote": "lavoro domenicale con riposo compensativo non compreso in turni avvicendati 10%"
+            },
+            "transformation": "The hours are in the monthly pay of the week worked: the premium alone.",
+            "note": null,
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:38:56Z",
+              "verification_status": "verified",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:38:56Z",
+              "review_id": "2026-12-23-ai-vetro-meccanizzato-assovetro-sunday-rest"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_TURNI",
+          "description": "Lavoro ordinario di domenica con riposo compensativo dei turnisti",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.38"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "role": "turnista",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "vetro-256b910b",
+                "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
+              },
+              "page": "88",
+              "section": "Art. 20, elenco maggiorazioni",
+              "quote": "lavoro domenicale con riposo compensativo (turnisti) 38,00%"
+            },
+            "transformation": "The hours are in the monthly pay of the week worked: the premium alone.",
+            "note": null,
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:38:56Z",
+              "verification_status": "verified",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:38:56Z",
+              "review_id": "2026-12-23-ai-vetro-meccanizzato-assovetro-sunday-rest"
             }
           }
         },
@@ -20582,7 +20690,6 @@
           },
           "applies_to_kinds": [
             "holiday",
-            "sunday",
             "rest_day"
           ],
           "provenance": {
@@ -20603,13 +20710,14 @@
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "extraction_timestamp": "2026-12-23T15:38:56Z",
               "effective_from": "2021-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-05T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:38:56Z",
               "verification_status": "verified",
-              "review_id": "2026-12-05-ai-vetro-meccanizzato-assovetro-overtime"
-            }
+              "review_id": "2026-12-23-ai-vetro-meccanizzato-assovetro-sunday-rest"
+            },
+            "note": "The Sunday of who rests on another day is not here: art. 19 (PDF p. 86) 'È lavoro festivo, ai fini dell'applicazione delle percentuali di cui appresso, quello effettuato in giornata di riposo compensativo di lavoro domenicale, di domenica senza riposo compensativo e nelle ricorrenze festive di cui all'art. 23.'"
           }
         },
         {
@@ -20626,8 +20734,7 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday",
-            "night_sunday"
+            "night_holiday"
           ],
           "provenance": {
             "status": "verified",
@@ -20647,12 +20754,103 @@
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "extraction_timestamp": "2026-12-23T15:38:56Z",
               "effective_from": "2021-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-05T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:38:56Z",
               "verification_status": "verified",
-              "review_id": "2026-12-05-ai-vetro-meccanizzato-assovetro-overtime"
+              "review_id": "2026-12-23-ai-vetro-meccanizzato-assovetro-sunday-rest"
+            },
+            "note": "The Sunday of who rests on another day is not here: art. 19 (PDF p. 86) 'È lavoro festivo, ai fini dell'applicazione delle percentuali di cui appresso, quello effettuato in giornata di riposo compensativo di lavoro domenicale, di domenica senza riposo compensativo e nelle ricorrenze festive di cui all'art. 23.'"
+          }
+        },
+        {
+          "code": "OT_DOMENICA_TURNI",
+          "description": "Straordinario di domenica dei turnisti con riposo compensativo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.38"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "sunday"
+          ],
+          "shift_workers": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "vetro-256b910b",
+                "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
+              },
+              "page": "88",
+              "section": "Art. 20, elenco maggiorazioni",
+              "quote": "lavoro domenicale con riposo compensativo (turnisti) 38,00%"
+            },
+            "transformation": "'Le maggiorazioni in percentuale sopra dette non sono cumulabili, intendendosi che la maggiore assorbe la minore' (art. 19): 38% of the Sunday, above the 18%, 22% and 30% of the overtime.",
+            "note": "The Sunday of who rests on another day is not here: art. 19 (PDF p. 86) 'È lavoro festivo, ai fini dell'applicazione delle percentuali di cui appresso, quello effettuato in giornata di riposo compensativo di lavoro domenicale, di domenica senza riposo compensativo e nelle ricorrenze festive di cui all'art. 23.' Art. 22 (PDF p. 90) gives that Sunday 'il trattamento previsto dai precedenti artt. 19 e 20'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:38:56Z",
+              "verification_status": "verified",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:38:56Z",
+              "review_id": "2026-12-23-ai-vetro-meccanizzato-assovetro-sunday-rest"
+            }
+          }
+        },
+        {
+          "code": "OT_DOMENICA_NOTTE_TURNI",
+          "description": "Straordinario notturno di domenica dei turnisti con riposo compensativo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.58"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_sunday"
+          ],
+          "shift_workers": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "vetro-256b910b",
+                "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
+              },
+              "page": "88",
+              "section": "Art. 20, elenco maggiorazioni",
+              "quote": "lavoro domenicale notturno compreso in turni avvicendati 58,00%"
+            },
+            "transformation": "'Le maggiorazioni in percentuale sopra dette non sono cumulabili, intendendosi che la maggiore assorbe la minore' (art. 19): 58% of the Sunday night in shifts, above the 50% of the night overtime.",
+            "note": "The Sunday of who rests on another day is not here: art. 19 (PDF p. 86) 'È lavoro festivo, ai fini dell'applicazione delle percentuali di cui appresso, quello effettuato in giornata di riposo compensativo di lavoro domenicale, di domenica senza riposo compensativo e nelle ricorrenze festive di cui all'art. 23.'",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:38:56Z",
+              "verification_status": "verified",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:38:56Z",
+              "review_id": "2026-12-23-ai-vetro-meccanizzato-assovetro-sunday-rest"
             }
           }
         }
