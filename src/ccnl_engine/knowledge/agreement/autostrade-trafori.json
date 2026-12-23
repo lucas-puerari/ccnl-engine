@@ -5529,7 +5529,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-overtime-rates"
             }
-          }
+          },
+          "exception": "part-time staff (their hour has no share of the 13th and of the premio annuo, art. 35 c. 5) and workers on shifts (divisor 170, c. 1)"
         },
         {
           "code": "OT_NOTTURNO",
@@ -5573,7 +5574,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-overtime-rates"
             }
-          }
+          },
+          "exception": "part-time staff (their hour has no share of the 13th and of the premio annuo, art. 35 c. 5) and workers on shifts (divisor 170, c. 1)"
         },
         {
           "code": "OT_FESTIVO",
@@ -5617,7 +5619,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-overtime-rates"
             }
-          }
+          },
+          "exception": "part-time staff (their hour has no share of the 13th and of the premio annuo, art. 35 c. 5) and workers on shifts (divisor 170, c. 1)"
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
@@ -5661,7 +5664,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-overtime-rates"
             }
-          }
+          },
+          "exception": "part-time staff (their hour has no share of the 13th and of the premio annuo, art. 35 c. 5) and workers on shifts (divisor 170, c. 1)"
         }
       ],
       "hourly_base_provenance": {
@@ -5678,7 +5682,7 @@
           "section": "Art. 35, comma 1; artt. 32, 66 comma 1, 68 commi 7-10, 74 comma 1 (base ordinaria); art. 35 comma 2 (straordinario)",
           "quote": "Per determinare la retribuzione oraria si divide quella mensile per 167; per il personale turnista il divisore orario è fissato in 170."
         },
-        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL. The overtime hour holds 1/12 of the 13th and 1/12 of the premio annuo (art. 35 c. 2): 14 yearly payments. The E.D.R. of 1992 and the I.D.R. are out of the monthly pay: art. 74 c. 1 (p. 155) lists stipendio, contingenza and the element of 18 April 1997, and art. 75 (p. 156) leaves the I.D.R. without 'riflessi sugli altri istituti contrattuali'. Left out: 1/12 of the 10.33 of the E.D.R., which art. 77 puts in the 13th.",
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL. The overtime hour holds 1/12 of the 13th and 1/12 of the premio annuo (art. 35 c. 2): 14 yearly payments. The E.D.R. of 1992 and the I.D.R. are out of the monthly pay: art. 74 c. 1 (p. 155) lists stipendio, contingenza and the element of 18 April 1997, and art. 75 (p. 156) leaves the I.D.R. without 'riflessi sugli altri istituti contrattuali'. Left out: 1/12 of the 10.33 of the E.D.R., which art. 77 puts in the 13th. Not modelled, a notice says so: by c. 5 the hour of part-time staff has no share of the extra months, and by c. 1 that of the workers on shifts is over 170.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",

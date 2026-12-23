@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 91 verified / 8 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 95 verified / 4 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2012-03-22 |
-| **Last review** | 2026-12-16 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -76,6 +76,7 @@ base previsto per livello, secondo le percentuali della seguente tabella: |
 | 2026-12-16 | claude-opus-5-5 (ai) | The pronta disponibilità of art. 53 of 2012, the agreement of 22 October 2013 as AIOP's integrated text records it, and art. 58 of the CCNL of 10 December 2026. | corrected | The pronta disponibilità was not encoded: 12.00 euro per 12 hours from 2012 (p. 26), 15.00 from the agreement of 22 October 2013 (AIOP integrated text, p. 63, note 11), 17.00 from 11 December 2026 with a shorter turn paid pro rata plus 10% (p. 38).<br>The agreement of 22 October 2013 itself was not found; its amount rests on AIOP's integrated text. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The residential standby of art. 55 of the CCNL of 2012 and art. 60 of the CCNL of 10 December 2026. | corrected | Art. 55 of 2012 (p. 27) and art. 60 of 2026 (p. 39): the residential standby was not encoded; 79.47 a month, 6.16 a day up to 10 days a month. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The sickness and injury treatment of art. 39 of the CCNL of 2012 and art. 43 of the CCNL of 10 December 2026. | corrected | Art. 39 a of 2012: 100% of the net pay up to the 180th day, where the bundle had 50% and 75% from an unverified record.<br>Art. 43 of 2026: the net cap makes days 18-180 100% of the net pay; the 90% bands stay gross.<br>Arts. 39 b and 43: the injury top-up to 100% of the net pay up to the 180th day was not encoded. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Overtime: art. 52 of the CCNL of 2012, PDF p. 26, and art. 57 of that of 10 December 2026, p. 38 (page images). | corrected | 15%, then 20% from 11 December 2026, 30% and 50% match the texts; the source had no page. |
 
 ## Salary table
 
