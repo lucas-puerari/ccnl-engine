@@ -78,3 +78,11 @@ class TestResolveWorkerCategory:
         level = _COMMERCIO.level_by_code("Q")
         with pytest.raises(InvalidInputError, match="not admitted by level 'Q'"):
             resolve_worker_category(_COMMERCIO, level, WorkerCategory.IMPIEGATO)
+
+    def test_the_refusal_names_what_to_state(self) -> None:
+        """The category of the level alone, when no level has the declared one."""
+        level = _COMMERCIO.level_by_code("Q")
+        alone = _COMMERCIO.model_copy(update={"levels": (level,)})
+        with pytest.raises(InvalidInputError) as refused:
+            resolve_worker_category(alone, level, WorkerCategory.IMPIEGATO)
+        assert str(refused.value).endswith("to category 'quadro': state 'quadro'")

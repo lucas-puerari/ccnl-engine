@@ -20,14 +20,22 @@ is therefore provisional, a maintainer choice of 2026-12-17.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
+from ccnl_engine.decision.models import (
+    CalculationDecision,
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
 from ccnl_engine.event.handlers import EventEffect
 from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.termination.notice.protection.rules import halved_housed_notice
 from ccnl_engine.termination.notice.selection import NOTICE, _issue
 from ccnl_engine.termination.notice.workdays import period_months
+from ccnl_engine.termination.notice.worker import resignation_period
 from ccnl_engine.types import present
 
 if TYPE_CHECKING:
@@ -62,6 +70,58 @@ def _decision(
     )
 
 
+def _owed(
+    terms: NoticeTerms, period: NoticePeriod, ended: date
+) -> tuple[Decimal, Decimal, Decimal]:
+    """Return what the unworked days of ``period`` are worth.
+
+    Returns:
+        The amount, the monthly pay it is measured on and the monthly pays
+        of the whole notice.
+    """
+    alone = present(terms.rules).worker_debt_without_ratei  # a period has rules
+    monthly = terms.monthly if alone else terms.monthly_with_ratei
+    pays = period_months(period, terms.week_days)
+    unworked = period.unworked_days(ended)
+    amount = money(monthly * pays * unworked / Decimal(period.counted))
+    return amount, monthly, pays
+
+
+def _housed_issue(
+    event: NoticeIndemnityEvent, terms: NoticeTerms, ended: date, amount: Decimal
+) -> list[CalculationIssue]:
+    """Return the notice of a housed worker's debt the clause leaves open.
+
+    Lavoro domestico art. 40: c. 1 halves "i suddetti termini" on a
+    resignation, c. 3 then sets those of a housed worker and says nothing of
+    it.  The run withholds them whole, the reading that costs the worker more.
+
+    Returns:
+        A notice that does not block, with the amount of the other reading;
+        nothing for a worker without the terms of a dwelling.
+    """
+    rules = halved_housed_notice(present(terms.rules))
+    if rules is None:
+        return []
+    halved = present(resignation_period(event, replace(terms, rules=rules)))
+    other, _, _ = _owed(terms, halved, ended)
+    return [
+        CalculationIssue(
+            code="notice_housed_resignation_reading",
+            capability=NOTICE,
+            message=(
+                f"{amount} is withheld for the whole notice of a worker with a "
+                "dwelling of the employer who resigns: the CCNL does not say "
+                "whether the halving of the other resignations reaches this "
+                f"notice; halved, the worker would owe {other}"
+            ),
+            status=CalculationStatus.PROVISIONAL,
+            cause=IssueCause.RULE,
+            blocks=False,
+        )
+    ]
+
+
 def worker_debt_effect(
     event: NoticeIndemnityEvent,
     terms: NoticeTerms,
@@ -76,7 +136,7 @@ def worker_debt_effect(
         incomplete issue when the employer does not state whether it
         withholds it, a nil final decision when it does not, a provisional
         decision of the amount the run withholds from the net pay when it
-        does.
+        does, with the notice of :func:`_housed_issue`.
     """
     unworked = period.unworked_days(ended)
     if not unworked:
@@ -87,10 +147,7 @@ def worker_debt_effect(
                 )
             ]
         )
-    alone = present(terms.rules).worker_debt_without_ratei  # a period has rules
-    monthly = terms.monthly if alone else terms.monthly_with_ratei
-    pays = period_months(period, terms.week_days)
-    amount = money(monthly * pays * unworked / Decimal(period.counted))
+    amount, monthly, pays = _owed(terms, period, ended)
     stated = event.withheld_from_worker
     if stated is None:
         return _issue(
@@ -122,5 +179,6 @@ def worker_debt_effect(
     return EventEffect(
         decisions=[
             _decision(terms, WITHHELD, CalculationStatus.PROVISIONAL, amount, inputs)
-        ]
+        ],
+        issues=_housed_issue(event, terms, ended, amount),
     )

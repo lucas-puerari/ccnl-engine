@@ -12,6 +12,12 @@
       "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b",
       "version": "Verbale rettifica 14 marzo 2023",
       "signed_on": "2023-03-14"
+    },
+    {
+      "url": "https://www.unasca.it/PDF/ccnl/CCNL%20AUT-STU%20IPOTESI%20DI%20ACCORDO%2018-11-2026.pdf",
+      "sha256": "d71199d26a8c1fb4f847a6a4ee980ce9fa59b110ab5a60efd7319366b3dc16de",
+      "version": "Ipotesi di rinnovo 2024/2026 del 18 novembre 2026, ratificata il 25 novembre 2026",
+      "signed_on": "2026-11-18"
     }
   ],
   "institutes": [
@@ -652,6 +658,39 @@
       "requirement_ids": [
         "workplace_injury_outside_office_uninsured"
       ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "renewal_2026",
+      "clause": "Rinnovo 2026 art. 52",
+      "text": 2,
+      "page": 8,
+      "quote": "Nuovo minimo tabellare",
+      "requirement_ids": [
+        "base_salary_renewal_2026"
+      ]
+    },
+    {
+      "id": "una_tantum",
+      "variant": "renewal_2026",
+      "clause": "Rinnovo 2026, una tantum",
+      "text": 2,
+      "page": 8,
+      "quote": "una tantum di 900,00 euro al quarto livello",
+      "requirement_ids": [
+        "una_tantum_renewal_2026"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "excess_recovery",
+      "clause": "Art. 22 c. 7",
+      "text": 0,
+      "page": 22,
+      "quote": "ferie superiori a quelli maturati, il datore di lavoro",
+      "requirement_ids": [
+        "annual_leave_excess_recovery"
+      ]
     }
   ],
   "exclusions": [
@@ -865,5 +904,5 @@
     }
   ],
   "perimeter_verified": true,
-  "perimeter_reason": "Read and logged all 64 pages of the signed 28 February 2023 CCNL and both pages of the signed 14 March 2023 rectification; the additional nine-page unsigned renewal hypothesis is not evidence of amended obligations. Economic clauses are inventoried with open census gaps, not asserted to be fully implemented."
+  "perimeter_reason": "Read and logged all 64 pages of the signed 28 February 2023 CCNL, both pages of the signed 14 March 2023 rectification and the nine pages of the renewal of 18 November 2026, ratified on 25 November 2026 (CCNL page of UNASCA). The renewal rewrites arts. 1-6, 9, 15, 21 and the minimi and adds an una tantum. Economic clauses are inventoried with open census gaps, not asserted to be fully implemented."
 }

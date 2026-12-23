@@ -24,7 +24,7 @@ if TYPE_CHECKING:
         ApprenticeshipScaling,
         MonthlyPayChain,
     )
-    from ccnl_engine.compensation.proration.services import RunProration
+    from ccnl_engine.compensation.proration.results import RunProration
     from ccnl_engine.compensation.renewal_minimum.rules import RenewalMinimumAssessment
     from ccnl_engine.decision.models import CalculationIssue
     from ccnl_engine.employment.category.models import WorkerCategory

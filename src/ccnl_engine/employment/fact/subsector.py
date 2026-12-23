@@ -1,4 +1,4 @@
-"""Missing sub-sector input for work premiums and the trasferta."""
+"""Missing sub-sector input for work premiums, the trasferta and the funds."""
 
 from __future__ import annotations
 
@@ -144,10 +144,54 @@ def travel_role_issue(ctx: RunContext) -> CalculationIssue | None:
     )
 
 
+def fund_subsector_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Return the missing-fact issue of the funds of the employer's INPS sector.
+
+    A CCNL that gives the firms of one INPS sector a section with funds of
+    its own names them with the sub-sector of the same code (Logistica,
+    Sezione quarta: ``artigianato``).  An employer that states that INPS
+    sector and no sub-sector is charged the funds of the main sector.
+
+    Returns:
+        An incomplete issue naming ``subsector``; ``None`` when the
+        sub-sector is stated, or no fund is of or without the sub-sector of
+        the stated INPS sector.
+    """
+    employer = ctx.request.employer
+    sector = employer.inps_sector
+    if sector is None or employer.subsector is not None:
+        return None
+    own = [
+        fund.code
+        for fund in ctx.contract.ccnl.parameters.health_funds
+        if sector in fund.subsectors
+    ]
+    if not own:
+        return None
+    return CalculationIssue(
+        code="fund_subsector_unknown",
+        capability="contractual_funds",
+        message=(
+            f"the CCNL gives the firms of the sub-sector {sector} funds of their "
+            f"own ({', '.join(own)}) and the employer, of the INPS sector "
+            f"{sector}, does not state its sub-sector: the funds shown are those "
+            "of the main sector; state EmployerProfile.subsector"
+        ),
+        status=CalculationStatus.INCOMPLETE,
+        fact=SUBSECTOR_FACT,
+    )
+
+
 def subsector_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
     """Return the sub-sector issues of the run.
 
     Returns:
-        The premium issue and the trasferta notices, ``None`` where absent.
+        The premium issue, the trasferta notices and the issue of the funds,
+        ``None`` where absent.
     """
-    return subsector_issue(ctx), travel_subsector_issue(ctx), travel_role_issue(ctx)
+    return (
+        subsector_issue(ctx),
+        travel_subsector_issue(ctx),
+        travel_role_issue(ctx),
+        fund_subsector_issue(ctx),
+    )

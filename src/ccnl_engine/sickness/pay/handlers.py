@@ -244,10 +244,8 @@ def episode_pay(
     absence = inps = integration = carenza = _ZERO
     excluded = rules.ccnl.apprentices_excluded and terms.apprentice
     inps_base = episode_daily_base(episode, terms)
-    counted_part = (
-        episode_share(episode, terms, chain, inps_base)
-        if rules.ccnl.normal_pay_indemnity
-        else Decimal(1)
+    counted_part = episode_share(
+        episode, terms, chain, inps_base, rules.ccnl.counted_indemnity
     )
     counted = terms.counted
     before = month_quota(chain, counted, quota.divisor)

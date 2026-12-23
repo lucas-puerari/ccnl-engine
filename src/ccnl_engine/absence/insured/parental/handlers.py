@@ -162,7 +162,7 @@ def _handle_parental_leave(
     sixth_days, missing_sixth_end = sixth_month_days(event, in_span, sixth)
     missing_counter = rules is not None and event.topped_up_days_before is None
     eligible = _top_up_days(event, days, span, rules, rates.indemnity_rate)
-    integration = top_up_integration(eligible, days.rates, daily, rules)
+    integration = top_up_integration(eligible, days.rates, daily, rules, terms.pay)
     integration += sixth_month_integration(
         sixth_days,
         days.rates,
