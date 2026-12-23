@@ -1241,7 +1241,7 @@
     "effective_until": null,
     "source": "https://www.confartigianatomarcatrevigiana.it/wp-content/uploads/2024/09/ccnl-benessere-app.prof-fino-30.9.24.pdf",
     "verification_status": "unverified",
-    "source_hash": "74d908b14da878cca72e3ddcde2dc0ba3d7a5b86a1e3b4252a921f40897436ac",
+    "source_hash": "554bb75f42ac03ca238a8f143ad461d33938fc513e0758d873d4f6f865dd98ae",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -1251,7 +1251,7 @@
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario diurno",
+          "description": "Straordinario",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -1267,27 +1267,35 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "acconciatura-estetica-confartigianato",
-                "title": "CCNL Acconciatura ed Estetica — Confartigianato/CNA",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/acconciatura-ed-estetica"
+                "document_id": "atura-estetica-tricologia-non-curativa-tatuaggio-piercing-e-centri-benessere-pdf",
+                "title": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Acconciatura-Estetica-Tricologia-non-curativa-Tatuaggio-Piercing-e-Centri-Benessere.pdf",
+                "kind": "associazione",
+                "url": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Acconciatura-Estetica-Tricologia-non-curativa-Tatuaggio-Piercing-e-Centri-Benessere.pdf",
+                "sha256": "916b03a4d5c4d7eb2638a639e1019dc6ee3ab3ac2b841e8cbdd231184fd7df2a"
               },
-              "section": "Art. 16 — Lavoro straordinario, notturno e festivo"
+              "page": "23",
+              "section": "Art. 16",
+              "quote": "lavoro straordinario 25%"
             },
+            "transformation": "Overtime: 25%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-06-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:01:44Z",
+              "effective_from": "2024-06-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:01:44Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_NOTTURNO",
-          "description": "Lavoro straordinario notturno",
+          "description": "Straordinario notturno, dalle 22 alle 6",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -1306,24 +1314,32 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "acconciatura-estetica-confartigianato",
-                "title": "CCNL Acconciatura ed Estetica — Confartigianato/CNA",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/acconciatura-ed-estetica"
+                "document_id": "atura-estetica-tricologia-non-curativa-tatuaggio-piercing-e-centri-benessere-pdf",
+                "title": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Acconciatura-Estetica-Tricologia-non-curativa-Tatuaggio-Piercing-e-Centri-Benessere.pdf",
+                "kind": "associazione",
+                "url": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Acconciatura-Estetica-Tricologia-non-curativa-Tatuaggio-Piercing-e-Centri-Benessere.pdf",
+                "sha256": "916b03a4d5c4d7eb2638a639e1019dc6ee3ab3ac2b841e8cbdd231184fd7df2a"
               },
-              "section": "Art. 16 — Lavoro straordinario, notturno e festivo"
+              "page": "23",
+              "section": "Art. 16",
+              "quote": "lavoro straordinario notturno e festivo 50%"
             },
+            "transformation": "Overtime at night: 50%. The row is read as night or holiday, as 'lavoro notturno/festivo 35%' above it; read as night and holiday together, night overtime alone would take the 35%. Four hours at level 3: 45.94 and not 51.05.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-06-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:01:44Z",
+              "effective_from": "2024-06-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:01:44Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Lavoro straordinario festivo",
+          "description": "Straordinario festivo, domenica compresa",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -1336,24 +1352,78 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "provenance": {
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "acconciatura-estetica-confartigianato",
-                "title": "CCNL Acconciatura ed Estetica — Confartigianato/CNA",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/acconciatura-ed-estetica"
+                "document_id": "atura-estetica-tricologia-non-curativa-tatuaggio-piercing-e-centri-benessere-pdf",
+                "title": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Acconciatura-Estetica-Tricologia-non-curativa-Tatuaggio-Piercing-e-Centri-Benessere.pdf",
+                "kind": "associazione",
+                "url": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Acconciatura-Estetica-Tricologia-non-curativa-Tatuaggio-Piercing-e-Centri-Benessere.pdf",
+                "sha256": "916b03a4d5c4d7eb2638a639e1019dc6ee3ab3ac2b841e8cbdd231184fd7df2a"
               },
-              "section": "Art. 16 — Lavoro straordinario, notturno e festivo"
+              "page": "23",
+              "section": "Art. 16",
+              "quote": "Per lavoro festivo si intende quello effettuato nelle domeniche o nei giorni di riposo compensativo o nelle festività di cui all'art. 28. [...] lavoro straordinario notturno e festivo 50%"
             },
+            "transformation": "Overtime on a Sunday, on the day of the weekly rest or on a holiday: 50%. The 10% of the Sunday with the rest on another day is of its ordinary hours. Read as night and holiday together, the row would leave the 35%. Four hours at level 3: 45.94 and not 51.05.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-06-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:01:44Z",
+              "effective_from": "2024-06-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:01:44Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO",
+          "description": "Straordinario notturno in un giorno festivo o di domenica",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-01",
+                "value": "0.50",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday",
+            "night_sunday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "atura-estetica-tricologia-non-curativa-tatuaggio-piercing-e-centri-benessere-pdf",
+                "title": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Acconciatura-Estetica-Tricologia-non-curativa-Tatuaggio-Piercing-e-Centri-Benessere.pdf",
+                "kind": "associazione",
+                "url": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Acconciatura-Estetica-Tricologia-non-curativa-Tatuaggio-Piercing-e-Centri-Benessere.pdf",
+                "sha256": "916b03a4d5c4d7eb2638a639e1019dc6ee3ab3ac2b841e8cbdd231184fd7df2a"
+              },
+              "page": "23",
+              "section": "Art. 16",
+              "quote": "Per lavoro festivo si intende quello effettuato nelle domeniche o nei giorni di riposo compensativo o nelle festività di cui all'art. 28. [...] lavoro straordinario notturno e festivo 50%"
+            },
+            "transformation": "Night overtime on a holiday or a Sunday: 50%; the premiums are not added up.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:01:44Z",
+              "effective_from": "2024-06-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:01:44Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         }
@@ -2083,6 +2153,29 @@
         ],
         "findings": [
           "Read on the OCR of the page: 20 working days for levels 1-3, 15 for level 4, from any day of the month, for a dismissal or a resignation."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-overtime-rates",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime: art. 16, PDF p. 23 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Acconciatura-Estetica-Tricologia-non-curativa-Tatuaggio-Piercing-e-Centri-Benessere.pdf",
+            "sha256": "916b03a4d5c4d7eb2638a639e1019dc6ee3ab3ac2b841e8cbdd231184fd7df2a"
+          }
+        ],
+        "findings": [
+          "Overtime on a Sunday with the rest on another day took the 25%: the Sunday is festivo, 50%.",
+          "Night overtime on a holiday had no rate and was refused: 50%.",
+          "25% and 50% match the text; they were cited to a secondary table."
         ]
       }
     ]
