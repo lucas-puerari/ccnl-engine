@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-06-20 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -75,6 +75,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-16 | claude-opus-5-5 (ai) | The notice of arts. 82, 99 and 116 and the categories of Tabella 1 against the signed consolidated text, and the renewals of 2023 and 2026 for changes to them. | corrected | Arts. 82, 99 and 116 (pp. 119, 128-129, 139): operai by level in calendar days, intermedi and impiegati by level and service in months; the renewals of 2023 and 2026 do not amend them.<br>Corrected: AE4 named operaio; Tabella 1 (p. 47) says 'AE 4 = ex 3^ categoria: solo impiegati'. AE2 and AE3 named only operaio; Tabella 1 puts impiegati and operai in both, so they name no category.<br>AC5, AD1 and AD2 are impiegati in Tabella 1 and stay quadro in the bundle: their notice band and the overtime rules of impiegati and quadri are the same. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Artt. 76, 95 and 111 of the CCNL as renewed on 3 September 2026 (text of the ipotesi, PDF pp. 43-49): sick pay and comporto of operai, intermedi, impiegati and quadri. | corrected | The bundle paid 100% for 180 days and nothing after: operai and intermedi get 50% from day 181 to the comporto of 395 days.<br>Impiegati and quadri had the operai rules: art. 111 pays six months in full and half after, counted over the 30 months with the comporto.<br>The 50% carenza of a worker with more than 3 events in the previous calendar year is not modelled: the carenza stays at 100%, the worker-favourable reading. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Arco: art. 57 of the renewal of 3 September 2026 (pp. 37-38, page image), with the fund's scheda 'I costi' in force from 2 November 2026 (p. 1) and its manual for the employers 02/2026. | corrected | The fund was not modelled: employer 2.30%, 2.40% from 2027 and 2.60% from 2028, worker 1.30% of the TFR pay, and the one-off fee of 10.33 EUR of the worker. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Tabella 1 and the job descriptions of AC3 to AD2 (PDF pp. 47, 53 and 54) and art. 15 of the renewal of 3 September 2026 (pp. 17-18), on the page images: the category of AC5, AD1 and AD2. | corrected | AC5, AD1 and AD2 were reserved to the quadri: an impiegato was refused. No amount changes. |
 
 ## Salary table
 
@@ -85,7 +86,7 @@ Latest effective values per level (monthly gross, EUR).
 | `AD3` | Management Area — Level 3 (top management) | € 2,746.28 | 2027-01-01 |
 | `AD2` | Management Area — Level 2 | € 2,683.22 | 2027-01-01 |
 | `AD1` | Management Area — Level 1 | € 2,553.74 | 2027-01-01 |
-| `AC5` | Competency Area — Level 5 (quadri) | € 2,424.93 | 2027-01-01 |
+| `AC5` | Competency Area — Level 5 | € 2,424.93 | 2027-01-01 |
 | `AC4` | Competency Area — Level 4 | € 2,231.83 | 2027-01-01 |
 | `AS4` | Specialist Area — Level 4 | € 2,038.66 | 2027-01-01 |
 | `AC3` | Competency Area — Level 3 | € 2,038.66 | 2027-01-01 |

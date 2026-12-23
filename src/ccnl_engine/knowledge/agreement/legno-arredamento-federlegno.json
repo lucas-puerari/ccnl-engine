@@ -578,6 +578,31 @@
         "findings": [
           "The fund was not modelled: employer 2.30%, 2.40% from 2027 and 2.60% from 2028, worker 1.30% of the TFR pay, and the one-off fee of 10.33 EUR of the worker."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-legno-arredamento-federlegno-categories",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Tabella 1 and the job descriptions of AC3 to AD2 (PDF pp. 47, 53 and 54) and art. 15 of the renewal of 3 September 2026 (pp. 17-18), on the page images: the category of AC5, AD1 and AD2.",
+        "independence": "same_process",
+        "checked": [
+          "levels"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+            "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+          },
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+            "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+          }
+        ],
+        "findings": [
+          "AC5, AD1 and AD2 were reserved to the quadri: an impiegato was refused. No amount changes."
+        ]
       }
     ]
   },
@@ -4659,7 +4684,7 @@
     {
       "code": "AC5",
       "order": 13,
-      "description": "Competency Area — Level 5 (quadri)",
+      "description": "Competency Area — Level 5",
       "base_salary": {
         "periods": [
           {
@@ -4929,7 +4954,7 @@
           }
         }
       ],
-      "category": "quadro",
+      "category": "impiegato",
       "provenance": {
         "status": "derived",
         "location": {
@@ -4946,7 +4971,8 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "transformation": "Category: Tabella 1 of the CCNL (Filca CISL text, sha256 591296ab, PDF p. 47) 'AC 5 = ex 6^ categoria: solo impiegati'; the job description (pp. 53-54) names impiegati alone. Quadri are AD3 alone. Art. 15 of the renewal of 3 September 2026 (pp. 17-18) rewrites AE1 and AE2 only."
       }
     },
     {
@@ -5222,7 +5248,7 @@
           }
         }
       ],
-      "category": "quadro",
+      "category": "impiegato",
       "provenance": {
         "status": "derived",
         "location": {
@@ -5239,7 +5265,8 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "transformation": "Category: Tabella 1 of the CCNL (Filca CISL text, sha256 591296ab, PDF p. 47) 'AD 1 = nuova categoria 6 + impiegati'; the job description (p. 54) names impiegati alone. Quadri are AD3 alone. Art. 15 of the renewal of 3 September 2026 (pp. 17-18) rewrites AE1 and AE2 only."
       }
     },
     {
@@ -5515,7 +5542,7 @@
           }
         }
       ],
-      "category": "quadro",
+      "category": "impiegato",
       "provenance": {
         "status": "derived",
         "location": {
@@ -5532,7 +5559,8 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "transformation": "Category: Tabella 1 of the CCNL (Filca CISL text, sha256 591296ab, PDF p. 47) 'AD 2 = ex 7^ categoria: solo impiegati'; the job description (p. 54) names impiegati alone. Quadri are AD3 alone. Art. 15 of the renewal of 3 September 2026 (pp. 17-18) rewrites AE1 and AE2 only."
       }
     },
     {
@@ -6215,7 +6243,7 @@
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "6e0568f56e42f695724cbeb781485c2f7aefe03a0d8d9bd9e171b22c2fb0a109",
+    "source_hash": "ae5551811fb98640b312891bb2fb3651afa7c8c557ff5130b0f8881cef48e354",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
