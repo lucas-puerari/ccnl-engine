@@ -5388,37 +5388,6 @@
         }
       ]
     },
-    "capability_basis": {
-      "travel_allowance": {
-        "kind": "none_in_ccnl",
-        "provenance": {
-          "status": "verified",
-          "location": {
-            "source_document": {
-              "document_id": "travel-5032131e3e37",
-              "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
-              "kind": "associazione",
-              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
-              "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
-            },
-            "page": "49",
-            "section": "Art. 40, I",
-            "quote": "Alle lavoratrici ed ai lavoratori temporaneamente incaricati di prestazioni di servizio fuori della circoscrizione del Comune ove ha sede lo stabilimento presso il quale sono in forza, sarà corrisposta la normale retribuzione per le ore di servizio effettivamente prestato e sarà rimborsato l'importo delle spese di viaggio, di vitto e di alloggio, nei limiti della normalità, liquidato in base a nota documentata; salvo, su richiesta dalla lavoratrice/del lavoratore, accordi forfettari fra le parti interessate."
-          },
-          "transformation": "The CCNL pays no travel allowance: the trasferta is refunded at documented cost.",
-          "extraction": {
-            "method": "ai",
-            "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-12-04T00:00:00Z",
-            "effective_from": "2026-01-01",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-04T00:00:00Z",
-            "verification_status": "verified",
-            "review_id": "2026-12-04-ai-aziende-termali-federterme-time-supplements"
-          }
-        }
-      }
-    },
     "sunday_holidays": {
       "holidays": [
         "04-25",
