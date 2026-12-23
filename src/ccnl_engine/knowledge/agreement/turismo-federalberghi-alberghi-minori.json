@@ -4960,7 +4960,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "625434f8b2f935f33ea09991aca6dc990dbbfa1e46a32120827c01bb1d97a336",
+    "source_hash": "c1de8fc22020eb276d9864a12dd86a0cde3e8b8581f1710f3c4eb5901ff3e8d0",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -5644,7 +5644,7 @@
           "section": "Art. 150 c.1-2 - Determinazione della retribuzione giornaliera",
           "quote": "(1) La retribuzione giomaliera si ottiene dividendo la retribuzione mensile [...] per venti'iei."
         },
-        "note": "Valid for every contractual purpose, deductions for unpaid absences included (c. 2: 'Tale indice è valido a tutti i fini contrattuali ivi compresi i casi di trattenuta per assenze non retribuite'): each day of absence deducts 1/26 in a month of 27 working days too. Absent on 26 working days of the 27 of July 2026 the 4th level is paid nothing for the day worked; the other reading, one quota for each day worked, pays 68.77.",
+        "note": "Valid for every contractual purpose, deductions for unpaid absences included (c. 2: 'Tale indice è valido a tutti i fini contrattuali ivi compresi i casi di trattenuta per assenze non retribuite'): each day of absence deducts 1/26 in a month of 27 working days too. The clause prices a day of absence and leaves no work unpaid (art. 36 Cost., art. 2094 c.c.): absent on 26 working days of the 27 of July 2026 the 4th level keeps one quota, 68.77, for the day worked. The other reading deducts 26/26 and pays nothing for it.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",

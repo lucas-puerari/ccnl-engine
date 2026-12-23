@@ -79,8 +79,8 @@ class AbsenceRules(BaseModel):
     hours (a late arrival) at the hourly quota of the hourly base
     (Commercio arts. 215 and 240: "le spettanze corrispondenti al ritardo");
     ``quota_per_absent_day`` whether a clause withholds one daily quota for
-    each day of absence in any month (Turismo art. 150 c. 2): the pay alone
-    then limits the absences (:mod:`ccnl_engine.absence.month.rules`).
+    each day of absence in any month (Turismo art. 150 c. 2): a month with
+    a day to pay keeps one quota (:mod:`ccnl_engine.absence.month.rules`).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)

@@ -22,6 +22,7 @@ from ccnl_engine.absence.month.rules import (
     month_method,
     month_pay,
     outside_tfr,
+    paid_quotas,
     payable,
     shares,
     span_days,
@@ -127,9 +128,8 @@ def _day_quota(
     """Return the pay of one payable day the limit leaves to a day worked.
 
     Returns:
-        The daily quota; zero for a CCNL that deducts "ogni ora non lavorata"
-        (Chimica art. 20) and for a part-time worker, whose day is not the
-        day of the full-time quota: the pay alone limits them.
+        The daily quota; zero for a CCNL that deducts by the hour (Chimica art.
+        20) and for a part-time worker, whose day is another: the pay limits them.
     """
     if method is DailyDivisorMethod.BY_HOURLY or terms.part_time:
         return _ZERO
@@ -148,9 +148,8 @@ def _by_quota(
     """Return the deductions the quotas of the CCNL do not settle alone.
 
     Returns:
-        Every absence, with its amount when together they exceed what the
-        month allows (:func:`deduction_limit`); empty when the quotas hold
-        and no notice is due.
+        Every absence, with its amount when together they exceed the
+        :func:`deduction_limit`; empty when the quotas hold without a notice.
     """
     first = next(iter(derived.values())).event_date
     quotas = {i: resolve_absence(event, terms) for i, event in derived.items()}
@@ -162,11 +161,12 @@ def _by_quota(
     of_month = payable(month, method, terms.full_time_week_days)
     one = next(iter(quotas.values()))
     divided = _quota_pay(one, terms)
+    day = _day_quota(one, method, terms, first)
     per_day = rules.quota_per_absent_day
-    day = _ZERO if per_day else _day_quota(one, method, terms, first)
 
     def limit_with(more: int) -> Decimal:
-        return min(money(deduction_limit(divided, day, left - more, of_month)), pay)
+        paid = paid_quotas(left - more, per_day=per_day)
+        return min(money(deduction_limit(divided, day, paid, of_month)), pay)
 
     limit = limit_with(0)
     amounts = tuple(

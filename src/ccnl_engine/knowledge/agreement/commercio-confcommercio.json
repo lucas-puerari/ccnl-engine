@@ -5017,7 +5017,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "2b8f81924e84772379027a48a96abb52ba1421adf124be0af3095ac9939c9027",
+    "source_hash": "184cf4d4e6da2ed3b744ea628d1de2f4978890c2ad2439d935173256ab6933a3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6261,7 +6261,7 @@
           "verified_at": "2026-10-11T18:00:00Z",
           "review_id": "2026-10-11-ai"
         },
-        "transformation": "A late arrival, an absence of hours: the 2026 text, art. 240 (PDF p. 239), 'sarà operata una trattenuta, che dovrà figurare sul prospetto paga, di importo pari alle spettanze corrispondenti al ritardo', read at the quota oraria of art. 215 (PDF p. 227), the monthly pay divided by 168 for the 40-hour week; an absence of whole days keeps the 26th of art. 214, as art. 239 deducts 'tante quote giornaliere della retribuzione di fatto'. Each day of absence deducts 1/26 in a month of 27 working days too: art. 214 (PDF p. 226) applies the divisor 'in tutti i casi', with 'l’equivalenza di trattamento sia per le trattenute sia per il pagamento delle giornate lavorative'. Art. 239 counts the days for the unjustified absences: that it holds for the others is our reading. Absent on 26 working days of the 27 of July 2026 the 4th level is paid nothing for the day worked; the other reading, one quota for each day worked, pays 70.91."
+        "transformation": "A late arrival, an absence of hours: the 2026 text, art. 240 (PDF p. 239), 'sarà operata una trattenuta, che dovrà figurare sul prospetto paga, di importo pari alle spettanze corrispondenti al ritardo', read at the quota oraria of art. 215 (PDF p. 227), the monthly pay divided by 168 for the 40-hour week; an absence of whole days keeps the 26th of art. 214, as art. 239 deducts 'tante quote giornaliere della retribuzione di fatto'. Each day of absence deducts 1/26 in a month of 27 working days too: art. 214 (PDF p. 226) applies the divisor 'in tutti i casi', with 'l’equivalenza di trattamento sia per le trattenute sia per il pagamento delle giornate lavorative'. Art. 239 counts the days for the unjustified absences: that it holds for the others is our reading. The clause prices a day of absence and leaves no work unpaid (art. 36 Cost., art. 2094 c.c.): absent on 26 working days of the 27 of July 2026 the 4th level keeps one quota, 70.91, for the day worked. The other reading deducts 26/26 and pays nothing for it."
       },
       "quota_per_absent_day": true
     },

@@ -28,8 +28,9 @@ It gives way to a clause of one quota for each day of absence
 twenty-sixth good "ivi compresi i casi di trattenuta per assenze non
 retribuite"; Commercio art. 214 applies it "in tutti i casi", withheld or
 paid, and art. 239 deducts "tante quote giornaliere [...] quante sono le
-giornate di assenza".  The pay alone is then the limit: 26 days of absence of
-27 deduct the whole month, and the day worked is not paid.
+giornate di assenza".  The clause prices a day of absence and does not leave
+work unpaid (art. 36 Cost., art. 2094 c.c.): a month with a day worked, or one
+the employer owes (the day of an injury), keeps one quota.
 
 Beside a sickness or another suspension with its own pay the three hold for
 the leaves without employer pay together, parental and extraordinary leaves
@@ -75,6 +76,7 @@ __all__ = [
     "month_method",
     "month_pay",
     "outside_tfr",
+    "paid_quotas",
     "payable",
     "shares",
     "span_days",
@@ -152,6 +154,19 @@ def deduction_limit(pay: Decimal, quota: Decimal, left: int, month: int) -> Deci
         deducts all its quotas, and the deduction never falls as it grows.
     """
     return min(pay, max(pay - left * quota, month // 2 * quota))
+
+
+def paid_quotas(left: int, *, per_day: bool) -> int:
+    """Return how many daily quotas the absences of a month leave at least.
+
+    Args:
+        left: Payable days no absence covers.
+        per_day: Whether a clause deducts one quota for each day of absence.
+
+    Returns:
+        ``left``; one under the clause, none without a day left.
+    """
+    return min(left, 1) if per_day else left
 
 
 def shares(total: Decimal, weights: tuple[Decimal, ...]) -> tuple[Decimal, ...]:

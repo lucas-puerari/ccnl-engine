@@ -233,7 +233,7 @@ def test_a_share_the_employer_pays_is_not_a_month_without_pay() -> None:
     [
         (_COMMERCIO, _off(1, 1, 1), "70.91"),
         (_COMMERCIO, _off(1, 20, 17), "1205.47"),
-        (_COMMERCIO, _off(1, 30, 26), "1843.66"),
+        (_COMMERCIO, _off(1, 30, 26), "1772.75"),
         (_COMMERCIO, _off(1, 31, 27), "1843.66"),
         (_LOGISTICA, _off(6, 10, 5), "482.80"),
         (_LOGISTICA, _off(1, 29, 21), "1931.20"),
@@ -246,8 +246,8 @@ def test_a_worked_day_is_paid_its_quota(
 ) -> None:
     """July at 1/22: 2,124.32 less 96.56 or 193.12.
 
-    Commercio deducts a twenty-sixth for each day of absence (art. 214): 17/26
-    and, with a day worked, the whole month.
+    Commercio deducts a twenty-sixth for each day of absence (art. 214), 17/26,
+    and leaves the day worked its own: 1,843.66 - 70.91.
     """
     assert _deducted(_run(ccnl_id, event)) == _D(expected)
 

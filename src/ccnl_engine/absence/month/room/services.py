@@ -28,6 +28,7 @@ from ccnl_engine.absence.month.rules import (
     month_method,
     month_pay,
     outside_tfr,
+    paid_quotas,
     payable,
     shares,
     span_days,
@@ -60,15 +61,14 @@ def _derived(events: tuple[object, ...]) -> dict[int, AbsenceEvent]:
     }
 
 
-def _day_quota(pay: MonthPay, terms: HourlyTerms) -> Decimal:
+def _day_quota(pay: MonthPay) -> Decimal:
     """Return the pay of a day worked.
 
     Returns:
-        The daily quota, 0 for a CCNL that deducts by the hour or one quota
-        for each day of absence: the pay alone limits its absences.
+        The daily quota, 0 for a CCNL that deducts by the hour: the pay alone
+        limits its absences.
     """
-    by_hour = pay.quota.method is DailyDivisorMethod.BY_HOURLY
-    if by_hour or quota_per_absent_day(terms):
+    if pay.quota.method is DailyDivisorMethod.BY_HOURLY:
         return _ZERO
     return pay.monthly / pay.quota.divisor
 
@@ -111,7 +111,8 @@ def month_room(
     }
     left = payable(month - held - absent, quota.method, week)
     of_month = payable(month, quota.method, week)
-    limit = deduction_limit(pay, _day_quota(insured.pay, terms), left, of_month)
+    paid = paid_quotas(left, per_day=quota_per_absent_day(terms))
+    limit = deduction_limit(pay, _day_quota(insured.pay), paid, of_month)
     leaves = {i: e for i, e in enumerate(events) if isinstance(e, UNPAID_LEAVES)}
     of_absence = absence_method(terms) if derived else None
     whole = month_method(of_absence or quota.method, week)
