@@ -42,10 +42,8 @@ class LeaveEntitlementTier(BaseModel):
     """One seniority-gated leave entitlement tier.
 
     When ``service_months_min`` months of service have elapsed, the worker
-    is entitled to ``annual_days`` paid leave days per year. Tiers are
-    evaluated in descending order of ``service_months_min``; the first
-    matching tier wins. Use :class:`LeaveRules.default_annual_days` as
-    the fallback when no tier matches or seniority is unknown.
+    is entitled to ``annual_days`` paid leave days per year; the highest tier
+    reached wins, else :attr:`LeaveRules.default_annual_days`.
     ``valid_from`` and ``valid_until`` (exclusive) bound the dates a tier is
     in force (Funzioni Centrali: the 26 days of the first three years end
     on 31 December 2026); ``None`` leaves that side open.
