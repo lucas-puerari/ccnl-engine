@@ -29,6 +29,7 @@ __all__ = [
     "PROBATION",
     "PROTECTED_RESIGNATION",
     "after_maternity",
+    "halved_housed_notice",
     "housed_notice",
     "in_probation",
     "nil_reason",
@@ -60,6 +61,19 @@ def housed_notice(
         return rules
     update = {"bands": rules.housed_bands, "doubled_after_maternity_days": None}
     return rules.model_copy(update=update)
+
+
+def halved_housed_notice(rules: NoticeRules) -> NoticeRules | None:
+    """Return the notice of a housed worker with half its days.
+
+    Returns:
+        ``rules`` with half the days of each band when its bands are those
+        of :func:`housed_notice`, else ``None``.
+    """
+    if rules.bands != rules.housed_bands:
+        return None
+    bands = tuple(b.model_copy(update={"days": b.days // 2}) for b in rules.bands)
+    return rules.model_copy(update={"bands": bands})
 
 
 def in_probation(event: NoticeIndemnityEvent, terms: NoticeTerms) -> bool:

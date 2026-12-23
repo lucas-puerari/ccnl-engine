@@ -97,6 +97,12 @@ _NOT_EXERCISED: dict[str, str] = {
         "read with supplementary_hours_before; tests/mutation/ccnl_engine/"
         "working_time/overtime/test_supplementary.py exercises it"
     ),
+    "OvertimeEvent.weekly_supplementary_hours_before": (
+        "read only by part-time supplementary hours of a CCNL whose premium "
+        "starts at a later hour of the week, which no registry pair reaches; "
+        "tests/mutation/ccnl_engine/working_time/overtime/tier/test_policies.py "
+        "exercises the notice and the stated hours"
+    ),
     "OvertimeEvent.multiweek_hours_before": (
         "read only by a multi-week event of a CCNL whose premiums rise past a "
         "threshold of hours; tests/mutation/ccnl_engine/working_time/overtime/"

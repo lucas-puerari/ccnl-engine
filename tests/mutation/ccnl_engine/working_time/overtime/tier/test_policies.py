@@ -12,6 +12,7 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
+from ccnl_engine.employment.rest_day.inputs import Weekday
 from ccnl_engine.event.facade import OvertimeEvent, OvertimeKind, ShiftWorkEvent
 from ccnl_engine.working_time.event_kinds import ShiftKind
 from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
@@ -142,3 +143,62 @@ def test_no_shift_is_asked_for_when_it_is_known_or_does_not_matter() -> None:
         for b in _OPERAI.bands
     )
     assert not _notices(_NIGHT, replace(_OPERAI, bands=late))
+
+
+_PART_TIME = CCNLOvertimeBands.of(load_ccnl("autoscuole-unasca"), 2026)
+
+
+def _extra(day: date, **fields: object) -> OvertimeEvent:
+    event = OvertimeEvent(day, Decimal(2), Decimal(10), kind=OvertimeKind.SUPPLEMENTARY)
+    return replace(event, **fields)  # type: ignore[arg-type]
+
+
+def _placed(
+    event: OvertimeEvent, bands: CCNLOvertimeBands = _PART_TIME
+) -> tuple[CalculationIssue, ...]:
+    return _notices(event, bands.placing((event,), Weekday.SUNDAY))
+
+
+def test_a_week_begun_in_another_month_asks_for_its_hours() -> None:
+    """Wednesday 1 July 2026: the week starts on 29 June."""
+    (band,) = (b for b in _PART_TIME.bands if b.code == "OT_SUPPLEMENTARE_PT_2")
+    assert band.provenance is not None
+    assert _placed(_extra(date(2026, 7, 1))) == (
+        CalculationIssue(
+            "overtime_supplementary_week_unknown",
+            "supplementary hours on 2026-07-01: the week starts in the month "
+            "before, and the premium of the CCNL starts after 1 supplementary "
+            "hours of the week; the hours are counted from those of this run: "
+            "state OvertimeEvent.weekly_supplementary_hours_before",
+            CalculationStatus.PROVISIONAL,
+            source=band.provenance.location,
+            fact="weekly_supplementary_hours_before",
+            capability="overtime",
+            blocks=False,
+        ),
+    )
+
+
+def test_a_week_that_asks_nothing() -> None:
+    """A week of July, stated hours, a caller multiplier, another kind."""
+    first = date(2026, 7, 1)
+    assert _placed(_extra(date(2026, 7, 8))) == ()
+    assert _placed(_extra(first, weekly_supplementary_hours_before=Decimal(0))) == ()
+    assert _placed(_extra(first, multiplier=Decimal("1.18"))) == ()
+    assert _placed(_extra(first, kind=OvertimeKind.WEEKDAY)) == ()
+
+
+def test_a_ccnl_that_pays_every_hour_alike_asks_nothing() -> None:
+    """Without the later tier, or before its start, the week does not matter."""
+    first = tuple(b for b in _PART_TIME.bands if b.code != "OT_SUPPLEMENTARE_PT_2")
+    assert _placed(_extra(date(2026, 7, 1)), replace(_PART_TIME, bands=first)) == ()
+    bare = tuple(b.model_copy(update={"provenance": None}) for b in _PART_TIME.bands)
+    (notice,) = _placed(_extra(date(2026, 7, 1)), replace(_PART_TIME, bands=bare))
+    assert notice.source is None
+
+
+def test_an_event_past_the_first_hour_asks_nothing() -> None:
+    """A second event of 2 July, after one of 1 July that filled the first hour."""
+    one, two = _extra(date(2026, 7, 1)), _extra(date(2026, 7, 2))
+    bands = _PART_TIME.placing((one, two), Weekday.SUNDAY)
+    assert _notices(two, bands) == ()

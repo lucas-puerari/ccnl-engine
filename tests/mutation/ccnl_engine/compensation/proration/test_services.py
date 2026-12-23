@@ -12,17 +12,19 @@ import pytest
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.proration.services import (
-    FULL_MONTH,
+from ccnl_engine.compensation.proration.hourly import (
     HOURS_UNKNOWN,
-    MONTH_NOT_WORKED,
     PAID_BY_THE_HOUR,
+)
+from ccnl_engine.compensation.proration.results import (
+    FULL_MONTH,
+    MONTH_NOT_WORKED,
     POSTED_BY_ANOTHER_RUN,
     PRORATED,
     RULE_MISSING,
-    run_proration,
 )
-from ccnl_engine.decision.models import CalculationStatus
+from ccnl_engine.compensation.proration.services import run_proration
+from ccnl_engine.decision.models import CalculationStatus, IssueCause
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.fact.inputs import (
     ContributableHours,
@@ -198,6 +200,15 @@ def test_ccnl_without_rule_pays_nothing_and_raises_an_issue() -> None:
     assert proration.inputs()["payable_days"] == "none"
     assert issue is not None
     assert issue.code == RULE_MISSING
+    assert (issue.capability, issue.cause) == ("base_salary", IssueCause.RULE)
+    assert issue.message == (
+        "employment covers only 2026-03-15 to 2026-03-31 of the month and the CCNL "
+        "data define no daily quota to prorate the monthly pay: the pay of the "
+        "month is undetermined, the amounts shown leave it out"
+    )
+    assert proration.inputs()["divisor_method"] == "none"
+    assert proration.inputs()["payable_days"] == "none"
+    assert proration.inputs()["divisor"] == "none"
     assert issue.status is CalculationStatus.INCOMPLETE
     assert issue.fact is None
 
@@ -386,6 +397,38 @@ def test_an_extra_month_run_is_not_idle() -> None:
     assert proration == FULL_MONTH
 
 
+def test_an_exit_in_probation_names_the_day_paid_to() -> None:
+    """Autoscuole art. 5 c. 5: an end on 10 June is paid to the 15th."""
+    request = cast(
+        "PeriodCalculationRequest",
+        SimpleNamespace(
+            employment_period=EmploymentPeriod(
+                date(2026, 5, 4), date(2026, 6, 10), probation_until=date(2026, 8, 3)
+            ),
+            period_id=SimpleNamespace(year=2026, month=6),
+            opening_state=SimpleNamespace(accrual=SimpleNamespace(competence_runs=())),
+            work_pattern=None,
+            roles=None,
+            level_code="4",
+            service_percentage_pay=None,
+        ),
+    )
+    ccnl = load_ccnl("autoscuole-unasca")
+
+    proration = run_proration(request, ccnl, RunKind.REGULAR)
+
+    assert proration.span == (date(2026, 6, 1), date(2026, 6, 10))
+    assert proration.paid_until == date(2026, 6, 15)
+    assert proration.inputs()["paid_until"] == "2026-06-15"
+    assert proration.inputs()["employed_until"] == "2026-06-10"
+    assert proration.inputs()["payable_days"] == "11"
+    assert [name for name, _ in proration.rules] == [
+        "ccnl/autoscuole-unasca:work_rules.absence_rules",
+        "ccnl/autoscuole-unasca:work_rules.probation_exit",
+    ]
+    assert proration.issue() is None
+
+
 def _waiter_request(started_on: date) -> PeriodCalculationRequest:
     """Return a March 2026 request of a waiter paid 1,000.00 of percentage.
 
@@ -432,3 +475,13 @@ def test_an_extra_month_does_not_read_the_service_percentage() -> None:
     request = _waiter_request(date(2020, 1, 1))
 
     assert run_proration(request, ccnl, RunKind.THIRTEENTH) is FULL_MONTH
+
+
+def test_the_reasons_are_the_public_codes() -> None:
+    """The codes a caller reads in the ``base_salary`` decision."""
+    assert (PRORATED, RULE_MISSING, POSTED_BY_ANOTHER_RUN, MONTH_NOT_WORKED) == (
+        "pay_chain_prorated",
+        "partial_month_rule_missing",
+        "monthly_pay_posted_by_another_run",
+        "vertical_part_time_month_not_worked",
+    )

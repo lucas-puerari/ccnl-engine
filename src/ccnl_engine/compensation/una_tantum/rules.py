@@ -27,6 +27,11 @@ time and the agreed reductions of hours of the covered period
 run, and pays none while they are not stated.  A clause that pays the
 apprentices by their economic treatment (``apprentice_pay_level``) reads
 the amount of the level the apprenticeship pays in the run.
+
+A clause that names no period and no reduction (``whole_in_service``) pays
+the whole installment to every worker in service in its month; a worker
+hired after the covered period has no earlier month to refer it to, so it is
+taxed with the run.
 """
 
 from __future__ import annotations
@@ -160,6 +165,29 @@ def _eligible(una: UnaTantum, period: EmploymentPeriod) -> bool:
     )
 
 
+def _whole(
+    request: PeriodCalculationRequest,
+    una: UnaTantum,
+    paid: date,
+    base: Decimal,
+) -> tuple[ArrearsEvent, ...]:
+    """Return an installment owed whole to a worker in service in its month.
+
+    Returns:
+        The amount in proportion to the part-time hours, as the arrears of
+        the covered months served, of the payment month without one; none
+        for an employment not stated or without a day in the month.
+    """
+    period = request.employment_period
+    if period is None or period.span_in_month(paid.year, paid.month) is None:
+        return ()
+    first = max(period.started_on, una.covers_from)
+    last = min(period.ended_on or una.covers_until, una.covers_until)
+    served = _served(una, first, last) if first <= last else []
+    month = [(paid.year, paid.month)]
+    return _arrears(paid, money(base * _ratio(request)), served or month, request)
+
+
 def _installment(
     request: PeriodCalculationRequest,
     una: UnaTantum,
@@ -231,7 +259,8 @@ def una_tantum_events(
             if (paid.year, paid.month) != (month.year, month.month) or base is None:
                 continue
             met.append(una)
-            events.extend(_installment(request, una, paid, base))
+            pay = _whole if una.whole_in_service else _installment
+            events.extend(pay(request, una, paid, base))
     return tuple(events), tuple(met)
 
 

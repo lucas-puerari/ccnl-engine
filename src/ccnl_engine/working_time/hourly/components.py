@@ -156,6 +156,19 @@ def individual(chain: MonthlyPayChain) -> tuple[tuple[str, Decimal], ...]:
     return tuple((a.code, v) for a, v in chain.allowances if a.individual)
 
 
+def in_kind(chain: MonthlyPayChain | None) -> dict[str, Decimal]:
+    """Return the benefits in kind of the global pay of ``chain``.
+
+    They are elements of the hour worked (lavoro domestico chiarimento a
+    verbale 5), not cash an hour of absence is deducted from.
+
+    Returns:
+        The monthly value of each by its code, nothing without a chain.
+    """
+    allowances = () if chain is None else chain.allowances
+    return {a.code: v for a, v in allowances if a.in_kind and a.in_global_pay}
+
+
 def cash_pay(chain: MonthlyPayChain) -> Decimal:
     """Return the monthly retribuzione di fatto of ``chain``.
 

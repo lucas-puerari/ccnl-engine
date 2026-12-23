@@ -12,6 +12,8 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from fractions import Fraction
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
@@ -30,6 +32,10 @@ from ccnl_engine.events import (
     ParentalLeaveTaken,
 )
 
+if TYPE_CHECKING:
+    from ccnl_engine.absence.insured.rules import MonthPay
+
+_PAY = cast("MonthPay", SimpleNamespace(monthly=Decimal(2400)))
 _RATES = load_insured_absence_rates().parental
 _BORN = date(2025, 6, 1)
 _MARCH = (date(2026, 3, 1), date(2026, 3, 31))
@@ -114,7 +120,7 @@ def test_beyond_the_months_a_day_has_no_rate() -> None:
     assert days.rate(date(2026, 3, 2)) is None
     assert hours_indemnity(days, *_MARCH, Decimal(100)) == 0
     assert hourly_top_up(
-        _leave("4", "4"), days, _MARCH, Decimal(100), None, Decimal("0.3")
+        _leave("4", "4"), days, _MARCH, Decimal(100), None, Decimal("0.3"), _PAY
     ) == (
         Decimal(0),
         Decimal(0),
@@ -140,7 +146,7 @@ def test_the_top_up_skips_days_out_of_its_reach() -> None:
     })
     leave = replace(_leave("4", "4"), topped_up_days_before=Decimal(0))
     amount, covered = hourly_top_up(
-        leave, days, _MARCH, Decimal(100), rule, Decimal("0.3")
+        leave, days, _MARCH, Decimal(100), rule, Decimal("0.3"), _PAY
     )
     assert (amount, covered) == (Decimal("20.00"), Decimal(1))
 
@@ -159,6 +165,21 @@ def test_the_cap_left_is_shared_by_the_days() -> None:
     })
     leave = replace(_leave("4", "4"), topped_up_days_before=Decimal(0))
     amount, covered = hourly_top_up(
-        leave, days, _MARCH, Decimal(100), rule, Decimal("0.3")
+        leave, days, _MARCH, Decimal(100), rule, Decimal("0.3"), _PAY
     )
     assert (amount, covered) == (Decimal("10.00"), Decimal("0.5"))
+
+
+def test_a_rate_of_the_monthly_pay_leaves_the_ratei_out() -> None:
+    """Half a day at 40% of 2400 / 30 less 30% of 100: (32 - 30) / 2."""
+    rule = ParentalTopUp.model_validate({
+        "rate": "0.4",
+        "max_days": 30,
+        "of_monthly_pay": True,
+        "provenance": {"status": "missing"},
+    })
+    days = HourlyDays({date(2026, 3, 2): ((Fraction(1, 2), Decimal("0.3")),)})
+    leave = replace(_leave("4"), topped_up_days_before=Decimal(0))
+    assert hourly_top_up(
+        leave, days, _MARCH, Decimal(100), rule, Decimal("0.3"), _PAY
+    ) == (Decimal("1.00"), Decimal("0.5"))

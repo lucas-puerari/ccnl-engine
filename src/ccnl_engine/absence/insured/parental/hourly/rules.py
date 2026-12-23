@@ -33,6 +33,7 @@ if TYPE_CHECKING:
     )
     from ccnl_engine.absence.insured.parental.models import ParentalRates
     from ccnl_engine.absence.insured.parental.top_up import ParentalTopUp
+    from ccnl_engine.absence.insured.rules import MonthPay
 
 __all__ = ["HourlyDays", "allocate_hours", "hourly_top_up", "hours_indemnity"]
 
@@ -192,6 +193,7 @@ def hourly_top_up(
     daily: Decimal,
     rule: ParentalTopUp | None,
     standard_rate: Decimal,
+    pay: MonthPay,
 ) -> tuple[Decimal, Decimal]:
     """Top up eligible hourly leave in days of leave, including earlier runs.
 
@@ -212,9 +214,9 @@ def hourly_top_up(
         used = min(part, room)
         room -= used
         if day >= span[0]:
-            amount += max(Fraction(0), Fraction(rule.rate) - Fraction(rate)) * used
+            amount += Fraction(rule.due(rate, daily, pay)) * used
             covered += used
-    return money(_decimal(amount) * daily), _decimal(covered)
+    return money(_decimal(amount)), _decimal(covered)
 
 
 def _eligible(

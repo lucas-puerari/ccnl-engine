@@ -35,6 +35,7 @@ from ccnl_engine.compensation.seasonal.validators import (
     seasonal_rate_excluded_issue,
 )
 from ccnl_engine.compensation.sunday_holiday.issues import sunday_holiday_issues
+from ccnl_engine.compensation.una_tantum.validators import una_tantum_hire_issue
 from ccnl_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
@@ -295,4 +296,5 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         *lodging_issues(ctx),
         cohort_issue(ctx),
         section_element_issue(ctx),
+        una_tantum_hire_issue(ctx),
     )

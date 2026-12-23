@@ -7,6 +7,9 @@ case: the tier is paid, the worker-favourable reading, and the run says so.
 Terme art. 24 row 9 pays apart the overtime a turnista adds to a night shift
 of 8 hours: without the shift of the day the run pays the other row, and asks
 for the shift.
+
+Autoscuole art. 42 pays the supplementary premium from the second hour of the
+week: a week that starts in the month before may have had its first hour there.
 """
 
 from __future__ import annotations
@@ -18,8 +21,10 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
+from ccnl_engine.working_time.event_kinds import OvertimeKind
 from ccnl_engine.working_time.models import WorkKind
 from ccnl_engine.working_time.overtime.day.rules import shift_known
+from ccnl_engine.working_time.overtime.week.rules import earlier_hours_unknown
 
 if TYPE_CHECKING:
     from decimal import Decimal
@@ -31,6 +36,7 @@ if TYPE_CHECKING:
 
 TIER_EXCEPTION = "overtime_tier_exception_not_checked"
 NIGHT_SHIFT_UNKNOWN = "overtime_night_shift_unknown"
+WEEK_UNKNOWN = "overtime_supplementary_week_unknown"
 
 
 def exception_notices(
@@ -40,10 +46,11 @@ def exception_notices(
 
     Returns:
         One final, non-blocking issue for each slice of ``rate`` at a band
-        with an ``exception``, and :func:`_night_shift_notice`; none for a
-        caller multiplier.
+        with an ``exception``, :func:`_night_shift_notice` and
+        :func:`_week_notice`; none for a caller multiplier.
     """
-    return _night_shift_notice(event, rate, bands) + tuple(
+    notices = _night_shift_notice(event, rate, bands) + _week_notice(event, rate, bands)
+    return notices + tuple(
         CalculationIssue(
             TIER_EXCEPTION,
             f"overtime on {event.event_date.isoformat()}: {hours}h paid at "
@@ -63,6 +70,51 @@ def exception_notices(
 def _rate_on(band: OvertimeBand, event: OvertimeEvent) -> Decimal | None:
     period = band.rate.period_at(event.event_date)
     return None if period is None else period.value
+
+
+def _week_notice(
+    event: OvertimeEvent, rate: OvertimeRate, bands: CCNLOvertimeBands
+) -> tuple[CalculationIssue, ...]:
+    """Return the notice of supplementary hours whose week began in another run.
+
+    Returns:
+        A provisional, non-blocking issue when the first hours of the event
+        take the tier before a weekly threshold and an earlier run may have
+        paid the first hours of the week.
+    """
+    later = next(
+        (
+            band
+            for band in bands.bands
+            if WorkKind.SUPPLEMENTARE in band.applies_to_kinds
+            and band.hour_threshold_per_week is not None
+            and _rate_on(band, event) is not None
+        ),
+        None,
+    )
+    if (
+        event.kind is not OvertimeKind.SUPPLEMENTARY
+        or later is None
+        or not rate.slices
+        or rate.slices[0][0].hour_threshold_per_week is not None
+        or not earlier_hours_unknown(event, bands.day)
+    ):
+        return ()
+    return (
+        CalculationIssue(
+            WEEK_UNKNOWN,
+            f"supplementary hours on {event.event_date.isoformat()}: the week "
+            "starts in the month before, and the premium of the CCNL starts "
+            f"after {later.hour_threshold_per_week} supplementary hours of the "
+            "week; the hours are counted from those of this run: state "
+            "OvertimeEvent.weekly_supplementary_hours_before",
+            CalculationStatus.PROVISIONAL,
+            source=None if later.provenance is None else later.provenance.location,
+            fact="weekly_supplementary_hours_before",
+            capability="overtime",
+            blocks=False,
+        ),
+    )
 
 
 def _night_shift_notice(
