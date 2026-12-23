@@ -1092,9 +1092,11 @@
       "discriminant": "all",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente.json#parameters.additional_months",
       "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Art. 39 c. 3: in a maternity leave or an injury the household pays the tredicesima only for the part INPS or INAIL does not pay. The run accrues the ratei whole, an upper bound, since it does not know that part: find an official source of its amount, then take it off. The end of the ratei with the job protection, in a sickness and in an injury, is tested in the comporto rows"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_domestic_leaves_text.py::test_five_months_of_maternity_leave_the_tredicesima_whole[lavoro-domestico-convivente-CS-1393.64]"
+      ],
+      "remediation": "Recheck the linked test against art. 39 c. 3 when the text changes"
     },
     {
       "id": "travel_reimbursement_convivente_trasferta",
