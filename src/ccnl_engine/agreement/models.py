@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from itertools import product
+from itertools import chain, product
 from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -199,7 +199,9 @@ class CCNL(BaseModel):
         if len(names) != len(set(names)):
             msg = f"apprenticeship track names must be unique, got: {names}"
             raise ValueError(msg)
-        for track in self.apprenticeship:
+        cohorts = () if self.work_rules is None else self.work_rules.hire_cohorts
+        kept = (track for cohort in cohorts for track in cohort.apprenticeship)
+        for track in chain(self.apprenticeship, kept):
             self._assert_single_track(track)
 
     def _assert_single_track(self, track: ApprenticeshipTrack) -> None:

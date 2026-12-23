@@ -117,7 +117,8 @@ A CCNL may end the first period earlier for the apprentice found fit
 (Lavanderie industriali art. 45, to A2: 12 months in place of 20):
 `Apprentice.valuation_passed` states the outcome. Left unstated, the run pays
 the whole first period, and in the months the outcome changes the pay a notice
-gives both amounts; it does not block the payslip.
+gives both amounts; it does not block the payslip. The periods follow the
+day of the hire: who was hired before the renewal keeps the earlier ones.
 
 ## Part time (*tempo parziale*)
 
