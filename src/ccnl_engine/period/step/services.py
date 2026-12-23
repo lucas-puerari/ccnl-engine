@@ -20,10 +20,7 @@ from ccnl_engine.compensation.legacy_holiday.services import legacy_holiday_paym
 from ccnl_engine.compensation.loyalty.notice import loyalty_award
 from ccnl_engine.compensation.meal.services import meal_benefit_decisions
 from ccnl_engine.compensation.raccordo.services import erc_settlement
-from ccnl_engine.compensation.renewal_minimum.services import (
-    renewal_minimum,
-    renewal_settlement,
-)
+from ccnl_engine.compensation.renewal_minimum.borne.services import settled_renewal
 from ccnl_engine.compensation.season_end.services import season_end_bonus
 from ccnl_engine.compensation.second_level.rules import second_level_decisions
 from ccnl_engine.compensation.sunday_holiday.services import sunday_holiday
@@ -143,28 +140,31 @@ def run_events(ctx: RunContext) -> RunEvents:
     )
     paid = (*legacy_holiday_payment(ctx), monetised_permit_payment(ctx))
     leave = run_leave(ctx)
+    withheld = withheld_ratei(ctx, events.totals)
     parts = (  # noqa: RUF005
         settlement,
         erc,
         reduction,
         hourly,
-        renewal_settlement(ctx),
         run_funds(ctx).settlement,
         leave,
         sunday_holiday(ctx),
         loyalty_award(ctx),
         holiday_bonus(ctx),
         season_end_bonus(ctx),
-        withheld_ratei(ctx, events.totals),
+        withheld,
         withheld_ferie(ctx, events.totals.insurer_ferie, leave.account),
     ) + paid
     totals = events.totals
     for part in parts:
         totals = part.added_to(totals)
+    renewal = settled_renewal(ctx, totals, events.items, withheld.items)
     return RunEvents(
-        totals,
+        renewal.added_to(totals),
         events.items + tuple(item for part in parts for item in part.items),
-        events.entries + tuple(entry for part in parts for entry in part.entries),
+        events.entries
+        + tuple(entry for part in parts for entry in part.entries)
+        + renewal.entries,
     )
 
 
@@ -268,7 +268,6 @@ def run_decisions(
     assistance = assistance_decision(contract.ccnl, amounts.assistance, year)
     ivs = run.ivs_ceiling
     ivs_decision = () if ivs is None else (ivs_ceiling_decision(ctx, ivs),)
-    renewal = renewal_minimum(ctx)
     return (
         base_stage_decisions(ctx, totals, run)
         + ivs_decision
@@ -278,7 +277,7 @@ def run_decisions(
         + ((pension,) if pension is not None else ())
         + ((assistance,) if assistance is not None else ())
         + tfr_revaluation_decisions(ctx)
-        + (() if renewal is None else (renewal.decision,))
+        + (() if totals.renewal is None else (totals.renewal,))
         + run_funds(ctx).decisions
         + individual_element_decisions(ctx)
         + second_level_decisions(ctx)

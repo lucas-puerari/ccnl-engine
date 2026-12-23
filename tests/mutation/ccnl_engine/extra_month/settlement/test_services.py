@@ -13,6 +13,7 @@ from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.compensation.models import Allowance
 from ccnl_engine.decision.models import (
+    CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
@@ -180,6 +181,26 @@ def test_the_settlement_adds_to_the_bases_and_issues_of_the_run() -> None:
     )
     assert added.issues == (issue,)
     assert added.renewal_taxed == _D(44)
+    assert added.renewal is None
+
+
+def test_the_decision_of_the_renewal_survives_the_other_settlements() -> None:
+    """The run keeps the decision whichever part brings it."""
+    zero = _D(0)
+    totals = _EventTotals(zero, zero, zero, zero, zero, zero, zero)
+    decision = CalculationDecision(
+        capability="rinnovo_substitute_tax",
+        status=CalculationStatus.FINAL,
+        reason_code="r",
+        rule="r",
+        rule_version="2026",
+        amount=zero,
+    )
+
+    settled = ExtraMonthSettlement(renewal=decision).added_to(totals)
+
+    assert settled.renewal is decision
+    assert ExtraMonthSettlement().added_to(settled).renewal is decision
 
 
 @pytest.mark.parametrize("kind", list(ExtraMonthKind))

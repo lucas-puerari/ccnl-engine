@@ -8,7 +8,8 @@ renewal signed within the window: the regime is assessed on it by
 
 When the CCNL lists the renewal and the table before it, the increment is
 measured: :func:`renewal_settlement` takes it out of the ordinary IRPEF base
-of the run and posts its substitute tax.
+of the run and posts its substitute tax, for the part inside the pay the
+employer bears (:mod:`~ccnl_engine.compensation.renewal_minimum.borne.services`).
 """
 
 from __future__ import annotations
@@ -17,7 +18,6 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.renewal_minimum.rules import (
-    INCREMENT_TAXED,
     RenewalMinimum,
     RenewalMinimumAssessment,
     assess_renewal_minimum,
@@ -105,20 +105,23 @@ def _increment(paid: Decimal, full: Decimal, pre: Decimal | None) -> Decimal | N
     return money(paid * max(full - pre, Decimal(0)) / full)
 
 
-def renewal_settlement(ctx: RunContext) -> ExtraMonthSettlement:
+def renewal_settlement(
+    ctx: RunContext, assessment: RenewalMinimumAssessment
+) -> ExtraMonthSettlement:
     """Take a taxed renewal increment out of the ordinary IRPEF base.
 
+    Args:
+        ctx: The run.
+        assessment: Its assessment, on the increment the employer bears.
+
     Returns:
-        A negative IRPEF base of the increment and the ledger entry of its
-        substitute tax; nothing when the increment is not taxed.
+        The decision, with a negative IRPEF base of the increment and the
+        ledger entry of its substitute tax when an increment is taxed.
     """
-    assessment = renewal_minimum(ctx)
-    if assessment is None or assessment.decision.reason_code != INCREMENT_TAXED:
-        return ExtraMonthSettlement()
     decision = assessment.decision
     increment = assessment.taxed_increment
     if not increment:
-        return ExtraMonthSettlement()
+        return ExtraMonthSettlement(renewal=decision)
     tax = decision.amount or Decimal(0)
     regime = ctx.var_pay_rules.rinnovo
     item_id = f"{regime.regime_id}_minimum_{ctx.run_id}"
@@ -133,5 +136,8 @@ def renewal_settlement(ctx: RunContext) -> ExtraMonthSettlement:
         remittance_code=REGIME_CODES.get(regime.regime_id),
     )
     return ExtraMonthSettlement(
-        entries=(entry,), irpef_base=-increment, renewal_taxed=increment
+        entries=(entry,),
+        irpef_base=-increment,
+        renewal_taxed=increment,
+        renewal=decision,
     )
