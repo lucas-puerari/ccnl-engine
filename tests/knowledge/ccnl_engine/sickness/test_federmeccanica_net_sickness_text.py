@@ -1,4 +1,4 @@
-"""Federmeccanica 2021, Sez. Quarta Tit. VI art. 2 (PDF pp. 202-203), sickness.
+"""Federmeccanica 22 November 2025, Tit. VI art. 2 (PDF p. 160), sickness.
 
 The integration runs "fino al raggiungimento del normale trattamento economico
 complessivo netto che avrebbe percepito se avesse lavorato", for "il lavoratore
@@ -17,7 +17,7 @@ May 2026 and 86.195 from June; the INPS share is on the same day of pay:
 - September, sick since 1 April: past 122 days, 80%, operaio 1,792.86 -
   1,321.53 / 0.9051 = 332.76, impiegato 1,792.86; in hospital the whole month,
   "superiore a 10 giorni", 780.98 and 2,241.07;
-- a holiday reaches "l'intera retribuzione globale" (art. 9, p. 165), read as
+- a holiday reaches "l'intera retribuzione globale" (art. 9, p. 124), read as
   gross: sick 9 March to 30 April, Easter Monday in the 66.66% of INPS, operaio
   2,187.90 - 1,458.45 / 0.9051 = 576.53, plus 56.10 / 0.9051 - 56.10 = 5.88;
   582.41, impiegato 2,187.90;

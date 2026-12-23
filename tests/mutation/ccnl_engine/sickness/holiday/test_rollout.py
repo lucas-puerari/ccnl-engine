@@ -134,13 +134,13 @@ def test_stated_patron_day_tops_up_sickness_but_unknown_does_not() -> None:
 
 
 def test_federmeccanica_target_covers_only_letter_b_national_holidays() -> None:
-    """The 2027 Monday 4 October and letter a holidays are outside art. 9(b,c)."""
+    """4 October is item 6 of letter b in the 2025 text; letter a stays out."""
     work = load_ccnl("metalmeccanico-federmeccanica").work_rules
     assert work is not None
     rules = work.sickness_rules
     assert rules is not None
     days = covered_holidays(rules, load_national_holidays(), 2027)
-    assert date(2027, 10, 4) not in days
+    assert date(2027, 10, 4) in days
     assert date(2027, 5, 1) not in days
     assert date(2027, 6, 2) not in days
     assert date(2026, 4, 25) not in days

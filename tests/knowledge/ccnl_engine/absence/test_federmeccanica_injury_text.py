@@ -1,9 +1,9 @@
-"""Federmeccanica 2021, Sez. Quarta Tit. VI art. 1 (PDF pp. 198-199), the injury.
+"""Federmeccanica 22 November 2025, Tit. VI art. 1 (PDF p. 156), the injury.
 
 The top-up goes "fino al raggiungimento del normale trattamento economico
-complessivo netto", by the third comma of art. 2 (p. 202): whole for 122, 153
+complessivo netto", by the third comma of art. 2 (p. 160): whole for 122, 153
 or 214 days by seniority, then 80%, within the first comma of "Conservazione
-del posto" (p. 200): 183, 274 or 365 days; past them INAIL alone.
+del posto" (p. 158): 183, 274 or 365 days; past them INAIL alone.
 
 C3 with one scatto: 2,187.90 until May 2026 (2,158.26 + 29.64), 2,241.07 from
 June (2,211.43 + 29.64), a day is a 26th: 84.15 and 86.195.  INAIL pays 60%,
@@ -14,7 +14,7 @@ from the fifth; it bears no contribution, so it stands for the gross / 0.9051
 - March: three waiting days 252.45; 6-31 March 26 x 50.5873 = 1,315.27 of
   INAIL, 22 paid days 1,851.30 - 1,315.27 / 0.9051 = 398.12;
 - April: 2,187.90 - 1,517.62 / 0.9051 = 511.16, and Easter Monday, which art. 9
-  (p. 165) brings to "l'intera retribuzione globale", read as gross: INAIL
+  (p. 124) brings to "l'intera retribuzione globale", read as gross: INAIL
   50.5873 / 0.9051 - 50.5873 = 5.30; 516.46;
 - June: 2,241.07 - 1,943.12 / 0.9051 = 94.21;
 - the 80% runs from the 123rd day: in August 1,792.86, below the 2,007.90 of

@@ -1,8 +1,8 @@
-"""Federmeccanica 2021, the notice in an injury and after an apprenticeship.
+"""Federmeccanica 22 November 2025, the notice in an injury and after an apprenticeship.
 
-- Sez. Quarta Tit. VI art. 1 (PDF p. 199): "L'infortunio sul lavoro sospende il
+- Sez. Quarta Tit. VI art. 1 (PDF p. 157): "L'infortunio sul lavoro sospende il
   decorso del preavviso nel caso di licenziamento".  C3, two years of service:
-  one month and fifteen days, 1.5 monthly pays (p. 234), of 2,241.07 x 13 / 12
+  one month and fifteen days, 1.5 monthly pays (p. 192), of 2,241.07 x 13 / 12
   = 2,427.83: 3,641.74 for 45 days.  Dismissal received on 31 August 2026,
   employment ended on 30 September:
   - no injury: 30 days run, 15 left, 3,641.74 x 15 / 45 = 1,213.91;
@@ -11,7 +11,7 @@
   - injured 10 to 20 September: 19 days run, 26 left, 2,104.12;
   - injured to 30 September: none runs, 3,641.74;
   - sickness is not named: 1,213.91; nor is a resignation.
-- Apprenticeship annex art. 13 (PDF p. 272): notice "di 15 giorni decorrente
+- Apprenticeship annex art. 13 (PDF p. 227): notice "di 15 giorni decorrente
   dal termine del contratto medesimo", the apprentice's rules going on: 95% of
   C3 is 2,100.86, x 13 / 12 / 2 = 1,137.97; 5 days worked in October leave 10,
   758.64; 15 leave none.  The pay of 1-15 October is 95% too, 13 days of 26:

@@ -311,17 +311,17 @@ def test_banded_integration_is_netted_on_the_holiday() -> None:
 def test_sunday_and_excluded_code_are_not_topped_up() -> None:
     """No extra is due on Sundays or excluded holiday codes.
 
-    Nov 1, 2026 is Sunday under CED; Oct 4, 2027 is left out of the closed
-    list of Federmeccanica: neither increases the ordinary integration due
-    on those days.
+    Nov 1, 2026 is Sunday under CED; 2 June, letter a) of art. 9, is left out
+    of the Federmeccanica clause: neither increases the ordinary integration
+    due on those days.
     """
     for slug, first, last, injury_on in [
         ("ced-assoced", date(2026, 11, 1), date(2026, 11, 2), date(2026, 10, 28)),
         (
             "metalmeccanico-federmeccanica",
-            date(2027, 10, 4),
-            date(2027, 10, 5),
-            date(2027, 9, 30),
+            date(2026, 6, 2),
+            date(2026, 6, 3),
+            date(2026, 5, 28),
         ),
     ]:
         paid = _paid(slug, first, last, injury_on)
@@ -457,3 +457,15 @@ def test_the_agreed_share_of_an_injury(*, bands: bool) -> None:
 
     assert (paid.deduction, paid.indemnity) == (Decimal(700), Decimal(240))
     assert (paid.carenza, paid.integration) == (Decimal(330), Decimal(200))
+
+
+def test_federmeccanica_covers_the_fourth_of_october() -> None:
+    """Monday 4 October 2027, item 6 of letter b) (PDF p. 123).
+
+    INAIL pays 60 of the daily 100 and the employer 40: the net top-up 33.93
+    and 6.07 of the holiday.
+    """
+    day = date(2027, 10, 4)
+    paid = _paid("metalmeccanico-federmeccanica", day, day, date(2027, 9, 28))
+
+    assert (paid.indemnity, paid.integration) == (Decimal(60), Decimal(40))
