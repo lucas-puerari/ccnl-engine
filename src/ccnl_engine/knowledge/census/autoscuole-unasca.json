@@ -517,8 +517,9 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_autoscuole_leave_text.py::test_the_maternity_leave",
-        "tests/knowledge/ccnl_engine/leave/test_autoscuole_leave_text.py::test_the_top_up_lasts_the_five_months[151-days]",
-        "tests/knowledge/ccnl_engine/leave/test_autoscuole_leave_text.py::test_the_top_up_lasts_the_five_months[153-days]"
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_leave_text.py::test_the_top_up_lasts_the_whole_leave[151-days]",
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_leave_text.py::test_the_top_up_lasts_the_whole_leave[153-days]",
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_leave_text.py::test_the_top_up_lasts_the_whole_leave[late-birth]"
       ],
       "remediation": "Recheck art. 24 on a renewal."
     },
