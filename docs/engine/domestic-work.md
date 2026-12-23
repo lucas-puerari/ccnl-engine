@@ -181,8 +181,23 @@ night work leaves these workers out (art. 14 c. 6). A non convivente on night
 assistance is owed breakfast, dinner and a place for the night, which count in
 the tredicesima and in the TFR as the board and lodging of a convivente do.
 
-The other work asked for during a night of presence (art. 11 c. 2) is paid by
-Tabella C and is not computed.
+The other work asked for during a night of presence is not overtime (art. 11 c.
+2): an `OvertimeEvent` on `PRESENZA_NOTTE` is rejected. State a
+`PresenceWorkEvent` for the hours of each day, with those between 22 and 6 and
+the level of the work done. It is paid on top of Tabella E, inside the TFR (art. 41 c. 1: "sull'ammontare
+delle retribuzioni percepite nell'anno"):
+
+| Two hours of level B super | Pay |
+|---|---|
+| Outside 22 to 6 | 2 × €7.45 of Tabella C = €14.90 |
+| Between 22 and 6 | plus 20% (art. 14 c. 6) = €17.88 |
+| On a Sunday or a holiday (`rest_day_or_holiday`) | plus 60% alone (arts. 13 c. 4 and 16 c. 3) = €23.84 |
+
+The text does not name the premiums of this work. The engine pays the 20%, the
+reading favourable to the worker, and the notice `presence_work_night_premium`
+gives both amounts. Add the hours to `contributable_hours`: the five a day of a
+presence do not hold them (art. 11 c. 3). The unpaid rest due on the day after a
+Sunday worked changes no amount and is left out.
 
 ## Holidays of the hourly worker
 

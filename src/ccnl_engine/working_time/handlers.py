@@ -153,7 +153,7 @@ def _handle_standard(
         issues.extend(resolved.issues)
         limitations = resolved.limitations
         apart = resolved.apart
-        share = resolved.tfr
+        share = TfrShare() if ctx.hourly.tfs else resolved.tfr
         if isinstance(event, AbsenceEvent):
             in_kind = in_kind_unpaid(event, ctx.hourly)
     gross = _standard_event_gross(event)
