@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.working_time.hourly.policies import Unstated
+from ccnl_engine.working_time.hourly.validators import Unstated
 from ccnl_engine.working_time.supplement.bands import band_for
 from ccnl_engine.working_time.supplement.policies import work_of
 

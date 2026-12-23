@@ -691,6 +691,182 @@
       "requirement_ids": [
         "annual_leave_excess_recovery"
       ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "recall_expenses",
+      "clause": "Art. 22 c. 11",
+      "text": 0,
+      "page": 22,
+      "quote": "rimborso delle spese",
+      "requirement_ids": [
+        "annual_leave_recall_expenses"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "part_time_elements",
+      "clause": "Art. 42 c. 14",
+      "text": 0,
+      "page": 46,
+      "quote": "hanno applicazione proporzionale",
+      "requirement_ids": [
+        "base_salary_part_time_elements"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "fixed_term_second_level",
+      "clause": "Art. 41 c. 11",
+      "text": 0,
+      "page": 44,
+      "quote": "quanto previsto dal secondo livello di contrattazione",
+      "requirement_ids": [
+        "bonus_fixed_term_second_level"
+      ]
+    },
+    {
+      "id": "death_indemnity",
+      "variant": "heirs",
+      "clause": "Art. 34",
+      "text": 0,
+      "page": 36,
+      "quote": "Nel caso di morte del lavoratore le indennità indicate",
+      "requirement_ids": [
+        "death_indemnity_heirs"
+      ]
+    },
+    {
+      "id": "disciplinary_fine",
+      "variant": "three_hours",
+      "clause": "Art. 28 c. 2 lett. c",
+      "text": 0,
+      "page": 32,
+      "quote": "multa in misura non superiore a 3 ore di retribuzione",
+      "requirement_ids": [
+        "disciplinary_fine_three_hours"
+      ]
+    },
+    {
+      "id": "disciplinary_suspension",
+      "variant": "ten_days",
+      "clause": "Art. 28 c. 2 lett. d",
+      "text": 0,
+      "page": 32,
+      "quote": "sospensione dal servizio e dalla retribuzione per un periodo da 1 a 10",
+      "requirement_ids": [
+        "disciplinary_suspension_ten_days"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "part_time_elastic_yearly_limit",
+      "clause": "Art. 42 c. 23",
+      "text": 0,
+      "page": 47,
+      "quote": "capite pari al 20% della prestazione già concordata",
+      "requirement_ids": [
+        "overtime_part_time_elastic_yearly_limit"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "part_time_supplemental_yearly_limit",
+      "clause": "Art. 42 c. 17",
+      "text": 0,
+      "page": 46,
+      "quote": "pari al 30% della prestazione concordata",
+      "requirement_ids": [
+        "overtime_part_time_supplemental_yearly_limit"
+      ]
+    },
+    {
+      "id": "probation",
+      "variant": "fixed_term_length",
+      "clause": "Art. 41 c. 15",
+      "text": 0,
+      "page": 44,
+      "quote": "periodo di prova è pari a 1/3 della durata",
+      "requirement_ids": [
+        "probation_fixed_term_length"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "fixed_term",
+      "clause": "Art. 41 c. 16",
+      "text": 0,
+      "page": 44,
+      "quote": "Il periodo di lavoro prestato è valido ai fini del computo",
+      "requirement_ids": [
+        "seniority_fixed_term"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "level_change",
+      "clause": "Art. 17 cc. 5-6",
+      "text": 0,
+      "page": 19,
+      "quote": "In caso di passaggio di livello, il lavoratore manterrà l'importo",
+      "requirement_ids": [
+        "seniority_level_change"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "alcohol_rehabilitation_leave",
+      "clause": "Art. 23 F c. 3",
+      "text": 0,
+      "page": 28,
+      "quote": "non decorrerà retribuzione, né si avrà decorrenza di anzianità",
+      "requirement_ids": [
+        "sickness_alcohol_rehabilitation_leave"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "drug_rehabilitation_leave",
+      "clause": "Art. 23 E",
+      "text": 0,
+      "page": 26,
+      "quote": "aspettativa non retribuita, senza corresponsione della retribuzione",
+      "requirement_ids": [
+        "sickness_drug_rehabilitation_leave"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "fixed_term_comporto",
+      "clause": "Art. 41 c. 14",
+      "text": 0,
+      "page": 44,
+      "quote": "pari ad un terzo della durata del contratto a",
+      "requirement_ids": [
+        "sickness_fixed_term_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "leave_after_comporto",
+      "clause": "Art. 23 A cc. 9-11",
+      "text": 0,
+      "page": 23,
+      "quote": "nella misura massima di 6 mesi non retribuiti",
+      "requirement_ids": [
+        "sickness_leave_after_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "all",
+      "clause": "Art. 23 D c. 5",
+      "text": 0,
+      "page": 25,
+      "quote": "La parte di indennità afferente i ratei di 13a e 14a",
+      "requirement_ids": [
+        "sickness_ratei_withheld_early"
+      ]
     }
   ],
   "exclusions": [
@@ -767,30 +943,6 @@
       "reason": "Notification and medical certification procedure; sickness pay is inventoried separately."
     },
     {
-      "institute": "rehabilitation_unpaid_leave",
-      "clause": "Art. 23 E cc. 1-3",
-      "text": 0,
-      "page": 26,
-      "quote": "aspettativa non retribuita, senza corresponsione della retribuzione",
-      "reason": "Expressly unpaid rehabilitation leave; separately inventoried optional employer payment."
-    },
-    {
-      "institute": "rehabilitation_optional_payment",
-      "clause": "Art. 23 E c. 8",
-      "text": 0,
-      "page": 26,
-      "quote": "l'azienda si riserva la facolta di erogare la retribuzione nella misura del 50%",
-      "reason": "Employer discretion, conditional on documented family hardship; no automatic contractual payment is owed without a company election."
-    },
-    {
-      "institute": "alcohol_treatment",
-      "clause": "Art. 23 F c. 3",
-      "text": 0,
-      "page": 28,
-      "quote": "non decorrerà retribuzione, né si avrà decorrenza di anzianità",
-      "reason": "Unpaid suspension and return-to-work procedure, no positive payroll entitlement."
-    },
-    {
       "institute": "child_sickness",
       "clause": "Art. 24 c. 7",
       "text": 0,
@@ -805,14 +957,6 @@
       "page": 30,
       "quote": "hanno diritto di usufruire, compatibilmente con le esigenze",
       "reason": "Flexible scheduling, no economic supplement."
-    },
-    {
-      "institute": "disciplinary_sanctions",
-      "clause": "Art. 28 c. 2",
-      "text": 0,
-      "page": 32,
-      "quote": "multa in misura non superiore a 3 ore di retribuzione",
-      "reason": "Disciplinary sanction remitted to INPS, not a wage owed to employee; not a CCNL pay benefit."
     },
     {
       "institute": "vehicle_liability",
@@ -840,11 +984,11 @@
     },
     {
       "institute": "fixed_term_conditions",
-      "clause": "Art. 41",
+      "clause": "Art. 41 cc. 1-10, 12-13, 17-19",
       "text": 0,
       "page": 42,
       "quote": "L'apposizione del termine è priva di effetto",
-      "reason": "Contract eligibility and written-form requirements, not an economic rule."
+      "reason": "Grounds, limits, form, information and interval of the fixed term, no amount; cc. 11 and 14-16 have their own rows."
     },
     {
       "institute": "agency_work",

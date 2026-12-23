@@ -190,6 +190,9 @@ class SupplementBand(BaseModel):
             the event takes, chosen apart from it (Gomma Plastica art. 12 c.
             5: a fixed amount by level for each night shift besides the 28%);
             ``False`` for the band of the work.
+        sunday_apart: Whether the same night hours have a row of their own
+            on a Sunday, as festive night work: an ordinary night event on a
+            Sunday is then paid with a notice naming the right one.
         tfr: Whether its pay enters the TFR base, in place of what
             :class:`~ccnl_engine.working_time.tfr.models.SupplementTfrRule`
             says of the premiums; ``None`` takes the rule.
@@ -217,6 +220,7 @@ class SupplementBand(BaseModel):
     periodic_shift_rate: Decimal | None = Field(default=None, ge=0, le=1)
     no_premium_days: tuple[str, ...] = ()
     added: bool = False
+    sunday_apart: bool = False
     premium_on_actual_pay: bool = False
     tfr: SupplementTfr | None = None
     provenance: RuleProvenance
