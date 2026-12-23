@@ -23,14 +23,18 @@
       "variant": "variable_monthly_divisor",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 45"
+        "section": "Art. 45; Art. 81"
       },
       "discriminant": "variable_monthly_divisor",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.absence_rules",
       "calculation": "absence",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle uses daily divisor 26, whereas Art.45 deductions use monthly pay / scheduled hours; correct and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_tessile_smi[a day of July]",
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_tessile_smi[all July but a day]",
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_tessile_smi[a week of February]"
+      ],
+      "remediation": "Recheck the clause at the next renewal."
     },
     {
       "id": "annual_leave_abolished_holidays_32_30",
