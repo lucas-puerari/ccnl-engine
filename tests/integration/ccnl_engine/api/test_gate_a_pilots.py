@@ -122,6 +122,13 @@ def _not_production(ccnl_id: str) -> frozenset[Blocker]:
 #: is not complete in the completeness report is ``reviewed``, not
 #: production, so operational mode does not pay it.
 _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
+    # Production, but the minimo of level 3 before November 2026 is under the
+    # INPS minimum of the month: the base of the quattordicesima stays open.
+    "autoscuole-unasca": frozenset({
+        ("calculation_issue", "inps_employee", "minimum_base_undetermined"),
+        ("calculation_issue", "inps_employer", "minimum_base_undetermined"),
+        ("missing_rule", "inps_employee", "inps_minimum_base_undetermined"),
+    }),
     "chimica-farmaceutica-federchimica": _not_production(
         "chimica-farmaceutica-federchimica"
     ),
@@ -153,6 +160,7 @@ _SURTAX_PRIOR_THRESHOLD: Final[frozenset[Blocker]] = frozenset({
 #: Pilots whose middle level stays under Milan's exemption threshold: the
 #: comunale is a provisional zero.
 _UNDER_MILAN_THRESHOLD: Final = frozenset({
+    "autoscuole-unasca",
     "turismo-federalberghi",
     "pubblici-esercizi-fipe-angem",
     "studi-professionali-confprofessioni",

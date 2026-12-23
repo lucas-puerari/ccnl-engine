@@ -55,15 +55,16 @@ Totals matched against any independent output (provider packets, real or generat
 - `pubblici-esercizi-fipe-angem`: base_salary
 - `turismo-federalberghi`: base_salary, gross, tfr
 
-Employer cost has no independent comparison for no CCNL among the `production` CCNLs.
+Employer cost has no independent comparison for `autoscuole-unasca` among the `production` CCNLs.
 
 Proof of each total of the `production` CCNLs: `independent` (a provider output matched it), `explained` (a provider packet explained the difference), `hand oracle`, `source-linked`, or a dash for none.
 
 | CCNL | base_salary | gross | employee_contributions | employer_contributions | tax | net | tfr | employer_cost |
 |---|---|---|---|---|---|---|---|---|
+| `autoscuole-unasca` | source-linked | hand oracle | hand oracle | hand oracle | independent | explained | independent | hand oracle |
 | `turismo-federalberghi` | independent | independent | explained | explained | explained | explained | independent | explained |
 
-Totals with an independent match: 3 of 8; net 0 of 1; employer cost 0 of 1.
+Totals with an independent match: 5 of 16; net 0 of 2; employer cost 0 of 2.
 
 <!-- validation-summary:end -->
 
@@ -72,7 +73,7 @@ Totals with an independent match: 3 of 8; net 0 of 1; employer cost 0 of 1.
 | CCNL | Readiness | Source | Cycle | Relationship | Variables | Thresholds | Totals | Components | Rates and rules | Outcome | Last review | Review due |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `alimentari-federalimentare` | reviewed | primary | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 16-50, trattamento integrativo and somma esente bands | base_salary (source-linked), employee_contributions (hand oracle), employer_contributions (hand oracle), employer_cost (hand oracle), gross (hand oracle), net (hand oracle), tax (hand oracle), tfr (hand oracle) | — | — | match | 2026-12-23 | 2027-04-30 |
-| `autoscuole-unasca` | reviewed | payslip generated on fictitious data, primary, validation packet | ordinary month | permanent, full time | — | — | base_salary (source-linked), gross (source-linked), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (source-linked) | — | explained variance, match | 2026-12-23 | 2027-01-31 |
+| `autoscuole-unasca` | production | payslip generated on fictitious data, primary, validation packet | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 50, holidays on a Saturday or a Sunday, tranche of November, trattamento integrativo and somma esente bands | base_salary (source-linked), employee_contributions (hand oracle), employer_contributions (hand oracle), employer_cost (hand oracle), gross (hand oracle), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (source-linked) | — | explained variance, match | 2026-12-23 | 2027-01-31 |
 | `aziende-termali-federterme` | exploratory | primary | ordinary month | permanent, full time | — | — | base_salary (source-linked), gross (source-linked) | fixed_allowances (source-linked) | — | match | 2026-12-23 | — |
 | `chimica-farmaceutica-federchimica` | reviewed | primary | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 16-50, minimo tranche of July, trattamento integrativo and somma esente bands | base_salary (source-linked), employee_contributions (hand oracle), employer_contributions (hand oracle), employer_cost (hand oracle), gross (hand oracle), net (hand oracle), tax (hand oracle), tfr (hand oracle) | — | — | match | 2026-12-23 | 2027-04-30 |
 | `commercio-confcommercio` | reviewed | payslip or official example, primary, real payslip, validation packet | conguaglio, extra month, ordinary month, termination | permanent, full time, permanent, hours not stated | — | headcount 10, headcount 50, headcount 60, headcount above 15, provincial element in force, tranche of November, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (hand oracle), employer_contributions (hand oracle), employer_cost (hand oracle), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (provider output) | employee_inps_rate (provider output) | engine bug fixed, explained variance, match | 2026-12-23 | 2027-03-31 |
