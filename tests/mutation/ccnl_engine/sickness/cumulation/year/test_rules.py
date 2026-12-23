@@ -8,8 +8,10 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
+from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
 from ccnl_engine.sickness.comporto.models import ComportoBand, ComportoWindow
+from ccnl_engine.sickness.cumulation.handlers import UNSUMMED, year_issues
 from ccnl_engine.sickness.cumulation.rules import SicknessWorker
 from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
 from ccnl_engine.sickness.integration.condition.models import CarenzaByEvent
@@ -396,3 +398,86 @@ def test_a_window_may_count_days_back(
 
     assert window.first_day(day) == first
     assert year.window_days(window, day) == counted
+
+
+_TEN_MONTHS = SicknessRules(
+    carenza_integration_rate=_ONE,
+    full_pay_integration_rate=_ONE,
+    comporto_per_illness=True,
+    comporto_bands=(
+        ComportoBand(seniority_months_from=0, comporto_months=10),
+        ComportoBand(seniority_months_from=120, comporto_months=12),
+    ),
+)
+_JANUARY = _episode("january", date(2026, 1, 5), 1)
+
+
+@pytest.mark.parametrize(
+    ("start", "earlier", "relapse_of", "limit"),
+    [
+        (date(2026, 2, 1), (), None, 303),
+        (date(2025, 12, 1), (), None, 304),
+        (date(2026, 2, 1), (_JANUARY,), None, 303),
+        (date(2026, 2, 1), (_JANUARY,), "january", 304),
+    ],
+    ids=["february", "over-two-years", "another-illness", "relapse"],
+)
+def test_the_months_of_each_illness_run_from_its_first_day(
+    start: date,
+    earlier: tuple[SicknessEpisode, ...],
+    relapse_of: str | None,
+    limit: int,
+) -> None:
+    """Ten months from 1 February are 303 days, from 1 December or 5 January 304."""
+    episode = _episode("long", start, 400, relapse_of=relapse_of)
+    year = _year(episode, *earlier, rules=_TEN_MONTHS)
+
+    past = [year.day(n, start).beyond_comporto for n in (limit, limit + 1)]
+
+    assert year.limit == limit
+    assert past == [False, True]
+
+
+@pytest.mark.parametrize(
+    ("ended", "relapse_of", "rules", "unsummed"),
+    [
+        (date(2025, 6, 1), None, _TEN_MONTHS, False),
+        (date(2025, 6, 2), None, _TEN_MONTHS, True),
+        (date(2025, 6, 2), "past", _TEN_MONTHS, False),
+        (date(2025, 6, 2), None, _RULES, False),
+    ],
+    ids=["a-year-before", "within-the-year", "relapse", "no-months"],
+)
+def test_another_illness_of_the_last_twelve_months_is_reported(
+    ended: date, relapse_of: str | None, rules: SicknessRules, unsummed: bool
+) -> None:
+    """The twelve months before 1 June 2026 open on 2 June 2025."""
+    past = _episode("past", ended, 1)
+    episode = _episode("now", date(2026, 6, 1), 3, relapse_of=relapse_of)
+
+    issues = year_issues(episode, _year(episode, past, rules=rules))
+
+    assert [i.code for i in issues] == ([UNSUMMED] if unsummed else [])
+    if unsummed:
+        assert issues[0].status is CalculationStatus.PROVISIONAL
+        assert issues[0].message == (
+            "sickness episode 'now': the CCNL does not state how several illnesses "
+            "add up; the run does not add those of the last twelve months"
+        )
+
+
+@pytest.mark.parametrize("days", [303, 304])
+def test_an_unknown_seniority_past_the_months_of_the_first_band(days: int) -> None:
+    """The second band could keep the job past the 303 days from 1 February."""
+    year = _year(_episode("long", date(2026, 2, 1), days), rules=_TEN_MONTHS)
+
+    assert year.seniority_reach is (days > 303)
+
+
+@pytest.mark.parametrize(("days", "months"), [(None, None), (180, 6)])
+def test_a_band_states_days_or_months(days: int | None, months: int | None) -> None:
+    """Neither and both are refused."""
+    with pytest.raises(ValidationError, match="either comporto_days or"):
+        ComportoBand(
+            seniority_months_from=0, comporto_days=days, comporto_months=months
+        )

@@ -344,6 +344,27 @@
           "Both terms of the operai are working days and the Saturday of a short week is one of them: a day is a sixth of the week on any week.",
           "The earlier note left the clause out for want of a start and of the resignation terms: the page has both."
         ]
+      },
+      {
+        "id": "2026-12-22-ai-cinema-audiovisivi-industria-notice-five-years",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 2 of the Testo unificato (PDF p. 50, page image): the row of the impiegati and the fonici with exactly five years of service.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+            "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+          }
+        ],
+        "findings": [
+          "The day of the fifth year took the row 'fino a 5 anni' for either party, while 'da 5 a 10 anni' names it too. A dismissal on that day now takes the longer notice; a resignation keeps the shorter."
+        ]
       }
     ]
   },
@@ -2628,7 +2649,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/contratti-collettivi/ccnl.aspx?c=153",
     "verification_status": "unverified",
-    "source_hash": "1cb8f68cbc1d9be744b36bb35585393135f59213741d6111784ce588207abe60",
+    "source_hash": "2b7cffeec354e2e69c28faa847e1259596ea9b5dfccc2150b3e5842d0a5bd334",
     "published_at": "2026-09-18",
     "source_type": "commercial_secondary"
   },
@@ -3543,9 +3564,10 @@
           "causes": [
             "dismissal"
           ],
-          "up_to_months": 60,
+          "up_to_months": 59,
           "months": 2,
-          "starts": "first_or_sixteenth"
+          "starts": "first_or_sixteenth",
+          "completed_months": true
         },
         {
           "levels": [
@@ -3582,12 +3604,13 @@
           "causes": [
             "dismissal"
           ],
-          "up_to_months": 60,
+          "up_to_months": 59,
           "months": 2,
           "roles": [
             "fonico"
           ],
-          "starts": "first_or_sixteenth"
+          "starts": "first_or_sixteenth",
+          "completed_months": true
         },
         {
           "levels": [
@@ -3626,13 +3649,14 @@
           "causes": [
             "dismissal"
           ],
-          "up_to_months": 60,
+          "up_to_months": 59,
           "months": 1,
           "days": 15,
           "categories": [
             "impiegato"
           ],
-          "starts": "first_or_sixteenth"
+          "starts": "first_or_sixteenth",
+          "completed_months": true
         },
         {
           "levels": [
@@ -3675,12 +3699,13 @@
           "causes": [
             "dismissal"
           ],
-          "up_to_months": 60,
+          "up_to_months": 59,
           "months": 1,
           "categories": [
             "impiegato"
           ],
-          "starts": "first_or_sixteenth"
+          "starts": "first_or_sixteenth",
+          "completed_months": true
         },
         {
           "levels": [
@@ -3920,7 +3945,7 @@
           "section": "Art. 2 - Preavviso",
           "quote": "Operai [...] può aver luogo in qualsiasi giorno della settimana con un preavviso, da notificarsi per iscritto, della durata di 15 giorni lavorativi. Per gli operai con anzianità di servizio superiore a 5 anni, la durata del preavviso sarà pari a 30 giorni lavorativi. [...] in caso di adozione della settimana corta, il sabato o l'eventuale seconda giornata non lavorati saranno considerati giorni lavorativi. [...] Impiegati [...] I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. In caso di dimissioni i termini di preavviso qui di seguito Indicati sono ridotti alla metà. [...] In via eccezionale ai soli fonici è riconosciuto un preavviso pari a quello fissato per il 6° livello."
         },
-        "transformation": "Read on the page images. Operai, either party, any day: 15 working days up to 5 years, 30 over, Monday to Saturday on any week, each a sixth of the weekly hours (saturday_counts), so 15 and 30 twenty-sixths of the month. Impiegati from the next 1st or 16th, up to 5 years, 5 to 10, over 10: 6 to 7S 2, 4, 5 months; 5 and 5S 1 1/2, 2 1/2, 4; 1 to 4S 1, 2, 3; a resignation owes half, a month of 30 days and a half day dropped (22 days, 1 month and 7 days). The fonici (role fonico) of levels 5 and 5S, the only ones below the 6th the classification places them in (pp. 7-8), take the terms of the 6th, halved too on a resignation. Quadri follow the impiegati (p. 9). Levels 1 to 5S hold operai and impiegati (capisquadra at the 5th, p. 7): the category selects the table. The article does not say whether the indemnity enters the TFR base: tfr_base unset, out of it.",
+        "transformation": "Read on the page images. Operai, either party, any day: 15 working days up to 5 years, 30 over, Monday to Saturday on any week, each a sixth of the weekly hours (saturday_counts), so 15 and 30 twenty-sixths of the month. Impiegati from the next 1st or 16th, 'fino a 5 anni', 'da 5 a 10 anni', 'oltre i 10': 6 to 7S 2, 4, 5 months; 5 and 5S 1 1/2, 2 1/2, 4; 1 to 4S 1, 2, 3; a resignation owes half, a month of 30 days and a half day dropped (22 days, 1 month and 7 days). The fonici (role fonico) of levels 5 and 5S, the only ones below the 6th the classification places them in (pp. 7-8), take the terms of the 6th, halved too on a resignation. Quadri follow the impiegati (p. 9). Levels 1 to 5S hold operai and impiegati (capisquadra at the 5th, p. 7): the category selects the table. The article does not say whether the indemnity enters the TFR base: tfr_base unset, out of it. Exactly five years are in both the first and the second row: the longer notice for a dismissal, whose first bands end at 59 completed months, and the shorter for a resignation, each the reading that favours the worker (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)); the opposite one keeps the day of the fifth year in the first row for both.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",

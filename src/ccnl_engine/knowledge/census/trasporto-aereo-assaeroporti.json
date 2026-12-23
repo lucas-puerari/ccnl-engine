@@ -178,9 +178,14 @@
       "discriminant": "edr",
       "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].fixed_allowances[EDR]",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].fixed_allowances[EDR]; add collected source-specific scenario to establish implementation."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_assaeroporti_edr_text.py::test_the_table_of_the_edr",
+        "tests/knowledge/ccnl_engine/compensation/test_assaeroporti_edr_text.py::test_twelve_months_and_no_other_institute",
+        "tests/knowledge/ccnl_engine/compensation/test_assaeroporti_edr_text.py::test_the_edr_is_in_the_tfr_base",
+        "tests/knowledge/ccnl_engine/compensation/test_assaeroporti_edr_text.py::test_a_part_time_takes_its_share"
+      ],
+      "remediation": "Arts. G22 cc. 1-2; recheck at the next renewal."
     },
     {
       "id": "base_salary_edrn",

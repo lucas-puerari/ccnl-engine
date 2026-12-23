@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pay_item.services import _ZERO
+from ccnl_engine.sickness.base.normal.rules import episode_share
 from ccnl_engine.sickness.base.rules import (
     episode_daily_base,
     indemnified_days,
@@ -115,18 +116,24 @@ class EpisodePay:
         return sum((u for s, u in pairs if s.kind is kind), _ZERO)
 
 
-def _grossed(share: Decimal, rules: SickPayRules, terms: SicknessTerms) -> Decimal:
+def _grossed(
+    share: Decimal,
+    rules: SickPayRules,
+    terms: SicknessTerms,
+    counted: Decimal = Decimal(1),
+) -> Decimal:
     """Return the INPS share as gross pay, for a CCNL of the net daily pay.
 
     The INPS indemnity bears no contributions, the company integration does:
     on the net basis the share is divided by one less the worker's INPS rate.
+    ``counted`` is the part of it the CCNL sets against the integration.
 
     Returns:
-        ``share`` on the gross basis, grossed up on the net one.
+        The counted share on the gross basis, grossed up on the net one.
     """
     if not rules.ccnl.net_basis:
-        return share
-    return money(share / (1 - terms.employee_rate))
+        return money(share * counted)
+    return money(share * counted / (1 - terms.employee_rate))
 
 
 def _inps_share(
@@ -159,6 +166,7 @@ def _segment_pay(
     excluded: bool,
     inps_base: Decimal | None = None,
     treatment: Decimal = _ZERO,
+    counted: Decimal = Decimal(1),
 ) -> tuple[Decimal, Decimal, Decimal]:
     """Return the INPS advance, integration and carenza pay of one segment.
 
@@ -166,7 +174,8 @@ def _segment_pay(
     pays. Direct INPS payments are not advanced. Employer shares add to INPS.
     ``treatment`` is the CCNL pay of the days with an agreed diaria
     (:func:`~ccnl_engine.sickness.pay.agreed.rules.treatment_pay`): the worker
-    receives no less.
+    receives no less.  ``counted`` is the part of the INPS share the CCNL
+    sets against the integration.
 
     Returns:
         ``(inps, integration, carenza)`` of the segment.
@@ -202,7 +211,7 @@ def _segment_pay(
         # A share of the pay of its own (Pubblici esercizi art. 250 c. 3):
         # it makes up no INPS shortfall.
         return advanced, money(base * segment.employer_rate), _ZERO
-    insurer = share if gross else _grossed(share, *rules)
+    insurer = share if gross else _grossed(share, *rules, counted)
     reduced = reduced_integration(segment, rules[0].ccnl, base, insurer)
     integration = max(_ZERO, worker - insurer) if reduced is None else reduced
     return advanced, integration, _ZERO
@@ -235,6 +244,11 @@ def episode_pay(
     absence = inps = integration = carenza = _ZERO
     excluded = rules.ccnl.apprentices_excluded and terms.apprentice
     inps_base = episode_daily_base(episode, terms)
+    counted_part = (
+        episode_share(episode, terms, chain, inps_base)
+        if rules.ccnl.normal_pay_indemnity
+        else Decimal(1)
+    )
     counted = terms.counted
     before = month_quota(chain, counted, quota.divisor)
     hourly_spec = (
@@ -256,6 +270,7 @@ def episode_pay(
                 treatment=treatment_pay(
                     segment, episode, rules, terms, base, unit / quota.divisor
                 ),
+                counted=counted_part,
             )
         paid = hourly_segment_pay(
             paid,

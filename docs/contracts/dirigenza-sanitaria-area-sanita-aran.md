@@ -54,7 +54,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-02-27 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2024-01-01 |
 
 ## Review history
@@ -66,6 +66,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: travel.<br>Left out: bands[0:night]: quote skipped; bands[1:holiday]: quote skipped; none.shift_work: skipped. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday], none.shift_work.<br>Left out: travel: kind expenses_only applied by hand. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Retribuzione di posizione (art. 14 and 17 CCNL 27.2.2026) and its TFS/TFR relevance; overtime rates of art. 31 CCNL 23.1.2024 and art. 8 CCNL 27.2.2026; TFR relevance of the indennità di direzione di struttura complessa. | corrected | The overtime rate of 34.73 (notturno o festivo) was bound to night_holiday only: night and holiday overtime had no band and the notturno-festivo rate of 40.07 was missing. Three bands now, as art. 8 c. 3.<br>The overtime rates started on 2026-03-01 without provenance: the rates of art. 31 c. 3 CCNL 23.1.2024 (28.72, 32.33, 37.14) apply from 1 February 2024, the month after its signature.<br>The retribuzione di posizione is graded by the Azienda within the ranges of art. 14: the caller states the amount in godimento as a non-absorbable individual element on 13 months in the TFR base (INPDAP nota operativa n. 32/2008).<br>The indennità di direzione di struttura complessa was out of the TFR base; INPDAP nota operativa n. 32/2008 lists it as utile ai fini IPS and TFR. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Art. 20 cc. 4 and 9 (PDF pp. 27-28), with arts. 41 and 59 of the CCNL of 23 January 2024: the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva). | corrected | The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause reaches the pay by reference to a list without the 13th: the rateo rests on the civil code, and the opposite reading is written next to it. The amount does not change. |
 
 ## Salary table
 

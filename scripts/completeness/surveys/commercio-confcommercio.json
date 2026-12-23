@@ -89,7 +89,7 @@
     {
       "id": "leave",
       "variant": "all",
-      "clause": "Art. 26; Art. 29; Art. 30; Art. 31; Art. 33; Art. 133; Art. 135; Art. 136; Art. 140; Art. 141; Art. 142; Art. 144; Art. 145; Art. 161; Art. 162; Art. 163; Art. 164; Art. 167; Art. 203; Allegato 9; Appendice 1 – Accordo interconfederale RSU – Art. 8; Appendice 3 – Avviso comune Società Europea – Art.",
+      "clause": "Art. 26; Art. 29; Art. 30; Art. 31; Art. 33; Art. 133; Art. 135; Art. 136; Art. 140; Art. 141; Art. 142; Art. 144; Art. 145; Art. 161; Art. 162; Art. 163; Art. 164; Art. 167; Art. 203; Allegato 9; Appendice 1 – Accordo interconfederale RSU – Art. 7 – Bis; Appendice 1 – Accordo interconfederale RSU – Art. 8; Appendice 1 – Regolamento elettorale RSU – Art. 20 Bis; Appendice 3 – Avviso comune Società Europea – Art.",
       "text": 0,
       "page": 51,
       "quote": "25, hanno diritto, per l’espletamento del loro man- dato, a permessi retribuiti. Il diritto riconosciuto nel comma precedente spetta: a) ad un dirigente per ciascuna Rappresentanza Sindacale Azien- dale ne",
@@ -898,6 +898,17 @@
       "quote": "avrà diritto di ottenere in sostituzione del riposo, una licenza corrispondente ai giorni di ri- poso non fruiti, con facoltà di trasferirsi in famiglia a spese della ditta. L’Operatore di V",
       "requirement_ids": [
         "leave_operatori_vendita"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "operatori_vendita_union",
+      "clause": "Protocollo aggiuntivo 1 – Operatori di vendita – Art. 23",
+      "text": 0,
+      "page": 507,
+      "quote": "Ai suddetti dirigenti saranno concessi, per il disimpegno delle loro funzioni, permessi nella misura di quattro giorni all’anno.",
+      "requirement_ids": [
+        "union_leave_operatori_vendita"
       ]
     },
     {
@@ -3414,14 +3425,6 @@
       "quote": "Dichiarazione a verbale Le Organizzazioni stipulanti dichiarano che, in coerenza con la politica sindacale in atto, nel corso della vigenza del presente contratto non saranno stipulati accordi provinciali o set"
     },
     {
-      "institute": "diritti_sindacali",
-      "clause": "Protocollo aggiuntivo 1 – Operatori di vendita – Art. 23",
-      "reason": "rappresentanza e procedure sindacali, nessun importo individuale",
-      "text": 0,
-      "page": 506,
-      "quote": "Art. 23 – Diritti sindacali Fermo restando quanto previsto nell’Accordo Interconfederale del 27 luglio 1994, che le parti riconfermano integralmente, la disci- plina relativa ai diritti sindacali dell’Operatore"
-    },
-    {
       "institute": "tentativo_di_conciliazione_presso_itl",
       "clause": "Protocollo aggiuntivo 1 – Operatori di vendita – Art. 24",
       "reason": "norma organizzativa o procedurale, senza misura economica o monte ore di retribuzione",
@@ -3630,14 +3633,6 @@
       "quote": "Art. 7 – Numero dei componenti R.S.U. Fermo restando quanto previsto dal Protocollo del 23 luglio 1993, sotto il titolo rappresentanze sindacali, al punto b) (vincolo della parità di costi per le aziende), il n"
     },
     {
-      "institute": "fermo_restando_quanto_previsto_dal_successivo_art_8_e_ai_sensi",
-      "clause": "Appendice 1 – Accordo interconfederale RSU – Art. 7 – Bis",
-      "reason": "rappresentanza e procedure sindacali, nessun importo individuale",
-      "text": 0,
-      "page": 536,
-      "quote": "Art. 7 – Bis Fermo restando quanto previsto dal successivo art. 8 e ai sensi dell’art. 23 della legge 20 maggio 1970, n. 300, i componenti delle R.S.U. hanno diritto, per l’espletamento del loro mandato, a per"
-    },
-    {
       "institute": "compiti_e_funzioni",
       "clause": "Appendice 1 – Accordo interconfederale RSU – Art. 9",
       "reason": "rappresentanza e procedure sindacali, nessun importo individuale",
@@ -3836,14 +3831,6 @@
       "text": 0,
       "page": 544,
       "quote": "Art. 20 – L’intervento della legge A conclusione del presente accordo tra FILCAMS, FISASCAT e UILTUCS e la Confcommercio, le Parti, riconfermando il valore della libertà sindacale e dell’autonomia negoziale, si"
-    },
-    {
-      "institute": "disposizioni_varie",
-      "clause": "Appendice 1 – Regolamento elettorale RSU – Art. 20 Bis",
-      "reason": "rappresentanza e procedure sindacali, nessun importo individuale",
-      "text": 0,
-      "page": 544,
-      "quote": "Art. 20 Bis – Disposizioni varie I membri del Comitato elettorale, gli scrutatori, i componenti del seggio elettorale, i componenti sindacali del Comitato dei garanti, qualora in forza all’unità produttiva, dov"
     },
     {
       "institute": "clausole_per_la_provincia_autonoma_di_bolzano",

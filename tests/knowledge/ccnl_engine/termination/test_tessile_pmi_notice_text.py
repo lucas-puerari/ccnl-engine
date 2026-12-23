@@ -7,7 +7,9 @@ Read on the page images, either party:
 - intermedi (art. 8, p. 17): 1, 1 and a half, 2 months up to 5 years, up to
   10, over 10; impiegati and quadri (art. 12, p. 20): 8-7 2, 3, 4; 6-5 1 and
   a half, 2, 3; 4-3-2 1, 1 and a half, 2; both from the middle or the end of
-  the month;
+  the month.  The impiegati have "fino a 5 anni" and "da 5 a 10 anni", the
+  intermedi "da oltre 5": the day of the fifth year of an impiegato takes the
+  longer notice on a dismissal and the shorter on a resignation;
 - one month more for a resignation after a certified training;
 - fixed term (art. 30, p. 5): half for a resignation before the term, the
   month of a training included, the operai at their whole weeks and no more,
@@ -79,9 +81,10 @@ def test_the_months_of_the_impiegati(cause: TerminationCause) -> None:
     """Each cell of the table of art. 12, the bis with their level."""
     low, mid = ((1, 0), (1, 15), (2, 0)), ((1, 15), (2, 0), (3, 0))
     high = ((2, 0), (3, 0), (4, 0))
+    first = 59 if cause is _D else 60
 
     assert {
-        lv: tuple(length(_ID, lv, m, _IM, cause) for m in (60, 120, 121))
+        lv: tuple(length(_ID, lv, m, _IM, cause) for m in (first, 120, 121))
         for lv in ("8", "7", "6", "5", "4", "4s", "3bis", "3", "2bis", "2")
     } == {
         "8": high,
@@ -255,3 +258,40 @@ def test_the_indemnity_is_in_the_tfr_base() -> None:
     worked = tfr_quota(terminate(_OPERAIO, _ACT, just_cause=True))
 
     assert paid - worked == Decimal("65.34")
+
+
+@pytest.mark.parametrize(
+    ("level", "roles", "dismissal", "resignation"),
+    [
+        ("7", frozenset(), ("2", "3", "3"), ("2", "2", "3")),
+        ("6", frozenset(), ("1.5", "2", "2"), ("1.5", "1.5", "2")),
+        ("5", frozenset(), ("1.5", "2", "2"), ("1.5", "1.5", "2")),
+        ("4", frozenset(), ("1", "1.5", "1.5"), ("1", "1", "1.5")),
+        ("5", _INTERMEDIO, ("1", "1", "1.5"), ("1", "1", "1.5")),
+    ],
+    ids=["seventh", "sixth", "fifth", "fourth", "intermedio"],
+)
+def test_the_day_of_the_fifth_year(
+    level: str,
+    roles: frozenset[str],
+    dismissal: tuple[str, ...],
+    resignation: tuple[str, ...],
+) -> None:
+    """Hired on 10 March 2021: acts of 9, 10 and 11 March 2026, in months."""
+    leaver = Leaver(_ID, level, date(2021, 3, 10), _IM, roles=roles)
+    acts = [date(2026, 3, d) for d in (9, 10, 11)]
+    due = [decision(terminate(leaver, a), "notice_indemnity_due") for a in acts]
+    owed = [
+        decision(
+            terminate(leaver, a, _R, training_hours=Decimal(0)),
+            "notice_withheld_from_worker",
+        )
+        for a in acts
+    ]
+
+    assert [d.inputs["indemnity_months"] for d in due] == [
+        Decimal(m) for m in dismissal
+    ]
+    assert [d.inputs["indemnity_months"] for d in owed] == [
+        Decimal(m) for m in resignation
+    ]

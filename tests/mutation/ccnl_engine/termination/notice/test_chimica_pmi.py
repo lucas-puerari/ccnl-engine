@@ -1,7 +1,8 @@
 """Chimica PMI art. 62: notice by group and area; training adds a month.
 
 Renewal of 23 February 2026: "i termini di preavviso sono incrementati di n.
-1 mese, fatta salva la rinuncia da parte dell'azienda."
+1 mese, fatta salva la rinuncia da parte dell'azienda."  Art. 77: "Il presente
+CCNL decorre dalla data del 01.01.2026".
 """
 
 from __future__ import annotations
@@ -29,6 +30,7 @@ from ccnl_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     NoPensionFund,
+    Permanent,
     SeniorityFact,
     SenioritySource,
 )
@@ -36,6 +38,7 @@ from ccnl_engine.termination.notice.service.rules import service_band
 from ccnl_engine.termination.notice.services import NoticeTerms
 
 if TYPE_CHECKING:
+    from ccnl_engine import PeriodResult
     from ccnl_engine.termination.notice.band.models import NoticeBand
 
 _R, _D = TerminationCause.RESIGNATION, TerminationCause.DISMISSAL
@@ -97,7 +100,8 @@ def test_the_band_by_group_and_area(
     [
         (Decimal(8), date(2026, 3, 2), 2),
         (Decimal(0), date(2026, 3, 2), 1),
-        (Decimal(8), date(2026, 2, 20), 1),
+        (Decimal(8), date(2026, 1, 1), 2),
+        (Decimal(8), date(2025, 12, 31), 1),
     ],
 )
 def test_training_adds_a_month_from_the_renewal(
@@ -127,6 +131,7 @@ def test_the_end_of_an_apprenticeship_gives_one_month() -> None:
             employment=Employment(
                 ccnl_id="chimica-affini-pmi-unionchimica",
                 level_code="C",
+                category=WorkerCategory.OPERAIO,
                 contract_type=Apprentice(
                     months_elapsed=35,
                     track="professionalizzante_C_H",
@@ -152,3 +157,74 @@ def test_the_end_of_an_apprenticeship_gives_one_month() -> None:
     assert [limit.id for limit in result.assurance.limitations] == [
         "chimica-affini-pmi-unionchimica/apprentice_notice_during_training"
     ]
+
+
+def _dismissed(level: str, category: WorkerCategory | None) -> PeriodResult:
+    """Return the March 2026 run of a worker hired in 2024, dismissed at once.
+
+    Returns:
+        The result of the run.
+    """
+    ended = date(2026, 3, 31)
+    return PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=ended,
+            employment=Employment(
+                ccnl_id="chimica-affini-pmi-unionchimica",
+                level_code=level,
+                category=category,
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(_HIRED, ended, _D, False),
+                seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=NoPensionFund(),
+                tfr_treasury_fund=False,
+            ),
+            employer=EmployerProfile(headcount=Headcount(20)),
+            facts=PeriodFacts(events=(NoticeIndemnityEvent(ended),)),
+        )
+    )
+
+
+@pytest.mark.census("chimica-affini-pmi-unionchimica")
+@pytest.mark.parametrize(
+    ("level", "category", "last"),
+    [
+        ("B", WorkerCategory.OPERAIO, "2026-04-18"),
+        ("B", WorkerCategory.IMPIEGATO, "2026-04-15"),
+        ("C", WorkerCategory.OPERAIO, "2026-04-18"),
+        ("C", WorkerCategory.IMPIEGATO, "2026-04-15"),
+        ("D", WorkerCategory.OPERAIO, "2026-04-18"),
+        ("D", WorkerCategory.IMPIEGATO, "2026-04-30"),
+    ],
+    ids=[
+        "B-operaio",
+        "B-impiegato",
+        "C-operaio",
+        "C-impiegato",
+        "D-operaio",
+        "D-impiegato",
+    ],
+)
+def test_the_category_of_the_worker_sets_the_notice(
+    level: str, category: WorkerCategory, last: str
+) -> None:
+    """Art. 11 (p. 56) puts impiegati and operai in B, C and D.
+
+    Two years of service, from 1 April 2026: an operaio 15 working days,
+    Monday to Saturday without Easter Monday, an impiegato half a month at B
+    and C (I and II area), a month at D (III).
+    """
+    result = _dismissed(level, category)
+
+    (due,) = (d for d in result.decisions if d.reason_code == "notice_indemnity_due")
+    assert due.inputs["notice_last_day"] == last
+
+
+@pytest.mark.parametrize("level", ["B", "C", "D"])
+def test_the_notice_asks_for_a_category_not_stated(level: str) -> None:
+    """No indemnity and a question, not the terms of one of the two groups."""
+    result = _dismissed(level, None)
+
+    assert "notice_category_unknown" in {issue.code for issue in result.issues}
+    assert not [d for d in result.decisions if d.reason_code == "notice_indemnity_due"]
