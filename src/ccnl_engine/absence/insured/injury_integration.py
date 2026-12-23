@@ -115,6 +115,44 @@ def tops_up(rules: InjuryRules, injury_on: date, day: date) -> bool:
     return not held or held[-1].rate > 0
 
 
+def part_integration(
+    rules: InjuryRules,
+    pay: MonthPay,
+    injury_on: date,
+    span: tuple[date, date],
+    indemnified_pay: Decimal,
+    shares: dict[date, Decimal],
+    holidays: frozenset[date],
+) -> tuple[Decimal, frozenset[date]]:
+    """Return the top-up of the indemnified days, each holiday by itself.
+
+    The days of ``span`` are compared as a whole with what INAIL pays for
+    them (``shares``).  A holiday the CCNL pays as a day of its own is taken
+    out and compared alone: what INAIL pays for a Sunday is not set against it.
+
+    Returns:
+        The employer's top-up, rounded to cents, and the days it tops up.
+    """
+    target = integration_target(rules, pay, injury_on, *span, indemnified_pay)
+    if target is None:
+        return _ZERO, frozenset()
+    covered = {d: s for d, s in shares.items() if tops_up(rules, injury_on, d)}
+    alone: dict[date, Decimal] = {}
+    for day in holidays if rules.holiday is not None else ():
+        if not span[0] <= day <= span[1]:
+            continue
+        quota = pay.owed(day, day)
+        reached = integration_target(rules, pay, injury_on, day, day, quota) or _ZERO
+        share = pay.grossed(covered.pop(day, _ZERO), net_basis=rules.net_basis)
+        target -= reached
+        if reached > share:
+            alone[day] = reached - share
+    insurer = money(sum(covered.values(), _ZERO))
+    rest = money(max(target - pay.grossed(insurer, net_basis=rules.net_basis), _ZERO))
+    days = frozenset(covered) if rest else frozenset[date]()
+    return money(rest + sum(alone.values(), _ZERO)), days | alone.keys()
+
+
 def holiday_extra(
     rules: InjuryRules,
     rates: InjuryRates,
