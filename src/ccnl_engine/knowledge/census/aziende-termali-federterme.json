@@ -60,10 +60,10 @@
         "tests/knowledge/ccnl_engine/apprenticeship/test_termali_apprentices_text.py::test_the_two_halves_of_the_training[5-impiegato-9-1405.30]",
         "tests/knowledge/ccnl_engine/apprenticeship/test_termali_apprentices_text.py::test_the_two_halves_of_the_training[4-impiegato-11-1346.49]",
         "tests/knowledge/ccnl_engine/apprenticeship/test_termali_apprentices_text.py::test_the_two_halves_of_the_training[4-impiegato-12-1464.11]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_termali_apprentices_text.py::test_the_two_halves_of_the_training[4S-operaio-11-1464.11]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_termali_apprentices_text.py::test_the_two_halves_of_the_training[4S-operaio-12-1581.38]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_termali_apprentices_text.py::test_the_two_halves_of_the_training[3-impiegato-17-1581.38]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_termali_apprentices_text.py::test_the_two_halves_of_the_training[3-impiegato-18-1614.53]"
+        "tests/knowledge/ccnl_engine/apprenticeship/test_termali_apprentices_text.py::test_the_two_halves_of_the_training[4S-operaio-11-1346.49]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_termali_apprentices_text.py::test_the_two_halves_of_the_training[4S-operaio-12-1464.11]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_termali_apprentices_text.py::test_the_two_halves_of_the_training[3-impiegato-17-1464.11]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_termali_apprentices_text.py::test_the_two_halves_of_the_training[3-impiegato-18-1581.38]"
       ],
       "remediation": "Recheck art. 13 II h (PDF p. 23) at the next renewal: the levels of the two halves of the training"
     },
@@ -310,9 +310,11 @@
       "discriminant": "disciplinary suspension <= three days",
       "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.absence_rules",
       "calculation": "disciplinary_deduction",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Art. 62 II c (PDF p. 61), up to three days without pay: an AbsenceEvent deducts the hours, tests/mutation/ccnl_engine/personal_withholding/fine/test_hours_cap.py, but does not state its reason, so the three days are not checked. Check them when the event states a disciplinary suspension, then link the test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_termali_leaves_text.py::test_a_disciplinary_suspension_takes_its_days_off"
+      ],
+      "remediation": "Recheck art. 62 II c (PDF p. 61) at the next renewal: up to three working days without pay; the limit binds the employer and is declared in the notes, not checked"
     },
     {
       "id": "domestic_violence_leave_protected_worker",
@@ -344,9 +346,10 @@
       "calculation": "fourteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_extra_months_are_a_month_of_pay[fourteenth]"
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_extra_months_are_a_month_of_pay[fourteenth]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_the_ratei_of_a_fixed_term_count_in_twenty_sixths"
       ],
-      "remediation": "Recheck art. 37 I (PDF p. 47) at the next renewal: a month of pay in June, without the EDR of art. 83"
+      "remediation": "Recheck art. 37 I (PDF p. 47) at the next renewal: a month of pay in June, without the EDR of art. 83; the fixed terms count a part month in twenty-sixths (III)"
     },
     {
       "id": "health_funds_nonpayment_edr",
@@ -446,9 +449,9 @@
       "discriminant": "monthly wages more than 10 days overdue",
       "rule": "",
       "calculation": "late_pay_interest",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement official discount rate plus 2 percentage points on late wages; collect a specific test."
+      "remediation": "Art. 35 V (PDF p. 45): the interest, 2 points over the tasso ufficiale di sconto, runs when the pay is more than 10 days late. It follows from the day the employer pays, after the run: a late payment is outside the run, which computes the pay due. Recheck at the next renewal."
     },
     {
       "id": "night_work_impiegati",
@@ -1337,9 +1340,10 @@
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_extra_months_are_a_month_of_pay[thirteenth]"
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_extra_months_are_a_month_of_pay[thirteenth]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_the_ratei_of_a_fixed_term_count_in_twenty_sixths"
       ],
-      "remediation": "Recheck art. 37 I (PDF p. 47) at the next renewal: a month of pay at Christmas"
+      "remediation": "Recheck art. 37 I (PDF p. 47) at the next renewal: a month of pay at Christmas; the fixed terms count a part month in twenty-sixths (III)"
     },
     {
       "id": "thirteenth_month_parental_accrual",

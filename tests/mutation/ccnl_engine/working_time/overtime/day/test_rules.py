@@ -141,21 +141,25 @@ def test_the_supplementary_hours_say_nothing_of_the_day() -> None:
 @pytest.mark.parametrize(
     ("kind", "day", "rest_day", "expected"),
     [
-        (OvertimeKind.SUNDAY, _SUNDAY, Weekday.SUNDAY, [0, 3]),
+        (OvertimeKind.NIGHT_HOLIDAY, _SUNDAY, Weekday.SUNDAY, [0, 3]),
         (OvertimeKind.REST_DAY, _DAY, Weekday.SUNDAY, [0, 3]),
         (OvertimeKind.REST_DAY, _DAY, None, [0, 3]),
-        (OvertimeKind.SUNDAY, _SUNDAY, Weekday.MONDAY, [None, None]),
-        (OvertimeKind.SUNDAY, _SUNDAY, None, [None, None]),
-        (OvertimeKind.SUNDAY, _DAY, Weekday.SUNDAY, [None, None]),
+        (OvertimeKind.NIGHT_HOLIDAY, _SUNDAY, Weekday.MONDAY, [None, None]),
+        (OvertimeKind.NIGHT_HOLIDAY, _SUNDAY, None, [None, None]),
+        (OvertimeKind.NIGHT_HOLIDAY, _DAY, Weekday.SUNDAY, [None, None]),
+        (OvertimeKind.SUNDAY, _SUNDAY, Weekday.SUNDAY, [None, None]),
+        (OvertimeKind.NIGHT_SUNDAY, _SUNDAY, Weekday.SUNDAY, [None, None]),
         (OvertimeKind.WEEKDAY, _SUNDAY, Weekday.SUNDAY, [None, None]),
     ],
     ids=[
-        "sunday",
+        "rest-at-night",
         "rest",
         "rest-unknown",
         "other-rest",
         "unknown",
         "tuesday",
+        "ordinary-sunday",
+        "ordinary-sunday-night",
         "stated-as-weekday",
     ],
 )
@@ -169,7 +173,7 @@ def test_the_overtime_of_a_rest_day_is_all_its_work(
 
 def test_the_holiday_work_of_the_rest_day_comes_first() -> None:
     """8 h of holiday work: the overtime starts at 8; another date adds none."""
-    event = _event("2", OvertimeKind.SUNDAY, _SUNDAY)
+    event = _event("2", OvertimeKind.REST_DAY, _SUNDAY)
     work = HolidayWorkEvent(_SUNDAY, hours=Decimal(8))
     other = HolidayWorkEvent(date(2026, 3, 8), hours=Decimal(5))
     assert _worked(event, holiday=(work, other)) == [8]
@@ -190,7 +194,7 @@ def test_holiday_work_that_does_not_say_its_hours_places_nothing(
     work: tuple[HolidayWorkEvent, ...],
 ) -> None:
     """An amount alone, or two events that may be the same hours."""
-    assert _worked(_event("2", OvertimeKind.SUNDAY, _SUNDAY), holiday=work) == [None]
+    assert _worked(_event("2", OvertimeKind.REST_DAY, _SUNDAY), holiday=work) == [None]
 
 
 @pytest.mark.parametrize(("before", "expected"), [("22", 22), ("22.5", None)])

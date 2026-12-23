@@ -11,7 +11,8 @@ Hired in January 2018, paid in March 2026; the hour is the monthly pay over
 173.33: level 2 1,964.49 / 173.33 = 11.3338, level 3 1,730.46 / 173.33 =
 9.9836, level 4 1,627.86 / 173.33 = 9.3917.  The percentages are on the same
 without the EDR of 10.32, which c. XII does not list: 11.2743, 9.9241 and
-9.3321.  Two hours of overtime on Sunday 15 March:
+9.3321.  Two hours of overtime on Sunday 15 March,
+the day of the weekly rest:
 
 - level 4: operaio 18.783 + 9.3321 x 2 x 0.50 = 28.12, impiegato x 0.65 = 30.92;
 - level 3: 29.89 and 32.87; level 2: intermedio 33.94, impiegato 37.32.
@@ -38,7 +39,7 @@ pytestmark = pytest.mark.census("aziende-termali-federterme")
 _CCNL = "aziende-termali-federterme"
 _O, _I = WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO
 _NONE, _INT = frozenset[str](), frozenset({"intermedio"})
-_SUNDAY = OvertimeEvent(date(2026, 3, 15), Decimal(2), kind=OvertimeKind.SUNDAY)
+_SUNDAY = OvertimeEvent(date(2026, 3, 15), Decimal(2), kind=OvertimeKind.REST_DAY)
 _NIGHT = NightShiftEvent(date(2026, 3, 10), hours=Decimal(4))
 
 

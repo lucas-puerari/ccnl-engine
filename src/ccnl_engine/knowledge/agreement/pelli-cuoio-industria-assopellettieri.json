@@ -45,7 +45,7 @@
       },
       {
         "kind": "source",
-        "text": "LEVEL 1 (testo definitivo 22/12/2023, CNEL 20201, https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf, sha256 f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954): level 1 is no longer a classification level for permanent workers (art. 102), but art. 72 (PDF p. 106) keeps 'due livelli sotto quello di destinazione finale' in the first period, so an apprentice destined to the 3rd starts at level 1; apprentices destined to the 2nd 'dal 01 gennaio 2024 saranno inquadrati al livello di destinazione finale sin dal primo periodo' (modelled). The pelletteria table (art. 101, PDF p. 137) gives level 1 only up to 1,311.66 from 1/12/2023 and leaves the columns from 1/12/2024 and 1/12/2025 blank: the 1,345.76 and 1,379.86 of the file for those periods are not in the text, and pay the first period of an apprentice destined to the 3rd. The level 1 follows the increases of the other levels (+34.10 a tranche): 1,345.76 from 1/12/2024 and 1,379.86 from 1/12/2025 (maintainer decision of 2026-12-05)."
+        "text": "LEVEL 1 (testo definitivo 22/12/2023, CNEL 20201, https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf, sha256 f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954): level 1 is no longer a classification level for permanent workers (art. 102), but art. 72 (PDF p. 106) keeps 'due livelli sotto quello di destinazione finale' in the first period, so an apprentice destined to the 3rd starts at level 1; apprentices destined to the 2nd 'dal 01 gennaio 2024 saranno inquadrati al livello di destinazione finale sin dal primo periodo' (modelled). The pelletteria table (art. 101, PDF p. 137) gives level 1 only up to 1,311.66 from 1/12/2023 and leaves the columns from 1/12/2024 and 1/12/2025 blank: the 1,345.76 and 1,379.86 of the renewal signed on 26 May 2023 are not in this text, and pay the first period of an apprentice destined to the 3rd. The level 1 follows the increases of the other levels (+34.10 a tranche): 1,345.76 from 1/12/2024 and 1,379.86 from 1/12/2025 (maintainer decision of 2026-12-05). Source of both amounts: the renewal signed on 26 May 2023 (CNEL 20042, PDF p. 12)."
       },
       {
         "kind": "info",
@@ -541,7 +541,7 @@
           },
           {
             "valid_from": "2023-12-01",
-            "valid_until": null,
+            "valid_until": "2024-12-01",
             "value": "1311.66",
             "provenance": {
               "status": "verified",
@@ -568,6 +568,70 @@
                 "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
               },
               "transformation": "Read from the signed text."
+            }
+          },
+          {
+            "valid_from": "2024-12-01",
+            "valid_until": "2025-12-01",
+            "value": "1345.76",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-20042-pelli-ipotesi-2023-05-26",
+                  "title": "Ipotesi di rinnovo del CCNL per gli addetti alle industrie manifatturiere delle pelli e succedanei e ombrelli e ombrelloni, aprile 2023 - marzo 2026, Firenze 26 maggio 2023 (Assopellettieri, Femca-Cisl, Filctem-Cgil, Uiltec-Uil; CNEL 20042, scansione firmata)",
+                  "kind": "cnel",
+                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20042.pdf",
+                  "published_on": "2023-05-26",
+                  "sha256": "5aa86f7ef5da85398f35a5e16c55e04d6a1d0082eee60e566623bb04dffd013e"
+                },
+                "page": "12",
+                "section": "Art. 101, PELLETTERIA, table of the minimi, row of level 1",
+                "quote": "PELLETTERIA\nLivello | Minimi fino al 30/11/2023 | Minimi dal 1/12/2023 | Minimi dal 1/12/2024 | Minimi dal 1/12/2025\n1 | 1.277,56 € | 1.311,66 € | 1.345,76 € | 1.379,86 €"
+              },
+              "transformation": "Read from the signed renewal of 26 May 2023. The definitive text of 22 December 2023 (PDF p. 137) leaves these two cells blank, without saying why; level 1 is no longer a level of permanent workers (art. 102), and art. 72 (p. 106) still pays level 1 to the apprentice for the 3rd in the first period.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T14:27:04Z",
+                "effective_from": "2024-12-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T14:27:04Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-23-ai-pelli-level-1-minimo"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-12-01",
+            "valid_until": null,
+            "value": "1379.86",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-20042-pelli-ipotesi-2023-05-26",
+                  "title": "Ipotesi di rinnovo del CCNL per gli addetti alle industrie manifatturiere delle pelli e succedanei e ombrelli e ombrelloni, aprile 2023 - marzo 2026, Firenze 26 maggio 2023 (Assopellettieri, Femca-Cisl, Filctem-Cgil, Uiltec-Uil; CNEL 20042, scansione firmata)",
+                  "kind": "cnel",
+                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20042.pdf",
+                  "published_on": "2023-05-26",
+                  "sha256": "5aa86f7ef5da85398f35a5e16c55e04d6a1d0082eee60e566623bb04dffd013e"
+                },
+                "page": "12",
+                "section": "Art. 101, PELLETTERIA, table of the minimi, row of level 1",
+                "quote": "PELLETTERIA\nLivello | Minimi fino al 30/11/2023 | Minimi dal 1/12/2023 | Minimi dal 1/12/2024 | Minimi dal 1/12/2025\n1 | 1.277,56 € | 1.311,66 € | 1.345,76 € | 1.379,86 €"
+              },
+              "transformation": "Read from the signed renewal of 26 May 2023. The definitive text of 22 December 2023 (PDF p. 137) leaves these two cells blank, without saying why; level 1 is no longer a level of permanent workers (art. 102), and art. 72 (p. 106) still pays level 1 to the apprentice for the 3rd in the first period.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T14:27:04Z",
+                "effective_from": "2025-12-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T14:27:04Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-23-ai-pelli-level-1-minimo"
+              }
             }
           }
         ]
@@ -2423,7 +2487,7 @@
     "effective_until": null,
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
     "verification_status": "unverified",
-    "source_hash": "d784f7c2f635a0c2d7dd303a5ca77e0f872dca8a4ebfd2c9ad7bc271de9de796",
+    "source_hash": "17396e9e06dc618268017fd63d5640ba2224e084f86462a35e0eb2c97df75ecc",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -4451,6 +4515,31 @@
         ],
         "findings": [
           "Letter F names sickness and injury: the quota of the hours of the month is confirmed for them and stated in the sickness rule. No amount changes."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pelli-level-1-minimo",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The minimo of level 1 from 1 December 2024, read on the image of the renewal signed on 26 May 2023 (PDF p. 12), and the blank cells of the definitive text (p. 137).",
+        "independence": "same_process",
+        "checked": [
+          "levels.1.base_salary"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20042.pdf",
+            "sha256": "5aa86f7ef5da85398f35a5e16c55e04d6a1d0082eee60e566623bb04dffd013e"
+          },
+          {
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+          }
+        ],
+        "findings": [
+          "The review of 2026-12-05 wrote the two increases of level 1 in the note and not in the data, which stayed at 1,311.66: 1,345.76 from 1 December 2024 and 1,379.86 from 1 December 2025."
         ]
       }
     ]
