@@ -18,7 +18,7 @@ if TYPE_CHECKING:
     from ccnl_engine.working_time.models import TimeSupplements
 
 #: Code of the seniority increments in ``TimeSupplements.hourly_base_excluded``.
-_SENIORITY = "seniority"
+SENIORITY = "seniority"
 
 
 def base_record(
@@ -127,8 +127,8 @@ def components(
             if a.code == "CONTINGENZA" and not a.in_kind and not a.individual
         )
         return tuple(found)
-    if _SENIORITY not in excluded:
-        found.append((_SENIORITY, chain.seniority))
+    if SENIORITY not in excluded:
+        found.append((SENIORITY, chain.seniority))
     if method is HourlyBaseMethod.GROSS_INCL_ALLOWANCES:
         found.extend(
             (a.code, v)

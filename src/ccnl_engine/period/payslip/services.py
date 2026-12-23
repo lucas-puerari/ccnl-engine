@@ -99,7 +99,9 @@ def check_absences_within_pay(
         )
     msg = (
         f"unpaid absences deduct {deducted}, more than the pay of the "
-        f"run ({period_pay}): check the absence hours and hourly rate"
+        f"run ({period_pay}): check the absence hours and hourly rate; a month "
+        "without any work or pay needs no rate, state AbsenceEvent.no_pay_due "
+        "and leave hourly_rate out"
     )
     raise InvalidInputError(msg, feature=_FEATURE)
 
