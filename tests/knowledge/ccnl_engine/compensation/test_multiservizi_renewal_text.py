@@ -19,6 +19,10 @@ since May 2026 is 1,378.50; 889.21 since October 2026 is 1,413.50.  4 October
   22 x 5 = 321.25 deducted and paid back whole.  In November, whose pay is
   above the INPS minimum with the holidays of the 1st and the 4th: a month
   below it with an absence leaves that minimum undetermined.
+- An operaio injured on 2 November 2026, back on the 23rd (art. 51): fourteen
+  working days after the day of the injury, 1,413.50 / 22 x 14 = 899.50, are
+  all paid, three by the employer (192.76) and the rest by INAIL and the
+  employer together.
 """
 
 from __future__ import annotations
@@ -31,7 +35,11 @@ import pytest
 
 from ccnl_engine import EmployerProfile, Employment, Headcount
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import GenderViolenceLeaveEvent, MaternityLeaveEvent
+from ccnl_engine.events import (
+    GenderViolenceLeaveEvent,
+    MaternityLeaveEvent,
+    WorkInjuryEvent,
+)
 from ccnl_engine.inputs import (
     EmploymentSector,
     NoPensionFund,
@@ -158,6 +166,17 @@ def test_the_further_ninety_days_are_paid_whole() -> None:
         "absence_integration_item": Decimal("321.25"),
     }
     assert leave.period_net == _run(11).period_net
+
+
+def test_an_injury_is_paid_whole_until_recovery() -> None:
+    """The INAIL indemnity and the employer's share make up the whole pay."""
+    result = _run(11, WorkInjuryEvent(date(2026, 11, 2), date(2026, 11, 21)))
+
+    (decision,) = (d for d in result.decisions if d.capability == "workplace_injury")
+    paid = decision.inputs
+    assert paid["deduction"] == Decimal("899.50")
+    assert paid["carenza"] == Decimal("192.76")
+    assert paid["indemnity"] + paid["integration"] == Decimal("706.74")
 
 
 def test_a_maternity_leave_says_that_the_top_up_is_missing() -> None:

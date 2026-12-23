@@ -1028,11 +1028,13 @@
         "section": "Articolo 51"
       },
       "discriminant": "operai_100",
-      "rule": "ccnl/multiservizi-cooperative-confapi:workplace_injury",
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_renewal_text.py::test_an_injury_is_paid_whole_until_recovery"
+      ],
+      "remediation": "Recheck art. 51 at the renewal (31 December 2028)."
     }
   ]
 }
