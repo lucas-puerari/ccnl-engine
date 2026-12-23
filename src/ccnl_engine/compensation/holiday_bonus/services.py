@@ -28,7 +28,7 @@ from ccnl_engine.decision.rules import _ccnl_rule
 from ccnl_engine.extra_month.balance.models import window_days
 from ccnl_engine.extra_month.models import ExtraMonthAccrual
 from ccnl_engine.extra_month.qualification.services import (
-    non_accruing_days,
+    run_non_accruing_days,
     unknown_accrual_days,
     worker_accrual_rule,
 )
@@ -141,7 +141,7 @@ def _accrual(ctx: RunContext, clause: HolidayBonus, year: int) -> ExtraMonthAccr
     plan = request.plan_accrual_days
     stated, unstated = window_days(request.opening_state.accrual.extra_month_windows)
     ccnl = ctx.contract.ccnl
-    non_accruing = non_accruing_days(request.events, ccnl, request.seniority) | stated
+    non_accruing = run_non_accruing_days(request, ccnl) | stated
     unknown = unknown_accrual_days(request.events) | unstated
     if plan is not None:
         non_accruing |= plan.non_accruing
