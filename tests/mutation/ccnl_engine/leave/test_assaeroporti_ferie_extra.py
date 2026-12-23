@@ -45,6 +45,7 @@ def _ctx(competence: date, roles: frozenset[str] | None) -> RunContext:
         full_time_weekly_hours=None,
         level_code="9",
         agreed_diaria_average=None,
+        employment_period=None,
     )
     contract = SimpleNamespace(
         ccnl=_CCNL,

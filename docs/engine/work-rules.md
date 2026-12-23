@@ -505,6 +505,14 @@ inexact; incomplete with nothing paid when the CCNL accrues no leave
 overdrawn (`leave_taken_beyond_accrual`: the recovery is not sourced) or
 imported balances miss the leave (`missing_fact leave_balances`).
 
+A CCNL may let the employer withhold the ferie taken beyond the accrual
+(`leave_rules.termination.excess_recovery`, Autoscuole art. 22 c. 7). The
+employer states the choice in `EmploymentPeriod.recover_excess_ferie`: `True`
+withholds the days at the same day of pay, a negative item of the INPS, IRPEF
+and TFR base; `False` leaves them to the worker; not stated, the run settles no
+leave and has a `missing_fact recover_excess_ferie` blocker. A withholding above
+the pay of the run raises `OutOfScopeError` (`negative_net`).
+
 | CCNL | Ferie | Permits | Residual at termination |
 |---|---|---|---|
 | Commercio, Confesercenti | 26 days, month rule not stated | ex festività 32 h, ROL 56 h (72 above 15 employees; 0% / 50% / 100% at 0 / 24 / 48 months for hires after 1 March 2011), whole months | ferie: monthly pay / 26; permits: monthly pay / hourly divisor |

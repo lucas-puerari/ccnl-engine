@@ -51,6 +51,7 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "absence_days": "DisciplinaryFineEvent.absence_days",
     "compensatory_rest": "PollingDutyEvent.compensatory_rest",
     "probation_until": "EmploymentPeriod.probation_until",
+    "recover_excess_ferie": "EmploymentPeriod.recover_excess_ferie",
     "level_started_on": "Employment.level_started_on",
     "legacy_section_applicable": "EmployerProfile.legacy_section_applicable",
     "solidarity_fund_covered": "EmployerProfile.solidarity_fund_covered",
