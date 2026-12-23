@@ -12,11 +12,13 @@ Level 4 in March 2026, 1,660.69 a month (small hotels 1,653.98): an hour is a
 
 - one day 5% of 63.8727 = 3.19 (3.18), three days 9.58 (9.54);
 - four days 10% of 255.49 = 25.55 (25.45), five days 31.94 (31.81);
-- six days: no cap of the CCNL, the 38.62 of the law.
+- six days: past art. 139, the three hours.
 
-Art. 139 is the special clause and takes the place of the three hours.  The
-reading not taken: art. 138 c. 7 a) names the unjustified absences among the
-cases of the fine, and five days would stop at 28.97 (28.85).
+Art. 138 c. 7 a) names among the cases of its fine "assenze ingiustificate dal
+lavoro per più giorni consecutivi, fino ad un massimo di cinque giorni", and art.
+139 does not set its cap aside: both hold, and five days stop at 28.97 (28.85),
+by the general criterion.  The reading not taken: art. 139 as the special clause
+in place of the three hours, 31.94 (31.81).
 """
 
 from __future__ import annotations
@@ -37,7 +39,6 @@ if TYPE_CHECKING:
 _DAY = date(2026, 3, 10)
 _ABOVE = "disciplinary_fine_above_cap"
 _UNSTATED = "disciplinary_fine_reason_unstated"
-_UNCAPPED = "disciplinary_fine_absence_uncapped"
 
 
 def _fined(
@@ -69,15 +70,14 @@ def test_a_fine_stops_at_three_hours(ccnl: str) -> None:
         (MAIN, 1, "3.19"),
         (MAIN, 3, "9.58"),
         (MAIN, 4, "25.55"),
-        (MAIN, 5, "31.94"),
         (SMALL, 1, "3.18"),
-        (SMALL, 5, "31.81"),
+        (SMALL, 4, "25.45"),
     ],
 )
 def test_the_fine_of_an_absence_is_a_share_of_its_pay(
     ccnl: str, days: int, cap: str
 ) -> None:
-    """Five days pass the three hours: art. 139 is the special clause."""
+    """Up to four days it stays below the three hours."""
     decision, issues = _fined("40", absence=True, days=days, ccnl=ccnl)
     assert decision.amount == Decimal(cap)
     assert decision.source is not None
@@ -85,17 +85,15 @@ def test_the_fine_of_an_absence_is_a_share_of_its_pay(
     assert list(issues) == [_ABOVE]
 
 
-def test_a_longer_absence_has_the_cap_of_the_law_alone() -> None:
-    """The clause stops at five days: a notice says the rest is not capped."""
-    decision, issues = _fined("40", absence=True, days=6)
-    assert decision.amount == Decimal("38.62")
-    assert decision.source is None
-    assert list(issues) == [_UNCAPPED, _ABOVE]
-    assert issues[_UNCAPPED].message == (
-        "the CCNL caps no fine for an unjustified absence of 6 days: the fine is "
-        "checked against four hours of base pay only (art. 7 c. 4 L. 300/1970)"
-    )
-    assert not issues[_UNCAPPED].blocks
+@pytest.mark.parametrize("ccnl", [MAIN, SMALL])
+@pytest.mark.parametrize("days", [5, 6])
+def test_no_absence_passes_the_three_hours(ccnl: str, days: int) -> None:
+    """Five days are 31.94 (31.81) at 10%: the cap of every fine comes first."""
+    decision, issues = _fined("40", absence=True, days=days, ccnl=ccnl)
+    assert decision.amount == Decimal("28.97" if ccnl == MAIN else "28.85")
+    assert decision.source is not None
+    assert decision.source.page == "130"
+    assert list(issues) == [_ABOVE]
 
 
 @pytest.mark.parametrize(
