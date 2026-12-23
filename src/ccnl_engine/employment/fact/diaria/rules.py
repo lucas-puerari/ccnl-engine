@@ -21,9 +21,10 @@ from ccnl_engine.variable_pay.travel.agreed.rules import clause_of
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["DIARIA_FACT", "diaria_issue"]
+__all__ = ["DIARIA_DAYS_FACT", "DIARIA_FACT", "diaria_issue"]
 
 DIARIA_FACT = "agreed_diaria_average"
+DIARIA_DAYS_FACT = "agreed_diaria_days"
 _EXTRA_MONTHS = frozenset({RunKind.THIRTEENTH, RunKind.FOURTEENTH})
 #: Absences whose CCNL pay holds the share.  Not the recall to arms: its
 #: indemnity is that of the law.
@@ -53,19 +54,51 @@ def _pays_lapsed_permits(ctx: RunContext) -> bool:
     return lapsing_year(deadline, request.period_id, request.employer) is not None
 
 
+def _days_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Return the notice of the days without the diaria that are not stated.
+
+    Returns:
+        A provisional notice that does not block the payment, on a regular
+        run of a worker with an average diaria; else ``None``.
+    """
+    request = ctx.request
+    if (
+        ctx.run_kind is not RunKind.REGULAR
+        or not request.agreed_diaria_average
+        or request.agreed_diaria_days is not None
+    ):
+        return None
+    return CalculationIssue(
+        code="agreed_diaria_days_unknown",
+        capability="base_salary",
+        message=(
+            "the part of the diaria fissa that is pay is due also for the paid "
+            "days without the diaria that no event states (the weekday holidays "
+            "not spent travelling, the union permits), which are not stated: the "
+            "run pays none; state PeriodFacts.agreed_diaria_days, zero for none"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        fact=DIARIA_DAYS_FACT,
+        blocks=False,
+    )
+
+
 def diaria_issue(ctx: RunContext) -> CalculationIssue | None:
-    """Return the notice of an agreed diaria whose average is not stated.
+    """Return the notice of an agreed diaria whose average or days are missing.
 
     Returns:
         A provisional notice that does not block the payment, on an extra
         month, a month with a paid absence, the month that pays the permits
         past their deadline or the run that closes the employment of a level
-        whose agreed diaria is pay in part; else ``None``.
+        whose agreed diaria is pay in part; with the average stated, that of
+        the days without the diaria (:func:`_days_issue`); else ``None``.
     """
     request = ctx.request
     clause = clause_of(ctx.contract.ccnl, request.level_code)
-    if clause is None or request.agreed_diaria_average is not None:
+    if clause is None:
         return None
+    if request.agreed_diaria_average is not None:
+        return _days_issue(ctx)
     reads = (
         ctx.run_kind in _EXTRA_MONTHS
         or ctx.closes_employment

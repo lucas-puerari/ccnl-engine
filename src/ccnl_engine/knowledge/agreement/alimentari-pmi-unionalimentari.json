@@ -435,6 +435,29 @@
           "Art. 58 opens the notice to the fixed-term worker who resigns and holds it to the days left to the term.",
           "Art. 14 letter e sets 15 days at the end of the training: the run took the days of the level."
         ]
+      },
+      {
+        "id": "2026-12-22-ai-alimentari-pmi-unionalimentari-all-institutes",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Elemento di garanzia retributiva (PDF p. 153) and premio per obiettivi of the panificazione industriale (p. 154) of the text signed on 18 March 2026, page images: which institutes count them.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances",
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-piccola-e-media-industria-alimentare-28-05-2025q.pdf",
+            "sha256": "1cec66bff121aef674237795a22e01653d3ca8fe7cd17297061e627a80c86dae"
+          }
+        ],
+        "findings": [
+          "Both were in the notice indemnity, in the pay of the leave left and in the daily quota of an absence or a sickness: the text makes them 'comprensivi dell'incidenza su tutti gli istituti contrattuali e di legge, compreso il T.F.R., in quanto le Parti ne hanno già tenuto conto nella quantificazione degli stessi'. They are now out of all of them, as the EDR 2024 of Autoferrotranvieri.",
+          "The daily quota of a holiday on a Sunday held them too: now left out."
+        ]
       }
     ]
   },
@@ -1089,7 +1112,7 @@
               "section": "Elemento di garanzia retributiva",
               "quote": "Le imprese che non riescano ad individuare parametri da migliorare e/o obiettivi da raggiungere, in sostituzione del premio per obiettivi di cui sopra erogheranno gli importi di cui alla tabella allegata, a titolo di elemento di garanzia retributiva, i cui importi: • sono assorbiti, fino a concorrenza, da eventuali erogazioni svolgenti funzione analoga agli istituti di cui sopra. • sono erogati per 12 mensilità e sono comprensivi dell’incidenza su tutti gli istituti contrattuali e di legge, compreso il T.F.R. [...] Q° 36,93 41,97 58,76"
             },
-            "transformation": "Level Q: 36.93 from 1 January 2011, 41.97 from 1 November 2023, 58.76 from 1 January 2027 (columns 'dal 1.1.2011 al 31.10.2023', 'dal 1.11.2023', 'dal 1.1.2027'), on 12 monthly payments, out of the TFR base as its amount already holds the TFR. Owed only where the firm pays no premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it, and the caller then states second_level_premium true. Read in the text layer of the circular, a communication of the employer association.",
+            "transformation": "Level Q: 36.93 from 1 January 2011, 41.97 from 1 November 2023, 58.76 from 1 January 2027 (columns 'dal 1.1.2011 al 31.10.2023', 'dal 1.11.2023', 'dal 1.1.2027'), on 12 monthly payments, out of the TFR base as its amount already holds the TFR. Owed only where the firm pays no premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it, and the caller then states second_level_premium true. Read in the text layer of the circular, a communication of the employer association. The same words, in the text signed on 18 March 2026 (EGR p. 153, premio p. 154, 'in quanto le Parti ne hanno già tenuto conto nella quantificazione degli stessi'), keep it out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -1097,7 +1120,9 @@
               "effective_from": "2011-01-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "absence_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -1455,7 +1480,7 @@
               "section": "Elemento di garanzia retributiva",
               "quote": "Le imprese che non riescano ad individuare parametri da migliorare e/o obiettivi da raggiungere, in sostituzione del premio per obiettivi di cui sopra erogheranno gli importi di cui alla tabella allegata, a titolo di elemento di garanzia retributiva, i cui importi: • sono assorbiti, fino a concorrenza, da eventuali erogazioni svolgenti funzione analoga agli istituti di cui sopra. • sono erogati per 12 mensilità e sono comprensivi dell’incidenza su tutti gli istituti contrattuali e di legge, compreso il T.F.R. [...] 1° 36,93 41,97 58,76"
             },
-            "transformation": "Level 1: 36.93 from 1 January 2011, 41.97 from 1 November 2023, 58.76 from 1 January 2027 (columns 'dal 1.1.2011 al 31.10.2023', 'dal 1.11.2023', 'dal 1.1.2027'), on 12 monthly payments, out of the TFR base as its amount already holds the TFR. Owed only where the firm pays no premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it, and the caller then states second_level_premium true. Read in the text layer of the circular, a communication of the employer association.",
+            "transformation": "Level 1: 36.93 from 1 January 2011, 41.97 from 1 November 2023, 58.76 from 1 January 2027 (columns 'dal 1.1.2011 al 31.10.2023', 'dal 1.11.2023', 'dal 1.1.2027'), on 12 monthly payments, out of the TFR base as its amount already holds the TFR. Owed only where the firm pays no premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it, and the caller then states second_level_premium true. Read in the text layer of the circular, a communication of the employer association. The same words, in the text signed on 18 March 2026 (EGR p. 153, premio p. 154, 'in quanto le Parti ne hanno già tenuto conto nella quantificazione degli stessi'), keep it out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -1463,7 +1488,9 @@
               "effective_from": "2011-01-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "absence_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -1817,7 +1844,7 @@
               "section": "Elemento di garanzia retributiva",
               "quote": "Le imprese che non riescano ad individuare parametri da migliorare e/o obiettivi da raggiungere, in sostituzione del premio per obiettivi di cui sopra erogheranno gli importi di cui alla tabella allegata, a titolo di elemento di garanzia retributiva, i cui importi: • sono assorbiti, fino a concorrenza, da eventuali erogazioni svolgenti funzione analoga agli istituti di cui sopra. • sono erogati per 12 mensilità e sono comprensivi dell’incidenza su tutti gli istituti contrattuali e di legge, compreso il T.F.R. [...] 2° 32,11 36,49 51,09"
             },
-            "transformation": "Level 2: 32.11 from 1 January 2011, 36.49 from 1 November 2023, 51.09 from 1 January 2027 (columns 'dal 1.1.2011 al 31.10.2023', 'dal 1.11.2023', 'dal 1.1.2027'), on 12 monthly payments, out of the TFR base as its amount already holds the TFR. Owed only where the firm pays no premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it, and the caller then states second_level_premium true. Read in the text layer of the circular, a communication of the employer association.",
+            "transformation": "Level 2: 32.11 from 1 January 2011, 36.49 from 1 November 2023, 51.09 from 1 January 2027 (columns 'dal 1.1.2011 al 31.10.2023', 'dal 1.11.2023', 'dal 1.1.2027'), on 12 monthly payments, out of the TFR base as its amount already holds the TFR. Owed only where the firm pays no premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it, and the caller then states second_level_premium true. Read in the text layer of the circular, a communication of the employer association. The same words, in the text signed on 18 March 2026 (EGR p. 153, premio p. 154, 'in quanto le Parti ne hanno già tenuto conto nella quantificazione degli stessi'), keep it out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -1825,7 +1852,9 @@
               "effective_from": "2011-01-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "absence_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -2186,7 +2215,7 @@
               "section": "Elemento di garanzia retributiva",
               "quote": "Le imprese che non riescano ad individuare parametri da migliorare e/o obiettivi da raggiungere, in sostituzione del premio per obiettivi di cui sopra erogheranno gli importi di cui alla tabella allegata, a titolo di elemento di garanzia retributiva, i cui importi: • sono assorbiti, fino a concorrenza, da eventuali erogazioni svolgenti funzione analoga agli istituti di cui sopra. • sono erogati per 12 mensilità e sono comprensivi dell’incidenza su tutti gli istituti contrattuali e di legge, compreso il T.F.R. [...] 3° 26,49 30,10 42,14"
             },
-            "transformation": "Level 3: 26.49 from 1 January 2011, 30.10 from 1 November 2023, 42.14 from 1 January 2027 (columns 'dal 1.1.2011 al 31.10.2023', 'dal 1.11.2023', 'dal 1.1.2027'), on 12 monthly payments, out of the TFR base as its amount already holds the TFR. Owed only where the firm pays no premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it, and the caller then states second_level_premium true. Read in the text layer of the circular, a communication of the employer association.",
+            "transformation": "Level 3: 26.49 from 1 January 2011, 30.10 from 1 November 2023, 42.14 from 1 January 2027 (columns 'dal 1.1.2011 al 31.10.2023', 'dal 1.11.2023', 'dal 1.1.2027'), on 12 monthly payments, out of the TFR base as its amount already holds the TFR. Owed only where the firm pays no premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it, and the caller then states second_level_premium true. Read in the text layer of the circular, a communication of the employer association. The same words, in the text signed on 18 March 2026 (EGR p. 153, premio p. 154, 'in quanto le Parti ne hanno già tenuto conto nella quantificazione degli stessi'), keep it out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -2194,7 +2223,9 @@
               "effective_from": "2011-01-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "absence_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -2552,7 +2583,7 @@
               "section": "Elemento di garanzia retributiva",
               "quote": "Le imprese che non riescano ad individuare parametri da migliorare e/o obiettivi da raggiungere, in sostituzione del premio per obiettivi di cui sopra erogheranno gli importi di cui alla tabella allegata, a titolo di elemento di garanzia retributiva, i cui importi: • sono assorbiti, fino a concorrenza, da eventuali erogazioni svolgenti funzione analoga agli istituti di cui sopra. • sono erogati per 12 mensilità e sono comprensivi dell’incidenza su tutti gli istituti contrattuali e di legge, compreso il T.F.R. [...] 4° 23,28 26,46 37,04"
             },
-            "transformation": "Level 4: 23.28 from 1 January 2011, 26.46 from 1 November 2023, 37.04 from 1 January 2027 (columns 'dal 1.1.2011 al 31.10.2023', 'dal 1.11.2023', 'dal 1.1.2027'), on 12 monthly payments, out of the TFR base as its amount already holds the TFR. Owed only where the firm pays no premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it, and the caller then states second_level_premium true. Read in the text layer of the circular, a communication of the employer association.",
+            "transformation": "Level 4: 23.28 from 1 January 2011, 26.46 from 1 November 2023, 37.04 from 1 January 2027 (columns 'dal 1.1.2011 al 31.10.2023', 'dal 1.11.2023', 'dal 1.1.2027'), on 12 monthly payments, out of the TFR base as its amount already holds the TFR. Owed only where the firm pays no premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it, and the caller then states second_level_premium true. Read in the text layer of the circular, a communication of the employer association. The same words, in the text signed on 18 March 2026 (EGR p. 153, premio p. 154, 'in quanto le Parti ne hanno già tenuto conto nella quantificazione degli stessi'), keep it out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -2560,7 +2591,9 @@
               "effective_from": "2011-01-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "absence_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -2921,7 +2954,7 @@
               "section": "Elemento di garanzia retributiva",
               "quote": "Le imprese che non riescano ad individuare parametri da migliorare e/o obiettivi da raggiungere, in sostituzione del premio per obiettivi di cui sopra erogheranno gli importi di cui alla tabella allegata, a titolo di elemento di garanzia retributiva, i cui importi: • sono assorbiti, fino a concorrenza, da eventuali erogazioni svolgenti funzione analoga agli istituti di cui sopra. • sono erogati per 12 mensilità e sono comprensivi dell’incidenza su tutti gli istituti contrattuali e di legge, compreso il T.F.R. [...] 5° 20,88 23,73 33,22"
             },
-            "transformation": "Level 5: 20.88 from 1 January 2011, 23.73 from 1 November 2023, 33.22 from 1 January 2027 (columns 'dal 1.1.2011 al 31.10.2023', 'dal 1.11.2023', 'dal 1.1.2027'), on 12 monthly payments, out of the TFR base as its amount already holds the TFR. Owed only where the firm pays no premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it, and the caller then states second_level_premium true. Read in the text layer of the circular, a communication of the employer association.",
+            "transformation": "Level 5: 20.88 from 1 January 2011, 23.73 from 1 November 2023, 33.22 from 1 January 2027 (columns 'dal 1.1.2011 al 31.10.2023', 'dal 1.11.2023', 'dal 1.1.2027'), on 12 monthly payments, out of the TFR base as its amount already holds the TFR. Owed only where the firm pays no premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it, and the caller then states second_level_premium true. Read in the text layer of the circular, a communication of the employer association. The same words, in the text signed on 18 March 2026 (EGR p. 153, premio p. 154, 'in quanto le Parti ne hanno già tenuto conto nella quantificazione degli stessi'), keep it out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -2929,7 +2962,9 @@
               "effective_from": "2011-01-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "absence_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -3290,7 +3325,7 @@
               "section": "Elemento di garanzia retributiva",
               "quote": "Le imprese che non riescano ad individuare parametri da migliorare e/o obiettivi da raggiungere, in sostituzione del premio per obiettivi di cui sopra erogheranno gli importi di cui alla tabella allegata, a titolo di elemento di garanzia retributiva, i cui importi: • sono assorbiti, fino a concorrenza, da eventuali erogazioni svolgenti funzione analoga agli istituti di cui sopra. • sono erogati per 12 mensilità e sono comprensivi dell’incidenza su tutti gli istituti contrattuali e di legge, compreso il T.F.R. [...] 6° 19,27 21,90 30,66"
             },
-            "transformation": "Level 6: 19.27 from 1 January 2011, 21.90 from 1 November 2023, 30.66 from 1 January 2027 (columns 'dal 1.1.2011 al 31.10.2023', 'dal 1.11.2023', 'dal 1.1.2027'), on 12 monthly payments, out of the TFR base as its amount already holds the TFR. Owed only where the firm pays no premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it, and the caller then states second_level_premium true. Read in the text layer of the circular, a communication of the employer association.",
+            "transformation": "Level 6: 19.27 from 1 January 2011, 21.90 from 1 November 2023, 30.66 from 1 January 2027 (columns 'dal 1.1.2011 al 31.10.2023', 'dal 1.11.2023', 'dal 1.1.2027'), on 12 monthly payments, out of the TFR base as its amount already holds the TFR. Owed only where the firm pays no premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it, and the caller then states second_level_premium true. Read in the text layer of the circular, a communication of the employer association. The same words, in the text signed on 18 March 2026 (EGR p. 153, premio p. 154, 'in quanto le Parti ne hanno già tenuto conto nella quantificazione degli stessi'), keep it out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -3298,7 +3333,9 @@
               "effective_from": "2011-01-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "absence_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -3659,7 +3696,7 @@
               "section": "Elemento di garanzia retributiva",
               "quote": "Le imprese che non riescano ad individuare parametri da migliorare e/o obiettivi da raggiungere, in sostituzione del premio per obiettivi di cui sopra erogheranno gli importi di cui alla tabella allegata, a titolo di elemento di garanzia retributiva, i cui importi: • sono assorbiti, fino a concorrenza, da eventuali erogazioni svolgenti funzione analoga agli istituti di cui sopra. • sono erogati per 12 mensilità e sono comprensivi dell’incidenza su tutti gli istituti contrattuali e di legge, compreso il T.F.R. [...] 7° 17,66 20,07 28,10"
             },
-            "transformation": "Level 7: 17.66 from 1 January 2011, 20.07 from 1 November 2023, 28.10 from 1 January 2027 (columns 'dal 1.1.2011 al 31.10.2023', 'dal 1.11.2023', 'dal 1.1.2027'), on 12 monthly payments, out of the TFR base as its amount already holds the TFR. Owed only where the firm pays no premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it, and the caller then states second_level_premium true. Read in the text layer of the circular, a communication of the employer association.",
+            "transformation": "Level 7: 17.66 from 1 January 2011, 20.07 from 1 November 2023, 28.10 from 1 January 2027 (columns 'dal 1.1.2011 al 31.10.2023', 'dal 1.11.2023', 'dal 1.1.2027'), on 12 monthly payments, out of the TFR base as its amount already holds the TFR. Owed only where the firm pays no premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it, and the caller then states second_level_premium true. Read in the text layer of the circular, a communication of the employer association. The same words, in the text signed on 18 March 2026 (EGR p. 153, premio p. 154, 'in quanto le Parti ne hanno già tenuto conto nella quantificazione degli stessi'), keep it out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -3667,7 +3704,9 @@
               "effective_from": "2011-01-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "absence_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -4028,7 +4067,7 @@
               "section": "Elemento di garanzia retributiva",
               "quote": "Le imprese che non riescano ad individuare parametri da migliorare e/o obiettivi da raggiungere, in sostituzione del premio per obiettivi di cui sopra erogheranno gli importi di cui alla tabella allegata, a titolo di elemento di garanzia retributiva, i cui importi: • sono assorbiti, fino a concorrenza, da eventuali erogazioni svolgenti funzione analoga agli istituti di cui sopra. • sono erogati per 12 mensilità e sono comprensivi dell’incidenza su tutti gli istituti contrattuali e di legge, compreso il T.F.R. [...] 8° 16,06 18,25 25,55"
             },
-            "transformation": "Level 8: 16.06 from 1 January 2011, 18.25 from 1 November 2023, 25.55 from 1 January 2027 (columns 'dal 1.1.2011 al 31.10.2023', 'dal 1.11.2023', 'dal 1.1.2027'), on 12 monthly payments, out of the TFR base as its amount already holds the TFR. Owed only where the firm pays no premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it, and the caller then states second_level_premium true. Read in the text layer of the circular, a communication of the employer association.",
+            "transformation": "Level 8: 16.06 from 1 January 2011, 18.25 from 1 November 2023, 25.55 from 1 January 2027 (columns 'dal 1.1.2011 al 31.10.2023', 'dal 1.11.2023', 'dal 1.1.2027'), on 12 monthly payments, out of the TFR base as its amount already holds the TFR. Owed only where the firm pays no premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it, and the caller then states second_level_premium true. Read in the text layer of the circular, a communication of the employer association. The same words, in the text signed on 18 March 2026 (EGR p. 153, premio p. 154, 'in quanto le Parti ne hanno già tenuto conto nella quantificazione degli stessi'), keep it out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -4036,7 +4075,9 @@
               "effective_from": "2011-01-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "absence_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -4326,7 +4367,7 @@
               "section": "Premio per obiettivi per il settore panificazione industriale (printed p. 152)",
               "quote": "sono erogati per 12 mensilità e sono comprensivi dell'incidenza su tutti gli istituti contrattuali e di legge, compreso il T.F.R. ... 200 1° 21,45 25,27 38,01"
             },
-            "transformation": "Paid in place of the premio per obiettivi of art. 53 by the firms without one (EmployerProfile.second_level_premium), on 12 months, its incidence on every institute already included: out of the TFR base.",
+            "transformation": "Paid in place of the premio per obiettivi of art. 53 by the firms without one (EmployerProfile.second_level_premium), on 12 months, its incidence on every institute already included: out of the TFR base. The same words, in the text signed on 18 March 2026 (EGR p. 153, premio p. 154, 'in quanto le Parti ne hanno già tenuto conto nella quantificazione degli stessi'), keep it out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false).",
             "note": "Scanned PDF without a text layer: read by OCR (tesseract, Italian) and checked on the page image.",
             "extraction": {
               "method": "ai",
@@ -4338,7 +4379,9 @@
               "verification_status": "verified",
               "review_id": "2026-11-14-ai-alimentari-pmi-unionalimentari-panificazione"
             }
-          }
+          },
+          "absence_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -4638,7 +4681,7 @@
               "section": "Premio per obiettivi per il settore panificazione industriale (printed p. 152)",
               "quote": "sono erogati per 12 mensilità e sono comprensivi dell'incidenza su tutti gli istituti contrattuali e di legge, compreso il T.F.R. ... 184 2° 19,74 23,26 34,98"
             },
-            "transformation": "Paid in place of the premio per obiettivi of art. 53 by the firms without one (EmployerProfile.second_level_premium), on 12 months, its incidence on every institute already included: out of the TFR base.",
+            "transformation": "Paid in place of the premio per obiettivi of art. 53 by the firms without one (EmployerProfile.second_level_premium), on 12 months, its incidence on every institute already included: out of the TFR base. The same words, in the text signed on 18 March 2026 (EGR p. 153, premio p. 154, 'in quanto le Parti ne hanno già tenuto conto nella quantificazione degli stessi'), keep it out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false).",
             "note": "Scanned PDF without a text layer: read by OCR (tesseract, Italian) and checked on the page image.",
             "extraction": {
               "method": "ai",
@@ -4650,7 +4693,9 @@
               "verification_status": "verified",
               "review_id": "2026-11-14-ai-alimentari-pmi-unionalimentari-panificazione"
             }
-          }
+          },
+          "absence_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -4950,7 +4995,7 @@
               "section": "Premio per obiettivi per il settore panificazione industriale (printed p. 152)",
               "quote": "sono erogati per 12 mensilità e sono comprensivi dell'incidenza su tutti gli istituti contrattuali e di legge, compreso il T.F.R. ... 169 3A 18,23 21,46 32,22"
             },
-            "transformation": "Paid in place of the premio per obiettivi of art. 53 by the firms without one (EmployerProfile.second_level_premium), on 12 months, its incidence on every institute already included: out of the TFR base.",
+            "transformation": "Paid in place of the premio per obiettivi of art. 53 by the firms without one (EmployerProfile.second_level_premium), on 12 months, its incidence on every institute already included: out of the TFR base. The same words, in the text signed on 18 March 2026 (EGR p. 153, premio p. 154, 'in quanto le Parti ne hanno già tenuto conto nella quantificazione degli stessi'), keep it out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false).",
             "note": "Scanned PDF without a text layer: read by OCR (tesseract, Italian) and checked on the page image.",
             "extraction": {
               "method": "ai",
@@ -4962,7 +5007,9 @@
               "verification_status": "verified",
               "review_id": "2026-11-14-ai-alimentari-pmi-unionalimentari-panificazione"
             }
-          }
+          },
+          "absence_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -5262,7 +5309,7 @@
               "section": "Premio per obiettivi per il settore panificazione industriale (printed p. 152)",
               "quote": "sono erogati per 12 mensilità e sono comprensivi dell'incidenza su tutti gli istituti contrattuali e di legge, compreso il T.F.R. ... 157 3B 16,84 19,84 29,84"
             },
-            "transformation": "Paid in place of the premio per obiettivi of art. 53 by the firms without one (EmployerProfile.second_level_premium), on 12 months, its incidence on every institute already included: out of the TFR base.",
+            "transformation": "Paid in place of the premio per obiettivi of art. 53 by the firms without one (EmployerProfile.second_level_premium), on 12 months, its incidence on every institute already included: out of the TFR base. The same words, in the text signed on 18 March 2026 (EGR p. 153, premio p. 154, 'in quanto le Parti ne hanno già tenuto conto nella quantificazione degli stessi'), keep it out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false).",
             "note": "Scanned PDF without a text layer: read by OCR (tesseract, Italian) and checked on the page image.",
             "extraction": {
               "method": "ai",
@@ -5274,7 +5321,9 @@
               "verification_status": "verified",
               "review_id": "2026-11-14-ai-alimentari-pmi-unionalimentari-panificazione"
             }
-          }
+          },
+          "absence_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -5574,7 +5623,7 @@
               "section": "Premio per obiettivi per il settore panificazione industriale (printed p. 152)",
               "quote": "sono erogati per 12 mensilità e sono comprensivi dell'incidenza su tutti gli istituti contrattuali e di legge, compreso il T.F.R. ... 133 4° 14,27 16,81 25,28"
             },
-            "transformation": "Paid in place of the premio per obiettivi of art. 53 by the firms without one (EmployerProfile.second_level_premium), on 12 months, its incidence on every institute already included: out of the TFR base.",
+            "transformation": "Paid in place of the premio per obiettivi of art. 53 by the firms without one (EmployerProfile.second_level_premium), on 12 months, its incidence on every institute already included: out of the TFR base. The same words, in the text signed on 18 March 2026 (EGR p. 153, premio p. 154, 'in quanto le Parti ne hanno già tenuto conto nella quantificazione degli stessi'), keep it out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false).",
             "note": "Scanned PDF without a text layer: read by OCR (tesseract, Italian) and checked on the page image.",
             "extraction": {
               "method": "ai",
@@ -5586,7 +5635,9 @@
               "verification_status": "verified",
               "review_id": "2026-11-14-ai-alimentari-pmi-unionalimentari-panificazione"
             }
-          }
+          },
+          "absence_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -5886,7 +5937,7 @@
               "section": "Premio per obiettivi per il settore panificazione industriale (printed p. 152)",
               "quote": "sono erogati per 12 mensilità e sono comprensivi dell'incidenza su tutti gli istituti contrattuali e di legge, compreso il T.F.R. ... 119 5° 12,66 14,93 22,51"
             },
-            "transformation": "Paid in place of the premio per obiettivi of art. 53 by the firms without one (EmployerProfile.second_level_premium), on 12 months, its incidence on every institute already included: out of the TFR base.",
+            "transformation": "Paid in place of the premio per obiettivi of art. 53 by the firms without one (EmployerProfile.second_level_premium), on 12 months, its incidence on every institute already included: out of the TFR base. The same words, in the text signed on 18 March 2026 (EGR p. 153, premio p. 154, 'in quanto le Parti ne hanno già tenuto conto nella quantificazione degli stessi'), keep it out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false).",
             "note": "Scanned PDF without a text layer: read by OCR (tesseract, Italian) and checked on the page image.",
             "extraction": {
               "method": "ai",
@@ -5898,7 +5949,9 @@
               "verification_status": "verified",
               "review_id": "2026-11-14-ai-alimentari-pmi-unionalimentari-panificazione"
             }
-          }
+          },
+          "absence_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -6198,7 +6251,7 @@
               "section": "Premio per obiettivi per il settore panificazione industriale (printed p. 152)",
               "quote": "sono erogati per 12 mensilità e sono comprensivi dell'incidenza su tutti gli istituti contrattuali e di legge, compreso il T.F.R. ... 100 6° 10,73 12,64 19,01"
             },
-            "transformation": "Paid in place of the premio per obiettivi of art. 53 by the firms without one (EmployerProfile.second_level_premium), on 12 months, its incidence on every institute already included: out of the TFR base.",
+            "transformation": "Paid in place of the premio per obiettivi of art. 53 by the firms without one (EmployerProfile.second_level_premium), on 12 months, its incidence on every institute already included: out of the TFR base. The same words, in the text signed on 18 March 2026 (EGR p. 153, premio p. 154, 'in quanto le Parti ne hanno già tenuto conto nella quantificazione degli stessi'), keep it out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false).",
             "note": "Scanned PDF without a text layer: read by OCR (tesseract, Italian) and checked on the page image.",
             "extraction": {
               "method": "ai",
@@ -6210,7 +6263,9 @@
               "verification_status": "verified",
               "review_id": "2026-11-14-ai-alimentari-pmi-unionalimentari-panificazione"
             }
-          }
+          },
+          "absence_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -6250,7 +6305,7 @@
     "effective_until": null,
     "source": "https://www.unionalimentari.com/",
     "verification_status": "unverified",
-    "source_hash": "400ca62bebe01dba4e06b299329a75b58cc03e72e63da8b3ad892cb723946f58",
+    "source_hash": "88ac442c8456d3724c2c25cb57e7076eaf07485cba033806ae193a03a6d60556",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -16212,7 +16267,7 @@
           "section": "Art. 31 - Giorni festivi",
           "quote": "Nel solo caso in cui una delle giornate festive di cui ai precedenti punti a), b) e c) cada di domenica, ai lavoratori è dovuto, in aggiunta al normale trattamento economico, un importo pari ad 1/26° della retribuzione normale di fatto. [...] Per quanto riguarda la festività del 4 novembre, il lavoratore beneficerà del trattamento economico previsto per le festività che coincidono con la domenica."
         },
-        "transformation": "The festività of points a) and b) (but the Patrono of point c) on a Sunday, and 4 November on the first Sunday of November: the monthly pay of the chain over 26.",
+        "transformation": "The festività of points a) and b) (but the Patrono of point c) on a Sunday, and 4 November on the first Sunday of November: the monthly pay of the chain over 26. The EGR and the premio per obiettivi of the panificazione are out of the quota: their amounts hold their incidence 'su tutti gli istituti contrattuali e di legge'.",
         "note": "The text is the 2013 CCNL: the 2016, 2021 and 2025 renewals were not read. The Patrono is not in the national calendar and is not paid. 4 October, a holiday from 2026 (L. 151/2025), is not in the list: its Sunday stays open.",
         "extraction": {
           "method": "ai",
@@ -16221,7 +16276,11 @@
           "effective_from": "2013-01-01",
           "verification_status": "unverified"
         }
-      }
+      },
+      "excluded": [
+        "EGR",
+        "PREMIO_OBIETTIVI_PANIFICAZIONE"
+      ]
     },
     "parental_hourly": {
       "regulated": true,

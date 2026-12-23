@@ -55,7 +55,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-03-01 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2025-09-01 |
 
 ## Review history
@@ -68,6 +68,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-02 | claude-opus-5-5 (ai) | Allegato 13, lett. b (PDF p. 181) of the CCNL Formazione professionale 2024-2027, located in the cited file by sha256. | corrected | Applied: the third-level entry rate is at least the rate at the end of a preceding professionalising apprenticeship. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday], none.shift_work.<br>Left out: travel: kind delegated applied by hand. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: accrual_fraction_silent. | corrected | A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule). |
+| 2026-12-22 | claude-opus-5-6 (ai) | Arts. 57, 60 and 61 (PDF pp. 40 and 42): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva). | corrected | The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause makes the indemnity of every continuous element, the 13th among them. The amount does not change.<br>The indemnity was out of the TFR base while the text counts the notice there: it is now in it. |
 
 ## Salary table
 

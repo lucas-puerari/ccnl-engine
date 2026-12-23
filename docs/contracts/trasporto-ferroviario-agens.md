@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-05-22 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2026-06-01 |
 
 ## Review history
@@ -71,6 +71,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 14 monthly pays. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Art. 68 c. 3 of the agreement of 22 March 2022 (PDF p. 9), the 16 minimi of the column 'dal 1.8.2023', read from the OCR of the scanned page. | corrected | Applied: the minimi from 1 August 2023 to 31 May 2025. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Arts. 77 and 81 of the renewal of 22 May 2025 (PDF pp. 124-125, 131-132), read from the OCR of the scanned signed text by sha256. | corrected | Applied: the shift allowances by rotation and the travel allowance by hours away. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Art. 54 c. 2 (PDF p. 107), art. 68 (p. 116) and art. 84 (p. 135): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva). | corrected | The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause leaves the 13th and the 14th out by its references: the ratei the run pays rest on the civil code against the clause. The amount does not change.<br>tfr_base was unset, as if the text were silent: the CCNL lists the TFR pay without the indemnity. It stays out of the base. |
 
 ## Salary table
 

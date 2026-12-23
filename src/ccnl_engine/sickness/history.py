@@ -11,8 +11,27 @@ from ccnl_engine.errors import InvalidInputError
 if TYPE_CHECKING:
     from ccnl_engine.sickness.models import SicknessEpisode
 
+__all__ = ["SicknessHistory", "relapse_chain"]
+
 _FEATURE = "sickness"
 _OWNER = "SicknessEpisode"
+
+
+def relapse_chain(
+    episode: SicknessEpisode, others: tuple[SicknessEpisode, ...]
+) -> tuple[SicknessEpisode, ...]:
+    """Return ``episode`` and the recorded episodes it continues.
+
+    Returns:
+        The episodes of one illness, the first one last.
+    """
+    chain = [episode]
+    while (previous := chain[-1].relapse_of) is not None:
+        found = next((e for e in others if e.episode_id == previous), None)
+        if found is None or found in chain:
+            break
+        chain.append(found)
+    return tuple(chain)
 
 
 @dataclass(frozen=True)

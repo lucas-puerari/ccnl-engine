@@ -2545,7 +2545,11 @@
         "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_months_of_the_impiegati[resignation]",
         "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_indemnity[impiegato]",
         "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_a_certified_training_adds_a_month_to_a_resignation[impiegato-untrained]",
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_a_certified_training_adds_a_month_to_a_resignation[impiegato]"
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_a_certified_training_adds_a_month_to_a_resignation[impiegato]",
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_day_of_the_fifth_year[seventh]",
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_day_of_the_fifth_year[sixth]",
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_day_of_the_fifth_year[fifth]",
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_day_of_the_fifth_year[fourth]"
       ],
       "remediation": "Art. 12 impiegati; recheck at the next renewal."
     },
@@ -2565,7 +2569,8 @@
         "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_months_of_the_intermedi[dismissal]",
         "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_months_of_the_intermedi[resignation]",
         "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_indemnity[intermedio]",
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_a_certified_training_adds_a_month_to_a_resignation[intermedio]"
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_a_certified_training_adds_a_month_to_a_resignation[intermedio]",
+        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_day_of_the_fifth_year[intermedio]"
       ],
       "remediation": "Art. 8 intermedi; recheck at the next renewal."
     },

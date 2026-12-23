@@ -226,10 +226,10 @@ def test_an_unstated_agreement_pays_none_with_a_notice(ccnl: str) -> None:
     assert notice.message.startswith("the elements ELEMENTO_PEREQUATIVO of the level")
 
 
-def test_an_apprentice_takes_the_element_on_the_reduced_minimo() -> None:
-    """First year, Tabella A: 75% of 29.56, 22.17."""
+def test_an_apprentice_is_paid_the_element_whole() -> None:
+    """Art. 57 c. 8 reduces 'il minimo contrattuale' alone, as for the EPA: 29.56."""
     apprentice = Apprentice(months_elapsed=5, track="standard")
     owed = _run(_STAFF, _NEW, option="no_agreement", contract=apprentice)
     other = _run(_STAFF, _NEW, contract=apprentice)
 
-    assert _gross(owed) - _gross(other) == Decimal("22.17")
+    assert _gross(owed) - _gross(other) == Decimal("29.56")

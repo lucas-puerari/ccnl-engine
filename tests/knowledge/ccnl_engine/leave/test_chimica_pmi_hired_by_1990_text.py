@@ -36,7 +36,7 @@ def _request(level: str, hired: date | None) -> PeriodCalculationRequest:
         SimpleNamespace(
             employment_period=None if hired is None else EmploymentPeriod(hired, None),
             seniority=None,
-            employer=SimpleNamespace(subsector=None),
+            employer=SimpleNamespace(subsector=None, legacy_section_applicable=None),
             work_province=None,
             level_code=level,
             category=None,

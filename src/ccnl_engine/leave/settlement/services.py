@@ -5,12 +5,11 @@ of the time off "salvo il caso di risoluzione del rapporto di lavoro": the
 run that closes the employment pays every residual of the account, at the
 basis of the CCNL (:class:`~ccnl_engine.leave.models.LeaveTermination`),
 as a ``leave_settlement_item`` (ordinary IRPEF, INPS and TFR base, policy
-``it/leave/settlement``), and settles the balances so that a later run of
-the same employment pays nothing again.
+``it/leave/settlement``) and settles the balances: a later run pays nothing.
 
-The ``termination_residual_leave`` decision of every closing run is final
-on exact balances, provisional on an estimate, and incomplete, with nothing
-paid, when the CCNL accrues no leave or gives no indemnity basis, the
+The ``termination_residual_leave`` decision of a closing run is final on
+exact balances, provisional on an estimate, and incomplete, with nothing paid,
+when the CCNL accrues no leave or gives no indemnity basis, the
 imported balances miss the previous provider's leave, or a bucket was taken
 beyond its accrual (recovering advanced leave is not sourced).
 """
@@ -92,8 +91,7 @@ def _basis(rules: LeaveRules, terms: SettlementTerms) -> LeaveTermination | None
     """Return the basis the residual is valued at.
 
     Returns:
-        The termination basis, or at a deadline that pays its hours by the
-        hour a basis of hourly permits only.
+        The termination basis, or hourly permits only at an hourly deadline.
     """
     deadline = terms.deadline
     if deadline is not None and deadline.permits_hourly:
@@ -249,8 +247,7 @@ def settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettleme
     """Pay the residual leave of ``account`` on the run that closes the employment.
 
     Returns:
-        The settlement: the items, entries and bases of the indemnity with
-        the account settled, or nothing paid with an incomplete decision.
+        The items, entries and bases with the account settled, or nothing paid.
     """
     rules = terms.leave.rules
     residuals = _residuals(account)
@@ -270,6 +267,7 @@ def settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettleme
     treatment = _treatment_from_resolution(resolution)
     items: list[PayItem] = []
     entries: list[LedgerEntry] = []
+    tfr_base = _ZERO
     for bucket, twelfths in residuals.items():
         if twelfths > _ZERO:
             item, entry, divisor = _posting(
@@ -278,6 +276,8 @@ def settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettleme
             inputs[f"{bucket}_divisor"] = divisor
             items.append(item)
             entries.append(entry)
+            if rules.settlement_in_tfr(bucket, policy=treatment.tfr):
+                tfr_base += item.amount
     total = sum((i.amount for i in items), _ZERO)
     inputs["monthly_pay"] = terms.monthly_pay
     if terms.deadline is not None and terms.deadline.hourly_elements:
@@ -295,6 +295,6 @@ def settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettleme
         items=tuple(items),
         entries=tuple(entries),
         inps_base=total if treatment.inps else _ZERO,
-        tfr_base=total if rules.settlement_in_tfr(policy=treatment.tfr) else _ZERO,
+        tfr_base=tfr_base,
         irpef_base=total if treatment.irpef else _ZERO,
     )

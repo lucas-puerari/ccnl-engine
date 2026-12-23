@@ -203,6 +203,7 @@
         "$type": "PeriodFacts",
         "fields": {
           "agreed_diaria_average": null,
+          "agreed_diaria_days": null,
           "commission_average": null,
           "commission_fixed_part": null,
           "comune_belfiore": "A192",
