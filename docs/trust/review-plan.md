@@ -9,7 +9,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | Group | CCNLs | Workers | Weak | Derived | Verified | Aggregator | Anchor |
 |---|---:|---:|---:|---:|---:|---:|---|
 | pubblica-amministrazione | 14 | 7 548 000 | 0 | 316 | 358 | 0 | `funzioni-centrali-aran` |
-| terziario | 44 | 5 131 055 | 0 | 763 | 2493 | 4 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
+| terziario | 44 | 5 131 055 | 0 | 757 | 2499 | 4 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
 | industria | 47 | 5 087 600 | 0 | 1335 | 3951 | 13 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 1 800 000 | 0 | 20 | 112 | 0 | `lavoro-domestico-non-convivente` |
 | artigianato | 8 | 1 244 505 | 0 | 164 | 460 | 2 | `metalmeccanico-artigianato` |
@@ -57,8 +57,8 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`istituzioni-servizi-socio-assistenziali-anaste`](../contracts/istituzioni-servizi-socio-assistenziali-anaste.md) | 120 000 | exploratory | 0 | 12 | 66 | party or official | none | none |
 | [`vigilanza-privata-assiv`](../contracts/vigilanza-privata-assiv.md) | 85 000 | exploratory | 0 | 2 | 57 | party or official | none | none |
 | [`distribuzione-cooperativa-ancc`](../contracts/distribuzione-cooperativa-ancc.md) | 63 000 | exploratory | 0 | 48 | 27 | aggregator | none | none |
-| [`farmacie-private-h121`](../contracts/farmacie-private-h121.md) | 60 000 | exploratory | 0 | 42 | 15 | party or official | none | none |
-| [`farmacie-rurali-sussidiate-h121`](../contracts/farmacie-rurali-sussidiate-h121.md) | 60 000 | exploratory | 0 | 42 | 15 | party or official | none | none |
+| [`farmacie-private-h121`](../contracts/farmacie-private-h121.md) | 60 000 | exploratory | 0 | 39 | 18 | party or official | none | none |
+| [`farmacie-rurali-sussidiate-h121`](../contracts/farmacie-rurali-sussidiate-h121.md) | 60 000 | exploratory | 0 | 39 | 18 | party or official | none | none |
 | [`ortofrutticoli-agrumari`](../contracts/ortofrutticoli-agrumari.md) | 60 000 | exploratory | 0 | 0 | 66 | aggregator | none | none |
 | [`scuole-private-agidae`](../contracts/scuole-private-agidae.md) | 50 000 | exploratory | 0 | 32 | 18 | party or official | none | none |
 | [`vigilanza-privata-federdat-gpg`](../contracts/vigilanza-privata-federdat-gpg.md) | 45 000 | exploratory | 0 | 6 | 30 | party or official | none | none |
