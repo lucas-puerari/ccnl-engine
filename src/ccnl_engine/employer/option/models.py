@@ -130,6 +130,10 @@ class EmployerOption(BaseModel):
             the base case of the text, or the one a maintainer decision
             fixes.  ``None`` when neither fixes one: a run that reads the
             option without a stated choice has a ``missing_fact`` blocker.
+        in_force_section_only: Whether only the firms of the section in force
+            have the alternative, those of the legacy section
+            (``EmployerProfile.legacy_section_applicable``) taking the
+            default (Logistica: art. 60 c. 7 has no equal in art. 71).
         provenance: Source of the option and of its default.
     """
 
@@ -137,6 +141,7 @@ class EmployerOption(BaseModel):
 
     choices: tuple[str, ...] = Field(min_length=2)
     default: str | None = None
+    in_force_section_only: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")
@@ -146,6 +151,9 @@ class EmployerOption(BaseModel):
             raise ValueError(msg)
         if self.default is not None and self.default not in self.choices:
             msg = f"default {self.default!r} is not one of {list(self.choices)}"
+            raise ValueError(msg)
+        if self.in_force_section_only and self.default is None:
+            msg = "an option of the section in force needs a default for the other"
             raise ValueError(msg)
         return self
 

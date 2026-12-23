@@ -17,6 +17,7 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -55,6 +56,9 @@ from tests.knowledge.ccnl_engine.seniority.builders import (
     new_hire,
     pricing_category,
 )
+
+if TYPE_CHECKING:
+    from ccnl_engine.compensation.models import Level
 
 _ENGINE = PayrollEngine.bundled()
 _SLUGS = [info.ccnl_id for info in PayrollEngine.bundled().list_contracts()]
@@ -248,6 +252,16 @@ def _employer(ccnl: CCNL, subsectors: tuple[str, ...]) -> EmployerProfile:
     )
 
 
+def _week(slug: str, level: Level) -> WeeklyHours | None:
+    """Return the weekly hours a domestic run states, those of a flat level.
+
+    Returns:
+        ``None`` outside domestic work.
+    """
+    ceiling = level.flat_pay_max_weekly_hours
+    return _DOMESTIC.get(slug) if ceiling is None else WeeklyHours(Decimal(ceiling))
+
+
 def _sane(result: PeriodResult) -> bool:
     """Whether the run computed positive gross and net and a covering cost.
 
@@ -283,6 +297,7 @@ def test_every_level_computes_sane_totals(slug: str) -> None:
         category = pricing_category(increments, level.code) or _open_category(
             ccnl, level.category
         )
+        week = _week(slug, level)
         result = _ENGINE.calculate_period(
             PeriodInput(
                 run=PayrollRun.regular(year=run_day.year, month=run_day.month),
@@ -290,8 +305,8 @@ def test_every_level_computes_sane_totals(slug: str) -> None:
                 employment=Employment(
                     ccnl_id=slug,
                     level_code=level.code,
-                    weekly_hours=_DOMESTIC.get(slug),
-                    full_time_weekly_hours=_DOMESTIC.get(slug),
+                    weekly_hours=week,
+                    full_time_weekly_hours=week,
                     seniority=new_hire(),
                     category=category,
                     employment_period=hired,

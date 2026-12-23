@@ -130,9 +130,14 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
         "inexact where the clause can grant them, and hours paid with the "
         "thirteenth wait for the rotation and the sub-sector",
     ),
-    "Employment.work_pattern": absence_is_fact(
+    "Employment.work_pattern": requires_fact(
+        "sunday_holiday",
+        "employment.work_pattern",
+        FactEnforcement.REPORTED,
         "a horizontal part time or a full time: every month is worked and "
-        "weekly_hours alone sets the part-time ratio"
+        "weekly_hours alone sets the part-time ratio; a holiday of an hourly "
+        "domestic worker counts as a day worked, with a non-blocking "
+        "work_pattern notice",
     ),
     "Employment.weekly_rest_day": absence_is_fact(
         "the rest on Sunday, the day of L. 370/1934 art. 3"
