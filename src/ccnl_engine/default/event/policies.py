@@ -40,17 +40,13 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
     **OVERTIME_DEFAULTS,
     "AbsenceEvent.end_date": absence_is_fact("a one-day absence"),
     "AbsenceEvent.hourly_rate": absence_is_fact(FROM_CCNL),
-    "AbsenceEvent.reason": absence_is_fact("an unpaid absence"),
     "AbsenceEvent.working_days": absence_is_fact(
         "an absence of hours; a CCNL that deducts whole days then needs the "
         "caller's hourly_rate"
     ),
     "NightShiftEvent.supplement_amount": absence_is_fact(FROM_CCNL),
     "NightShiftEvent.hours": absence_is_fact(_SUPPLEMENT_HOURS),
-    "NightShiftEvent.before_22": absence_is_fact(
-        "night hours from 22:00; hours before it are a fact of the timesheet "
-        "the event records"
-    ),
+    "NightShiftEvent.before_22": absence_is_fact("night hours from 22:00"),
     "NightShiftEvent.shifts": absence_is_fact(_TURNS),
     "NightShiftEvent.service": absence_is_fact(_SERVICE),
     "NightShiftEvent.regular": absence_is_fact(OCCASIONAL),
@@ -82,6 +78,13 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
     "ShiftWorkEvent.kind": absence_is_fact(
         "read only without supplement_amount, which then requires it to "
         "choose the CCNL shift band"
+    ),
+    "AbsenceEvent.reason": requires_fact(
+        "absence",
+        "event.reason",
+        FactEnforcement.REPORTED,
+        "an unpaid absence: a holiday in it is paid, with a provisional "
+        "holiday_absence_reason_unstated notice when a suspension takes it",
     ),
     "AbsenceEvent.suspends_accrual": requires_fact(
         "absence",

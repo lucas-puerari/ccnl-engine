@@ -61,6 +61,8 @@ class SickPayRules:
         inps_denied: Whether INPS has not recognised the episode
             (``SicknessEpisode.inps_recognized`` is ``False``): it pays no
             indemnity and its days use none of its annual maximum.
+        seasonal_direct: Whether INPS pays a seasonal worker directly
+            (:mod:`~ccnl_engine.sickness.seasonal.rules`); ``None`` unknown.
     """
 
     inps: InpsSickPayRates
@@ -70,6 +72,7 @@ class SickPayRules:
     fixed_term: bool = False
     holidays: frozenset[date] = frozenset()
     inps_denied: bool = False
+    seasonal_direct: bool | None = False
 
     @property
     def paid_directly(self) -> bool:

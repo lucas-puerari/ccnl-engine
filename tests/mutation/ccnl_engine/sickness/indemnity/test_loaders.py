@@ -92,3 +92,18 @@ def test_the_fixed_term_rule_is_read_and_optional() -> None:
     raw = _bundled()
     del raw["fixed_term"]
     assert sick_pay_rates_from(raw, _FILE).fixed_term is None
+
+
+def test_the_hospital_and_seasonal_rules_are_read_and_optional() -> None:
+    """INPS circ. 132/2021 point 2.3, two fifths; D.L. 663/1979 art. 1 c. 6."""
+    rates = sick_pay_rates_from(_bundled(), _FILE)
+    assert rates.hospital is not None
+    assert rates.hospital.share == Decimal("0.4")
+    assert rates.seasonal is not None
+    assert rates.seasonal.location is not None
+    assert rates.seasonal.location.section == "Art. 1 c. 6"
+    raw = _bundled()
+    del raw["hospital"]
+    del raw["seasonal"]
+    bare = sick_pay_rates_from(raw, _FILE)
+    assert (bare.hospital, bare.seasonal) == (None, None)

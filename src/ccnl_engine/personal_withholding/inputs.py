@@ -1,9 +1,11 @@
-"""Deductions from the net pay the employer pays to a third party.
+"""Deductions from the net pay for a creditor of the worker.
 
-The caller states the facts of each order or contract: its kind, the day it
-was notified to the employer, the first payment it applies to, the amount
-due to the creditor and, for the kinds whose amount is set outside the law,
-the monthly amount.  The engine computes what each run withholds from the
+The creditor is a third party, or the employer that recovers an advance of
+its own (:mod:`~ccnl_engine.personal_withholding.advance.rules`).  The caller
+states the facts of each order or contract: its kind, the day it was
+notified to the employer, the first payment it applies to, the amount due to
+the creditor and, for the kinds whose amount is set outside the law, the
+monthly amount.  The engine computes what each run withholds from the
 net pay and the legal limits
 (:mod:`~ccnl_engine.personal_withholding.rules`), and carries what was
 withheld to date in the closing state.
@@ -19,6 +21,7 @@ from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.validators import (
     parse_enum,
     reject,
+    require_bool,
     require_date,
     require_decimal,
     require_instance,
@@ -56,6 +59,10 @@ class PersonalWithholdingKind(StrEnum):
         TAX_COLLECTION: Garnishment by the agente della riscossione (art.
             72-ter DPR 602/1973; art. 171 D.Lgs. 33/2025 from 2027).
         ORDINARY: Garnishment for any other credit (art. 545 c. 4 c.p.c.).
+        EMPLOYER_ADVANCE: Recovery of a sum the employer advanced or lent to
+            the worker, in the installments the CCNL or the agreement sets
+            (Turismo art. 172 c. 3, an INAIL advance not refunded: "sarà
+            detratta dalla retribuzione, ratealmente"; Terme art. 66, a loan).
     """
 
     SALARY_ASSIGNMENT = "salary_assignment"
@@ -64,6 +71,7 @@ class PersonalWithholdingKind(StrEnum):
     TAX = "tax"
     TAX_COLLECTION = "tax_collection"
     ORDINARY = "ordinary"
+    EMPLOYER_ADVANCE = "employer_advance"
 
 
 #: Kinds whose monthly amount is stated: the installment of the contract or
@@ -72,6 +80,7 @@ INSTALLMENT_KINDS = frozenset({
     PersonalWithholdingKind.SALARY_ASSIGNMENT,
     PersonalWithholdingKind.PAYMENT_DELEGATION,
     PersonalWithholdingKind.MAINTENANCE,
+    PersonalWithholdingKind.EMPLOYER_ADVANCE,
 })
 
 
@@ -86,7 +95,8 @@ class PersonalWithholding:
             was withheld to date under it.
         kind: What it is withheld for; its string value is accepted.
         notified_on: Day the order or the contract was notified to the
-            employer.  It ranks the deductions: an earlier one keeps its
+            employer; for an advance, the day the employer told the worker it
+            recovers it.  It ranks the deductions: an earlier one keeps its
             amount and a later one takes what the combined limits leave
             (art. 68-70 DPR 180/1950).
         starts_on: First payment date it applies to, not before
@@ -97,16 +107,22 @@ class PersonalWithholding:
             costs of the order.  For a deduction started on another payroll,
             what is left of it.
         installment: Monthly installment of a salary assignment or a
-            payment delegation, or monthly measure of a maintenance order,
-            above zero; for a garnishment the monthly amount the ordinanza
-            di assegnazione sets, needed when two garnishments of one kind
-            share its measure (art. 553 c.p.c.), else ``None``: the legal
-            fraction of the net pay.
+            payment delegation, monthly measure of a maintenance order or
+            monthly recovery of an advance, above zero; for a garnishment the
+            monthly amount the ordinanza di assegnazione sets, needed when two
+            garnishments of one kind share its measure (art. 553 c.p.c.), else
+            ``None``: the legal fraction of the net pay.
+        whole_at_end: For an advance, whether the last run of the employment
+            withholds all that is left of it (Turismo art. 172 c. 4: "i restanti
+            importi da recuperare saranno trattenuti, complessivamente, dalle
+            competenze di fine rapporto"); ``None`` when not stated: the run
+            withholds the installment and reports the rest.
 
     Raises:
         InvalidInputError: When a field is not of its type, ``starts_on``
             precedes ``notified_on``, ``total_due`` is not above zero, or
-            ``installment`` is missing for a kind that states it.
+            ``installment`` is missing for a kind that states it, or
+            ``whole_at_end`` is not a boolean or not for an advance.
     """
 
     withholding_id: str
@@ -115,6 +131,7 @@ class PersonalWithholding:
     starts_on: date
     total_due: Decimal
     installment: Decimal | None = None
+    whole_at_end: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         owner = "PersonalWithholding"
@@ -148,6 +165,12 @@ class PersonalWithholding:
             positive=True,
             optional=not stated,
         )
+        if self.whole_at_end is not None:
+            path = f"{owner}.whole_at_end"
+            require_bool(self.whole_at_end, path, feature=FEATURE)
+            if kind is not PersonalWithholdingKind.EMPLOYER_ADVANCE:
+                msg = f"{path} applies only to an employer_advance"
+                raise InvalidInputError(msg, field=path, feature=FEATURE)
 
 
 def check_personal_withholdings(

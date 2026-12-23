@@ -6,6 +6,7 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from ccnl_engine.errors import MissingRequiredFactError
 from ccnl_engine.sickness.comporto.chain import ChainComporto
 from ccnl_engine.sickness.comporto.disability import DisabilityExtension
 from ccnl_engine.sickness.comporto.models import HospitalComportoRule
@@ -14,6 +15,7 @@ from ccnl_engine.sickness.cumulation.exclusions import CountExclusions
 from ccnl_engine.sickness.cumulation.pay_count import PayCountRules
 from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
 from ccnl_engine.sickness.integration.band.models import (
+    ContractShareComporto,
     SicknessSeniorityBand,
     SicknessTermBand,
 )
@@ -68,6 +70,8 @@ class SicknessCumulation(BaseModel):
             the CCNL says so (Esercizi cinematografici art. 64).
         fixed_term_comporto_days: Comporto of a fixed-term worker, when the
             CCNL caps it below the band's (Alimentari art. 47: 4 months).
+        fixed_term_comporto_share: The same cap as a part of the planned
+            length of the contract (Autoscuole art. 41 c. 14).
         hospital_restart_day: Day of a hospital stay from which the
             treatment starts anew (Concia art. 60 C: "Il trattamento
             economico suindicato ricomincia ex novo [...] dal 16° giorno di
@@ -136,6 +140,7 @@ class SicknessCumulation(BaseModel):
     excluded_from_counts: CountExclusions | None = None
     hospital_restart_day: int | None = Field(default=None, ge=1)
     fixed_term_comporto_days: int | None = Field(default=None, ge=1)
+    fixed_term_comporto_share: ContractShareComporto | None = None
     restart_after_full_pay_months: int | None = Field(default=None, ge=1)
     periodic_checks_outside_comporto: bool = False
     qualifying_kinds: frozenset[SeriousIllnessKind] = frozenset()
@@ -151,6 +156,38 @@ class SicknessCumulation(BaseModel):
     therapy_unpaid: bool = False
     exhausted_restart_stay_days: int | None = Field(default=None, ge=1)
     reduced_uncovered_only: bool = False
+
+    @property
+    def scales_term(self) -> bool:
+        """Whether the length of a fixed-term contract sets its sickness."""
+        return bool(self.term_bands) or self.fixed_term_comporto_share is not None
+
+    def fixed_term_cap(self, months: int | None) -> int | None:
+        """Return the most days a fixed-term contract of ``months`` keeps the job.
+
+        Returns:
+            The stated days, or the part of the contract; ``None`` when the
+            CCNL sets neither.
+
+        Raises:
+            MissingRequiredFactError: When the CCNL sets a part of the
+                contract and its planned length is not stated.
+        """
+        share = self.fixed_term_comporto_share
+        if share is None:
+            return self.fixed_term_comporto_days
+        if months is None:
+            msg = (
+                "the CCNL sets the comporto of a fixed-term contract, and with "
+                "it the end of the sick pay, as a part of its planned length: "
+                "state FixedTerm.planned_months"
+            )
+            raise MissingRequiredFactError(
+                msg,
+                feature="sickness",
+                remediation="State the planned length of the contract in months.",
+            )
+        return share.days(months)
 
     @model_validator(mode="after")
     def _ordered_term_bands(self) -> Self:
