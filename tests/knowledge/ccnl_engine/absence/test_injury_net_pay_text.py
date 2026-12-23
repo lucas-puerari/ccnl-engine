@@ -56,7 +56,11 @@ def _injury(
     hired: date = date(2024, 1, 1),
     probation_until: date | None = None,
 ) -> dict[str, str]:
-    """Return the inputs of the injury decision, on the month it ends in."""
+    """Run the month the injury ends in.
+
+    Returns:
+        The inputs of its decision.
+    """
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, event.ended_on.month),
@@ -133,6 +137,6 @@ def test_the_months_of_gomma_grow_with_the_seniority(
 
 
 def test_no_top_up_in_the_probation_of_gomma() -> None:
-    """Art. 39 c. 9: "non in prova": the 60% of the law on the waiting days."""
+    """Art. 39 c. 9: "non in prova": the 60% of the law, 2,021.12 a month."""
     paid = _injury(_GOMMA, "F", _MARCH, date(2026, 2, 16), date(2026, 4, 15))
-    assert (paid["carenza"], paid["integration"]) == ("140.89", "0")
+    assert (paid["carenza"], paid["integration"]) == ("139.93", "0")
