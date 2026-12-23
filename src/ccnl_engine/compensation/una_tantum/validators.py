@@ -28,7 +28,7 @@ from ccnl_engine.decision.models import (
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["una_tantum_issues"]
+__all__ = ["una_tantum_hire_issue", "una_tantum_issues"]
 
 
 def una_tantum_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
@@ -38,7 +38,7 @@ def una_tantum_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         That of the months lost and that of the hire, ``None`` for each not
         raised.
     """
-    return _reductions_issue(ctx), _hire_issue(ctx)
+    return _reductions_issue(ctx), una_tantum_hire_issue(ctx)
 
 
 def _reductions_issue(ctx: RunContext) -> CalculationIssue | None:
@@ -65,7 +65,7 @@ def _reductions_issue(ctx: RunContext) -> CalculationIssue | None:
     )
 
 
-def _hire_issue(ctx: RunContext) -> CalculationIssue | None:
+def una_tantum_hire_issue(ctx: RunContext) -> CalculationIssue | None:
     """Return the notice of an una tantum whose full amount is not settled.
 
     Returns:
