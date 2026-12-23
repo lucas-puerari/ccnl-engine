@@ -256,8 +256,7 @@ def _walk(
         stay = any(start <= day <= end for start, end in stays)
         treated = (treatment, limit)
         kind = _classify(index, day, rules, inps, treated, extra, hospital=stay)
-        denied = rules.inps_denied
-        yield day, index, denied_day(kind, index, day, rules) if denied else kind
+        yield day, index, denied_day(kind, index, day, rules)
 
 
 def classify_days(

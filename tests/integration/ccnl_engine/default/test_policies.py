@@ -334,6 +334,9 @@ _NAMES_NOT_SHOWN: dict[str, str] = {
         "honoured by the non-blocking disciplinary_fine_reason_unstated notice, "
         "not a blocker; test_fine_cap shows the notice"
     ),
+    "DisciplinaryFineEvent.absence_days": (
+        "honoured by the same notice, not a blocker; test_turismo_fine_text shows it"
+    ),
     "PeriodFacts.agreed_diaria_average": (
         "honoured by the non-blocking agreed_diaria_average_unknown notice, not "
         "a blocker; test_diaria_issue shows the notice"

@@ -1427,7 +1427,7 @@
     {
       "id": "fixed_term_end",
       "variant": "worker_leaves_early",
-      "clause": "Art. 211 comma 2; art. 262 comma 2",
+      "clause": "Art. 211 commi 2-3; art. 262 commi 2-3",
       "requirement_ids": [
         "fixed_term_end_worker_leaves_early"
       ],
@@ -1504,7 +1504,7 @@
     {
       "id": "sickness",
       "variant": "not_recognised_by_inps",
-      "clause": "Art. 228 commi 4-5; art. 278 comma 4",
+      "clause": "Art. 228 commi 4-5; art. 278 commi 4-5",
       "requirement_ids": [
         "sickness_not_recognised_by_inps"
       ],
