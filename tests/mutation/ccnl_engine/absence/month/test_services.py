@@ -137,14 +137,6 @@ def test_a_month_without_pay_deducts_all_of_it(days: int | None) -> None:
     assert not _notices(result)
 
 
-def test_the_element_absences_do_not_reduce_stays() -> None:
-    """Logistica: the 10.00 of the EDR of 2021 are paid all the same."""
-    result = _run(_LOGISTICA, _off(1, 31, 23, unpaid=True))
-
-    assert _deducted(result) == _D("2124.32")
-    assert result.period_gross - _deducted(result) == _D("10.00")
-
-
 def test_a_whole_month_needs_no_verified_quota() -> None:
     """Metalmeccanici have no clause on a day of absence: the month has none."""
     result = _run(_METAL, _off(1, 31, 23, unpaid=True))
@@ -325,8 +317,8 @@ def test_a_month_is_whole_when_every_payable_day_is_covered(
 
     A Sunday left out changes nothing; the Saturday does at 1/26 and not at
     1/22; Friday 1 May, a holiday before the absence begins, is payable.
-    Logistica keeps the 10.00 of the EDR of 2021 and the quota of 96.56 of
-    the holiday on Saturday 15 August (art. 60), which pays by itself.
+    Logistica pays the quota of 96.56 of the holiday on Saturday 15 August
+    (art. 60) by itself: the month has pay and keeps the 10.00 of the EDR.
     """
     result = _run(ccnl_id, event, month=event.event_date.month)
     (decision,) = [d for d in result.decisions if d.capability == "absence"]

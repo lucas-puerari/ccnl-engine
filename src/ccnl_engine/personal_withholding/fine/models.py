@@ -20,7 +20,9 @@ class FineCap(BaseModel):
     a), for an unjustified absence of up to three days: "multa non eccedente
     un importo pari al 10% (dieci per cento) della retribuzione stessa", the
     "retribuzione giornaliera di fatto" of the same sentence.  Terme art. 62
-    II b): "multa fino a tre ore di normale retribuzione".
+    II b): "multa fino a tre ore di normale retribuzione".  Federmeccanica
+    Titolo VII art. 8 c): "multa non superiore a tre ore di retribuzione oraria
+    calcolata sul minimo tabellare".
 
     Attributes:
         levels: Level codes the clause applies to.
@@ -28,6 +30,8 @@ class FineCap(BaseModel):
             pay over the days of the CCNL absence rule; ``None`` with
             :attr:`hours`.
         hours: Hours of the CCNL hourly base the fine may reach, instead.
+        of_minimum: Whether the hours are of the minimo tabellare alone, over
+            the divisor of the hourly base.
         unjustified_absence: Whether the cap is that of the fine for an
             unjustified absence; ``False`` for the other fines, that one
             included without a cap of its own.
@@ -39,20 +43,24 @@ class FineCap(BaseModel):
     levels: tuple[str, ...] = Field(min_length=1)
     daily_share: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     hours: Decimal | None = Field(default=None, gt=Decimal(0))
+    of_minimum: bool = False
     unjustified_absence: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")
     def _one_measure(self) -> Self:
-        """Require a share of a day or a number of hours.
+        """Require a share of a day or a number of hours, of the minimo or not.
 
         Returns:
             The cap.
 
         Raises:
-            ValueError: With both or neither.
+            ValueError: With both or neither, or a share of the minimo.
         """
         if (self.daily_share is None) is (self.hours is None):
             msg = "a fine cap is a daily_share or hours"
+            raise ValueError(msg)
+        if self.of_minimum and self.hours is None:
+            msg = "of_minimum is of a fine cap in hours"
             raise ValueError(msg)
         return self

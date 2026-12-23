@@ -73,7 +73,8 @@ def union_dues_due(ctx: RunContext, items: Iterable[PayItem]) -> Decimal:
 
     Returns:
         The rate of the CCNL times the base salary the run pays, valued at
-        the reference date, and the allowances the rule names, rounded to
+        the reference date, and the allowances the rule names, or times the
+        whole monthly pay, rounded to
         the cent; zero without a delegation
         in force, a rule of the CCNL or a payment that bears the dues.
     """
@@ -95,6 +96,8 @@ def union_dues_due(ctx: RunContext, items: Iterable[PayItem]) -> Decimal:
     rate = dues.rate.period_at(day)
     if needed is None or needed > dues.payments or rate is None or rate.value is None:
         return _ZERO
+    if dues.whole_pay:
+        return money(Decimal(rate.value) * ctx.monthly_gross)
     now = _table(ctx, day)
     on = date(day.year, 1, 1) if dues.reference is UnionDuesReference.JANUARY else day
     paid = sum((i.amount for i in items if isinstance(i, BaseSalaryEarning)), _ZERO)

@@ -63,7 +63,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP (Art. 6): under_classification for destinations 2, 3A, 3B, 4A, 4B (36 months, 10/12/14), level 1 (36 months, 10/10/16) and level 5 (24 months: level 6 for the first 6 months, level 5 from the second period). Level 1S is not an apprenticeship destination.",
+        "text": "APPRENTICESHIP (Art. 6): under_classification for destinations 2, 3A, 3B, 4A, 4B (36 months, 10/12/14), level 1 (36 months, 10/10/16) and level 5 (24 months: level 6 for the first 6 months, level 5 from the second period). Level 1S is not an apprenticeship destination. The levels below are counted on the seven categories of art. 12: A and B of categories 4 and 3 are one level each, paid at A where the category is the lower one; the other readings and their amounts are in the provenance of the tracks.",
         "capability": "base_salary"
       },
       {
@@ -356,6 +356,48 @@
         ],
         "findings": [
           "Art. 16 lists the 'Festa del S. Patrono del luogo' and pays 'una delle sopraddette giornate festive' on a Sunday a 26th."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-fourth-of-october",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "4 October in the list of the holidays, text 2025-2028 of the renewal of 2 July 2025, PDF p. 35.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Tabacco_2025-2028.pdf",
+            "sha256": "b52fa670e61e93229a3c30db2bc8682df454f80493e5d7a3a904612ad77eb650"
+          }
+        ],
+        "findings": [
+          "4 October searched on 23 December 2026: the text 2025-2028 of the renewal of 2 July 2025 (PDF p. 35, sha256 b52fa670...) has a closed list of holidays without it."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-tabacco-apprentice-levels",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 6 (PDF pp. 23-24) and 12 (pp. 27-30) of the text 2025-2028, read on the images of the pages.",
+        "independence": "same_process",
+        "checked": [
+          "apprenticeship"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Tabacco_2025-2028.pdf",
+            "sha256": "b52fa670e61e93229a3c30db2bc8682df454f80493e5d7a3a904612ad77eb650"
+          }
+        ],
+        "findings": [
+          "The apprentices counted A and B of categories 4 and 3 as two levels. The scale has seven categories and the table of art. 6 has one row for level 4 and one for level 3."
         ]
       }
     ]
@@ -719,12 +761,8 @@
   "apprenticeship": [
     {
       "type": "under_classification",
-      "name": "apprendistato professionalizzante (livelli 2-4)",
+      "name": "apprendistato professionalizzante (livello 4B)",
       "destination_levels": [
-        "2",
-        "3A",
-        "3B",
-        "4A",
         "4B"
       ],
       "periods": [
@@ -743,7 +781,228 @@
           "months_until": null,
           "levels_below": 0
         }
-      ]
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-tabacco-2025-2028",
+            "title": "CCNL per i dipendenti dalle aziende di lavorazione della foglia di tabacco secco allo stato sciolto, 2025-2028 (FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Tabacco_2025-2028.pdf",
+            "sha256": "b52fa670e61e93229a3c30db2bc8682df454f80493e5d7a3a904612ad77eb650"
+          },
+          "page": "24",
+          "section": "Art. 6; art. 12",
+          "quote": "nel primo periodo di apprendistato professionalizzante: due livelli sotto quello di destinazione finale; nel secondo periodo: un livello sotto quello di destinazione finale; nel terzo ed ultimo periodo: inquadramento al livello di destinazione finale. [p. 27] I lavoratori sono inquadrati in unica scala classificatoria di sette categorie"
+        },
+        "transformation": "The scale has seven categories (art. 12) and the table of art. 6 has the levels 5, 4, 3, 2 and 1: A and B are two declaratorie of categories 4 and 3 and not levels of the count. Level 6, then 5.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T14:27:04Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T14:27:04Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-tabacco-apprentice-levels"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "apprendistato professionalizzante (livello 4A)",
+      "destination_levels": [
+        "4A"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 10,
+          "levels_below": 3
+        },
+        {
+          "months_from": 10,
+          "months_until": 22,
+          "levels_below": 2
+        },
+        {
+          "months_from": 22,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-tabacco-2025-2028",
+            "title": "CCNL per i dipendenti dalle aziende di lavorazione della foglia di tabacco secco allo stato sciolto, 2025-2028 (FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Tabacco_2025-2028.pdf",
+            "sha256": "b52fa670e61e93229a3c30db2bc8682df454f80493e5d7a3a904612ad77eb650"
+          },
+          "page": "24",
+          "section": "Art. 6; art. 12",
+          "quote": "nel primo periodo di apprendistato professionalizzante: due livelli sotto quello di destinazione finale; nel secondo periodo: un livello sotto quello di destinazione finale; nel terzo ed ultimo periodo: inquadramento al livello di destinazione finale. [p. 27] I lavoratori sono inquadrati in unica scala classificatoria di sette categorie"
+        },
+        "transformation": "The scale has seven categories (art. 12) and the table of art. 6 has the levels 5, 4, 3, 2 and 1: A and B are two declaratorie of categories 4 and 3 and not levels of the count. Level 6, then 5. The other reading, A and B two levels, pays 123.26 then 36.81 more a month (March 2026).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T14:27:04Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T14:27:04Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-tabacco-apprentice-levels"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "apprendistato professionalizzante (livello 3B)",
+      "destination_levels": [
+        "3B"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 10,
+          "levels_below": 3
+        },
+        {
+          "months_from": 10,
+          "months_until": 22,
+          "levels_below": 1
+        },
+        {
+          "months_from": 22,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-tabacco-2025-2028",
+            "title": "CCNL per i dipendenti dalle aziende di lavorazione della foglia di tabacco secco allo stato sciolto, 2025-2028 (FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Tabacco_2025-2028.pdf",
+            "sha256": "b52fa670e61e93229a3c30db2bc8682df454f80493e5d7a3a904612ad77eb650"
+          },
+          "page": "24",
+          "section": "Art. 6; art. 12",
+          "quote": "nel primo periodo di apprendistato professionalizzante: due livelli sotto quello di destinazione finale; nel secondo periodo: un livello sotto quello di destinazione finale; nel terzo ed ultimo periodo: inquadramento al livello di destinazione finale. [p. 27] I lavoratori sono inquadrati in unica scala classificatoria di sette categorie"
+        },
+        "transformation": "The scale has seven categories (art. 12) and the table of art. 6 has the levels 5, 4, 3, 2 and 1: A and B are two declaratorie of categories 4 and 3 and not levels of the count. The text does not say whether the category below is paid at A or B: A is taken, the reading more favourable to the worker (the note at p. 30 gives the experience of 4A after a year of service). Level 5, then 4A; 4B gives 54.37 less a month in the second period. The other reading, A and B two levels, pays 36.81 more a month in the first period (March 2026).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T14:27:04Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T14:27:04Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-tabacco-apprentice-levels"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "apprendistato professionalizzante (livello 3A)",
+      "destination_levels": [
+        "3A"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 10,
+          "levels_below": 4
+        },
+        {
+          "months_from": 10,
+          "months_until": 22,
+          "levels_below": 2
+        },
+        {
+          "months_from": 22,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-tabacco-2025-2028",
+            "title": "CCNL per i dipendenti dalle aziende di lavorazione della foglia di tabacco secco allo stato sciolto, 2025-2028 (FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Tabacco_2025-2028.pdf",
+            "sha256": "b52fa670e61e93229a3c30db2bc8682df454f80493e5d7a3a904612ad77eb650"
+          },
+          "page": "24",
+          "section": "Art. 6; art. 12",
+          "quote": "nel primo periodo di apprendistato professionalizzante: due livelli sotto quello di destinazione finale; nel secondo periodo: un livello sotto quello di destinazione finale; nel terzo ed ultimo periodo: inquadramento al livello di destinazione finale. [p. 27] I lavoratori sono inquadrati in unica scala classificatoria di sette categorie"
+        },
+        "transformation": "The scale has seven categories (art. 12) and the table of art. 6 has the levels 5, 4, 3, 2 and 1: A and B are two declaratorie of categories 4 and 3 and not levels of the count. The text does not say whether the category below is paid at A or B: A is taken, the reading more favourable to the worker (the note at p. 30 gives the experience of 4A after a year of service). Level 5, then 4A; 4B gives 54.37 less a month in the second period. The other reading, A and B two levels, pays 91.18 then 126.04 more a month (March 2026).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T14:27:04Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T14:27:04Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-tabacco-apprentice-levels"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "apprendistato professionalizzante (livello 2)",
+      "destination_levels": [
+        "2"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 10,
+          "levels_below": 3
+        },
+        {
+          "months_from": 10,
+          "months_until": 22,
+          "levels_below": 1
+        },
+        {
+          "months_from": 22,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-tabacco-2025-2028",
+            "title": "CCNL per i dipendenti dalle aziende di lavorazione della foglia di tabacco secco allo stato sciolto, 2025-2028 (FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Tabacco_2025-2028.pdf",
+            "sha256": "b52fa670e61e93229a3c30db2bc8682df454f80493e5d7a3a904612ad77eb650"
+          },
+          "page": "24",
+          "section": "Art. 6; art. 12",
+          "quote": "nel primo periodo di apprendistato professionalizzante: due livelli sotto quello di destinazione finale; nel secondo periodo: un livello sotto quello di destinazione finale; nel terzo ed ultimo periodo: inquadramento al livello di destinazione finale. [p. 27] I lavoratori sono inquadrati in unica scala classificatoria di sette categorie"
+        },
+        "transformation": "The scale has seven categories (art. 12) and the table of art. 6 has the levels 5, 4, 3, 2 and 1: A and B are two declaratorie of categories 4 and 3 and not levels of the count. The text does not say whether the category below is paid at A or B: A is taken, the reading more favourable to the worker (the note at p. 30 gives the experience of 4A after a year of service). Level 4A, then 3A; with B 54.37 then 161.32 less a month. The other reading, A and B two levels, pays 126.04 more a month in the first period (March 2026).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T14:27:04Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T14:27:04Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-tabacco-apprentice-levels"
+        }
+      }
     },
     {
       "type": "under_classification",
@@ -767,7 +1026,32 @@
           "months_until": null,
           "levels_below": 0
         }
-      ]
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-tabacco-2025-2028",
+            "title": "CCNL per i dipendenti dalle aziende di lavorazione della foglia di tabacco secco allo stato sciolto, 2025-2028 (FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Tabacco_2025-2028.pdf",
+            "sha256": "b52fa670e61e93229a3c30db2bc8682df454f80493e5d7a3a904612ad77eb650"
+          },
+          "page": "24",
+          "section": "Art. 6; art. 12",
+          "quote": "nel primo periodo di apprendistato professionalizzante: due livelli sotto quello di destinazione finale; nel secondo periodo: un livello sotto quello di destinazione finale; nel terzo ed ultimo periodo: inquadramento al livello di destinazione finale. [p. 27] I lavoratori sono inquadrati in unica scala classificatoria di sette categorie"
+        },
+        "transformation": "The scale has seven categories (art. 12) and the table of art. 6 has the levels 5, 4, 3, 2 and 1: A and B are two declaratorie of categories 4 and 3 and not levels of the count. The text does not say whether the category below is paid at A or B: A is taken, the reading more favourable to the worker (the note at p. 30 gives the experience of 4A after a year of service). Level 3A, then 2; with B 161.32 less a month in the first period (March 2026).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T14:27:04Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T14:27:04Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-tabacco-apprentice-levels"
+        }
+      }
     },
     {
       "type": "under_classification",
@@ -2931,7 +3215,7 @@
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/Accordo-rinnovo-ccnl-nazionale-tabacco-sciolto-2025-2028-02-07-25.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "d317b97d185b6050a3b773f9df404b8ec12d8bc6a60996f97b138b10311d4adc"
+    "source_hash": "fde4f245d9a8892f860d8f42d11b6de06a8965f4a350a85284a23e3126693823"
   },
   "work_rules": {
     "sunday_holidays": {
@@ -2966,7 +3250,7 @@
           "quote": "Nel solo caso in cui una delle sopraddette giornate festive cada di domenica, ai lavoratori è dovuto, in aggiunta al normale trattamento economico, un importo pari ad una quota giornaliera della retribuzione di fatto. Il predetto importo sarà determinato sulla base di 1/26 della retribuzione mensile fissa. [Art. 15] Per quanto riguarda le festività la cui celebrazione è spostata alla domenica successiva, i lavoratori beneficeranno del trattamento previsto per le festività che coincidono con la domenica."
         },
         "transformation": "The festività of letters a), b) and c) of art. 16 on a Sunday, and 4 November, the festività whose celebration moved to the first Sunday of November: the monthly pay of the chain over 26. The patron saint day of the place, 29 June in Rome, is EmployerProfile.patron_saint_day: on a Sunday it pays the same quota.",
-        "note": "4 October, a holiday from 2026 (L. 151/2025), is not in the list: its Sunday stays open. The seasonal workers paid by percentage are not told apart.",
+        "note": "4 October, a holiday from 2026 (L. 151/2025), is not in the list: its Sunday stays open. The seasonal workers paid by percentage are not told apart. 4 October searched on 23 December 2026: the text 2025-2028 of the renewal of 2 July 2025 (PDF p. 35, sha256 b52fa670...) has a closed list of holidays without it.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",

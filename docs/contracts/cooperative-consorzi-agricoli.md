@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-19 |
-| **Last review** | 2026-12-11 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2027-02-01 |
 
 ## Review history
@@ -73,6 +73,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-10 | claude-opus-5-5 (ai) | Sickness integration of the operai (artt. 12 c), 62 and 63), read on the signed text of 19 July 2024 by sha256 and physical page. | corrected | Corrected: the operai had no employer integration (0/0 from a secondary site); art. 63 sets 80% of the national plus integrative tabular daily wage of 1 February for the OTI and of the salario medio convenzionale for the OTD, paid by the cassa extra legem or, for a cooperative that is not a member, by the employer (art. 12 c), PDF p. 43: 'dal 31.12.2015 le cooperative che non aderiscono a una cassa extra-legem saranno tenute a corrispondere direttamente agli operai a tempo determinato le integrazioni di malattia e infortunio di cui agli articoli 62 e 63 del presente CCNL.').<br>The OTI wage of 1 February is derived from the level minimum and the stated second-level elements, divided by 26 (art. 60, PDF p. 110).<br>OTD quote (PDF p. 117): 'Per gli operai a tempo determinato, resta confermato che l’integrazione salariale da parte delle Casse extra legem medesime dovrà assicurare un trattamento minimo, tra indennità di legge (nazionale e regionale) ed integrazione, pari all’80% del salario medio convenzionale previsto dai decreti ministeriali.' The provincial salario medio convenzionale is not sourceable as bundle data for 2026: the caller states it as the contractual daily wage of the episode.<br>Maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): carenza days at 80%, no recognition condition, INPS share alone subtracted.<br>Not changed here: the impiegati keep the general rule of the bundle (no integration, 180 days in 12 months, unverified secondary source), which art. 50 (PDF pp. 98-99) contradicts: full pay for 3, 5 or 6 months and half pay for as many by seniority (under 5, 5 to 10, over 10 years), summed over 12 months, the job kept 12 months in 18. |
 | 2026-12-10 | claude-opus-5-5 (ai) | Sickness pay and comporto of the impiegati and quadri (art. 50 a)), read on the signed text of 19 July 2024 by sha256 and physical page. | corrected | Corrected: the impiegati and quadri took the general rule of the bundle (no integration, 180 days in 12 months, unverified secondary source). Art. 50 a) (PDF p. 99): 'a) inferiore a 5 anni 3 3 / b) da 5 a 10 anni 5 5 / c) oltre i 10 anni 6 6' months of 'Corresponsione dello stipendio mensile' and 'di mezzo stipendio mensile', summed over 12 months.<br>Comporto (PDF p. 98): 'Nei casi di infortunio non sul lavoro o di malattia l’impiegato ha diritto alla conservazione del posto per un periodo massimo di 12 mesi, anche per più eventi, nell’arco degli ultimi 18 mesi.'<br>Quadri: art. 50 is in the 'PARTE IMPIEGATI E QUADRI' (PDF p. 90); the same rule is set for them. No dirigenti in the scope of the CCNL (art. 1).<br>Maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): the top band starts at 120 completed months.<br>Residual: the engine INPS coverage table has no entry for the impiegati and quadri of agriculture, so the INPS share stays unknown (provisional notice); the worker receives the CCNL salary either way on full-pay days.<br>Not changed: the 25% florovivaisti indemnity of art. 62 needs a sub-sector the bundle cannot select without making it a missing fact on every run. |
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 39 of the 2024-2027 consolidated agreement and level qualification tables | confirmed | The full 2024-2027 consolidated agreement retains Art. 39: separate notice lengths for each cause and three level groups, beginning when communication is received. |
+| 2026-12-23 | claude-opus-5-6 (ai) | 4 October in the list of the holidays, print of July 2026, PDF p. 67. | confirmed | 4 October searched on 23 December 2026: the print of July 2026 (PDF p. 67, sha256 2a3ccfd2...) has a closed list of holidays without it. |
 
 ## Salary table
 
@@ -281,6 +282,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `pension_fund_contribution` applies; the run takes the engine code path.
 
     **Remediation:** Resolved: the extra deduction is an input of the enrolment.
+
+!!! note "inps_minimum_extra_month · inps_employee · impact unknown · resolved"
+    A thirteenth or a fourteenth paid by a run of its own is contributed on its pay, and the ordinary run of the same month is still raised to the minimum daily pay of D.L. 463/1983 art. 7 c. 1 when it is below it. No source found says for every employee whether the extra month counts toward the minimum of the month it is paid in. Reading not taken: it counts, as INPS circ. 196/1995 says for the Fondo Volo, so all or part of the raise of the ordinary run is not due and the contributions shown are too high. The base of the run of the extra month is the same in both readings. Largest difference measured in 2026 (full time, no apprentices): sistemazioni-idraulico-forestali-impiegati level I1, June and December, 438 euros of base each, 38.72 for the worker and 112.26 for the employer.
+
+    **Applies when:** `inps_employee` applies; the run takes the engine code path.
+
+    **Remediation:** Closed as a declared reading, not by a source: general criterion for a silent text. The run of the extra month and the raised ordinary run carry the notice inps_minimum_base_extra_month, which does not block. An INPS text for every employee that counts the extra month in its month would lower the raise of the ordinary run. An adjustment and the ratei settled at termination stay blocked, since there the reading can move the base of the run.
 
 ## Sources
 

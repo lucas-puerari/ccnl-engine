@@ -2,7 +2,7 @@
 
 Each production CCNL (the three pilots, Ristorazione collettiva, Turismo,
 Pubblici esercizi, the ANCE operai, the Cooperative sociali and the
-Logistica Confetra) has a
+Logistica Confetra), and the Autoscuole, has a
 packet for each scenario of the minimum set of the validation review, ready
 to hand to a payroll provider.  Until a provider
 computes them they are ``engine_provisional``: valid, covering nothing,
@@ -21,6 +21,8 @@ import pytest
 
 from ccnl_engine.inputs import InailCoverage
 from scripts.documentation.validation_matrix.generate import matrix
+from scripts.provenance.reference_case.check import CASES_DIR, load_case
+from scripts.provenance.reference_case.generated import is_generated, packet_of
 from scripts.provenance.replay.check import input_errors
 from scripts.provenance.validation_packet.check import (
     SCENARIOS,
@@ -48,6 +50,7 @@ _PILOTS = (
     "turismo-federalberghi",
     "pubblici-esercizi-fipe-angem",
     "logistica-trasporto-confetra",
+    "autoscuole-unasca",
 )
 _PACKETS: dict[str, dict[str, Any]] = {
     path.stem: json.loads(path.read_text(encoding="utf-8"))
@@ -62,6 +65,7 @@ def test_every_production_ccnl_has_a_packet_for_every_scenario() -> None:
 
 
 _PROVIDED = {
+    "autoscuole-unasca_ordinary_month": ("net", "tax", "tfr"),
     "commercio-confcommercio_ordinary_month": ("gross", "net", "tax", "tfr"),
     "cooperative-sociali_ordinary_month": ("gross", "net", "tax", "tfr"),
     "logistica-trasporto-confetra_ordinary_month": (
@@ -141,6 +145,16 @@ def test_the_engine_reproduces_the_provisional_values(name: str) -> None:
     for output in outputs:
         gap = abs(found[output["output"]] - Decimal(output["value"]))
         assert gap <= Decimal(output["tolerance"]), (output["output"], found)
+
+
+def test_the_packet_of_a_reference_case_is_pinned_to_the_cent() -> None:
+    """Its causes explain an exact difference, so no cent of the engine moves."""
+    cases = [load_case(path) for path in sorted(CASES_DIR.glob("*.json"))]
+    packets = [packet_of(case) for case in cases if is_generated(case)]
+
+    for packet in packets:
+        stated = {o["output"]: Decimal(o["value"]) for o in packet["outputs"]}
+        assert compute(packet["inputs"], list(stated)) == stated
 
 
 def test_the_packets_cover_every_production_ccnl() -> None:

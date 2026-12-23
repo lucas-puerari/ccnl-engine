@@ -9,10 +9,8 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.apprenticeship.completion import (
-    contribution_contract,
-    training_end,
-)
+from ccnl_engine.absence.named.rules import with_named_leaves
+from ccnl_engine.apprenticeship.completion import contribution_contract, training_end
 from ccnl_engine.apprenticeship.net_cap.rules import capped_on_contributions
 from ccnl_engine.compensation.allowance.hourly import pay_hourly_allowances
 from ccnl_engine.compensation.change.rules import month_change
@@ -30,16 +28,11 @@ from ccnl_engine.employment.lodging.rules import lodging_fringe
 from ccnl_engine.extra_month.liquidation.services import run_settlements
 from ccnl_engine.extra_month.offset.services import offset_fourteenth
 from ccnl_engine.extra_month.qualification.services import month_accrual_rule
-from ccnl_engine.extra_month.services import (
-    run_accrual,
-    run_fraction,
-)
+from ccnl_engine.extra_month.services import run_accrual, run_fraction
 from ccnl_engine.leave.inputs import ferie_days_taken
 from ccnl_engine.pay_item.facade import CompetencePeriod
 from ccnl_engine.pay_item.policies import PolicyContext
-from ccnl_engine.pay_item.services import (
-    _apply_extra_month_policy,
-)
+from ccnl_engine.pay_item.services import _apply_extra_month_policy
 from ccnl_engine.period.context.agreement.category.services import with_premiums
 from ccnl_engine.period.context.agreement.services import load_contract
 from ccnl_engine.period.context.outcome.services import with_outcomes
@@ -145,7 +138,10 @@ def build_context(
         The run context.
     """
     contract = with_premiums(load_contract(request, repo), request, repo)
-    request = with_contract_full_time(request, contract)
+    request = replace(
+        with_contract_full_time(request, contract),
+        events=with_named_leaves(request.events, contract.ccnl),
+    )
     competence, fiscal_year = contract.tctx.competence, contract.tctx.fiscal_year
     worker_category = resolve_worker_category(
         contract.ccnl, contract.level, request.category

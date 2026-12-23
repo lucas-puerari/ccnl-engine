@@ -28,6 +28,7 @@ from scripts.provenance.reference_case.check import (
 from scripts.provenance.reference_case.check import (
     count_by_status as count_cases,
 )
+from scripts.provenance.reference_case.generated import is_generated
 from scripts.provenance.rules import (
     STATUSES,
     ccnl_rules,
@@ -254,8 +255,12 @@ def _runnable(path: Path) -> bool:
 
 
 def test_case_declares_runnable_inputs() -> None:
-    """Every case carries the inputs the runner uses and pins some of its values."""
-    assert [p.stem for p in _ALL_CASES if not _runnable(p)] == []
+    """Every case carries the inputs the runner uses and pins some of its values.
+
+    One on a generated payslip has the inputs of its validation packet.
+    """
+    own = [p for p in _ALL_CASES if not is_generated(load_case(p))]
+    assert [p.stem for p in own if not _runnable(p)] == []
 
 
 _RULES = inventory()

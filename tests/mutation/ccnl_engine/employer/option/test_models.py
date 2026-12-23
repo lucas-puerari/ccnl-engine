@@ -38,7 +38,11 @@ def test_the_engine_knows_the_patron_permits_option() -> None:
             "paid_leave",
         }),
         "seasonal_business": frozenset({"ordinary", "seasonal"}),
-        "equalisation_element": frozenset({"not_due", "no_agreement"}),
+        "equalisation_element": frozenset({
+            "not_due",
+            "no_agreement",
+            "special_transport",
+        }),
     }
     assert (PATRON_PERMITS, PATRON_HOLIDAY, PATRON_REPLACED) == (
         "patron_permits",

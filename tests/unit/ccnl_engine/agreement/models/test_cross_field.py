@@ -176,13 +176,15 @@ class TestVerification:
         data = make_ccnl_dict()
         result = _validate(data)
         assert result.verification.verified_cases == 0
+        assert result.verification.generated_cases == 0
 
     def test_verified_cases_accepted(self) -> None:
         """An explicit verified_cases count is stored."""
         data = make_ccnl_dict()
-        data["verification"] = {"verified_cases": 3}
+        data["verification"] = {"verified_cases": 3, "generated_cases": 2}
         result = _validate(data)
         assert result.verification.verified_cases == 3
+        assert result.verification.generated_cases == 2
 
     def test_review_log_defaults_to_empty(self) -> None:
         """Without a review log there is no last review."""

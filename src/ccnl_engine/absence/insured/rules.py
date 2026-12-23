@@ -88,6 +88,17 @@ class MonthPay:
         chain = self.chain
         return chain.base + chain.seniority + chain.absence_total
 
+    @property
+    def outside_tfr(self) -> Decimal:
+        """Share of :attr:`monthly` the TFR base never had (Termali: the EDR)."""
+        never = (
+            v
+            for a, v in self.chain.allowances
+            if a.absence_relevant and not (a.in_kind or a.tfr_relevant)
+        )
+        out = sum(never, _ZERO)
+        return out / self.monthly if out else _ZERO
+
     def deducted(self, first: date, last: date) -> tuple[Decimal, Decimal]:
         """Return the payable units of ``first``-``last`` and their pay.
 
@@ -143,6 +154,8 @@ class InsuredPay:
         integration: Employer top-up of the insurer share.
         carenza: Employer pay of the waiting period (injury only).
         carenza_units: Payable units of the waiting period.
+        topped_up: Days of the insurer in the bands with a top-up (injury
+            only).
     """
 
     units: Decimal
@@ -152,6 +165,7 @@ class InsuredPay:
     integration: Decimal = _ZERO
     carenza: Decimal = _ZERO
     carenza_units: Decimal = _ZERO
+    topped_up: frozenset[date] = frozenset()
 
 
 def _days(first: date, last: date) -> int:
@@ -179,6 +193,22 @@ def maternity_offset(
         if rmgg is None:
             counted = counted * _MONTHS / (_MONTHS + pay.extra_months)
     return pay.grossed(insurer * counted, net_basis=rules.net_basis)
+
+
+def _top_up(gap: Decimal, covered: int, days: int) -> Decimal:
+    """Return the part of the month's ``gap`` the ``covered`` days take.
+
+    Args:
+        gap: What the month lacks to the CCNL target.
+        covered: Days of the month the top-up covers.
+        days: Days of the leave in the month.
+
+    Returns:
+        The amount to the cent, zero without covered days or without a gap.
+    """
+    if not covered:
+        return _ZERO
+    return money(max(gap, _ZERO) * Decimal(covered) / Decimal(days))
 
 
 def maternity_pay(
@@ -230,28 +260,24 @@ def maternity_pay(
     )
     covered = 0
     end = leave_started_on - timedelta(days=1)
+    first_end = None if rules is None else rules.integration_end(leave_started_on)
     if (
         rules is not None
-        and days
         and rules.integration_rate is not None
-        and rules.integration_days is not None
+        and first_end is not None
     ):
-        end = leave_started_on + timedelta(days=rules.integration_days - 1)
+        end = first_end
         covered = _days(first, min(last, end))
-        if covered:
-            share = Decimal(covered) / Decimal(days)
-            target = rules.integration_rate * owed * share
-            integration = money(max(target - offset * share, _ZERO))
+        integration = _top_up(rules.integration_rate * owed - offset, covered, days)
         if (
             rules.next_integration_rate is not None
             and rules.next_integration_days is not None
         ):
             next_end = end + timedelta(days=rules.next_integration_days)
             next_days = _days(max(first, end + timedelta(days=1)), min(last, next_end))
-            if next_days:
-                share = Decimal(next_days) / Decimal(days)
-                target = rules.next_integration_rate * owed * share
-                integration += money(max(target - offset * share, _ZERO))
+            integration += _top_up(
+                rules.next_integration_rate * owed - offset, next_days, days
+            )
     if rules is not None and rules.holiday is not None and days:
         integration += holiday_top_up(
             rules.holiday.rate,

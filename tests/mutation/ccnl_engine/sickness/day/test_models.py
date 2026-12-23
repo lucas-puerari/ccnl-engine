@@ -8,11 +8,14 @@ days, then 80%).
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
+from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
 from ccnl_engine.sickness.cumulation.rules import CcnlDay
 from ccnl_engine.sickness.day.models import SickPayRules
+from ccnl_engine.sickness.holiday.models import SicknessHoliday
 from ccnl_engine.sickness.indemnity.models import (
     InpsSickPayRates,
     SickPayBand,
@@ -93,3 +96,32 @@ def test_day_bands_set_the_rate_by_the_day_of_the_episode() -> None:
         _ONE,
         _ONE,
     ]
+
+
+def test_a_holiday_is_due_on_an_unpaid_waiting_day() -> None:
+    """Turismo arts. 127 c. 4 and 228 c. 5: the first day unpaid, a holiday paid.
+
+    Thursday 1 to Friday 2 January: two days, so the first is the worker's.
+    The holiday calendar decides which of the two days takes the whole target.
+    """
+    first, second = date(2026, 1, 1), date(2026, 1, 2)
+    ccnl = _PER_EPISODE.model_copy(
+        update={
+            "carenza_first_day_min_days": 3,
+            "holiday": SicknessHoliday(
+                rate=_ONE, provenance=RuleProvenance(status=ProvenanceStatus.MISSING)
+            ),
+        }
+    )
+    rules = SickPayRules(_INPS, inps_cover=True, ccnl=ccnl, holidays=frozenset({first}))
+    short = SicknessEpisode("a", first, second)
+
+    on_holiday = rules.treatment(short, SicknessHistory())
+    assert on_holiday(1, first).carenza_rate == _ONE
+    assert on_holiday(2, second).carenza_rate == _HALF
+
+    ordinary = replace(rules, holidays=frozenset({second})).treatment(
+        short, SicknessHistory()
+    )
+    assert ordinary(1, first).carenza_rate == Decimal(0)
+    assert ordinary(2, second).carenza_rate == _ONE

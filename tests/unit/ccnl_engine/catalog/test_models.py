@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import date
 
 from ccnl_engine.agreement.facade import CCNLVerification
-from ccnl_engine.catalog.models import ccnl_ruleset_assurance
+from ccnl_engine.catalog.models import ccnl_axes, ccnl_ruleset_assurance
 from ccnl_engine.provenance.ruleset.assurance.models import RulesetKind
 from ccnl_engine.provenance.ruleset.models import (
     RulesetReadiness,
@@ -41,3 +41,18 @@ def test_readiness_and_confidence_come_from_the_verification() -> None:
 def test_a_ccnl_without_identity_has_no_assurance() -> None:
     """Nothing identifies the file, so nothing can be reported."""
     assert ccnl_ruleset_assurance(make_minimal_ccnl()) is None
+
+
+def test_a_generated_payslip_is_not_reported_as_a_real_one() -> None:
+    """A case on another program's output sets its own axis alone."""
+    generated = make_minimal_ccnl().model_copy(
+        update={"verification": CCNLVerification(generated_cases=1)}
+    )
+    paid = make_minimal_ccnl().model_copy(
+        update={"verification": CCNLVerification(verified_cases=1)}
+    )
+
+    assert ccnl_axes(generated).program_compared
+    assert not ccnl_axes(generated).externally_compared
+    assert ccnl_axes(paid).externally_compared
+    assert not ccnl_axes(paid).program_compared
