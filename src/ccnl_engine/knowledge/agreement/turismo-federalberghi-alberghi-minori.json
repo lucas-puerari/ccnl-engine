@@ -406,16 +406,16 @@
           "quote": "(l) A tutto ìl persoo<1le venanno rkollosçiuti sei sçnttì trieuuali per l'anzianità [...] a partire tini l° maggio 1990 gli importi degli scatti"
         },
         "transformation": "Six scatti every 36 months; fixed amounts per level from 1 May 1990 (c.4), read on the page images (pp. 140-141: A 40.80, B 39.25, 1 37.70, 2 36.15, 3 34.86, 4 33.05, 5 32.54, 6s 31.25, 6 30.99, 7 30.47).",
-        "note": "The text layer garbles some digits (e.g. '32St'): the page images govern. Not changed by the 2014 and 2024 renewals.",
+        "note": "The text layer garbles some digits (e.g. '32St'): the page images govern. Not changed by the 2014 and 2024 renewals. An apprentice has the increment at the percentage of art. 58 c. 1, which is of 'la normale retribuzione dei lavoratori qualificati di pari livello', the increments included. The first one matures after 36 months: the other reading, the increment in full, would add 5% of it in the fourth year, 1.65 EUR a month on level 4.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-13T07:33:05Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T11:21:43Z",
           "effective_from": "1990-05-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-13T07:33:05Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T11:21:43Z",
           "verification_status": "verified",
-          "review_id": "2026-10-13-ai-production"
+          "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
         }
       },
       "apprentice_level_amount": true,
@@ -627,9 +627,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T11:18:49Z",
+            "extraction_timestamp": "2026-12-23T11:21:43Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T11:18:49Z",
+            "verified_at": "2026-12-23T11:21:43Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
           }
@@ -724,9 +724,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T11:18:49Z",
+            "extraction_timestamp": "2026-12-23T11:21:43Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T11:18:49Z",
+            "verified_at": "2026-12-23T11:21:43Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
           }
@@ -754,10 +754,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T11:18:49Z",
+              "extraction_timestamp": "2026-12-23T11:21:43Z",
               "effective_from": "2024-07-05",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T11:18:49Z",
+              "verified_at": "2026-12-23T11:21:43Z",
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
             }
@@ -904,9 +904,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T11:18:49Z",
+            "extraction_timestamp": "2026-12-23T11:21:43Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T11:18:49Z",
+            "verified_at": "2026-12-23T11:21:43Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
           }
@@ -961,10 +961,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T11:18:49Z",
+            "extraction_timestamp": "2026-12-23T11:21:43Z",
             "effective_from": "2024-07-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T11:18:49Z",
+            "verified_at": "2026-12-23T11:21:43Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
           }
@@ -1011,9 +1011,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T11:18:49Z",
+          "extraction_timestamp": "2026-12-23T11:21:43Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T11:18:49Z",
+          "verified_at": "2026-12-23T11:21:43Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
         }
@@ -4988,7 +4988,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "1fdba5a11e66156a9598558b7013d46692d0922c0b81df7dc77501a7bc8f9ee0",
+    "source_hash": "eacb0479265eb78c742b79f63e0ae295242c19050cd556014d5ec9c98629918a",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -5044,9 +5044,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T11:18:49Z",
+            "extraction_timestamp": "2026-12-23T11:21:43Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T11:18:49Z",
+            "verified_at": "2026-12-23T11:21:43Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck",
             "effective_from": "2010-01-01"
@@ -5245,11 +5245,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T11:18:49Z",
+              "extraction_timestamp": "2026-12-23T11:21:43Z",
               "effective_from": "2010-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T11:18:49Z",
+              "verified_at": "2026-12-23T11:21:43Z",
               "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
             }
           }
@@ -5291,11 +5291,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T11:18:49Z",
+              "extraction_timestamp": "2026-12-23T11:21:43Z",
               "effective_from": "2010-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T11:18:49Z",
+              "verified_at": "2026-12-23T11:21:43Z",
               "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
             }
           }
@@ -5471,11 +5471,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T11:18:49Z",
+              "extraction_timestamp": "2026-12-23T11:21:43Z",
               "verification_status": "verified",
               "effective_from": "2010-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T11:18:49Z",
+              "verified_at": "2026-12-23T11:21:43Z",
               "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
             }
           }
@@ -5517,11 +5517,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T11:18:49Z",
+              "extraction_timestamp": "2026-12-23T11:21:43Z",
               "verification_status": "verified",
               "effective_from": "2010-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T11:18:49Z",
+              "verified_at": "2026-12-23T11:21:43Z",
               "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
             }
           }
@@ -5866,10 +5866,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T11:18:49Z",
+              "extraction_timestamp": "2026-12-23T11:21:43Z",
               "effective_from": "2010-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T11:18:49Z",
+              "verified_at": "2026-12-23T11:21:43Z",
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
             },
@@ -6053,9 +6053,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T11:18:49Z",
+            "extraction_timestamp": "2026-12-23T11:21:43Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T11:18:49Z",
+            "verified_at": "2026-12-23T11:21:43Z",
             "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck",
             "verification_status": "verified",
             "effective_from": "2003-08-01"
@@ -6420,10 +6420,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T11:18:49Z",
+            "extraction_timestamp": "2026-12-23T11:21:43Z",
             "effective_from": "2010-02-20",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T11:18:49Z",
+            "verified_at": "2026-12-23T11:21:43Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
           },
@@ -8028,7 +8028,8 @@
           "work_rules.time_supplements.individual_elements",
           "work_rules.leave_rules.permits",
           "work_rules.insured_absence.maternity",
-          "work_rules.notice.fixed_term_end"
+          "work_rules.notice.fixed_term_end",
+          "parameters.seniority_increments"
         ],
         "outcome": "corrected",
         "sources": [
