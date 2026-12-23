@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-06-18 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2027-06-01 |
 
 ## Review history
@@ -67,6 +67,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-16 | claude-opus-5-5 (ai) | The notice of art. 38 and the categories of levels 2 to 5 (art. 8) against the signed CCNL 2024-2027. | corrected | Art. 38 (p. 37): operai 2 months on dismissal and 1 on resignation; impiegati by level group and service, the same on resignation, from the day of receipt.<br>Corrected: levels 5, 4 and 3 named only operaio and level 2 only impiegato; art. 8 lists both categories in each, so those levels name no category. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 27, conservation of the post and A2) of the impiegati, page images 27 and 28: the seniority of the third band. | corrected | Corrected: 'compresa fra 5 e 10 anni' and 'superiore a 10 anni', table 'oltre i 10 anni': 121 to 120 months; the band from 5 years was already at 60.<br>The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Arts. 19 (PDF p. 21), 20 and 20 bis (p. 22) of the CCNL 2024-2027, page images: how and when the premium is paid and which institutes count it. | corrected | The yearly amounts were stored as monthly ones with one payment a year, a value the monthly run does not read: it paid 50, 150 or 180 EUR every month. Now a twelfth of the yearly amount each month.<br>The premium also entered the hourly base of the overtime and the daily quota of the absences; art. 19 measures them on the pay of its first comma, where the premium is not. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 20 bis on the premio di continuità (p. 22), from the quote stored in the file. Whether each is owed in a month wholly without pay. | corrected | PREMIO_CONTINUITA_5YR: It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 4.17. The document is a scan: its clause on unpaid leave was not looked for.<br>PREMIO_CONTINUITA_10YR: It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 12.50. The document is a scan: its clause on unpaid leave was not looked for.<br>PREMIO_CONTINUITA_15YR: It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 15.00. The document is a scan: its clause on unpaid leave was not looked for. |
 
 ## Salary table
 
@@ -243,6 +244,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `pension_fund_contribution` applies; the run takes the engine code path.
 
     **Remediation:** Resolved: the extra deduction is an input of the enrolment.
+
+!!! note "inps_minimum_extra_month · inps_employee · impact unknown · resolved"
+    A thirteenth or a fourteenth paid by a run of its own is contributed on its pay, and the ordinary run of the same month is still raised to the minimum daily pay of D.L. 463/1983 art. 7 c. 1 when it is below it. No source found says for every employee whether the extra month counts toward the minimum of the month it is paid in. Reading not taken: it counts, as INPS circ. 196/1995 says for the Fondo Volo, so all or part of the raise of the ordinary run is not due and the contributions shown are too high. The base of the run of the extra month is the same in both readings. Largest difference measured in 2026 (full time, no apprentices): sistemazioni-idraulico-forestali-impiegati level I1, June and December, 438 euros of base each, 38.72 for the worker and 112.26 for the employer.
+
+    **Applies when:** `inps_employee` applies; the run takes the engine code path.
+
+    **Remediation:** Closed as a declared reading, not by a source: general criterion for a silent text. The run of the extra month and the raised ordinary run carry the notice inps_minimum_base_extra_month, which does not block. An INPS text for every employee that counts the extra month in its month would lower the raise of the ordinary run. An adjustment and the ratei settled at termination stay blocked, since there the reading can move the base of the run.
 
 ## Sources
 

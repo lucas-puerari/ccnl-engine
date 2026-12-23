@@ -3691,7 +3691,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "0df2def95847bbafbf4a00ccdc80fca3c28c55c09fa138ca3fdc422bda49a3a6",
+    "source_hash": "23433fea94143fd48f30205c66ab8c2c88a13930283e4e0f30301255688dd3b8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5615,7 +5615,7 @@
     "insured_absence": {
       "maternity": {
         "integration_rate": "1",
-        "integration_days": 150,
+        "integration_whole_leave": true,
         "net_basis": false,
         "holiday": {
           "rate": "1",
@@ -5664,19 +5664,20 @@
             },
             "page": "140",
             "section": "Art. 57 - Trattamento in caso di gravidanza e puerperio",
-            "quote": "In tal caso, alla lavoratrice assente, nei due mesi prima – ovvero nel mese prima del parto – e nei tre mesi – ovvero quattro mesi – ad esso successivi, sarà corrisposta l’intera retribuzione globale."
+            "quote": "In tal caso, alla lavoratrice assente, nei due mesi prima – ovvero nel mese prima del parto – e nei tre mesi – ovvero quattro mesi – ad esso successivi, sarà corrisposta l’intera retribuzione globale. In caso di estensione, a norma di legge, oltre detti termini, del periodo di assenza obbligatoria, si applicherà il trattamento complessivamente più favorevole tra quello previsto dal presente contratto e quello stabilito dalla legge."
           },
           "extraction": {
             "method": "ai",
-            "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-08T03:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T13:43:42Z",
             "effective_from": null,
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-08T03:00:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T13:43:42Z",
             "verification_status": "verified",
-            "review_id": "2026-11-08-gpt-metalmeccanico-confapi-insured-absence"
+            "review_id": "2026-12-23-ai-metalmeccanico-confapi-maternity-length"
           },
-          "transformation": "integration_days 150: the compulsory leave of art. 16 D.Lgs. 151/2001 (five months) the clause refers to; net_basis false: the clause measures the retribuzione without saying netta"
+          "transformation": "integration_whole_leave: the top-up lasts as long as the leave. The clause counts the months around the birth, so the leave of a late birth is inside them. A leave extended by law has \"il trattamento complessivamente più favorevole\" of the contract and the law, and the whole pay is above the 80% of the law: general criterion. The reading not taken: the whole pay for the two and three months of the clause, then the indemnity of the law. The leave of the law is two months before the expected date of birth and three after the birth, with the days in between when the birth is late and the days not taken before an early one (D.Lgs. 151/2001 art. 16 c. 1); art. 22 c. 1 counts in it the extension after the birth of arts. 7 c. 6 and 12 c. 2. net_basis false: the clause measures the retribuzione without saying netta.",
+          "note": "The event does not say why a leave is longer: days of early interdiction (D.Lgs. 151/2001 art. 17) that the event includes are topped up too, which is a reading and not in the words of the clause."
         }
       },
       "injury": {
@@ -8641,6 +8642,28 @@
         ],
         "findings": [
           "Art. 32 letter c) lists the 'giorno del S. Patrono del luogo ove è ubicata la sede di lavoro' and pays 'una delle festività' on a Sunday a 26th; the 4 October of the ipotesi of 4 June 2026 was not read again."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-confapi-maternity-length",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "How long the maternity top-up lasts: Art. 57 - Trattamento in caso di gravidanza e puerperio, PDF p. 140 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          }
+        ],
+        "findings": [
+          "The file counted 150 days of leave, which the clause does not say: The clause counts the months around the birth, so the leave of a late birth is inside them. A leave extended by law has \"il trattamento complessivamente più favorevole\" of the contract and the law, and the whole pay is above the 80% of the law: general criterion. The reading not taken: the whole pay for the two and three months of the clause, then the indemnity of the law.",
+          "The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone."
         ]
       }
     ],
