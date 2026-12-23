@@ -182,9 +182,9 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_shared_job_text.py::test_each_worker_of_a_shared_job_is_paid_by_the_hours[lavoro-domestico-convivente-orario-ridotto-15-368.70-34.71-468.60]",
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_shared_job_text.py::test_each_worker_of_a_shared_job_is_paid_by_the_hours[lavoro-domestico-convivente-orario-ridotto-10-245.80-23.14-312.40]",
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_shared_job_text.py::test_each_worker_of_a_shared_job_is_paid_by_the_hours[lavoro-domestico-convivente-orario-ridotto-20-491.59-46.28-624.79]"
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_shared_job_text.py::test_each_worker_of_a_shared_job_is_paid_by_the_hours[lavoro-domestico-convivente-orario-ridotto-15-368.70-36.05-468.60]",
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_shared_job_text.py::test_each_worker_of_a_shared_job_is_paid_by_the_hours[lavoro-domestico-convivente-orario-ridotto-10-245.80-24.48-312.40]",
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_shared_job_text.py::test_each_worker_of_a_shared_job_is_paid_by_the_hours[lavoro-domestico-convivente-orario-ridotto-20-491.59-47.62-624.79]"
       ],
       "remediation": "Recheck the linked tests against art. 8 c. 4 when the text changes"
     },
