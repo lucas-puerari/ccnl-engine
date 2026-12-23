@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.month.room.rules import deduction_order
@@ -64,6 +64,7 @@ if TYPE_CHECKING:
     from ccnl_engine.leave.balance.models import LeaveAccount
     from ccnl_engine.ledger.models import PostingIntent
     from ccnl_engine.pay_item.facade import PayItem
+    from ccnl_engine.regime.room.rules import SubstituteRoom
     from ccnl_engine.sickness.models import SicknessEpisode
 
 #: Catalog feature each event type executes.  A bonus has none of its own:
@@ -134,7 +135,7 @@ class _EventTotals:
     what is paid for them; ``insurer_ratei`` the part of the insurer
     indemnities for the ratei of the extra months, ``insurer_ferie`` that
     for the ferie.  ``renewal_taxed`` are the renewal increments taxed at 5%
-    (L. 199/2025 art. 1 c. 7).
+    (L. 199/2025 art. 1 c. 7), ``renewal`` the decision on the minimo.
     """
 
     inps_base: Decimal
@@ -157,6 +158,7 @@ class _EventTotals:
     insurer_ratei: Decimal = _ZERO
     insurer_ferie: Decimal = _ZERO
     renewal_taxed: Decimal = _ZERO
+    renewal: CalculationDecision | None = None
 
 
 @dataclass
@@ -240,6 +242,21 @@ class _EventAccumulator:
         self.insurer_ferie += result.insurer_ferie
         self.renewal_taxed += result.renewal_taxed
         self.sick_days.update(result.sick_days)
+
+    def room_left(self, room: SubstituteRoom | None) -> SubstituteRoom | None:
+        """Return what the events so far leave of ``room`` to the next one.
+
+        Returns:
+            ``room`` less the pay already taxed apart, ``None`` for no bound.
+        """
+        if room is None:
+            return None
+        used = self.work_time_cap.used - self.opening_cap.used
+        return replace(
+            room,
+            renewal=room.renewal - self.renewal_taxed,
+            work_time=room.work_time - used,
+        )
 
     def totals(self) -> _EventTotals:
         """Return the aggregated bases, decisions and issues of the events.

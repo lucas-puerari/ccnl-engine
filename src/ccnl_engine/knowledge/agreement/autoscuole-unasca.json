@@ -120,7 +120,7 @@
       },
       {
         "kind": "info",
-        "text": "QUADRI AND FONDO EST: art. 46 (p. 57) enrols 'tutti i lavoratori assunti a tempo indeterminato', quadri included, so a quadro has the 15 euro of the employer and the 2 of the worker. The regulation of the fund in force from 26 November 2026 leaves the quadri of every CCNL out (art. 2, p. 2: 'ad esclusione dei Quadri'): the fund may refuse the enrolment, so check with it first. On its reading the quadro keeps the 2 euro a month and the firm spends 16.50 less."
+        "text": "QUADRI AND FONDO EST: art. 46 (p. 57) enrols 'tutti i lavoratori assunti a tempo indeterminato', quadri included, so a quadro has the 15 euro of the employer and the 2 of the worker. The regulation of the fund in force from 26 November 2026 leaves the quadri of every CCNL out (art. 2, p. 2: 'ad esclusione dei Quadri'): the fund may refuse the enrolment, so check with it first. On its reading the quadro keeps the 2 euro a month and the firm spends 16.50 less. The 30.00 of the enrolment, owed when the firm first joins, have the same doubt: the engine charges them for a quadro too, 33.00 with the solidarity contribution, and on the reading of the fund the firm owes none for him."
       }
     ]
   },
@@ -1363,6 +1363,63 @@
           "Flagged: 365/12 is allowed ('consentita'), not imposed by the text nor by the preference for the worker. The calendar from the current illness can give one day more (92 and 153 from 1 July 2026) and can also give fewer. The file now declares that reading and its amount.",
           "Flagged: the higher of the two counts would always favour the worker, but it would be a further choice that no clause writes. Not taken."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-autoscuole-fondo-est-enrolment-fee",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Regulation of Fondo Est in force from 26 November 2026, par. 4.1.7 (p. 6), the extract of the CCNL of 16 December 2016 and art. 46 of the CCNL of 28 February 2023 (pp. 57-58): who owes the 30 euro of the enrolment, when, and whether twice.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondoest.it/public/uploads/2026-11-26/Regolamento-delle-attivit%C3%A0-2027.pdf",
+            "sha256": "813e3b864457858332fa60489b58e3e67d85f7fd5937eca2ce322d7871033e6a"
+          },
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "The 30 euro are owed 'esclusivamente all’atto della prima iscrizione dell’azienda al Fondo', for the staff of that month: not at the hiring of a worker by a firm already in the fund. The run charges them in the month the employer states it joined; not stated, it charges none, and the run of a hiring has a notice with the amount.",
+          "The CCNL of 2023 does not name the fee. It rests on the regulation of the fund and on the CCNL of 2016: declared."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-autoscuole-fondo-est-enrolment-fee-recheck",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Recheck by a separate model of the first-enrolment fee of Fondo Est: it read the regulation of the fund, the extract of 2016 and art. 46 of 2023 on the page images, and gave its own reading without being told ours.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "confirmed",
+        "rechecks": [
+          "2026-12-23-ai-autoscuole-fondo-est-enrolment-fee"
+        ],
+        "sources": [
+          {
+            "url": "https://www.fondoest.it/public/uploads/2026-11-26/Regolamento-delle-attivit%C3%A0-2027.pdf",
+            "sha256": "813e3b864457858332fa60489b58e3e67d85f7fd5937eca2ce322d7871033e6a"
+          },
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "MATCH: 30 euro, the firm's alone, from 1 January 2018, when the firm first joins the fund, for the staff of that month; not at a later hiring; full time, part time and apprentices alike; a worker enrolled before is left out.",
+          "MATCH: art. 46 of 2023 neither repeats the fee nor abolishes it. The other reading, no fee under the CCNL, is declared in the entry.",
+          "MATCH: the fee is owed beside the ordinary contribution, not in its place.",
+          "Noted: the regulation excludes the quadri from the fund and still gives 10 euro a month for the employer, where art. 46 has 15. The file follows the CCNL."
+        ]
       }
     ],
     "owner": "maintainer",
@@ -1630,7 +1687,7 @@
             "section": "Art. 46 - Fondo EST",
             "quote": "A decorrere dal 1° gennaio 2018 le parti hanno individuato il Fondo EST come fondo di riferimento, integrativo rispetto alle prestazioni garantite dal SSN, al quale sono iscritti tutti i lavoratori assunti a tempo indeterminato. La contribuzione è pari ad € 15,00 mensili a carico dell'azienda ed € 2,00 mensili a carico del lavoratore. L'azienda che omette il versamento del contributo, è tenuta ad erogare al lavoratore un Elemento Distintivo della Retribuzione non assorbibile di importo pari ad € 16,00 lordi per 14 mensilità, che rientra nella retribuzione globale di fatto."
           },
-          "transformation": "15 euro a month from the employer and 2 from the worker, for the permanent workers. 1 January 2018 is the day the fund was chosen ('A decorrere dal 1° gennaio 2018 le parti hanno individuato il Fondo EST'); art. 50 (p. 60) gives the 2023 text effect from 1 January 2021. Before it the employer owed 10: extract of the CCNL of 16 December 2016 published by the fund (sha256 828fb850...), '10 euro mensili a carico del datore di lavoro, e di 2 euro a carico del lavoratore'. The renewal of 18 November 2026 does not touch art. 46. The fund has not taken the change in: par. 4.1.7 of its regulation in force from 26 November 2026 (p. 6, sha256 813e3b86...) still applies the CCNL of December 2016 and asks for 12 euro, 10 and 2. The signed CCNL sets the amount, since the regulation itself leaves it to the parties ('potrà essere modificata solo ad opera delle parti stipulanti'). An employer that pays what the fund asks for spends 3.30 a month less, solidarity contribution included; the pay of the worker is the same. The quadri are in: art. 46 enrols 'tutti i lavoratori assunti a tempo indeterminato', where the CCNL of 2016 had 'con esclusione dei quadri'. The regulation still leaves them out, of every CCNL and with no condition (art. 2, p. 2: 'assumono la qualifica di iscritti ad EST i lavoratori dipendenti con contratto a tempo pieno e a tempo parziale, ad esclusione dei Quadri'): on it a quadro keeps the 2 euro a month and the firm spends 16.50 less. The regulation also asks for 30 euro a worker, once, when the firm first joins: the text of 2023 does not name them and they are not posted. The worker share leaves the IRPEF base and the employer share owes the 10% INPS solidarity contribution, as for any health fund (TUIR art. 51 c. 2 lett. a; L. 166/1991 art. 9-bis). A firm that does not pay owes the element of 16 euro on 14 months, in the retribuzione globale di fatto and so in the TFR base. suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share and the share of the worker with it (FAQ of the fund: 'va sospeso sia il contributo ordinario che quello a carico dipendente'); an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them. An absence without pay that is no leave, as an unjustified one for the whole month, is suspended too: the texts of the fund do not name it. On the other reading the contribution is owed: 15.00 and 1.50 of solidarity from the employer, 2.00 from the worker.",
+          "transformation": "15 euro a month from the employer and 2 from the worker, for the permanent workers. 1 January 2018 is the day the fund was chosen ('A decorrere dal 1° gennaio 2018 le parti hanno individuato il Fondo EST'); art. 50 (p. 60) gives the 2023 text effect from 1 January 2021. Before it the employer owed 10: extract of the CCNL of 16 December 2016 published by the fund (sha256 828fb850...), '10 euro mensili a carico del datore di lavoro, e di 2 euro a carico del lavoratore'. The renewal of 18 November 2026 does not touch art. 46. The fund has not taken the change in: par. 4.1.7 of its regulation in force from 26 November 2026 (p. 6, sha256 813e3b86...) still applies the CCNL of December 2016 and asks for 12 euro, 10 and 2. The signed CCNL sets the amount, since the regulation itself leaves it to the parties ('potrà essere modificata solo ad opera delle parti stipulanti'). An employer that pays what the fund asks for spends 3.30 a month less, solidarity contribution included; the pay of the worker is the same. The quadri are in: art. 46 enrols 'tutti i lavoratori assunti a tempo indeterminato', where the CCNL of 2016 had 'con esclusione dei quadri'. The regulation still leaves them out, of every CCNL and with no condition (art. 2, p. 2: 'assumono la qualifica di iscritti ad EST i lavoratori dipendenti con contratto a tempo pieno e a tempo parziale, ad esclusione dei Quadri'): on it a quadro keeps the 2 euro a month and the firm spends 16.50 less. The regulation also asks for 30 euro a worker, once, when the firm first joins: they are in enrolment_fee. The worker share leaves the IRPEF base and the employer share owes the 10% INPS solidarity contribution, as for any health fund (TUIR art. 51 c. 2 lett. a; L. 166/1991 art. 9-bis). A firm that does not pay owes the element of 16 euro on 14 months, in the retribuzione globale di fatto and so in the TFR base. suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share and the share of the worker with it (FAQ of the fund: 'va sospeso sia il contributo ordinario che quello a carico dipendente'); an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them. An absence without pay that is no leave, as an unjustified one for the whole month, is suspended too: the texts of the fund do not name it. On the other reading the contribution is owed: 15.00 and 1.50 of solidarity from the employer, 2.00 from the worker.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -1641,6 +1698,46 @@
             "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
             "effective_from": "2023-02-28"
           }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2018-01-01",
+                "valid_until": null,
+                "value": "30.00",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fondo-est-regolamento-2026-11",
+                      "title": "Fondo Est, Regolamento delle attività, in vigore dal 26 novembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.fondoest.it/public/uploads/2026-11-26/Regolamento-delle-attivit%C3%A0-2027.pdf",
+                      "published_on": "2026-11-26",
+                      "sha256": "813e3b864457858332fa60489b58e3e67d85f7fd5937eca2ce322d7871033e6a"
+                    },
+                    "page": "6",
+                    "section": "4.1.7, CCNL Autoscuole (IC91)",
+                    "quote": "a far data dal 1° gennaio 2018 la quota una tantum dovrà essere versata esclusivamente all’atto della prima iscrizione dell’azienda al Fondo. L’importo dovuto è di 30 euro per ciascun dipendente a tempo pieno e a tempo parziale, con contratto a tempo indeterminato o apprendista, in forza all’azienda medesima nel mese di iscrizione, ad esclusione di quei dipendenti già iscritti in precedenza al Fondo."
+                  },
+                  "transformation": "Employer only, for the staff in force in the month the firm first joins the fund (EmployerProfile.funds_joined_on), a worker enrolled before left out (Employment.funds_joined_before). A worker hired later by a firm of the fund owes none. The CCNL of 16 December 2016 has the same fee: 'Qualora prevista, è inoltre dovuta al Fondo una quota una tantum, a carico delle aziende che per la prima volta iscrivano i propri lavoratori al Fondo, pari a 30 euro per ciascun lavoratore' (extract of the fund, sha256 828fb850...). LIMIT: art. 46 of the CCNL of 28 February 2023 (pp. 57-58) sets the 15 and 2 euro a month and does not name the fee, which rests on the regulation of the fund. A firm that holds art. 46 to have replaced it owes none. The INPS solidarity contribution of 10% is owed on it, 3.00 (L. 166/1991 art. 9-bis). The fund enrols no quadri (art. 2): the fee of a quadro follows his enrolment, to check with the fund. The maintainer chose on 2026-12-23 to compute the first-enrolment fees.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-23T19:17:10Z",
+                    "effective_from": "2018-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-23T19:17:10Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-23-ai-autoscuole-fondo-est-enrolment-fee"
+                  }
+                }
+              }
+            ]
+          },
+          "first_only": true,
+          "firm_joining": true
         }
       },
       {
@@ -4267,7 +4364,7 @@
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "91f245e31e616bd2ed1b490feec55bd812302d74583c0e879e584288b816fc04",
+    "source_hash": "4c8cb328825b419a442f4078f0692026701843fbc768682e341545d2327a150d",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
