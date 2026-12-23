@@ -61,7 +61,7 @@ def roles_issue(ctx: RunContext) -> CalculationIssue | None:
             and amounts[ctx.contract.level.code].applies_on(competence)
         )
     bonus = ctx.contract.ccnl.parameters.holiday_bonus
-    if bonus is not None and bonus_needs_roles(ctx):
+    if bonus is not None and bonus_needs_roles(ctx, bonus):
         gated.append(bonus.code)
     if not gated:
         return None
