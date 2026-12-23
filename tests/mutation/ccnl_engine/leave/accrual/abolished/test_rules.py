@@ -13,7 +13,8 @@ from ccnl_engine.leave.accrual.abolished.rules import (
     festivities_served,
     festivity_twelfths,
 )
-from ccnl_engine.leave.accrual.rules import AccrualFacts, MonthService, accrue_month
+from ccnl_engine.leave.accrual.models import AccrualFacts, MonthService
+from ccnl_engine.leave.accrual.rules import accrue_month
 from ccnl_engine.leave.balance.models import LeaveAccount
 from ccnl_engine.leave.models import LeaveRules
 from ccnl_engine.leave.permit.models import PermitHours, PermitRules

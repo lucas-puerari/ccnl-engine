@@ -114,6 +114,16 @@ def _accrued(state: PeriodState) -> dict[LeaveBucket, Decimal]:
     return {b.bucket: b.accrued for b in state.accrual.leave.balances}
 
 
+def _rest_of(accrued: dict[LeaveBucket, Decimal], months: int) -> Decimal:
+    """Return the hours of rest of the month after ``months`` whole ones.
+
+    Returns:
+        The hours, to four decimals.
+    """
+    hours = accrued[_ROL] - Decimal(64) * months / 12
+    return hours.quantize(Decimal("0.0001"))
+
+
 @pytest.mark.census("aziende-termali-federterme")
 def test_a_year_matures_the_leave_of_the_clauses() -> None:
     """20 days of 8 hours, 64 hours of rests and 32 for the four days."""
@@ -166,15 +176,56 @@ def test_leave_taken_keeps_the_pay_whole() -> None:
 
 @pytest.mark.census("aziende-termali-federterme")
 def test_a_day_without_pay_loses_what_it_would_mature() -> None:
-    """Unpaid on 19 March: no rest of the month, no San Giuseppe, the ferie stay."""
+    """Unpaid on 19 March: one of 22 days of the rests, no San Giuseppe.
+
+    64 / 12 x 21 / 22 = 5.0909 hours, not the 5.3333 of a whole month.
+    """
     absence = AbsenceEvent(date(2026, 3, 19), Decimal(8), suspends_accrual=True)
     worker, before = _worker(date(2026, 1, 1)), _state(date(2026, 1, 1), 2)
+    accrued = _accrued(_run(3, worker, before, absence).closing_state)
 
-    assert _accrued(_run(3, worker, before, absence).closing_state) == {
-        _FERIE: Decimal(5),
-        _ROL: Decimal(64) * 2 / 12,
-        _EX: Decimal(0),
-    }
+    assert (accrued[_FERIE], accrued[_EX]) == (Decimal(5), Decimal(0))
+    assert _rest_of(accrued, 2) == Decimal("5.0909")
+
+
+@pytest.mark.census("aziende-termali-federterme")
+@pytest.mark.parametrize(
+    ("week", "hours"), [(5, 168), (6, 160)], ids=["five-days", "six-days"]
+)
+def test_a_month_without_pay_matures_no_rest(week: int, hours: int) -> None:
+    """April 2026 has Easter Monday, and on six days the Saturday 25 April.
+
+    21 days of 8 hours, or 24 of 6 hours and 40 minutes: all are absent.
+    """
+    absence = AbsenceEvent(
+        date(2026, 4, 1),
+        Decimal(hours),
+        end_date=date(2026, 4, 30),
+        suspends_accrual=False,
+    )
+    worker, before = _worker(date(2026, 1, 1), week=week), _state(date(2026, 1, 1), 3)
+
+    assert _accrued(_run(4, worker, before, absence).closing_state)[_ROL] == Decimal(16)
+
+
+@pytest.mark.census("aziende-termali-federterme")
+def test_two_hours_without_pay_take_off_two_hours() -> None:
+    """Two of the 176 hours of March: 64 / 12 x 174 / 176 = 5.2727."""
+    absence = AbsenceEvent(date(2026, 3, 10), Decimal(2), suspends_accrual=False)
+    worker, before = _worker(date(2026, 1, 1)), _state(date(2026, 1, 1), 2)
+    accrued = _accrued(_run(3, worker, before, absence).closing_state)
+
+    assert _rest_of(accrued, 2) == Decimal("5.2727")
+
+
+@pytest.mark.census("aziende-termali-federterme")
+def test_the_month_of_the_hire_gives_no_rest_with_an_absence_either() -> None:
+    """Hired on 10 March and absent on the 12th: no whole month, no share of it."""
+    hired = date(2026, 3, 10)
+    absence = AbsenceEvent(date(2026, 3, 12), Decimal(8), suspends_accrual=False)
+    accrued = _accrued(_run(3, _worker(hired), _opening(), absence).closing_state)
+
+    assert accrued[_ROL] == Decimal(0)
 
 
 @pytest.mark.census("aziende-termali-federterme")

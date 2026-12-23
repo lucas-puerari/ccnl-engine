@@ -34,9 +34,11 @@ from ccnl_engine.decision.models import (
 from ccnl_engine.employment.full_time.rules import part_time_ratio
 from ccnl_engine.employment.inputs import FixedTerm, Permanent
 from ccnl_engine.leave.accrual.abolished.rules import festivities_served
+from ccnl_engine.leave.accrual.absence.services import month_absences
 from ccnl_engine.leave.accrual.banked import accrue_banked
+from ccnl_engine.leave.accrual.models import AccrualFacts
 from ccnl_engine.leave.accrual.patron import patron_permit_day
-from ccnl_engine.leave.accrual.rules import AccrualFacts, accrue_month, month_service
+from ccnl_engine.leave.accrual.rules import accrue_month, month_service
 from ccnl_engine.leave.balance.models import LeaveAccount
 from ccnl_engine.leave.deadline.rules import carries_permits, lapsing_year
 from ccnl_engine.leave.flexibility.services import (
@@ -110,6 +112,7 @@ def _accrual_facts(ctx: RunContext) -> AccrualFacts:
     week = request.full_time_weekly_hours
     known = all(e.suspends_accrual is not None for e in absences)
     competence, ccnl = ctx.contract.tctx.competence, ctx.contract.ccnl
+    unpaid = month_absences(ctx, suspended)
     return AccrualFacts(
         year=month.year,
         month=month.month,
@@ -117,7 +120,11 @@ def _accrual_facts(ctx: RunContext) -> AccrualFacts:
         permit_service=permit_service(
             ccnl, request.contract_type, period, competence, suspended, known=known
         ),
-        festivities=festivities_served(competence, period, suspended),
+        employment=month_service(
+            month.year, month.month, period, frozenset(), known=True
+        ),
+        unpaid_share=unpaid.share,
+        festivities=festivities_served(competence, period, unpaid.whole | suspended),
         headcount=request.employer.headcount.value,
         hired_on=None if period is None else period.started_on,
         seniority_months=seniority_months_at(

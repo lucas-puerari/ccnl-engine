@@ -9,7 +9,7 @@ from ccnl_engine.extra_month.cumulated.rules import cumulated_rateos
 from ccnl_engine.leave.types import MonthCredit
 
 if TYPE_CHECKING:
-    from ccnl_engine.leave.accrual.rules import MonthService
+    from ccnl_engine.leave.accrual.models import MonthService
 
 __all__ = ["TWENTY_SIX", "month_credit"]
 

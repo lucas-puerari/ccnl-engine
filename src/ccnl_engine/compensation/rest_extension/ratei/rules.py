@@ -24,7 +24,7 @@ from ccnl_engine.leave.accrual.rules import month_service
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.leave.accrual.rules import MonthService
+    from ccnl_engine.leave.accrual.models import MonthService
 
 __all__ = [
     "extension_credit",
