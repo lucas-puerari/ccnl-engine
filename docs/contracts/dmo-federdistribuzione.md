@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 109 verified / 3 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 110 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -89,6 +89,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-22 | claude-opus-5-6 (ai) | Fon.Te. enrolment fee: the fund's operating instructions of 28 November 2025 (p. 11) against art. 95 of the testo unico of 29 September 2025 (p. 61). | corrected | The enrolment fee of Fon.Te., 11.88 EUR of the employer and 3.62 of the worker, was not modelled; the CCNL text is silent on it and the fund's instructions set it for all member employees. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday: Art. 137 - Festività; Art. 193 - Quota giornaliera, PDF p. 44, 58. | corrected | Art. 137 lists 'La solennità del Patrono del luogo ove si svolge il lavoro' (item 9); c. 4 pays 'una delle festività sopra elencate' on a Sunday a daily quota; art. 193, divisor 26. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The month served in part of the ferie and of the permits: Art. 187 c. 1, PDF p. 56, and the clause of the permits, PDF p. 45 (page images). | corrected | Art. 187 c. 1 counts as a whole month a fraction of 15 days or more 'a tutti gli effetti contrattuali': the file left it open or asked for a month served whole. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Overtime of the quadri: arts. 110, 129 and 132, PDF p. 38 and 42 (page images). | corrected | The quadri took the overtime of art. 132, the hour with 15%, 20% or 30%: art. 110 applies art. 129 to them, no pay on weekdays and the 30% alone on Sundays. Holidays and nights were right.<br>Art. 129 also names the heads of a department by their duties, at any level: not modelled below level Q. |
 
 ## Salary table
 
