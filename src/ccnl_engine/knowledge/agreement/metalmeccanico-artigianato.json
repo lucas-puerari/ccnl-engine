@@ -3070,7 +3070,7 @@
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "12d48a0e578d675bf68c581284ba0b40fc4da2848346e295df6adf60e96b16bf",
+    "source_hash": "0a5848271267ec28680c36288178790139e57ded450631dd9843a8ac8f3f6582",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3119,7 +3119,16 @@
               "verified_at": "2026-10-15T11:24:45Z",
               "review_id": "2026-10-15-ai-texts-overtime"
             }
-          }
+          },
+          "levels": [
+            "6",
+            "5",
+            "4",
+            "3",
+            "2bis",
+            "2",
+            "1"
+          ]
         },
         {
           "code": "OT_NOTTURNO",
@@ -3162,7 +3171,16 @@
               "verified_at": "2026-10-15T11:24:45Z",
               "review_id": "2026-10-15-ai-texts-overtime"
             }
-          }
+          },
+          "levels": [
+            "6",
+            "5",
+            "4",
+            "3",
+            "2bis",
+            "2",
+            "1"
+          ]
         },
         {
           "code": "OT_FESTIVO",
@@ -3205,7 +3223,16 @@
               "verified_at": "2026-10-15T11:24:45Z",
               "review_id": "2026-10-15-ai-texts-overtime"
             }
-          }
+          },
+          "levels": [
+            "6",
+            "5",
+            "4",
+            "3",
+            "2bis",
+            "2",
+            "1"
+          ]
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
@@ -3248,7 +3275,16 @@
               "verified_at": "2026-10-15T11:24:45Z",
               "review_id": "2026-10-15-ai-texts-overtime"
             }
-          }
+          },
+          "levels": [
+            "6",
+            "5",
+            "4",
+            "3",
+            "2bis",
+            "2",
+            "1"
+          ]
         },
         {
           "code": "OT_SABATO",
@@ -3290,7 +3326,16 @@
               "verification_status": "verified",
               "review_id": "2026-11-08-ai-metalmeccanico-artigianato-saturday-overtime"
             }
-          }
+          },
+          "levels": [
+            "6",
+            "5",
+            "4",
+            "3",
+            "2bis",
+            "2",
+            "1"
+          ]
         },
         {
           "code": "OT_SABATO_OLTRE_3_ORE",
@@ -3334,6 +3379,405 @@
             },
             "transformation": "The three hours are those of one Saturday. The hours before an event are the overtime hours of the earlier events of its day, of every kind (day, night, Saturday, holiday)."
           },
+          "hour_threshold_per_day": 3,
+          "levels": [
+            "6",
+            "5",
+            "4",
+            "3",
+            "2bis",
+            "2",
+            "1"
+          ]
+        },
+        {
+          "code": "OT_QUADRI",
+          "description": "Quadri: no pay for overtime (art. 22)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday",
+            "night",
+            "holiday",
+            "night_holiday",
+            "saturday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-meccanica-artigianato-2026",
+                "title": "CCNL Area Meccanica artigianato 19 novembre 2024, stampa EBNA 2026",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "120, 149",
+              "section": "Art. 22 - Lavoratori con funzioni direttive",
+              "quote": "da dette norme contrattuali sono esclusi i lavoratori con funzioni direttive per i quali la durata dell’orario di lavoro, a causa delle caratteristiche dell’attività esercitata, non è misurabile o predeterminabile. Per tali lavoratori è prevista una indennità mensile di funzione pari a: Quadri € 70.00 Impiegati con funzioni direttive € 50.00"
+            },
+            "transformation": "The allowance is for 'tali lavoratori', those left out of the article, and p. 149 gives EUR 70 to every worker of the level 1Q: the level says it. No pay for any overtime (rate 0, hour not paid).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:59:20Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:59:20Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-funzioni-direttive-overtime"
+            }
+          },
+          "levels": [
+            "1Q"
+          ],
+          "hour_paid": false
+        },
+        {
+          "code": "OT_DIRETTIVI_DIURNO",
+          "description": "Funzioni direttive: no pay for overtime (art. 22)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-meccanica-artigianato-2026",
+                "title": "CCNL Area Meccanica artigianato 19 novembre 2024, stampa EBNA 2026",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "120, 149",
+              "section": "Art. 22 - Lavoratori con funzioni direttive",
+              "quote": "da dette norme contrattuali sono esclusi i lavoratori con funzioni direttive per i quali la durata dell’orario di lavoro, a causa delle caratteristiche dell’attività esercitata, non è misurabile o predeterminabile. Per tali lavoratori è prevista una indennità mensile di funzione pari a: Quadri € 70.00 Impiegati con funzioni direttive € 50.00"
+            },
+            "transformation": "At level 1 the EUR 50 allowance, and with it the exclusion, are for the workers with funzioni direttive: the role that gives the allowance (funzioni_direttive). No pay for any overtime (rate 0, hour not paid).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:59:20Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:59:20Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-funzioni-direttive-overtime"
+            }
+          },
+          "levels": [
+            "1"
+          ],
+          "hour_paid": false,
+          "role": "funzioni_direttive"
+        },
+        {
+          "code": "OT_DIRETTIVI_NOTTURNO",
+          "description": "Funzioni direttive: no pay for overtime (art. 22)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-meccanica-artigianato-2026",
+                "title": "CCNL Area Meccanica artigianato 19 novembre 2024, stampa EBNA 2026",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "120, 149",
+              "section": "Art. 22 - Lavoratori con funzioni direttive",
+              "quote": "da dette norme contrattuali sono esclusi i lavoratori con funzioni direttive per i quali la durata dell’orario di lavoro, a causa delle caratteristiche dell’attività esercitata, non è misurabile o predeterminabile. Per tali lavoratori è prevista una indennità mensile di funzione pari a: Quadri € 70.00 Impiegati con funzioni direttive € 50.00"
+            },
+            "transformation": "At level 1 the EUR 50 allowance, and with it the exclusion, are for the workers with funzioni direttive: the role that gives the allowance (funzioni_direttive). No pay for any overtime (rate 0, hour not paid).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:59:20Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:59:20Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-funzioni-direttive-overtime"
+            }
+          },
+          "levels": [
+            "1"
+          ],
+          "hour_paid": false,
+          "role": "funzioni_direttive"
+        },
+        {
+          "code": "OT_DIRETTIVI_FESTIVO",
+          "description": "Funzioni direttive: no pay for overtime (art. 22)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-meccanica-artigianato-2026",
+                "title": "CCNL Area Meccanica artigianato 19 novembre 2024, stampa EBNA 2026",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "120, 149",
+              "section": "Art. 22 - Lavoratori con funzioni direttive",
+              "quote": "da dette norme contrattuali sono esclusi i lavoratori con funzioni direttive per i quali la durata dell’orario di lavoro, a causa delle caratteristiche dell’attività esercitata, non è misurabile o predeterminabile. Per tali lavoratori è prevista una indennità mensile di funzione pari a: Quadri € 70.00 Impiegati con funzioni direttive € 50.00"
+            },
+            "transformation": "At level 1 the EUR 50 allowance, and with it the exclusion, are for the workers with funzioni direttive: the role that gives the allowance (funzioni_direttive). No pay for any overtime (rate 0, hour not paid).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:59:20Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:59:20Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-funzioni-direttive-overtime"
+            }
+          },
+          "levels": [
+            "1"
+          ],
+          "hour_paid": false,
+          "role": "funzioni_direttive"
+        },
+        {
+          "code": "OT_DIRETTIVI_RIPOSO",
+          "description": "Funzioni direttive: no pay for overtime (art. 22)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "rest_day",
+            "sunday",
+            "night_sunday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-meccanica-artigianato-2026",
+                "title": "CCNL Area Meccanica artigianato 19 novembre 2024, stampa EBNA 2026",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "120, 149",
+              "section": "Art. 22 - Lavoratori con funzioni direttive",
+              "quote": "da dette norme contrattuali sono esclusi i lavoratori con funzioni direttive per i quali la durata dell’orario di lavoro, a causa delle caratteristiche dell’attività esercitata, non è misurabile o predeterminabile. Per tali lavoratori è prevista una indennità mensile di funzione pari a: Quadri € 70.00 Impiegati con funzioni direttive € 50.00"
+            },
+            "transformation": "At level 1 the EUR 50 allowance, and with it the exclusion, are for the workers with funzioni direttive: the role that gives the allowance (funzioni_direttive). No pay for any overtime (rate 0, hour not paid).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:59:20Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:59:20Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-funzioni-direttive-overtime"
+            }
+          },
+          "levels": [
+            "1"
+          ],
+          "hour_paid": false,
+          "role": "funzioni_direttive"
+        },
+        {
+          "code": "OT_DIRETTIVI_NOTTURNO_FESTIVO",
+          "description": "Funzioni direttive: no pay for overtime (art. 22)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-meccanica-artigianato-2026",
+                "title": "CCNL Area Meccanica artigianato 19 novembre 2024, stampa EBNA 2026",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "120, 149",
+              "section": "Art. 22 - Lavoratori con funzioni direttive",
+              "quote": "da dette norme contrattuali sono esclusi i lavoratori con funzioni direttive per i quali la durata dell’orario di lavoro, a causa delle caratteristiche dell’attività esercitata, non è misurabile o predeterminabile. Per tali lavoratori è prevista una indennità mensile di funzione pari a: Quadri € 70.00 Impiegati con funzioni direttive € 50.00"
+            },
+            "transformation": "At level 1 the EUR 50 allowance, and with it the exclusion, are for the workers with funzioni direttive: the role that gives the allowance (funzioni_direttive). No pay for any overtime (rate 0, hour not paid).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:59:20Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:59:20Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-funzioni-direttive-overtime"
+            }
+          },
+          "levels": [
+            "1"
+          ],
+          "hour_paid": false,
+          "role": "funzioni_direttive"
+        },
+        {
+          "code": "OT_DIRETTIVI_SABATO",
+          "description": "Funzioni direttive: no pay for overtime (art. 22)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "saturday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-meccanica-artigianato-2026",
+                "title": "CCNL Area Meccanica artigianato 19 novembre 2024, stampa EBNA 2026",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "120, 149",
+              "section": "Art. 22 - Lavoratori con funzioni direttive",
+              "quote": "da dette norme contrattuali sono esclusi i lavoratori con funzioni direttive per i quali la durata dell’orario di lavoro, a causa delle caratteristiche dell’attività esercitata, non è misurabile o predeterminabile. Per tali lavoratori è prevista una indennità mensile di funzione pari a: Quadri € 70.00 Impiegati con funzioni direttive € 50.00"
+            },
+            "transformation": "At level 1 the EUR 50 allowance, and with it the exclusion, are for the workers with funzioni direttive: the role that gives the allowance (funzioni_direttive). No pay for any overtime (rate 0, hour not paid).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:59:20Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:59:20Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-funzioni-direttive-overtime"
+            }
+          },
+          "levels": [
+            "1"
+          ],
+          "hour_paid": false,
+          "role": "funzioni_direttive"
+        },
+        {
+          "code": "OT_DIRETTIVI_SABATO_OLTRE_3_ORE",
+          "description": "Funzioni direttive: no pay for overtime (art. 22)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "saturday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-meccanica-artigianato-2026",
+                "title": "CCNL Area Meccanica artigianato 19 novembre 2024, stampa EBNA 2026",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "120, 149",
+              "section": "Art. 22 - Lavoratori con funzioni direttive",
+              "quote": "da dette norme contrattuali sono esclusi i lavoratori con funzioni direttive per i quali la durata dell’orario di lavoro, a causa delle caratteristiche dell’attività esercitata, non è misurabile o predeterminabile. Per tali lavoratori è prevista una indennità mensile di funzione pari a: Quadri € 70.00 Impiegati con funzioni direttive € 50.00"
+            },
+            "transformation": "At level 1 the EUR 50 allowance, and with it the exclusion, are for the workers with funzioni direttive: the role that gives the allowance (funzioni_direttive). No pay for any overtime (rate 0, hour not paid).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:59:20Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:59:20Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-funzioni-direttive-overtime"
+            }
+          },
+          "levels": [
+            "1"
+          ],
+          "hour_paid": false,
+          "role": "funzioni_direttive",
           "hour_threshold_per_day": 3
         }
       ],
@@ -4916,6 +5360,28 @@
         "findings": [
           "Art. 67 counts the notice paid in lieu in the service for the TFR and art. 62 does not: the indemnity of the impiegati and quadri enters the TFR base, that of the operai stays out.",
           "Art. 68 leaves the TFR to art. 2120 c.c. and excludes the overtime alone: nothing in it keeps the indemnity out."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-funzioni-direttive-overtime",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime of the workers with funzioni direttive: art. 22, PDF p. 118 to 120 (page images of p. 119 and 120), and the note to the tables, p. 149.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+          }
+        ],
+        "findings": [
+          "The level 1Q and the level 1 with funzioni direttive took the overtime with its premium: art. 22 leaves them out and gives them the monthly allowance of EUR 70 and 50 in its place.",
+          "Kept as they were: the premiums for ordinary night and holiday work of the same workers. The article covers them too, but only for those whose hours cannot be measured, and an hour stated for them has been measured: the reading that favours the worker."
         ]
       }
     ],
