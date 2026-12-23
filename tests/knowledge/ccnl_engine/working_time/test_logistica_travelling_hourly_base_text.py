@@ -44,6 +44,7 @@ def _run(hired: date) -> PeriodResult:
             period_id=PeriodId(2026, 3),
             payment_date=date(2026, 3, 27),
             ccnl_id="logistica-trasporto-confetra-viaggiante",
+            roles=frozenset(),
             level_code="C3",
             opening_state=PeriodState.zero(),
             employment_period=EmploymentPeriod(hired, None),

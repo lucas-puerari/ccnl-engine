@@ -111,3 +111,47 @@ def test_a_class_table_starts_at_zero_and_rises() -> None:
     )
     with pytest.raises(ValueError, match="must start at 0"):
         ClassTable(classes=(SalaryClass(months_from=12, base_salary=series),))
+
+
+@pytest.mark.parametrize(
+    ("hired_on", "kept"),
+    [
+        (date(2011, 1, 25), True),
+        (date(2011, 1, 26), True),
+        (date(2011, 1, 27), False),
+        (None, False),
+    ],
+)
+def test_the_allowance_of_the_staff_in_service(
+    hired_on: date | None, kept: bool
+) -> None:
+    """Logistica art. 60 c. 8: the EDR of the workers in service on 26 January 2011.
+
+    The other allowances of the level stay, and so does a role-gated one.
+    """
+    ccnl = load_ccnl("logistica-trasporto-confetra")
+    period = None if hired_on is None else EmploymentPeriod(hired_on, None)
+    chosen = with_hire_cohort(ccnl, period, None, _PERIOD)
+    edr = {"EDR_2011", "EDR_2011_SEZIONE_SECONDA"}
+
+    before = {a.code for a in ccnl.level_by_code("3S").fixed_allowances}
+    after = {a.code for a in chosen.level_by_code("3S").fixed_allowances}
+
+    assert edr <= before
+    assert after == (before if kept else before - edr)
+
+    gated = [
+        level.model_copy(
+            update={
+                "fixed_allowances": tuple(
+                    a.model_copy(update={"role": "maneggio_denaro"})
+                    if a.code in edr
+                    else a
+                    for a in level.fixed_allowances
+                )
+            }
+        )
+        for level in ccnl.levels
+    ]
+    held = ccnl.model_copy(update={"levels": tuple(gated)})
+    assert with_hire_cohort(held, period, None, _PERIOD) is held

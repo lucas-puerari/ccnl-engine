@@ -88,6 +88,7 @@ def test_the_cutoff_keeps_the_apprenticeship_year() -> None:
             payment_date=date(2026, 1, 25),
             employment=Employment(
                 ccnl_id="logistica-trasporto-confetra",
+                roles=frozenset(),
                 level_code="6J",
                 contract_type=Apprentice(months_elapsed=5, track="standard"),
                 category=WorkerCategory.OPERAIO,

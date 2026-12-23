@@ -33,6 +33,7 @@ def _supplement(kind: HolidayWorkKind) -> tuple[Decimal, Decimal]:
             period_id=PeriodId(year=2026, month=3),
             payment_date=date(2026, 3, 27),
             ccnl_id="logistica-trasporto-confetra",
+            roles=frozenset(),
             level_code="3S",
             opening_state=PeriodState.zero(),
             events=(HolidayWorkEvent(date(2026, 3, 22), hours=Decimal(8), kind=kind),),

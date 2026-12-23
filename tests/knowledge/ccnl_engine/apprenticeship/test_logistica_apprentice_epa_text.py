@@ -49,6 +49,7 @@ def _pay(
             payment_date=date(2026, 3, 27),
             employment=Employment(
                 ccnl_id=ccnl,
+                roles=frozenset(),
                 level_code=level,
                 contract_type=Apprentice(months_elapsed=months, track=track),
                 category=category,

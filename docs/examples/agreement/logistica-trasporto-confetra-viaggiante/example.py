@@ -11,6 +11,9 @@ full-time permanent employment, 50 employees, worker resident in Milan
 (region IT-25, municipality F205), seniority recognised from 1 September
 2026.
 
+The worker holds no role (roles is an empty set): the indemnity of those who
+handle money is not due.
+
 The employer's INAIL position is not stated: no rate is inferred from the
 CCNL. Employer cost remains incomplete until the employer supplies its rate
 or documents that no premium is owed.
@@ -47,6 +50,7 @@ result = engine.calculate_period(
             level_code=LEVEL,
             contract_type=Permanent(),
             seniority=SENIORITY,
+            roles=frozenset(),
         ),
         employer=EmployerProfile(headcount=Headcount(50)),
         facts=PeriodFacts(
