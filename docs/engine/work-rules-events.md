@@ -19,7 +19,9 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   run uses its own monthly pay and has a `missing_fact` blocker on
   `maternity_base_pay`. The base of an operaia (art. 23 c. 5) and of a month not
   worked in full is not computed yet: the run uses its own monthly pay
-  under the open engine limitation `maternity_daily_base`;
+  under the open engine limitation `maternity_daily_base`. A leave passed in
+  two events, around the birth or for an extension, states in the later one
+  `first_day_of_leave`: the CCNL top-up is counted from there;
 - compulsory paternity leave (D.Lgs. 151/2001 artt. 27-bis and 29): the
   father's days, ten or twenty for a multiple birth, are deducted one by
   one and the INPS indemnity, 100% of the same daily base of art. 23, is

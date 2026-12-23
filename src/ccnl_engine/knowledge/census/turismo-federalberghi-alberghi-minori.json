@@ -489,8 +489,9 @@
       "calculation": "disciplinary_fine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_turismo_fine_text.py::test_the_fine_of_an_absence_is_a_share_of_its_pay[turismo-federalberghi-alberghi-minori-1-3.18]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_turismo_fine_text.py::test_the_fine_of_an_absence_is_a_share_of_its_pay[turismo-federalberghi-alberghi-minori-5-31.81]"
+        "tests/knowledge/ccnl_engine/personal_withholding/test_turismo_fine_text.py::test_no_absence_passes_the_three_hours[5-turismo-federalberghi-alberghi-minori]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_turismo_fine_text.py::test_no_absence_passes_the_three_hours[6-turismo-federalberghi-alberghi-minori]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_turismo_fine_text.py::test_the_fine_of_an_absence_is_a_share_of_its_pay[turismo-federalberghi-alberghi-minori-1-3.18]"
       ],
       "remediation": "Recheck the linked tests against art. 139 c. 2 (2010 text, p. 131) when the text changes"
     },
@@ -603,7 +604,8 @@
       "calculation": "equalisation_element",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/agreement/test_turismo_small_hotels_shared_rules.py::test_the_block_is_the_one_of_the_main_file[parameters.equalisation_element]"
+        "tests/knowledge/ccnl_engine/agreement/test_turismo_small_hotels_shared_rules.py::test_the_block_is_the_one_of_the_main_file[parameters.equalisation_element]",
+        "tests/knowledge/ccnl_engine/compensation/test_guarantee_element_seasonal_text.py::test_a_seasonal_business_does_not_owe_it[turismo-federalberghi-alberghi-minori-seasonal]"
       ],
       "remediation": "Recheck the linked test against Art. 13 commi 5–14 when the text changes"
     },
@@ -1059,6 +1061,7 @@
       "calculation": "insured_absence",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_turismo_insured_absence_text.py::test_the_last_days_of_the_fifth_month_are_topped_up[turismo-federalberghi-alberghi-minori-192.78]",
         "tests/knowledge/ccnl_engine/agreement/test_turismo_small_hotels_shared_rules.py::test_the_block_is_the_one_of_the_main_file[work_rules.insured_absence]"
       ],
       "remediation": "Recheck the linked test against Art. 179 when the text changes"
@@ -1494,7 +1497,9 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/agreement/test_turismo_small_hotels_shared_rules.py::test_the_block_is_the_one_of_the_main_file[work_rules.time_supplements]"
+        "tests/knowledge/ccnl_engine/agreement/test_turismo_small_hotels_shared_rules.py::test_the_block_is_the_one_of_the_main_file[work_rules.time_supplements]",
+        "tests/knowledge/ccnl_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_overtime_on_a_holiday_adds_its_20_percent[turismo-federalberghi-alberghi-minori-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_overtime_on_a_holiday_adds_its_20_percent[turismo-federalberghi-alberghi-minori-night]"
       ],
       "remediation": "Recheck the linked test against Art. 219 when the text changes"
     },
