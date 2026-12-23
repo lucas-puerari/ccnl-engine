@@ -75,31 +75,29 @@ A caller-supplied multiplier, matching a band or not, is a
 `caller_supplied_rule` blocker: the result is not payable until the value is
 validated outside the engine.
 
-`kind` selects the band: `WEEKDAY` (straordinario diurno), `NIGHT`,
-`HOLIDAY`, `REST_DAY` or `NIGHT_HOLIDAY`, matched against the
-`applies_to_kinds` of the CCNL `work_rules.time_supplements.overtime_bands`.
-`REST_DAY` is overtime on the weekly rest day for the CCNLs that pay it apart
-from the public holidays (Logistica travelling staff, art. 13 c. 6: 30% on
-Saturday and Sunday, 65% on the festività); a CCNL without a `rest_day` band
-pays it with its `HOLIDAY` band. `HOLIDAY_COMPENSATORY_REST` and
-`NIGHT_HOLIDAY_COMPENSATORY_REST` are the overtime of a holiday for which the
-worker takes a compensatory rest (metalmeccanico: 35% in place of 55%). The rest
-must really be given: without it the overtime is `HOLIDAY` or `NIGHT_HOLIDAY`, at
-the full rate. A CCNL without such a band pays it as `HOLIDAY` or
-`NIGHT_HOLIDAY`. `REST_DAY` is daytime overtime: at night state
-`NIGHT_HOLIDAY` where the CCNL pays the rest day like a holiday, and `NIGHT`
-where its festive premium is for the holidays alone (Turismo art. 220: ten
-night hours of a level 4 on the rest day are 157.74, and 177.46 on a holiday).
-`SUNDAY` and `NIGHT_SUNDAY` are the Sunday of a worker who rests on another day.
-Stated on the weekly rest day of the run (`Employment.weekly_rest_day`, Sunday
-unless stated), they are paid as sent, and where the CCNL pays the rest day
-otherwise the run adds the provisional issue
-`sunday_overtime_on_the_weekly_rest_day`, which names `REST_DAY`.
-The band used is the
-first tier: the percentage band with code `OT_*` that has no hour threshold
-and no context condition. When the CCNL also has bands that start beyond an
-hour threshold, the hours of the event are split between them and paid at
-the weighted multiplier (`hour_tiers` in the decision):
+`kind` selects the band: `WEEKDAY` (straordinario diurno), `NIGHT`, `HOLIDAY`,
+`REST_DAY` or `NIGHT_HOLIDAY`, matched against the `applies_to_kinds` of the
+CCNL `work_rules.time_supplements.overtime_bands`. `REST_DAY` is overtime on the
+weekly rest day for the CCNLs that pay it apart from the public holidays
+(Logistica travelling staff, art. 13 c. 6: 30% on Saturday and Sunday, 65% on
+the festività); a CCNL without a `rest_day` band pays it with its `HOLIDAY`
+band. `HOLIDAY_COMPENSATORY_REST` and `NIGHT_HOLIDAY_COMPENSATORY_REST` are the
+overtime of a holiday for which the worker takes a compensatory rest
+(metalmeccanico: 35% in place of 55%). The rest must really be given: without it
+the overtime is `HOLIDAY` or `NIGHT_HOLIDAY`, at the full rate. A CCNL without
+such a band pays it as `HOLIDAY` or `NIGHT_HOLIDAY`. `REST_DAY` is daytime
+overtime: at night state `NIGHT_HOLIDAY` where the CCNL pays the rest day like a
+holiday, and `NIGHT` where its festive premium is for the holidays alone
+(Turismo art. 220: ten night hours of a level 4 on the rest day are 157.74, and
+177.46 on a holiday). `SUNDAY` and `NIGHT_SUNDAY` are the Sunday of a worker who
+rests on another day. Stated on the weekly rest day of the run
+(`Employment.weekly_rest_day`, Sunday unless stated), they are paid as sent, and
+where the CCNL pays the rest day otherwise the run adds the provisional issue
+`sunday_overtime_on_the_weekly_rest_day`, which names `REST_DAY`. The band used
+is the first tier: the percentage band with code `OT_*` that has no hour
+threshold and no context condition. When the CCNL also has bands that start
+beyond an hour threshold, the hours of the event are split between them and paid
+at the weighted multiplier (`hour_tiers` in the decision):
 
 - a weekly threshold (commercio: 15% up to 48 weekly hours, 20% beyond) from
   `weekly_hours_before`;
