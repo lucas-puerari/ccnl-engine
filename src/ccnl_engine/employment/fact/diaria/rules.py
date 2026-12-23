@@ -21,14 +21,20 @@ from ccnl_engine.variable_pay.travel.agreed.rules import clause_of
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["DIARIA_DAYS_FACT", "DIARIA_FACT", "diaria_issue"]
+__all__ = [
+    "DIARIA_DAYS_FACT",
+    "DIARIA_FACT",
+    "HOLDING_ABSENCES",
+    "diaria_issue",
+    "pays_lapsed_permits",
+]
 
 DIARIA_FACT = "agreed_diaria_average"
 DIARIA_DAYS_FACT = "agreed_diaria_days"
 _EXTRA_MONTHS = frozenset({RunKind.THIRTEENTH, RunKind.FOURTEENTH})
-#: Absences whose CCNL pay holds the share.  Not the recall to arms: its
+#: Absences whose CCNL pay holds the variable elements.  Not the recall to arms: its
 #: indemnity is that of the law.
-_ABSENCES = (
+HOLDING_ABSENCES = (
     GenderViolenceLeaveEvent,
     LeaveTakenEvent,
     MaternityLeaveEvent,
@@ -39,7 +45,7 @@ _ABSENCES = (
 )
 
 
-def _pays_lapsed_permits(ctx: RunContext) -> bool:
+def pays_lapsed_permits(ctx: RunContext) -> bool:
     """Return whether the run is one that pays the permits past their deadline.
 
     Returns:
@@ -102,8 +108,8 @@ def diaria_issue(ctx: RunContext) -> CalculationIssue | None:
     reads = (
         ctx.run_kind in _EXTRA_MONTHS
         or ctx.closes_employment
-        or any(isinstance(event, _ABSENCES) for event in request.events)
-        or _pays_lapsed_permits(ctx)
+        or any(isinstance(event, HOLDING_ABSENCES) for event in request.events)
+        or pays_lapsed_permits(ctx)
     )
     if not reads:
         return None

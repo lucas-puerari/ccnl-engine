@@ -3,8 +3,8 @@
 Federalberghi copy of the 2010 text (sha256 efa7c43d517c), PDF pp. 117-118:
 with the periods extended to twelve and twenty-four weeks, "per i lavoratori
 cui si applichi tale sistema il monte ore annuo di permessi di cui
-all'articolo 111 è elevato a 116 ore".  Art. 114 bis c. 12 of the renewal of
-18 January 2014 repeals c. 8 only.
+all'articolo 111 è elevato a 116 ore".  The clause stands whatever becomes of
+art. 114 bis: c. 12 of the renewal of 18 January 2014 repealed c. 8 alone.
 
 Level 4, hired 1 January 2026:
 

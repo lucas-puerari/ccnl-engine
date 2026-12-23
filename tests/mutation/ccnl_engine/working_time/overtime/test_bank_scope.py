@@ -2,8 +2,8 @@
 
 - Pubblici esercizi art. 127: "lavoratori stagionali in aziende di stagione",
   the seasonal term (art. 89 c. 2) of a seasonal business (c. 1).
-- Turismo art. 114 bis c. 5: "per i lavoratori stagionali nonché per i
-  lavoratori assunti con contratto a tempo determinato", in any business.
+- Turismo art. 114 bis c. 5 has expired since 1 July 2024: no worker rests
+  the overtime in place of its pay.
 """
 
 from __future__ import annotations
@@ -83,16 +83,9 @@ def _banked(ccnl: str, contract: FixedTerm | Permanent, business: str) -> Decima
     )
 
 
-@pytest.mark.parametrize(
-    ("ccnl", "contract", "business"),
-    [(_FIPE, _SEASONAL, "seasonal"), (_TURISMO, _PLAIN, "ordinary")],
-    ids=["fipe-seasonal", "turismo-fixed-term"],
-)
-def test_the_hours_of_a_worker_of_the_clause_are_rested(
-    ccnl: str, contract: FixedTerm, business: str
-) -> None:
+def test_the_hours_of_a_worker_of_the_clause_are_rested() -> None:
     """The rest replaces the whole treatment: EUR 0 in the month."""
-    assert _banked(ccnl, contract, business) == Decimal(0)
+    assert _banked(_FIPE, _SEASONAL, "seasonal") == Decimal(0)
 
 
 @pytest.mark.parametrize(
@@ -100,15 +93,21 @@ def test_the_hours_of_a_worker_of_the_clause_are_rested(
     [
         (_FIPE, _SEASONAL, "ordinary"),
         (_FIPE, _PLAIN, "seasonal"),
-        (_TURISMO, Permanent(), "seasonal"),
+        (_FIPE, Permanent(), "seasonal"),
+        (_TURISMO, _SEASONAL, "seasonal"),
     ],
-    ids=["fipe-ordinary-business", "fipe-not-seasonal", "turismo-permanent"],
+    ids=[
+        "fipe-ordinary-business",
+        "fipe-not-seasonal",
+        "fipe-permanent",
+        "turismo-seasonal",
+    ],
 )
 def test_the_hours_of_any_other_worker_are_refused(
     ccnl: str, contract: FixedTerm | Permanent, business: str
 ) -> None:
     """Outside the clause there is no rest in place of the pay."""
-    with pytest.raises(MissingRuleError, match="bank rule"):
+    with pytest.raises(MissingRuleError, match="the hours are to be paid"):
         _banked(ccnl, contract, business)
 
 

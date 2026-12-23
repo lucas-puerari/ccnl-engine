@@ -29,15 +29,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Protocol
 
 from ccnl_engine.leave.permit.models import PermitHours
-from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.working_time.week.long.models import LONG_WEEK_RATE
 from ccnl_engine.working_time.week.long.rules import long_week_bands, with_role_rate
+from ccnl_engine.working_time.week.proportion.rules import (
+    proportional_increments,
+    proportional_permits,
+    scaled,
+)
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
     from ccnl_engine.agreement.facade import CCNL, CCNLWorkRules
-    from ccnl_engine.agreement.validity.rules import TimeSeries
     from ccnl_engine.compensation.models import Level
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.employment.fact.inputs import WeeklyHours
@@ -114,26 +117,22 @@ def with_week_divisor(
         supplements = supplements.model_copy(
             update={"hourly_base_excluded": base_excluded}
         )
+    changes: dict[str, object] = {"hourly_divisor": divisor}
+    leave = rules.leave_rules
+    if share is not None and week.direct_proportion:
+        changes["seniority_increments"] = proportional_increments(
+            params.seniority_increments, share
+        )
+        leave = None if leave is None else proportional_permits(leave, share)
     return ccnl.model_copy(
         update={
-            "parameters": params.model_copy(update={"hourly_divisor": divisor}),
-            "work_rules": rules.model_copy(update={"time_supplements": supplements}),
+            "parameters": params.model_copy(update=changes),
+            "work_rules": rules.model_copy(
+                update={"time_supplements": supplements, "leave_rules": leave}
+            ),
             "levels": levels,
         }
     )
-
-
-def _scaled(series: TimeSeries, share: Decimal) -> TimeSeries:
-    """Return ``series`` with every value times ``share``.
-
-    Returns:
-        The series, each value rounded to the cent.
-    """
-    periods = tuple(
-        p if p.value is None else p.model_copy(update={"value": money(p.value * share)})
-        for p in series.periods
-    )
-    return series.model_copy(update={"periods": periods})
 
 
 def _long_week(level: Level, share: Decimal, excluded: frozenset[str]) -> Level:
@@ -146,12 +145,12 @@ def _long_week(level: Level, share: Decimal, excluded: frozenset[str]) -> Level:
     allowances = tuple(
         a
         if a.code in excluded
-        else a.model_copy(update={"monthly": _scaled(a.monthly, share)})
+        else a.model_copy(update={"monthly": scaled(a.monthly, share)})
         for a in level.fixed_allowances
     )
     return level.model_copy(
         update={
-            "base_salary": _scaled(level.base_salary, share),
+            "base_salary": scaled(level.base_salary, share),
             "fixed_allowances": allowances,
         }
     )

@@ -41,7 +41,7 @@ from ccnl_engine.sickness.short.rules import applied_rules
 from ccnl_engine.sickness.term.rules import DailyQuota, SicknessTerms
 from ccnl_engine.sickness.variant.rules import section_unstated
 from ccnl_engine.sickness.wage.rules import derived_wages
-from ccnl_engine.variable_pay.travel.agreed.services import run_pay_share
+from ccnl_engine.variable_pay.reflection.services import run_pay_share
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
