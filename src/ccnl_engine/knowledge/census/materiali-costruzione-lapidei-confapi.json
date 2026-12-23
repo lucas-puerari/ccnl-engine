@@ -157,15 +157,19 @@
       "institute": "base_salary",
       "variant": "lapidei_2025",
       "source": {
-        "document_id": "ccnl-materiali-2025-09-09",
-        "section": "Art. 25"
+        "document_id": "fillea-f020-rinnovo-2026-11-25",
+        "section": "Art. 25, Lapidei"
       },
       "discriminant": "lapidei_2025",
       "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#levels",
-      "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle encodes at least part of this rule, but no matching collected scenario proves the full variant; compare full eligibility and amount, add test."
+      "calculation": "src/ccnl_engine/compensation/base/services.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_materiali_confapi_renewal_text.py::test_the_pay_of_a_month[eight_november]",
+        "tests/knowledge/ccnl_engine/compensation/test_materiali_confapi_renewal_text.py::test_the_pay_of_a_month[five_november]",
+        "tests/knowledge/ccnl_engine/compensation/test_materiali_confapi_renewal_text.py::test_the_pay_of_a_month[one_september]"
+      ],
+      "remediation": "Recheck the tables at the meeting of May 2027 and at the next renewal (30 June 2028)."
     },
     {
       "id": "base_salary_lapidei_classification",
@@ -1270,15 +1274,17 @@
       "institute": "sunday_holiday",
       "variant": "coincident_sunday",
       "source": {
-        "document_id": "ccnl-materiali-2025-09-09",
-        "section": "Art. 21"
+        "document_id": "fillea-f020-rinnovo-2026-11-25",
+        "section": "Art. 21 and nota a verbale"
       },
       "discriminant": "coincident_sunday",
-      "rule": "ccnl/materiali-costruzione-lapidei-confapi:sunday_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Lapidei note overrides general 1/26 with 1/25 for Sunday holiday coincidence."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_materiali_confapi_renewal_text.py::test_the_fourth_of_october_2026_is_a_sunday_holiday"
+      ],
+      "remediation": "Recheck the list of art. 21 at the next renewal."
     },
     {
       "id": "sunday_holiday_compensatory_rest",
