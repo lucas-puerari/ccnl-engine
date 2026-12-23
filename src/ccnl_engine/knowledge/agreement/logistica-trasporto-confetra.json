@@ -12,6 +12,7 @@
     },
     "tax_sector": "industria",
     "inps_sectors": [
+      "artigianato",
       "industria",
       "terziario"
     ],
@@ -147,7 +148,7 @@
       },
       {
         "kind": "simplification",
-        "text": "HEALTH AND BILATERAL FUNDS (artt. 51-52, pp. 64-65): Sanilog EUR 150 a year from the employer for the permanent workers with the 10% INPS solidarity, Ebilog EUR 3.50 + 0.50 a month, and the EAR of EUR 8 on 12 months of an employer that does not pay Ebilog, when it states so in EmployerProfile.contractual_funds. An employer of the artisan section (EmployerProfile.subsector artigianato) pays EBNA and SAN.ARTI. in their place; the FSBA (0.45% + 0.15%) is not modelled. An artisan firm that does not state its sub-sector is charged the Sanilog of the main sector with no notice: state EmployerProfile.subsector.",
+        "text": "HEALTH AND BILATERAL FUNDS (artt. 51-52, pp. 64-65): Sanilog EUR 150 a year from the employer for the permanent workers with the 10% INPS solidarity, Ebilog EUR 3.50 + 0.50 a month, and the EAR of EUR 8 on 12 months of an employer that does not pay Ebilog, when it states so in EmployerProfile.contractual_funds. An employer of the artisan section (EmployerProfile.subsector artigianato) pays EBNA and SAN.ARTI. in their place; one of the INPS sector artigianato (EmployerProfile.inps_sector) pays the FSBA too (0.45% + 0.15%, 0.75% + 0.25% above 15 employees). An employer of the INPS sector artigianato that does not state its sub-sector is charged the funds of the main sector with a blocking missing fact.",
         "capability": "bilateral_funds",
         "monetary_impact": "yes",
         "limitation": {
@@ -963,7 +964,54 @@
           }
         }
       }
-    }
+    },
+    "solidarity_funds": [
+      {
+        "code": "FSBA",
+        "covers_fixed_term": true,
+        "sectors": [
+          "artigianato"
+        ],
+        "top_up_tiers": [
+          {
+            "max_employees": 15,
+            "employer_rate": "0.0045",
+            "employee_rate": "0.0015"
+          },
+          {
+            "max_employees": null,
+            "employer_rate": "0.0075",
+            "employee_rate": "0.0025"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fsba-regolamento-2024",
+              "title": "Regolamento FSBA 11 settembre 2024",
+              "kind": "associazione",
+              "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
+              "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+            },
+            "page": "2",
+            "section": "Art. 3 Aliquote contributive",
+            "quote": "Datori di lavoro sino a 15 lavoratori 0,60% in relazione alla RIP – retribuzione imponibile ai fini previdenziali di cui 1/4 per il lavoratore e 3/4 per il datore di lavoro; Datori di lavoro - più di 15 lavoratori 0,60% + 0,40%"
+          },
+          "transformation": "Sezione quarta - artigiana, art. 1 points 8 f) and 9 (p. 104) and the table of the agreement of 17 December 2021 (p. 107): 'FSBA 0,45% (a carico dei datori di lavoro) + 0,15% (a carico dei lavoratori) della retribuzione imponibile previdenziale'. The CCNL prints one rate for every firm; the Regolamento of the fund, art. 3 c. 1 (from 1 January 2023), adds 0.40 above 15 employees, three quarters to the employer and one quarter to the worker: 0.75% and 0.25%. Art. 1 binds the employers of the artigianato (CSC 4, code 7B), so the fund holds for EmployerProfile.inps_sector artigianato alone, fixed terms included. Art. 3 c. 3 measures the headcount on the previous semester: the engine uses the employer headcount of the run. The additional 4% on the pay lost to ACIGS is not modelled.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T03:07:14Z",
+            "effective_from": "2023-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T03:07:14Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-logistica-fsba"
+          }
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -7757,7 +7805,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "33b92fb3855256d2313eb1578067ecdb9e9834611ea0cea1e42a1abde7cb4661",
+    "source_hash": "d54891535de755df85d502f3cb1600488a163a32427812e2976bd36db52c4537",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11678,6 +11726,59 @@
           "Open in the text and read for the worker: the function allowance of the quadri and the elemento perequativo of art. 38 are in the base; an apprentice takes the rate on the own pay, with the EPA whole.",
           "Open: the earlier conditions the workers of the ex magazzini generali keep from 29 January 2005 are not in the text.",
           "Known limits: in a sickness the indemnity is topped up with the rest of the pay, and the leave left at the termination counts it, where art. 61 c. 2 leaves it out of the retribuzione of Sezione prima: one flag of the engine covers the notice and the leave."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-logistica-recheck-artisan",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "What arts. 1 and 2 of Sezione quarta - artigiana of the testo unico (pp. 103-107) say and leave open, read on the pages alone, without the data or our reasoning.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.solidarity_funds",
+          "parameters.health_funds"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Agrees: the section applies to every artisan firm, the travelling staff included; FSBA 0.45% and 0.15% of the INPS base, with no rate by headcount in the CCNL; SAN.ARTI. 10.42 on 12 months for the permanent workers, the apprentices and the fixed terms of at least 12 months, and 25.00 on 14 payments when not enrolled.",
+          "OPEN: whether the 11.65 of the agreement of 2021 replaces the earlier fixed amounts (the data: it does), and the 30.00 on 13 payments the earlier 25.00 on 14 (the data: it does, the later clause and the higher yearly amount).",
+          "OPEN: whether the funds of the section replace the Sanilog and the Ebilog; a note of p. 103 lets the firms of other employer associations join 'gli altri istituti bilaterali' (the data: they replace them).",
+          "OPEN: who bears the fixed amounts, which the firms pay (the data: the employer). NOT THERE: whether a cooperative can be artisan too and which section prevails."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-logistica-fsba",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The FSBA of the artisan firms: Sezione quarta art. 1 points 8 and 9 and the table of the agreement of 17 December 2021 (pp. 104, 107), against art. 3 of the Regolamento of the fund.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.solidarity_funds",
+          "meta.inps_sectors"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          {
+            "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
+            "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+          }
+        ],
+        "findings": [
+          "The FSBA was missing, and the CCNL did not accept the INPS sector artigianato, so an artisan firm was charged the INPS rates of another sector: both added.",
+          "The CCNL prints 0.45% + 0.15% alone; the tier above 15 employees comes from the Regolamento of the fund.",
+          "A firm of the INPS sector artigianato that does not state its sub-sector is now a blocking missing fact: it was charged the Sanilog and the Ebilog with no notice."
         ]
       }
     ],
