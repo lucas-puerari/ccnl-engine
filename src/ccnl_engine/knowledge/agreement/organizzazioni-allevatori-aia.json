@@ -460,7 +460,7 @@
         "findings": [
           "Art. 15 gives the quadri no pay past the normal hours: the levels 1/2 and 1/3 took the 30% and 50% with the hour. On Sundays and holidays the last paragraph leaves them the premium alone and the rest day.",
           "Overtime on a Sunday took the weekday 30%: lett. c) counts Sundays as festive, 50%, and 70% at night.",
-          "The last paragraph does not take the hour out of festive overtime with no rest: art. 14 pays the hours worked on a holiday with the premium. The premium alone is paid where the event states the rest.",
+          "The last paragraph does not take the hour out of festive overtime with no rest: art. 14 pays the hours worked on a holiday with the premium. The premium alone is paid for the ordinary hours whose event states the rest; the weekly rest moved to another day does not repay overtime hours.",
           "The 13% of art. 19 waited for the caller to state the role quadro, and could be stated at 1/4 and 1/5: art. 6 has quadri at 1/2 and 1/3 only, so those levels take it always and the others never."
         ]
       }
@@ -2392,7 +2392,7 @@
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
     "verification_status": "unverified",
-    "source_hash": "ca2401abcd28c82db69b493e552df177ea5740a9782494e20bb2a4a3d4bc9317",
+    "source_hash": "6ec30fcd0357f4169e7ccf0ca67a8ddd0b3cc7fc469082a85fa74316e390e081",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2554,7 +2554,7 @@
               "verification_status": "verified",
               "review_id": "2026-12-19-ai-aia-overtime-rates"
             },
-            "transformation": " Art. 15 c. 1 lett. c) counts the Sundays as festive, so overtime on a Sunday takes this rate and not the weekday one. The last paragraph gives 'le sole maggiorazioni' with a compensatory rest day: read for the hours that rest is given for, which a HolidayWorkEvent of the kinds SUNDAY and HOLIDAY_COMPENSATORY_REST pays without the hour. Read for every hour on a holiday, it would pay the overtime at the premium alone, a third of the amount for the day hours."
+            "transformation": " Art. 15 c. 1 lett. c) counts the Sundays as festive, so overtime on a Sunday takes this rate and not the weekday one. The last paragraph gives 'le sole maggiorazioni' with a compensatory rest day: read for the hours that rest is given for, which a HolidayWorkEvent of the kinds SUNDAY and HOLIDAY_COMPENSATORY_REST pays without the hour. The weekly rest on another day of a SUNDAY overtime event is the ordinary rest of the week, not a day given for these hours, which stay past the weekly ones: they keep the hour. Read for every hour on a holiday, it would pay the overtime at the premium alone, a third of the amount for the day hours."
           },
           "levels": [
             "1/4",
@@ -2612,7 +2612,7 @@
               "verification_status": "verified",
               "review_id": "2026-12-19-ai-aia-overtime-rates"
             },
-            "transformation": " Art. 15 c. 1 lett. c) counts the Sundays as festive, so overtime on a Sunday takes this rate and not the weekday one. The last paragraph gives 'le sole maggiorazioni' with a compensatory rest day: read for the hours that rest is given for, which a HolidayWorkEvent of the kinds SUNDAY and HOLIDAY_COMPENSATORY_REST pays without the hour. Read for every hour on a holiday, it would pay the overtime at the premium alone, a third of the amount for the day hours."
+            "transformation": " Art. 15 c. 1 lett. c) counts the Sundays as festive, so overtime on a Sunday takes this rate and not the weekday one. The last paragraph gives 'le sole maggiorazioni' with a compensatory rest day: read for the hours that rest is given for, which a HolidayWorkEvent of the kinds SUNDAY and HOLIDAY_COMPENSATORY_REST pays without the hour. The weekly rest on another day of a SUNDAY overtime event is the ordinary rest of the week, not a day given for these hours, which stay past the weekly ones: they keep the hour. Read for every hour on a holiday, it would pay the overtime at the premium alone, a third of the amount for the day hours."
           },
           "levels": [
             "1/4",
