@@ -292,3 +292,55 @@ def test_only_a_worker_paid_by_the_hour_keeps_one_monthly_total(
     )
 
     assert _by_the_hour(load_ccnl(ccnl), request, ("5", "4")) is hourly
+
+
+def _october(**facts: object) -> PeriodCalculationRequest:
+    """Return a worker who rests on Saturday, in October 2026.
+
+    Returns:
+        The facts of the request the split of a month reads.
+    """
+    stated: dict[str, object] = {
+        "month_segments": (),
+        "period_id": PeriodId(year=2026, month=10),
+        "employment_period": None,
+        "weekly_rest_day": Weekday.SATURDAY,
+        "level_code": "4",
+        "roles": None,
+        "category": None,
+    }
+    return cast("PeriodCalculationRequest", SimpleNamespace(**(stated | facts)))
+
+
+def test_the_whole_month_is_counted_without_the_rest_day_of_the_worker() -> None:
+    """October 2026 has five Saturdays and four Sundays: 26 days, not 27.
+
+    From Friday 16 there are 16 days with three Saturdays: 13.
+    """
+    seniority = SeniorityFact(
+        0,
+        date(2026, 1, 1),
+        SenioritySource.PAYSLIP,
+        promotion=SeniorityPromotion(date(2026, 10, 16), "5"),
+    )
+    change = month_change(
+        _october(seniority=seniority),
+        load_ccnl("commercio-confcommercio"),
+        RunKind.REGULAR,
+    )
+
+    assert change is not None
+    assert change.share == Decimal(13) / Decimal(26)
+
+
+def test_the_stretches_are_counted_without_the_rest_day_of_the_worker() -> None:
+    """13 of the 26 days to Thursday 15, with two Saturdays, and 13 after it."""
+    stretches = (
+        MonthSegment(date(2026, 10, 1), "4", None),
+        MonthSegment(date(2026, 10, 16), "5", None),
+    )
+    shares = segment_shares(
+        _october(month_segments=stretches), load_ccnl("commercio-confcommercio")
+    )
+
+    assert shares == (Decimal(13) / Decimal(26), Decimal(13) / Decimal(26))
