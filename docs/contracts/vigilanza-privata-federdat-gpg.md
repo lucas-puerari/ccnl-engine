@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-07-09 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2026-12-01 |
 
 ## Review history
@@ -70,6 +70,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | The sickness transformation called the 240-day comporto of art. 105 unmodelled; comporto_calendar_year with max_duration_days 240 holds it. The 300 days of one illness stay unmodelled. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 135 of the CCNL of 9 July 2026 and art. 118 of the CCNL of 4 May 2023 (PDF p. 67 of each, page images): the notice of the guards. | corrected | The clause was left out because point c) names only the Quadro and the first level; the levels it does not name keep the last term they have.<br>The texts of 2023 and 2026 print the same terms. |
 | 2026-12-22 | claude-opus-5-6 (ai) | The notice article read a second time by an independent reader, and the clauses outside it that touch the notice (page images). | confirmed | The terms agree with the second reading.<br>The coverage did not name the ferie during a dismissal notice nor the dismissal past the comporto without notice, nor the end after 180 days without the decree or the licence. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement. | corrected | The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker. |
 
 ## Salary table
 

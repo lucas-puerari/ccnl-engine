@@ -269,10 +269,54 @@ def test_a_stated_minimum_before_replaces_the_table() -> None:
     )
 
 
+def test_a_sub_sector_has_its_own_stated_minimum_before() -> None:
+    """The sub-sector's value first, the general one for what it omits."""
+    plain = _renewal(date(2024, 7, 5), date(2024, 7, 1))
+    stated = plain.model_copy(
+        update={
+            "minimum_before": {"D1": Decimal(1520), "C3": Decimal(1700)},
+            "minimum_before_by_subsector": {"fibre": {"D1": Decimal(1490)}},
+            "minimum_before_source": plain.source,
+        }
+    )
+
+    def before(level: str, subsector: str | None) -> Decimal | None:
+        return pre_renewal_minimum(
+            _SERIES, (stated,), _RINNOVO, date(2026, 1, 1), level, subsector
+        )
+
+    assert before("D1", "fibre") == Decimal(1490)
+    assert before("C3", "fibre") == Decimal(1700)
+    assert before("D1", "abrasivi") == Decimal(1520)
+    assert before("D1", None) == Decimal(1520)
+    assert before("E1", "fibre") is None
+
+
+def test_a_minimum_before_of_a_sub_sector_alone_replaces_the_table() -> None:
+    """The levels outside the sub-sector are unmeasured."""
+    plain = _renewal(date(2024, 7, 5), date(2024, 7, 1))
+    stated = RenewalAgreement.model_validate({
+        **plain.model_dump(),
+        "minimum_before_by_subsector": {"fibre": {"D1": Decimal(1490)}},
+        "minimum_before_source": plain.source.model_dump(),
+    })
+
+    assert stated.stated_minimum_before("D1", "fibre") == Decimal(1490)
+    assert (
+        pre_renewal_minimum(_SERIES, (stated,), _RINNOVO, date(2026, 1, 1), "D1")
+        is None
+    )
+
+
 @pytest.mark.parametrize(
     "fields",
     [
         {"minimum_before": {"D1": Decimal(1520)}},
+        {"minimum_before_by_subsector": {"fibre": {"D1": Decimal(1490)}}},
+        {
+            "minimum_before_by_subsector": {"fibre": {"D1": Decimal(0)}},
+            "minimum_before_source": "source",
+        },
         {"minimum_before": {"D1": Decimal(0)}, "minimum_before_source": "source"},
     ],
 )

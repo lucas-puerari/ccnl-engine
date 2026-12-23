@@ -90,6 +90,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday: Art. 137 - Festività; Art. 193 - Quota giornaliera, PDF p. 44, 58. | corrected | Art. 137 lists 'La solennità del Patrono del luogo ove si svolge il lavoro' (item 9); c. 4 pays 'una delle festività sopra elencate' on a Sunday a daily quota; art. 193, divisor 26. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The month served in part of the ferie and of the permits: Art. 187 c. 1, PDF p. 56, and the clause of the permits, PDF p. 45 (page images). | corrected | Art. 187 c. 1 counts as a whole month a fraction of 15 days or more 'a tutti gli effetti contrattuali': the file left it open or asked for a month served whole. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Regulation of Fondo Est, arts. 3, 4.1 and 4.2, on the contribution in a month without pay. | corrected | A month of 2026 wholly in an unpaid leave charged the employer 13.0 EUR and the 10% of solidarity, and the worker 2.0 EUR. Nothing is due: the regulation suspends the contribution. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement. | corrected | The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker. |
 
 ## Salary table
 

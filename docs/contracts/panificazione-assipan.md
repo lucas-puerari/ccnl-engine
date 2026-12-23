@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-02-26 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2026-09-01 |
 
 ## Review history
@@ -72,6 +72,7 @@ E.D.R., eventuali elementi derivanti dalla contrattazione di secondo livello: |
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 54 notice against the full 2025 agreement and its level classifications | confirmed | Art. 54 sets calendar days, with distinct clerical and other personnel durations; no service threshold or special start is stated. |
 | 2026-12-22 | claude-opus-5-6 (ai) | The start of the seven national production premiums, art. 50 bis (PDF pp. 64-65). | corrected | The seven amounts were a gap from 1 January 2023 to 31 January 2024; the table dates them from 1 August 1995 in lire and 28 February 2002 in euro: 35.20, 32.54, 30.09, 28.04, 23.55, 20.79 and 17.60 a month apply from the first day of the file. |
 | 2026-12-22 | claude-opus-5-6 (ai) | The notice of art. 54 (PDF p. 66) against the job examples of art. 23 (PDF pp. 38-39). | corrected | The 30 days were kept to levels I and II: an impiegato of IIIA to VI had no notice band. The clause goes by category at every level: 30 calendar days for the impiegati, 15 for the others.<br>The levels IIIB, IV and V were operaio only and the engine refused an impiegato there: art. 23 lists clerical and manual jobs at each, so their category is left to the caller. IIIA (capo squadra) and VI (manovalanza) stay operaio, I and II impiegato.<br>No clause sets the day the notice starts from: day_after stays, as a general rule on terms. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement. | corrected | The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.<br>The tranche of February 2024 was agreed on 31 January 2024 as 'tranche di aumento sul futuro rinnovo' and taken into the renewal of 18 July 2024: both dates are inside the window. |
 
 ## Salary table
 

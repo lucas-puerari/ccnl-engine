@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-12-17 |
-| **Last review** | 2026-12-16 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2029-12-01 |
 
 ## Review history
@@ -82,6 +82,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-11 | ai (ai) | Art. 37 of the 2014 CCNL (PDF p. 22) and the 2022 renewal (PDF pp. 27-28), IND_SPECIALE after 1 December 2024. | confirmed | 2014 p. 22: 'A decorrere dal 1° ottobre 2014 verrà corrisposto a titolo di indennità speciale un importo mensile differenziato per ciascun livello retributivo'. 2022 p. 28 prints '5 88,17' from 1.12.2024, but leaves the other level cells blank: the existing status derived and reparametrisation transformations for levels 1, 2, 3S, 3, 4 and 6 correctly do not claim those values are printed; no value changed. |
 | 2026-12-11 | claude-opus-5-5 (ai) | Documentation correction for the already encoded ex-festivita carry deadline, art. 23, PDF p. 13. | corrected | The source scan's OCR confirms unused permits expire and are paid at the current global remuneration after 30 September of the following year. The existing permit_deadline with carry_fixed already encodes this; only the stale limitation note changed. Rome and extra flexibility hours remain outside that rule. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The notice of arts. 49 and 50 of the CCNL of 2014 and of art. 50 of the renewal of 17 December 2025. | corrected | The notice was not encoded: the operai days change for acts from 1 February 2026, now a band window of the act date.<br>Levels 3 and 4 hold impiegati d'ordine and operai (2025 art. 15: 'lavoratori con mansioni impiegatizie inquadrati al 3° e 4° livello'): their category is now left to the worker. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement. | corrected | The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.<br>The tables of 2024 are tranches of the renewal of 27 October 2022 and are part of the minimo before the renewal. |
 
 ## Salary table
 

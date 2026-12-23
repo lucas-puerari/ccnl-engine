@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-12-21 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2025-12-01 |
 
 ## Review history
@@ -67,6 +67,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-29 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:night], bands[2:night_shift], bands[3:holiday], bands[4:rest_day], bands[5:sunday].<br>Left out: travel: kind bands applied by hand. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 42 of the CCNL of 21 December 2023 (PDF pp. 57-58) with the classification of art. 5 (pp. 16-19). | corrected | The clause is complete for the operai and for the impiegati of levels 1 to 4; the impiegati of level 5 have no term and are left without a band.<br>The start from the middle or the end of the month is a comma of its own after both categories, not a part of the impiegati paragraph. |
 | 2026-12-22 | claude-opus-5-6 (ai) | The classification of art. 5 (PDF p. 17, page image) against the bands of art. 42 (pp. 57-58) of the CCNL of 21 December 2023. | corrected | The 4 Super lists two profiles, both autisti: the bands of the impiegati no longer name it.<br>The provenance now says what the run does with the start 'in qualunque giorno' at the end of the appalto. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement. | corrected | The renewal that set the tables in force was signed before the window of L. 199/2025 art. 1 c. 7: no 5% tax and no notice.<br>Signed before 1 January 2024: the tranches of 2024 and 2025 are taxed as usual. |
 
 ## Salary table
 

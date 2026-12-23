@@ -173,9 +173,12 @@ worker who owes little or no IRPEF pays more with the 5% than without it: the
 law leaves the written waiver to the worker, and the engine applies the 5% until
 `waived_regimes` states it.
 
-Bundled renewals (October 2026): Turismo Federalberghi (5 July 2024),
-Terziario Confesercenti (22 March 2024), Metalmeccanico Federmeccanica (22
-November 2025), Metalmeccanico Confapi (24 July 2025 and 4 June 2026). A run
+The renewals are listed in the agreement file of the CCNL (`parameters.renewals`:
+signing date, first tranche, quote of the table). A renewal signed before the
+window, listed too, takes neither the tax nor the notice. Where the first tranche
+of a renewal is dated before it was signed, or also pays a tranche of the one
+before, the file lists the minimo before the renewal (`minimum_before`, and
+`minimum_before_by_subsector` where a sub-sector has its own table). A run
 whose minimo has no table dated within the window (e.g. Farmacie private,
 last table of 2021) takes no decision on it.
 
