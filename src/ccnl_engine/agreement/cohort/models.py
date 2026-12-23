@@ -1,12 +1,13 @@
 """The rules a CCNL keeps for the workers hired by a day.
 
 Commercio, protocol 2 of the agenzie di scommesse, arts. 5, 6 and 9: the
-workers hired before 1 January 2000 keep thirty days of ferie, the biennial
-increments of the CCNL Agenzie Ippiche of 1996 and ten months of sickness
-at full pay.  Allegato 4: in the provinces of Trieste and Gorizia the
-workers in service on 1 October 1976 have the INPS sickness indemnity
-topped up to 100% of the pay.  Unionchimica art. 21: the quadri, impiegati
-and qualifiche speciali hired by 31 July 1990 have two more days of ferie.
+workers hired before 1 January 2000 keep the biennial increments of the CCNL
+Agenzie Ippiche of 1996 and ten months of sickness at full pay, and thirty
+days of ferie when they already had them ("che già usufruivano").  Allegato
+4: in the provinces of Trieste and Gorizia the workers in service on 1
+October 1976 have the INPS sickness indemnity topped up to 100% of the pay.
+Unionchimica art. 21: the quadri, impiegati and qualifiche speciali hired by
+31 July 1990 have two more days of ferie.
 """
 
 from __future__ import annotations
@@ -47,6 +48,8 @@ class HireCohort(BaseModel):
             keep them.
         annual_leave_days: Days of ferie a year in place of the CCNL's,
             ``None`` to keep them.
+        annual_leave_role: Role of ``Employment.roles`` that states the
+            worker holds those days, ``None`` when the whole cohort does.
         provenance: Source of the clause.
     """
 
@@ -59,6 +62,7 @@ class HireCohort(BaseModel):
     seniority_increments: SeniorityIncrements | None = None
     sickness_rules: SicknessRules | None = None
     annual_leave_days: Decimal | None = Field(default=None, gt=0)
+    annual_leave_role: str | None = Field(default=None, min_length=1)
     provenance: RuleProvenance
 
     def holds(

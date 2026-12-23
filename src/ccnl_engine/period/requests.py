@@ -119,13 +119,12 @@ class PeriodCalculationRequest:
             that the worker joins and has not waived in writing.
         presence_days: Days present at work in the month, ``site_presence_days``
             those at the work site; ``None`` means the count is missing, not zero.
-        meal_benefit_days: Verified eligible days for electronic meal vouchers,
-            excluding absences; ``None`` is unknown. Not for paper vouchers.
+        meal_benefit_days: Days of electronic meal vouchers; ``None`` is unknown.
         individual_elements: Pay agreed above the CCNL minimum.
         hourly_pay_elements: Additional hourly remuneration elements (permits,
             a territorial extra rate), not monthly pay; ``None`` is unknown.
         commission_average: Average monthly commissions, ``commission_fixed_part``
-            the agreed fixed part, ``agreed_diaria_average`` the average diaria.
+            the agreed fixed part, ``agreed_diaria_*`` those of ``PeriodFacts``.
         category: Worker category declared on the employment.  ``None``
             takes the category fixed by the level, if any.  Must match the
             level's category when the level fixes one, and is required when
@@ -196,6 +195,7 @@ class PeriodCalculationRequest:
     commission_average: Decimal | None = None
     commission_fixed_part: Decimal | None = None
     agreed_diaria_average: Decimal | None = None
+    agreed_diaria_days: Decimal | None = None
     full_time_weekly_hours: WeeklyHours | None = None
     full_time_week_days: int | None = None
     rota: Rota | None = None

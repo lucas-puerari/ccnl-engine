@@ -7,6 +7,15 @@ sub-sector ``agenti_immobiliari`` takes these in place of the general art.
 152 (15% then 20% past 48 hours, 50% at night) and, with no exception for
 the quadri in art. 8, in place of art. 149 for them too.  An employer that
 states no sub-sector keeps the general rule.
+
+Art. 8 computes the maggiorazioni on "la quota oraria della retribuzione di
+cui al CAPO XIII (Trattamento economico) del CCNL del Terziario e di
+eventuali superminimi": a superminimo raises the hour and its percentage,
+while the 15% of art. 152 stays on the normale retribuzione.  Level 4 in
+March 2026 at 1781.68, a superminimo of 200, two hours on a weekday:
+
+* agenti immobiliari: 2 x 1.15 x 1981.68 / 168 = 27.13;
+* no sub-sector: 2 x (1981.68 + 0.15 x 1781.68) / 168 = 26.77.
 """
 
 from __future__ import annotations
@@ -16,8 +25,26 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+)
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.events import OvertimeEvent, OvertimeKind
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    IndividualElement,
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+)
+from ccnl_engine.pay_item.facade import OvertimeEarning
 from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
 from ccnl_engine.working_time.overtime.policies import resolve_overtime_rate
 from ccnl_engine.working_time.subsector.rules import with_subsector
@@ -70,3 +97,43 @@ def test_the_other_employers_keep_the_general_rule(
 ) -> None:
     """No sub-sector stated: the main sector, art. 152 and art. 149."""
     assert _multiplier(None, level, kind, _MONDAY) == multiplier
+
+
+@pytest.mark.census("commercio-confcommercio")
+@pytest.mark.parametrize(
+    ("subsector", "amount"),
+    [(_FIMAA, "27.13"), (None, "26.77")],
+    ids=["agenti-immobiliari", "general"],
+)
+def test_the_superminimo_in_the_premium(subsector: str | None, amount: str) -> None:
+    """Two weekday hours of a level 4 with a superminimo of 200 EUR."""
+    hired = date(2025, 1, 1)
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=date(2026, 3, 27),
+            employment=Employment(
+                ccnl_id="commercio-confcommercio",
+                level_code="4",
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(hired, None),
+                seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=NoPensionFund(),
+                individual_elements=(
+                    IndividualElement(
+                        "superminimo",
+                        Decimal(200),
+                        absorbable=True,
+                        as_of=date(2026, 1, 1),
+                    ),
+                ),
+            ),
+            employer=EmployerProfile(headcount=Headcount(20), subsector=subsector),
+            facts=PeriodFacts(
+                events=(OvertimeEvent(_MONDAY, Decimal(2), kind=OvertimeKind.WEEKDAY),)
+            ),
+        )
+    )
+    paid = [i.amount for i in result.pay_items if isinstance(i, OvertimeEarning)]
+
+    assert paid == [Decimal(amount)]

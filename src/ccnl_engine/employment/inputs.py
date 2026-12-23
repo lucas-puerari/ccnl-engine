@@ -107,11 +107,11 @@ class Employment:
         seniority: Recognised seniority, aged by the engine to each run. ``None`` means
             not known: a run whose level pays seniority increments or service-gated
             allowances then has a ``missing_fact`` blocker and leaves them out.
-        roles: Role codes for contractual allowances and legacy holiday clauses
-            (``former_legal_operaio`` or ``former_part_one_2008``), each a non-blank
-            string, stored as a frozenset; an empty set states that the worker holds no
-            role. ``None`` means not known: a run whose level has a role-restricted
-            allowance then has a ``missing_fact`` blocker and leaves the allowance out.
+        roles: Role codes for contractual allowances, legacy holiday clauses
+            (``former_legal_operaio``, ``former_part_one_2008``) and kept ferie
+            (``ferie_trenta_giorni``, Commercio betting agencies), non-blank strings
+            in a frozenset; empty: the worker holds no role.  ``None``, not known: a run
+            whose level has a role-restricted allowance blocks and leaves it out.
         contribution_history: First enrolment in a mandatory pension scheme and
             contributory option, which set whether the IVS massimale applies.  ``None``
             means not known: a run whose INPS base crosses the massimale then has an
