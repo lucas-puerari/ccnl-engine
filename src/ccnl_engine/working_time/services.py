@@ -33,7 +33,7 @@ from ccnl_engine.event.facade import (
 )
 from ccnl_engine.event.standard.handlers import _standard_event_gross
 from ccnl_engine.types import present
-from ccnl_engine.working_time.overtime.exclusion import role_exclusion_notices
+from ccnl_engine.working_time.overtime.exclusion.rules import role_exclusion_notices
 from ccnl_engine.working_time.overtime.hourly import HOURLY_RATE_DERIVED, hourly_paid
 from ccnl_engine.working_time.overtime.limit.rules import limit_notices
 from ccnl_engine.working_time.overtime.multiweek import with_multiweek_premium

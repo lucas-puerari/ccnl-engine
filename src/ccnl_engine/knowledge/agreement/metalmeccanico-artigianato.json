@@ -3070,7 +3070,7 @@
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "c10b9eae9d8be79c4b081cef0f7b8a09a7ecf4b08b390cf1e8c62a0188cf6407",
+    "source_hash": "23ebf255f40627f5fdbf95eab8a033eb9658a8c55cb08b33946e15b40034afec",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3424,7 +3424,7 @@
               "section": "Art. 22 - Lavoratori con funzioni direttive",
               "quote": "da dette norme contrattuali sono esclusi i lavoratori con funzioni direttive per i quali la durata dell’orario di lavoro, a causa delle caratteristiche dell’attività esercitata, non è misurabile o predeterminabile. Per tali lavoratori è prevista una indennità mensile di funzione pari a: Quadri € 70.00 Impiegati con funzioni direttive € 50.00"
             },
-            "transformation": "The allowance is for 'tali lavoratori', those left out of the article, and p. 149 gives EUR 70 to every worker of the level 1Q: the level says it. No pay for any overtime (rate 0, hour not paid).",
+            "transformation": "The allowance is for 'tali lavoratori', those left out of the article, and p. 149 gives EUR 70 to every worker of the level 1Q: the level says it. No pay for any overtime (rate 0, hour not paid). The other reading, for a quadro whose hours are measured, is the overtime of the other levels: 62.17 for four weekday hours of March 2026.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",

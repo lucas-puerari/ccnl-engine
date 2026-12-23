@@ -14,7 +14,7 @@ from ccnl_engine.working_time.inputs import (
     ShiftWorkEvent,
 )
 from ccnl_engine.working_time.overtime.day.rules import DayEvents
-from ccnl_engine.working_time.overtime.exclusion import role_exclusions
+from ccnl_engine.working_time.overtime.exclusion.rules import role_exclusions
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL

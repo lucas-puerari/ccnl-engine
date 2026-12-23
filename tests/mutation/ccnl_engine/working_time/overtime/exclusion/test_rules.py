@@ -16,7 +16,7 @@ import pytest
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.events import OvertimeEvent, OvertimeKind
-from ccnl_engine.working_time.overtime.exclusion import (
+from ccnl_engine.working_time.overtime.exclusion.rules import (
     role_exclusion_notices,
     role_exclusions,
 )
