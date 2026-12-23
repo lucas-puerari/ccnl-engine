@@ -2,7 +2,7 @@
 
 from datetime import date
 from decimal import Decimal
-from typing import Literal, Self
+from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -34,7 +34,10 @@ class Allowance(BaseModel):
     not exclusive). ``months_per_year`` overrides the
     contract-wide ``additional_months`` for this allowance only, and
     ``role_months_per_year`` for a worker holding one of its roles (the IAR
-    of the Alimentaristi V.P. stays out of the fourteenth). The
+    of the Alimentaristi V.P. stays out of the fourteenth).  Both are at least
+    12: the regular run pays an allowance every month, so a yearly amount is
+    stored as its twelfth (Contoterzismo art. 20 bis: "potrà essere liquidata
+    mese per mese").  The
     relevance flags exclude the allowance from the TFR base (with the
     end-of-service base of a public employee and the fund bases on it) or the
     apprenticeship-percentage base.  ``contribution_relevant`` false is
@@ -162,8 +165,10 @@ class Allowance(BaseModel):
     percentage_include_individual: bool = True
     percentage_include_seniority: bool = False
     floor_level: str | None = None
-    months_per_year: int | None = Field(default=None, ge=1)
-    role_months_per_year: dict[str, int] = Field(default_factory=dict)
+    months_per_year: int | None = Field(default=None, ge=12)
+    role_months_per_year: dict[str, Annotated[int, Field(ge=12)]] = Field(
+        default_factory=dict
+    )
     tfr_relevant: bool = True
     tfr_relevant_from: date | None = None
     contribution_relevant: bool = True
