@@ -1423,7 +1423,7 @@
       "calculation": "termination_tfr",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 37, norme transitorie (pp. 54-55): the indennità di anzianità matured 'fino al 31 maggio 1982'. L. 297/1982 art. 5 c. 1 computes it on that day and cumulates it with the TFR, revalued with it: it is part of the TFR fund at 31 December the caller states (Employment.tfr_fund), and no run computes it again (as Commercio)"
+      "remediation": "Art. 37, norme transitorie (pp. 54-55): the indennità di anzianità matured 'fino al 31 maggio 1982', from '27% della retribuzione mensile per ogni anno di anzianità, per lavoratori aventi anzianità fino a 5 anni' to a whole month a year. L. 297/1982 art. 5 c. 1 computes it on that day and cumulates it with the TFR, revalued with it. No run computes it: the TFR fund at 31 December the caller states (Employment.tfr_fund) must already hold it (as Commercio)"
     },
     {
       "id": "termination_tfr_warehouse_pre_1990",

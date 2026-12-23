@@ -331,9 +331,9 @@
       "discriminant": "platform_rider_hourly (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Protocollo of 2 November 2020, point 2 (p. 133): 'il compenso minimo orario parametrato ai minimi tabellari'. Open: that minimum is not computed. It is of the self-employed riders (art. 47-bis D.Lgs. 81/2015: 'lavoratori autonomi che svolgono attività di consegna di beni per conto altrui'), who have no employment contract and no payslip of this CCNL. The riders employed at letters I and L are paid by base_salary_rider_cohorts"
+      "remediation": "Protocollo of 2 November 2020, point 2 (p. 133): 'il compenso minimo orario parametrato ai minimi tabellari', a minimum by the hour on the minimi of the Protocollo of 18 July 2018. It is of the self-employed riders (art. 47-bis D.Lgs. 81/2015: 'lavoratori autonomi che svolgono attività di consegna di beni per conto altrui'), who have no employment contract and no payslip of this CCNL. The riders employed at letters I and L are paid by base_salary_rider_cohorts"
     },
     {
       "id": "base_salary_probation",
@@ -1278,9 +1278,9 @@
       "discriminant": "mission (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 62 c. 1 b) (p. 86): 'il rimborso delle normali spese di vitto e alloggio nei seguenti limiti massimi', 2.04 for breakfast, 25.47 for each of the two meals and 59.37 for the night. Open: the caps, because no input states the cost of a mission. It is a refund of a cost the worker bore, not pay. It leaves out the staff of c. 3, whose trasferta is in travel_allowance_domestic and travel_allowance_foreign"
+      "remediation": "Art. 62 c. 1 b) (p. 86): 'il rimborso delle normali spese di vitto e alloggio nei seguenti limiti massimi', 2.04 for breakfast, 25.47 for each of the two meals and 59.37 for the night. It is a refund of a cost the worker bore, not pay: no run posts it, and the engine does not check the cap. It leaves out the staff of c. 3, whose trasferta is in travel_allowance_domestic and travel_allowance_foreign"
     },
     {
       "id": "reimbursement_own_vehicle",
@@ -1308,9 +1308,9 @@
       "discriminant": "transfer_expenses (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 33 cc. 3 and 5 (p. 52): 'il rimborso delle spese di viaggio e di trasporto per sé, per le persone di famiglia e per gli effetti familiari', and the penalty for ending a lease early, 'fino alla concorrenza di un massimo di quattro mesi di pigione'. Open: that cap, because no input states the penalty and the rent. Both are a refund of a cost the worker bore, not pay. The diaria of c. 4 is the row relocation_family_lump"
+      "remediation": "Art. 33 cc. 3 and 5 (p. 52): 'il rimborso delle spese di viaggio e di trasporto per sé, per le persone di famiglia e per gli effetti familiari', and the penalty for ending a lease early, 'fino alla concorrenza di un massimo di quattro mesi di pigione'. It is a refund of a cost the worker bore, not pay: no run posts it, and the engine does not check the cap. The diaria of c. 4 is the row relocation_family_lump"
     },
     {
       "id": "relocation_family_lump",
@@ -1776,9 +1776,9 @@
       "discriminant": "pre_1982 (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 37, norme transitorie (p. 55): the seniority indemnity up to 31 May 1982, from '27% della retribuzione mensile per ogni anno di anzianità, per lavoratori aventi anzianità fino a 5 anni' to a whole month a year. Open: the engine does not compute it. L. 297/1982 art. 5 c. 1 computes it on that day and cumulates it with the TFR, revalued with it, so it is in the TFR fund at 31 December the caller states (Employment.tfr_fund)"
+      "remediation": "Art. 37, norme transitorie (p. 55): the seniority indemnity up to 31 May 1982, from '27% della retribuzione mensile per ogni anno di anzianità, per lavoratori aventi anzianità fino a 5 anni' to a whole month a year. L. 297/1982 art. 5 c. 1 computes it on that day and cumulates it with the TFR, revalued with it. No run computes it: the TFR fund at 31 December the caller states (Employment.tfr_fund) must already hold it"
     },
     {
       "id": "thirteenth_month_all",
@@ -1825,9 +1825,9 @@
       "discriminant": "cooperative_regulation (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Cooperative section, art. 62 (p. 98): 'le parti stabiliscono di demandare la disciplina ai regolamenti interni', which must grant 'rimborsi spese non inferiori a quanto effettivamente sostenuto dal socio, nei tetti massimi stabiliti dai regolamenti interni'. Open: that floor, because no input states the cost borne and the cap of the regulation. The cooperatives whose regulation is silent pay art. 62 c. 3"
+      "remediation": "Cooperative section, art. 62 (p. 98): 'le parti stabiliscono di demandare la disciplina ai regolamenti interni', which must grant 'rimborsi spese non inferiori a quanto effettivamente sostenuto dal socio, nei tetti massimi stabiliti dai regolamenti interni'. It is a refund of a cost the worker bore, not pay: no run posts it, and the engine does not check the cap. The cooperatives whose regulation is silent pay art. 62 c. 3"
     },
     {
       "id": "travel_allowance_domestic",
