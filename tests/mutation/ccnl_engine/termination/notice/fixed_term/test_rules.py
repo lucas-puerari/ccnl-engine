@@ -10,7 +10,12 @@ import pytest
 from ccnl_engine.employment.period.causes import DismissalGround, TerminationCause
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
 from ccnl_engine.termination.notice.fixed_term.models import FixedTermEnd
-from ccnl_engine.termination.notice.fixed_term.rules import months_left, owed_share
+from ccnl_engine.termination.notice.fixed_term.rules import (
+    closure_covered,
+    months_left,
+    owed_share,
+)
+from ccnl_engine.termination.notice.models import NoticeRules
 
 _D = TerminationCause.DISMISSAL
 _CLOSURE = DismissalGround.CLOSURE
@@ -74,6 +79,35 @@ def test_the_share_owed(
     share: str | None,
 ) -> None:
     """All on an unjustified dismissal, the closure share on a seasonal closure."""
-    owed = owed_share(_rule(closure), cause, just, ground, seasonal_business=seasonal)
+    owed = owed_share(_rule(closure), cause, just, ground, covered=seasonal)
 
     assert owed == (None if share is None else Decimal(share))
+
+
+def _notice(rule: FixedTermEnd | None) -> NoticeRules:
+    return NoticeRules.model_construct(
+        bands=(),
+        fixed_term_end=rule,
+        provenance=RuleProvenance(status=ProvenanceStatus.MISSING),
+    )
+
+
+@pytest.mark.parametrize(
+    ("subsector", "seasonal", "covered"),
+    [("a", False, True), ("b", False, False), (None, False, False), ("b", True, True)],
+)
+def test_the_businesses_the_closure_share_covers(
+    subsector: str | None, *, seasonal: bool, covered: bool
+) -> None:
+    """A seasonal business, or a sub-sector owed it whatever the business."""
+    rule = _rule("0.5").model_copy(update={"closure_subsectors": ("a",)})
+    rules = _notice(rule)
+
+    assert closure_covered(rules, subsector, seasonal=seasonal) is covered
+
+
+@pytest.mark.parametrize("rules", [None, _notice(None)])
+def test_no_clause_covers_a_seasonal_business_alone(rules: NoticeRules | None) -> None:
+    """Without the clause the option of the employer decides."""
+    assert closure_covered(rules, "a", seasonal=False) is False
+    assert closure_covered(rules, "a", seasonal=True) is True

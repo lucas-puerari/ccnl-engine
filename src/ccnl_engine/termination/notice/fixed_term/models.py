@@ -12,7 +12,9 @@ CCNL Pubblici esercizi of 8 February 2018, art. 97 c. 1, the same pay for an
 "ingiustificata risoluzione anticipata del contratto a termine", and art. 96
 c. 1, half of it when the employer of a seasonal business "per giusta causa,
 sia costretto a chiudere anticipatamente l'esercizio o a ridurre il
-personale".
+personale".  Its special parts for the stabilimenti balneari (art. 241 c. 1)
+and the alberghi diurni (art. 255 c. 1) owe the same half without naming a
+seasonal business.
 """
 
 from __future__ import annotations
@@ -39,10 +41,13 @@ class FixedTermEnd(BaseModel):
             the ground of a closure or of a justified reason (Pubblici
             esercizi art. 96 c. 1: "la metà"); ``None`` when the CCNL owes
             nothing for it.
+        closure_subsectors: Sub-sectors owed ``closure_share`` by any
+            business, seasonal or not.
         provenance: Source of the clause.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     closure_share: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
+    closure_subsectors: tuple[str, ...] = ()
     provenance: RuleProvenance

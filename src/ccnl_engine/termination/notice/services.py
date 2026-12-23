@@ -11,14 +11,14 @@ from ccnl_engine.compensation.element.indemnity import (
     extra_months_unpaid,
     indemnity_allowances,
 )
-from ccnl_engine.employer.option.models import SEASONAL, SEASONAL_SEASONAL
-from ccnl_engine.employer.option.rules import option_choice
+from ccnl_engine.compensation.seasonal.rules import seasonal_business
 from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.fixed_term.inputs import FixedTerm
 from ccnl_engine.employment.inputs import Permanent
 from ccnl_engine.employment.period.causes import NaspiCase, TerminationCause
 from ccnl_engine.termination.notice.absences import notice_absences
 from ccnl_engine.termination.notice.deferral.rules import deferral_absences
+from ccnl_engine.termination.notice.fixed_term.rules import closure_covered
 from ccnl_engine.variable_pay.travel.agreed.services import run_pay_share
 
 if TYPE_CHECKING:
@@ -74,8 +74,8 @@ class NoticeTerms:
             for another worker or when not known.
         fixed_term: The fixed-term contract of the worker, ``None`` for
             another contract.
-        seasonal_business: Whether the employer chooses ``seasonal`` for the
-            option ``seasonal_business``.
+        closure_covered: Whether the CCNL owes its closure share to the
+            employer's business (:func:`.fixed_term.rules.closure_covered`).
         regime_unknown: Whether the CCNL sets the notice by the employer's
             sub-sector (Servizi ambientali art. 69 c. 4) and the run states
             none.
@@ -118,7 +118,7 @@ class NoticeTerms:
     protected_parent: bool = False
     training_ended_on: date | None = None
     fixed_term: FixedTerm | None = None
-    seasonal_business: bool = False
+    closure_covered: bool = False
 
     @property
     def monthly_with_ratei(self) -> Decimal:
@@ -131,18 +131,6 @@ class NoticeTerms:
         return (self.monthly * self.yearly_payments - self.extra_unpaid) / 12
 
 
-def _seasonal_business(ctx: RunContext) -> bool:
-    """Return whether the employer chooses ``seasonal`` for its business.
-
-    Returns:
-        ``True`` when the option ``seasonal_business``, stated or by the
-        CCNL default, is ``seasonal``.
-    """
-    declared = ctx.contract.ccnl.parameters.employer_options
-    choice = option_choice(declared, ctx.request.employer.options, SEASONAL)
-    return choice == SEASONAL_SEASONAL
-
-
 def _seasonal(ctx: RunContext, rules: NoticeRules | None) -> NoticeRules | None:
     """Return the notice of the run, the seasonal bands for a seasonal business.
 
@@ -153,7 +141,7 @@ def _seasonal(ctx: RunContext, rules: NoticeRules | None) -> NoticeRules | None:
     """
     if rules is None or not rules.seasonal_bands:
         return rules
-    if not _seasonal_business(ctx):
+    if not seasonal_business(ctx.contract.ccnl, ctx.request.employer.options):
         return rules
     return rules.model_copy(update={"bands": rules.seasonal_bands})
 
@@ -292,7 +280,11 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         fixed_term=request.contract_type
         if isinstance(request.contract_type, FixedTerm)
         else None,
-        seasonal_business=_seasonal_business(ctx),
+        closure_covered=closure_covered(
+            rules,
+            request.employer.subsector,
+            seasonal=seasonal_business(ccnl, request.employer.options),
+        ),
         weekly_hours=None if hours is None else hours.value,
         regime_unknown=request.employer.subsector is None
         and work is not None

@@ -11,11 +11,18 @@ altra analoga occupazione") owes nothing and states no event.
 The indemnity is paid on the end of the employment: it is taxed apart like
 the notice indemnity (art. 17 c. 1 lett. a TUIR: "altre indennità e somme
 percepite una volta tanto in dipendenza della cessazione dei predetti
-rapporti") and is in the INPS base (art. 12 L. 153/1969 as replaced by
-D.Lgs. 314/1997: every sum received in relation to the employment, the
-indemnity not among the exclusions of c. 4).  It pays for work not done, so
-it is out of the TFR base, like the notice indemnity (Cass. 19 January 2023
-n. 1581).
+rapporti").  It pays for work not done, so it is out of the TFR base, like
+the notice indemnity (Cass. 19 January 2023 n. 1581).
+
+Whether it is in the INPS base is open; the engine keeps it in.  Art. 12 c. 4
+lett. b) L. 153/1969 (as replaced by D.Lgs. 314/1997) leaves out the sums "la
+cui erogazione trae origine dalla predetta cessazione", the notice indemnity
+alone excepted, and INPS circ. 263/1997, letter B, lists among the sums left
+out "le somme erogate per cessazione del rapporto di lavoro a termine prima
+della scadenza di questo", but speaks of sums meant to ease the leaving,
+which this one is not.  Letter C keeps in what is paid to the worker "per
+indennizzarlo della mancata percezione di reddito da lavoro dipendente", with
+contributions "nel perdurare del rapporto di lavoro", which here has ended.
 """
 
 from __future__ import annotations
@@ -177,7 +184,7 @@ def handle_fixed_term_end(
         reason = "fixed_term_end_in_probation"
         return EventEffect(decisions=[_decision(terms, rule, reason, _ZERO, inputs)])
     share = owed_share(
-        rule, cause, just_cause, terms.ground, seasonal_business=terms.seasonal_business
+        rule, cause, just_cause, terms.ground, covered=terms.closure_covered
     )
     if share is None:
         reason = "fixed_term_end_not_owed"

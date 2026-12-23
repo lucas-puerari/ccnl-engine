@@ -5,7 +5,8 @@ from the day after the last day of the employment to the agreed term on a
 dismissal without just cause: the dismissal of a fixed-term contract before
 its term needs a just cause (art. 2119 c.c.), so any other is unjustified.
 Pubblici esercizi art. 96 c. 1 owes half of it when the employer of a
-seasonal business closes early or reduces the staff for just cause; the
+seasonal business closes early or reduces the staff for just cause, arts. 241
+and 255 c. 1 when any stabilimento balneare or albergo diurno does; the
 other dismissals for just cause (the worker's fault) and every other end
 owe nothing.
 
@@ -35,7 +36,13 @@ if TYPE_CHECKING:
     from ccnl_engine.termination.notice.fixed_term.models import FixedTermEnd
     from ccnl_engine.termination.notice.models import NoticeRules
 
-__all__ = ["CLOSURE_GROUNDS", "held_to_term", "months_left", "owed_share"]
+__all__ = [
+    "CLOSURE_GROUNDS",
+    "closure_covered",
+    "held_to_term",
+    "months_left",
+    "owed_share",
+]
 
 _DAY = timedelta(days=1)
 _MONTH_DAYS = Decimal(30)
@@ -74,20 +81,34 @@ def months_left(ended_on: date, term_ends_on: date) -> Decimal:
     return Decimal(months) + Decimal(days) / _MONTH_DAYS
 
 
+def closure_covered(
+    rules: NoticeRules | None, subsector: str | None, *, seasonal: bool
+) -> bool:
+    """Return whether the closure share covers the business of the employer.
+
+    Returns:
+        ``True`` for a seasonal business and for a sub-sector the CCNL owes
+        the share to whatever the business.
+    """
+    rule = None if rules is None else rules.fixed_term_end
+    return seasonal or (rule is not None and subsector in rule.closure_subsectors)
+
+
 def owed_share(
     rule: FixedTermEnd,
     cause: TerminationCause,
     just_cause: bool | None,
     ground: DismissalGround | None,
     *,
-    seasonal_business: bool,
+    covered: bool,
 ) -> Decimal | None:
     """Return the share of the pay left the end of the contract owes.
 
     Returns:
         The whole pay on a dismissal without just cause; the closure share
         of ``rule`` on a dismissal for just cause on a closure ground by a
-        seasonal business; ``None`` when nothing is owed.
+        business the clause covers (``covered``); ``None`` when nothing is
+        owed.
     """
     if cause is not TerminationCause.DISMISSAL:
         return None
@@ -96,7 +117,7 @@ def owed_share(
     if (
         rule.closure_share is not None
         and just_cause
-        and seasonal_business
+        and covered
         and ground in CLOSURE_GROUNDS
     ):
         return rule.closure_share
