@@ -50,6 +50,7 @@ amounts are `Decimal` values in EUR, validated on construction.
 | `BilateralFundEvent` | `employee_amount`, `employer_amount` | Bilateral or health fund contribution; see [Pay components](pay-components-funds.md#bilateral-funds-fondi-bilaterali) |
 | `ArrearsEvent` | `amount`, `separate_tax_rate` (optional), `reference_period` | Renewal arrears; see [Renewal arrears](work-rules-events.md#renewal-arrears) |
 | `TerminationTFREvent` | `amount`, `separate_tax_rate` (both optional) | TFR settlement at cessazione (art. 19 TUIR); see [TFR settlement](pay-components.md#settlement-at-the-termination) |
+| `PresenceWorkEvent` | `hours`, `night_hours`, `level_code`, `rest_day_or_holiday` | Work asked for in a night of presence, at the hourly pay of its level (`work_rules.presence_work`), with one premium; income for IRPEF, INPS and TFR; see [Night care and relief carers](domestic-work.md#night-care-and-relief-carers) |
 | `TfrAdvanceEvent` | `amount` | TFR paid in advance by an employer that withholds no tax; see [TFR advance](pay-components.md#advance-during-the-employment) |
 | `LeaveTakenEvent` | `bucket` (`LeaveBucket`: `ferie`, `rol`, `ex_festivita`), `quantity` (days of ferie, hours of a permit) | Paid leave taken: no pay of its own (the monthly pay holds it), it consumes the balance of its bucket; see [Paid leave](#paid-leave-ferie-rol-and-ex-festivita) |
 | `StudyPermitEvent` | `kind` (`StudyPermitKind`: `exam_preparation`, `right_to_study`), `hours`, `hours_taken_before` | Paid study permit: the monthly pay holds it; hours past the CCNL allowance, in proportion for a part-time worker when the CCNL says so, are refused |
@@ -247,7 +248,8 @@ others, when not stated, stay out and the run has the notice
 
 A CCNL without the rule has not been read on this point: its supplements stay
 out of the base, with the notice `supplement_tfr_not_read`. Neither notice
-blocks the payslip.
+blocks the payslip. A public employee under the TFS accrues no TFR and has
+neither.
 
 ### Sickness
 

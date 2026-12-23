@@ -410,10 +410,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T11:21:43Z",
+          "extraction_timestamp": "2026-12-23T11:36:33Z",
           "effective_from": "1990-05-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T11:21:43Z",
+          "verified_at": "2026-12-23T11:36:33Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
         }
@@ -627,9 +627,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T11:21:43Z",
+            "extraction_timestamp": "2026-12-23T11:36:33Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T11:21:43Z",
+            "verified_at": "2026-12-23T11:36:33Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
           }
@@ -724,9 +724,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T11:21:43Z",
+            "extraction_timestamp": "2026-12-23T11:36:33Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T11:21:43Z",
+            "verified_at": "2026-12-23T11:36:33Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
           }
@@ -754,10 +754,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T11:21:43Z",
+              "extraction_timestamp": "2026-12-23T11:36:33Z",
               "effective_from": "2024-07-05",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T11:21:43Z",
+              "verified_at": "2026-12-23T11:36:33Z",
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
             }
@@ -904,9 +904,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T11:21:43Z",
+            "extraction_timestamp": "2026-12-23T11:36:33Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T11:21:43Z",
+            "verified_at": "2026-12-23T11:36:33Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
           }
@@ -961,10 +961,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T11:21:43Z",
+            "extraction_timestamp": "2026-12-23T11:36:33Z",
             "effective_from": "2024-07-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T11:21:43Z",
+            "verified_at": "2026-12-23T11:36:33Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
           }
@@ -1011,9 +1011,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T11:21:43Z",
+          "extraction_timestamp": "2026-12-23T11:36:33Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T11:21:43Z",
+          "verified_at": "2026-12-23T11:36:33Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
         }
@@ -4988,7 +4988,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "eacb0479265eb78c742b79f63e0ae295242c19050cd556014d5ec9c98629918a",
+    "source_hash": "0a040487f209c518627a37752d510c22c756f0ae68d0e487b10adb5b12c48dc0",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -5044,9 +5044,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T11:21:43Z",
+            "extraction_timestamp": "2026-12-23T11:36:33Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T11:21:43Z",
+            "verified_at": "2026-12-23T11:36:33Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck",
             "effective_from": "2010-01-01"
@@ -5245,11 +5245,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T11:21:43Z",
+              "extraction_timestamp": "2026-12-23T11:36:33Z",
               "effective_from": "2010-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T11:21:43Z",
+              "verified_at": "2026-12-23T11:36:33Z",
               "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
             }
           }
@@ -5291,11 +5291,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T11:21:43Z",
+              "extraction_timestamp": "2026-12-23T11:36:33Z",
               "effective_from": "2010-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T11:21:43Z",
+              "verified_at": "2026-12-23T11:36:33Z",
               "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
             }
           }
@@ -5471,11 +5471,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T11:21:43Z",
+              "extraction_timestamp": "2026-12-23T11:36:33Z",
               "verification_status": "verified",
               "effective_from": "2010-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T11:21:43Z",
+              "verified_at": "2026-12-23T11:36:33Z",
               "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
             }
           }
@@ -5517,11 +5517,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T11:21:43Z",
+              "extraction_timestamp": "2026-12-23T11:36:33Z",
               "verification_status": "verified",
               "effective_from": "2010-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T11:21:43Z",
+              "verified_at": "2026-12-23T11:36:33Z",
               "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
             }
           }
@@ -5866,10 +5866,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T11:21:43Z",
+              "extraction_timestamp": "2026-12-23T11:36:33Z",
               "effective_from": "2010-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T11:21:43Z",
+              "verified_at": "2026-12-23T11:36:33Z",
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
             },
@@ -6053,9 +6053,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T11:21:43Z",
+            "extraction_timestamp": "2026-12-23T11:36:33Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T11:21:43Z",
+            "verified_at": "2026-12-23T11:36:33Z",
             "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck",
             "verification_status": "verified",
             "effective_from": "2003-08-01"
@@ -6420,10 +6420,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T11:21:43Z",
+            "extraction_timestamp": "2026-12-23T11:36:33Z",
             "effective_from": "2010-02-20",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T11:21:43Z",
+            "verified_at": "2026-12-23T11:36:33Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
           },
@@ -6917,16 +6917,16 @@
             "section": "Art. 138 c. 1 c) - Sanzioni disciplinari",
             "quote": "c) multa non superiore all'importo di tre ore di lavoro;"
           },
-          "transformation": "Three hours of the hourly base of the CCNL (art. 151, the month over 172), below the four of art. 7 c. 4 L. 300/1970, for every fine but that of an unjustified absence of up to five days.",
+          "transformation": "Three hours of the hourly base of the CCNL (art. 151, the month over 172), below the four of art. 7 c. 4 L. 300/1970, for every fine, that of an unjustified absence included (absence_fine_cap, the lower of the two).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T06:10:10Z",
+            "extraction_timestamp": "2026-12-23T11:36:33Z",
             "effective_from": "2010-02-20",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T06:10:10Z",
+            "verified_at": "2026-12-23T11:36:33Z",
             "verification_status": "verified",
-            "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-absences-and-early-end"
+            "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
           }
         }
       }
@@ -6957,17 +6957,17 @@
           "section": "Art. 139 c. 2 - Assenze non giustificate",
           "quote": "(2) Nel caso di assenza non giustificata oltre alla mancata corresponsione della retribuzione potrà essere applicata, nel caso di assenza fino a tre giorni, una multa non eccedente l'importo del cinque per cento della retribuzione non corrisposta e nel caso di assenza fino a cinque giorni una multa non eccedente l'importo del dieci per cento della retribuzione non corrisposta."
         },
-        "transformation": "5% of the pay of one to three days, 10% of that of four and five (DisciplinaryFineEvent.unjustified_absence true with absence_days), the day at 1/26 of the month. The clause is the special one and takes the place of the three hours of art. 138, the four of the law staying above it.",
-        "note": "The band is that of the whole absence, not a share a day by day. A longer absence has no cap here (art. 138 c. 7 a) stops at five days too): the four hours of the law are the only one, with a notice. The reading not taken: art. 138 c. 7 a) (p. 130) names the unjustified absences of up to five days among the cases of the fine, whose cap is the three hours of c. 1 c), so the lower of the two would hold; at level 4 in March 2026 a fine for five days would stop at 28.85 and not 31.81. Art. 139 c. 2 sets an amount of its own for its own case and is taken as the special clause. The four hours of art. 7 c. 4 L. 300/1970 stay above both.",
+        "transformation": "5% of the pay of one to three days, 10% of that of four and five (DisciplinaryFineEvent.unjustified_absence true with absence_days), the day at 1/26 of the month. The three hours of art. 138 c. 1 c) (p. 130) are the cap of every fine and hold next to it: art. 138 c. 7 a) names among the cases of its fine the unjustified absences 'fino ad un massimo di cinque giorni', and art. 139 c. 2 does not set that cap aside. The lower of the two stops the fine (general criterion).",
+        "note": "The band is that of the whole absence, not a share a day by day. Up to four days the share is below the three hours; at five days they come first: level 4 in March 2026, 28.85 and not 31.81. The reading not taken: art. 139 as the special clause, in place of the three hours. Past five days art. 139 has no share and the three hours hold alone. Arts. 138 and 139 read to the end on the page images.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T06:10:10Z",
+          "extraction_timestamp": "2026-12-23T11:36:33Z",
           "effective_from": "2010-02-20",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T06:10:10Z",
+          "verified_at": "2026-12-23T11:36:33Z",
           "verification_status": "verified",
-          "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-absences-and-early-end"
+          "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
         }
       }
     },
@@ -8014,11 +8014,150 @@
         ]
       },
       {
+        "id": "2026-12-23-gpt-turismo-federalberghi-alberghi-minori-recheck",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Recheck by a separate model in nine parts, each with its pages of the texts of 2010, 2012, 2014 and 2024 and the paths of this file: perimeter and pay; funds; hours; leave and fines; sickness, injury and maternity; notice and end; the pay tables of the small hotels; the laws on absences and holidays; the laws on the end, the TFR and the fines. The model read the texts first and the file after. Each difference was then read again on the page image by the process that keeps this file. It covers the paths checked as they stood before the corrections of 2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck, and not the values that entry wrote.",
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.hires_2016_ramp",
+          "entry_pay",
+          "levels.A.fixed_allowances.IND_FUNZIONE_QUADRI",
+          "levels.B.fixed_allowances.IND_FUNZIONE_QUADRI",
+          "levels.base_salary",
+          "levels.fixed_allowances",
+          "meta.other_subsectors",
+          "parameters.employer_funds",
+          "parameters.employer_options",
+          "parameters.fourteenth_payment_day",
+          "parameters.health_funds",
+          "parameters.hourly_pay",
+          "parameters.hourly_pay.rates",
+          "parameters.seasonal_supplement",
+          "parameters.seniority_increments",
+          "work_rules.absence_fine_cap",
+          "work_rules.board_prices",
+          "work_rules.fine_caps",
+          "work_rules.insured_absence",
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.leave_rules.ferie_accrual",
+          "work_rules.leave_rules.permits",
+          "work_rules.notice",
+          "work_rules.notice.fixed_term_end",
+          "work_rules.paid_training",
+          "work_rules.sickness_rules",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.overtime_bands.OT_CLAUSOLA_ELASTICA",
+          "work_rules.time_supplements.overtime_bands.OT_CLAUSOLA_FLESSIBILE",
+          "work_rules.time_supplements.overtime_bands.OT_SUPPLEMENTARE_PT",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.union_dues"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          },
+          {
+            "url": "https://www.lavoro.gov.it/temi-e-priorita/orientamento-e-formazione/focus-on/Apprendistato/Documents/turismo-assoturismo.pdf",
+            "sha256": "9785d1f8ad113da809ed760ddb4339fbfbe61e368c77307c15bc8be18f8db4ac"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:1979-12-30;663~art1",
+            "sha256": "764cdd0fb374225692aee42bb03f58f2dd30d6646890a97649bd7bc4aa196b5f"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2001-03-26;151~art22",
+            "sha256": "e4b8962ee0594c5bf2062077680cbf9212f080e2762d74e3ee26dbc9f1423260"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2001-03-26;151~art34",
+            "sha256": "59562f1cc31ff0968414d50eb47e4ede3739541784c0a16e60e21695ee2f9995"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-06-15;80~art24",
+            "sha256": "98aaf54529f3bf7eaad54b4a48811d118097c698c021b3782dd21443efa820cc"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1965-06-30;1124~art73",
+            "sha256": "83986808003bfd698d4db5e8229ac6662ec4cf23614282974d47946af06c6ba6"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1949-05-27;260~art5",
+            "sha256": "0301ca9770599cc530e0468fe899b095ca39b4a7c71ad7488dfcf0deb847be72"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1954-03-31;90~art3",
+            "sha256": "8c93812e4a12beba4a305a4d4580f89c4439edcd9f0a64d0cbc16f2280475d1f"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-04-30;153~art12",
+            "sha256": "bebba66255a0e80869a9c521f37c14f539928159eb14ba88a60b6d951907dae5"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1970-05-20;300~art7",
+            "sha256": "c5e9986eaaff7777486806e094b9d8a5342f9bd9965ff1744a1969001dd23fca"
+          },
+          {
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20132%20del%2010-09-2021.pdf",
+            "sha256": "2815baa37d737536314958914d7d4b7af4502578ece9d65b631c994a2411599a"
+          },
+          {
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%2065%20del%2015-04-2016.pdf",
+            "sha256": "e63577341d32c295124b8456a3e6f5fdff0c1a2c9ab646ea5195e3982c9fd6da"
+          },
+          {
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20105%20del%2014-07-2021.pdf",
+            "sha256": "78e083c327cf2b699691b6703d4368a9bbe14019d09b1e945c4969a17bcf3be7"
+          }
+        ],
+        "rechecks": [
+          "2026-11-06-ai-turismo-federalberghi-alberghi-minori-apprentice-seniority",
+          "2026-11-07-ai-turismo-federalberghi-alberghi-minori-tables",
+          "2026-11-10-ai-turismo-federalberghi-alberghi-minori-extra-hourly",
+          "2026-11-13-ai-turismo-federalberghi-alberghi-minori-quadri-absorption",
+          "2026-11-13-ai-turismo-federalberghi-alberghi-minori-2016-ramp",
+          "2026-12-18-ai-turismo-federalberghi-alberghi-minori-fast-enrolment-fee",
+          "2026-12-18-ai-turismo-federalberghi-alberghi-minori-part-time-clauses",
+          "2026-12-18-ai-turismo-federalberghi-alberghi-minori-leave-twenty-sixths",
+          "2026-12-22-ai-turismo-federalberghi-alberghi-minori-gender-violence-leave",
+          "2026-12-22-ai-turismo-federalberghi-alberghi-minori-commission-fee-permits",
+          "2026-12-22-ai-turismo-federalberghi-alberghi-minori-seasonal-quadrifor",
+          "2026-12-23-ai-turismo-federalberghi-alberghi-minori-perimeter-and-gaps",
+          "2026-12-23-ai-turismo-federalberghi-alberghi-minori-supplement-tfr",
+          "2026-12-23-ai-turismo-federalberghi-alberghi-minori-absences-and-early-end",
+          "2026-12-23-ai-turismo-federalberghi-alberghi-minori-inps-indemnity",
+          "2026-12-23-ai-turismo-federalberghi-alberghi-minori-average-hours-expired",
+          "2026-12-23-ai-turismo-federalberghi-alberghi-minori-readings-not-taken"
+        ],
+        "findings": [
+          "Corrected after it: the guarantee element was paid to seasonal businesses (2024 art. 11 c. 8); the overtime of a holiday had no 20% (2010 arts. 219-220); the maternity top-up counted 150 days for the five months of 2024 art. 179 c. 1.",
+          "Corrected after it, found in two parts: the fine for an unjustified absence of five days passed the three hours of art. 138 c. 1 c): 31.81 at level 4 in March 2026, now 28.85.",
+          "Corrected after it, no amount: the elements in place of the bilateral fee and of FAST start on 1 July 2024; art. 23 c. 1 of 2010 is legible on p. 66, against the note on EBNT; the note on the permits of a partial month.",
+          "Not taken, declared in the file with their amounts: art. 114 bis still in force; the twelve months of FAST counted on the fund's year; the four hours of an extra as a rate and not a minimum; the 20% of the annexed beaches; the elastic allowance out of the TFR; the indemnity for a fixed term ended early out of the INPS base.",
+          "4 October left out of the holidays in an absence: a difference only for staff paid by the hour (L. 90/1954 art. 3). The staff under the rule is paid by the month (arts. 150 and 151 of 2010) and the extras have a rate that takes in every institute (art. 155 c. 3).",
+          "Not verifiable by the model: the start of Quadrifor, the regulation of FAST, the agreement of art. 23 c. 5 on the joint commissions. The verbale on the hires of November 2016 was not given to it."
+        ]
+      },
+      {
         "id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "Independent recheck of the whole file against the texts of 2010, 2014 and 2024: guarantee element, funds, overtime of a holiday, night premium.",
+        "scope": "The differences of the recheck by a separate model, read again on the pages of 2010, 2014 and 2024 and corrected: guarantee element, funds, overtime of a holiday, night premium, maternity, fines.",
         "independence": "same_process",
         "checked": [
           "parameters.equalisation_element",
@@ -8029,7 +8168,9 @@
           "work_rules.leave_rules.permits",
           "work_rules.insured_absence.maternity",
           "work_rules.notice.fixed_term_end",
-          "parameters.seniority_increments"
+          "parameters.seniority_increments",
+          "work_rules.absence_fine_cap",
+          "work_rules.fine_caps"
         ],
         "outcome": "corrected",
         "sources": [
@@ -8053,7 +8194,8 @@
           "The months of the year not worked of art. 163 c. 3 stay those of the calendar year; the fund's own year, July to June, is declared with its amounts and the run of the end gives a notice that does not block.",
           "The start of the Quadrifor contribution is declared as the start of the pay table and not a date of the contract; art. 23 c. 5 of 2024 is added to the contribution for the joint commissions. No amount changes.",
           "Art. 179 c. 1 (page image, p. 54 of 2024): the five months of the maternity top-up are months of the calendar and not 150 days. A leave from 1 March to 31 July 2026 loses no more the top-up of its last three days: level 4 paid 1,400 before the leave, 199.49 in July and not 180.18. Nothing changes where the INPS indemnity already reaches the net pay.",
-          "The note on the permits said that a partial month accrues nothing: art. 225 c. 1 counts it in twenty-sixths, as the file does. No amount changes."
+          "The note on the permits said that a partial month accrues nothing: art. 225 c. 1 counts it in twenty-sixths, as the file does. No amount changes.",
+          "The fine for an unjustified absence stops at the three hours of every fine too, by the general criterion: art. 138 c. 7 a) names those absences among the cases of its own fine and art. 139 c. 2 does not set the cap aside. Level 4 in March 2026, five days: 31.81 before, 28.85 now; six days and more, which had the four hours of the law alone, 28.85 too. Up to four days nothing changes. Read on the page images, pp. 130-131."
         ]
       }
     ]

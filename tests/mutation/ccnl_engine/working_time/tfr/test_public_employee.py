@@ -1,0 +1,57 @@
+"""A public employee under the TFS accrues no TFR, so no TFR notice is given.
+
+DPCM 20 December 1999 art. 1 cc. 2 and 6: the TFR is of who opted out of the
+trattamento di fine servizio, or was hired after 2000.  The dirigente of the
+sanità, January 2026: the pension base of the TFS is 80% of 3,846.60 =
+3,077.28 with the night supplement or without.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine import Employment, PeriodResult
+from ccnl_engine.events import NightShiftEvent
+from ccnl_engine.inputs import NoPensionFund, Permanent, PublicEndOfService
+from ccnl_engine.working_time.tfr.rules import SUPPLEMENT_TFR_NOT_READ
+from tests.knowledge.ccnl_engine.irpef.other_income.builders import employment_only
+from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.ccnl_engine.support import regular_period
+
+_NIGHT = NightShiftEvent(date(2026, 1, 12), Decimal("100.00"), regular=True)
+
+
+def _january(regime: PublicEndOfService) -> PeriodResult:
+    employment = Employment(
+        ccnl_id="dirigenza-sanitaria-medico-veterinaria-aran",
+        level_code="DIRIGENTE",
+        seniority=new_hire(),
+        pension_fund=NoPensionFund(),
+        contract_type=Permanent(),
+        public_end_of_service=regime,
+    )
+    return regular_period(
+        employment=employment, current_year=employment_only(), events=(_NIGHT,)
+    )
+
+
+@pytest.mark.parametrize(
+    ("regime", "notices"),
+    [(PublicEndOfService.TFS, 0), (PublicEndOfService.TFR_EMPLOYER, 1)],
+)
+def test_the_notice_is_for_who_accrues_a_tfr(
+    regime: PublicEndOfService, notices: int
+) -> None:
+    """The clause of this CCNL is not read: only the TFR has the notice."""
+    codes = [i.code for i in _january(regime).issues]
+    assert codes.count(SUPPLEMENT_TFR_NOT_READ) == notices
+
+
+def test_the_base_of_the_tfs_leaves_the_premium_out() -> None:
+    """3,077.28, as without the night."""
+    result = _january(PublicEndOfService.TFS)
+    components = {c.name: c for c in result.contribution_breakdown.components}
+    assert components["tfs_employee"].base == Decimal("3077.28")

@@ -50,6 +50,7 @@ from ccnl_engine.working_time.inputs import (
     OvertimeEvent,
     ShiftWorkEvent,
 )
+from ccnl_engine.working_time.presence.inputs import PresenceWorkEvent
 from ccnl_engine.working_time.standby.inputs import StandbyEvent
 from ccnl_engine.working_time.training.inputs import TrainingHoursEvent
 
@@ -62,6 +63,7 @@ WorkEvent = (
     | ShiftWorkEvent
     | StandbyEvent
     | IntermittentAvailabilityEvent
+    | PresenceWorkEvent
     | AbsenceEvent
     | SickLeaveEvent
     | SicknessEpisode
@@ -103,6 +105,7 @@ WORK_EVENT_TYPES: tuple[type[WorkEvent], ...] = (
     HolidayWorkEvent,
     ShiftWorkEvent,
     StandbyEvent,
+    PresenceWorkEvent,
     IntermittentAvailabilityEvent,
     AbsenceEvent,
     SickLeaveEvent,

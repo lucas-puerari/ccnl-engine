@@ -928,9 +928,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T11:21:43Z",
+          "extraction_timestamp": "2026-12-23T11:36:33Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T11:21:43Z",
+          "verified_at": "2026-12-23T11:36:33Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-guarantee-element-seasonal"
         }
@@ -7401,7 +7401,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "be7bf5f9a1fbab3a5a4691a86ddcdc1c2515a1b79a535da85124ee52a2849c5e",
+    "source_hash": "6b05db2b77cdd74254f04cf70a6d57574b992884b108cb66845ba97fc5b78fe9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7685,8 +7685,9 @@
               "verified_at": "2026-12-18T00:00:00Z",
               "review_id": "2026-12-18-ai-pubblici-esercizi-fipe-angem-supplementary"
             },
-            "transformation": "Part-time supplementary hours paid at the hourly pay plus the flat 30% of art. 79 c. 5; the renewal of 5 June 2024 adds c. 6 only."
-          }
+            "transformation": "Part-time supplementary hours paid at the hourly pay plus the flat 30% of art. 79 c. 5; the renewal of 5 June 2024 adds c. 6 only. Out of the TFR base: the 30% already settles the 'conguaglio relativo [...] al trattamento di fine rapporto', so the hours in the base would pay it twice."
+          },
+          "tfr": "excluded"
         },
         {
           "code": "OT_CLAUSOLA_FLESSIBILE",
@@ -7729,8 +7730,9 @@
               "verified_at": "2026-12-18T00:00:00Z",
               "review_id": "2026-12-18-ai-pubblici-esercizi-fipe-angem-elastic"
             },
-            "transformation": "Hours moved under the clause are already in the pay (OvertimeKind.ELASTIC_PLACEMENT, premium only): 1.5% of the hourly quota. Art. 83 c. 1 keeps the premium out of every other institute."
-          }
+            "transformation": "Hours moved under the clause are already in the pay (OvertimeKind.ELASTIC_PLACEMENT, premium only): 1.5% of the hourly quota. Art. 83 c. 1 keeps the premium out of every other institute. Out of the TFR base by art. 83 c. 1 (p. 82): 'Le maggiorazioni previste dal precedente articolo non rientrano nella retribuzione ed escludono il computo del compenso per la prestazione di lavoro a seguito dell’applicazione di clausole elastiche su ogni altro istituto'."
+          },
+          "tfr": "excluded"
         },
         {
           "code": "OT_CLAUSOLA_ELASTICA",
@@ -7773,8 +7775,9 @@
               "verified_at": "2026-12-18T00:00:00Z",
               "review_id": "2026-12-18-ai-pubblici-esercizi-fipe-angem-elastic"
             },
-            "transformation": "An added hour is not in the monthly pay, so it is paid with 30% + 1.5% = 31.5% on the hourly quota (OvertimeKind.ELASTIC_INCREASE); maintainer decision of 2026-12-06 (general criterion: worker-favourable reading) reads 'sola maggiorazione' as the premium over the paid hour, as for Multiservizi."
-          }
+            "transformation": "An added hour is not in the monthly pay, so it is paid with 30% + 1.5% = 31.5% on the hourly quota (OvertimeKind.ELASTIC_INCREASE); maintainer decision of 2026-12-06 (general criterion: worker-favourable reading) reads 'sola maggiorazione' as the premium over the paid hour, as for Multiservizi. Out of the TFR base by art. 83 c. 1 (p. 82): 'Le maggiorazioni previste dal precedente articolo non rientrano nella retribuzione ed escludono il computo del compenso per la prestazione di lavoro a seguito dell’applicazione di clausole elastiche su ogni altro istituto'."
+          },
+          "tfr": "excluded"
         },
         {
           "code": "OT_PLURISETTIMANALE",
@@ -9395,6 +9398,38 @@
         }
       }
     },
+    "supplement_tfr": {
+      "overtime": "if_regular",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-ccnl-2018-02-08",
+            "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "published_on": "2018-02-08",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          "page": "148",
+          "section": "Articolo 217 - Trattamento di fine rapporto",
+          "quote": "Il trattamento di cui al comma precedente verrà calcolato in base a quanto stabilito dalla legge 29 maggio 1982 n. 297."
+        },
+        "transformation": "Art. 217 names neither overtime nor premiums (c. 5 left out the scatti only, from 1 January 2018 to 31 October 2021) and c. 2 sends the calculation to L. 297/1982, so art. 2120 c. 2 c.c. decides: every sum paid 'a titolo non occasionale' is in, regular overtime too. The part-time bands of arts. 79 and 82 have their own rule.",
+        "note": "Read on the scan (OCR checked). The renewal of 5 June 2024 does not amend art. 217 and cites it (p. 20).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T07:09:02Z",
+          "effective_from": "2018-02-08",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T07:09:02Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-supplement-tfr"
+        }
+      }
+    },
     "fine_caps": [
       {
         "levels": [
@@ -9425,15 +9460,16 @@
             "section": "Art. 144 c. 1 c) - Sanzioni disciplinari",
             "quote": "c) multa non superiore all'importo di tre ore di lavoro;"
           },
-          "transformation": "Three hours of the hourly base of the CCNL (art. 160), below the four of art. 7 c. 4 L. 300/1970, for every fine but that of an unjustified absence of up to five days.",
+          "transformation": "Three hours of the hourly base of the CCNL (art. 160), below the four of art. 7 c. 4 L. 300/1970, for every fine, that of an unjustified absence included (absence_fine_cap, the lower of the two).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T07:50:22Z",
+            "extraction_timestamp": "2026-12-23T11:36:33Z",
             "effective_from": "2018-02-08",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T07:50:22Z",
-            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-absences-fines-notice"
+            "verified_at": "2026-12-23T11:36:33Z",
+            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-absence-fine-cap",
+            "verification_status": "verified"
           }
         }
       }
@@ -9464,16 +9500,17 @@
           "section": "Art. 145 c. 2 - Assenze non giustificate",
           "quote": "(2) Nel caso di assenza non giustificata oltre alla mancata corresponsione della retribuzione potrà essere applicata, nel caso di assenza fino a tre giorni, una multa non eccedente l'importo del cinque per cento della retribuzione non corrisposta e nel caso di assenza fino a cinque giorni una multa non eccedente l'importo del dieci per cento della retribuzione non corrisposta."
         },
-        "transformation": "5% of the pay of one to three days, 10% of that of four and five (DisciplinaryFineEvent.unjustified_absence true with absence_days), the day at 1/26 of the month (art. 159). The clause is the special one and takes the place of the three hours of art. 144, the four of the law staying above it.",
-        "note": "The band is that of the whole absence, not a share a day by day. A longer absence has no cap here (art. 144 c. 7 a) stops at five days too): the four hours of the law are the only one, with a notice. The reading not taken: art. 144 c. 7 a) (p. 111) names the unjustified absences of up to five days among the cases of the fine, whose cap is the three hours of c. 1 c), so the lower of the two would hold.",
+        "transformation": "5% of the pay of one to three days, 10% of that of four and five (DisciplinaryFineEvent.unjustified_absence true with absence_days), the day at 1/26 of the month (art. 159). The three hours of art. 144 c. 1 c) (p. 110) are the cap of every fine and hold next to it: art. 144 c. 7 a) names among the cases of its fine the unjustified absences 'fino ad un massimo di cinque giorni', and art. 145 c. 2 does not set that cap aside. The lower of the two stops the fine (general criterion).",
+        "note": "The band is that of the whole absence, not a share a day by day. Up to four days the share is below the three hours; at five days they come first: level 4 in March 2026, 28.83 and not 31.78. The reading not taken: art. 145 as the special clause, in place of the three hours. Past five days art. 145 has no share and the three hours hold alone. Arts. 144 and 145 read to the end on the page images.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T07:50:22Z",
+          "extraction_timestamp": "2026-12-23T11:36:33Z",
           "effective_from": "2018-02-08",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T07:50:22Z",
-          "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-absences-fines-notice"
+          "verified_at": "2026-12-23T11:36:33Z",
+          "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-absence-fine-cap",
+          "verification_status": "verified"
         }
       }
     }
@@ -10559,6 +10596,30 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-supplement-tfr",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime and premiums in the TFR base: Articolo 217 - Trattamento di fine rapporto (p. 147).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Every overtime and premium stayed out of the TFR base, with a notice that the clause was not read.",
+          "Art. 217 names neither overtime nor premiums (c. 5 left out the scatti only, from 1 January 2018 to 31 October 2021) and c. 2 sends the calculation to L. 297/1982, so art. 2120 c. 2 c.c. decides: every sum paid 'a titolo non occasionale' is in, regular overtime too. The part-time bands of arts. 79 and 82 have their own rule."
+        ]
+      },
+      {
         "id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-guarantee-element-seasonal",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -10581,6 +10642,28 @@
         ],
         "findings": [
           "Art. 11 c. 6 of the 2018 text (page image, PDF p. 27) keeps the premio di risultato from the seasonal businesses: the guarantee element of November 2027 was paid to them and no longer is, unless a local agreement is stated. Level 4: 140 before, nothing now. The stabilimenti balneari, which art. 240 c. 3 leaves out of art. 95, keep it."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-absence-fine-cap",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 144 and 145 of the 2018 text, on the page images (PDF pp. 110-112).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_fine_cap",
+          "work_rules.fine_caps"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "The fine for an unjustified absence stops at the three hours of every fine too, by the general criterion: art. 144 c. 7 a) names those absences among the cases of its own fine and art. 145 c. 2 does not set the cap aside. Level 4 in March 2026, five days: 31.78 before, 28.83 now; six days and more, which had the four hours of the law alone, 28.83 too. Up to four days nothing changes."
         ]
       }
     ],
