@@ -301,7 +301,7 @@ The run records a `tfr_revaluation` decision:
 
 | Reason | When | Amount |
 |---|---|---|
-| `revalued` | Fund of the year before stated, December index bundled (at a termination, the index of the last month counted) | Revaluation; `substitute_tax` and `net_revaluation` in the inputs |
+| `revalued` | Fund of the year before stated, December index bundled (at a termination, the index of the last month counted) | Revaluation; `substitute_tax` and `net_revaluation` in the inputs, `worker_substitute_tax` for a household |
 | `no_opening_fund` | A zero fund, or `tfr_fund=None` on an employment that starts in the year | `0` |
 | `required_fact_missing` | `tfr_fund=None` on an employment that started before the year or is not tracked | `None`, `missing_fact` `tfr_fund` |
 | `fund_of_another_year` | `tfr_fund.year` is not the year before the run | `None`, `missing_fact` `tfr_fund` |
@@ -427,6 +427,17 @@ and stays final.
 | A year without settlement rules (from 2027, D.Lgs. 117/2026), or a run paid in another tax year than the termination's (`rule_not_in_bundle`) | posted | not computed |
 
 Each gap leaves its decision `incomplete` and the run not payable.
+
+An employer that is not a withholding agent (a household) withholds no
+separate tax: the second decision is `not_withholding_agent` with a nil
+amount and asks for no fact of the tax. It charges no 17% to the
+revaluations either. Art. 11 c. 4 D.Lgs. 47/2000: "Se il trattamento di fine
+rapporto è corrisposto da soggetti diversi da quelli indicati nei predetti
+articoli, l'imposta sostitutiva di cui al comma 3 è complessivamente
+liquidata dal soggetto percettore nella dichiarazione dei redditi del periodo
+d'imposta in cui viene corrisposto". The `tfr_revaluation` decision gives the
+17% of its revaluation as `worker_substitute_tax`, as information. The worker
+also owes that of the earlier years, which the run does not compute.
 
 The tax of a fixed term of no more than two years of effective duration
 is lowered by 61.97 EUR a year, by the month (lire 120,000, art. 19 c. 1-ter

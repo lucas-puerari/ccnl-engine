@@ -41,7 +41,9 @@ _ZERO = Decimal(0)
 _WITHIN_NORMAL_HOURS = frozenset({
     OvertimeKind.SUPPLEMENTARY,
     OvertimeKind.ELASTIC_PLACEMENT,
+    OvertimeKind.ELASTIC_PLACEMENT_SHORT_NOTICE,
     OvertimeKind.ELASTIC_INCREASE,
+    OvertimeKind.ELASTIC_INCREASE_SHORT_NOTICE,
     OvertimeKind.MULTIWEEK,
     OvertimeKind.MULTIWEEK_SATURDAY,
     OvertimeKind.MULTIWEEK_SUDDEN,

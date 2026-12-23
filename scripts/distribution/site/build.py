@@ -30,7 +30,7 @@ if TYPE_CHECKING:
 
 DEMO: Final = Path(__file__).resolve().parents[3] / "demo"
 #: Files of ``demo/`` the site serves; ``smoke.mjs`` is a check, not a page.
-_SERVED: Final = ("*.html", "*.js", "*.css", "*.py", "*.json", "*.pdf")
+_SERVED: Final = ("*.html", "*.js", "*.css", "*.py", "*.json", "*.pdf", "*.svg")
 #: Suffixes the placeholders are replaced in.
 _TEMPLATED: Final = frozenset({".html", ".js"})
 _PDFJS: Final = ("pdf.min.mjs", "pdf.worker.min.mjs")

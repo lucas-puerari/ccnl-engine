@@ -34,7 +34,7 @@ from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.services import bundled_policies, calculate_period
 from ccnl_engine.run.models import PayrollRun, RunKind
 from ccnl_engine.run.types import PeriodId
-from ccnl_engine.severance.revaluation.rules import TfrRevaluation
+from ccnl_engine.severance.revaluation.rules import YEAR_END, TfrRevaluation, revalue
 from ccnl_engine.severance.revaluation.services import (
     run_tfr_revaluation,
 )
@@ -359,3 +359,24 @@ def test_the_revaluation_carries_its_tax_and_its_net() -> None:
     )
     unknown = TfrRevaluation("year_end", "x", CalculationStatus.INCOMPLETE, {})
     assert (unknown.substitute_tax, unknown.net) == (Decimal(0), None)
+
+
+def test_a_household_charges_no_tax_to_the_fund() -> None:
+    """Art. 11 c. 4 D.Lgs. 47/2000: the worker pays the 17%, 71.59, apart."""
+    rules = _with_december("103.7").load_year_rules(2026, TaxSector.INDUSTRIA, 50)
+    charged, whole = (
+        revalue(YEAR_END, Decimal(10000), rules.tfr_revaluation, 2026, taxed=taxed)
+        for taxed in (True, False)
+    )
+
+    assert charged.amount == whole.amount == Decimal("421.10")
+    assert (charged.substitute_tax, charged.net) == (
+        Decimal("71.59"),
+        Decimal("349.51"),
+    )
+    assert "worker_substitute_tax" not in charged.inputs
+    assert (whole.substitute_tax, whole.net) == (Decimal(0), Decimal("421.10"))
+    assert whole.inputs["worker_substitute_tax"] == Decimal("71.59")
+    assert whole.inputs["substitute_tax_rate"] == Decimal("0.17")
+    assert whole.inputs["substitute_tax"] == Decimal(0)
+    assert whole.inputs["net_revaluation"] == Decimal("421.10")
