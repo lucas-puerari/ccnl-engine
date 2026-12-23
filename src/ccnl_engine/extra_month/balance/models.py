@@ -81,6 +81,10 @@ class ExtraMonthWindow:
             imported without it (``ImportedRatei.weighted`` ``None``): they
             are paid at the hours of the run that pays the extra month,
             while ``weighted`` keeps the weight of the ratei matured after.
+        insurer_ratei: Part of the INPS and INAIL indemnities of the window's
+            months for its ratei, which a CCNL may withhold when it pays them
+            (Autoscuole art. 23 D c. 5); ``None`` when not known: a state of
+            an earlier schema, an import without it, months not recorded.
 
     Raises:
         InvalidInputError: When a value is out of range or a list of days is
@@ -99,6 +103,7 @@ class ExtraMonthWindow:
     unweighted: Decimal = _ZERO
     liquidated_weighted: Decimal | None = None
     kind_non_accruing_days: tuple[date, ...] = ()
+    insurer_ratei: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         path = "ExtraMonthWindow"

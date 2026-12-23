@@ -34,6 +34,22 @@ PARENTAL_DEFAULTS: Mapping[str, FieldDefault] = {
         "the leave starts with this event; a CCNL that counts its top-up in "
         "months has a maternity_first_day_assumed notice when the event is shorter"
     ),
+    "WorkInjuryEvent.inail_extra_months_pay": requires_fact(
+        "workplace_injury",
+        "event.inail_extra_months_pay",
+        FactEnforcement.REPORTED,
+        "unknown 13th and extra months in the INAIL base: the indemnity is of "
+        "the monthly pay alone; a CCNL that withholds their part withholds "
+        "nothing, with a missing_fact inail_extra_months_pay notice",
+    ),
+    "WorkInjuryEvent.inail_ferie_pay": requires_fact(
+        "workplace_injury",
+        "event.inail_ferie_pay",
+        FactEnforcement.REPORTED,
+        "unknown ferie in the INAIL base: the indemnity is of the monthly pay "
+        "alone; a CCNL that withholds their part withholds nothing, with a "
+        "missing_fact inail_ferie_pay notice",
+    ),
     "MaternityLeaveEvent.variable_pay": absence_is_fact(
         "no variable pay in the CCNL top-up: the fixed monthly pay"
     ),

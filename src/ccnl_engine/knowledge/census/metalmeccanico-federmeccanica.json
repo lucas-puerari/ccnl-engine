@@ -35,9 +35,13 @@
       "discriminant": "DisciplinaryFineEvent.amount",
       "rule": "work_rules.fine_caps",
       "calculation": "disciplinary_fine",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The fine is at most three hours 'calcolata sul minimo tabellare': C3 until May 2026, 2158.26 / 173 x 3 = 37.43. A fine of 100 withholds 50.59, the four hours of the law on the whole pay (L. 300/1970 art. 7): 13.16 too much. Write the cap with its base, the minimo alone, and test it."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_federmeccanica_fine_text.py::test_a_fine_is_withheld_up_to_three_hours_of_the_minimo[no-scatto]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_federmeccanica_fine_text.py::test_a_fine_is_withheld_up_to_three_hours_of_the_minimo[one-scatto]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_federmeccanica_fine_text.py::test_a_fine_within_the_cap_is_whole"
+      ],
+      "remediation": "Recheck that a fine is withheld up to three hours of the minimo tabellare, whatever the scatti, and against the minimi of a renewal."
     },
     {
       "id": "leave_permits_of_a_longer_week",

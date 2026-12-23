@@ -19,14 +19,17 @@ from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.compensation.models import Allowance
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.sickness.base.inputs import InpsSicknessBase, SpettacoloSicknessBase
 from ccnl_engine.sickness.base.normal.rules import (
     counted_share,
     episode_share,
+    insurer_ratei,
+    monthly_share,
     normal_share,
-    ratei_share,
 )
 from ccnl_engine.sickness.base.normal.types import CountedIndemnity
+from ccnl_engine.sickness.day.models import SickPayRules
 from ccnl_engine.sickness.models import SicknessEpisode
 from ccnl_engine.sickness.term.rules import DailyQuota, SicknessTerms
 
@@ -165,45 +168,120 @@ def test_a_maternity_without_a_stated_pay_leaves_the_ratei_out() -> None:
     )
 
 
-_TENTH = Decimal("0.1")
-
-
 @pytest.mark.parametrize(
     ("stated", "rmgg", "share"),
     [
-        (InpsSicknessBase(Decimal(1500), Decimal(0)), Decimal(60), "0.9833333333"),
-        (InpsSicknessBase(Decimal(2400), Decimal(0)), Decimal(100), "0.8466666667"),
-        (InpsSicknessBase(Decimal(1500), Decimal(0), 25), Decimal(75), "0.98"),
+        (InpsSicknessBase(Decimal(1500), Decimal(0)), Decimal(60), "0.8333333333"),
+        (InpsSicknessBase(Decimal(2400), Decimal(0)), Decimal(100), "0.6666666667"),
+        (InpsSicknessBase(Decimal(1500), Decimal(0), 25), Decimal(75), "0.8"),
         (None, Decimal(60), "1"),
         (InpsSicknessBase(Decimal(1500), Decimal(0)), None, "1"),
         (InpsSicknessBase(Decimal(0), Decimal(0)), Decimal(0), "1"),
     ],
     ids=["month", "overtime", "operaio", "no-pay", "no-base", "zero-base"],
 )
-def test_the_ratei_count_at_their_own_amount(
+def test_the_monthly_pay_counts_alone(
     stated: InpsSicknessBase | None, rmgg: Decimal | None, share: str
 ) -> None:
-    """The rate is 10%, so nine tenths of the ratei; the month is 2000.
+    """The month is 2000: 1500 / 30 = 50 of 60; of 2400 / 30 = 80, 66.67 of 100.
 
-    1500 / 30 = 50 of 60, and 10 of ratei: (50 + 9) / 60.  Of 2400 / 30 = 80 the
-    month is 66.67, the ratei 20: (66.67 + 18) / 100.  An operaio of 25 days:
-    60 of 75 and 15 of ratei: (60 + 13.5) / 75.
+    An operaio of 25 days: 60 of 75.
     """
-    assert round(ratei_share(_CHAIN, stated, rmgg, _TENTH), 10) == Decimal(share)
+    assert round(monthly_share(_CHAIN, stated, rmgg), 10) == Decimal(share)
 
 
 @pytest.mark.parametrize(
     ("counted", "share"),
-    [
-        (CountedIndemnity.WHOLE, "1"),
-        (CountedIndemnity.MONTHLY_PAY_AND_RATEI, "0.9833333333"),
-    ],
+    [(CountedIndemnity.WHOLE, "1"), (CountedIndemnity.MONTHLY_PAY, "0.8333333333")],
 )
 def test_the_part_the_ccnl_counts(counted: CountedIndemnity, share: str) -> None:
-    """All of the indemnity, or the month and nine tenths of the ratei."""
+    """All of the indemnity, or the month."""
     episode = replace(_EPISODE, inps_base=InpsSicknessBase(Decimal(1500), Decimal(0)))
-    terms = SicknessTerms(employee_rate=_TENTH)
 
-    part = episode_share(episode, terms, _CHAIN, Decimal(60), counted)
+    part = episode_share(episode, SicknessTerms(), _CHAIN, Decimal(60), counted)
 
     assert round(part, 10) == Decimal(share)
+
+
+def _terms(
+    counted: CountedIndemnity = CountedIndemnity.MONTHLY_PAY,
+    category: WorkerCategory = WorkerCategory.IMPIEGATO,
+    payments: str | None = "14",
+) -> SicknessTerms:
+    work = load_ccnl("autoscuole-unasca").work_rules
+    assert work is not None
+    assert work.sickness_rules is not None
+    clause = work.sickness_rules.model_copy(update={"counted_indemnity": counted})
+    series = {
+        "periods": [
+            {"valid_from": "2026-01-01", "valid_until": None, "value": payments}
+        ]
+    }
+    return SicknessTerms(
+        rules=SickPayRules(inps=None, inps_cover=True, ccnl=clause),  # type: ignore[arg-type]
+        category=category,
+        monthly_payments=(
+            None if payments is None else TimeSeries.model_validate(series)
+        ),
+    )
+
+
+@pytest.mark.parametrize(
+    ("stated", "terms", "share"),
+    [
+        (InpsSicknessBase(Decimal(1800), Decimal(0)), _terms(), "0.1"),
+        (InpsSicknessBase(Decimal(3000), Decimal(0)), _terms(), "0.1111111111"),
+        (
+            InpsSicknessBase(Decimal(900), Decimal(0), 15, Decimal(1800)),
+            _terms(),
+            "0.1",
+        ),
+        (
+            InpsSicknessBase(Decimal(1800), Decimal(0), 25),
+            _terms(category=WorkerCategory.OPERAIO),
+            "0.12",
+        ),
+        (InpsSicknessBase(Decimal(1800), Decimal(0)), _terms(payments="13"), "0.05"),
+        (InpsSicknessBase(Decimal(1800), Decimal(0)), _terms(payments="12"), "0"),
+        (InpsSicknessBase(Decimal(1800), Decimal(0)), _terms(payments=None), "0"),
+        (
+            InpsSicknessBase(Decimal(1800), Decimal(0)),
+            _terms(CountedIndemnity.WHOLE),
+            "0",
+        ),
+        (InpsSicknessBase(Decimal(1800), Decimal(0)), SicknessTerms(), "0"),
+        (None, _terms(), "0"),
+    ],
+    ids=[
+        "month",
+        "overtime",
+        "part-month",
+        "operaio",
+        "thirteen",
+        "twelve",
+        "unknown-payments",
+        "no-clause",
+        "no-rules",
+        "no-pay",
+    ],
+)
+def test_the_ratei_in_the_daily_base(
+    stated: InpsSicknessBase | None, terms: SicknessTerms, share: str
+) -> None:
+    """Two twelfths of 1800 over 30 are 10 of a daily base of 100.
+
+    Never of more than the month of 2000 (11.11); over 25 for an operaio (12).
+    """
+    episode = replace(_EPISODE, inps_base=stated)
+
+    part = insurer_ratei(episode, terms, _CHAIN, Decimal(100))
+
+    assert round(part, 10) == Decimal(share)
+
+
+def test_the_ratei_need_the_daily_base() -> None:
+    """Without the base of INPS the indemnity is of the daily pay alone."""
+    stated = InpsSicknessBase(Decimal(1800), Decimal(0))
+    episode = replace(_EPISODE, inps_base=stated)
+
+    assert insurer_ratei(episode, _terms(), _CHAIN, None) == 0

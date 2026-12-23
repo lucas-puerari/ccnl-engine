@@ -47,6 +47,8 @@ def test_the_kind_is_a_member_or_its_value() -> None:
         ("liquidated", Decimal(-1)),
         ("weighted", Decimal(10)),
         ("weighted", Decimal(-1)),
+        ("insurer_ratei", Decimal(-1)),
+        ("insurer_ratei", 63),
     ],
 )
 def test_each_field_is_checked_by_name(field: str, value: object) -> None:
@@ -81,3 +83,10 @@ def test_the_engine_records_a_window_whose_days_it_does_not_know() -> None:
     )
     assert not window.days_known
     assert window.non_accruing_days == window.unknown_days == ()
+
+
+def test_the_insurer_part_is_unknown_until_stated() -> None:
+    """Zero is a statement: no insurer paid any of the ratei."""
+    assert _ratei().window().insurer_ratei is None
+    assert _ratei(insurer_ratei=Decimal(0)).window().insurer_ratei == Decimal(0)
+    assert _ratei(insurer_ratei=Decimal(64)).window().insurer_ratei == Decimal(64)
