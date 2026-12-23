@@ -98,7 +98,8 @@ class Row:
     """The evidence of one CCNL.
 
     ``outputs``, ``components`` and ``rules`` map each label to the kinds
-    of independence of the evidence that pins it.
+    of independence of the evidence that pins it.  ``explained`` holds the
+    outputs whose only independent evidence is a difference a packet explains.
     """
 
     readiness: str
@@ -110,6 +111,7 @@ class Row:
     variables: set[str] = field(default_factory=set)
     thresholds: set[str] = field(default_factory=set)
     outputs: dict[str, set[str]] = field(default_factory=dict)
+    explained: set[str] = field(default_factory=set)
     components: dict[str, set[str]] = field(default_factory=dict)
     rules: dict[str, set[str]] = field(default_factory=dict)
     outcomes: set[str] = field(default_factory=set)
@@ -218,11 +220,17 @@ def _add_oracles(rows: dict[str, Row]) -> None:
 
 
 def _add_packets(rows: dict[str, Row]) -> None:
-    for ccnl, output, independence in sorted(coverage()):
+    matched = coverage(matched_only=True)
+    for triple in sorted(coverage()):
+        ccnl, output, independence = triple
         row = rows[ccnl]
         row.sources.add("validation packet")
+        if triple in matched or row.covered(output, independence):
+            row.outcomes.add("match")
+        else:
+            row.explained.add(output)
+            row.outcomes.add("explained variance")
         row.pin([output], independence)
-        row.outcomes.add("match")
 
 
 def matrix() -> dict[str, Row]:
@@ -374,7 +382,6 @@ def summary(rows: dict[str, Row]) -> str:
         ),
         "|---|---|---|---|---|---|---|",
     ]
-    explained: dict[str, set[str]] = {}
     for path in sorted(PACKETS_DIR.glob("*.json")):
         packet: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
         kind = packet["artifact"]["kind"]
@@ -389,7 +396,6 @@ def summary(rows: dict[str, Row]) -> str:
             group: [o["output"] for o in packet["outputs"] if _group(o) == group]
             for group in ("match", "explained", "rest")
         }
-        explained.setdefault(inputs["ccnl_id"], set()).update(by_result["explained"])
         lines.append(
             f"| `{inputs['ccnl_id']}` | {inputs['level_code']} | {scenario} "
             f"| {packet['versions']['provider']} | {_totals(by_result['match'])} "
@@ -407,7 +413,13 @@ def summary(rows: dict[str, Row]) -> str:
         ),
         "",
     ]
-    lines += [f"- `{ccnl}`: {', '.join(axes)}" for ccnl, axes in pinned.items() if axes]
+    matched = {
+        ccnl: [a for a in axes if a not in rows[ccnl].explained]
+        for ccnl, axes in pinned.items()
+    }
+    lines += [
+        f"- `{ccnl}`: {', '.join(axes)}" for ccnl, axes in matched.items() if axes
+    ]
     uncovered = sorted(
         c
         for c, row in rows.items()
@@ -419,14 +431,14 @@ def summary(rows: dict[str, Row]) -> str:
         + (", ".join(f"`{c}`" for c in uncovered) if uncovered else "no CCNL")
         + " among the `production` CCNLs.",
         "",
-        *production_coverage(rows, explained),
+        *production_coverage(rows),
         "",
         _END,
     ]
     return "\n".join(lines)
 
 
-def _evidence(row: Row, output: str, explained: set[str]) -> str:
+def _evidence(row: Row, output: str) -> str:
     """Return the strongest kind of proof of a total of a CCNL.
 
     Returns:
@@ -434,17 +446,15 @@ def _evidence(row: Row, output: str, explained: set[str]) -> str:
         provider packet explained its difference), ``hand oracle``,
         ``source-linked`` or a dash.
     """
+    if output in row.explained:
+        return "explained"
     if row.covered(output, "provider output"):
         return "independent"
-    if output in explained:
-        return "explained"
     kinds = row.outputs.get(output, set())
     return max(kinds, key=INDEPENDENCE.index) if kinds else "—"
 
 
-def production_coverage(
-    rows: dict[str, Row], explained: dict[str, set[str]]
-) -> list[str]:
+def production_coverage(rows: dict[str, Row]) -> list[str]:
     """Render the proof of each total of the ``production`` CCNLs.
 
     A pair of CCNL and total counts once, whatever the examples behind it;
@@ -468,7 +478,7 @@ def production_coverage(
     ]
     independent = dict.fromkeys(AXES, 0)
     for ccnl in production:
-        cells = [_evidence(rows[ccnl], a, explained.get(ccnl, set())) for a in AXES]
+        cells = [_evidence(rows[ccnl], a) for a in AXES]
         for axis, cell in zip(AXES, cells, strict=True):
             independent[axis] += cell == "independent"
         lines.append(f"| `{ccnl}` | " + " | ".join(cells) + " |")
