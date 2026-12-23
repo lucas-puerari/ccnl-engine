@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-01-01 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -76,6 +76,7 @@ gata con le seguenti modalità:
 | 2026-11-29 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: bands[0:holiday], bands[1:night_holiday], bands[2:night_shift], bands[3:night_holiday_shift]. |
 | 2026-12-13 | claude-opus-5-5 (ai) | The notice, proposed by a separate model from the signed text in force in 2026 and checked on its pages. | corrected | Notice article read on PDF p. 64–65: every band of the table and the resignation rule checked against the proposal; 18 bands encoded. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The una tantum of the renewal of 26 June 2026, pp. 49-50, read on the page images, and art. 10 of the stesura of 5 July 2024, pp. 20-21. | corrected | The one-off of July 2026 was missing: 700.00 at level C for the months from July 2025 to June 2026, 60 or 70% to a part time.<br>Not a share of the hours: a part time of 20 hours takes 70%, one of 10 hours 60%. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The una tantum of 26 June 2026 of the five sezioni speciali, pp. 49-50, read on the page images, and the names of the sections, p. 3 of the stesura of 5 July 2024. | corrected | Every worker was paid the table of sezione 1: at level C 700.00 against 339.58 in sezione 2, 433.24 in sezione 3, 477.68 in sezione 4 and none in sezione 5.<br>Sections 2 to 5 have their own minimi and clauses too (pp. 23-24 and 47-48 of the renewal, pp. 178-197 of the stesura): not read into this file. |
 
 ## Salary table
 

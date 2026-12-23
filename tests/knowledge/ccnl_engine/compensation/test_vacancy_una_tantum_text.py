@@ -1,12 +1,14 @@
 """The una tantum of three renewals, for the months their contract was vacant.
 
-Autostrade e trafori, renewal of 26 June 2026 (p. 49, page image; sha256
+Autostrade e trafori, renewal of 26 June 2026 (pp. 49-50, page images; sha256
 17fb36b98ed7359b9b46111225a4cc30936fb97e8e62e6cbffbad71341bdddd7): "Ai
 lavoratori a tempo indeterminato in forza al 26 giugno 2026 [...] a integrale
 copertura del periodo 1/7/2025-30/6/2026", with the pay of July 2026, level C
 700,00, twelfths of the months with more than 15 days; "Per il personale a
 tempo parziale [...] nella misura del 60%. Tale misura è elevata al 70%
-quando la durata mensile [...] risulti superiore ad 80 ore".
+quando la durata mensile [...] risulti superiore ad 80 ore".  A
+table for each of the five sezioni speciali, with a dash in that of sezione 5
+for the levels C+, C, C1 and D.
 
 Pulizia artigianato, renewal of 17 December 2025 (pp. 6-7, page images; sha256
 4bef34edad3ebf73772735fb48819b75fdfaf991eb9c53640e492c4f48ca0416): 104,00 for
@@ -72,6 +74,7 @@ def _paid(
     contract: Permanent | Apprentice | FixedTerm | None = None,
     hours: str = "40",
     lost: Decimal | None = _NONE_LOST,
+    section: str | None = "sezione_1",
 ) -> list[tuple[int, Decimal]]:
     """Return what the regular run of ``month`` pays.
 
@@ -90,6 +93,7 @@ def _paid(
         category=None,
         prior_year=PriorYearTaxFacts(),
         una_tantum_reduced_months=lost,
+        employer=SimpleNamespace(subsector=section),
     )
     events, _ = una_tantum_events(
         cast("PeriodCalculationRequest", request), load_ccnl(ccnl_id), RunKind.REGULAR
@@ -140,6 +144,46 @@ def _july(
 def test_autostrade_pays_the_table_in_july_2026(level: str, amount: str) -> None:
     """Sezione 1, twelve months served; AQ on the row of A."""
     assert _total(_AUTOSTRADE, level, (2026, 7)) == Decimal(amount)
+
+
+_LEVELS = ("AQ", "A", "A1", "B+", "B", "B1+", "B1", "C+", "C", "C1", "D")
+
+
+@pytest.mark.census("autostrade-trafori")
+@pytest.mark.parametrize(
+    ("section", "row"),
+    [
+        (
+            "sezione_2",
+            "583.65 533.24 481.67 461.61 410.86 371.41 350.19 339.58 313.05 289.18",
+        ),
+        (
+            "sezione_3",
+            "752.25 677.53 611.68 586.07 538.16 500.92 455.80 433.24 391.41 351.41",
+        ),
+        (
+            "sezione_4",
+            "723.03 628.82 589.59 574.33 545.92 523.84 493.07 477.68 450.69 388.62",
+        ),
+        ("sezione_5", "762.18 685.95 603.65 571.63 550.19 533.52 0 0 0 0"),
+    ],
+    ids=["2", "3", "4", "5"],
+)
+def test_autostrade_pays_the_table_of_the_section(section: str, row: str) -> None:
+    """From A to D, AQ on the row of A; a dash in sezione 5 pays nothing."""
+    amounts = [Decimal(value) for value in row.split()]
+    paid = [_total(_AUTOSTRADE, v, (2026, 7), section=section) for v in _LEVELS]
+    assert paid == [amounts[0], *amounts]
+
+
+@pytest.mark.census("autostrade-trafori")
+def test_autostrade_pays_a_part_time_and_a_hire_of_another_section() -> None:
+    """Sezione 3, level C: 433.24 x 70% = 303.27; seven months of 12, 252.72."""
+    month = (2026, 7)
+    half = _total(_AUTOSTRADE, "C", month, hours="20", section="sezione_3")
+    hired = EmploymentPeriod(date(2025, 12, 15))
+    late = _total(_AUTOSTRADE, "C", month, hired, section="sezione_3")
+    assert (half, late) == (Decimal("303.27"), Decimal("252.72"))
 
 
 @pytest.mark.census("autostrade-trafori")
@@ -292,7 +336,14 @@ def test_ced_pays_an_apprentice_on_the_level_of_inquadramento() -> None:
         assert _total(_CED, "2", (2025, 9), contract=apprentice) == 80
 
 
-def _run(ccnl_id: str, level: str, month: int, lost: Decimal | None) -> PeriodResult:
+def _run(
+    ccnl_id: str,
+    level: str,
+    month: int,
+    lost: Decimal | None,
+    section: str | None = None,
+    contract: Permanent | FixedTerm | None = None,
+) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, month),
@@ -300,13 +351,13 @@ def _run(ccnl_id: str, level: str, month: int, lost: Decimal | None) -> PeriodRe
             employment=Employment(
                 ccnl_id=ccnl_id,
                 level_code=level,
-                contract_type=Permanent(),
+                contract_type=contract or Permanent(),
                 employment_period=_ALWAYS,
                 pension_fund=NoPensionFund(),
                 una_tantum_reduced_months=lost,
             ),
             prior_year=_BIENNIUM,
-            employer=EmployerProfile(headcount=Headcount(20)),
+            employer=EmployerProfile(headcount=Headcount(20), subsector=section),
         )
     )
 
@@ -323,8 +374,8 @@ def test_autostrade_enters_the_inps_base_and_not_the_tfr() -> None:
     income of the two years before: (350 - 33.21 of INPS) x 23% = 72.86.  The
     part of 2026 is taxed with the run, neither at 5%.
     """
-    without = _run(_AUTOSTRADE, "C", 7, None)
-    paid = _run(_AUTOSTRADE, "C", 7, _NONE_LOST)
+    without = _run(_AUTOSTRADE, "C", 7, None, "sezione_1")
+    paid = _run(_AUTOSTRADE, "C", 7, _NONE_LOST, "sezione_1")
 
     assert paid.period_gross - without.period_gross == Decimal("700.00")
     bases = [_inputs(r, "inps_employee")[0]["actual_base"] for r in (without, paid)]
@@ -357,3 +408,41 @@ def test_pulizia_is_taxed_apart_and_asks_for_the_months_lost() -> None:
     asked = {b.detail for b in without.blockers if b.code == "missing_fact"}
     assert "una_tantum_reduced_months" in asked
     assert "una_tantum_reduced_months" not in {b.detail for b in paid.blockers}
+
+
+def _asked(result: PeriodResult) -> set[str | None]:
+    return {b.detail for b in result.blockers if b.code == "missing_fact"}
+
+
+def _una_tantum(result: PeriodResult) -> list[tuple[str, Decimal | None]]:
+    return [
+        (d.reason_code, d.amount)
+        for d in result.decisions
+        if d.capability == "una_tantum"
+    ]
+
+
+@pytest.mark.census("autostrade-trafori")
+def test_autostrade_asks_for_the_section_in_july_2026_alone() -> None:
+    """Not stated: nothing paid and the section asked, in July and no more."""
+    july = _run(_AUTOSTRADE, "C", 7, _NONE_LOST)
+
+    assert _una_tantum(july) == [("una_tantum_subsector_missing", Decimal(0))]
+    assert "subsector" in _asked(july)
+    (issue,) = (i for i in july.issues if i.code == "una_tantum_subsector_unknown")
+    assert "sezione_1, sezione_2, sezione_3, sezione_4, sezione_5" in issue.message
+    for month in (6, 8):
+        other = _run(_AUTOSTRADE, "C", month, None)
+        assert _una_tantum(other) == []
+        assert "subsector" not in _asked(other)
+
+
+@pytest.mark.census("autostrade-trafori")
+def test_autostrade_asks_nothing_when_nothing_can_be_owed() -> None:
+    """A fixed term in any section; a level C of sezione 5, a dash."""
+    term = _run(_AUTOSTRADE, "C", 7, None, contract=FixedTerm(renewals=0))
+    dash = _run(_AUTOSTRADE, "C", 7, None, "sezione_5")
+
+    for result in (term, dash):
+        assert not {"subsector", "una_tantum_reduced_months"} & _asked(result)
+        assert sum(a or 0 for _, a in _una_tantum(result)) == 0

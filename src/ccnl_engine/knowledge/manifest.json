@@ -269,7 +269,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autostrade-trafori",
       "ruleset_version": "2026.2",
-      "source_hash": "4adcd0416993ca68c7386470021061968482d80073c8a258bebd38ff2722d855",
+      "source_hash": "a63fea5727fc8af6b3eff929cd3a1d4122860a8bd2cc4820c08d5ba8b351a62f",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/autostrade-trafori.json.gz"
@@ -2718,7 +2718,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "68079b36db0a6049be10e4a2ec2ade80e6938e9f63fd5e1006d4f4f69f602f04",
+      "source_hash": "cf933185069961a4d63d8117559c4fda0ccc23d17eb717ba0910499ad2dc9736",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/autostrade-trafori.json.gz",

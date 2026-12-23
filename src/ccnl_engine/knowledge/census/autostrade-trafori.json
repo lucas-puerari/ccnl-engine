@@ -461,6 +461,11 @@
         "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[A1-993.24]",
         "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[A-1111.49]",
         "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[AQ-1111.49]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_of_the_section[2]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_of_the_section[3]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_of_the_section[4]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_of_the_section[5]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_a_part_time_and_a_hire_of_another_section",
         "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_a_part_time_60_or_70_percent[10-420.00]",
         "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_a_part_time_60_or_70_percent[18.4-420.00]",
         "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_a_part_time_60_or_70_percent[18.5-490.00]",
@@ -468,9 +473,11 @@
         "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_counts_the_months_of_service",
         "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_asks_for_a_permanent_worker_in_force_on_the_signature",
         "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_taxes_the_half_of_2025_apart",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_enters_the_inps_base_and_not_the_tfr"
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_enters_the_inps_base_and_not_the_tfr",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_asks_for_the_section_in_july_2026_alone",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_asks_nothing_when_nothing_can_be_owed"
       ],
-      "remediation": "Sezione 1 alone: the other sections have their own amounts (pp. 49-50)."
+      "remediation": "The five tables of pp. 49-50 by EmployerProfile.subsector; the section not stated, none is paid and the run asks for it. The other pay is that of sezione 1."
     },
     {
       "id": "mountain_allowance_altitude_bands",

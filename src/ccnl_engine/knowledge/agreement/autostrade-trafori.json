@@ -5421,18 +5421,68 @@
         "installments": [
           {
             "paid_in": "2026-07-01",
-            "amounts": {
-              "D": "472.97",
-              "C1": "638.51",
-              "C": "700.00",
-              "C+": "733.11",
-              "B1": "799.32",
-              "B1+": "832.43",
-              "B": "875.00",
-              "B+": "908.11",
-              "A1": "993.24",
-              "A": "1111.49",
-              "AQ": "1111.49"
+            "subsector_amounts": {
+              "sezione_1": {
+                "D": "472.97",
+                "C1": "638.51",
+                "C": "700.00",
+                "C+": "733.11",
+                "B1": "799.32",
+                "B1+": "832.43",
+                "B": "875.00",
+                "B+": "908.11",
+                "A1": "993.24",
+                "A": "1111.49",
+                "AQ": "1111.49"
+              },
+              "sezione_2": {
+                "D": "289.18",
+                "C1": "313.05",
+                "C": "339.58",
+                "C+": "350.19",
+                "B1": "371.41",
+                "B1+": "410.86",
+                "B": "461.61",
+                "B+": "481.67",
+                "A1": "533.24",
+                "A": "583.65",
+                "AQ": "583.65"
+              },
+              "sezione_3": {
+                "D": "351.41",
+                "C1": "391.41",
+                "C": "433.24",
+                "C+": "455.80",
+                "B1": "500.92",
+                "B1+": "538.16",
+                "B": "586.07",
+                "B+": "611.68",
+                "A1": "677.53",
+                "A": "752.25",
+                "AQ": "752.25"
+              },
+              "sezione_4": {
+                "D": "388.62",
+                "C1": "450.69",
+                "C": "477.68",
+                "C+": "493.07",
+                "B1": "523.84",
+                "B1+": "545.92",
+                "B": "574.33",
+                "B+": "589.59",
+                "A1": "628.82",
+                "A": "723.03",
+                "AQ": "723.03"
+              },
+              "sezione_5": {
+                "B1": "533.52",
+                "B1+": "550.19",
+                "B": "571.63",
+                "B+": "603.65",
+                "A1": "685.95",
+                "A": "762.18",
+                "AQ": "762.18"
+              }
             }
           }
         ],
@@ -5447,11 +5497,11 @@
               "published_on": "2026-06-26",
               "sha256": "17fb36b98ed7359b9b46111225a4cc30936fb97e8e62e6cbffbad71341bdddd7"
             },
-            "page": "49",
+            "page": "49-50",
             "section": "Una tantum 26 giugno 2026",
             "quote": "Ai lavoratori a tempo indeterminato in forza al 26 giugno 2026 verrà corrisposto a integrale copertura del periodo 1/7/2025-30/6/2026 un importo forfettario lordo pro-capite nelle misure e modalità di seguito riportate. Tali importi, che saranno corrisposti unitamente alla retribuzione del mese di luglio 2026"
           },
-          "transformation": "The table of Sezione 1, the section of this file (sections 2 to 5, pp. 49-50, have lower amounts). The table has no row for the quadri AQ: they take the row of level A, parameter 235, whose minimo they share. An apprentice takes the whole amount: art. 10 c. 1 (stesura of 5 July 2024, p. 20) makes the apprenticeship 'un contratto di lavoro a tempo indeterminato', and c. 8 (p. 21) gives the apprentices, beyond the 80, 85 and 95% of the pay of art. 32, 'ogni altro istituto economico-normativo [...] per i lavoratori a tempo indeterminato'. A worker in force on 26 June who leaves by 30 June takes it with the last pay, 'in forza al 26 giugno 2026' being the only condition of service; the other reading, the payment with the pay of July alone, pays that worker nothing in the engine (level C: 700.00).",
+          "transformation": "One table for each of the five sezioni speciali, by EmployerProfile.subsector: sezione_1 the concessionaires, sezione_2 the support to the person, sezione_3 the service to the users, sezione_4 the plants, sezione_5 the engineering (stesura of 5 July 2024, p. 3). While the section is not stated the run pays none and asks for it: at level C the five would be 700.00, 339.58, 433.24, 477.68 and none. Sezione 5 has a dash for levels C+, C, C1 and D: none is due. The tables have no row for the quadri AQ: they take the row of level A, parameter 235, whose minimo they share. The other pay of this file, minimi included, is that of sezione 1 whatever the section stated. An apprentice takes the whole amount: art. 10 c. 1 (stesura of 5 July 2024, p. 20) makes the apprenticeship 'un contratto di lavoro a tempo indeterminato', and c. 8 (p. 21) gives the apprentices, beyond the 80, 85 and 95% of the pay of art. 32, 'ogni altro istituto economico-normativo [...] per i lavoratori a tempo indeterminato'. A worker in force on 26 June who leaves by 30 June takes it with the last pay, 'in forza al 26 giugno 2026' being the only condition of service; the other reading, the payment with the pay of July alone, pays that worker nothing in the engine (level C: 700.00).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -5459,7 +5509,7 @@
             "verified_by": "claude-opus-5-6",
             "verified_at": "2026-12-23T23:00:00Z",
             "verification_status": "verified",
-            "review_id": "2026-12-23-ai-autostrade-una-tantum",
+            "review_id": "2026-12-24-ai-autostrade-una-tantum-sections",
             "effective_from": "2026-07-01"
           }
         },
@@ -5594,7 +5644,7 @@
     "effective_until": null,
     "source": "https://www.aiscat.it/contratto-collettivo-autostrade-trafori",
     "verification_status": "unverified",
-    "source_hash": "4adcd0416993ca68c7386470021061968482d80073c8a258bebd38ff2722d855",
+    "source_hash": "a63fea5727fc8af6b3eff929cd3a1d4122860a8bd2cc4820c08d5ba8b351a62f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6677,6 +6727,32 @@
         "findings": [
           "The one-off of July 2026 was missing: 700.00 at level C for the months from July 2025 to June 2026, 60 or 70% to a part time.",
           "Not a share of the hours: a part time of 20 hours takes 70%, one of 10 hours 60%."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-autostrade-una-tantum-sections",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The una tantum of 26 June 2026 of the five sezioni speciali, pp. 49-50, read on the page images, and the names of the sections, p. 3 of the stesura of 5 July 2024.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.una_tantum"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/CCNL_Filiera_AT_Accordo_rinnovo_26062026.pdf",
+            "sha256": "17fb36b98ed7359b9b46111225a4cc30936fb97e8e62e6cbffbad71341bdddd7"
+          },
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_AUTOSTRADE_stesura_5luglio2024_firmato.pdf",
+            "sha256": "a15133d6a3db6a0dbc9d8b48934d607ec4f3fe56c96f2c8aaf207d3f7212c2d5"
+          }
+        ],
+        "findings": [
+          "Every worker was paid the table of sezione 1: at level C 700.00 against 339.58 in sezione 2, 433.24 in sezione 3, 477.68 in sezione 4 and none in sezione 5.",
+          "Sections 2 to 5 have their own minimi and clauses too (pp. 23-24 and 47-48 of the renewal, pp. 178-197 of the stesura): not read into this file."
         ]
       }
     ]
