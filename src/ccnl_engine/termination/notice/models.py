@@ -124,6 +124,10 @@ class NoticeRules(BaseModel):
             extra months (Farmacie private art. 75: "una somma corrispondente
             alla retribuzione di fatto del periodo", where art. 69 adds the
             ratei for the employer); ``False`` owes the same pay.
+        early_end_indemnity: Whether an employer that ends the notice of a
+            resignation early, by its own choice, owes the days left
+            (Commercio art. 256, Turismo art. 189 c. 2); ``False`` when the
+            text was not read or does not say.
         provenance: Source of the clause.
     """
 
@@ -151,6 +155,7 @@ class NoticeRules(BaseModel):
     housed_bands: tuple[NoticeBand, ...] = ()
     probation_notice: ProbationNotice | None = None
     worker_debt_without_ratei: bool = False
+    early_end_indemnity: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")
