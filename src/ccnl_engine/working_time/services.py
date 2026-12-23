@@ -27,7 +27,6 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.month.services import priced_absence
 from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.event.facade import (
     AbsenceEvent,
     OvertimeEvent,
@@ -49,6 +48,7 @@ from ccnl_engine.working_time.overtime.supplementary import (
     missing_fact,
 )
 from ccnl_engine.working_time.overtime.tier.policies import exception_notices
+from ccnl_engine.working_time.overtime.validators import check_banked
 from ccnl_engine.working_time.results import TimeWorkEvent, WorkResolution
 from ccnl_engine.working_time.supplement.added import added_supplement
 from ccnl_engine.working_time.supplement.policies import (
@@ -75,19 +75,9 @@ def _overtime(
 
     Returns:
         The paid event, the band and hourly rate decisions and the issues.
-
-    Raises:
-        MissingRuleError: When banked hours have no percentage bank rule.
     """
     rate = resolve_overtime_rate(event, bands)
-    if event.banked and (bands.bank_share is None or rate.hourly_amount is not None):
-        msg = "No percentage overtime bank rule applies to these hours"
-        raise MissingRuleError(
-            msg,
-            as_of=event.event_date,
-            feature="overtime",
-            remediation="Use a verified overtime bank rule; state the facts it asks.",
-        )
+    check_banked(event, bands.bank_share, rate.hourly_amount)
     paid, decisions = hourly_paid(event, rate, hourly)
     if event.banked:
         share = present(bands.bank_share)
