@@ -52,9 +52,9 @@ def test_no_length_no_top_up() -> None:
 
 
 def test_days_or_months() -> None:
-    """The two lengths together are refused."""
+    """Two lengths together are refused."""
     data = _rules().model_dump() | {"integration_days": 150}
-    with pytest.raises(ValidationError, match="days or months, not both"):
+    with pytest.raises(ValidationError, match="days, months or the whole leave"):
         MaternityRules.model_validate(data)
 
 

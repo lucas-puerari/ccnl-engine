@@ -133,6 +133,14 @@ day) has no INPS minimum base: the days are credited with figurative
 contributions. A month partly indemnified has an undetermined minimum when
 its base is below the bound, as for any other absence.
 
+A CCNL states how long the maternity top-up lasts in one of three ways:
+`integration_days`, `integration_months` (months of the calendar from the
+first day of the leave) or `integration_whole_leave`, when the clause covers
+the compulsory leave with no length of its own. With the last one the top-up
+follows the dates of the event, so a late birth is topped up to its end. The
+run cannot tell why a leave is longer: an extension ordered under
+D.Lgs. 151/2001 art. 17 is topped up too when the event includes it.
+
 The bundle holds the CCNL treatment of turismo Federalberghi (art. 179:
 100% of the net pay for five months; art. 172: INAIL advanced to permanent
 workers only) and chimica Federchimica (art. 41: 100% of the gross pay for
