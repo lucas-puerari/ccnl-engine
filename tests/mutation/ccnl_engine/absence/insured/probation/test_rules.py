@@ -38,6 +38,7 @@ def _rules(condition: str | None = "apprentices") -> InjuryRules:
             "integration_rate": Decimal(1),
             "hourly_integration": object(),
             "after_probation": condition,
+            "extra_months_withheld": True,
         }
     )
 
@@ -70,6 +71,8 @@ def test_the_last_day_of_the_probation_leaves_the_law_alone() -> None:
     assert left.holiday == rules.holiday
     assert rules.advanced
     assert not left.advanced
+    assert rules.extra_months_withheld
+    assert not left.extra_months_withheld
 
 
 @pytest.mark.parametrize("apprentice", [True, False])

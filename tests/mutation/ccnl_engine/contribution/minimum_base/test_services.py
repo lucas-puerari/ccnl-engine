@@ -13,7 +13,11 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.contribution.minimum_base.services import ISSUE_CODE
+from ccnl_engine.contribution.minimum_base.services import (
+    EXTRA_MONTH_CODE,
+    ISSUE_CODE,
+)
+from ccnl_engine.decision.models import CalculationStatus, IssueCause
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.fact.inputs import ContributableHours, WeeklyHours
@@ -25,9 +29,11 @@ from ccnl_engine.period.services import (
     bundled_repository,
     calculate_period,
 )
+from ccnl_engine.run.models import PayrollRun
 from ccnl_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
+    from ccnl_engine.decision.models import CalculationIssue
     from ccnl_engine.period.results import PeriodResult
 
 _OPERAI = "operai-agricoli-florovivaisti"
@@ -129,3 +135,121 @@ def test_otd_without_days_names_the_fact() -> None:
     (issue,) = (i for i in result.issues if i.code == ISSUE_CODE)
     assert _minimum(result) == (Decimal(1027), "presence_days_unknown")
     assert issue.fact == "presence_days"
+
+
+_READINGS = (
+    "no source found says for every employee whether an extra month paid on "
+    "its own counts toward the minimum of the month it is paid in: the "
+    "amounts shown keep it apart; INPS circ. 196/1995, written for the Fondo "
+    "Volo only, counts it there"
+)
+_LAW = "D.L. 463/1983 art. 7 c. 1; D.Lgs. 81/2015 art. 11 c. 1"
+
+
+def _turismo(level: str, run: PayrollRun, **kwargs: object) -> PeriodResult:
+    """Return a run of 2026 of an impiegato of Turismo Federalberghi.
+
+    Returns:
+        The result of the run, from a zero opening state.
+    """
+    return calculate_period(
+        PeriodCalculationRequest(
+            period_id=PeriodId(year=2026, month=run.month),
+            payment_date=date(2026, run.month, 27),
+            run=run,
+            ccnl_id="turismo-federalberghi",
+            level_code=level,
+            category=WorkerCategory.IMPIEGATO,
+            employer=EmployerProfile(headcount=Headcount(10)),
+            opening_state=PeriodState.zero(),
+            tfr_treasury_fund=False,
+            **kwargs,  # type: ignore[arg-type]
+        ),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+
+
+def _issues(result: PeriodResult) -> list[CalculationIssue]:
+    """Return the issues of the result on the minimum base.
+
+    Returns:
+        The undetermined minimum and the notice on the extra month.
+    """
+    codes = {ISSUE_CODE, EXTRA_MONTH_CODE}
+    return [i for i in result.issues if i.code in codes]
+
+
+def test_fourteenth_of_a_low_level_has_a_notice() -> None:
+    """Level 7, June: the 14th is contributed on its pay and says why.
+
+    The monthly pay of 1,412.60 is under 26 x 58.13 = 1,511.38.
+    """
+    result = _turismo("7", PayrollRun.fourteenth(2026, 6))
+    (issue,) = _issues(result)
+    pay = result.period_gross
+
+    assert _minimum(result)[1] == "extra_month"
+    assert issue.code == "inps_minimum_base_extra_month"
+    assert issue.capability == "inps_employee"
+    assert issue.status is CalculationStatus.PROVISIONAL
+    assert issue.cause is IssueCause.CONDITION
+    assert not issue.blocks
+    assert issue.source is not None
+    assert issue.message == (
+        f"the INPS base {pay} is the pay of the extra month, not raised to a "
+        f"minimum ({_LAW}); in both readings the base of this run is the "
+        f"same: {_READINGS}"
+    )
+    for decision in result.decisions:
+        if decision.capability in {"inps_employee", "inps_employer"}:
+            assert decision.reason_code == "rates_applied"
+            assert decision.amount is not None
+
+
+def test_ordinary_run_of_the_month_states_its_raise() -> None:
+    """Level 7, June: 1,412.60 is raised by 98.78 to 1,511.38."""
+    result = _turismo("7", PayrollRun.regular(2026, 6))
+    (issue,) = _issues(result)
+
+    assert _minimum(result) == (Decimal(1511), "raised_to_minimum")
+    assert not issue.blocks
+    assert issue.message == (
+        "the INPS base 1412.60 is raised by 98.78 to the minimum 1511.38 "
+        f"({_LAW}) and an extra month is paid in the same month; if it "
+        "counts toward the minimum, all or part of the raise is not due: "
+        f"{_READINGS}"
+    )
+
+
+def test_ordinary_run_of_another_month_has_no_notice() -> None:
+    """Level 7, May: raised to 1,511.38, but no extra month is paid."""
+    result = _turismo("7", PayrollRun.regular(2026, 5))
+
+    assert _minimum(result) == (Decimal(1511), "raised_to_minimum")
+    assert _issues(result) == []
+
+
+def test_ordinary_run_above_the_minimum_has_no_notice() -> None:
+    """Level 5, June: 1,590.27 needs no raise, though a 14th is paid."""
+    assert _issues(_turismo("5", PayrollRun.regular(2026, 6))) == []
+
+
+def test_adjustment_of_a_low_level_stays_undetermined() -> None:
+    """Level 7, an adjustment of June: the reading can move the month."""
+    result = _turismo("7", PayrollRun.adjustment(2026, 6))
+    (issue,) = _issues(result)
+
+    assert issue.code == ISSUE_CODE
+    assert issue.blocks
+
+
+def test_domestic_work_has_no_notice() -> None:
+    """Domestic contributions are by the hour: no minimum, no notice."""
+    result = _run(
+        "lavoro-domestico-non-convivente",
+        "A",
+        weekly_hours=WeeklyHours(Decimal(20)),
+        contributable_hours=ContributableHours(Decimal(80)),
+    )
+    assert _issues(result) == []
