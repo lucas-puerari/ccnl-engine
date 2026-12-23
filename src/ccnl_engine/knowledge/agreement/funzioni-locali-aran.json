@@ -1359,7 +1359,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
     "verification_status": "unverified",
-    "source_hash": "54a40ec4221370eee5d2de344f4037a425b698579792e7fba4d07b652f6a772d",
+    "source_hash": "fe2d0d9cb1c305ef6f79bbd3bff51a8f72322f19f97df175aeaf57940f115572",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -1470,7 +1470,8 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -1490,13 +1491,14 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-10-12T08:35:16Z",
+              "extraction_timestamp": "2026-12-23T15:58:27Z",
               "verification_status": "verified",
               "effective_from": "2022-11-16",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-12T08:35:16Z",
-              "review_id": "2026-10-12-ai"
-            }
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:58:27Z",
+              "review_id": "2026-12-23-ai-funzioni-locali-aran-sunday-rest"
+            },
+            "note": "The Sunday of who rests on another day is a 'giorno festivo'. The CCNL does not define the word, but art. 30 c. 5 (PDF p. 42) pays the 'turno festivo' 30% and, apart, the 'turno festivo infrasettimanale' 100%: the plain word covers the Sundays. The Ministry of the Interior (opinion of 30 May 2003, dait.interno.gov.it/pareri/12677) calls 'turno festivo' the Sunday of a shift worker who rests on another day. The other reading, the weekday rate of 15% and 30% at night, is not applied."
           }
         },
         {
@@ -1514,7 +1516,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday"
+            "night_holiday",
+            "night_sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -1534,13 +1537,14 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-10-12T08:35:16Z",
+              "extraction_timestamp": "2026-12-23T15:58:27Z",
               "verification_status": "verified",
               "effective_from": "2022-11-16",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-12T08:35:16Z",
-              "review_id": "2026-10-12-ai"
-            }
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:58:27Z",
+              "review_id": "2026-12-23-ai-funzioni-locali-aran-sunday-rest"
+            },
+            "note": "The Sunday of who rests on another day is a 'giorno festivo'. The CCNL does not define the word, but art. 30 c. 5 (PDF p. 42) pays the 'turno festivo' 30% and, apart, the 'turno festivo infrasettimanale' 100%: the plain word covers the Sundays. The Ministry of the Interior (opinion of 30 May 2003, dait.interno.gov.it/pareri/12677) calls 'turno festivo' the Sunday of a shift worker who rests on another day. The other reading, the weekday rate of 15% and 30% at night, is not applied."
           }
         }
       ],
@@ -2332,6 +2336,27 @@
         "findings": [
           "Confirmed: art. 39 c. 9 names 'il rateo della tredicesima mensilità maturato'.",
           "Not verifiable on this text: the monthly pay of art. 74 of the CCNL of 2022 and the TFR items the clause sends to. Silent on the indemnity in the TFR base: out of it, as the file has it by default."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-funzioni-locali-aran-sunday-rest",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The Sunday of a worker who rests on another day: art. 30 c. 5 (PDF p. 42) and art. 32 c. 5 (PDF p. 43), page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2023/10/CCNL-Comparto-Funzioni-Locali-2019-2021-16.11.2022.pdf",
+            "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+          }
+        ],
+        "findings": [
+          "The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday; it takes the festive rate: 30%, at night 50%."
         ]
       }
     ],

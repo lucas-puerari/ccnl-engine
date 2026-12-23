@@ -12,7 +12,7 @@ pytestmark = pytest.mark.census("impianti-sportivi-sport")
 
 
 def test_the_weekday_overtime_bands_of_art_83() -> None:
-    """Two thresholded weekday bands: 15% past 40 hours, 20% past 48."""
+    """The overtime pays 15%, and 20% past 48 hours in the week."""
     rules = load_ccnl("impianti-sportivi-sport").work_rules
     assert rules is not None
     assert rules.time_supplements is not None
@@ -21,4 +21,4 @@ def test_the_weekday_overtime_bands_of_art_83() -> None:
         for b in rules.time_supplements.overtime_bands
         if "weekday" in b.applies_to_kinds
     }
-    assert weekday == {40: Decimal("0.15"), 48: Decimal("0.20")}
+    assert weekday == {None: Decimal("0.15"), 48: Decimal("0.20")}

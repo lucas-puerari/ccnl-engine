@@ -650,6 +650,23 @@
       "remediation": "Collect a variant-specific pytest node proving the quoted value and eligibility."
     },
     {
+      "id": "overtime_sunday_rest_on_another_day",
+      "institute": "overtime",
+      "variant": "sunday_rest_on_another_day",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 47(8), PDF p. 70; art. 106(4)(5), PDF p. 150"
+      },
+      "discriminant": "OvertimeEvent.kind",
+      "rule": "work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_public_sector_text.py::test_the_sunday_overtime_of_the_public_sector[sanita-aran]"
+      ],
+      "remediation": "Recheck 30%, at night 50%."
+    },
+    {
       "id": "overtime_time_bank",
       "institute": "overtime",
       "variant": "time_bank",
