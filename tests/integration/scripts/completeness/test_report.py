@@ -208,7 +208,7 @@ def test_the_bundle_totals_match_the_evidence_snapshot() -> None:
     )
     opened = sum(map(len, evidence.open_limitations.values()))
     assert built.open_limitations + before == opened
-    assert len(built.rows) == 136
+    assert len(built.rows) == 137
     assert built.census_errors == ()
 
 
@@ -453,6 +453,7 @@ def test_the_complete_ccnls() -> None:
         "metalmeccanico-confimi-pmi",
         "metalmeccanico-federmeccanica",
         "multiservizi-anip",
+        "multiservizi-cooperative-confapi",
         "noleggio-autobus-conducente-anav",
         "occhiali-occhialeria-industria",
         "ooss-unsic-confsal",
@@ -516,7 +517,7 @@ def test_strict_fails_on_open_work(
     monkeypatch.setattr(report, "OUTPUT", tmp_path / "completeness.md")
 
     assert report.main(["--strict"]) == 1
-    assert "open: 130." in capsys.readouterr().out
+    assert "open: 131." in capsys.readouterr().out
 
 
 def test_check_and_strict_modes(
@@ -533,7 +534,7 @@ def test_check_and_strict_modes(
     assert report.main(["--check"]) == 0
     assert report.main(["--check", "--strict"]) == 1
     assert (
-        "Complete: 6/136 CCNLs; complete except declared residuals: 0; open: 130."
+        "Complete: 6/137 CCNLs; complete except declared residuals: 0; open: 131."
         in capsys.readouterr().out
     )
 
