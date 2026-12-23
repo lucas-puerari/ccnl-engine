@@ -1,0 +1,166 @@
+"""The notice of a new parent, of a housed worker and within the probation.
+
+No notice is owed within the probation (art. 2096 c.c.), unless the CCNL gives
+some workers one (:class:`~.models.ProbationNotice`).  A resignation in the
+protected period of a parent has the indemnities of a dismissal (D.Lgs.
+151/2001 art. 55 c. 1), unless the CCNL's workers are outside that article
+(``NoticeRules.protected_resignation_indemnity``).  A dismissal soon after the
+maternity leave may have a longer notice (``doubled_after_maternity_days``), and
+so may a worker who has a dwelling of the employer (``housed_bands``).
+"""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from ccnl_engine.employment.period.inputs import TerminationCause
+from ccnl_engine.termination.notice.band.models import NoticeBand
+from ccnl_engine.termination.notice.types import NoticeStart
+from ccnl_engine.termination.notice.workdays import period_of
+
+if TYPE_CHECKING:
+    from ccnl_engine.employment.lodging.inputs import ServiceLodging
+    from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
+    from ccnl_engine.termination.notice.models import NoticeRules
+    from ccnl_engine.termination.notice.rules import NoticePeriod
+    from ccnl_engine.termination.notice.services import NoticeTerms
+
+__all__ = [
+    "PROBATION",
+    "PROTECTED_RESIGNATION",
+    "after_maternity",
+    "housed_notice",
+    "in_probation",
+    "nil_reason",
+    "probation_period",
+    "probation_role_unknown",
+]
+
+#: Reason of a nil decision within the probation.
+PROBATION = "notice_not_owed_in_probation"
+#: Reason of a nil decision on a protected resignation without an indemnity.
+PROTECTED_RESIGNATION = "notice_not_owed_protected_resignation"
+
+
+def housed_notice(
+    rules: NoticeRules | None, lodging: ServiceLodging | None
+) -> NoticeRules | None:
+    """Return the notice of a worker who has an independent dwelling.
+
+    Lavoro domestico art. 40 c. 3: "Per i portieri privati, custodi di villa ed
+    altri dipendenti che usufruiscono con la famiglia di alloggio indipendente
+    di proprietà del datore di lavoro, e/o messo a disposizione dal medesimo".
+
+    Returns:
+        ``rules`` with its ``housed_bands`` in place of its bands, not doubled
+        after a maternity leave, when ``Employment.service_lodging`` states a
+        lodging; else ``rules``.
+    """
+    if rules is None or lodging is None or not rules.housed_bands:
+        return rules
+    update = {"bands": rules.housed_bands, "doubled_after_maternity_days": None}
+    return rules.model_copy(update=update)
+
+
+def in_probation(event: NoticeIndemnityEvent, terms: NoticeTerms) -> bool:
+    """Whether the act was received within the stated probation.
+
+    Returns:
+        ``True`` when ``probation_until`` is stated and the act falls on or
+        before it.
+    """
+    until = terms.probation_until
+    return until is not None and event.received_on <= until
+
+
+def _probation_notice(terms: NoticeTerms, cause: TerminationCause) -> bool:
+    """Return whether the CCNL may owe a notice within the probation.
+
+    Returns:
+        ``True`` on a dismissal without just cause under a CCNL with the
+        clause, for a worker who holds its role or states no roles.
+    """
+    clause = None if terms.rules is None else terms.rules.probation_notice
+    return (
+        clause is not None
+        and cause is TerminationCause.DISMISSAL
+        and terms.just_cause is False
+        and (terms.roles is None or clause.role in terms.roles)
+    )
+
+
+def nil_reason(
+    event: NoticeIndemnityEvent, terms: NoticeTerms, cause: TerminationCause
+) -> str | None:
+    """Return why neither party owes the notice, whatever the band.
+
+    Returns:
+        The reason of the nil decision, ``None`` when the notice of the CCNL
+        is to be read.
+    """
+    if in_probation(event, terms) and not _probation_notice(terms, cause):
+        return PROBATION
+    if (
+        cause is TerminationCause.RESIGNATION
+        and terms.protected_parent
+        and terms.just_cause is not True
+        and terms.rules is not None
+        and not terms.rules.protected_resignation_indemnity
+    ):
+        return PROTECTED_RESIGNATION
+    return None
+
+
+def probation_role_unknown(event: NoticeIndemnityEvent, terms: NoticeTerms) -> bool:
+    """Return whether the notice within the probation needs the roles.
+
+    Returns:
+        ``True`` on an act within the probation of a worker whose roles are
+        not stated; the caller has ruled out :func:`nil_reason`.
+    """
+    return in_probation(event, terms) and terms.roles is None
+
+
+def probation_period(
+    event: NoticeIndemnityEvent, terms: NoticeTerms, cause: TerminationCause
+) -> NoticePeriod | None:
+    """Return the notice of a dismissal within the probation, if any.
+
+    The caller has ruled out :func:`nil_reason`.
+
+    Returns:
+        The calendar days of the clause from the day after the act;
+        ``None`` without the clause or after the probation.
+    """
+    clause = None if terms.rules is None else terms.rules.probation_notice
+    if clause is None or not in_probation(event, terms):
+        return None
+    band = NoticeBand(levels=(terms.level,), causes=(cause,), days=clause.days)
+    return period_of(
+        band, event.received_on, NoticeStart.DAY_AFTER, None, terms.holidays, ()
+    )
+
+
+def after_maternity(
+    band: NoticeBand, event: NoticeIndemnityEvent, terms: NoticeTerms
+) -> NoticeBand:
+    """Return the band of a dismissal soon after the maternity leave.
+
+    Lavoro domestico art. 40 c. 2: "I termini di preavviso di cui al comma
+    precedente saranno raddoppiati nell'eventualità in cui il datore di lavoro
+    intimi il licenziamento prima del trentunesimo giorno successivo al
+    termine del congedo per maternità".  The terms of the clause before it are
+    those of every worker, not of a housed one (:func:`housed_notice`).
+
+    Returns:
+        ``band`` with twice its months and days when the act is received
+        within the days of the clause after the end of the leave the event
+        states; else ``band``.
+    """
+    days = None if terms.rules is None else terms.rules.doubled_after_maternity_days
+    ended = event.maternity_leave_ended_on
+    if days is None or ended is None:
+        return band
+    if (event.received_on - ended).days > days:
+        return band
+    return band.model_copy(update={"months": band.months * 2, "days": band.days * 2})

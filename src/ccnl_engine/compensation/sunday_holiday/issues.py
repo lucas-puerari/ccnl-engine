@@ -1,25 +1,39 @@
-"""The patron saint holiday option: its missing choice.
+"""The missing facts of the holiday quota: the patron option and the section.
 
 An employer that replaces the patron saint holiday with permits (Logistica
 Confetra art. 60 c. 7) is owed hours the leave accrual credits on the
 patron day (:mod:`ccnl_engine.leave.accrual.patron`).
+
+A CCNL can pay the coincidences of the holidays by the section of the
+employer: Logistica art. 60 c. 2 a 22nd of the pay for a Saturday, a Sunday
+or another holiday, art. 71 c. 2 (Sezione seconda) a 26th for a Sunday only.
 """
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.sunday_holiday.coincidence import patron_day
 from ccnl_engine.compensation.sunday_holiday.rules import clause_of, employed, rest_day
-from ccnl_engine.compensation.sunday_holiday.services import CAPABILITY
+from ccnl_engine.compensation.sunday_holiday.services import (
+    CAPABILITY,
+    sunday_holiday,
+)
+from ccnl_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
 from ccnl_engine.employer.option.models import PATRON_PERMITS
 from ccnl_engine.employer.option.rules import option_issue, option_unknown
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationIssue
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["patron_option_issue"]
+__all__ = ["patron_option_issue", "sunday_holiday_issues"]
+
+_SECTION_FACT = "legacy_section_applicable"
 
 
 def patron_option_issue(ctx: RunContext) -> CalculationIssue | None:
@@ -50,3 +64,51 @@ def patron_option_issue(ctx: RunContext) -> CalculationIssue | None:
         CAPABILITY,
         "the coincidence quota of the patron saint holiday is left out",
     )
+
+
+def _section_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Return the missing-fact issue of a quota that depends on the section.
+
+    Returns:
+        An incomplete issue when the employer does not state its section and
+        the clause of the legacy one would pay another amount in the run;
+        ``None`` when it states it or both clauses pay the same.
+    """
+    clause = clause_of(ctx)
+    employer = ctx.request.employer
+    if (
+        clause is None
+        or clause.legacy_section is None
+        or employer.legacy_section_applicable is not None
+    ):
+        return None
+    legacy = replace(employer, legacy_section_applicable=True)
+    other = replace(ctx, request=replace(ctx.request, employer=legacy))
+    # The pay of ``other`` still holds the elements of the section in force: its
+    # quota only tells that the clauses differ, and is not an amount to show.
+    paid = sunday_holiday(ctx).amount
+    if paid == sunday_holiday(other).amount:
+        return None
+    return CalculationIssue(
+        code="missing_fact",
+        capability=CAPABILITY,
+        message=(
+            "the CCNL pays the holidays of the month on a Saturday, a Sunday "
+            "or another holiday by the section of the employer "
+            f"(EmployerProfile.{_SECTION_FACT}), which is not stated: the run "
+            f"pays {paid}, the quota of the section in force, where the legacy "
+            "one owes another amount or none"
+        ),
+        status=CalculationStatus.INCOMPLETE,
+        fact=_SECTION_FACT,
+        cause=IssueCause.FACT,
+    )
+
+
+def sunday_holiday_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
+    """Return the missing facts of the holiday quota of the run.
+
+    Returns:
+        The patron option and the section issues, ``None`` where absent.
+    """
+    return patron_option_issue(ctx), _section_issue(ctx)

@@ -97,7 +97,9 @@ def with_subsector(
     Args:
         ccnl: The CCNL of the run.
         subsector: ``EmployerProfile.subsector``.
-        category: Category of the worker, ``None`` when not known.
+        category: Category of the worker, ``None`` when not known: no band
+            for some categories then stays, and the run asks for the category
+            (:mod:`~ccnl_engine.working_time.category.services`).
         level_code: ``Employment.level_code``, checked against the
             sub-sectors its level exists in; ``None`` skips the check.
 
@@ -108,9 +110,8 @@ def with_subsector(
         has a main sector, which a run stating none belongs to.
 
     Raises:
-        InvalidInputError: When ``subsector`` is not one the CCNL names, the
-            level exists only for other sub-sectors, or the bands differ by
-            category and ``category`` is not known.
+        InvalidInputError: When ``subsector`` is not one the CCNL names, or
+            the level exists only for other sub-sectors.
     """
     known = subsectors_of(ccnl)
     if subsector is not None and subsector not in known:
@@ -137,12 +138,6 @@ def with_subsector(
     ):
         return ccnl, False
     stated, main = stated_subsector(bands, subsector)
-    if category is None and any(b.categories and stated in b.subsectors for b in bands):
-        msg = (
-            f"the overtime of sub-sector {stated!r} of {ccnl.meta.ccnl_id} "
-            "differs by category: state Employment.category"
-        )
-        raise InvalidInputError(msg, field="Employment.category", feature="overtime")
     sector_rule = rules.subsector_rules.get(stated or "")
     hourly_update: dict[str, object] = {}
     if sector_rule is not None and sector_rule.hourly_minimum_by_level:

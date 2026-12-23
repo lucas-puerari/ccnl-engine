@@ -231,3 +231,15 @@ def test_the_service_percentage_and_its_fourteenth_are_payable() -> None:
         "service_percentage": ("base_salary",),
         "service_percentage.fourteenth_share": ("base_salary",),
     }
+
+
+def test_the_rise_of_the_hourly_rates_is_payable() -> None:
+    """Pubblici esercizi art. 164 c. 4 has its own record."""
+    hourly = {"provenance": _RECORD, "subsector_rise": {"provenance": _RECORD}}
+    paths = [
+        rule.path
+        for rule in ccnl_rules("x.json", {"parameters": {"hourly_pay": hourly}})
+        if rule.path.startswith("hourly_pay")
+    ]
+
+    assert paths == ["hourly_pay", "hourly_pay.subsector_rise"]

@@ -15,6 +15,7 @@ from ccnl_engine.compensation.change.rules import (
 from ccnl_engine.compensation.element.services import _resolve_chain
 from ccnl_engine.compensation.entry.step.rules import step_started_on
 from ccnl_engine.compensation.seasonal.rules import with_seasonal_supplement
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.contract.types import Permanent
 from ccnl_engine.employment.lodging.chain import with_lodging
 from ccnl_engine.pay_item.services import _hours_value
@@ -29,6 +30,7 @@ from ccnl_engine.seniority.freeze.rules import (
     months_without_freeze,
 )
 from ccnl_engine.seniority.services import seniority_months_at
+from ccnl_engine.working_time.flat_pay.rules import job_shared
 
 if TYPE_CHECKING:
     from datetime import date
@@ -38,7 +40,6 @@ if TYPE_CHECKING:
         ApprenticeshipScaling,
         MonthlyPayChain,
     )
-    from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.extra_month.models import ExtraMonthAccrual
     from ccnl_engine.period.context.agreement.services import RunContract
     from ccnl_engine.period.requests import PeriodCalculationRequest
@@ -54,6 +55,44 @@ def base_chain(
     part_time: bool = True,
 ) -> tuple[MonthlyPayChain, ApprenticeshipScaling | None]:
     """Return the pay chain of a regular month for the worker.
+
+    A level can pay its seniority increments by category only (Servizi
+    postali art. 35).  A worker of unknown category then has the increments
+    that operai and impiegati share, none when they differ
+    (``MonthlyPayChain.seniority_by_category``).  ``part_time`` false leaves
+    the chain at full time whatever the weekly hours.
+
+    Returns:
+        The chain before any extra-month adjustment, and the apprenticeship
+        scaling applied to it.
+    """
+    increments = contract.ccnl.parameters.seniority_increments
+    if (
+        worker_category is not None
+        or request.seniority is None
+        or not increments.requires_category(contract.level.code)
+    ):
+        return _category_chain(request, contract, worker_category, part_time=part_time)
+    operaio, impiegato = (
+        _category_chain(request, contract, category, part_time=part_time)
+        for category in (WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO)
+    )
+    if operaio == impiegato:
+        return operaio
+    chain, scaling = _category_chain(
+        replace(request, seniority=None), contract, None, part_time=part_time
+    )
+    return replace(chain, seniority_by_category=True), scaling
+
+
+def _category_chain(
+    request: PeriodCalculationRequest,
+    contract: RunContract,
+    worker_category: WorkerCategory | None,
+    *,
+    part_time: bool,
+) -> tuple[MonthlyPayChain, ApprenticeshipScaling | None]:
+    """Return the pay chain of a regular month in one category.
 
     A worker who converted the seniority increments into fund
     contributions is paid only those matured by the request, frozen
@@ -128,6 +167,7 @@ def base_chain(
             )
         ),
     )
+    chain = job_shared(chain, contract.ccnl, request.weekly_hours)
     chain = with_seasonal_supplement(chain, contract.ccnl, request)
     lodging = request.service_lodging
     return with_lodging(chain, lodging, contract.tctx.competence), scaling

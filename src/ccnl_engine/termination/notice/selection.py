@@ -14,6 +14,11 @@ from ccnl_engine.event.handlers import EventEffect
 from ccnl_engine.termination.notice.apprentice.rules import apprentice_end_period
 from ccnl_engine.termination.notice.deferral.rules import deferred
 from ccnl_engine.termination.notice.fixed_term.rules import held_to_term
+from ccnl_engine.termination.notice.protection.rules import (
+    after_maternity,
+    probation_period,
+    probation_role_unknown,
+)
 from ccnl_engine.termination.notice.service.rules import service_band
 from ccnl_engine.termination.notice.workdays import period_of
 from ccnl_engine.types import present
@@ -62,8 +67,8 @@ def _unstated(
 
     The role is asked when a band of the level for ``cause`` is for roles;
     the weekly hours when some band is for some hours; the category when
-    every band of the level for ``cause`` is for some; the training hours on
-    a resignation the training of the level lengthens; the term of a
+    every band open to the worker is for some; the training hours on a
+    resignation the training of the level lengthens; the term of a
     fixed-term contract the notice may not run past.
 
     Returns:
@@ -145,7 +150,7 @@ def _unstated(
             "term_ends_on",
         ),
         (
-            terms.category is None and _by_category(rules, terms.level, cause),
+            terms.category is None and _by_category(rules, terms, cause),
             "notice_category_unknown",
             (
                 "the CCNL sets the notice of the level by the category of the "
@@ -164,14 +169,26 @@ def _unstated(
     )
 
 
-def _by_category(rules: NoticeRules, level: str, cause: TerminationCause) -> bool:
-    """Return whether every band of ``level`` for ``cause`` names categories.
+def _by_category(
+    rules: NoticeRules, terms: NoticeTerms, cause: TerminationCause
+) -> bool:
+    """Return whether every band open to the worker for ``cause`` names categories.
+
+    A band of a role the worker does not hold is not open to him (Vetro art.
+    73: the qualifica speciale of level E beside its operai and impiegati).
 
     Returns:
         ``True`` when the level has bands for ``cause`` and each is for some
         categories (Tabacco art. 39: level 3B holds impiegati and operai).
     """
-    mine = [b for b in rules.bands if level in b.levels and cause in b.causes]
+    held = terms.roles or frozenset()
+    mine = [
+        b
+        for b in rules.bands
+        if terms.level in b.levels
+        and cause in b.causes
+        and (not b.roles or not held.isdisjoint(b.roles))
+    ]
     return bool(mine) and all(b.categories for b in mine)
 
 
@@ -246,9 +263,20 @@ def _employer_period(
     """Return the notice the employer owes and the service it is read on.
 
     Returns:
-        The notice at the end of an apprenticeship (no service read), else
-        that of the band of the service, or the effect of a missing fact.
+        The notice within the probation or at the end of an apprenticeship
+        (no service read), else that of the band of the service, or the
+        effect of a missing fact.
     """
+    if probation_role_unknown(event, terms):
+        return _issue(
+            "notice_probation_role_unknown",
+            "the CCNL gives some workers a notice within the probation, by a "
+            "role (Employment.roles) which is not stated",
+            fact="roles",
+        )
+    on_probation = probation_period(event, terms, cause)
+    if on_probation is not None:
+        return on_probation, "probation"
     special = apprentice_end_period(event, terms, cause, ended)
     if special is not None:
         return special, "apprentice_end"
@@ -256,6 +284,7 @@ def _employer_period(
     if isinstance(found, EventEffect):
         return found
     band, months = found
+    band = after_maternity(band, event, terms)
     starts = present(terms.rules).start_of(band, event.received_on)
     period = deferred(
         lambda day: period_of(

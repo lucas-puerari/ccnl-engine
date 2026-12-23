@@ -81,8 +81,8 @@ class RunContract:
     ``provincial_unknown`` and ``premium_unknown`` mark elements awaiting
     employer replacement facts, ``option_unstated`` the elements left to an
     employer option not stated. ``sector_unknown`` marks INPS alternatives.
-    ``territorial_gap`` and ``territorial_unpriced`` mark a provincial table
-    not applied and its elements left out.
+    ``territorial_gap`` and ``territorial_unpriced`` mark a provincial table not
+    applied, ``by_category`` the CCNL of each category a premium may ask for.
     """
 
     ccnl: CCNL
@@ -98,6 +98,7 @@ class RunContract:
     territorial_gap: TerritorialGap | None = None
     territorial_unpriced: tuple[str, ...] = ()
     option_unstated: tuple[tuple[str, str], ...] = ()
+    by_category: tuple[tuple[WorkerCategory, CCNL], ...] = ()
 
 
 def _category(ccnl: CCNL, request: PeriodCalculationRequest) -> WorkerCategory | None:
@@ -122,8 +123,7 @@ def load_contract(
 
     Raises:
         UnknownLevelError: When the CCNL has no level ``request.level_code``.
-        InvalidInputError: When the requested level has expired at competence,
-            or the employer states an option the CCNL does not offer.
+        InvalidInputError: On an expired level or an option of another CCNL.
     """
     period_id = request.period_id
     base = week.with_level_divisor(

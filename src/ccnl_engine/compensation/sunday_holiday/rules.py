@@ -185,12 +185,16 @@ def clause_of(ctx: RunContext) -> SundayHolidayPay | None:
     """Return the Sunday holiday clause of the worker of the run.
 
     Returns:
-        The clause of the worker's category when the CCNL has one, the CCNL
-        clause otherwise; ``None`` without a clause, or for an unknown
-        category on a CCNL that pays the categories apart.
+        The clause of the legacy section for an employer of it, else of the
+        worker's category when the CCNL has one, the CCNL clause otherwise;
+        ``None`` without a clause, or for an unknown category on a CCNL
+        that pays the categories apart.
     """
     rules = ctx.contract.ccnl.work_rules
     clause = None if rules is None else rules.sunday_holidays
+    legacy = None if clause is None else clause.legacy_section
+    if legacy is not None and ctx.request.employer.legacy_section_applicable:
+        return legacy
     if clause is None or not clause.by_category:
         return clause
     category = ctx.worker_category

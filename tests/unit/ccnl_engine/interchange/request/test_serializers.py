@@ -75,6 +75,7 @@ from ccnl_engine.employment.period.inputs import (
 )
 from ccnl_engine.employment.rest_day.inputs import Weekday
 from ccnl_engine.employment.rota.inputs import Rota
+from ccnl_engine.employment.sharing.inputs import SharedWeeklyHours
 from ccnl_engine.employment.spell.models import EmploymentSpell
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.event.facade import WorkEvent
@@ -519,6 +520,8 @@ def _public_employee() -> PeriodInput:
         pension_fund=NoPensionFund(),
         public_end_of_service=next(iter(PublicEndOfService)),
         tfr_treasury_fund=None,
+        weekly_hours=SharedWeeklyHours(Decimal(15), job_hours=Decimal(30)),
+        work_pattern=None,
         service_lodging=ServiceLodging(
             heating=LodgingHeating.SUBSTITUTE, cadastral_income=Decimal(1)
         ),

@@ -64,6 +64,7 @@ def _prorate(
         "hourly_pay_elements": None,
         "paid_holiday_days": None,
         "events": (),
+        "employer": SimpleNamespace(subsector=None),
         **fields,
     }
     request = cast("Any", SimpleNamespace(**values))

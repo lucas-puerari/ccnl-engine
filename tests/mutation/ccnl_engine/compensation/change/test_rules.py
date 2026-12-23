@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -86,6 +87,23 @@ def _chain(base: str, **allowances: str) -> MonthlyPayChain:
         seniority=Decimal(0),
         allowances=tuple((_allowance(k), Decimal(v)) for k, v in allowances.items()),
     )
+
+
+@pytest.mark.parametrize(
+    ("first", "last"), [(True, False), (False, True), (False, False)]
+)
+def test_a_part_that_waits_for_the_category_marks_the_month(
+    first: bool, last: bool
+) -> None:
+    """Increments left out of one part of the month are left out of the month."""
+    one = replace(_chain("300"), seniority_by_category=first, limitations=("one",))
+    two = replace(_chain("600"), seniority_by_category=last, limitations=("two",))
+    asked = first or last
+
+    assert blended(one, two, _SHARE).seniority_by_category is asked
+    mixed = blended_segments(((one, 1 - _SHARE), (two, _SHARE)))
+    assert mixed.seniority_by_category is asked
+    assert mixed.limitations == ("two",)
 
 
 def test_an_amount_equal_on_both_levels_is_not_split() -> None:

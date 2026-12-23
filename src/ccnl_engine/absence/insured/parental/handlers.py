@@ -6,9 +6,8 @@ c.c. keeps in the TFR base only the absences of art. 2110 c.c. and the
 wage integration.  It pays back the INPS indemnity of each day at its
 rate (art. 34 D.Lgs. 151/2001), on the pay of the month before the leave
 (art. 23), advanced by the employer and posted as ``maternity_item``.
-A configured CCNL rule supplements eligible days up to its cap. Where the
-maternity rule explicitly covers parental leave in the sixth month of absence,
-its target also applies to days in the thirty-day window after compulsory leave.
+A CCNL rule supplements eligible days up to its cap; a maternity rule that covers
+parental leave in the sixth month also applies in the thirty days after it.
 """
 
 from __future__ import annotations
@@ -37,6 +36,7 @@ from ccnl_engine.absence.insured.parental.top_up import (
     sixth_month_integration,
     top_up_integration,
 )
+from ccnl_engine.absence.insured.parental.unpaid.handlers import post_unpaid_leave
 from ccnl_engine.absence.insured.posting.services import post_lines
 from ccnl_engine.absence.insured.rules import InsuredPay
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
@@ -130,13 +130,14 @@ def _handle_parental_leave(
     """Pay the days of the parental leave in the month of the run.
 
     Returns:
-        The items, entries, base deltas, decision, issues and limitations of
-        the leave.
+        The items, deltas, decision, issues and limitations of the leave.
     """
     terms = ctx.insured
     span = _span(event, terms, PARENTAL)
     if terms is None or terms.pay is None:
         return _no_quota(PARENTAL)
+    if terms.rules is not None and terms.rules.parental_unpaid is not None:
+        return post_unpaid_leave(PARENTAL, terms, terms.pay, span, ctx)
     rates = terms.rates.parental
     days = allocate(event, rates)
     base = leave_base(
@@ -244,8 +245,7 @@ def _parental_limitations(
     """Keep the base and parental leave limitations on the covered days.
 
     Returns:
-        Limitations of the run's portion of the parental leave, and the
-        missing fact of an unstated income past the indemnified months.
+        Limitations of the days, and the missing income past the paid months.
     """
     limitations = [*base]
     issue, unpublished = income_check(days.rates, in_span, income, PARENTAL)

@@ -287,11 +287,16 @@ def _hourly_rules(file: str, hourly: object) -> Iterator[PayableRule]:
     """Yield the hourly pay of a CCNL and its percentages on the hours.
 
     Yields:
-        One ``base_salary`` rule for the clause and one per percentage.
+        One ``base_salary`` rule for the clause, one for the rise of its
+        rates in some sub-sectors and one per percentage.
     """
     if not isinstance(hourly, dict):
         return
     yield _rule(file, "hourly_pay", ("base_salary",), hourly.get("provenance"))
+    rise = hourly.get("subsector_rise")
+    if isinstance(rise, dict):
+        path = "hourly_pay.subsector_rise"
+        yield _rule(file, path, ("base_salary",), rise.get("provenance"))
     percentages = hourly.get("percentages")
     for entry in percentages if isinstance(percentages, list) else []:
         path = f"hourly_pay.percentages[{entry.get('code')}]"

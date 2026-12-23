@@ -186,9 +186,11 @@ class TestSecondPdRPartialPlafond:
     """second PdR with partially consumed plafond."""
 
     def test_first_pdr_fully_eligible(self) -> None:
-        """First 3,000 EUR PdR, 284.70 INPS at 9.49%: 2,715.30 eligible, 27.15 tax.
+        """First 3,000 EUR PdR, 287.45 of INPS: 2,712.55 eligible, 27.13 tax.
 
-        AdE circ. 28/E/2016 par. 1.4: the PdR is taken net of its INPS.
+        AdE circ. 28/E/2016 par. 1.4: the PdR is taken net of its INPS.  The
+        run pays 494.22 on 5,158.26, 9.49% and the additional 1% past the
+        threshold: the PdR takes 3,000 / 5,158 of it.
         """
         bonus = BonusEvent(
             event_date=date(_YEAR, 1, 15),
@@ -201,11 +203,11 @@ class TestSecondPdRPartialPlafond:
             resolver=bundled_policies(),
         )
         sub_tax = _sum_account(result, AccountKind.SUBSTITUTE_TAX)
-        assert sub_tax == Decimal("27.15")
-        assert result.closing_state.cash.fringe.pdr == Decimal("2715.30")
+        assert sub_tax == Decimal("27.13")
+        assert result.closing_state.cash.fringe.pdr == Decimal("2712.55")
 
     def test_second_pdr_only_headroom_eligible(self) -> None:
-        """Second 3,000 EUR PdR: 2,284.70 of headroom left, sub_tax = 22.85."""
+        """Second 3,000 EUR PdR: 2,287.45 of headroom left, sub_tax = 22.87."""
         bonus1 = BonusEvent(
             event_date=date(_YEAR, 1, 15),
             amount=Decimal("3000.00"),
@@ -228,9 +230,9 @@ class TestSecondPdRPartialPlafond:
             resolver=bundled_policies(),
         )
         sub_tax = _sum_account(r2, AccountKind.SUBSTITUTE_TAX)
-        assert sub_tax == Decimal("22.85"), (
-            f"Expected 22.85 (2,284.70 EUR * 1%); got {sub_tax}. "
-            "Only 2,284.70 EUR headroom remains after the first period."
+        assert sub_tax == Decimal("22.87"), (
+            f"Expected 22.87 (2,287.45 EUR * 1%); got {sub_tax}. "
+            "Only 2,287.45 EUR headroom remains after the first period."
         )
         assert r2.closing_state.cash.fringe.pdr == Decimal("5000.00")
 
