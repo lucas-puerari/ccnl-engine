@@ -88,6 +88,17 @@ class MonthPay:
         chain = self.chain
         return chain.base + chain.seniority + chain.absence_total
 
+    @property
+    def outside_tfr(self) -> Decimal:
+        """Share of :attr:`monthly` the TFR base never had (Termali: the EDR)."""
+        never = (
+            v
+            for a, v in self.chain.allowances
+            if a.absence_relevant and not (a.in_kind or a.tfr_relevant)
+        )
+        out = sum(never, _ZERO)
+        return out / self.monthly if out else _ZERO
+
     def deducted(self, first: date, last: date) -> tuple[Decimal, Decimal]:
         """Return the payable units of ``first``-``last`` and their pay.
 

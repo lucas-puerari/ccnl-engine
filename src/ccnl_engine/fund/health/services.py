@@ -11,8 +11,8 @@ base taking the ``inps_base_share`` of both less the worker share (rounded
 once on the total of the funds); a fund not paid owes its elemento
 distinto, an earning in the INPS and IRPEF bases (and the TFR base when the
 CCNL says so).  Shares are per capita (one in percent follows the minimo);
-the element is pay, following the minimo unless owed in full.  Unstated
-choices are a missing fact: the owed funds are posted, the others are not.
+the element is pay, following the minimo unless owed in full.  An unstated
+choice is a missing fact: only the owed funds are posted.
 """
 
 from __future__ import annotations
@@ -91,12 +91,10 @@ def contractual_funds(ctx: RunContext) -> FundOutcome:
     """Return the shares or the elements of the funds of the run.
 
     Returns:
-        The outcome; empty when no fund of the CCNL covers the worker on
-        this run.
+        The outcome; empty when no fund of the CCNL covers the worker.
     """
-    covered = tuple(
-        f for f in ctx.contract.ccnl.parameters.health_funds if _covers(ctx, f)
-    )
+    funds = ctx.contract.ccnl.parameters.health_funds
+    covered = tuple(f for f in funds if _covers(ctx, f))
     if not covered:
         return FundOutcome()
     stated = ctx.request.employer.contractual_funds
@@ -322,7 +320,7 @@ def _unpaid(ctx: RunContext, fund: ContractualFund | None) -> ExtraMonthSettleme
 
 def _element(ctx: RunContext, fund: ContractualFund) -> ExtraMonthSettlement:
     share = fund.element_share(extra_run=ctx.run_kind in _EXTRA_KINDS)
-    if fund.alternative is None or not share:
+    if fund.alternative is None or not share or ctx.proration.idle:
         return ExtraMonthSettlement()
     monthly = _monthly(ctx, fund, fund.alternative, scaled=fund.alternative_scaled)
     amount = money(monthly * share)

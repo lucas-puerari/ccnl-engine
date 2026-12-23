@@ -105,7 +105,9 @@ di effettivo svolgimento dell'attività lavorativa, sia per i mesi non
 lavorati"): such a month posts the employer share and its solidarity, and
 does not withhold the worker share from a payslip without pay; the
 non-blocking notice `contractual_fund_share_not_withheld` names the funds,
-whose worker share the employer recovers as agreed with the worker. The
+whose worker share the employer recovers as agreed with the worker. A
+month whose absences without pay or unpaid sickness leave nothing to pay is
+such a month: the payslip is at zero, with the employer's fixed shares. The
 contractual contribution of a CCNL to its pension fund, the bilateral
 bodies and the elements are not owed in such a month. The element is pay:
 part time, a partial month and the ratei of an extra month scale it, unless

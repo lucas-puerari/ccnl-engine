@@ -26,7 +26,7 @@ full-time month), are not derived either.  Every refusal names its reason.
 
 A benefit in kind of the global pay is not cash the run paid: the deduction
 leaves it out, and the days without pay take its value off the TFR base
-(:func:`tfr_beside_deduction`).
+(:mod:`~ccnl_engine.absence.tfr.rules`).
 """
 
 from __future__ import annotations
@@ -60,7 +60,6 @@ __all__ = [
     "absence_decision",
     "paid_share_of",
     "resolve_absence",
-    "tfr_beside_deduction",
     "unpaid_part",
     "verified_rules",
 ]
@@ -166,34 +165,6 @@ def _units(
     if terms.part_time:
         return f"{name} and the day of a part-time worker is not such a quota"
     return Decimal(event.working_days), days
-
-
-def tfr_beside_deduction(event: AbsenceEvent, terms: HourlyTerms) -> Decimal:
-    """Return what an absence takes off the TFR base beside its deduction.
-
-    Lavoro domestico art. 19 c. 6: "In caso di permesso non retribuito, non è
-    dovuta l'indennità sostitutiva del vitto e dell'alloggio"; the TFR of
-    art. 41 c. 1 counts that value among the pay received.  An absence of
-    hours (``working_days`` not stated) leaves the board and lodging of its
-    day where they are.
-
-    Returns:
-        The working days at the daily quota of the benefits in kind of the
-        global pay, rounded, at most their monthly value; 0 without them,
-        without whole days or when the CCNL divides the month otherwise.
-        The part of the month (``HourlyTerms.deduction``) when the month
-        settles the deduction: its whole value for a month without pay, less
-        the pay deducted that the TFR base never had.
-    """
-    found = terms.deduction
-    if found is not None and found.amount is not None:
-        return found.in_kind - found.outside_tfr
-    rules = _rules(terms)
-    divisor = None if rules is None else DAILY_DIVISORS.get(rules.daily_divisor_method)
-    if divisor is None or event.working_days is None:
-        return Decimal(0)
-    value = sum(in_kind(terms.pay_chain).values(), Decimal(0))
-    return money(value * min(event.working_days / divisor, Decimal(1)))
 
 
 def resolve_absence(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceQuota:
