@@ -424,6 +424,27 @@
           "The clause (art. 54 c. 2) closes the pay on items of art. 68 that leave out the 13th and the 14th: the ratei the run adds are not in the contract, they rest on art. 2121 c.c. alone. Conflict between clause and law left open, as the file records.",
           "Confirmed: the TFR list of art. 84 c. 2 does not name the indemnity."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-trasporto-ferroviario-agens-notice-decision",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 54 c. 2 (PDF p. 107) and art. 68 point 1 (PDF p. 116), both on the page image: the ratei of the 13th and the 14th in the indemnity in lieu of notice.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice.provenance"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          }
+        ],
+        "findings": [
+          "The conflict between the clause and art. 2121 c.c. was left open. It is decided (the ratei stay, maintainer decision of 2026-12-23) and the reading not taken is in the provenance with its amount. No amount changes: the run paid the ratei already."
+        ]
       }
     ]
   },
@@ -3194,7 +3215,7 @@
     "effective_until": "2026-12-31",
     "source": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "993d025120df95da7a85eeb4ecc454ad0127cf9b6c572d54c4ea5c801c6bc2f7",
+    "source_hash": "dfc79889889b4f1cf89e4719633c987b4699aae554aa98660ab8b1d81e72741c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3764,7 +3785,7 @@
           "section": "Art. 54, tabella Livelli professionali / Durata",
           "quote": "Livelli professionali Durata \nQuadri - A 4 mesi \nB - C 3 mesi \nD-E-F 2 mesi"
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice. C. 2 pays 'la retribuzione di cui al punto 1.1 e alle lettere c) e d) del punto 1.2 dell'art. 68', and the 13th and the 14th are letters a) and b) of that point 1.2 (p. 116): the clause leaves them out. The run pays their ratei: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th and the 14th are such pay. The clause and the law do not agree and no decision settles it: by the clause alone the indemnity is twelve fourteenths of the amount paid. Art. 84 c. 2 (p. 135) lists the items of the TFR base, without the indemnity: tfr_base false read from that list.",
+        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice. Art. 54 c. 2 (PDF p. 107, read on the page image): 'La parte recedente che risolve il rapporto di lavoro senza l'osservanza dei termini di preavviso di cui sopra deve corrispondere all'altra un'indennità pari all'importo della retribuzione di cui al punto 1.1 e alle lettere c) e d) del punto 1.2 dell'art. 68 (Retribuzione) del presente CCNL per il periodo di mancato preavviso, ovvero per il periodo di preavviso non compiuto.' The 13th and the 14th are letters a) and b) of that point 1.2 (PDF p. 116, page image): the clause does not name them. Reading taken, maintainer decision of 2026-12-23: the indemnity keeps the ratei of the 13th and of the 14th, because art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the two extra months are such pay. The other reading takes the list of the clause as closed and pays twelve fourteenths: at level C1, three months in March 2026, 6171.90 EUR in place of 7200.55. Art. 84 c. 2 (p. 135) lists the items of the TFR base, without the indemnity: tfr_base false read from that list.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
