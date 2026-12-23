@@ -530,11 +530,14 @@
         "section": "Articolo 96"
       },
       "discriminant": "early_closure",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:fixed_term",
+      "rule": "work_rules.notice.fixed_term_end",
       "calculation": "fixed_term",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Articolo 96 (\"un indennizzo pari alla metà della retribuzione\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.notice (ordinary termination only); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_fixed_term_end_text.py::test_collective_catering_pays_half_on_a_seasonal_closure[ordinary]",
+        "tests/knowledge/ccnl_engine/termination/test_fixed_term_end_text.py::test_collective_catering_pays_half_on_a_seasonal_closure[seasonal]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 89 c. 1 and 96 c. 1 (2018 text, pp. 85 and 87) when the text changes. The indemnity is in the INPS base (maintainer decision, 2026-12-23)"
     },
     {
       "id": "fixed_term_early_termination",
@@ -545,11 +548,13 @@
         "section": "Articolo 97"
       },
       "discriminant": "early_termination",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:fixed_term",
+      "rule": "work_rules.notice.fixed_term_end",
       "calculation": "fixed_term",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Articolo 97 (\"il personale avrà diritto ad una indennità pari all’ammontare della retribuzione\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.notice (ordinary termination only); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_fixed_term_end_text.py::test_collective_catering_pays_the_term_left"
+      ],
+      "remediation": "Recheck the linked test against art. 97 c. 1 (2018 text, p. 88) when the text changes. The indemnity is in the INPS base (maintainer decision, 2026-12-23)"
     },
     {
       "id": "fixed_term_proportional_accrual",

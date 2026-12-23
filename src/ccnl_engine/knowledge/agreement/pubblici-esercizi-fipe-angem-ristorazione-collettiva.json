@@ -632,6 +632,41 @@
           "review_id": "2026-12-13-gpt-pubblici-esercizi-fipe-angem-ristorazione-collettiva-fourteenth-july"
         }
       }
+    },
+    "employer_options": {
+      "seasonal_business": {
+        "choices": [
+          "ordinary",
+          "seasonal"
+        ],
+        "default": "ordinary",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fipe-ccnl-2018-02-08",
+              "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+              "published_on": "2018-02-08",
+              "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+            },
+            "page": "85",
+            "section": "Titolo IV, Capo IV, Art. 89 c. 1 - Stagionalità",
+            "quote": "(1) Si considerano aziende di stagione quelle che osservano, nel corso dell'anno, uno o più periodi di chiusura al pubblico, nel rispetto delle vigenti disposizioni in materia."
+          },
+          "transformation": "A business with one or more periods of closing to the public in the year is a seasonal business ('seasonal'): the half pay left of art. 96 c. 1 is owed only by it. The ordinary business is the default, with a notice when the option is not stated. The option does not change the notice of art. 208, and the supplement of art. 95 is of 'il personale dei Pubblici Esercizi' alone.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T08:54:59Z",
+            "effective_from": "2018-02-08",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T08:54:59Z",
+            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-absences-fines-notice"
+          }
+        }
+      }
     }
   },
   "levels": [
@@ -2787,7 +2822,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "a76a5befffef885eb351563e824a5c5ba8dce4313bb9e38ee782869eb397eb71",
+    "source_hash": "b4fc46f0f0aa28114cd11ad8b1d8d3b3987e728ff1ec25a7cff04b8f8dc1367d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3661,7 +3696,37 @@
         }
       },
       "early_end_indemnity": true,
-      "start_deferred_on_dismissal": true
+      "start_deferred_on_dismissal": true,
+      "fixed_term_end": {
+        "closure_share": "0.5",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fipe-ccnl-2018-02-08",
+              "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+              "published_on": "2018-02-08",
+              "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+            },
+            "page": "87-88",
+            "section": "Titolo IV, Capo IV, Art. 96 c. 1 - Cessazione anticipata dell'attività nelle aziende di stagione; Art. 97 c. 1 - Risoluzione anticipata del contratto a termine in aziende di stagione",
+            "quote": "Articolo 96 (1) Qualora il datore di lavoro, per giusta causa, sia costretto a chiudere anticipatamente l'esercizio o a ridurre il personale, competerà ai dipendenti un indennizzo pari alla metà della retribuzione che essi avrebbero dovuto percepire per effetto del contratto a termine, a meno che non provveda ad altra analoga occupazione per uguale durata e medesima retribuzione. [...] Articolo 97 (1) Nel caso di ingiustificata risoluzione anticipata del contratto a termine, il personale avrà diritto ad una indennità pari all'ammontare della retribuzione che avrebbe percepito dalla data di risoluzione fino al termine stabilito, a meno che il datore di lavoro non provveda ad altra analoga occupazione per uguale e medesima retribuzione."
+          },
+          "transformation": "Art. 97 c. 1: a fixed-term contract ended by a dismissal without just cause before its term (FixedTerm.term_ends_on) pays the pay left from the day after the last day to the term: the monthly pay of the notice indemnity with the rateo of the extra months, times the months and days left, a day a thirtieth. Art. 96 c. 1: a seasonal business (option seasonal_business 'seasonal', art. 89 c. 1) that closes early or reduces the staff for just cause (a dismissal with just cause on the ground closure or justified_reason) pays half of the same pay left (closure_share 0.5), the pay the closure takes away. Another like occupation for the same time and pay owes nothing: the employer states no event. The epidemics of art. 96 c. 2, left to the unions, are not modelled.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T08:54:59Z",
+            "effective_from": "2018-02-08",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T08:54:59Z",
+            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-absences-fines-notice"
+          },
+          "note": "Art. 97 c. 1 names no kind of business, while its heading reads 'in aziende di stagione': it is read for every fixed-term contract, the reading more favourable to the worker (general criterion). The reading not taken owes nothing in an ordinary business, 0 in place of 2,892.21 EUR (level 4, one month and a half left in August 2026). INPS contributions are due on this indemnity (arts. 96-97): maintainer decision, 2026-12-23. It stands for the pay the worker does not earn to the term, the ground INPS circ. 263/1997 letter C keeps in the base. The reading not taken: not due, art. 12 c. 4 lett. b) L. 153/1969 leaving out the sums that arise from the end of the employment. On those 2,892.21 EUR the worker would not pay the 9.19% for the pension, 265.79 EUR, nor the employer its own share."
+        }
+      }
     },
     "sunday_holidays": {
       "holidays": [
@@ -4457,7 +4522,7 @@
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "Arts. 114 c. 12, 131 cc. 1, 4 and 6, 133 cc. 4-5, 144 c. 1 c), 145 c. 2, 190 c. 3, 209 c. 4 and 210 c. 3 of the CCNL of 8 February 2018, the leave for gender violence and art. 199 c. 10 of the renewal of 5 June 2024, on the page images.",
+        "scope": "Arts. 114 c. 12, 131 cc. 1, 4 and 6, 133 cc. 4-5, 144 c. 1 c), 145 c. 2, 190 c. 3, 209 c. 4 and 210 c. 3 of the CCNL of 8 February 2018, the leave for gender violence and art. 199 c. 10 of the renewal of 5 June 2024, on the page images. Arts. 89 c. 1, 96 c. 1 and 97 c. 1 on the fixed term ended early.",
         "independence": "same_process",
         "checked": [
           "work_rules.fine_caps",
@@ -4467,7 +4532,9 @@
           "work_rules.sunday_holidays",
           "work_rules.sickness_rules",
           "work_rules.insured_absence.gender_violence",
-          "work_rules.insured_absence"
+          "work_rules.insured_absence",
+          "parameters.employer_options.seasonal_business",
+          "work_rules.notice.fixed_term_end"
         ],
         "outcome": "corrected",
         "sources": [
@@ -4484,7 +4551,8 @@
           "The file had none of these clauses: a fine was checked against the four hours of the law alone, the permits left in September were never paid, the notice of a dismissal ran during the sickness and the ferie, and a notice of resignation cut short by the employer paid nothing.",
           "A weekday holiday in a sickness stayed at the sickness treatment: art. 131 c. 4 owes a whole day, and art. 133 c. 5 the same for 4 November.",
           "The renewal of 2024 adds 90 paid days to the leave for gender violence, on the page image of p. 3; its art. 199 c. 10 (p. 21) has INPS pay the maternity of a seasonal worker directly.",
-          "The reading not taken on the fine of an absence of four or five days (the three hours of art. 144) is in the note of absence_fine_cap."
+          "The reading not taken on the fine of an absence of four or five days (the three hours of art. 144) is in the note of absence_fine_cap.",
+          "A fixed term ended early paid nothing: arts. 96-97 are in the general part and cover collective catering too. The INPS base of the indemnity is the maintainer decision of 2026-12-23, the reading not taken in the provenance."
         ]
       }
     ],
