@@ -7,7 +7,8 @@
       "seniority_earning",
       "fixed_allowance_earning",
       "one_off_earning",
-      "commission_earning"
+      "commission_earning",
+      "presence_work_earning"
     ],
     "effective_from": "2000-01-01",
     "effective_until": null,
