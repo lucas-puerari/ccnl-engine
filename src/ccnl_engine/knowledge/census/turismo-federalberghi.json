@@ -1077,7 +1077,8 @@
       "calculation": "insured_absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_turismo_insured_absence_text.py::test_five_months_maternity_reaches_full_net_pay"
+        "tests/knowledge/ccnl_engine/absence/test_turismo_insured_absence_text.py::test_five_months_maternity_reaches_full_net_pay",
+        "tests/knowledge/ccnl_engine/absence/test_turismo_insured_absence_text.py::test_the_last_days_of_the_fifth_month_are_topped_up[turismo-federalberghi-199.49]"
       ],
       "remediation": "Recheck the linked test against Art. 179 when the text changes"
     },

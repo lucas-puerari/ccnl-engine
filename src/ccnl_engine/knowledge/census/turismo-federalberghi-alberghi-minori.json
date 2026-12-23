@@ -1060,6 +1060,7 @@
       "calculation": "insured_absence",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_turismo_insured_absence_text.py::test_the_last_days_of_the_fifth_month_are_topped_up[turismo-federalberghi-alberghi-minori-192.78]",
         "tests/knowledge/ccnl_engine/agreement/test_turismo_small_hotels_shared_rules.py::test_the_block_is_the_one_of_the_main_file[work_rules.insured_absence]"
       ],
       "remediation": "Recheck the linked test against Art. 179 when the text changes"

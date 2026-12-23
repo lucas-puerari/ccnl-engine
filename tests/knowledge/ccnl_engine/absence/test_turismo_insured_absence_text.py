@@ -4,7 +4,12 @@ Art. 179, p. 153: "Durante l'astensione obbligatoria, la lavoratrice ha diritto,
 per un periodo di cinque mesi, ad un'integrazione dell'indennità a carico
 dell'INPS ... in modo da raggiungere complessivamente la misura del cento
 per cento della retribuzione giornaliera netta" (scan, OCR corrected).
-Five months are represented as 5 x 30 = 150 days.
+The renewal of 5 July 2024 (page image, p. 54) keeps those words.  Five months
+are of the calendar: a leave from 1 March to 31 July 2026, 153 days, is topped
+up to its last day.  Level 4 paid 1,400 before the leave: July, target
+1,695.69; INPS 80% of 1,400 x 14 / 12 / 30 for 31 days = 1,350.22, grossed up
+by the worker's 9.757% = 1,496.20; the employer owes 199.49, where 150 days
+gave 28 / 31 of it, 180.18.
 Arts. 170 and 172, p. 149: "Il datore di lavoro è tenuto ad assicurare
 presso l'INAIL il personale soggetto all'obbligo assicurativo contro gli
 infortuni sul lavoro" (scan, OCR corrected).
@@ -14,12 +19,17 @@ Art. 228, p. 183: sickness bands are 75% from day 4, 100% from day 21;
 the maximum duration is 180 days (scan, OCR corrected).
 """
 
+from datetime import date
 from decimal import Decimal
 
 import pytest
 
 from ccnl_engine.agreement.models import CCNL
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.events import MaternityLeaveEvent
+from ccnl_engine.sickness.base.inputs import InpsSicknessBase
+from tests.knowledge.ccnl_engine.turismo_cases import amount, run
 
 
 def _work() -> CCNL:
@@ -37,7 +47,32 @@ def test_five_months_maternity_reaches_full_net_pay() -> None:
         pytest.fail("missing maternity")
     assert maternity.integration_rate == Decimal(1)
     assert maternity.net_basis
-    assert maternity.integration_days == 150
+    assert maternity.integration_months == 5
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "due"),
+    [
+        ("turismo-federalberghi", "199.49"),
+        ("turismo-federalberghi-alberghi-minori", "192.78"),
+    ],
+)
+def test_the_last_days_of_the_fifth_month_are_topped_up(ccnl: str, due: str) -> None:
+    """Art. 179 c. 1: 29 to 31 July, the days 151 to 153 of the leave."""
+    leave = MaternityLeaveEvent(
+        date(2026, 3, 1),
+        date(2026, 7, 31),
+        maternity_base_pay=InpsSicknessBase(Decimal(1400), recurring_annual=Decimal(0)),
+    )
+    result = run(
+        "regular",
+        7,
+        ccnl=ccnl,
+        events=(leave,),
+        employment={"category": WorkerCategory.IMPIEGATO},
+    )
+
+    assert amount(result, "_evt0_intg") == Decimal(due)
 
 
 @pytest.mark.census("turismo-federalberghi")

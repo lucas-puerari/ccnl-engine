@@ -627,9 +627,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T11:01:12Z",
+            "extraction_timestamp": "2026-12-23T11:05:05Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T11:01:12Z",
+            "verified_at": "2026-12-23T11:05:05Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-turismo-federalberghi-independent-recheck"
           }
@@ -671,10 +671,10 @@
             "note": "'Periodi dell'anno non lavorati' read as the months of the calendar year left after the end: 'anno' with no other year named, and the fund does not cover the months before the hiring. The fund counts its own year from 1 July to 30 June (page 'Aggiornamento degli archivi 2026-2027' of www.fondofast.it, read on 22 December 2026), and its regulation, which could count these months so, was not found. With that year an end on 30 September leaves 9 months, 108 in place of 36, and an end on 31 May one, 12 in place of 84. The run of the end says it with a notice that does not block. Comma 2: apprentices enrolled from 1 July 2009 (apprentices_permanent). Quote checked on the page image.",
             "extraction": {
               "method": "ai",
-              "extraction_timestamp": "2026-12-23T11:01:12Z",
+              "extraction_timestamp": "2026-12-23T11:05:05Z",
               "effective_from": "2024-07-05",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T11:01:12Z",
+              "verified_at": "2026-12-23T11:05:05Z",
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-turismo-federalberghi-independent-recheck",
               "model": "claude-opus-5-6"
@@ -756,9 +756,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T11:01:12Z",
+            "extraction_timestamp": "2026-12-23T11:05:05Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T11:01:12Z",
+            "verified_at": "2026-12-23T11:05:05Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-turismo-federalberghi-independent-recheck"
           }
@@ -904,9 +904,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T11:01:12Z",
+            "extraction_timestamp": "2026-12-23T11:05:05Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T11:01:12Z",
+            "verified_at": "2026-12-23T11:05:05Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-turismo-federalberghi-independent-recheck"
           }
@@ -961,10 +961,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T11:01:12Z",
+            "extraction_timestamp": "2026-12-23T11:05:05Z",
             "effective_from": "2024-07-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T11:01:12Z",
+            "verified_at": "2026-12-23T11:05:05Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-turismo-federalberghi-independent-recheck"
           }
@@ -1011,9 +1011,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T11:01:12Z",
+          "extraction_timestamp": "2026-12-23T11:05:05Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T11:01:12Z",
+          "verified_at": "2026-12-23T11:05:05Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-turismo-federalberghi-independent-recheck"
         }
@@ -5298,7 +5298,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "01f59dc064494a4d1f308cc1c36b00a0ae50b8c5911613a8deb22a80dac1d911",
+    "source_hash": "e8e73755cd2c27b2a010c6d9d845521262afaa89e737603b9f69d7d25d00a229",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5354,9 +5354,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T11:01:12Z",
+            "extraction_timestamp": "2026-12-23T11:05:05Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T11:01:12Z",
+            "verified_at": "2026-12-23T11:05:05Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-turismo-federalberghi-independent-recheck",
             "effective_from": "2010-01-01"
@@ -5555,11 +5555,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T11:01:12Z",
+              "extraction_timestamp": "2026-12-23T11:05:05Z",
               "effective_from": "2010-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T11:01:12Z",
+              "verified_at": "2026-12-23T11:05:05Z",
               "review_id": "2026-12-23-ai-turismo-federalberghi-independent-recheck"
             }
           }
@@ -5601,11 +5601,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T11:01:12Z",
+              "extraction_timestamp": "2026-12-23T11:05:05Z",
               "effective_from": "2010-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T11:01:12Z",
+              "verified_at": "2026-12-23T11:05:05Z",
               "review_id": "2026-12-23-ai-turismo-federalberghi-independent-recheck"
             }
           }
@@ -5781,11 +5781,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T11:01:12Z",
+              "extraction_timestamp": "2026-12-23T11:05:05Z",
               "verification_status": "verified",
               "effective_from": "2010-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T11:01:12Z",
+              "verified_at": "2026-12-23T11:05:05Z",
               "review_id": "2026-12-23-ai-turismo-federalberghi-independent-recheck"
             }
           }
@@ -5827,11 +5827,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T11:01:12Z",
+              "extraction_timestamp": "2026-12-23T11:05:05Z",
               "verification_status": "verified",
               "effective_from": "2010-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T11:01:12Z",
+              "verified_at": "2026-12-23T11:05:05Z",
               "review_id": "2026-12-23-ai-turismo-federalberghi-independent-recheck"
             }
           }
@@ -6175,10 +6175,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T11:01:12Z",
+              "extraction_timestamp": "2026-12-23T11:05:05Z",
               "effective_from": "2010-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T11:01:12Z",
+              "verified_at": "2026-12-23T11:05:05Z",
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-turismo-federalberghi-independent-recheck"
             },
@@ -6341,7 +6341,7 @@
     "insured_absence": {
       "maternity": {
         "integration_rate": "1",
-        "integration_days": 150,
+        "integration_months": 5,
         "net_basis": true,
         "provenance": {
           "status": "verified",
@@ -6357,15 +6357,15 @@
             "section": "Art. 178 cc. 9-10 - Tutela della maternità; Art. 179 c. 1 - Integrazione",
             "quote": "[Art. 178] (10) Nei confronti delle lavoratrici assunte a tempo determinato per i lavori stagionali, l'INPS provvede direttamente al pagamento delle prestazioni di maternità, ai sensi del sesto comma dell'articolo 1 della legge 29 febbraio 1980, n. 33. [Art. 179] (1) Durante l'astensione obbligatoria, la lavoratrice ha diritto, per un periodo di cinque mesi, ad un'integrazione dell'indennità a carico dell'INPS, da corrispondersi dal datore di lavoro, a proprio carico, in modo da raggiungere complessivamente la misura del cento per cento della retribuzione giornaliera netta cui avrebbe avuto diritto in caso di normale svolgimento del rapporto."
           },
-          "transformation": "Top-up to 100% of the net daily pay for five months of the compulsory leave (150 days from its first day), net basis: the INPS share, free of contributions, is grossed up by the worker's INPS rate. A seasonal worker is paid the indemnity by INPS (art. 178 c. 10; seasonal_advanced false): the employer pays the top-up of art. 179, which names no contract, measured on that indemnity.",
-          "note": "Read on the page image of the renewal of 5 July 2024, which replaces arts. 178 and 179; the integration has the words of the 2010 text (p. 153) and the seasonal clause was its art. 178 c. 9. Five months taken as 150 days. Art. 178 c. 9 speaks of the congedo di maternità alone, no more of the facoltativa: the parental leave of a seasonal worker is paid by INPS under the law, D.Lgs. 151/2001 art. 34 c. 4 and art. 22 c. 2, which send to D.L. 663/1979 art. 1; so are the paternity leave (arts. 28 and 29) and the gender-violence leave (D.Lgs. 80/2015 art. 24 c. 4).",
+          "transformation": "Top-up to 100% of the net daily pay for five calendar months of the compulsory leave, from its first day, net basis: the INPS share, free of contributions, is grossed up by the worker's INPS rate. A seasonal worker is paid the indemnity by INPS (art. 178 c. 10; seasonal_advanced false): the employer pays the top-up of art. 179, which names no contract, measured on that indemnity.",
+          "note": "Read on the page image of the renewal of 5 July 2024, which replaces arts. 178 and 179; the integration has the words of the 2010 text (p. 153) and the seasonal clause was its art. 178 c. 9. 'Cinque mesi' are five months of the calendar, from 150 to 153 days, as the months of a term are counted (art. 2963 c. 4 c.c.). Art. 178 c. 9 speaks of the congedo di maternità alone, no more of the facoltativa: the parental leave of a seasonal worker is paid by INPS under the law, D.Lgs. 151/2001 art. 34 c. 4 and art. 22 c. 2, which send to D.L. 663/1979 art. 1; so are the paternity leave (arts. 28 and 29) and the gender-violence leave (D.Lgs. 80/2015 art. 24 c. 4).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T07:34:38Z",
+            "extraction_timestamp": "2026-12-23T11:05:05Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T07:34:38Z",
-            "review_id": "2026-12-23-ai-turismo-federalberghi-inps-indemnity",
+            "verified_at": "2026-12-23T11:05:05Z",
+            "review_id": "2026-12-23-ai-turismo-federalberghi-independent-recheck",
             "verification_status": "verified",
             "effective_from": "2003-08-01"
           }
@@ -8390,7 +8390,8 @@
           "work_rules.time_supplements.overtime_bands",
           "work_rules.time_supplements.supplement_bands",
           "work_rules.time_supplements.individual_elements",
-          "work_rules.leave_rules.permits"
+          "work_rules.leave_rules.permits",
+          "work_rules.insured_absence.maternity"
         ],
         "outcome": "corrected",
         "sources": [
@@ -8413,6 +8414,7 @@
           "The elements in place of the bilateral fee and of FAST start on 1 July 2024, the start of the renewal (art. 199 c. 1, page image, p. 57), and not on the day of its signature. No run reaches that month.",
           "The months of the year not worked of art. 163 c. 3 stay those of the calendar year; the fund's own year, July to June, is declared with its amounts and the run of the end gives a notice that does not block.",
           "The start of the Quadrifor contribution is declared as the start of the pay table and not a date of the contract; art. 23 c. 5 of 2024 is added to the contribution for the joint commissions. No amount changes.",
+          "Art. 179 c. 1 (page image, p. 54 of 2024): the five months of the maternity top-up are months of the calendar and not 150 days. A leave from 1 March to 31 July 2026 loses no more the top-up of its last three days: level 4 paid 1,400 before the leave, 199.49 in July and not 180.18. Nothing changes where the INPS indemnity already reaches the net pay.",
           "The note on the permits said that a partial month accrues nothing: art. 225 c. 1 counts it in twenty-sixths, as the file does. No amount changes."
         ]
       }

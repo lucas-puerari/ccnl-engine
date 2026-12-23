@@ -230,13 +230,14 @@ def maternity_pay(
     )
     covered = 0
     end = leave_started_on - timedelta(days=1)
+    first_end = None if rules is None else rules.integration_end(leave_started_on)
     if (
         rules is not None
         and days
         and rules.integration_rate is not None
-        and rules.integration_days is not None
+        and first_end is not None
     ):
-        end = leave_started_on + timedelta(days=rules.integration_days - 1)
+        end = first_end
         covered = _days(first, min(last, end))
         if covered:
             share = Decimal(covered) / Decimal(days)
