@@ -32,7 +32,7 @@ amounts are `Decimal` values in EUR, validated on construction.
 | `ShiftWorkEvent` | `supplement_amount` or `hours` and `kind` (`ShiftKind`) | Shift allowance; INPS and IRPEF, TFR as below |
 | `AbsenceEvent` | `hours`, `hourly_rate` (default `None`: the CCNL quota), `working_days`, `end_date`, `suspends_accrual`, `reason`, `no_pay_due` | Unpaid absence deducted from pay; reduces the INPS and TFR base |
 | `SicknessEpisode` | `episode_id`, `started_on`, `ended_on`, `relapse_of`, `prior_worked_days` (fixed-term), `hospital_stays`, `has_dependants`, `serious_illness` | Sickness episode; the engine derives the deduction, INPS indemnity, CCNL integration and carenza pay of the days in the run's month; see [Sickness](#sickness) |
-| `MaternityLeaveEvent` | `started_on`, `ended_on`, `maternity_base_pay` | Compulsory maternity leave; the engine derives the deduction, the INPS indemnity it advances and the CCNL top-up of the days in the run's month; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
+| `MaternityLeaveEvent` | `started_on`, `ended_on`, `maternity_base_pay`, `first_day_of_leave` | Compulsory maternity leave; the engine derives the deduction, the INPS indemnity it advances and the CCNL top-up of the days in the run's month; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
 | `PaternityLeaveEvent` | `days`, `paternity_base_pay` | Compulsory paternity leave (10 days, 20 for a multiple birth); the engine derives the deduction and the INPS indemnity it advances for the days in the run's month; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
 | `ParentalLeaveEvent` | `started_on`, `ended_on`, `child_born_on`, `taken` (`ParentalLeaveTaken`), `protection_ended_on`, `single_parent`, `parental_base_pay` | Parental leave of an employee for a child born to the couple; the engine derives the deduction and the INPS indemnity at 30% or 80% of each day; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
 | `DisabilityPermitEvent` | `days`, `hours` (`LeaveHours`: `day`, `hours`) | Days and hours of permit to assist a person with a serious disability (L. 104/1992 art. 33 c. 3); the engine deducts them and pays them back in full as the INPS indemnity it advances; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
@@ -167,11 +167,13 @@ allowance paid in cash). The individual elements of the worker
 (`Employment.individual_elements`: superminimi, merito, assegni ad
 personam) enter the base as `time_supplements.individual_elements` says:
 in the hour and its maggiorazioni (`included`: chimica art. 15 punto 1,
-Federmeccanica art. 3, Confapi art. 38, Studi artt. 95 and 135), in neither
-(`excluded`: Turismo art. 148, FIPE art. 157), or in the hour only
+Federmeccanica art. 3, Confapi art. 38, Studi artt. 95 and 135, Turismo
+artt. 148 and 151), in neither (`excluded`: FIPE art. 157), or in the hour only
 (`hour_only`: Commercio and Terziario art. 149, the hour at the
 retribuzione di fatto, the maggiorazione on the normale retribuzione; the
-decision reports the restated `multiplier_on_hour`). Every derived decision
+decision reports the restated `multiplier_on_hour`). A band whose own `base` is
+the paga base, with the contingenza at most, never counts them (Turismo art. 126
+and Terme art. 24 X: the 10% of a Sunday). Every derived decision
 reports `individual_elements` (`included`, `not_included` or `none`); a
 worker with individual elements under a CCNL without the verified rule has
 no derived rate. A CCNL that sets `hourly_divisor_weekly_hours` (Turismo, Pubblici

@@ -6416,7 +6416,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/2025/08/06/tabelle-retributive-ccnl-energia-e-petrolio/",
     "verification_status": "unverified",
-    "source_hash": "fefc0b22d7aeab904f27fdd30d46d47e37498be31e15b2e9ac4a0d5604c19d9a",
+    "source_hash": "ae42fc7beb2707a32ac1341b9a14ee7c3a46a251398f885e97f4a7f01d0078c3",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -8517,7 +8517,7 @@
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "Overtime of the quadri: arts. 27 and 28 (PDF p. 88 and 89) and 55 (p. 114).",
+        "scope": "Overtime of the quadri: arts. 27 and 28 (PDF p. 88 and 89) and 55 (p. 114), page images.",
         "independence": "same_process",
         "checked": [
           "work_rules.time_supplements.overtime_bands"

@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 154 verified / 31 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 154 verified / 34 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -68,6 +68,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-10 | claude-opus-5-5 (ai) | The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text. | corrected | Art. 28 c. 2 (p. 89): 'Diurno feriale (dalla 37h 40’ alla 39h settimanali) 1,10 Diurno feriale (dalla 39h settimanali) 1,25'. OT_DIURNO_EXTRA had threshold 8 where the engine reads total weekly hours: now 39. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The notice of art. 50 of the consolidated CCNL 2025-2027. | corrected | Art. 50 (pp. 108-109): the notice was not encoded; a dismissal adds the days missing to the 15th or the month's end. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 30, PDF pp. 90-91, on 4 October. | confirmed | 4 October: art. 30 adds to its list the holidays 'eventualmente riconosciute a norma di legge', so from 2026 (L. 151/2025) a 4 October on a Sunday gives the rest day, as the other holidays do, and no pay. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Overtime of the quadri: arts. 27 and 28 (PDF p. 88 and 89) and 55 (p. 114), page images. | corrected | Level 1 took the 10% and 25% of weekday overtime with the hour: art. 28 absorbs it in the yearly pay of the quadri. Nights, Saturdays, Sundays and holidays stay paid.<br>Arts. 28 and 55 differ on the quadri who work on shifts: they keep the weekday overtime, by the general criterion. |
 
 ## Salary table
 
