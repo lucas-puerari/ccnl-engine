@@ -134,7 +134,7 @@
     {
       "id": "disability_permits",
       "variant": "oncology",
-      "clause": "Sez. IV Tit. VII art. 12, pp. 182-183",
+      "clause": "Sez. IV Tit. VI art. 12, pp. 182-183",
       "text": 1,
       "page": 183,
       "quote": "un’integrazione a carico azienda fino al raggiungimento della normale retribuzione",
@@ -211,7 +211,7 @@
     {
       "id": "leave",
       "variant": "bereavement",
-      "clause": "Sez. IV Tit. VII art. 10, p. 180",
+      "clause": "Sez. IV Tit. VI art. 10, p. 180",
       "text": 1,
       "page": 180,
       "quote": "tre giorni complessivi di permesso retribuito all’anno",
@@ -288,7 +288,7 @@
     {
       "id": "leave",
       "variant": "study",
-      "clause": "Sez. IV Tit. V art. 8, pp. 176-177",
+      "clause": "Sez. IV Tit. VI art. 8, pp. 176-177",
       "text": 1,
       "page": 176,
       "quote": "permessi retribuiti a carico del monte ore triennale",
@@ -827,7 +827,7 @@
     {
       "id": "training",
       "variant": "costs",
-      "clause": "Sez. IV Tit. V art. 7, p. 166",
+      "clause": "Sez. IV Tit. VI art. 7, p. 166",
       "text": 1,
       "page": 166,
       "quote": "sosterrà direttamente i costi fino a un massimo di 300 euro",
@@ -838,7 +838,7 @@
     {
       "id": "training_fund",
       "variant": "metapprendo",
-      "clause": "Sez. IV Tit. V art. 7, p. 167",
+      "clause": "Sez. IV Tit. VI art. 7, p. 167",
       "text": 1,
       "page": 167,
       "quote": "contribuiranno a MetApprendo con un versamento",
@@ -915,7 +915,7 @@
     {
       "id": "violence_leave",
       "variant": "six_months",
-      "clause": "Sez. IV Tit. VII art. 13, p. 183",
+      "clause": "Sez. IV Tit. VI art. 13, p. 183",
       "text": 1,
       "page": 183,
       "quote": "per un periodo retribuito massimo di sei mesi",
@@ -1043,9 +1043,108 @@
       "requirement_ids": [
         "seniority_apprenticeship_credit"
       ]
+    },
+    {
+      "id": "leave",
+      "variant": "union_permits_and_assemblies",
+      "clause": "Sez. II arts. 1 and 5, pp. 33-35",
+      "text": 1,
+      "page": 35,
+      "quote": "Le ore di permesso sindacale retribuite saranno liquidate in base alla retribuzione globale di fatto",
+      "requirement_ids": [
+        "union_permits_and_assemblies"
+      ]
+    },
+    {
+      "id": "travel",
+      "variant": "long_leave",
+      "clause": "Sez. IV Tit. I, Trasferte con pernottamento, p. 58",
+      "text": 1,
+      "page": 58,
+      "quote": "una licenza minima di tre giorni dei quali uno retribuito",
+      "requirement_ids": [
+        "travel_long_leave"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "permits_of_a_year",
+      "clause": "Sez. IV Tit. III art. 5, pp. 113-114",
+      "text": 1,
+      "page": 113,
+      "quote": "13 permessi annui retribuiti di 8 ore",
+      "requirement_ids": [
+        "leave_permits_of_a_year"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "ferie_four_weeks",
+      "clause": "Sez. IV Tit. III art. 10, pp. 124-125",
+      "text": 1,
+      "page": 124,
+      "quote": "un periodo di ferie retribuito pari a 4 settimane",
+      "requirement_ids": [
+        "leave_ferie_four_weeks"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "unpaid",
+      "clause": "Sez. IV Tit. VI arts. 8, 9, 11 and 14, pp. 177-184",
+      "text": 1,
+      "page": 182,
+      "quote": "non ha diritto alla retribuzione né alla decorrenza dell’anzianità per nessun istituto",
+      "requirement_ids": [
+        "unpaid_leaves"
+      ]
+    },
+    {
+      "id": "personal_withholding",
+      "variant": "damages_by_instalments",
+      "clause": "Sez. IV Tit. VII art. 1, p. 187",
+      "text": 1,
+      "page": 187,
+      "quote": "quote non superiori al 10 per cento della retribuzione stessa",
+      "requirement_ids": [
+        "damages_by_instalments"
+      ]
+    },
+    {
+      "id": "absence",
+      "variant": "disciplinary_suspension",
+      "clause": "Sez. IV Tit. VII art. 8 d), p. 188",
+      "text": 1,
+      "page": 188,
+      "quote": "sospensione dal lavoro e dalla retribuzione fino ad un massimo di tre giorni",
+      "requirement_ids": [
+        "disciplinary_suspension_three_days"
+      ]
+    },
+    {
+      "id": "termination",
+      "variant": "death",
+      "clause": "Sez. IV Tit. VIII art. 4, p. 193",
+      "text": 1,
+      "page": 193,
+      "quote": "In caso di morte del lavoratore l’indennità sostitutiva del preavviso",
+      "requirement_ids": [
+        "termination_death"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "prolonged",
+      "clause": "Apprenticeship annex art. 11, p. 227",
+      "text": 1,
+      "page": 227,
+      "quote": "il contratto sarà prolungato per un periodo pari alla durata dell’assenza",
+      "requirement_ids": [
+        "apprenticeship_prolonged"
+      ]
     }
   ],
   "exclusions": [],
-  "perimeter_verified": false,
-  "perimeter_reason": "Signed texts in force on 23 December 2026: the CCNL of 22 November 2025, in force until 30 June 2028, in its definitive text of 29 July 2026 (236 pages), which takes the place of the renewal agreement of 22 November 2025 and of the CCNL of 5 February 2021; and the minutes of 16 June 2026 on the minimi, the trasferta and the standby. Later texts were looked for on 23 December 2026 on the public pages of the signatories: the CCNL page of Uilm, the news and the files of Fim, the pages of Fiom on the contract of the industry and on its negotiation, the CCNL documents of Federmeccanica and the home page of Assistal. None shows an agreement signed after 29 July 2026; the notes of Fim and Fiom of October 2026 on ferie and permits from 2027 explain the same text. The archive of CNEL, searched by the code C011, lists nothing signed after 11 June 2024: it does not hold the renewal of 2025 either, so it says nothing on later texts. Not certified yet: every page was read in its text layer for the clauses on pay and paid time, except the examples of job profiles (pp. 78-109), searched for the words of pay and hours; a second reading by another model is due before the perimeter is certified."
+  "perimeter_verified": true,
+  "perimeter_reason": "Signed texts in force on 23 December 2026: the CCNL of 22 November 2025, in force until 30 June 2028, in its definitive text of 29 July 2026 (236 pages), which takes the place of the renewal agreement of 22 November 2025 and of the CCNL of 5 February 2021; and the minutes of 16 June 2026 on the minimi, the trasferta and the standby. Later texts were looked for on 23 December 2026 on the public pages of the signatories: the CCNL page of Uilm, the news and the files of Fim, the pages of Fiom on the contract of the industry and on its negotiation, the CCNL documents of Federmeccanica and the home page of Assistal. None shows an agreement signed after 29 July 2026; the notes of Fim and Fiom of October 2026 on ferie and permits from 2027 explain the same text. The archive of CNEL, searched by the code C011, lists nothing signed after 11 June 2024: it does not hold the renewal of 2025 either, so it says nothing on later texts. Certified on 23 December 2026: every page was read in its text layer; the clauses of Sections three and four on pay, paid time, absences and the end of the employment, the trade union rights, the contributions and the three kinds of apprenticeship (139 pages) were read again by another model on the page images, and each difference was judged on the image. The job profiles (pp. 70-73 and 78-109), the industrial relations and the rules on bargaining (pp. 1-32 and 38-43), the working environment (pp. 150-153) and the annexes 3-7 (pp. 200-206 and 209-220) had the first reading and the search of the words of pay and hours. The clauses the second reading found without a row have one."
 }
