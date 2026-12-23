@@ -13,7 +13,7 @@ from ccnl_engine.sickness.cumulation.worker import SicknessWorker
 from ccnl_engine.sickness.day.rules import SickDayKind, SickDaySegment
 from ccnl_engine.sickness.integration.models import SicknessRules
 from ccnl_engine.sickness.issue.condition import condition_issues
-from ccnl_engine.sickness.models import SicknessEpisode
+from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
 
 if TYPE_CHECKING:
     from ccnl_engine.sickness.term.rules import SicknessTerms
@@ -33,10 +33,13 @@ def _segment(kind: SickDayKind, worker: str = "0.6") -> SickDaySegment:
     return SickDaySegment(_START, _START, 1, kind, _ZERO, Decimal(worker))
 
 
-def _terms(probation_until: date | None = None) -> SicknessTerms:
-    worker = SicknessWorker(probation_until=probation_until)
+def _terms(
+    probation_until: date | None = None, hired: date | None = None
+) -> SicknessTerms:
+    worker = SicknessWorker(probation_until=probation_until, hired_on=hired)
     rules = SimpleNamespace(ccnl=_RULES, worker=worker)
-    return cast("SicknessTerms", SimpleNamespace(rules=rules))
+    history = SicknessHistory()
+    return cast("SicknessTerms", SimpleNamespace(rules=rules, history=history))
 
 
 def _codes(
@@ -83,3 +86,17 @@ def test_an_unpaid_episode_with_stated_stays_needs_no_probation() -> None:
     assert _codes(episode, _terms(), unpaid) == set()
     paid = _segment(SickDayKind.CARENZA)
     assert _codes(episode, _terms(), paid) == {"sickness_probation_unknown"}
+
+
+def test_the_probation_is_asked_only_while_it_can_last() -> None:
+    """Sick from 2 March 2026: hired six months before, later and earlier."""
+    episode = SicknessEpisode("e", _START, _END, hospital_stays=())
+    paid = _segment(SickDayKind.CARENZA)
+    within = _terms(hired=date(2025, 9, 3))
+    assert _codes(episode, within, paid) == {"sickness_probation_unknown"}
+    (notice,) = condition_issues(episode, _terms(hired=date(2025, 9, 2)), (paid,))
+    assert notice.code == "sickness_probation_extension_unknown"
+    assert not notice.blocks
+    assert notice.fact is None
+    assert "EmploymentPeriod.probation_until" in notice.message
+    assert _codes(episode, _terms(hired=date(2025, 3, 2)), paid) == set()
