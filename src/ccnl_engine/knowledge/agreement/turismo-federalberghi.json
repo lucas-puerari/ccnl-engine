@@ -812,10 +812,10 @@
           "note": "Not in the repo coverage note. Annual amount; payment schedule set by the QuAS regulation (not checked). The entry fee of c. 3 is read on the page image: due once, in the month of the hiring. 'Da corrispondere all'atto della prima iscrizione del Quadro' (c. 3): a quadro an earlier employer enrolled owes none (first_only, Employment.funds_joined_before).",
           "extraction": {
             "method": "ai",
-            "extraction_timestamp": "2026-12-23T05:57:57Z",
+            "extraction_timestamp": "2026-12-23T06:10:10Z",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T05:57:57Z",
+            "verified_at": "2026-12-23T06:10:10Z",
             "review_id": "2026-12-23-ai-turismo-federalberghi-absences-and-early-end",
             "model": "claude-opus-5-6"
           }
@@ -5269,7 +5269,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "bde36113aea2fb1ecf203fe60f91cc3c3e8587d900e1d9168bc37e9924b6adba",
+    "source_hash": "3adef9b4608cced279f19ea21a05911b41fdb5ada4e5857e30edb25164d95137",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5863,11 +5863,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T05:57:57Z",
+              "extraction_timestamp": "2026-12-23T06:10:10Z",
               "verification_status": "verified",
               "effective_from": "2010-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T05:57:57Z",
+              "verified_at": "2026-12-23T06:10:10Z",
               "review_id": "2026-12-23-ai-turismo-federalberghi-absences-and-early-end"
             },
             "transformation": "On 4 November (art. 128 c. 2) the hours worked are paid apart with no premium (no_premium_days); the rest in their place is a choice of the business the caller makes by not stating the hours."
@@ -6261,10 +6261,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T05:57:57Z",
+          "extraction_timestamp": "2026-12-23T06:10:10Z",
           "effective_from": "2010-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T05:57:57Z",
+          "verified_at": "2026-12-23T06:10:10Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-turismo-federalberghi-absences-and-early-end"
         }
@@ -6296,10 +6296,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T05:57:57Z",
+            "extraction_timestamp": "2026-12-23T06:10:10Z",
             "effective_from": "2010-02-20",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T05:57:57Z",
+            "verified_at": "2026-12-23T06:10:10Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-turismo-federalberghi-absences-and-early-end"
           }
@@ -6399,10 +6399,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T05:57:57Z",
+              "extraction_timestamp": "2026-12-23T06:10:10Z",
               "effective_from": "2010-02-20",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T05:57:57Z",
+              "verified_at": "2026-12-23T06:10:10Z",
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-turismo-federalberghi-absences-and-early-end"
             }
@@ -6671,9 +6671,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T05:57:57Z",
+            "extraction_timestamp": "2026-12-23T06:10:10Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T05:57:57Z",
+            "verified_at": "2026-12-23T06:10:10Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-turismo-federalberghi-absences-and-early-end"
           }
@@ -6698,10 +6698,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T05:57:57Z",
+            "extraction_timestamp": "2026-12-23T06:10:10Z",
             "effective_from": "2010-02-20",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T05:57:57Z",
+            "verified_at": "2026-12-23T06:10:10Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-turismo-federalberghi-absences-and-early-end"
           }
@@ -6727,11 +6727,11 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T05:57:57Z",
+          "extraction_timestamp": "2026-12-23T06:10:10Z",
           "effective_from": "2010-02-20",
           "verification_status": "verified",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T05:57:57Z",
+          "verified_at": "2026-12-23T06:10:10Z",
           "review_id": "2026-12-23-ai-turismo-federalberghi-absences-and-early-end"
         }
       },
@@ -6776,7 +6776,7 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T05:57:57Z",
+          "extraction_timestamp": "2026-12-23T06:10:10Z",
           "effective_from": "2010-01-01",
           "verification_status": "unverified",
           "review_id": "2026-12-23-ai-turismo-federalberghi-absences-and-early-end"
@@ -7194,10 +7194,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T05:57:57Z",
+            "extraction_timestamp": "2026-12-23T06:10:10Z",
             "effective_from": "2010-02-20",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T05:57:57Z",
+            "verified_at": "2026-12-23T06:10:10Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-turismo-federalberghi-absences-and-early-end"
           }
@@ -7235,10 +7235,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T05:57:57Z",
+          "extraction_timestamp": "2026-12-23T06:10:10Z",
           "effective_from": "2010-02-20",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T05:57:57Z",
+          "verified_at": "2026-12-23T06:10:10Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-turismo-federalberghi-absences-and-early-end"
         }
