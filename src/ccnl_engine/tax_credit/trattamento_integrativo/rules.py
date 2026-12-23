@@ -190,14 +190,16 @@ def resolve_trattamento(
     if rules.trattamento_integrativo is None:
         return _ZERO, None, None, ()
     relevant_deductions = annual.work_deduction + annual.family_deductions
+    tested = annual.tested
     outcome = irpef_credits.trattamento_integrativo_outcome(
         taxable,
         annual.gross,
-        annual.work_deduction,
+        tested.work_deduction,
         relevant_deductions,
         rules.trattamento_integrativo,
         eligible_work_days=eligible_work_days,
         constants=rules.work_deduction,
+        tested_gross=tested.gross,
     )
     annual_tratt = outcome.amount
     period = _period_amount(
@@ -223,6 +225,9 @@ def resolve_trattamento(
             "taxable_income": taxable,
             "irpef_gross": annual.gross,
             "work_deduction": annual.work_deduction,
+            "substitute_income": tested.substitute_income,
+            "tested_irpef_gross": tested.gross,
+            "tested_work_deduction": tested.work_deduction,
             "family_deductions": annual.family_deductions,
             "relevant_deductions": relevant_deductions,
             "eligible_work_days": str(eligible_work_days),

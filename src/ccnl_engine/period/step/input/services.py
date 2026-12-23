@@ -131,9 +131,8 @@ def _children_within_limit(ctx: RunContext) -> bool | None:
         composition, or with a child whose own income is unknown and none
         within the limit; ``False`` without a child.
     """
-    request = ctx.request
-    family = request.family_composition
-    if family is None or not any(isinstance(e, FringeEvent) for e in request.events):
+    family, events = ctx.request.family_composition, ctx.request.events
+    if family is None or not any(isinstance(e, FringeEvent) for e in events):
         return None
     children = [
         d for d in family.dependents if d.relationship is DependentRelationship.CHILD
@@ -221,6 +220,7 @@ def amounts_input(
     return _AmountsInput(
         upcoming_elements=upcoming_elements,
         upcoming_substitute=upcoming_substitute,
+        substitute_pay=totals.renewal_taxed + totals.work_time_cap_used,
         monthly_gross=ctx.monthly_gross,
         in_kind=ctx.chain.in_kind_total,
         tfr_excluded=inclusive_tfr_excluded(ctx.chain, ctx.proration),

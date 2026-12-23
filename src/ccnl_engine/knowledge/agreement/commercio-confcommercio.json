@@ -1292,7 +1292,9 @@
           "4": "1122.46",
           "5": "1014.11",
           "6": "910.44",
-          "7": "779.47"
+          "7": "779.47",
+          "OV1": "1059.56",
+          "OV2": "887.96"
         },
         "minimum_before_source": {
           "source_document": {
@@ -1305,7 +1307,7 @@
           },
           "page": "64",
           "section": "Accordo integrativo 28/03/2024, table 'Paga base dal 1/4/2023'",
-          "quote": "IV 1122,46 524,22 1646,68"
+          "quote": "IV 1122,46 524,22 1646,68 [...] Operatori di vendita I categoria 1059,56 530,04 1589,60 II categoria 887,96 526,11 1414,07"
         }
       }
     ],
@@ -5197,7 +5199,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "01617d09b6832067009db50e934f3fe2211fe790dc02f7994c63ba796c11f2d9",
+    "source_hash": "9bb44384ae8ef1f650bc3956e506ae12448fc589a4c23035e4de0b1ca4d412d5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11698,6 +11700,50 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-commercio-confcommercio-quota-per-absent-day",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 90, 213, 214 with its Chiarimento a verbale, 239 and 240 of the 2026 text, on the deduction of an unpaid absence past half of the month.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "An unpaid absence of 1 to 20 July 2026 (17 working days) deducted 1,134.56 EUR at the 4th level, one quota less than the days: the clause deducts 17/26, 1,205.47 EUR.",
+          "Art. 239 counts the days of the unjustified absences only: the extension to the others rests on art. 214 and is declared.",
+          "The note took the pay of the day worked from the clause: it is our reading, from art. 36 Cost. and art. 2094 c.c., and the note now says so. The clause taken alone deducts 26/26 for 26 days of absence. No amount changes."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-commercio-operators-renewal",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Paga base of the operatori di vendita before the renewal of 22 March 2024 (accordo integrativo of 28 March 2024, PDF p. 64), read on the page image.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2024/07/Ccnl_Tds_Confcommercio_2023-2027_e_accordo_integrativo.pdf",
+            "sha256": "980356a766c5fad7450dd234052a9f311a2b66d732cb72b6632b354ffaf18001"
+          }
+        ],
+        "findings": [
+          "The table 'Paga base dal 1/4/2023' lists the two categories of operatori di vendita below the levels; the file had copied the levels only, so their increment was not measured and the 5% tax of L. 199/2025 not applied."
+        ]
+      },
+      {
         "id": "2026-12-23-ai-commercio-fondo-est-joining-fee",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -11720,29 +11766,6 @@
         ],
         "findings": [
           "The 30 euro were not modelled. They are owed 'esclusivamente dalle aziende che per la prima volta iscrivano i propri lavoratori al Fondo': the run charges them in the month the employer states it joined. Not stated, it charges none, and the run of a hiring has a notice with the amount."
-        ]
-      },
-      {
-        "id": "2026-12-23-ai-commercio-confcommercio-quota-per-absent-day",
-        "date": "2026-12-23",
-        "reviewer": "claude-opus-5-6",
-        "reviewer_kind": "ai",
-        "scope": "Arts. 90, 213, 214 with its Chiarimento a verbale, 239 and 240 of the 2026 text, on the deduction of an unpaid absence past half of the month.",
-        "independence": "same_process",
-        "checked": [
-          "work_rules.absence_rules"
-        ],
-        "outcome": "corrected",
-        "sources": [
-          {
-            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
-            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
-          }
-        ],
-        "findings": [
-          "An unpaid absence of 1 to 20 July 2026 (17 working days) deducted 1,134.56 EUR at the 4th level, one quota less than the days: the clause deducts 17/26, 1,205.47 EUR.",
-          "Art. 239 counts the days of the unjustified absences only: the extension to the others rests on art. 214 and is declared.",
-          "The note took the pay of the day worked from the clause: it is our reading, from art. 36 Cost. and art. 2094 c.c., and the note now says so. The clause taken alone deducts 26/26 for 26 days of absence. No amount changes."
         ]
       }
     ],
