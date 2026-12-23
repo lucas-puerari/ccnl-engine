@@ -158,16 +158,16 @@ def _closed_list_holiday() -> MaternityHoliday:
 
 
 def test_the_holidays_of_the_clause_leave_out_the_excluded_codes() -> None:
-    """4 October 2027 is a Monday: in the calendar, not in a closed list.
+    """2 June 2027 is a Wednesday: in the calendar, not in a closed list.
 
     Federmeccanica tops up "le festività di cui ai punti b) e c)", which do
-    not list it (10-04 excluded).
+    not list it (06-02, letter a, excluded).
     """
     closed = _closed_list_holiday()
     every = closed.model_copy(update={"excluded_days": ()})
-    october = (date(2027, 10, 1), date(2027, 10, 31))
-    assert every.holidays(*october) == frozenset({date(2027, 10, 4)})
-    assert closed.holidays(*october) == frozenset()
+    june = (date(2027, 6, 1), date(2027, 6, 30))
+    assert every.holidays(*june) == frozenset({date(2027, 6, 2)})
+    assert closed.holidays(*june) == frozenset()
 
 
 def _october(ccnl_id: str) -> InsuredPay:

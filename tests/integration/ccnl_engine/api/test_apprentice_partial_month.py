@@ -95,7 +95,9 @@ def test_sick_apprentice_in_the_hire_month_is_paid_on_the_scaled_quota() -> None
     - days 1-3 (23-25 March), carenza paid by the employer:
       917.26 x 3 / 26 = 105.837... -> 105.84;
     - days 4-5 (26-27 March), INPS at 50%: 917.26 x 2 / 26 = 70.558... ->
-      70.56, of which INPS 35.28 and the employer 35.28;
+      70.56, of which INPS 35.28; the CCNL measures the integration on
+      the net, so it counts for 35.28 / (1 - 0.0614) = 37.59 (5.84% and the
+      0.30% of the CIGS of an apprentice) and the employer pays 32.97;
     - absence deduction: 105.84 + 70.56 = 176.40.
 
     The prorated pay of the month is still 493.91.
@@ -108,7 +110,7 @@ def test_sick_apprentice_in_the_hire_month_is_paid_on_the_scaled_quota() -> None
             amounts[item.kind] = amounts.get(item.kind, Decimal(0)) + item.amount
     assert amounts == {
         "sickness_inps_item": Decimal("35.28"),
-        "sickness_item": Decimal("141.12"),
+        "sickness_item": Decimal("138.81"),
         "absence_deduction": Decimal("176.40"),
     }
     assert _base_salary(result) == Decimal("493.91")
