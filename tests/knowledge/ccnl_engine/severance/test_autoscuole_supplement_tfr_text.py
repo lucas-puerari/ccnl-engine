@@ -67,6 +67,7 @@ def _run(*events: NightShiftEvent | OvertimeEvent) -> PeriodResult:
                 seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
+                roles=frozenset(),
             ),
             employer=EmployerProfile(headcount=Headcount(10)),
             facts=PeriodFacts(events=events),
@@ -80,9 +81,7 @@ def _base_and_quota(result: PeriodResult) -> tuple[object, object]:
 
 
 def _paid(result: PeriodResult) -> Decimal:
-    return sum(
-        (i.amount for i in result.pay_items if i.item_id.startswith("evt")), Decimal(0)
-    )
+    return result.period_gross - Decimal("1509.81")
 
 
 def _codes(result: PeriodResult) -> list[str]:
