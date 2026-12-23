@@ -151,6 +151,7 @@ def _period(
         headcount=Headcount(50),
         activity=worker.activity,
         contractual_funds=frozenset(),
+        patron_saint_day="06-24",
     )
     prior_year = PriorYearTaxFacts(
         employment_income=worker.income, waived_regimes=waived

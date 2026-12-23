@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 103 verified / 10 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 105 verified / 10 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -138,6 +138,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-22 | gpt-6-sol (ai) | The sickness of the operatori di vendita, protocol 1 art. 12, read again in the signed text; the reviewer was asked to name every point the text leaves open. | flagged | Confirmed: 8, 5 and 3 months, 12, 8 and 4 over six years, the full and half rates, the windows of 12 and 18 months, one illness by calendar months.<br>OPEN, so no earlier entry is named as rechecked: art. 12 (PDF pp. 498-499) adds up several illnesses and prints months alone. The 152, 243 and 365 days that hold then are the file's own conversion, and the text does not say how the months of full pay are split over several illnesses.<br>OPEN: the text does not say whether a relapse uses the months of the first illness, nor whether the day the sixth year is completed is already 'oltre 6 anni' (the file: yes to both). |
 | 2026-12-22 | gpt-6-sol (ai) | The hire cohorts of protocol 2 (agenzie di scommesse) arts. 5, 6 and 9 and of Allegato 4 (Trieste and Gorizia), on the values without the 304 days; the reviewer was asked to name every point the text leaves open. | flagged | Corrected before this reading: the 304 days summed over the calendar year are removed; each illness of the betting cohort has ten calendar months.<br>OPEN, work_rules.hire_cohorts[0], betting agencies: art. 9 (PDF p. 515) says 'fino ad un massimo di mesi 10' and not whether they are of each illness or of all together, nor whether the days back at work before a relapse use them. The file takes each illness and the sick days alone, the reading more favourable to the worker. Every other field agrees with the text.<br>OPEN, work_rules.hire_cohorts[1] and [2], Trieste and Gorizia: Allegato 4 (PDF p. 289) says '100% della retribuzione' and not whether the pay is gross or net, nor how the days of the extended period add up; the file takes the gross pay. Two readings of 22 December, not asked to name the open points, had found the same values right. Every other field agrees with the text.<br>No earlier entry is named as rechecked. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 256 of the signed 2026 text, last paragraph: the employer that ends the notice of a resignation early. | corrected | Added: the employer that ends the notice of a resignation early by its own choice owes the days left with the ratei of the 13th and 14th (PDF p. 249); the days left were read as the worker's debt. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The clauses a reading of the whole signed 2026 text found missing or misread in the data: arts. 50, 54, 81, 97, 133, 157, 161, 165, 204, 208, 225 c. 4, art. 6 of the protocol of the operatori di vendita and annex 3 on the apprenticeship. | corrected | Corrected: 4 October and the patron saint day are in the list of art. 157 (PDF p. 185) and their Sunday was not paid, with a note that said 4 October was not in the list; 4 October 2026 was a Sunday.<br>Corrected: art. 208 (PDF p. 222) counts a fraction of month of 15 days or more as a month 'a tutti gli effetti contrattuali'. The ferie of such a month were left out and the permits asked for a month served every day, so two unpaid days lost the month.<br>Corrected: art. 54 (PDF p. 75) pays the apprentice to level VI at VII 'per la prima metà' only; the file paid VII for the whole training.<br>Corrected: a suspension of more than 30 consecutive days moves the end of the training, and the notice at that end is of 30 days (art. 50, PDF p. 72).<br>Corrected: the holidays of the maternity and parental leave reach the whole daily quota (art. 204, PDF p. 221).<br>Added: Fon.Te 1.05% on a contratto di sostegno all'occupazione (art. 81, PDF p. 92); the 14th less an extra month already received (art. 225 c. 4, PDF p. 233); the elastic clauses of the part time and their allowance (art. 97, PDF pp. 98-99); the 24 hours of permits the week of a motorway fuel station absorbs (art. 133, PDF pp. 170-171); the apprentices of the operatori di vendita (annex 3, PDF pp. 445-446), under the sickness rules of their protocol.<br>OPEN: a patron on a Sunday that is another holiday of the list is paid as a second holiday, the reading more favourable to the worker; the text does not name the case.<br>OPEN: the text does not say whether the halfway step of the apprenticeship moves with its end; the file moves the end alone.<br>OPEN, not in the file: the permits of a flexible week under arts. 141 and 142 depend on the programme the second-level agreement set. |
 
 ## Salary table
 
@@ -177,26 +178,35 @@ Latest effective values per level (monthly gross, EUR).
 ## Apprenticeship
 
 **livelli_2_5** (type: `under_classification`)  
-Destination levels: `2`, `3`, `4`, `5`
+Destination levels: `2`, `3`, `4`, `5`  
+under-level: `1`
 
 **livello_6** (type: `under_classification`)  
 Destination levels: `6`
 
 **tabella_b_48_mesi** (type: `under_classification`)  
-Destination levels: `2`, `3`
+Destination levels: `2`, `3`  
+under-level: `1`
 
 **tabella_b_42_mesi** (type: `under_classification`)  
-Destination levels: `4`
+Destination levels: `4`  
+under-level: `1`
 
 **farmacista_parafarmacia** (type: `under_classification`)  
 Destination levels: `2`
+
+**operatori_vendita_1** (type: `under_classification`)  
+Destination levels: `OV1`
+
+**operatori_vendita_2** (type: `under_classification`)  
+Destination levels: `OV2`
 
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
 !!! note "commercio-confcommercio/profile_specific_apprenticeship · base_salary · impact yes · resolved"
-    Apprenticeship (Art. 53 TU 2019, unchanged in 2024): sottoinquadramento, two levels below the destination for the first half and one level below for the second half; eligible destinations II-VI (Art. 62); durations II-V 36 months, VI 24 months (Art. 64). Track 'livelli_2_5' (18+18 months), track 'livello_6' (VII for the first 12 months; the second half stays at VII by the general one-level-below rule, lexplain.it reads it as VI: adopted the literal text). The Art. 68 Tabella B profiles (PDF pp. 82-83) are tracks 'tabella_b_48_mesi' (levels 2 and 3, 24+24 months) and 'tabella_b_42_mesi' (level 4, 21+21 months); an apprentice of levels 2, 3 and 4 states Apprentice.track ('livelli_2_5' for the 36 months). The farmacista di parafarmacia hired from 1 November 2024 (accordo 31/10/2024) states the track 'farmacista_parafarmacia': second level for the whole 36 months.
+    Apprenticeship (Art. 53 TU 2019, unchanged in 2024): sottoinquadramento, two levels below the destination for the first half and one level below for the second half; eligible destinations II-VI (Art. 62); durations II-V 36 months, VI 24 months (Art. 64). Track 'livelli_2_5' (18+18 months), track 'livello_6' (VII for the first 12 months; then VI: art. 54 of the 2026 text sets the VII 'per la prima metà della durata' only; read until 23 December 2026 as VII throughout by the general one-level-below rule). The Art. 68 Tabella B profiles (PDF pp. 82-83) are tracks 'tabella_b_48_mesi' (levels 2 and 3, 24+24 months) and 'tabella_b_42_mesi' (level 4, 21+21 months); an apprentice of levels 2, 3 and 4 states Apprentice.track ('livelli_2_5' for the 36 months). The farmacista di parafarmacia hired from 1 November 2024 (accordo 31/10/2024) states the track 'farmacista_parafarmacia': second level for the whole 36 months. A suspension over 30 days moves the end of every track (art. 50, Apprentice.suspension_days). The operatori di vendita follow annex 3 on the apprenticeship: tracks 'operatori_vendita_1' and 'operatori_vendita_2'.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 

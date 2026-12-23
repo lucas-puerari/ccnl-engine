@@ -1307,7 +1307,9 @@ def _commercio(month: int) -> Decimal:
 
 def _commercio_year() -> tuple[Pay, ...]:
     pays = [Pay(_run(m), _commercio(m), _commercio(m)) for m in range(1, 13)]
-    #: Art. 154 and 210 (p. 154 and 197): as for Terziario.
+    #: Art. 154 and 210 (p. 154 and 197): as for Terziario.  4 October 2026,
+    #: in the list of art. 157 of the 2026 text, falls on a Sunday: a 26th.
+    _with_quota(pays, 10, _cents(_commercio(10) / 26))
     _with_quota(pays, 11, _two_november_quotas(_commercio(11)))
     fourteenth = _COMMERCIO_FOURTEENTH
     pays.insert(6, Pay(_run(6, "fourteenth"), fourteenth, fourteenth))

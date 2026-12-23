@@ -101,8 +101,8 @@
     {
       "level_code": "2",
       "track_name": "livelli_2_5",
-      "months_elapsed": 37,
-      "expected_levels_below": 0
+      "months_elapsed": 35,
+      "expected_levels_below": 1
     },
     {
       "level_code": "6",

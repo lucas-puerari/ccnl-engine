@@ -74,7 +74,7 @@ def test_a_level_with_a_long_track_needs_the_track(slug: str) -> None:
         ("2", "tabella_b_48_mesi", 23, "4"),
         ("3", "tabella_b_48_mesi", 24, "4"),
         ("4", "tabella_b_42_mesi", 20, "6"),
-        ("4", "tabella_b_42_mesi", 42, "4"),
+        ("4", "tabella_b_42_mesi", 41, "5"),
     ],
 )
 def test_commercio_halves_the_long_profiles_too(
