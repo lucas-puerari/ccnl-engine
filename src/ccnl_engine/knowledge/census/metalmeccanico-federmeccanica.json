@@ -368,9 +368,14 @@
       "discriminant": "Apprentice and EmploymentPeriod.probation_until",
       "rule": "work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 10 gives arts. 1 and 2 to the 'apprendista non in prova': in the probation only INAIL and the 60% of the law on the three waiting days are due (DPR 1124/1965 art. 73). The engine pays all the same: a C3 apprentice at 85%, hired on 1 September 2026 and injured from the 14th to the 30th, has a top-up of 193.31 and 216.89 for the waiting days, against 0 and 130.13: 280.07 too much. The injury rule has no condition on the probation: add one, for the apprentices of this agreement, and test it."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_apprentice_injury_text.py::test_past_the_probation_the_ccnl_pays[end-not-stated]",
+        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_apprentice_injury_text.py::test_past_the_probation_the_ccnl_pays[probation-over]",
+        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_apprentice_injury_text.py::test_the_holiday_keeps_its_own_clause",
+        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_apprentice_injury_text.py::test_the_probation_leaves_the_pay_of_the_law"
+      ],
+      "remediation": "Recheck that an apprentice injured in the probation has 60% of the waiting days and INAIL alone, and that a holiday is still brought to the whole pay (art. 9)."
     },
     {
       "id": "workplace_injury_holiday",

@@ -108,6 +108,8 @@ class InjuryRules(BaseModel):
             indemnity up to, ``None`` for no top-up.
         integration_bands: The top-up by day, in place of one
             ``integration_rate`` (DMO art. 172: 90% to the 20th day, then 100%).
+        apprentice_after_probation: Whether an apprentice has the clause only
+            after the probation (Federmeccanica annex, art. 10).
         apprentice_bands: An apprentice's ``integration_bands`` (art. 189: 80%, 90%).
         seniority_bands: The ``integration_bands`` by the seniority on the
             injury day, in place of one set (Chimica art. 40 C: 3, 4 or 5
@@ -143,6 +145,7 @@ class InjuryRules(BaseModel):
     integration_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     integration_bands: tuple[InjuryIntegrationBand, ...] = ()
     apprentice_bands: tuple[InjuryIntegrationBand, ...] = ()
+    apprentice_after_probation: bool = False
     seniority_bands: tuple[InjurySeniorityBands, ...] = ()
     hourly_integration: HourlyInjuryIntegration | None = None
     net_basis: bool = False
