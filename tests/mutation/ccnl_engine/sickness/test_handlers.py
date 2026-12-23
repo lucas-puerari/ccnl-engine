@@ -5,7 +5,9 @@ worker): 2158.26 EUR a month to May 2026 and 2211.43 from June, daily
 quota by 26 = 83.01 EUR, CCNL integration and carenza at 100%.  With a
 seniority under three years (CCNL Federmeccanica, Sez. Quarta Titolo VI
 Art. 2) the first 122 days of the treatment chain are paid in full and the
-later ones at 80%, and the comporto breve is 183 days over three years.
+later ones at 80%, and the comporto breve is 183 days over three years.  The
+integration reaches the net pay: the INPS share, free of contributions, counts
+for itself / 0.9051 (the worker's rate is 9.49%).
 INPS: carenza days 1-3, 50% on days 4-20, 66.66% on days 21-180.  Every
 amount below is computed by hand from those rules, amounts rounded half up
 to the cent.
@@ -107,7 +109,7 @@ class TestMultiPeriodEpisode:
         """20-22 Feb carenza (2 payable days), 23-28 Feb INPS 50% (6 days).
 
         Carenza 2158.26 * 2 / 26 = 166.02; band 2158.26 * 6 / 26 = 498.06,
-        INPS 249.03 and employer 249.03; deduction 664.08.
+        INPS 249.03, employer 498.06 - 275.14 = 222.92; deduction 664.08.
         """
         result = calculate_period(
             _req(2, _FEB_TO_MAR), repo=bundled_repository(), resolver=bundled_policies()
@@ -115,7 +117,7 @@ class TestMultiPeriodEpisode:
         assert _sick(result) == {
             "abs": Decimal("664.08"),
             "inps": Decimal("249.03"),
-            "intg": Decimal("249.03"),
+            "intg": Decimal("222.92"),
             "crnz": Decimal("166.02"),
         }
         assert result.closing_state.accrual.sickness_episodes == (
@@ -125,8 +127,9 @@ class TestMultiPeriodEpisode:
     def test_march_continues_the_day_count(self) -> None:
         """1-11 Mar are days 10-20 (9 payable), 12-13 Mar days 21-22.
 
-        9 days: 747.09, INPS 373.545 -> 373.55, employer 373.54; 2 days:
-        166.02, INPS 166.02 * 0.6666 = 110.67, employer 55.35.
+        9 days: 747.09, INPS 373.545 -> 373.55, employer 747.09 - 412.72 =
+        334.37; 2 days: 166.02, INPS 166.02 * 0.6666 = 110.67, employer
+        166.02 - 122.27 = 43.75; together 378.12.
         """
         february = calculate_period(
             _req(2, _FEB_TO_MAR), repo=bundled_repository(), resolver=bundled_policies()
@@ -139,24 +142,28 @@ class TestMultiPeriodEpisode:
         assert _sick(march) == {
             "abs": Decimal("913.11"),
             "inps": Decimal("484.22"),
-            "intg": Decimal("428.89"),
+            "intg": Decimal("378.12"),
         }
         decision = _decision(march)
         # The episode states no INPS base: the share above is on the CCNL
-        # quota and the run lacks the fact.
-        assert decision.reason_code == "sickness_inps_base_unknown"
+        # quota and the run lacks the fact, as it lacks the end of the
+        # probation, after which the CCNL pay is due.
+        assert decision.reason_code == "sickness_probation_unknown"
         assert decision.amount == Decimal("913.11")
         assert ("missing_fact", "inps_base") in {
             (b.code, b.detail) for b in march.blockers
         }
 
     def test_inps_indemnity_stays_out_of_the_contribution_base(self) -> None:
-        """The INPS base is the monthly pay less the INPS share."""
+        """The month less the days off, plus what the employer pays for them."""
         result = calculate_period(
             _req(2, _FEB_TO_MAR), repo=bundled_repository(), resolver=bundled_policies()
         )
         assert result.closing_state.accrual.inps_base(2026).own == contribution_base(
-            Decimal("2158.26") - Decimal("249.03")
+            Decimal("2158.26")
+            - Decimal("664.08")
+            + Decimal("166.02")
+            + Decimal("222.92")
         )
 
 
@@ -164,7 +171,7 @@ class TestHireMonth:
     """Hired on Wednesday 4 March 2026: 24 of 26 payable days."""
 
     def test_sick_days_use_the_same_quota_as_the_hire(self) -> None:
-        """9-11 Mar carenza 249.03; 12-13 Mar 166.02, INPS 83.01 + 83.01."""
+        """9-11 Mar carenza 249.03; 12-13 Mar 166.02 - 83.01 / 0.9051 = 74.31."""
         request = replace(
             _req(3, _MARCH),
             employment_period=EmploymentPeriod(started_on=date(2026, 3, 4)),
@@ -175,7 +182,7 @@ class TestHireMonth:
         assert _sick(result) == {
             "abs": Decimal("415.05"),
             "inps": Decimal("83.01"),
-            "intg": Decimal("83.01"),
+            "intg": Decimal("74.31"),
             "crnz": Decimal("249.03"),
         }
         base = sum(
@@ -707,7 +714,7 @@ def test_a_carenza_left_on_a_sunday_does_not_stop_the_month() -> None:
 
     That day has no payable unit by 26; the five days of 2-6 February are
     still paid: 2158.26 * 5 / 26 = 415.05 deducted, INPS 50% 207.53 and the
-    employer 207.52.
+    employer 415.05 - 207.53 / 0.9051 = 185.76.
     """
     episode = sickness_episode("2026-01-30", date(2026, 1, 30), date(2026, 2, 6))
 
@@ -718,7 +725,7 @@ def test_a_carenza_left_on_a_sunday_does_not_stop_the_month() -> None:
     ) == {
         "abs": Decimal("415.05"),
         "inps": Decimal("207.53"),
-        "intg": Decimal("207.52"),
+        "intg": Decimal("185.76"),
     }
 
 

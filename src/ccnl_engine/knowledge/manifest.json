@@ -1530,7 +1530,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-federmeccanica",
       "ruleset_version": "2026.3",
-      "source_hash": "a1a117d45be5d6e91b7a29aa13edf56d46da3fcb51e20eafbdef6cdd2786be9b",
+      "source_hash": "a5760221e9e7ccbb4ff0fa63e3e27d45f08f362845297c1ae1634df72085fd49",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-federmeccanica.json.gz"
@@ -4181,7 +4181,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "01d7e9aa860faf7f00d84d8df29d2194572f57a0997c64a65892981977f2d320",
+      "source_hash": "e82bfb3e5242f63ea660573e39fd47ce8e0946de2b06d7bda91aa04a3b21d9d9",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/metalmeccanico-federmeccanica.json.gz",

@@ -1,0 +1,102 @@
+"""Federmeccanica 2021, Sez. Quarta Tit. VI art. 1 (PDF pp. 198-199), the injury.
+
+The top-up goes "fino al raggiungimento del normale trattamento economico
+complessivo netto", by the third comma of art. 2 (p. 202): whole for 122, 153
+or 214 days by seniority, then 80%, within the first comma of "Conservazione
+del posto" (p. 200): 183, 274 or 365 days; past them INAIL alone.
+
+C3 with one scatto: 2,187.90 until May 2026 (2,158.26 + 29.64), 2,241.07 from
+June (2,211.43 + 29.64), a day is a 26th: 84.15 and 86.195.  INAIL pays 60%,
+from the 91st day 75%, of the monthly pay / 173 x 40 / 6, each calendar day
+from the fifth; it bears no contribution, so it stands for the gross / 0.9051
+(the worker's INPS rate is 9.49%).  Injured on 2 March:
+
+- March: three waiting days 252.45; 6-31 March 26 x 50.5873 = 1,315.27 of
+  INAIL, 22 paid days 1,851.30 - 1,315.27 / 0.9051 = 398.12;
+- April: 2,187.90 - 1,517.62 / 0.9051 = 511.16, and Easter Monday, which art. 9
+  (p. 165) brings to "l'intera retribuzione globale", read as gross: INAIL
+  50.5873 / 0.9051 - 50.5873 = 5.30; 516.46;
+- June: 2,241.07 - 1,943.12 / 0.9051 = 94.21;
+- the 80% runs from the 123rd day: in August 1,792.86, below the 2,007.90 of
+  INAIL, no top-up but for the holiday of 15 August: 86.20 - 64.77 = 21.43;
+- the 183 days are over at the start of September: INAIL alone.
+
+Injured on 2 January, June is past the 122 days of two years of service and
+within the 214 of seven: with three scatti 2,300.35 a month, INAIL 2,300.35 /
+173 x 40 / 6 x 75% x 30 = 1,994.52, top-up 2,300.35 - 1,994.52 / 0.9051 =
+96.70; with one, 1,792.86 is below INAIL: none.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+import pytest
+
+from ccnl_engine.events import WorkInjuryEvent
+from tests.knowledge.ccnl_engine.federmeccanica_cases import (
+    IMPIEGATO,
+    OPERAIO,
+    paid,
+    run,
+)
+
+if TYPE_CHECKING:
+    from ccnl_engine.inputs import WorkerCategory
+
+_INJURED = date(2026, 3, 2)
+
+
+@pytest.mark.census("metalmeccanico-federmeccanica")
+@pytest.mark.parametrize("category", [OPERAIO, IMPIEGATO], ids=["operaio", "impiegato"])
+@pytest.mark.parametrize(
+    ("month", "last", "inail", "top_up"),
+    [
+        (3, 31, "1315.27", "398.12"),
+        (4, 30, "1517.62", "516.46"),
+        (6, 30, "1943.12", "94.21"),
+        (8, 31, "2007.90", "21.43"),
+        (9, 30, "1943.12", "0"),
+    ],
+    ids=["march", "april", "june", "august-80", "september-past-183"],
+)
+def test_the_top_up_reaches_the_net_pay(
+    category: WorkerCategory, month: int, last: int, inail: str, top_up: str
+) -> None:
+    """The same for an operaio and an impiegato: INAIL insures both."""
+    injury = WorkInjuryEvent(_INJURED, date(2026, month, last))
+    result = run(month, injury, category=category)
+
+    assert paid(result, "_inail") == Decimal(inail)
+    assert paid(result, "_intg") == Decimal(top_up)
+
+
+@pytest.mark.census("metalmeccanico-federmeccanica")
+def test_the_waiting_days_are_paid_in_full() -> None:
+    """3, 4 and 5 March, 3 x 84.15; the day of the injury stays in the pay."""
+    result = run(3, WorkInjuryEvent(_INJURED, date(2026, 3, 31)))
+
+    assert paid(result, "_crnz") == Decimal("252.45")
+
+
+@pytest.mark.census("metalmeccanico-federmeccanica")
+def test_the_net_pay_of_a_whole_month_is_the_ordinary_one() -> None:
+    """March, two cents apart for the rounding of the contributions."""
+    injured = run(3, WorkInjuryEvent(_INJURED, date(2026, 3, 31)))
+
+    assert abs(injured.period_net - run(3).period_net) <= Decimal("0.02")
+
+
+@pytest.mark.census("metalmeccanico-federmeccanica")
+@pytest.mark.parametrize(
+    ("hired", "top_up"),
+    [(date(2019, 1, 1), "96.70"), (date(2024, 1, 1), "0")],
+    ids=["seven-years", "two-years"],
+)
+def test_the_whole_pay_lasts_by_seniority(hired: date, top_up: str) -> None:
+    """June 2026, days 150 to 179 of the injury."""
+    injury = WorkInjuryEvent(date(2026, 1, 2), date(2026, 6, 30))
+
+    assert paid(run(6, injury, hired=hired), "_intg") == Decimal(top_up)

@@ -116,7 +116,7 @@
       },
       {
         "kind": "info",
-        "text": "SICKNESS (Sez. Quarta Titolo VI Art. 2): full pay for the first 122/153/214 days of the treatment chain and 80% after, by seniority band (up to 3 years, 3 to 6, over 6); comporto breve of 183/274/365 days over the sickness of the three years that end on the day; the chain restarts after 61 days of work; the first 3 days of the fourth short absence (at most 5 days) of a calendar year are paid 66%, of the fifth and later 50%. The history before the imported episodes, the seniority and the exemption of a short absence are facts: when they could change a sick day the run has a missing_fact blocker."
+        "text": "SICKNESS (Sez. Quarta Titolo VI Art. 2): full pay for the first 122/153/214 days of the treatment chain and 80% after, by seniority band (up to 3 years, 3 to 6, over 6); comporto breve of 183/274/365 days over the sickness of the three years that end on the day; the chain restarts after 61 days of work; the first 3 days of the fourth short absence (at most 5 days) of a calendar year are paid 66%, of the fifth and later 50%. The history before the imported episodes, the seniority and the exemption of a short absence are facts: when they could change a sick day the run has a missing_fact blocker. The integration reaches the net pay (net_basis), the covered holidays the gross one (holiday.gross_basis), and nothing is due in the probation (after_probation)."
       },
       {
         "kind": "simplification",
@@ -3431,7 +3431,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "a1a117d45be5d6e91b7a29aa13edf56d46da3fcb51e20eafbdef6cdd2786be9b",
+    "source_hash": "a5760221e9e7ccbb4ff0fa63e3e27d45f08f362845297c1ae1634df72085fd49",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -5136,19 +5136,20 @@
           },
           "page": "200-203",
           "section": "Sez. Quarta, Titolo VI, Art. 2",
-          "quote": "alla intera retribuzione globale per i primi 122 giorni di calendario e all'80% della retribuzione globale per i giorni residui"
+          "quote": "una integrazione di quanto il lavoratore percepisce, in forza di disposizioni legislative e/o di altre norme, fino al raggiungimento del normale trattamento economico complessivo netto che avrebbe percepito se avesse lavorato [...] il lavoratore non in prova avrà diritto [...] alla intera retribuzione globale per i primi 122 giorni di calendario e all’80% della retribuzione globale per i giorni residui"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-10-07T00:00:00",
+          "method": "ai",
+          "extraction_timestamp": "2026-12-23T05:25:50Z",
           "verification_status": "verified",
           "effective_from": "2021-06-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-11T19:00:57Z",
-          "review_id": "2026-10-11-ai"
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T05:25:50Z",
+          "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-injury-sickness-notice",
+          "model": "claude-opus-5-6"
         },
-        "transformation": "Bands from 0, 36 and 72 completed months of recognised seniority (the exact third and sixth anniversary days fall in the higher band), read on the first day of the episode. Treatment chain: the sick days of consecutive episodes, restarted when at least 61 calendar days separate the return to work (the day after the last sick day) from the next episode. Comporto: sick days within the three years that end on the day assessed (FIOM leaflet: sickness on 10 March 2022 counts from 11 March 2019). Short absence: an episode of at most 5 calendar days, counted in the calendar year of its first day; an absence the CCNL exempts is neither reduced nor counted. 66% and 50% stored as 0.66 and 0.50.",
-        "note": "The ipotesi di accordo of 22 November 2025 (FIOM scan, Sez. Quarta Titolo VI Art. 2, sha256 b0be0185c1186a4dd9b56483172fdfd3e160ad92a8c0d3a068b097dc816cdee8) keeps the paragraphs quoted ('omissis') and adds, from 1 January 2026, 30/45/60 more days of comporto for a certified disability; Sez. Quarta Titolo I Art. 4 lowers from 36 to 24 months the fixed-term contracts whose periods are scaled. Not modelled, each with a blocker: the disability days (days past the comporto reached are left out), fixed-term scaling. Not modelled and not blocked: the probation period, during which the CCNL treatment is not due ('lavoratore non in prova'). PDF printed pages 196-199 are file pages 200-203. Hospital stays (cumulation.hospital_stay): 'I periodi di ricovero ospedaliero di durata superiore a 10 giorni continuativi sono retribuiti con l'intera retribuzione globale in aggiunta al trattamento economico di cui sopra fino ad un massimo di 61 giorni di calendario' (Sez. Quarta Titolo VI art. 2, p. 198): the reduced days of such a stay are paid in full, at most 61 days, counted from the first day of the stay, days in full pay included (the text does not say whether the 61 days count only the reduced days; this reading pays fewer days in full)."
+        "transformation": "Bands from 0, 36 and 72 completed months of recognised seniority (the exact third and sixth anniversary days fall in the higher band), read on the first day of the episode. Treatment chain: the sick days of consecutive episodes, restarted when at least 61 calendar days separate the return to work (the day after the last sick day) from the next episode. Comporto: sick days within the three years that end on the day assessed (FIOM leaflet: sickness on 10 March 2022 counts from 11 March 2019). Short absence: an episode of at most 5 calendar days, counted in the calendar year of its first day; an absence the CCNL exempts is neither reduced nor counted. 66% and 50% stored as 0.66 and 0.50. Net basis: the integration reaches the 'trattamento economico complessivo netto', so the INPS indemnity, which bears no worker contribution, is set against it grossed up by the worker's INPS rate; the 80%, 66% and 50% shares and the days of a hospital stay are measured the same way. An impiegato has no INPS indemnity: nothing changes. Probation: the treatment is of the 'lavoratore non in prova'; within it only the INPS indemnity is paid.",
+        "note": "The ipotesi di accordo of 22 November 2025 (FIOM scan, Sez. Quarta Titolo VI Art. 2, sha256 b0be0185c1186a4dd9b56483172fdfd3e160ad92a8c0d3a068b097dc816cdee8) keeps the paragraphs quoted ('omissis') and adds, from 1 January 2026, 30/45/60 more days of comporto for a certified disability; Sez. Quarta Titolo I Art. 4 lowers from 36 to 24 months the fixed-term contracts whose periods are scaled. Not modelled, each with a blocker: the disability days (days past the comporto reached are left out), fixed-term scaling. PDF printed pages 196-199 are file pages 200-203. Hospital stays (cumulation.hospital_stay): 'I periodi di ricovero ospedaliero di durata superiore a 10 giorni continuativi sono retribuiti con l'intera retribuzione globale in aggiunta al trattamento economico di cui sopra fino ad un massimo di 61 giorni di calendario' (Sez. Quarta Titolo VI art. 2, p. 198): the reduced days of such a stay are paid in full, at most 61 days, counted from the first day of the stay, days in full pay included (the text does not say whether the 61 days count only the reduced days; this reading pays fewer days in full)."
       },
       "holiday": {
         "rate": "1",
@@ -5158,6 +5159,8 @@
           "06-02",
           "10-04"
         ],
+        "includes_patron_saint": true,
+        "gross_basis": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -5172,19 +5175,20 @@
             "section": "Sez. Quarta, Titolo III, Art. 9 - Festività",
             "quote": "Qualora le festività di cui ai punti b) e c) ricorrano nel periodo di assenza dovuta a malattia, gravidanza e puerperio, o ad infortunio compensati con retribuzione ridotta, l’azienda integrerà tale trattamento fino a raggiungere per la giornata festiva l’intera retribuzione globale."
           },
-          "transformation": "On a non-Sunday national-calendar holiday listed in art. 9(b), top up reduced sickness pay to 100% of global daily pay; exclude art. 9(a): 25 April, 1 May, 2 June, and 4 October (added to the national calendar after this agreement but absent from the list). The stated local patron saint day of letter c) is covered on weekdays; the substitute and Rome-only SS. Pietro e Paolo remain outside the national calendar. Injury (INAIL) and maternity are outside the sickness target.",
+          "transformation": "On a non-Sunday national-calendar holiday listed in art. 9(b), top up reduced sickness pay to 100% of global daily pay; exclude art. 9(a): 25 April, 1 May, 2 June, and 4 October (added to the national calendar after this agreement but absent from the list). The stated local patron saint day of letter c) is covered on weekdays; the substitute and Rome-only SS. Pietro e Paolo remain outside the national calendar. Injury (INAIL) and maternity are outside the sickness target. Basis: art. 9 reaches 'l’intera retribuzione globale' of the day and does not say net, as arts. 1 and 2 of Titolo VI do for the ordinary top-up: the holiday is read on the gross pay, the insurer's share not grossed up, the reading more favourable to the worker (general criterion of 2026-12-06). On the net reading a day already whole takes nothing more. C3 with one scatto, an operaio sick from 1 December 2025: the integration of April 2026 is 178.51 on this reading and 172.63 on the net one; an impiegato, without INPS, has the same on both.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-08T12:42:01Z",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-08T12:42:01Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T05:31:18Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T05:31:18Z",
             "verification_status": "verified",
-            "review_id": "2026-11-08-gpt-metalmeccanico-federmeccanica-patron-holiday"
+            "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-injury-sickness-notice"
           }
-        },
-        "includes_patron_saint": true
-      }
+        }
+      },
+      "net_basis": true,
+      "after_probation": true
     },
     "standby_rules": {
       "bands": [
@@ -6616,22 +6620,29 @@
             "published_on": "2021-02-05",
             "sha256": "ff182dd8aeb42b15b236c48775030a12720b9affabba460d38e426ec7be5c151"
           },
-          "page": "230",
+          "page": "199, 234, 272",
           "section": "Sez. Quarta, Titolo VIII, Art. 1 - Preavviso di licenziamento e di dimissioni",
-          "quote": "Il rapporto di lavoro a tempo indeterminato non può essere risolto da nessuna delle due parti senza un preavviso i cui termini sono stabiliti come segue a seconda dell'anzianità e della categoria professionale cui appartiene il lavoratore. [...] I termini di disdetta decorrono dal giorno del ricevimento dell'atto di dimissioni o di licenziamento e il periodo di preavviso si calcola dal giorno successivo. La parte che risolve il rapporto senza l'osservanza dei predetti termini di preavviso deve corrispondere all'altra un'indennità pari all'importo della retribuzione per il periodo di mancato preavviso come di seguito stabilito."
+          "quote": "Il rapporto di lavoro a tempo indeterminato non può essere risolto da nessuna delle due parti senza un preavviso i cui termini sono stabiliti come segue a seconda dell'anzianità e della categoria professionale cui appartiene il lavoratore. [...] I termini di disdetta decorrono dal giorno del ricevimento dell'atto di dimissioni o di licenziamento e il periodo di preavviso si calcola dal giorno successivo. La parte che risolve il rapporto senza l'osservanza dei predetti termini di preavviso deve corrispondere all'altra un'indennità pari all'importo della retribuzione per il periodo di mancato preavviso come di seguito stabilito. [...] L’infortunio sul lavoro sospende il decorso del preavviso nel caso di licenziamento, nei limiti ed agli effetti della normativa sulla conservazione del posto e sul trattamento economico di cui al presente articolo. [...] le parti del contratto individuale potranno recedere dal contratto dando un preavviso, ai sensi di quanto disposto dall’articolo 2118 del codice civile, di 15 giorni decorrente dal termine del contratto medesimo."
         },
-        "transformation": "The two tables of Art. 1: 'Fino a 5 anni' is up to 60 months of service, 'Oltre 5 fino a 10' up to 120, 'Oltre i 10 anni' any longer; B2, B3 and A1 2, 3 and 4 months (2, 3, 4 mensilità); C2, C3 and B1 1 month and 15 days, 2 months, 2 months and 15 days (1.5, 2, 2.5 mensilità); D1, D2 and C1 10 days, 20 days, 1 month (0.33, 0.67, 1 mensilità). The same tables apply to dismissal and resignation.",
+        "transformation": "The two tables of Art. 1: 'Fino a 5 anni' is up to 60 months of service, 'Oltre 5 fino a 10' up to 120, 'Oltre i 10 anni' any longer; B2, B3 and A1 2, 3 and 4 months (2, 3, 4 mensilità); C2, C3 and B1 1 month and 15 days, 2 months, 2 months and 15 days (1.5, 2, 2.5 mensilità); D1, D2 and C1 10 days, 20 days, 1 month (0.33, 0.67, 1 mensilità). The same tables apply to dismissal and resignation. Work injury (Titolo VI art. 1, p. 199): its days do not count in the notice of a dismissal, whether it starts before the act or during the notice; a resignation is not named and runs on. The post is kept until the clinical healing (letter b), so the whole injury suspends. The text names no suspension for the sickness. End of the apprenticeship (apprenticeship annex, art. 13, p. 272): 15 days from the end of the training, for either party, in place of the notice of the level. 'Nel periodo di preavviso continua a trovare applicazione la disciplina del contratto di apprendistato': the pay is that of the last period of the track. The renewal of 22 November 2025 changes neither clause.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-31T00:00:00",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T05:25:50Z",
           "effective_from": "2021-06-01",
           "verification_status": "verified",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-31T18:00:00Z",
-          "review_id": "2026-10-31-ai"
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T05:25:50Z",
+          "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-injury-sickness-notice"
         }
-      }
+      },
+      "suspended_by": [
+        "injury"
+      ],
+      "suspended_on": [
+        "dismissal"
+      ],
+      "apprentice_end_days": 15
     },
     "sunday_holidays": {
       "holidays": [
@@ -6746,20 +6757,20 @@
               "url": "https://www.fiom-cgil.it/images/CCNL/INDUSTRIA/2021_02_05-CCNL-federmeccanica.pdf",
               "sha256": "ff182dd8aeb42b15b236c48775030a12720b9affabba460d38e426ec7be5c151"
             },
-            "page": "198",
+            "page": "198-199, 200, 202",
             "section": "Sez. Quarta, Titolo VI, Art. 1 – Infortuni sul lavoro e malattie professionali",
             "quote": "Il lavoratore infortunato ha diritto all’intera retribuzione per la prima giornata nella quale abbandona il lavoro. Inoltre le aziende corrisponderanno al lavoratore assente per infortunio o malattia professionale una integrazione di quanto egli percepisce, in forza di disposizioni legislative e/o di altre norme, fino al raggiungimento del normale trattamento economico complessivo netto che il lavoratore avrebbe percepito se avesse lavorato, secondo quanto previsto dal solo 3° comma del paragrafo “Trattamento economico” di cui al successivo articolo 2, nei limiti di durata corrispondente a quella di cui al 1° comma del paragrafo “Conservazione del posto di lavoro”, operando a tal fine i relativi conguagli al termine del periodo di trattamento contrattuale."
           },
-          "transformation": "Injury day paid in full; employer integration on subsequent days, including days 2–4 (INAIL waiting period), to full remuneration during the first 122/153/214 calendar days by seniority, then 80% until 183/274/365 days respectively; net overall target. Advance/erogazione of benefits subject to onsite injury and insurer procedures, from Art. 1 p. 195 (physical 199).",
+          "transformation": "Injury day paid in full, and the waiting days too (integration up to the whole pay from the first day after it). The employer tops the INAIL indemnity up to the net pay: art. 1 sends to the third comma of 'Trattamento economico' of art. 2, whole pay for 122, 153 or 214 calendar days (seniority up to three years, from three to six, over six) and 80% after them, within the first comma of 'Conservazione del posto di lavoro': 183, 274 or 365 days. Past those the worker takes the INAIL indemnity alone ('percepirà il normale trattamento assicurativo'): the bands end at 0. The prolonged comporto (second comma) is not named and does not extend them. Days are counted from the day after the injury, each injury apart, whose first day is paid by its own clause. Bands from 36 and 72 completed months, as for the sickness. Net basis: the INAIL indemnity bears no worker contribution and is grossed up. Nota a verbale: no cumulation, the more favourable overall treatment; where INAIL alone is above the share of the band no top-up is due and the indemnity stays. Probation, open: the clause gives the integration 'al lavoratore assente per infortunio', and the comma it sends to speaks of the 'lavoratore non in prova'. The run pays it in the probation too, the reading more favourable to the worker (general criterion of 2026-12-06); on the other one INAIL and the waiting days alone are due. The advance of the INAIL indemnity is for the injuries in the firm (p. 199). The renewal of 22 November 2025 (PDF p. 40) keeps these paragraphs ('omissis') and adds, from 1 January 2026, 30, 45 or 60 days of comporto at 80% for the certified disability of a sick worker (art. 2).",
           "extraction": {
             "method": "ai",
-            "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-08T03:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T05:25:50Z",
             "effective_from": null,
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-08T03:00:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T05:25:50Z",
             "verification_status": "verified",
-            "review_id": "2026-11-08-gpt-metalmeccanico-federmeccanica-insured-absence"
+            "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-injury-sickness-notice"
           }
         },
         "holiday": {
@@ -6770,6 +6781,8 @@
             "06-02",
             "10-04"
           ],
+          "includes_patron_saint": true,
+          "gross_basis": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -6784,19 +6797,72 @@
               "section": "Sez. Quarta, Titolo III, Art. 9 - Festività, letters b) and c)",
               "quote": "Qualora le festività di cui ai punti b) e c) ricorrano nel periodo di assenza dovuta a malattia, gravidanza e puerperio, o ad infortunio compensati con retribuzione ridotta, l’azienda integrerà tale trattamento fino a raggiungere per la giornata festiva l’intera retribuzione globale."
             },
-            "transformation": "Letter b) national weekday holidays and the stated local patron saint day of letter c) are covered; letter a) is excluded. The substitute and Rome-only SS. Pietro e Paolo remain outside the national calendar. 4 October is absent from the 2021 clause. The target is 100% of the daily pay, less the INAIL benefit and ordinary CCNL integration already due. Full-pay days need no additional payment.",
+            "transformation": "Letter b) national weekday holidays and the stated local patron saint day of letter c) are covered; letter a) is excluded. The substitute and Rome-only SS. Pietro e Paolo remain outside the national calendar. 4 October is absent from the 2021 clause. The target is 100% of the daily pay, less the INAIL benefit and ordinary CCNL integration already due. Full-pay days need no additional payment. Basis: art. 9 reaches 'l’intera retribuzione globale' of the day and does not say net, as arts. 1 and 2 of Titolo VI do for the ordinary top-up: the holiday is read on the gross pay, the insurer's share not grossed up, the reading more favourable to the worker (general criterion of 2026-12-06). On the net reading a day already whole takes nothing more. C3 with one scatto, injured on 1 December 2025: the top-up of April 2026 is 20.92 on this reading and 14.29 on the net one; in the band of the whole pay Easter Monday adds 5.30 gross (3.70 net) against nothing.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-08T12:42:01Z",
-              "verified_at": "2026-11-08T12:42:01Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T05:31:18Z",
+              "verified_at": "2026-12-23T05:31:18Z",
               "verification_status": "verified",
-              "review_id": "2026-11-08-gpt-metalmeccanico-federmeccanica-patron-holiday",
-              "verified_by": "claude-opus-5-5"
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-injury-sickness-notice",
+              "verified_by": "claude-opus-5-6"
             }
+          }
+        },
+        "net_basis": true,
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 123,
+                "rate": "0.80"
+              },
+              {
+                "day_from": 184,
+                "rate": "0"
+              }
+            ]
           },
-          "includes_patron_saint": true
-        }
+          {
+            "seniority_months_from": 36,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 154,
+                "rate": "0.80"
+              },
+              {
+                "day_from": 275,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 72,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 215,
+                "rate": "0.80"
+              },
+              {
+                "day_from": 366,
+                "rate": "0"
+              }
+            ]
+          }
+        ]
       }
     },
     "parental_hourly": {
@@ -7910,6 +7976,37 @@
           "Art. 7 (p. 161): overtime is the work 'eseguito dopo l'orario giornaliero', so the 'prime due ore' (25%, turnisti at night 40%) and the 'ore successive' (30%, 45%) are those of a day; the engine now places them from the events of the day.",
           "Saturday overtime (p. 162) had no band and took the weekday one: past two hours the clause pays 50%, not 30%. OT_SABATO and OT_SABATO_OLTRE_2_ORE added.",
           "The renewal of 22 November 2025 rewrites in art. 7 only the hours of the quote esenti: the table and the Saturday clause stay as in 2021."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-federmeccanica-injury-sickness-notice",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What the employer adds in a work injury and in sickness, and the notice in an injury and at the end of an apprenticeship: Sez. Quarta, Titolo III, art. 9, Titolo VI, arts. 1 and 2, Titolo VIII, art. 1, and the apprenticeship annex, art. 13 (PDF pp. 164-165, 198-203, 234, 272).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury",
+          "work_rules.sickness_rules",
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fiom-cgil.it/images/CCNL/INDUSTRIA/2021_02_05-CCNL-federmeccanica.pdf",
+            "sha256": "ff182dd8aeb42b15b236c48775030a12720b9affabba460d38e426ec7be5c151"
+          },
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
+            "sha256": "37152685c30627ee755fa5593faee689db76fa42a70b87f30661e9561f40f4ec"
+          }
+        ],
+        "findings": [
+          "Work injury: the bundle had no top-up of the INAIL indemnity after the waiting days; art. 1 gives the net pay for 122, 153 or 214 days, then 80% to 183, 274 or 365.",
+          "Sickness: the integration was measured on the gross pay; the clause says 'trattamento economico complessivo netto'. A worker in probation has none.",
+          "Holidays in an absence: art. 9 does not say net, so the covered holiday reaches the gross pay of the day, in the injury and in the sickness.",
+          "Notice: the injury suspends the notice of a dismissal, and a withdrawal at the end of the apprenticeship has 15 days from the end of the training, not the notice of the level.",
+          "The renewal of 22 November 2025, read on the page image of PDF p. 40, changes none of these limits; it adds the comporto of the certified disability."
         ]
       }
     ],
