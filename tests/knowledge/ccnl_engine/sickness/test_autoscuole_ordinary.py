@@ -3,10 +3,12 @@
 Signed PDF pp. 23 and 25: up to five years, full monthly pay for three
 months and half for five, summed over 24 months;
 above five years full for five months and half for seven over 30 months.
-INPS/INAIL benefits are subtracted, not added. The engine converts each
-contractual month to 30 days. With illustrative €100 daily remuneration,
-a fresh ten-day episode totals €1,000; after 90 counted days within the
-window a further ten-day episode totals €500, including any INPS benefit.
+INPS/INAIL benefits are subtracted, not added.  The months of one illness are of
+the calendar: from 1 July three months are 92 days, from 1 February 89.  With
+another illness in the window each is 30 days.  With illustrative EUR 100 of
+daily remuneration, a fresh ten-day episode totals EUR 1,000; after 90 counted
+days within the window a further ten-day episode totals EUR 500, including any
+INPS benefit.
 
 The top-up, art. 23 D cc. 2-5, of a worker of level 4 hired on 4 November 2024
 and sick for the whole of June 2026.  The month is 1509.81 (22 days of 68.63).
@@ -15,25 +17,27 @@ INPS pays on the month before: 1509.81 and the two twelfths of the 13th and
 205.89.  INPS pays 17 days at 50% and 10 at 66.66%: 890.47, of which six
 sevenths for the month, 763.26, and one seventh for the ratei, 127.21.  The
 worker's INPS rate is 9.19% and a third of the 0.80% of the FIS, 9.4567%:
-763.26 / 0.905433 = 842.98.  Owed: 1509.81 - 205.89 - 842.98 - 127.21 =
-333.73.
+763.26 / 0.905433 = 842.98.  Owed: 1509.81 - 205.89 - 842.98 =
+460.94; the ratei are withheld with the 13th and 14th.
 
 With 300 of overtime in May the base is 1809.81 and 301.635 over 30, 70.3815:
 INPS pays 1067.40, of which one seventh for the ratei, 152.49.  The part of the
 month is 763.256 (c. 4 leaves that of the overtime to the worker), 842.97 over
-0.905433: 1303.92 - 842.97 - 152.49 = 308.46.
+0.905433: 1303.92 - 842.97 = 460.95, 460.94 with the
+days at 50% and at 66.66% each to the cent.
 
 Art. 41 c. 14 (p. 44): the comporto of a fixed-term worker is "un terzo della
 durata del contratto a termine con un minimo di 60 giorni" and the pay of the
 company "cessa alla scadenza del periodo di comporto": 60 days for a contract of
-six months, 70 for seven, 120 for twelve, 30 of them at half.
+six months, 70 for seven, 120 for twelve, 30 of them at half.  The cap stays in
+days: from 1 July a year of contract has 92 days in full and 28 at half.
 
 Level 4, one illness from 10 April to 30 June 2026: 8 June is day 60.  INPS pays
 the 30 days of June at 66.66%, 1174.17.  For six months of contract the company
 tops up the six working days to the 8th: 68.6277 x 6 = 411.77, less the INPS of
-eight days, 313.11: six sevenths, 268.38 / 0.905433 = 296.41, and one seventh,
-44.73.  Paid: 70.63, and nothing from the 9th.  For a year of contract the whole
-June is owed: 1509.81 - 1006.44 / 0.905433 - 167.74 = 230.51.
+eight days, 313.11: six sevenths, 268.38 / 0.905433 = 296.41.  Paid: 115.36,
+and nothing from the 9th.  For a year of contract the whole June is owed:
+1509.81 - 1006.44 / 0.905433 = 398.25.
 """
 
 from datetime import date, timedelta
@@ -135,20 +139,20 @@ def _june_sickness(paid_in_may: str) -> dict[str, Decimal]:
 
 @pytest.mark.census("autoscuole-unasca")
 def test_a_month_of_sickness() -> None:
-    """The INPS part of the month is grossed up, that of the ratei is not."""
+    """The INPS part of the month, grossed up, is set against the pay."""
     items = _june_sickness("1509.81")
     assert items["abs"] == Decimal("1509.81")
     assert items["crnz"] == Decimal("205.89")
     assert items["inps"] == Decimal("890.47")
-    assert items["intg"] == Decimal("333.73")
+    assert items["intg"] == Decimal("460.94")
 
 
 @pytest.mark.census("autoscuole-unasca")
 def test_the_overtime_of_the_month_before_stays_with_the_worker() -> None:
-    """INPS pays 176.93 more; the top-up falls by the ratei alone, 25.27."""
+    """INPS pays 176.93 more and the top-up is the same."""
     items = _june_sickness("1809.81")
     assert items["inps"] == Decimal("1067.40")
-    assert items["intg"] == Decimal("308.46")
+    assert items["intg"] == Decimal("460.94")
 
 
 @pytest.mark.census("autoscuole-unasca")
@@ -174,18 +178,19 @@ def test_the_days_of_tuberculosis_stay_out_of_the_counts() -> None:
     assert after.day(1, illness.started_on).rate == 1
 
 
-#: The rates of the days of one illness from 1 January 2026, 0 past the comporto.
-def _term_rates(months: int, days: tuple[int, ...]) -> list[Decimal]:
+#: The rates of the days of one illness from ``first``, 0 past the comporto.
+def _term_rates(
+    months: int | None, days: tuple[int, ...], first: date = date(2026, 1, 1)
+) -> list[Decimal]:
     rules = load_ccnl("autoscuole-unasca").work_rules
     assert rules is not None
     assert rules.sickness_rules is not None
     sick = rules.sickness_rules
     assert sick.cumulation is not None
-    first = date(2026, 1, 1)
     episode = SicknessEpisode("one", first, first + timedelta(days=days[-1] - 1))
     worker = SicknessWorker(
         seniority=SeniorityFact(12, first, SenioritySource.PAYSLIP),
-        fixed_term=True,
+        fixed_term=months is not None,
         contract_months=months,
     )
     treatment = CumulativeTreatment(sick, sick.cumulation, episode, (), worker)
@@ -208,6 +213,28 @@ def test_the_pay_of_a_fixed_term_ends_with_its_comporto(
 ) -> None:
     """A third of the contract, at least 60 days."""
     assert _term_rates(months, days) == [Decimal(r) for r in rates]
+
+
+@pytest.mark.census("autoscuole-unasca")
+@pytest.mark.parametrize(
+    ("months", "first", "days", "rates"),
+    [
+        (None, date(2026, 7, 1), (92, 93, 243, 244), ("1", "0.5", "0.5", "0")),
+        (None, date(2026, 2, 1), (89, 90, 242, 243), ("1", "0.5", "0.5", "0")),
+        (12, date(2026, 7, 1), (92, 93, 120, 121), ("1", "0.5", "0.5", "0")),
+        (8, date(2026, 7, 1), (80, 81), ("1", "0")),
+    ],
+    ids=["from-july", "from-february", "a-year-of-contract", "eight-months"],
+)
+def test_the_months_of_one_illness_are_of_the_calendar(
+    months: int | None, first: date, days: tuple[int, ...], rates: tuple[str, ...]
+) -> None:
+    """Three and eight months: to 30 September and 28 February 2027 from 1 July.
+
+    From 1 February to 30 April and 30 September.  The third of a fixed-term
+    contract still ends the pay, 80 days for eight months.
+    """
+    assert _term_rates(months, days, first) == [Decimal(r) for r in rates]
 
 
 _TWELVE_DAYS = SicknessEpisode("S1", date(2026, 6, 1), date(2026, 6, 12))
@@ -247,7 +274,7 @@ def test_a_fixed_term_needs_its_planned_length() -> None:
 
 
 @pytest.mark.census("autoscuole-unasca")
-@pytest.mark.parametrize(("months", "top_up"), [(6, "70.63"), (12, "230.51")], ids=str)
+@pytest.mark.parametrize(("months", "top_up"), [(6, "115.36"), (12, "398.25")], ids=str)
 def test_the_top_up_stops_at_day_sixty(months: int, top_up: str) -> None:
     """INPS goes on; the company pays the days up to the comporto alone."""
     illness = SicknessEpisode(

@@ -149,17 +149,16 @@ _JULY = (date(2026, 7, 10), date(2026, 7, 20))
 
 @pytest.mark.parametrize("recognized", [True, None])
 def test_recognised_days_use_up_the_inps_year(recognized: bool | None) -> None:
-    """177 INPS days in January-June leave three for the July episode."""
+    """180 sick days in January-June leave none for the July episode."""
     history = SicknessHistory((_episode(recognized, "a", _YEAR),))
     assert _rates(True, history=history, span=_JULY) == [
         (SickDayKind.CARENZA, _ZERO, _ONE),
-        (SickDayKind.INDEMNIFIED, _HALF, _ONE),
         (SickDayKind.INDEMNIFIED, _ZERO, _ONE),
     ]
 
 
 def test_unrecognised_days_leave_the_inps_year_untouched() -> None:
-    """INPS paid none of the 177 days: the July episode has its full band."""
+    """INPS recognised none of the 180 days: the July episode has its full band."""
     history = SicknessHistory((_episode(False, "a", _YEAR),))
     assert _rates(True, history=history, span=_JULY) == [
         (SickDayKind.CARENZA, _ZERO, _ONE),
@@ -172,7 +171,6 @@ def test_past_the_inps_year_the_employer_pays_the_target_either_way() -> None:
     history = SicknessHistory((_episode(True, "a", _YEAR),))
     assert _rates(False, history=history, span=_JULY) == [
         (SickDayKind.CARENZA, _ZERO, _ONE),
-        (SickDayKind.INDEMNIFIED, _ZERO, _HALF),
         (SickDayKind.INDEMNIFIED, _ZERO, _ONE),
     ]
 
@@ -195,6 +193,8 @@ def test_a_denied_episode_counts_its_days_apart() -> None:
     assert not days.apart("c").take(day, 180)
     assert denied.short_term is days.short_term
     assert denied.employer_share is days.employer_share
+    assert denied.exhausted is days.exhausted
+    assert denied.restarts is days.restarts
 
 
 @pytest.mark.parametrize(
@@ -343,3 +343,9 @@ def test_a_holiday_clause_can_owe_the_whole_day_of_a_denied_illness(
     assert denied_day(day, 4, _WEDNESDAY, rules) == _Day(
         SickDayKind.INDEMNIFIED, _ZERO, worker, False, _SHARE
     )
+
+
+def test_a_denial_leaves_no_rate_below_the_indemnity() -> None:
+    """INPS pays nothing: the employer part of a half pay below it is nothing."""
+    day = _Day(SickDayKind.INDEMNIFIED, _TWO_THIRDS, _TWO_THIRDS, True, ccnl_rate=_HALF)
+    assert unrecognised(day) == _Day(SickDayKind.INDEMNIFIED, _ZERO, _ZERO)

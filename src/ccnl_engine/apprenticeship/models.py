@@ -186,6 +186,11 @@ class ApprenticeshipUnderClassification(BaseModel):
     the midpoint of an odd programme by halves as the second half, the
     better paid (Chimica "due periodi di uguale durata": maintainer decision
     of 2026-12-07, worker-favourable reading); else the first.
+
+    ``qualified_sickness`` gives the apprentice who names the track the
+    sickness pay of the qualified workers in place of the one of the
+    apprentices (Commercio, annex on the revisione legale, art. 5: "il
+    medesimo trattamento economico previsto per i lavoratori qualificati").
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -205,6 +210,7 @@ class ApprenticeshipUnderClassification(BaseModel):
     minimum_by_group: dict[str, TimeSeries] = Field(default_factory=dict)
     level_groups: dict[str, str] = Field(default_factory=dict)
     midpoint_month_second: bool = False
+    qualified_sickness: bool = False
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")

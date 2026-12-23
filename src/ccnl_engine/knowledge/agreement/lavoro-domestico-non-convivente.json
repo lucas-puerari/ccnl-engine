@@ -170,7 +170,7 @@
       },
       {
         "kind": "simplification",
-        "text": "ANNUAL MINIMI: the minimi of the CCNL are updated every year from 1 January by the Commissione nazionale (Art. 38, ISTAT variation of the consumer prices); the bundle holds the table of 2026. From 1 January 2027 the amounts are those of 2026 until the 2027 table is published and added, so a 2027 run is not payable.",
+        "text": "ANNUAL MINIMI: the minimi of the CCNL are updated every year from 1 January by the Commissione nazionale (Art. 38, ISTAT variation of the consumer prices); the bundle holds the table of 2026. From 1 January 2027 the amounts are those of 2026 until the 2027 table is published and added, so a 2027 run is not payable. The hourly values of work_rules.presence_work (Tabella C, art. 11 c. 2) are those of the 2026 table too.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -179,7 +179,7 @@
             "trigger": "run",
             "effective_from": "2027-01-01"
           },
-          "remediation": "Add the minimi of 2027 set by the Commissione nazionale with their source, then remove this note.",
+          "remediation": "Add the minimi of 2027 set by the Commissione nazionale with their source, and the 2027 hourly values of Tabella C in work_rules.presence_work, then remove this note.",
           "status": "awaiting_publication",
           "awaited": {
             "publication": "The minimi of 2027 set by the Commissione nazionale per l'aggiornamento retributivo (art. 38, convened by the Ministero del Lavoro by 20 December 2026) on the ISTAT change of the consumer prices at 30 November 2026, in force from 1 January 2027",
@@ -2946,7 +2946,7 @@
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "f2366395bdf1e387d5e8bb0a2e0914c104094301c3934c13ad08344aa42412fb",
+    "source_hash": "57228cef40d2d4adc90366ccff0eac26da3696297703e43ebd35c80fab359bfc",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },
@@ -4169,6 +4169,37 @@
           "review_id": "2026-12-23-ai-domestic-presence-work"
         }
       }
+    },
+    "supplement_tfr": {
+      "overtime": "included",
+      "premiums": "included",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-lavoro-domestico-2025-10-28",
+            "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+            "kind": "associazione",
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "published_on": "2025-10-28",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          },
+          "page": "47",
+          "section": "Art. 41 c. 1 - Trattamento di fine rapporto (T.F.R.)",
+          "quote": "il lavoratore ha diritto a un trattamento di fine rapporto (T.F.R.) determinato, a norma della legge 29 maggio 1982, n. 297, sull'ammontare delle retribuzioni percepite nell'anno, comprensive del valore convenzionale di vitto e alloggio: il totale è diviso per 13,5"
+        },
+        "transformation": "The clause takes the whole pay received in the year and leaves nothing out, so overtime and premiums are in the base whether regular or not. Open reading: 'a norma della legge 29 maggio 1982, n. 297' could bring in the 'a titolo non occasionale' of art. 2120 c. 2 c.c., which would keep the occasional ones out; art. 2120 c. 2 gives way to a different provision of the CCNL, and the reading favourable to the worker is taken. A month at level BS with ten hours of Sunday overtime (119.20 EUR) accrues 104.48 EUR of TFR, 95.65 under the other reading.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T11:36:27Z",
+          "effective_from": "2025-11-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T11:36:27Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-domestic-supplement-tfr"
+        }
+      }
     }
   },
   "verification": {
@@ -4731,6 +4762,28 @@
         "independence": "same_process",
         "checked": [
           "work_rules.presence_work",
+          "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-domestic-supplement-tfr",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime and premiums in the TFR base: art. 41 c. 1 of the signed CCNL of 28 October 2025 (PDF p. 47).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          }
+        ],
+        "findings": [
+          "Every overtime and premium stayed out of the TFR base, with a notice, while art. 41 c. 1 takes the whole pay received in the year."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.supplement_tfr",
           "coverage.notes"
         ]
       }

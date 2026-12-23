@@ -666,6 +666,17 @@
       ]
     },
     {
+      "id": "termination_tfr",
+      "variant": "overtime_and_premiums_in_base",
+      "clause": "Art. 41 c. 1",
+      "text": 0,
+      "page": 47,
+      "quote": "sull’ammontare delle retribuzioni percepite nell’anno",
+      "requirement_ids": [
+        "termination_tfr_overtime_and_premiums_in_base"
+      ]
+    },
+    {
       "id": "thirteenth_month",
       "variant": "all",
       "clause": "Art. 39",

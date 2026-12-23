@@ -9,7 +9,7 @@ if TYPE_CHECKING:
     from ccnl_engine.sickness.cumulation.rules import CcnlDay
     from ccnl_engine.sickness.integration.models import SicknessRules
 
-__all__ = ["worker_rate"]
+__all__ = ["rate_below_inps", "worker_rate"]
 
 _ZERO = Decimal(0)
 
@@ -40,3 +40,27 @@ def worker_rate(
     if ccnl.uncovered_only and paid:
         return rate
     return max(worker, rate + stay)
+
+
+def rate_below_inps(ccnl: CcnlDay, worker: Decimal, inps: Decimal) -> Decimal | None:
+    """Return the CCNL rate of a day whose worker rate is the INPS one.
+
+    A half pay below the INPS indemnity leaves the indemnity to the worker,
+    whose rate is then the INPS one; the top-up is still measured on the half
+    pay (Autoscuole art. 23 D c. 6: "da parte dell'azienda non si fara luogo ne
+    a pagamenti ne a ritenute").
+
+    Args:
+        ccnl: The CCNL treatment of the day.
+        worker: The worker rate of the day (:func:`worker_rate`).
+        inps: The INPS rate the CCNL tops up.
+
+    Returns:
+        The CCNL rate, zero when it is for the days INPS does not pay;
+        ``None`` when the worker rate is the CCNL one.
+    """
+    if worker > inps:
+        return None
+    if ccnl.uncovered_only:
+        return _ZERO
+    return ccnl.rate if ccnl.rate < inps else None

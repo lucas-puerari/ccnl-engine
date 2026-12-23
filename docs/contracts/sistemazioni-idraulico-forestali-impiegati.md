@@ -74,6 +74,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 44 A of the CCNL 2021-2024 (PDF pp. 75-76, printed 74-75), unchanged by the renewal of 4 December 2025: sick pay and comporto of the impiegati. | corrected | The bundle paid the whole pay for 180 days to every impiegato: the CCNL pays 3, 5 or 6 months in full and as many at half pay by seniority, over the sickness of the last 12 months.<br>The comporto of 12 months in 24 is confirmed. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 35, 36 and 37 of the CCNL 2021-2024 (PDF pp. 67-71; pp. 69 and 71 read on the page image): the category of each level and the premiums. | corrected | No level named its category, so a run that did not state it left out the night, Sunday and holiday premiums and assumed the INPS rates.<br>The three supplement bands were for the impiegati only: a quadro of level I6Q was refused on that work. Art. 37 does not set the quadri apart. |
 | 2026-12-23 | claude-opus-5-6 (ai) | 4 October in the list of the holidays, coordinated text of the renewal of 4 December 2025, PDF p. 39. | confirmed | 4 October searched on 23 December 2026: the coordinated text of the renewal of 4 December 2025 (PDF p. 39, sha256 2d18f9e2...) has a closed list of holidays without it. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 7 (PDF pp. 31-32) and 36 (p. 69) of the text 2021-2024, read on the images of the pages, and the same articles of the text 2025-2028 (PDF pp. 32-33 and 70), read on its text layer. | corrected | The apprentice for quadro counted the quadro as a level above the 6th: the second period paid the whole minimum of the destination. The table has a row for level 2 and the file had no track for it. |
 
 ## Salary table
 
@@ -106,6 +107,9 @@ Latest effective values per level (monthly gross, EUR).
 
 ## Apprenticeship
 
+**apprendistato_I2_20mesi** (type: `under_classification`)  
+Destination levels: `I2`
+
 **apprendistato_I3_22mesi** (type: `under_classification`)  
 Destination levels: `I3`
 
@@ -113,7 +117,10 @@ Destination levels: `I3`
 Destination levels: `I4`
 
 **apprendistato_I5I6_36mesi** (type: `under_classification`)  
-Destination levels: `I5`, `I6`, `I6Q`
+Destination levels: `I5`, `I6`
+
+**apprendistato_I6Q_36mesi** (type: `under_classification`)  
+Destination levels: `I6Q`
 
 ## Known simplifications
 
@@ -294,6 +301,13 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: the extra deduction is an input of the enrolment.
 
+!!! note "inps_minimum_extra_month · inps_employee · impact unknown · resolved"
+    A thirteenth or a fourteenth paid by a run of its own is contributed on its pay, and the ordinary run of the same month is still raised to the minimum daily pay of D.L. 463/1983 art. 7 c. 1 when it is below it. No source found says for every employee whether the extra month counts toward the minimum of the month it is paid in. Reading not taken: it counts, as INPS circ. 196/1995 says for the Fondo Volo, so all or part of the raise of the ordinary run is not due and the contributions shown are too high. The base of the run of the extra month is the same in both readings. Largest difference measured in 2026 (full time, no apprentices): sistemazioni-idraulico-forestali-impiegati level I1, June and December, 438 euros of base each, 38.72 for the worker and 112.26 for the employer.
+
+    **Applies when:** `inps_employee` applies; the run takes the engine code path.
+
+    **Remediation:** Closed as a declared reading, not by a source: general criterion for a silent text. The run of the extra month and the raised ordinary run carry the notice inps_minimum_base_extra_month, which does not block. An INPS text for every employee that counts the extra month in its month would lower the raise of the ordinary run. An adjustment and the ratei settled at termination stay blocked, since there the reading can move the base of the run.
+
 ### Without monetary impact
 
 !!! note ""
@@ -325,6 +339,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     INPS CLASSIFICATION: INPS classifies an employer by the activity it carries out, not by the CCNL it applies: the ATECO table 'lascia impregiudicato il potere dell’Istituto di inquadrare i datori di lavoro in uno dei settori normativamente previsti in funzione dell’attività svolta' (INPS Manuale di classificazione dei datori di lavoro, May 2021 (https://www.inps.it/content/dam/inps-site/pdf/allegati/3212KEY-manuale_di_classificazione_dei_datori_di_lavoro_maggio_2021.pdf, sha256 ad8704fbb47ccf22b7f3728a2537351294a12b2aa031a7bb2cce88121d884678), PDF p. 3). The manual assigns 'Le imprese singole o associate che svolgono lavori di sistemazione e manutenzione agraria e forestale e di verde pubblico e privato' to the 'settore Agricoltura, CSC 50102, trattandosi di attività connesse all’agricoltura (Messaggio n. 5850 del 12.1.1990)' (PDF p. 47); it lists the CSC 50102 and 20102 for '02.10.00 Silvicoltura e altre attività forestali' and '02.40.00 Servizi di supporto per la silvicoltura' (pp. 49-50) and the CSC 11303 (industria, edilizia) and 41303 (artigianato) for '42.91.00 Costruzione di opere idrauliche' (p. 159). meta.inps_sectors lists agricoltura and edilizia; EmployerProfile.inps_sector chooses, and without it the run reads the agricoltura, the core activity of the CCNL, with a notice that does not block it. The employer's actual classification governs; not offered: the CSC 20102 (settore 2, enti pubblici: a region or public body employing the workers directly), whose rates no sector file holds, and the CSC 41303, since the artigianato file holds the generic artisan table, not the building one.
     
     CATEGORIES: art. 35 (PDF pp. 67-69) 'Gli impiegati forestali si classificano in sei livelli' and each declaratoria opens with 'Appartengono a questo livello gli impiegati': levels I1 to I6 hold impiegati only. Art. 36 puts the quadri 'nell’ambito del predetto livello degli impiegati', the 6th: they are level I6Q, with the function allowance. Art. 37 (PDF p. 71) prints one column of premiums for all of them.
+    
+    APPRENTICESHIP (art. 7, PDF pp. 31-32; art. 36, p. 69): the levels below are counted on the six levels of art. 35. The quadro is of the 6th level, with an allowance, and is not a level of the count. An apprentice for level 2 is paid at level 1 for the 20 months of the table.
     
 
 ## Raw data

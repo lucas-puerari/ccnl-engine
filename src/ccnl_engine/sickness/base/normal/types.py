@@ -14,12 +14,12 @@ class CountedIndemnity(StrEnum):
         WHOLE: All of it.
         NORMAL_PAY: The part of the minimum, the seniority and the individual
             increases (Logistica art. 63 A c. 14).
-        MONTHLY_PAY_AND_RATEI: The part of the whole monthly pay, and the
-            part of the ratei of the extra months at its own amount: the
-            CCNL grosses up the first alone and withholds the second when it
-            pays those months (Autoscuole art. 23 D cc. 3 and 5).
+        MONTHLY_PAY: The part of the whole monthly pay.  That of the ratei
+            of the extra months is recorded and withheld by the run that
+            pays them (Autoscuole art. 23 D cc. 3 and 5;
+            :mod:`ccnl_engine.extra_month.insurer.services`).
     """
 
     WHOLE = "whole"
     NORMAL_PAY = "normal_pay"
-    MONTHLY_PAY_AND_RATEI = "monthly_pay_and_ratei"
+    MONTHLY_PAY = "monthly_pay"
