@@ -458,3 +458,21 @@ def test_a_source_titled_by_its_address_is_named_by_file(
         == "CCNL 2026.pdf (site.it)"
     )
     assert demo_app._file_name("https://www.site.it/") == "site.it"
+
+
+def test_a_year_with_months_not_computed_names_them(
+    demo_app: types.ModuleType,
+) -> None:
+    """The pay tables of the Tecnologi start in March: the totals are partial."""
+    partial = _year(
+        demo_app,
+        ccnl="universita-tecnologi-aran",
+        level="TECNOLOGO",
+        contract="permanent",
+        headcount=50,
+    )
+    whole = _year(demo_app, **_STANDARD)
+
+    assert partial["months_not_computed"] == [1, 2]
+    assert partial["runs"] == 11
+    assert whole["months_not_computed"] == []

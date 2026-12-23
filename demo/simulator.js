@@ -443,6 +443,11 @@ function renderResult(r, example) {
   why.hidden = !example;
   renderScenario(r);
 
+  const partial = r.months_not_computed;
+  document.getElementById("partial-banner").textContent =
+    t("results.partial", { months: monthNames(partial), runs: r.runs });
+  show("partial-banner", partial.length > 0);
+
   // The three figures are of the whole year, so that each can be taken off
   // the other; the average divides by the same payments.
   document.getElementById("kpi-gross").textContent = fmt(r.annual_gross, 0);
@@ -493,7 +498,7 @@ function totalNames(totals) {
 // The words of what the engine does not know: the first test that holds for
 // a blocker names it, null hides one the breakdown already explains.
 const GAPS = [
-  [b => b.detail === "deferred_to_installments", null],
+  [b => b.detail === "deferred_to_installments" || b.code === "run_not_computed", null],
   [b => b.feature === "inail", "inail"],
   [b => b.feature === "family_deductions", "family"],
   [b => b.code === "requirement_unresolved" && b.feature?.startsWith("addizionale"), "residence"],
@@ -504,6 +509,8 @@ const GAPS = [
   [b => ["seniority", "apprenticeship_months"].includes(b.detail), "seniority"],
   [b => b.detail === "roles", "role"],
   [b => ["work_province", "provincial_pay_element"].includes(b.detail), "place"],
+  // Limits of the engine, not facts of the visitor.
+  [b => ["open_limitation", "missing_rule", "calculation_issue", "rule_source_weak"].includes(b.code), "rules"],
 ];
 
 function gapsOf(blockers) {

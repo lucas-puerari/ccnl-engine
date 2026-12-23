@@ -448,6 +448,23 @@ def _irpef(year: CompetenceYearResult) -> dict[str, float]:
     return {}
 
 
+def _months_not_computed(year: CompetenceYearResult) -> list[int]:
+    """Return the months of the year with no ordinary run.
+
+    A CCNL whose pay tables start during the year leaves the months before
+    out: the totals are then those of part of the year.
+
+    Returns:
+        The months 1-12 without a regular run, in order.
+    """
+    paid = {
+        r.run.month
+        for r in year.period_results
+        if r.run is not None and r.run.run_kind == "regular"
+    }
+    return [month for month in range(1, 13) if month not in paid]
+
+
 def _surtax_due(year: CompetenceYearResult) -> dict[str, float | None]:
     """Return the surtaxes on the income of the year, withheld in the next one.
 
@@ -667,6 +684,7 @@ def _payload(
         "engine_version": engine_version,
         "bundle_version": year.bundle_version or "",
         "runs": runs,
+        "months_not_computed": _months_not_computed(year),
         "monthly_gross": float(month.period_gross),
         "months": [
             {
