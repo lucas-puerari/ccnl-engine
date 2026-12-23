@@ -214,11 +214,17 @@
         "section": "Art. 5 c. 5-6"
       },
       "discriminant": "probation",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 5 c. 6: an impiegato dismissed in the probation past the first month (two for quadri and level 1) is paid to the half or to the end of the month. The run pays the days employed. Open: the clause of Autoscuole art. 5 (work_rules.probation_exit) pays any exit; this one needs the dismissal, the category and the first months"
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.probation_exit",
+      "calculation": "src/ccnl_engine/compensation/probation_exit",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_logistica_probation_exit_text.py::test_an_exit_in_the_probation[first-half]",
+        "tests/knowledge/ccnl_engine/termination/test_logistica_probation_exit_text.py::test_an_exit_in_the_probation[second-half]",
+        "tests/knowledge/ccnl_engine/termination/test_logistica_probation_exit_text.py::test_an_exit_in_the_probation[operaio]",
+        "tests/knowledge/ccnl_engine/termination/test_logistica_probation_exit_text.py::test_an_exit_in_the_probation[resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_logistica_probation_exit_text.py::test_an_exit_in_the_probation[first-month]"
+      ],
+      "remediation": "Recheck art. 5 at the next renewal"
     },
     {
       "id": "base_salary_third_element_pre_1981",
