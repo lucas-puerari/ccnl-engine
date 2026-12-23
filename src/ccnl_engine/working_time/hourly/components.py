@@ -18,7 +18,7 @@ if TYPE_CHECKING:
     from ccnl_engine.working_time.models import TimeSupplements
 
 #: Code of the seniority increments in ``TimeSupplements.hourly_base_excluded``.
-_SENIORITY = "seniority"
+SENIORITY = "seniority"
 #: Methods whose only allowance is the contingenza.
 _WITH_CONTINGENZA = frozenset({
     HourlyBaseMethod.MINIMO_E_CONTINGENZA,
@@ -127,9 +127,9 @@ def components(
         return tuple(found)
     if (
         method is not HourlyBaseMethod.MINIMO_E_CONTINGENZA
-        and _SENIORITY not in excluded
+        and SENIORITY not in excluded
     ):
-        found.append((_SENIORITY, chain.seniority))
+        found.append((SENIORITY, chain.seniority))
     if method in _WITH_CONTINGENZA:
         found.extend(
             (a.code, v)

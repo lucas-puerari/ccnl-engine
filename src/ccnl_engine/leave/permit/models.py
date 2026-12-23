@@ -95,6 +95,15 @@ class PermitRules(BaseModel):
             (Logistica art. 60 c. 7: "matureranno al momento della
             festività"), instead of a twelfth a month; the hours of any
             other employer accrue nothing.
+        abolished_festivities: Whether a quarter of the yearly hours accrues
+            on the day of each of the four festivities L. 54/1977 abolished
+            (Terme art. 32), instead of a twelfth a month.
+        absences_by_day: Whether an absence without pay takes off its share
+            of the working days of the month, the month rule holding for the
+            hires and the exits alone (Terme art. 18 4) III: "I riposi di cui
+            sopra non matureranno per i periodi di assenza [...] senza
+            diritto a retribuzione"); ``False`` applies the month rule to
+            the absences too.
         excluded_roles: Roles (``Employment.roles``) whose holders accrue
             none of the hours (Chimica art. 13 A: the reductions go to the
             "lavoratori giornalieri e turnisti non a ciclo continuo").
@@ -116,6 +125,8 @@ class PermitRules(BaseModel):
     seniority_hours: tuple[SeniorityHours, ...] = ()
     raises: tuple[PermitRaise, ...] = ()
     patron_day: bool = False
+    abolished_festivities: bool = False
+    absences_by_day: bool = False
     excluded_roles: tuple[str, ...] = ()
     provenance: RuleProvenance | None = None
 

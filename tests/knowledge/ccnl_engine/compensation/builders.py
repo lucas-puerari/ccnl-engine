@@ -18,6 +18,7 @@ from ccnl_engine import (
 from ccnl_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
+    NoPensionFund,
     Permanent,
     SeniorityFact,
     ServiceLodging,
@@ -28,6 +29,7 @@ from ccnl_engine.inputs import (
 if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
     from ccnl_engine.event.types import WorkEvent
+    from ccnl_engine.inputs import TfrFundBalance
 
 _ENGINE = PayrollEngine.bundled()
 #: Full-time week of each domestic CCNL (art. 14 cc. 1-2).
@@ -52,6 +54,7 @@ def domestic_month(
     job_hours: Decimal | None = None,
     paid_hours: Decimal | None = None,
     lodging: ServiceLodging | None = None,
+    tfr_fund: TfrFundBalance | None = None,
 ) -> PeriodResult:
     """Return the run of ``month`` of a domestic worker, full time by default.
 
@@ -79,6 +82,8 @@ def domestic_month(
                 seniority=seniority,
                 roles=roles,
                 service_lodging=lodging,
+                tfr_fund=tfr_fund,
+                pension_fund=NoPensionFund(),
             ),
             employer=EmployerProfile(headcount=Headcount(1)),
             facts=PeriodFacts(

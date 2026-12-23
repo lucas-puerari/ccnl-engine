@@ -152,18 +152,17 @@ class Employment:
             contributions and whether the run accrues the TFR.  ``None`` (unknown)
             gives a run on a public-administration CCNL a ``missing_fact`` blocker.
         individual_elements: Pay above the CCNL minimum, each with its code.
-        personal_withholdings: Garnishments and salary assignments notified.
+        personal_withholdings: Garnishments, assignments and advances.
         union_dues_from: First month of the union delegation the worker signed, from
             which the runs withhold the CCNL union dues; ``None``: no delegation.
         fund_opt_ins: Funds whose optional worker share the worker pays (FASA, FIA
             unless waived, FAST of a fixed term); empty none, ``None`` unknown.
-        elastic_clause_allowance: Yearly allowance agreed in place of the
-            clause premiums (Turismo art. 76 c. 2); ``None`` for none.
+            ``funds_joined_before`` those an earlier employer enrolled it in.
+        elastic_clause_allowance: Yearly allowance in place of the clause premiums.
         tax_returns: The 730-4 statements the payslips settle.
         service_lodging: The dwelling of the employer the worker lives in, for its TFR
             and fringe values (Portieri art. 119) and notice; ``None`` not stated.
-        impatriati: The worker's request for the impatriati regime (D.Lgs.
-            209/2023 art. 5); ``None`` for none.
+        impatriati: Request for the impatriati regime (D.Lgs. 209/2023 art. 5).
         contribution_exemption: The exemption of the employer contributions
             (:mod:`~ccnl_engine.contribution.exemption.inputs`);
             ``mothers_exemption`` that of the worker's own IVS share;
@@ -213,6 +212,7 @@ class Employment:
     type_b_disadvantaged: bool | None = None
     type_b_detainee: bool | None = None
     fund_opt_ins: frozenset[str] | None = None
+    funds_joined_before: frozenset[str] | None = None
     elastic_clause_allowance: Decimal | None = None
     service_lodging: ServiceLodging | None = None
     impatriati: ImpatriatiRegime | None = None
@@ -231,7 +231,7 @@ class Employment:
         )
         require_instances("Employment", self._typed_fields(), feature=FEATURE)
         check_level_start(self.level_started_on, self.employment_period)
-        for name in ("roles", "fund_opt_ins"):
+        for name in ("roles", "fund_opt_ins", "funds_joined_before"):
             if (codes := getattr(self, name)) is not None:
                 path = f"Employment.{name}"
                 codes = frozenset_of(codes, path, _role, feature=FEATURE)

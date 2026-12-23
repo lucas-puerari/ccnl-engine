@@ -1,16 +1,16 @@
 {
-  "_description": "turismo-federalberghi level 5, 2026: Ordinary month, full time. Input packet for a payroll provider.",
+  "_description": "turismo-federalberghi impiegato level 5, 2026: Ordinary month, full time, compared with an independent payroll program on synthetic data.",
   "artifact": {
-    "id": "engine-provisional/turismo-federalberghi/ordinary_month",
-    "kind": "engine_provisional",
-    "sha256": null
+    "id": "pagheopen-02.80.34/turismo-federalberghi/5-2026-03",
+    "kind": "provider_output",
+    "sha256": "2402924e884f6cc5b08fed6c2c4b5a92ff46032a24b376aec04b0ede41972f8e"
   },
   "provenance": {
-    "source": "Input packet written for an independent payroll provider; the values are computed by ccnl-engine while no provider output exists.",
-    "obtained_on": "2026-10-24",
-    "independence": "None yet: the values are an output of this engine, so the packet covers no output until a provider computes the same inputs.",
+    "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 102 (CNEL H052), level 5, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
+    "obtained_on": "2026-12-23",
+    "independence": "Independent software with its own INPS and tax tables, not derived from ccnl-engine; INPS on its own row 'Terziario con più di 15 dipendenti' (worker 9.41%, employer 29.41%, dated 2019), chosen by content and not changed. Its pay table of this CCNL stops at 2015, so the pay of the month, 1557.44, is entered by hand: the gross proves the sum of the elements, not the minimum. Also entered by hand as facts of the case: the element of the employer outside the EBNT, 9.34, the element of the employer outside the health fund, 14.00, and the 5% substitute tax on the renewal increment of 103.20.",
     "anonymisation": "Synthetic worker and employer: no personal data.",
-    "retention": "Kept in the repository under its licence."
+    "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
   },
   "inputs": {
     "scenario": "ordinary_month",
@@ -51,7 +51,8 @@
       "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "pending",
+      "explanation": "The provider payslip has one daily line for the whole monthly pay (60.79923 x 26), no base salary of its own, and the pay was entered by hand."
     },
     {
       "output": "gross",
@@ -59,7 +60,8 @@
       "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "match",
+      "explanation": "Single daily line 60.79923 x 26 = 1580.78: pay of the month 1557.44, EBNT element 9.34 and health fund element 14.00, each entered by hand."
     },
     {
       "output": "employee_contributions",
@@ -67,7 +69,8 @@
       "perimeter": "INPS contributions withheld from the worker in the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "explained_difference",
+      "explanation": "Provider 148.77 = 1581 x 9.41%, engine 154.25 = 1581 x 9.75667%. The 0.34667% (5.48) is in rates later than the 2019 row of the provider, which has the FIS at 0.65% and no CIGS. INPS circ. 117/2022, allegato 1, pp. 1-2 (terziario): 'FIS - oltre 5 dipendenti 0,80 % (di cui 0,27 % a carico del dipendente)' and 'CIGS 0,90% (di cui 0,30 % a carico del dipendente)': the worker owes 0.30% of CIGS and 0.26667% of FIS against 0.22%."
     },
     {
       "output": "employer_contributions",
@@ -75,7 +78,8 @@
       "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "explained_difference",
+      "explanation": "Provider 464.97 = 1581 x 29.41%, engine 476.09 = 1581 x 30.11333%. The 0.70333% (11.12) is in the same later rates. INPS circ. 117/2022, allegato 1, pp. 1-2 (terziario): 'FIS - oltre 5 dipendenti 0,80 % (di cui 0,27 % a carico del dipendente)' and 'CIGS 0,90% (di cui 0,30 % a carico del dipendente)': the employer owes 0.60% of CIGS and 0.53333% of FIS against 0.43%. Neither side has INAIL."
     },
     {
       "output": "tax",
@@ -83,7 +87,8 @@
       "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "explained_difference",
+      "explanation": "PagheOpen 5.16 (IRPEF 0.00 + substitute tax 5.16) against 73.68 (68.52 + 5.16). Both tax the 103.20 renewal increment at 5% (L. 199/2025 art. 1 c. 7). The provider counts the increment in the presumed income of the year, (1580.78 - 148.77) x 14 = 20,048: above 20,000 it gives the ulteriore detrazione (84.93) in place of the somma esente (L. 207/2024 art. 1 cc. 4 and 6), and 305.63 - 224.04 - 84.93 is below zero. AdE circ. 2/E of 24 February 2026, p. 7: 'i redditi assoggettati a tassazione con l'imposta sostitutiva non concorrono alla formazione del reddito complessivo e, pertanto, non rilevano ai fini della determinazione delle detrazioni a esso commisurate': the provider is wrong. The provider figure recomputed by hand with the 103.20 left out: presumed income 1328.81 x 14 = 18,603, below 20,000, so no ulteriore detrazione; art. 13 TUIR work deduction 2,770.16 a year, 235.27 in March (31/365); 305.63 - 235.27 = 70.35 before rounding, with the substitute tax 75.51. The 1.83 left against the engine is the INPS difference of 5.48: 1.26 less gross tax (304.37) and 0.59 more deduction (235.86 on 18,527), less 0.02 of rounding."
     },
     {
       "output": "net",
@@ -91,7 +96,8 @@
       "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "explained_difference",
+      "explanation": "PagheOpen 1426.85 = 1580.78 - 148.77 - 5.16, engine 1416.37 = 1580.78 - 154.25 - 73.68 + 63.52 (somma esente of L. 207/2024 art. 1 c. 4, 4.8% of 1323.33). The provider figure recomputed by hand with the 103.20 out of the presumed income (tax output; AdE circ. 2/E/2026 p. 7): 1580.78 - 148.77 - 75.51 + 63.78 = 1420.28. The 3.91 left is the 5.48 of INPS less 1.83 of tax, plus 0.26 of somma esente on the lower taxable pay."
     },
     {
       "output": "tfr",
@@ -99,7 +105,8 @@
       "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "match",
+      "explanation": "Provider 109.19, within tolerance: 1580.78 / 13.5 - 0.5% x 1580.78 = 109.19 on the total; the engine takes the 0.5% on the INPS base of 1581, 117.09 - 7.91 = 109.18."
     },
     {
       "output": "employer_cost",
@@ -107,18 +114,50 @@
       "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "explained_difference",
+      "explanation": "Provider total by components 2154.94 = gross 1580.78 + INPS 464.97 + TFR 109.19, no funds. Engine 2166.05 = 1580.78 + 476.09 + 109.18: 11.11 is the 11.12 of the later INPS rates less the 0.01 of the TFR."
     }
   ],
   "review": {
-    "reviewer": "claude-opus-5-5",
-    "date": "2026-12-11",
+    "reviewer": "claude-opus-5-6",
+    "date": "2026-12-23",
     "owner": "maintainer",
-    "review_by": "2027-06-11",
-    "rewritten_because": "withholding projection keeps the 5% renewal increment out and the fund elementi distinti in (AdE circ. 2/E/2026 par. 1)"
+    "review_by": "2027-06-23"
   },
   "versions": {
     "engine": "0.6.0",
-    "bundle": "bundled"
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34"
+  },
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "gross": "1580.78",
+      "tfr": "109.19"
+    },
+    "pending": [
+      "base_salary"
+    ],
+    "progressivi": {
+      "opening": "zero_balances_at_january",
+      "jan_feb": "January and February computed in PagheOpen with the same inputs",
+      "march": "compared run"
+    },
+    "excluded_items": [
+      "no INAIL in the provider payslip"
+    ],
+    "perimeter": {
+      "gross": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tfr": "TFR accrued in the run, kept by the employer or paid to a fund"
+    },
+    "tolerances": {
+      "gross": "0.01",
+      "tfr": "0.01"
+    },
+    "date": "2026-12-23",
+    "reason": "Same synthetic inputs computed by an independent payroll program",
+    "closure_evidence": "Gross equal, TFR within 0.01; INPS differs by the FIS and CIGS rates later than the 2019 row of the provider; tax and net by the renewal increment taxed at 5%, which the provider counts in the presumed income (AdE circ. 2/E/2026 p. 7 excludes it)",
+    "artifact_sha256": "2402924e884f6cc5b08fed6c2c4b5a92ff46032a24b376aec04b0ede41972f8e",
+    "provider_version": "PagheOpen 02.80.34"
   }
 }

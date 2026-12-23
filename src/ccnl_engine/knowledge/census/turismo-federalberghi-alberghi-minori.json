@@ -470,9 +470,11 @@
       "discriminant": "three_hours_cap",
       "rule": "work_rules.fine_caps",
       "calculation": "disciplinary_fine",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 138 c. 1 c) (2010 text, p. 130): a fine of three hours at most. The run stops at the four hours of art. 7 L. 300/1970: a fine of 40 EUR at level 4 withholds 38.62, the cap of the CCNL is 28.97. Missing: a cap in hours in the fine caps. The amounts are on the pay table of turismo-federalberghi."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_turismo_fine_text.py::test_a_fine_stops_at_three_hours[turismo-federalberghi-alberghi-minori]"
+      ],
+      "remediation": "Recheck the linked test against art. 138 c. 1 c) (2010 text, p. 130) when the text changes"
     },
     {
       "id": "disciplinary_fine_unjustified_absence_cap",
@@ -483,11 +485,14 @@
         "section": "Art. 139 comma 2"
       },
       "discriminant": "unjustified_absence_cap",
-      "rule": "work_rules.fine_caps",
+      "rule": "work_rules.absence_fine_cap",
       "calculation": "disciplinary_fine",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 139 c. 2 (2010 text, p. 131): for an unjustified absence of up to three days a fine of 5% of the pay not earned, 10% up to five days. The run knows no such cap: one day absent (63.87) and a fine of 10 EUR withhold 10, the cap is 3.19. Missing: a cap on the pay of the absence. The amounts are on the pay table of turismo-federalberghi."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_turismo_fine_text.py::test_the_fine_of_an_absence_is_a_share_of_its_pay[turismo-federalberghi-alberghi-minori-1-3.18]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_turismo_fine_text.py::test_the_fine_of_an_absence_is_a_share_of_its_pay[turismo-federalberghi-alberghi-minori-5-31.81]"
+      ],
+      "remediation": "Recheck the linked tests against art. 139 c. 2 (2010 text, p. 131) when the text changes"
     },
     {
       "id": "entry_level_pay_inexperienced_over_apprentice_age",
@@ -672,14 +677,17 @@
       "variant": "worker_leaves_early",
       "source": {
         "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
-        "section": "Art. 211 comma 2; art. 262 comma 2"
+        "section": "Art. 211 commi 2-3; art. 262 commi 2-3"
       },
       "discriminant": "worker_leaves_early",
-      "rule": "work_rules.notice.fixed_term_end",
+      "rule": "work_rules.notice.fixed_term_end.worker_owes",
       "calculation": "fixed_term_end",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Arts. 211 c. 2 (p. 180) and 262 c. 2 (p. 199): a fixed-term or seasonal worker who leaves without a just reason owes the employer the pay to the term, which the employer may withhold. The run posts nothing and says nothing: level 4, hired 1 June 2026, leaves on 15 August, term 30 September, 2,967.46. Missing: the worker side of FixedTermEnd, with the withholding of the notice debt. The amounts are on the pay table of turismo-federalberghi."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_turismo_worker_early_end_text.py::test_the_worker_owes_the_pay_to_the_term[turismo-federalberghi-alberghi-minori-resignation-False-None]",
+        "tests/knowledge/ccnl_engine/termination/test_turismo_worker_early_end_text.py::test_the_worker_owes_the_pay_to_the_term[turismo-federalberghi-alberghi-minori-dismissal-True-True]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 211 cc. 2-3 (2010 text, p. 180) and 262 cc. 2-3 (p. 199) when the text changes"
     },
     {
       "id": "fourteenth_month_daily_26ths_fraction_2024",
@@ -723,8 +731,8 @@
       "institute": "fourteenth_month",
       "variant": "ordinary_july_payment",
       "source": {
-        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
-        "section": "Art. 161"
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 161 (2024)"
       },
       "discriminant": "service in twelve months before 1 July",
       "rule": "ccnl/turismo-federalberghi-alberghi-minori:fourteenth_month",
@@ -931,9 +939,11 @@
       "discriminant": "november_fourth_no_premium",
       "rule": "work_rules.time_supplements.supplement_bands",
       "calculation": "holiday_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 128 c. 2 (2010 text, p. 123): the hours worked on 4 November are paid with no premium. The run adds the 20% of art. 220: eight hours at level 4 in 2026, 15.77 too much. Missing: 4 November out of the holiday band. The amounts are on the pay table of turismo-federalberghi."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_turismo_fourth_november_and_suspension_text.py::test_the_hours_of_the_fourth_of_november_have_no_premium[turismo-federalberghi-alberghi-minori-11-4-78.56-0]"
+      ],
+      "remediation": "Recheck the linked test against art. 128 c. 2 (2010 text, p. 123) when the text changes"
     },
     {
       "id": "holiday_work_open_air",
@@ -1041,8 +1051,8 @@
       "institute": "insured_absence",
       "variant": "maternity",
       "source": {
-        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
-        "section": "Art. 179"
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 179 (2024)"
       },
       "discriminant": "maternity",
       "rule": "work_rules.insured_absence.maternity",
@@ -1189,8 +1199,8 @@
       "institute": "maternity",
       "variant": "mandatory_five_month_net_topup",
       "source": {
-        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
-        "section": "Art. 179"
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 179 (2024)"
       },
       "discriminant": "mandatory maternity leave beginning after August 2003",
       "rule": "ccnl/turismo-federalberghi-alberghi-minori:maternity",
@@ -1208,11 +1218,13 @@
         "section": "Art. 178 comma 10 (2024)"
       },
       "discriminant": "seasonal_paid_by_inps",
-      "rule": "work_rules.insured_absence",
+      "rule": "work_rules.insured_absence.seasonal_advanced",
       "calculation": "maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 178 c. 10 (2024 text, p. 54) and D.L. 663/1979 art. 1 c. 6: INPS pays the maternity indemnity straight to the workers hired for a fixed term for seasonal work. The run advances it: a month at level 4, 1,897.78. A rule of the law, of every CCNL. Missing: the direct payment for a contract stated as seasonal. The amounts are on the pay table of turismo-federalberghi."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/agreement/test_turismo_small_hotels_shared_rules.py::test_the_block_is_the_one_of_the_main_file[work_rules.insured_absence]"
+      ],
+      "remediation": "Recheck the linked test against art. 178 c. 10 (2024 text, p. 54) and D.L. 663/1979 art. 1 c. 6 when they change; the parental leave follows by D.Lgs. 151/2001 art. 34 c. 4"
     },
     {
       "id": "meal_lodging_historical_2014_breakfast",
@@ -2078,14 +2090,16 @@
       "variant": "not_recognised_by_inps",
       "source": {
         "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
-        "section": "Art. 228 commi 4-5; art. 278 comma 4"
+        "section": "Art. 228 commi 4-5; art. 278 commi 4-5"
       },
       "discriminant": "not_recognised_by_inps",
-      "rule": "work_rules.sickness_rules",
+      "rule": "work_rules.sickness_rules.integration_follows_indemnity",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Arts. 228 c. 4 (p. 184) and 278 c. 4 (p. 203): no integration is owed when INPS does not recognise its indemnity, for whatever reason, and by c. 5 the first day then stays on the worker. With inps_recognized false the run still pays the top-up: sick 2-15 March 2026 at level 4, 143.71 too much, and 191.62 of waiting days against 127.75. Missing: a flag of the sickness rules. The amounts are on the pay table of turismo-federalberghi."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_turismo_denied_sickness_text.py::test_a_sickness_inps_denies_has_no_integration[turismo-federalberghi-alberghi-minori-False-127.23-False]"
+      ],
+      "remediation": "Recheck the linked test against arts. 228 cc. 4-5 (2010 text, p. 184) and 278 cc. 4-5 (p. 203) when the text changes"
     },
     {
       "id": "sickness_open_air_bands",
@@ -2115,9 +2129,11 @@
       "discriminant": "reduced_inps_indemnity",
       "rule": "work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Arts. 228 c. 4 (p. 184) and 278 c. 4 (p. 203): when INPS pays a reduced indemnity the employer does not make up the part left out. The indemnity of a worker in hospital with no dependants is reduced by law and the run pays it whole: 14 days of March 2026 at level 4, 337.25 against 134.90. A rule of the law, of every CCNL. Missing: the reduction and who counts as a dependant. The amounts are on the pay table of turismo-federalberghi."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_turismo_inps_indemnity_text.py::test_the_reduction_in_hospital_stays_on_the_worker[turismo-federalberghi-alberghi-minori-alone]"
+      ],
+      "remediation": "Recheck the linked test against arts. 228 c. 4 and 278 c. 4 (2010 text, pp. 184 and 203) and INPS circ. 132/2021 point 2.3 when they change; the caller states SicknessEpisode.has_dependants"
     },
     {
       "id": "sickness_seasonal_paid_by_inps",
@@ -2128,11 +2144,13 @@
         "section": "Art. 228 comma 1 lettera a"
       },
       "discriminant": "seasonal_paid_by_inps",
-      "rule": "work_rules.sickness_rules",
+      "rule": "work_rules.sickness_rules.seasonal_advanced",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 228 c. 1 a) (2010 text, p. 184) and D.L. 663/1979 art. 1 c. 6: INPS pays its indemnity straight to the workers hired for a fixed term for seasonal work. The run puts it in the payslip as an advance of the employer: 14 days of July 2026 at level 4, 344.36. A rule of the law, of every CCNL. Missing: the direct payment for a contract stated as seasonal. The amounts are on the pay table of turismo-federalberghi."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_turismo_inps_indemnity_text.py::test_inps_pays_the_sickness_of_a_seasonal_worker[turismo-federalberghi-alberghi-minori-seasonal]"
+      ],
+      "remediation": "Recheck the linked test against art. 228 c. 1 a) (2010 text, p. 184) and D.L. 663/1979 art. 1 c. 6 when they change; other fixed-term workers are still advanced the indemnity"
     },
     {
       "id": "sub_sector_alpine_huts",
@@ -2228,9 +2246,12 @@
       "discriminant": "disciplinary_suspension",
       "rule": "work_rules.sunday_holidays",
       "calculation": "sunday_holidays",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 127 c. 6 (2010 text, p. 123): no holiday treatment on the days of a suspension for disciplinary measures. The run cannot know the reason of an AbsenceEvent and pays the Sunday holiday: suspended on 1-3 November 2026, level 4, 65.22 too much. Missing: a reason on AbsenceEvent. The amounts are on the pay table of turismo-federalberghi."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_turismo_fourth_november_and_suspension_text.py::test_a_holiday_in_a_disciplinary_suspension_owes_nothing[turismo-federalberghi-alberghi-minori]",
+        "tests/knowledge/ccnl_engine/absence/test_turismo_fourth_november_and_suspension_text.py::test_the_fourth_of_november_stays_owed[turismo-federalberghi-alberghi-minori]"
+      ],
+      "remediation": "Recheck the linked tests against art. 127 c. 6 (2010 text, p. 123) when the text changes"
     },
     {
       "id": "sunday_holidays_holiday_on_rest_day",
@@ -2299,9 +2320,12 @@
       "discriminant": "november_fourth_in_sickness_or_injury",
       "rule": "work_rules.sickness_rules.holiday",
       "calculation": "sunday_holidays",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 128 c. 5 (2010 text, pp. 124-125): on 4 November too the pay of a worker absent for sickness, injury or maternity reaches a hundred per cent. The holiday target of the sickness reads the national calendar, which 4 November has left (L. 54/1977): a sick day stays at 75%, 16.30 of 65.22 short at level 4 in 2026. Missing: the day in SicknessHoliday. The amounts are on the pay table of turismo-federalberghi."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_turismo_fourth_november_and_suspension_text.py::test_the_fourth_of_november_in_a_sickness_is_a_whole_day[turismo-federalberghi-alberghi-minori]",
+        "tests/knowledge/ccnl_engine/absence/test_turismo_fourth_november_and_suspension_text.py::test_the_fourth_of_november_in_a_work_injury_is_a_whole_day[turismo-federalberghi-alberghi-minori]"
+      ],
+      "remediation": "Recheck the linked tests against art. 128 c. 5 (2010 text, p. 124) when the text changes"
     },
     {
       "id": "sunday_holidays_sunday_ordinary_ten_percent",
@@ -2368,11 +2392,13 @@
         "section": "Art. 189 comma 2"
       },
       "discriminant": "employer_ends_resignation_notice",
-      "rule": "work_rules.notice",
+      "rule": "work_rules.notice.early_end_indemnity",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 189 c. 2 (2010 text, p. 159): an employer that ends the notice of a resignation early pays its indemnity to the worker. The run reads the days not worked as a debt of the worker, with a blocker: level 4, two years of service, resigned on 1 March 2026 and ended on the 5th, the engine says the worker owes 1,033.32 and the employer owes it. Missing: a fact on NoticeIndemnityEvent. The amounts are on the pay table of turismo-federalberghi."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_turismo_worker_early_end_text.py::test_the_employer_owes_the_notice_it_ends[turismo-federalberghi-alberghi-minori-1029.14]"
+      ],
+      "remediation": "Recheck the linked test against art. 189 c. 2 (2010 text, p. 159) when the text changes"
     },
     {
       "id": "termination_notice_job_search_hours",
@@ -2385,9 +2411,11 @@
       "discriminant": "job_search_hours",
       "rule": "work_rules.notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Art. 187 c. 2 (2010 text, p. 159): two hours a day off in the notice of a dismissal, and the text does not say whether they are paid. Open. The run takes nothing off, the reading more favourable to the worker (general criterion); on the other one they are an AbsenceEvent of the caller. Closed by a joint interpretation of the parties"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_turismo_worker_early_end_text.py::test_the_hours_to_look_for_work_are_paid[turismo-federalberghi-alberghi-minori]"
+      ],
+      "remediation": "Art. 187 c. 2 (2010 text, p. 159) does not say whether the two hours are paid: general criterion, paid. Recheck the linked test when the parties say otherwise"
     },
     {
       "id": "termination_notice_just_cause_resignation",
@@ -2533,8 +2561,8 @@
       "institute": "thirteenth_month",
       "variant": "ordinary_accrual",
       "source": {
-        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
-        "section": "Art. 160"
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 160 (2024)"
       },
       "discriminant": "Christmas bonus, partial service and unpaid absence",
       "rule": "ccnl/turismo-federalberghi-alberghi-minori:thirteenth_month",
@@ -2660,11 +2688,13 @@
         "section": "Art. 172 commi 3-4"
       },
       "discriminant": "inail_advance_recovery",
-      "rule": "PeriodFacts.personal_withholdings",
+      "rule": "Employment.personal_withholdings",
       "calculation": "work_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 172 cc. 3-4 (2010 text, pp. 149-150): an INAIL advance the institute does not refund is taken off the pay in instalments, or whole from the final pay. The caller has no input for it: an advance of 231.72 cannot be recovered. Missing: a personal withholding for the recovery of an advance, its amount stated by the caller. The amounts are on the pay table of turismo-federalberghi."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_turismo_worker_early_end_text.py::test_the_inail_advance_is_taken_back[turismo-federalberghi-alberghi-minori]"
+      ],
+      "remediation": "Recheck the linked test against art. 172 cc. 3-4 (2010 text, pp. 149-150) when the text changes"
     },
     {
       "id": "work_injury_ordinary_first_three_days",

@@ -182,6 +182,10 @@ class SupplementBand(BaseModel):
             included, where the CCNL keeps them out of the other premiums
             (:attr:`IndividualInBase.HOUR_ONLY`; DMO art. 134: the night 15%
             on the "retribuzione di fatto di cui all'art. 191").
+        no_premium_days: Days (``MM-DD``) whose hours are paid without the
+            maggiorazione (Turismo art. 128 c. 2, 4 November: "la retribuzione
+            per le ore di servizio effettivamente prestato senza alcuna
+            maggiorazione").
         added: Whether the band is paid on top of the band of the same work
             the event takes, chosen apart from it (Gomma Plastica art. 12 c.
             5: a fixed amount by level for each night shift besides the 28%);
@@ -214,6 +218,7 @@ class SupplementBand(BaseModel):
     categories: tuple[WorkerCategory, ...] = ()
     excludes_periodic_shift: bool = False
     periodic_shift_rate: Decimal | None = Field(default=None, ge=0, le=1)
+    no_premium_days: tuple[str, ...] = ()
     added: bool = False
     sunday_apart: bool = False
     premium_on_actual_pay: bool = False

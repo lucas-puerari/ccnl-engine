@@ -7,9 +7,10 @@ Commercio (Testo Unico 30 luglio 2019): 26 working days of ferie a year
 (Art. 159, p. 157), accrued in twelfths per month of service (Art. 162,
 p. 159); 32 hours of ex festività (Art. 158 c. 1, p. 155: the 4 abolished
 festivities in groups of 8 hours) and 72 hours of ROL in a company with
-more than 15 employees (Art. 158 cc. 3-4, pp. 155-156), both by whole
-months of service (p. 156); the ROL of a worker hired after 1 March 2011
-accrues 0% for the first two years, 50% up to four, 100% after (p. 156).
+more than 15 employees (Art. 158 cc. 3-4, pp. 155-156), both by month
+of service, 15 days making the month (2026 text, art. 208); the ROL of a
+worker hired after 1 March 2011 accrues 0% for the first two years, 50% up to
+four, 100% after (p. 156).
 The indemnity for the ferie left at the end of the employment is the
 monthly retribuzione di fatto over 26 (Art. 159, chiarimento a verbale,
 p. 157); the hours of permits left are paid at the monthly pay over the
@@ -345,8 +346,8 @@ def test_part_time_and_suspended_days_in_the_accrual(engine: PayrollEngine) -> N
     hours in proportion to the hours (art. 88).
 
     January: ex festività 32 x 0.5 / 12 = 1.3333 hours, ferie 26 / 12 days.
-    February is not served whole: the ex festività (whole months only)
-    accrue nothing, the ferie (month rule not stated) nothing, inexactly.
+    February has 26 days served, a month under art. 208 (15 days or more):
+    two twelfths of both by its end.
     """
     absence = AbsenceEvent(
         event_date=date(2026, 2, 2),
@@ -373,13 +374,13 @@ def test_part_time_and_suspended_days_in_the_accrual(engine: PayrollEngine) -> N
     february = _run(year, "2026-02-regular")
 
     assert [(b.bucket, b.accrued, b.exact) for b in february.leave_balances] == [
-        (LeaveBucket.FERIE, Decimal(26) / _TWELVE, False),
+        (LeaveBucket.FERIE, Decimal(26) * 2 / _TWELVE, True),
         (LeaveBucket.ROL, Decimal(0), True),
-        (LeaveBucket.EX_FESTIVITA, Decimal(16) / _TWELVE, True),
+        (LeaveBucket.EX_FESTIVITA, Decimal(16) * 2 / _TWELVE, True),
     ]
     assert _decision(february, "termination_residual_leave") == (
-        "provisional",
-        "residual_leave_estimated",
+        "final",
+        "residual_leave_paid",
     )
 
 

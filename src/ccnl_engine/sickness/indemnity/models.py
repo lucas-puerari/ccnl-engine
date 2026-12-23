@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.provenance.ruleset.models import RulesetIdentity
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.base.models import RegimeDailyBase
+from ccnl_engine.sickness.hospital.models import HospitalReduction
 
 
 class SickPayBand(BaseModel):
@@ -151,19 +152,16 @@ class FixedTermSickLimit(BaseModel):
 class SickPayRegime(BaseModel):
     """INPS indemnity bands of a group of workers that differs from the rule.
 
-    A CCNL names the regime of its workers in
-    :attr:`~ccnl_engine.sickness.integration.models.SicknessRules.inps_regime`;
-    it replaces the bands and the fixed-term rule; the carenza, the annual
-    maximum and the coverage stay those of :class:`InpsSickPayRates`.
+    ``SicknessRules.inps_regime`` of a CCNL names it; it replaces the bands and
+    the fixed-term rule of :class:`InpsSickPayRates`, no other.
 
     Attributes:
         id: Name the CCNL refers to (``pubblici_esercizi``...).
         description: Who the regime covers.
         bands: Rate bands ordered by ``day_from`` (non-overlapping).
-        additional_contribution: Whether the employers of the regime pay an
-            additional sickness contribution, listed in the INPS table of
-            the year (``inps.sick_pay_supplements``); ``False`` for a regime
-            funded by the ordinary rates (the lavoratori dello spettacolo).
+        additional_contribution: Whether its employers pay an additional
+            contribution (``inps.sick_pay_supplements`` of the year);
+            ``False`` when the ordinary rates fund it (spettacolo).
         min_daily_contributions: Daily contributions from 1 January of the
             year before the episode the worker needs for the indemnity
             (spettacolo: 40, art. 66 D.L. 73/2021); ``None`` without such a
@@ -191,11 +189,9 @@ class InpsSickPayRates(BaseModel):
     INPS does not cover the first *carenza_days* days; from the next one
     the ``bands`` give the INPS rate of successive day ranges.
 
-    Bands must be ordered by ``day_from`` and must not overlap.  The first
-    band must start at ``carenza_days + 1``.  Every statutory field is
-    required: the carenza, the bands, the annual maximum and the coverage
-    rules have no default, so an incomplete table is rejected instead of
-    taking a legal value it does not state.
+    Bands are ordered by ``day_from`` without overlap, the first from
+    ``carenza_days + 1``.  The carenza, the bands, the annual maximum and the
+    coverage have no default, so an incomplete table is rejected.
 
     Attributes:
         carenza_days: Number of waiting days before INPS indemnity starts.
@@ -209,6 +205,8 @@ class InpsSickPayRates(BaseModel):
             ``bands``, each named by an id unique in the table.
         fixed_term: Limit of a fixed-term contract; ``None`` when the
             table does not state it, and then not applied.
+        hospital: The reduction in hospital without dependants, if stated.
+        seasonal: By which INPS pays seasonal workers directly, if stated.
         min_daily_contributions: Requirement of the regime the table was
             resolved for (:meth:`for_regime`), ``None`` without one.
     """
@@ -224,6 +222,8 @@ class InpsSickPayRates(BaseModel):
     bands_provenance: RuleProvenance | None = None
     regimes: tuple[SickPayRegime, ...] = ()
     fixed_term: FixedTermSickLimit | None = None
+    hospital: HospitalReduction | None = None
+    seasonal: RuleProvenance | None = None
     min_daily_contributions: int | None = None
 
     def for_regime(self, regime: str | None) -> InpsSickPayRates:
