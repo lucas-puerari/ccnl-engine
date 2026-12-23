@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-26 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2027-12-01 |
 
 ## Review history
@@ -76,6 +76,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | The apprentice training outside the shift of art. 65 c. 4. | corrected | The bundle did not pay the training hours outside the shift. Art. 65 c. 4 pays them, out of the working time. |
 | 2026-12-19 | claude-opus-5-5 (ai) | The Fondo EST enrolment fees of art. 161 cc. 2-3. | corrected | The Fondo EST had no enrolment fee. Art. 161 c. 2 of the 2019 text (p. 62) charges 15 EUR for a full-time worker and c. 3 8 EUR for a part-timer, from the employer. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Fon.Te. rates and enrolment fee: art. 160 c. 3 of the CCNL of 24 July 2019 (p. 62) against the fund's operating instructions of 28 November 2025 (p. 11); the 2024 renewal does not touch them. | corrected | The enrolment fee of art. 160 c. 3, 11.88 EUR of the employer and 3.62 of the worker, was not modelled. The rates of the bundle (0.55% each of the TFR base) match the clause. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Regulation of Fondo Est, arts. 3, 4.1 and 4.2, on the contribution in a month without pay. | corrected | A month of 2026 without pay for an unpaid leave charged the employer 10.00 EUR and the 10% of solidarity, and the worker 2.00 EUR. Nothing is due: the regulation suspends the contribution. |
 
 ## Salary table
 

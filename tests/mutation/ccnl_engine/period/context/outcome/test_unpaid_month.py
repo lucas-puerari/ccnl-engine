@@ -1,9 +1,10 @@
 """The contractual funds of a month whose events leave no pay.
 
-The payslip is at zero: the employer owes the fixed shares (Fondo Est 13.00
-in Commercio, 12.00 in Pubblici esercizi, 10% of solidarity on them), no
-share in percent and no elemento distinto is due, and the worker's share is
-not withheld, which a notice says.
+The payslip is at zero.  Fondo Est suspends the contribution in an unpaid
+leave, so neither the 13.00 of Commercio nor the 12.00 of Pubblici esercizi is
+owed; FONTUR is owed by the employer (10.00) and the worker's share is not
+withheld, which a notice says.  No share in percent and no elemento distinto
+is due.
 """
 
 from __future__ import annotations
@@ -24,8 +25,15 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.events import AbsenceEvent, SicknessEpisode, WorkEvent
+from ccnl_engine.errors import OutOfScopeError
+from ccnl_engine.events import (
+    AbsenceEvent,
+    FringeEvent,
+    SicknessEpisode,
+    WorkEvent,
+)
 from ccnl_engine.fund.health.default import IDLE_SHARE
+from ccnl_engine.fund.health.suspension.rules import SUSPENDED
 from ccnl_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
@@ -93,9 +101,9 @@ def _sum(result: PeriodResult, account: AccountKind) -> Decimal:
 @pytest.mark.parametrize(
     ("ccnl_id", "funds", "employer"),
     [
-        (_COMMERCIO, _FUNDS, "13.00"),
+        (_COMMERCIO, _FUNDS, "0"),
         (_COMMERCIO, frozenset(), "0"),
-        (_FIPE, _FUNDS | {"covelco"}, "12.00"),
+        (_FIPE, _FUNDS | {"covelco"}, "0"),
         (_FIPE, frozenset(), "0"),
         (_TERMALI, None, "0"),
         (_TERMALI, frozenset({"fontur_terme"}), "10.00"),
@@ -105,13 +113,15 @@ def _sum(result: PeriodResult, account: AccountKind) -> Decimal:
 def test_an_unpaid_month_is_a_payslip_at_zero(
     ccnl_id: str, funds: frozenset[str] | None, employer: str
 ) -> None:
-    """The employer's fixed share alone, with or without the funds."""
+    """The employer's share of FONTUR alone, with or without the funds."""
     result = _run(ccnl_id, funds, _off())
     assert result.period_net == 0
     assert result.period_gross == result.unpaid_absence_deduction
     assert _sum(result, AccountKind.BILATERAL_FUND_EMPLOYER) == _D(employer)
     assert _sum(result, AccountKind.BILATERAL_FUND_EMPLOYEE) == 0
-    assert IDLE_SHARE in {i.code for i in result.issues}
+    codes = {i.code for i in result.issues}
+    assert IDLE_SHARE in codes
+    assert (SUSPENDED in codes) is (ccnl_id != _TERMALI)
 
 
 def test_a_sickness_past_the_paid_days_is_a_payslip_at_zero() -> None:
@@ -120,6 +130,27 @@ def test_a_sickness_past_the_paid_days_is_a_payslip_at_zero() -> None:
     result = _run(_COMMERCIO, _FUNDS, sick)
     assert result.period_net == 0
     assert _sum(result, AccountKind.BILATERAL_FUND_EMPLOYEE) == 0
+    assert _sum(result, AccountKind.BILATERAL_FUND_EMPLOYER) == 0
+
+
+def test_the_contributions_on_a_benefit_in_kind_stay_owed() -> None:
+    """Commercio, a car worth 1,500 in a month without pay.
+
+    INPS of the worker on it: 9.19%, 0.30% for the CIGS and a third of the
+    0.80% of the FIS, 9.7567% of 1,500.00 = 146.35, which no pay covers: the
+    run stops and says so.
+    """
+    car = FringeEvent(date(2026, 7, 10), _D(1500))
+    with pytest.raises(OutOfScopeError) as error:
+        _run(_COMMERCIO, _FUNDS, _off(), car)
+    assert (
+        "the net pay of the run is -146.35 after unpaid absences of 1843.66: the "
+        "deductions other than IRPEF and surtax (employee contributions 146.35, "
+        "those due on the benefits in kind of 1500 included) exceed the pay of "
+        "the run; the worker still owes 146.35, and carrying it to a later "
+        "payslip is not modelled"
+    ) in str(error.value)
+    assert error.value.reason == "negative_net"
 
 
 @pytest.mark.parametrize(
@@ -133,4 +164,4 @@ def test_a_month_with_pay_withholds_the_share(
     """Commercio: 2.00 of Fondo Est, and the EBT on the minimo."""
     result = _run(_COMMERCIO, _FUNDS, *events, month=month)
     assert _sum(result, AccountKind.BILATERAL_FUND_EMPLOYEE) > _D("2.00")
-    assert IDLE_SHARE not in {i.code for i in result.issues}
+    assert not {IDLE_SHARE, SUSPENDED} & {i.code for i in result.issues}

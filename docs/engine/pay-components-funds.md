@@ -104,12 +104,33 @@ not worked included (Fondo Est, FAQ "part time verticale": "sia per i mesi
 di effettivo svolgimento dell'attività lavorativa, sia per i mesi non
 lavorati"): such a month posts the employer share and its solidarity, and
 does not withhold the worker share from a payslip without pay; the
-non-blocking notice `contractual_fund_share_not_withheld` names the funds,
-whose worker share the employer recovers as agreed with the worker. A
-month whose absences without pay or unpaid sickness leave nothing to pay is
-such a month: the payslip is at zero, with the employer's fixed shares. The
-contractual contribution of a CCNL to its pension fund, the bilateral
-bodies and the elements are not owed in such a month. The element is pay:
+non-blocking notice `contractual_fund_share_not_withheld` names the funds.
+The texts do not say what becomes of that share: not withholding it is our
+reading, and in the other one it stays a debt of the worker, which the
+employer recovers as agreed with the worker.
+
+A month whose absences without pay or unpaid sickness leave nothing to pay
+has a payslip at zero:
+
+- a fund whose regulation suspends the contribution in an unpaid leave
+  (`suspended_in_unpaid_leave`: Fondo Est, Regolamento delle attività art. 3)
+  posts no share, neither of the employer nor of the worker. The regulation
+  leaves the employer free to go on paying at its own cost: the non-blocking
+  notice `contractual_fund_suspended_in_unpaid_leave` says so, with the
+  monthly amount. The engine reads any such month as an unpaid leave;
+- another fund is read like a month of vertical part time not worked: the
+  fixed employer share is owed, the worker share is not withheld;
+- FONTUR (Terme) stays among the latter: art. 4 c. 4 of its regulation frees
+  the firm "di norma" in the unpaid leave, but the contribution of the year
+  is paid whole in advance by 31 January, the share of the worker included
+  (art. 3 c. 3 and 3.1), and a leave does not give it back. In the other
+  reading nothing is owed for the month (10.00 EUR and 1.00 of solidarity
+  less for the employer);
+- a share in percent (the bilateral bodies, Co.Ve.L.Co. "sulle retribuzioni
+  corrisposte", the contractual contribution to a pension fund) and the
+  elements in place of a fund are zero with the pay.
+
+The element is pay:
 part time, a partial month and the ratei of an extra month scale it, unless
 the CCNL owes it in full (`alternative_scaled: false`). A yearly amount
 (`annual`, e.g. Qu.A.S.) is charged a twelfth a month. Funds that are

@@ -8,7 +8,8 @@ recomputes them or keeps hidden state.
 The funds of a month whose events leave no pay are those of a month not
 worked: the employer owes the fixed shares, no share in percent and no
 elemento distinto is due, and the worker's share is not withheld from a
-payslip at zero.
+payslip at zero.  A fund whose regulation suspends the contribution in an
+unpaid leave (Fondo Est) posts nothing.
 """
 
 from __future__ import annotations
@@ -52,14 +53,11 @@ def _without_pay(ctx: RunContext) -> bool:
 
 
 def _fund_context(ctx: RunContext) -> RunContext:
-    """Return the context the funds of the run are read in.
+    """Return the context the funds of a month without pay are read in.
 
     Returns:
-        ``ctx`` itself, or for a month without pay the context of a month
-        not worked.
+        ``ctx`` with the pay of a month not worked.
     """
-    if not _without_pay(ctx):
-        return ctx
     proration = replace(ctx.proration, idle=True)
     return replace(ctx, chain=proration.apply(ctx.chain), proration=proration)
 
@@ -71,5 +69,8 @@ def with_outcomes(ctx: RunContext) -> RunContext:
         The context, :attr:`~RunContext.funds` and
         :attr:`~RunContext.renewal` set.
     """
-    funds = contractual_funds(_fund_context(ctx))
+    unpaid = _without_pay(ctx)
+    funds = contractual_funds(
+        _fund_context(ctx) if unpaid else ctx, unpaid_leave=unpaid
+    )
     return replace(ctx, funds=funds, renewal=assess_run(ctx))

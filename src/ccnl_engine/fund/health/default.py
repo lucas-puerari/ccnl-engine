@@ -204,7 +204,9 @@ def idle_notice(funds: _Funds, idle: bool) -> tuple[CalculationIssue, ...]:
     vertical part time not worked included (Fondo Est, FAQ "part time
     verticale": "sia per i mesi di effettivo svolgimento dell'attività
     lavorativa, sia per i mesi non lavorati"); the payslip of such a month
-    has no pay to withhold the worker's share from.
+    has no pay to withhold the worker's share from.  A month without pay for
+    the events is read alike for a fund that does not suspend its
+    contribution (``fund.health.suspension.rules``).
 
     Returns:
         A provisional, non-blocking notice naming the funds whose worker's
@@ -217,10 +219,11 @@ def idle_notice(funds: _Funds, idle: bool) -> tuple[CalculationIssue, ...]:
         CalculationIssue(
             code=IDLE_SHARE,
             message=(
-                f"the month is not worked: the funds {', '.join(named)} are "
-                "owed by the employer, and the worker's share is not withheld "
-                "from a payslip without pay; recover it as agreed with the "
-                "worker"
+                "the month has no pay: the employer owes its fixed share of "
+                f"the funds {', '.join(named)} it pays, and the share of the "
+                "worker is not withheld. The texts are silent and this is our "
+                "reading; in the other one the share stays a debt of the "
+                "worker, to recover as agreed with the worker"
             ),
             status=CalculationStatus.PROVISIONAL,
             cause=IssueCause.RULE,
