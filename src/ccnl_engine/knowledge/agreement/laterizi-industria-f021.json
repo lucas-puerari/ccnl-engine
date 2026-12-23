@@ -85,7 +85,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP: under_classification, Art. 9 Apprendistato professionalizzante from 12/02/2020 CCNL organic text (lawinsider.com/it/contracts/euRWxUzbye9). Checked 2022 renewal (modified articles: 13, 14, 21, 31, 33, 35bis, 35ter, 52 — Art. 9 absent) and 2025 renewal (modified articles: 3, 4, 9bis, 13, 21, 32, 33, 35bis, 35ter, 53, 55, 66 — Art. 9 absent). Art. 9 unchanged in both renewals; 2020 text governs."
+        "text": "APPRENTICESHIP: under_classification, Art. 9 Apprendistato professionalizzante from 12/02/2020 CCNL organic text (lawinsider.com/it/contracts/euRWxUzbye9). Checked 2022 renewal (modified articles: 13, 14, 21, 31, 33, 35bis, 35ter, 52 — Art. 9 absent) and 2025 renewal (modified articles: 3, 4, 9bis, 13, 21, 32, 33, 35bis, 35ter, 53, 55, 66 — Art. 9 absent). Art. 9 unchanged in both renewals; 2020 text governs. The levels below are counted on the 8 levels of art. 5 (PDF p. 16): CS is one of them, ASQ is AS with the allowance of the quadri and is not."
       },
       {
         "kind": "info",
@@ -579,6 +579,27 @@
           "The bundle levels B, C, D and E hold impiegati (first declaratoria) and operai (second): the bands of those levels name the category.",
           "The renewal of 2022 strikes out the halving of the resignation notice of the operai; the text of 2020 alone would give 3, 4 and 5 days."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-laterizi-quadro-apprentice",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 5 (PDF p. 16), 7 (p. 17) and 9 (pp. 24-25) of the CCNL of 12 February 2020, read on the images of the pages.",
+        "independence": "same_process",
+        "checked": [
+          "apprenticeship"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+            "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+          }
+        ],
+        "findings": [
+          "The apprentice for quadro counted ASQ as a level above AS: the second period paid the whole minimum of the destination."
+        ]
       }
     ]
   },
@@ -953,9 +974,57 @@
   "apprenticeship": [
     {
       "type": "under_classification",
+      "name": "professionalizzante_36_quadri",
+      "destination_levels": [
+        "ASQ"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 3
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "levels_below": 2
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-laterizi-industria-2020",
+            "title": "CCNL laterizi e manufatti industria, 12 febbraio 2020",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+            "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+          },
+          "page": "25",
+          "section": "Art. 9; arts. 5 and 7",
+          "quote": "nel primo periodo di apprendistato professionalizzante: due livelli sotto quello di destinazione finale [...]; nel secondo periodo: un livello sotto quello di destinazione finale [p. 24, tabella: AS-ASQ 36 12 12 12] [p. 16] un’unica scala classificatoria composta dalle categorie indicate all’ottavo comma del presente articolo alle quali corrispondono 8 livelli retributivi"
+        },
+        "transformation": "The 8 levels are AS, A, B, CS, C, D, E and F (art. 5): a quadro has the category AS and an allowance (art. 7), and the table has one row for AS and ASQ. So category B, then A, as to AS. The other reading, ASQ a level above AS, pays A and then AS: 377.91 then 389.07 more a month (March 2026).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T13:54:33Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T13:54:33Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-laterizi-quadro-apprentice"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
       "name": "professionalizzante_36",
       "destination_levels": [
-        "ASQ",
         "AS",
         "A",
         "B"
@@ -4549,7 +4618,7 @@
     "effective_until": null,
     "source": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
     "verification_status": "unverified",
-    "source_hash": "8efbb7b812b206b2f8520686174bb55938dcb564e9f34a16df00d56c79d5d002",
+    "source_hash": "590204c101e0c2c8e6b87715fb7f19db8fd90537813cefedc3c6fa36e78a6cca",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
