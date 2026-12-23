@@ -229,12 +229,21 @@ credits of an ordinary payslip all go through the withholding agent:
 | Addizionale comunale | D.Lgs. 360/1998 art. 1 c. 5 | none |
 | Trattamento integrativo | D.L. 3/2020 art. 1 c. 3 | none |
 | Somma esente, ulteriore detrazione | L. 207/2024 art. 1 c. 7 | none |
+| Separate tax of the TFR | art. 23 c. 2 lett. d DPR 600/1973 | none |
+| 17% on the TFR revaluations | D.Lgs. 47/2000 art. 11 c. 4 | none |
 
 The net pay is therefore the gross less the employee INPS contributions and the
 worker share of the Cas.Sa.Colf contribution (and any other non-tax deduction,
 such as unpaid absences). Convivente level A, September 2026, 40 weekly hours
 and 173 contributable hours: gross €908.10, employee INPS 173 × €0.31 = €53.63,
 Cas.Sa.Colf 173 × €0.02 = €3.46, net €851.01.
+
+The worker settles the 17% on the revaluations with the tax return (art. 11 c.
+4). Level B super convivente with a fund of €1,000.00, employment ended on 31
+January 2026: the revaluation of €3.63 is paid whole, and its 17%, €0.62, is in
+the `tfr_revaluation` decision as `worker_substitute_tax`, for information. The
+17% on the revaluations of the earlier years and the separate tax are not
+computed.
 
 The engine takes this from the CCNL: `CCNLMeta.withholding_agent` is false for
 the `lavoro-domestico` tax sector. For such a run:
