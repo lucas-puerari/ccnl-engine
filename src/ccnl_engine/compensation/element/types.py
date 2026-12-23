@@ -150,7 +150,7 @@ class MonthlyPayChain:
             A filtered :class:`MonthlyPayChain`.
         """
         eligible = tuple(
-            (a.model_copy(update={"in_kind": False}) if a.in_kind else a, v)
+            (a.in_extra_month(), v)
             for a, v in self.allowances
             if (a.months_per_year is None or a.months_per_year >= months_threshold)
             and not (a.in_kind and a.lodging)
