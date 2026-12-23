@@ -3523,7 +3523,7 @@
               "section": "Art. 60",
               "quote": "Si considera lavoro festivo quello effettuato nelle giornate indicate nell'art. 61 e nel giorno del riposo settimanale. [...] e) lavoro festivo fino ad 8 ore giornaliere 80% [...] Le maggiorazioni suddette non sono cumulabili, intendendosi che la maggiore assorbe la minore."
             },
-            "transformation": "Overtime on the weekly rest day within 8 hours: 80%, as the ordinary hours of that day. The hours past the 8th are read from OvertimeEvent.daily_hours_before or from the work of the day; without them this rate is paid and a notice says so.",
+            "transformation": "Overtime on the weekly rest day within 8 hours: 80%, as the ordinary hours of that day. The hours of the day are those of the run on that day, or OvertimeEvent.daily_hours_before.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
