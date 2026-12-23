@@ -4226,7 +4226,7 @@
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "a1432edb338556c5acc8374bfb23c5b16555a9242f8105430ebf2d68dd4d742c",
+    "source_hash": "376bab83613e1e2b7c9689cc5bed8ff20f1dda5c4255a020a26cb4868577e6b1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -15301,11 +15301,12 @@
         "12-08",
         "12-25",
         "12-26",
-        "11-04"
+        "11-04",
+        "patron"
       ],
       "divisor": "26",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -15319,14 +15320,17 @@
           "section": "Art. 34 - Giorni festivi - Festività infrasettimanali e nazionali; Art. 30 - Orario di lavoro",
           "quote": "Nel solo caso in cui una delle giornate festive sopra indicate cada di domenica ai lavoratori è dovuto, in aggiunta al normale trattamento economico, un importo pari ad una quota giornaliera della retribuzione di fatto. Il predetto importo sarà determinato sulla base di 1/26 della retribuzione mensile fissa. [Art. 30] Per quanto riguarda la festività del 4 novembre il lavoratore beneficerà del trattamento economico previsto per le festività che coincidono con la domenica."
         },
-        "transformation": "The festività of points b) (25 April, 1 May, 2 June) and c) (1 and 6 January, Easter Monday, 15 August, 1 November, 8 and 25 and 26 December) of art. 34 on a Sunday: the fixed monthly pay of the chain (minimo, contingenza, EDR, IAR, scatti, individual elements) over 26. The Santo Patrono of point d) is not in the national calendar and is not paid. 4 November (art. 30), celebrated on the first Sunday of November (L. 54/1977 art. 1 c. 2), takes the same quota with November.",
-        "note": "4 October, a holiday from 2026 (L. 151/2025), is not in the 2024 list: its Sunday stays open.",
+        "transformation": "The festività of points b) (25 April, 1 May, 2 June), c) (1 and 6 January, Easter Monday, 15 August, 1 November, 8 and 25 and 26 December) and d) (the Santo Patrono) of art. 34 on a Sunday: the fixed monthly pay of the chain (minimo, contingenza, EDR, IAR, scatti, individual elements) over 26. The patron saint day of the production unit, 29 June in Rome, is EmployerProfile.patron_saint_day: on a Sunday it pays the same quota. 4 November (art. 30), celebrated on the first Sunday of November (L. 54/1977 art. 1 c. 2), takes the same quota with November.",
+        "note": "4 October, a holiday from 2026 (L. 151/2025), is not in the 2024 list: its Sunday stays open. The local associations may agree by January another day for a patron on a Sunday or on another festività: that day is the one to state.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-03T12:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T04:54:00Z",
           "effective_from": "2024-03-01",
-          "verification_status": "unverified"
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T04:54:00Z",
+          "review_id": "2026-12-23-ai-patron-saint-holiday"
         }
       }
     },
@@ -16740,6 +16744,27 @@
           "2026-11-09-ai-sugar-award",
           "2026-11-14-ai-alimentari-federalimentare-fasa-family",
           "2026-12-10-ai-alimentari-federalimentare-stale-notes"
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-patron-saint-holiday",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The holidays paid on a Sunday: Art. 34 - Giorni festivi - Festività infrasettimanali e nazionali; Art. 30 - Orario di lavoro, PDF p. 77, 94.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+            "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+          }
+        ],
+        "findings": [
+          "Art. 34 point d) lists the 'giorno del Santo Patrono della località ove ha sede l’unità produttiva' and pays 'una delle giornate festive sopra indicate' on a Sunday a 26th; the local associations may replace a patron on a Sunday with another day by January."
         ]
       }
     ],

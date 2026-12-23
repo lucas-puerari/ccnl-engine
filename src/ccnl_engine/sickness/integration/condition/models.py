@@ -5,8 +5,9 @@ illnesses.
 """
 
 from decimal import Decimal
+from typing import Self
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 __all__ = [
     "CarenzaByEvent",
@@ -61,6 +62,10 @@ class CarenzaByEvent(BaseModel):
             later one; the last rate applies to every event after it.
         day_rates: Optional rates of waiting days for events after those in
             ``rates``; the last event rate otherwise applies to every day.
+        short_term_months: Planned length in months up to which a fixed-term
+            contract goes from the full rate straight to ``day_rates`` (Terme
+            art. 44 point 4 c. III: "durata pari o inferiore a quattro mesi");
+            ``None`` when the CCNL does not set those contracts apart.
         exemptions: Whether the CCNL exempts some events from the count
             (Commercio Art. 187 c. 3); ``False`` counts every event of the
             year (Commercio Art. 54 a: the apprentice carenza "limitatamente
@@ -72,7 +77,35 @@ class CarenzaByEvent(BaseModel):
     from_event: int = Field(ge=2)
     rates: tuple[Decimal, ...] = Field(min_length=1)
     day_rates: tuple[Decimal, ...] | None = Field(default=None, min_length=1)
+    short_term_months: int | None = Field(default=None, ge=1)
     exemptions: bool = True
+
+    @model_validator(mode="after")
+    def _short_term_rates(self) -> Self:
+        """Require the rates a short contract goes to.
+
+        Returns:
+            The rule.
+
+        Raises:
+            ValueError: Without ``day_rates``.
+        """
+        if self.short_term_months is not None and self.day_rates is None:
+            msg = "short_term_months needs day_rates"
+            raise ValueError(msg)
+        return self
+
+    def for_contract(self, *, fixed_term: bool, months: int | None) -> Self:
+        """Return the rule of a contract planned for ``months`` months.
+
+        Returns:
+            The rule with ``day_rates`` as the only ones for a fixed-term
+            contract within ``short_term_months``; else the rule itself.
+        """
+        limit = self.short_term_months
+        if not fixed_term or limit is None or months is None or months > limit:
+            return self
+        return self.model_copy(update={"rates": ()})
 
     def rate_of(self, ordinal: int, waiting_day: int = 1) -> Decimal:
         """Return the rate of a waiting day in the ``ordinal``-th event.

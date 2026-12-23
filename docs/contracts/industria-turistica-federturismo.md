@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-01-01 |
-| **Last review** | 2026-12-13 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2027-04-01 |
 
 ## Review history
@@ -66,6 +66,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Artt. 85, 106, 116-117, 174, 176, 182, 194, 196, 237, 263, 265, 337, 339, the porti catch-all and Allegato 9 of the testo definitivo of 14 November 2016 (text layer) by sha256; the renewal of 21 December 2024 (scanned, OCR) for what it amends. | corrected | Added the night and holiday supplement bands of each comparto by EmployerProfile.subsector, the Sunday allowance of art. 85 and the trasferta of the imprese di viaggi (art. 196, habitual travel 10% in every case).<br>Shift work: the CCNL organises shifts and pays no allowance (none_in_ccnl).<br>additional_months 14 sourced on artt. 116-117; the renewal replaces only their last comma.<br>Premio di anzianità (art. 182, Allegato 9): still in force for the cohort in service on 31 May 1986; left open for the input of a one-off termination sum. |
 | 2026-12-13 | claude-opus-5-5 (ai) | The notice of arts. 137-140 and 331, proposed by a separate model from the CCNL of 14 November 2016 and checked against it and the renewal of 21 December 2024. | corrected | Art. 138 (PDF pp. 103-104) read; the 2024 renewal (OCR of all 38 pages) amends no notice term. Encoded: 15 bands over the levels; art. 331 recorded as an outside_input limitation. |
 | 2026-12-13 | claude-opus-5-5 (ai) | Art. 331, the notice of the seasonal businesses. | corrected | PDF p. 202: fifteen days for the permanent staff of the Aziende Stagionali; encoded as seasonal_bands selected by the employer option seasonal_business, default ordinary. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday or on the weekly rest day: Art. 86 - Festività nazionali ed infrasettimanali; Art. 87 - Festività soppressa; Art. 108 - Determinazione della retribuzione giornaliera, PDF p. 108-109, 121. | corrected | Art. 86 (PDF pp. 104-105) and art. 108 (PDF p. 117): the list of the festività holds the 'Patrono della Città', and 'a tutto il personale assente nelle giornate di festività, per riposo settimanale' a day of pay is owed: the weekly rest day, whatever day it is, over 26. |
 
 ## Salary table
 

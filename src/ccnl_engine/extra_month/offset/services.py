@@ -30,6 +30,8 @@ _MISSING = CalculationIssue(
     status=CalculationStatus.INCOMPLETE,
     fact="prior_extra_month_amount",
 )
+#: The same unknown amount under a clause few workers still meet.
+_NOTICE = replace(_MISSING, status=CalculationStatus.PROVISIONAL, blocks=False)
 
 
 def prior_extra_issue(
@@ -40,14 +42,17 @@ def prior_extra_issue(
     """Require the historical amount only if the worker could have received it.
 
     Returns:
-        A missing-fact issue for a pre-entry (or undated) worker whose amount
-        is unknown; otherwise ``None``.
+        A missing-fact issue, a notice for a ``notice_only`` rule, for a
+        pre-entry (or undated) worker whose amount is unknown; otherwise
+        ``None``.
     """
     if rule is None or (
         employment is not None and employment.started_on > rule.entry_on
     ):
         return None
-    return _MISSING if amount is None else None
+    if amount is not None:
+        return None
+    return _NOTICE if rule.notice_only else _MISSING
 
 
 def run_offset_issue(ctx: RunContext) -> CalculationIssue | None:

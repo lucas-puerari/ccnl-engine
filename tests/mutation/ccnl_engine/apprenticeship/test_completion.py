@@ -66,16 +66,16 @@ def test_other_tracks_keep_their_open_ended_progression() -> None:
 
 
 def test_a_stated_end_closes_a_track_of_no_set_length() -> None:
-    """Commercio sets no length: the stated end converts the apprentice."""
-    commercio = load_ccnl("commercio-confcommercio")
-    level = commercio.level_by_code("4")
-    stated = Apprentice(36, track="livelli_2_5", training_ends_on=date(2025, 12, 31))
-    unstated = Apprentice(36, track="livelli_2_5")
+    """Confesercenti sets no length: the stated end converts the apprentice."""
+    ccnl = load_ccnl("terziario-confesercenti")
+    level = ccnl.level_by_code("IV")
+    stated = Apprentice(36, track="standard", training_ends_on=date(2025, 12, 31))
+    unstated = Apprentice(36, track="standard")
 
     assert isinstance(
-        completed_contract(commercio, level, stated, _JANUARY, _START), Permanent
+        completed_contract(ccnl, level, stated, _JANUARY, _START), Permanent
     )
-    assert completed_contract(commercio, level, unstated, _JANUARY, _START) is unstated
+    assert completed_contract(ccnl, level, unstated, _JANUARY, _START) is unstated
 
 
 def test_unknown_end_blocks_before_repeating_apprentice_pay() -> None:

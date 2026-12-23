@@ -19,6 +19,11 @@ if TYPE_CHECKING:
 
 #: Code of the seniority increments in ``TimeSupplements.hourly_base_excluded``.
 _SENIORITY = "seniority"
+#: Methods whose only allowance is the contingenza.
+_WITH_CONTINGENZA = frozenset({
+    HourlyBaseMethod.MINIMO_E_CONTINGENZA,
+    HourlyBaseMethod.MINIMO_ANZIANITA_E_CONTINGENZA,
+})
 
 
 def base_record(
@@ -120,15 +125,17 @@ def components(
             (a.code, v) for a, v in chain.allowances if a.territorial or a.company
         )
         return tuple(found)
-    if method is HourlyBaseMethod.MINIMO_E_CONTINGENZA:
+    if (
+        method is not HourlyBaseMethod.MINIMO_E_CONTINGENZA
+        and _SENIORITY not in excluded
+    ):
+        found.append((_SENIORITY, chain.seniority))
+    if method in _WITH_CONTINGENZA:
         found.extend(
             (a.code, v)
             for a, v in chain.allowances
             if a.code == "CONTINGENZA" and not a.in_kind and not a.individual
         )
-        return tuple(found)
-    if _SENIORITY not in excluded:
-        found.append((_SENIORITY, chain.seniority))
     if method is HourlyBaseMethod.GROSS_INCL_ALLOWANCES:
         found.extend(
             (a.code, v)

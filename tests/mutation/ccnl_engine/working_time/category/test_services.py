@@ -40,7 +40,7 @@ from ccnl_engine.working_time.category.services import (
 from ccnl_engine.working_time.hourly.services import hourly_terms
 from ccnl_engine.working_time.inputs import HolidayWorkKind, OvertimeKind, ShiftKind
 from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
-from ccnl_engine.working_time.services import WorkResolution
+from ccnl_engine.working_time.results import WorkResolution
 from tests.knowledge.ccnl_engine.employment.builders import march_run
 from tests.mutation.ccnl_engine.working_time.category.builders import (
     LATERIZI,
@@ -54,7 +54,7 @@ if TYPE_CHECKING:
     from ccnl_engine.event.types import WorkEvent
     from ccnl_engine.period.results import PeriodResult
     from ccnl_engine.working_time.hourly.policies import HourlyTerms
-    from ccnl_engine.working_time.services import TimeWorkEvent
+    from ccnl_engine.working_time.results import TimeWorkEvent
 
 _D = Decimal
 _SUNDAY = OvertimeEvent(SUNDAY, _D(2), kind=OvertimeKind.SUNDAY)
@@ -192,10 +192,10 @@ def test_the_hours_paid_on_top_are_kept() -> None:
 
 
 def test_a_premium_common_to_the_categories_is_paid() -> None:
-    """Row 1 of the table is 40% in both columns: 26.30 and no question."""
+    """Row 1 of the table is 40% in both columns: 26.25 and no question."""
     result = march_run(TERME, "4", None, OvertimeEvent(WEEKDAY, _D(2)))
 
-    assert _paid(result) == [_D("26.30")]
+    assert _paid(result) == [_D("26.25")]
     assert _asked(result) == []
 
 

@@ -22,6 +22,7 @@ from ccnl_engine.sickness.cumulation.rules import (
     CumulativeTreatment,
     SicknessWorker,
 )
+from ccnl_engine.sickness.cumulation.year.contract_length.rules import for_contract
 from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
 from ccnl_engine.sickness.day.episode_extension import full_from_first_day
 
@@ -148,7 +149,7 @@ class SickPayRules:
         if not counted and not ccnl.counts_the_year:
             return None
         return YearTreatment(
-            ccnl,
+            for_contract(ccnl, self.worker),
             episode,
             history.earlier(episode),
             self.worker,

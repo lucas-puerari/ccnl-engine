@@ -51,6 +51,7 @@ from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 
 _ENGINE = PayrollEngine.bundled()
 _EMPLOYER = EmployerProfile(
+    patron_saint_day="06-24",
     inail_rate=InailCoverage.NOT_APPLICABLE,
     provincial_pay_element=False,
     headcount=Headcount(50),

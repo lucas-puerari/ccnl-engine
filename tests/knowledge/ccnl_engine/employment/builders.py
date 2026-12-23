@@ -1,7 +1,8 @@
-"""Runs of March 2026 of a worker hired in January 2018, by category."""
+"""Runs of 2026 of a worker hired in January 2018 or 2020, by category."""
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from typing import TYPE_CHECKING
 
@@ -18,6 +19,7 @@ from ccnl_engine.events import NoticeIndemnityEvent
 from ccnl_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
+    IndividualElement,
     NoPensionFund,
     Permanent,
     SeniorityFact,
@@ -32,10 +34,11 @@ if TYPE_CHECKING:
     from ccnl_engine.event.types import WorkEvent
     from ccnl_engine.period.results import PeriodResult
 
-__all__ = ["dismissed", "march_run", "notice_paid"]
+__all__ = ["amounts", "commercio_run", "dismissed", "march_run", "notice_paid"]
 
 _HIRED = date(2018, 1, 1)
 _END = date(2026, 3, 31)
+_COMMERCIO_HIRED = date(2020, 1, 1)
 
 
 def march_run(
@@ -46,6 +49,7 @@ def march_run(
     roles: frozenset[str] | None = frozenset(),
     period: EmploymentPeriod | None = None,
     contract: Permanent | Apprentice | None = None,
+    elements: tuple[IndividualElement, ...] = (),
 ) -> PeriodResult:
     """Return the regular run of March 2026, 98 months after the hire.
 
@@ -66,6 +70,7 @@ def march_run(
                 seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
+                individual_elements=elements,
             ),
             employer=EmployerProfile(headcount=Headcount(20)),
             facts=PeriodFacts(events=events),
@@ -98,3 +103,56 @@ def notice_paid(result: PeriodResult) -> list[Decimal]:
         The amounts of the first event of the run.
     """
     return [i.amount for i in result.pay_items if i.item_id.endswith("_evt0")]
+
+
+def commercio_run(
+    *events: WorkEvent,
+    month: int = 3,
+    run: PayrollRun | None = None,
+    employer: EmployerProfile | None = None,
+    **worker: object,
+) -> PeriodResult:
+    """Return a run of 2026 of a Commercio worker, level IV and hired in 2020.
+
+    ``worker`` replaces fields of the ``Employment``; without a seniority of
+    its own the service counts from the hire of its ``employment_period``.
+
+    Returns:
+        The result of the run, the regular one of ``month`` by default.
+    """
+    base = Employment(
+        ccnl_id="commercio-confcommercio",
+        level_code="4",
+        contract_type=Permanent(),
+        employment_period=EmploymentPeriod(_COMMERCIO_HIRED, None),
+        seniority=SeniorityFact.since(
+            _COMMERCIO_HIRED, SenioritySource.EMPLOYER_RECORDS
+        ),
+        pension_fund=NoPensionFund(),
+        tfr_treasury_fund=False,
+        roles=frozenset(),
+    )
+    period = worker.get("employment_period")
+    if isinstance(period, EmploymentPeriod):
+        worker.setdefault(
+            "seniority",
+            SeniorityFact.since(period.started_on, SenioritySource.EMPLOYER_RECORDS),
+        )
+    return PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=run or PayrollRun.regular(2026, month),
+            payment_date=date(2026, month, 27),
+            employment=replace(base, **worker),  # type: ignore[arg-type]
+            employer=employer or EmployerProfile(headcount=Headcount(20)),
+            facts=PeriodFacts(events=events),
+        )
+    )
+
+
+def amounts(result: PeriodResult, prefix: str) -> list[Decimal]:
+    """Return the amounts of the pay items whose id starts with ``prefix``.
+
+    Returns:
+        The amounts in the order of the result.
+    """
+    return [i.amount for i in result.pay_items if i.item_id.startswith(prefix)]

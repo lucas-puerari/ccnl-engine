@@ -4,22 +4,27 @@ The table of maggiorazioni, column "Operai e Int." and "Impiegati": 1) diurno
 40% and 40%; 4) nelle festività 50% and 65%; 6) notturno 55% and 65%; 9)
 "Lavoro straordinario dei turnisti in aggiunta al lavoro notturno di 8 ore
 iniziato alle 22" 50% and 50%, on the shift of 8 hours the run states; any
-other night overtime of a turnista is row 6.  The hourly quota is the monthly pay over
-173.33 (art. 24 c. XII): March 2026, level 4 (operaio) 1,581.38 / 173.33 =
-9.1235, level 2 (impiegato) 1,909.77 / 173.33 = 11.0181.  Two hours.
+other night overtime of a turnista is row 6.
+
+The hour is the monthly pay over 173.33: March 2026, level 4 (operaio)
+1,581.38 / 173.33 = 9.1235, level 2 (impiegato) 1,909.77 / 173.33 = 11.0181.
+The percentages are "sulla quota oraria della retribuzione mensile [...] (e
+cioè minimo tabellare, eventuale superminimo, eventuali scatti di anzianità ed
+eventuale terzo elemento) più la contingenza" (c. XII): without the EDR of
+10.32 the quota is 9.0640 and 10.9586.  Two hours.
 
 Rows 2 "Lavoro festivo (domenica o giorno di riposo compensativo)" 50% and
 65% and 3 "Lavoro straordinario festivo oltre le 8 ore" 65% and 90%, on
 Sunday 15 March, ten hours in all:
 
-- ten of overtime: operaio 9.1235 x (8 x 1.50 + 2 x 1.65) = 139.59, impiegato
-  11.0181 x (8 x 1.65 + 2 x 1.90) = 187.31;
-- eight of holiday work and two of overtime: 9.1235 x 2 x 1.65 = 30.11,
-  11.0181 x 2 x 1.90 = 41.87.
+- ten of overtime: operaio 91.235 + 9.0640 x (8 x 0.50 + 2 x 0.65) = 139.27,
+  impiegato 110.181 + 10.9586 x (8 x 0.65 + 2 x 0.90) = 186.89;
+- eight of holiday work and two of overtime: 18.247 + 9.0640 x 2 x
+  0.65 = 30.03, 22.036 + 10.9586 x 2 x 0.90 = 41.76.
 
 Art. 15, nota a verbale (PDF pp. 31-32): levels 3, 4 and 5 hold impiegati and
 operai.  The impiegato of level 4 has the column of the impiegati on the same
-quota: day 9.1235 x 2 x 1.40 = 25.55, holiday and night x 1.65 = 30.11.
+quota: day 18.247 + 9.0640 x 2 x 0.40 = 25.50, holiday and night 30.03.
 """
 
 from __future__ import annotations
@@ -114,49 +119,49 @@ def _paid(
 @pytest.mark.parametrize(
     ("kind", "amount"),
     [
-        (OvertimeKind.WEEKDAY, "25.55"),
-        (OvertimeKind.HOLIDAY, "27.37"),
-        (OvertimeKind.NIGHT, "28.28"),
+        (OvertimeKind.WEEKDAY, "25.50"),
+        (OvertimeKind.HOLIDAY, "27.31"),
+        (OvertimeKind.NIGHT, "28.22"),
     ],
     ids=["day", "holiday", "night"],
 )
 def test_the_operai_column(kind: OvertimeKind, amount: str) -> None:
-    """Level 4: 140%, 150% and 155% of 9.1235 for two hours."""
+    """Level 4: the hour of 9.1235 and 40%, 50% and 55% of 9.0640, twice."""
     assert _paid("4", kind) == Decimal(amount)
 
 
 @pytest.mark.parametrize(
     ("kind", "amount"),
     [
-        (OvertimeKind.WEEKDAY, "30.85"),
-        (OvertimeKind.HOLIDAY, "36.36"),
-        (OvertimeKind.NIGHT, "36.36"),
+        (OvertimeKind.WEEKDAY, "30.80"),
+        (OvertimeKind.HOLIDAY, "36.28"),
+        (OvertimeKind.NIGHT, "36.28"),
     ],
     ids=["day", "holiday", "night"],
 )
 def test_the_impiegati_column(kind: OvertimeKind, amount: str) -> None:
-    """Level 2: 140%, 165% and 165% of 11.0181 for two hours."""
+    """Level 2: the hour of 11.0181 and 40%, 65% and 65% of 10.9586, twice."""
     assert _paid("2", kind) == Decimal(amount)
 
 
 @pytest.mark.parametrize(
     ("kind", "amount"),
     [
-        (OvertimeKind.WEEKDAY, "25.55"),
-        (OvertimeKind.HOLIDAY, "30.11"),
-        (OvertimeKind.NIGHT, "30.11"),
+        (OvertimeKind.WEEKDAY, "25.50"),
+        (OvertimeKind.HOLIDAY, "30.03"),
+        (OvertimeKind.NIGHT, "30.03"),
     ],
     ids=["day", "holiday", "night"],
 )
 def test_the_impiegato_of_an_operai_level(kind: OvertimeKind, amount: str) -> None:
-    """Level 4, impiegato: 140%, 165% and 165% of 9.1235 for two hours."""
+    """Level 4, impiegato: 9.1235 and 40%, 65% and 65% of 9.0640, twice."""
     paid = _paid("4", kind, category=WorkerCategory.IMPIEGATO)
 
     assert paid == Decimal(amount)
 
 
 @pytest.mark.parametrize(
-    ("level", "amount"), [("4", "27.37"), ("2", "33.05")], ids=["operaio", "impiegato"]
+    ("level", "amount"), [("4", "27.31"), ("2", "32.99")], ids=["operaio", "impiegato"]
 )
 def test_the_turnista_after_the_night_shift(level: str, amount: str) -> None:
     """Row 9: 50% for both columns, after the shift of 9 March from 22."""
@@ -166,10 +171,10 @@ def test_the_turnista_after_the_night_shift(level: str, amount: str) -> None:
 
 
 @pytest.mark.parametrize(
-    ("level", "amount"), [("4", "28.28"), ("2", "36.36")], ids=["operaio", "impiegato"]
+    ("level", "amount"), [("4", "28.22"), ("2", "36.28")], ids=["operaio", "impiegato"]
 )
 def test_the_turnista_without_a_night_shift(level: str, amount: str) -> None:
-    """Row 6: two hours after an afternoon shift 14-22 are 155% and 165%."""
+    """Row 6: two hours after an afternoon shift 14-22 take 55% and 65%."""
     day = ShiftWorkEvent(date(2026, 3, 10), hours=Decimal(8), kind=ShiftKind.DAY)
 
     assert _paid(level, OvertimeKind.NIGHT, day, turnista=True) == Decimal(amount)
@@ -177,7 +182,7 @@ def test_the_turnista_without_a_night_shift(level: str, amount: str) -> None:
 
 @pytest.mark.parametrize(
     ("level", "amount"),
-    [("4", "139.59"), ("2", "187.31")],
+    [("4", "139.27"), ("2", "186.89")],
     ids=["operaio", "impiegato"],
 )
 def test_ten_hours_of_overtime_on_the_rest_day(level: str, amount: str) -> None:
@@ -189,7 +194,7 @@ def test_ten_hours_of_overtime_on_the_rest_day(level: str, amount: str) -> None:
 
 
 @pytest.mark.parametrize(
-    ("level", "amount"), [("4", "30.11"), ("2", "41.87")], ids=["operaio", "impiegato"]
+    ("level", "amount"), [("4", "30.03"), ("2", "41.76")], ids=["operaio", "impiegato"]
 )
 def test_the_overtime_after_eight_hours_of_holiday_work(
     level: str, amount: str
