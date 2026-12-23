@@ -376,6 +376,12 @@ unpaid absences of the run together, those without `hourly_rate`:
   when the Saturday was worked or paid; otherwise end the absence on the
   Saturday and state six. A payroll that withholds the hours states their rate
   (`hourly_rate`).
+- **The divisor can depend on the section of the employer.** In the CCNL
+  Logistica a day is 1/22 of the month (art. 61 c. 3) and 1/26 for the firms of
+  Sezione seconda (art. 73 c. 5). When the run needs it and
+  `EmployerProfile.legacy_section_applicable` is not stated, the run divides by
+  22 and is `incomplete` with the missing fact. A month without pay in both
+  sections does not ask it.
 
 The second rule is the reading of the engine, modelled on one signed text
 (Attività minerarie operai art. 9 c. 5, the days of presence paid when they do

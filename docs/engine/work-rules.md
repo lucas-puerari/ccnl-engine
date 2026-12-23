@@ -50,6 +50,7 @@ amounts are `Decimal` values in EUR, validated on construction.
 | `BilateralFundEvent` | `employee_amount`, `employer_amount` | Bilateral or health fund contribution; see [Pay components](pay-components-funds.md#bilateral-funds-fondi-bilaterali) |
 | `ArrearsEvent` | `amount`, `separate_tax_rate` (optional), `reference_period` | Renewal arrears; see [Renewal arrears](work-rules-events.md#renewal-arrears) |
 | `TerminationTFREvent` | `amount`, `separate_tax_rate` (both optional) | TFR settlement at cessazione (art. 19 TUIR); see [TFR settlement](pay-components.md#settlement-at-the-termination) |
+| `TfrAdvanceEvent` | `amount` | TFR paid in advance by an employer that withholds no tax; see [TFR advance](pay-components.md#advance-during-the-employment) |
 | `LeaveTakenEvent` | `bucket` (`LeaveBucket`: `ferie`, `rol`, `ex_festivita`), `quantity` (days of ferie, hours of a permit) | Paid leave taken: no pay of its own (the monthly pay holds it), it consumes the balance of its bucket; see [Paid leave](#paid-leave-ferie-rol-and-ex-festivita) |
 | `StudyPermitEvent` | `kind` (`StudyPermitKind`: `exam_preparation`, `right_to_study`), `hours`, `hours_taken_before` | Paid study permit: the monthly pay holds it; hours past the CCNL allowance, in proportion for a part-time worker when the CCNL says so, are refused |
 | `PollingDutyEvent` | `days`, `compensatory_rest` | Electoral duty on rest days, non-working days or holidays (L. 69/1992 art. 1): one daily quota of the monthly pay each, on top of it, or a compensatory rest that changes nothing |
@@ -273,7 +274,9 @@ dependants two fifths of the band until the day before the discharge (INPS circ.
 132/2021 point 2.3). `has_dependants=False` states it; not stated, the band is
 paid whole with a `sickness_dependants_unknown` notice. The CCNL makes up the
 reduction, unless its integration follows the indemnity
-(`integration_follows_indemnity`, Turismo art. 228 c. 4).
+(`integration_follows_indemnity`, Turismo art. 228 c. 4). A day hospital is a day
+of a stay for INPS (same circular), but a stay of a single day is read as its own
+discharge and is paid whole, for every CCNL: a known limit.
 
 INPS pays the sickness and the maternity, paternity, parental and gender-violence
 leave of a seasonal worker itself, unless the CCNL has the employer advance them

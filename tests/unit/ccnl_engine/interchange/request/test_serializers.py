@@ -131,6 +131,7 @@ from ccnl_engine.seniority.inputs import (
     SeniorityPromotion,
     SenioritySource,
 )
+from ccnl_engine.severance.advance.inputs import TfrAdvanceEvent
 from ccnl_engine.severance.provision.models import TfrFundBalance
 from ccnl_engine.sickness.models import SeriousIllnessKind, SicknessEpisode
 from ccnl_engine.tax_credit.art15.inputs import Art15Expense, Art15Kind
@@ -138,6 +139,7 @@ from ccnl_engine.tax_credit.foreign.inputs import EarlierYearTax, ForeignTaxPaid
 from ccnl_engine.termination.inputs import TerminationTFREvent
 from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
 from ccnl_engine.variable_pay.arrears.inputs import ArrearsEvent
+from ccnl_engine.variable_pay.commission.inputs import CommissionFacts
 from ccnl_engine.variable_pay.inputs import (
     BilateralFundEvent,
     BonusEvent,
@@ -260,6 +262,7 @@ _EVENTS: dict[type, WorkEvent] = {
         IntermittentAvailabilityEvent(_DAY, Decimal("0.5")),
         # Dated on the end of the employment, as every settlement is.
         TerminationTFREvent(date(2030, 12, 31), _AMOUNT, Decimal("0.23")),
+        TfrAdvanceEvent(_DAY, _AMOUNT),
         TravelAllowanceEvent(
             _DAY, 2, True, "one", daily_amount=Decimal("46.48"), tfr_base="whole"
         ),
@@ -412,6 +415,7 @@ def _facts(events: tuple[WorkEvent, ...]) -> PeriodFacts:
         regione="IT-45",
         comune_belfiore="F257",
         family_composition=_family(),
+        commission=CommissionFacts(twelve_month_average=Decimal("800.00")),
     )
 
 

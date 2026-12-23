@@ -883,11 +883,13 @@
         "section": "Art. 25 II-III"
       },
       "discriminant": "continuous shifts 6.5%",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.time_supplements.supplement_bands[U_DAY_SHIFT_6]",
       "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute continuous shifts 6.5%; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_termali_tfr_elements_text.py::test_the_tfr_takes_the_listed_elements[continuous-hours]"
+      ],
+      "remediation": "Recheck art. 25 II-III (PDF p. 41) at the next renewal: 6.5% of the pay of the continuous hours"
     },
     {
       "id": "sickness_disabled_care_leave",
@@ -1133,11 +1135,17 @@
         "section": "Art. 43 II"
       },
       "discriminant": "TFR statutory accrual restricted to listed compensation elements",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.supplement_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute TFR statutory accrual restricted to listed compensation elements; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_termali_tfr_elements_text.py::test_the_tfr_takes_the_listed_elements[month]",
+        "tests/knowledge/ccnl_engine/severance/test_termali_tfr_elements_text.py::test_the_tfr_takes_the_listed_elements[continuous-hours]",
+        "tests/knowledge/ccnl_engine/severance/test_termali_tfr_elements_text.py::test_the_tfr_takes_the_listed_elements[night]",
+        "tests/knowledge/ccnl_engine/severance/test_termali_tfr_elements_text.py::test_the_tfr_takes_the_listed_elements[overtime]",
+        "tests/knowledge/ccnl_engine/severance/test_termali_tfr_elements_text.py::test_the_end_leaves_the_ferie_out"
+      ],
+      "remediation": "Recheck art. 43 II (PDF p. 51) at the next renewal: the closed list of the elements of the TFR"
     },
     {
       "id": "termination_tfr_legacy_1983_1987",

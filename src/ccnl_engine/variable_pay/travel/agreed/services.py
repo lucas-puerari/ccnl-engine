@@ -20,13 +20,10 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.polling_duty.inputs import PollingDutyEvent
-from ccnl_engine.employment.full_time.rules import part_time_ratio
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.leave.inputs import LeaveTakenEvent
-from ccnl_engine.leave.study.inputs import StudyPermitEvent
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.run.models import RunKind
+from ccnl_engine.variable_pay.day_off.rules import day_off_pay
 from ccnl_engine.variable_pay.travel.agreed.rules import (
     clause_of,
     monthly_pay_share,
@@ -34,7 +31,6 @@ from ccnl_engine.variable_pay.travel.agreed.rules import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
     from datetime import date
 
     from ccnl_engine.agreement.facade import CCNL
@@ -51,7 +47,6 @@ __all__ = [
 ]
 
 _ZERO = Decimal(0)
-_ONE = Decimal(1)
 
 
 def request_pay_share(ccnl: CCNL, request: PeriodCalculationRequest) -> Decimal:
@@ -89,37 +84,6 @@ def run_month_pay(
     return month_pay(chain, ccnl, request)
 
 
-def _days_off(events: Iterable[object]) -> Decimal:
-    """Return the paid days without diaria of the events of a month.
-
-    Returns:
-        The days of ferie and of the permits counted in days, and the rests
-        given back for an electoral duty.
-    """
-    days = _ZERO
-    for event in events:
-        if isinstance(event, LeaveTakenEvent) and event.bucket.unit == "days":
-            days += event.quantity
-        elif isinstance(event, PollingDutyEvent) and event.compensatory_rest:
-            days += len(event.days)
-    return days
-
-
-def _hours_off(events: Iterable[object]) -> Decimal:
-    """Return the paid hours without diaria of the events of a month.
-
-    Returns:
-        The hours of the permits taken and of the study permits.
-    """
-    hours = _ZERO
-    for event in events:
-        if isinstance(event, LeaveTakenEvent) and event.bucket.unit == "hours":
-            hours += event.quantity
-        elif isinstance(event, StudyPermitEvent):
-            hours += event.hours
-    return hours
-
-
 def absence_pay(
     chain: MonthlyPayChain,
     ccnl: CCNL,
@@ -127,9 +91,6 @@ def absence_pay(
     competence: date,
 ) -> MonthlyPayChain:
     """Return the chain of a month with the pay share of the paid absences.
-
-    An hour is that of the residual permits: a part-time worker's monthly
-    share is of the hours of the part time.
 
     Returns:
         ``chain`` paying the monthly share over the ferie divisor of the
@@ -149,17 +110,8 @@ def absence_pay(
         raise InvalidInputError(
             msg, field="PeriodFacts.agreed_diaria_days", feature="travel_allowance"
         )
-    work = ccnl.work_rules
-    leave = None if work is None else work.leave_rules
-    basis = None if leave is None else leave.termination
-    divisor = None if basis is None else basis.ferie_divisor
-    if divisor is None:
-        return chain
     monthly = request_pay_share(ccnl, request)
-    hourly = ccnl.parameters.hourly_divisor.value_at(competence)
-    ratio = part_time_ratio(request) or _ONE
-    pay = (_days_off(request.events) + other) * monthly / divisor
-    pay += _hours_off(request.events) * monthly / (hourly * ratio)
+    pay = day_off_pay(ccnl, request, competence, monthly, request.events, other)
     return with_diaria_pay(chain, money(pay))
 
 

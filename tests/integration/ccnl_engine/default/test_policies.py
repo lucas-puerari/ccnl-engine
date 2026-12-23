@@ -235,13 +235,7 @@ _NOT_EXERCISED: dict[str, str] = {
         "tests/mutation/ccnl_engine/compensation/fixed_term/test_additional_element.py "
         "shows it"
     ),
-    "PeriodFacts.commission_average": (
-        "an extra month of a commission level raises MissingRequiredFactError "
-        "without it: no result to compare; "
-        "tests/knowledge/ccnl_engine/compensation/test_sales_commissions.py "
-        "shows it"
-    ),
-    "PeriodFacts.commission_fixed_part": (
+    "CommissionFacts.fixed_part": (
         "a month with commissions of Commercio raises MissingRequiredFactError "
         "without it: no result to compare; "
         "tests/mutation/ccnl_engine/variable_pay/commission/test_guarantee.py "

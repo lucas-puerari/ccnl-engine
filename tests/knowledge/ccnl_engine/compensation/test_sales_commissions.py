@@ -24,9 +24,8 @@ from ccnl_engine import (
     PeriodInput,
 )
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import MissingRequiredFactError
 from ccnl_engine.event.facade import BonusEvent
-from ccnl_engine.inputs import Permanent
+from ccnl_engine.inputs import CommissionFacts, Permanent
 
 if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
@@ -51,7 +50,10 @@ def _run(
             ),
             employer=EmployerProfile(headcount=Headcount(20)),
             facts=PeriodFacts(
-                events=events, commission_average=average, commission_fixed_part=fixed
+                events=events,
+                commission=None
+                if average is None and fixed is None
+                else CommissionFacts(twelve_month_average=average, fixed_part=fixed),
             ),
         )
     )
@@ -83,9 +85,11 @@ def test_the_tredicesima_holds_the_commission_average() -> None:
 
 
 def test_the_commission_average_is_a_fact_of_the_extra_month() -> None:
-    """Unstated on a tredicesima of OV1, the run stops: no silent zero."""
-    with pytest.raises(MissingRequiredFactError, match="commission_average"):
-        _run(PayrollRun.thirteenth(2026, 12))
+    """Unstated on a tredicesima of OV1, the fixed part and a blocker."""
+    result = _run(PayrollRun.thirteenth(2026, 12))
+    (issue,) = (i for i in result.issues if i.fact == "twelve_month_average")
+    assert issue.blocks
+    assert result.period_gross == Decimal("1750.08")
 
 
 def test_a_regular_month_needs_no_average() -> None:

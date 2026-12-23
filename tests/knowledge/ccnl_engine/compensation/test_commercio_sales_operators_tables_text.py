@@ -54,5 +54,5 @@ def test_the_two_categories_are_commission_levels() -> None:
     """Art. 15: their extra months read the commission average."""
     work = _CCNL.work_rules
     assert work is not None
-    assert work.commission_levels is not None
-    assert set(work.commission_levels.levels) == {"OV1", "OV2"}
+    assert work.commission_pay is not None
+    assert set(work.commission_pay.average_levels) == {"OV1", "OV2"}
