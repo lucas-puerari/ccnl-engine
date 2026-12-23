@@ -1119,28 +1119,83 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-autoscuole-unasca-fondo-est-unpaid-leave",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Regulation of Fondo Est, arts. 3, 4.1 and 4.2, on the contribution in a month without pay.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds fondo_est"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondoest.it/public/uploads/2026-11-26/Regolamento-delle-attivit%C3%A0-2027.pdf",
+            "sha256": "813e3b864457858332fa60489b58e3e67d85f7fd5937eca2ce322d7871033e6a"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/2023-06-21/Circ-3-23-Modifiche-Regolamento-Attivit%C3%A0.pdf",
+            "sha256": "84653f4cc7f0b2ee97f6c4b1fd4f4f600793af808bca9ca85cd6efda9b9c28fb"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/files/circolare%202.16%20mod.%20Regolamento%20+%20all..pdf",
+            "sha256": "58d46b88bb99079e1d0bfd7b5c28beda31a75f6845e7040cd77aebe6bd0b5d96"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/files/CIRCOLARE_2_2010%20-%20Versamento%20volontario.pdf",
+            "sha256": "d309e2e86a79c14dce16c49a25df3e3f1e27fce74316fc8879368b822d0858fa"
+          }
+        ],
+        "findings": [
+          "A month of 2026 wholly in an unpaid leave charged the employer 15.00 EUR and the 10% of solidarity, and the worker 2.00 EUR. Nothing is due: the regulation suspends the contribution.",
+          "Art. 4.1.7 of the same regulation lists 12 EUR a month for this CCNL, 10 of the employer and 2 of the worker, where the signed text says 15 and 2: the signed text stays, the difference is open."
+        ]
+      },
+      {
         "id": "2026-12-23-gpt-autoscuole-month-without-pay-recheck",
         "date": "2026-12-23",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
-        "scope": "Recheck by a separate model of the cash allowance (art. 14) in a month wholly without pay and in a month paid in part, with the unpaid leaves (arts. 13, 20, 23, 24, 28). It answered open questions on the page images and had neither the file nor our answer.",
+        "scope": "Recheck by a separate model of a month without pay, in two parts: the cash allowance (art. 14) with the unpaid leaves (arts. 13, 20, 23, 24, 28), and the contribution to Fondo Est (art. 46, the regulation of the fund in the texts of 2016, 2023 and 2026, its circular 2/2010 and its FAQ). It answered open questions on the page images and had neither the file nor our answer.",
         "independence": "separate_model",
         "checked": [
-          "levels[*].fixed_allowances IND_CASSA"
+          "levels[*].fixed_allowances IND_CASSA",
+          "parameters.health_funds fondo_est"
         ],
         "outcome": "flagged",
         "rechecks": [
-          "2026-12-23-ai-autoscuole-unasca-month-without-pay"
+          "2026-12-23-ai-autoscuole-unasca-month-without-pay",
+          "2026-12-23-ai-autoscuole-unasca-fondo-est-unpaid-leave"
         ],
         "sources": [
           {
             "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
             "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/2026-11-26/Regolamento-delle-attivit%C3%A0-2027.pdf",
+            "sha256": "813e3b864457858332fa60489b58e3e67d85f7fd5937eca2ce322d7871033e6a"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/2023-06-21/Circ-3-23-Modifiche-Regolamento-Attivit%C3%A0.pdf",
+            "sha256": "84653f4cc7f0b2ee97f6c4b1fd4f4f600793af808bca9ca85cd6efda9b9c28fb"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/files/circolare%202.16%20mod.%20Regolamento%20+%20all..pdf",
+            "sha256": "58d46b88bb99079e1d0bfd7b5c28beda31a75f6845e7040cd77aebe6bd0b5d96"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/files/CIRCOLARE_2_2010%20-%20Versamento%20volontario.pdf",
+            "sha256": "d309e2e86a79c14dce16c49a25df3e3f1e27fce74316fc8879368b822d0858fa"
           }
         ],
         "findings": [
           "MATCH: 5% of the minimo tabellare, paid on the ordinary monthly payslips, out of the 13th, the 14th and the TFR; not owed in a month wholly without pay. The CCNL does not state it as a rule: it is the reading preferred on both sides, declared with the amount of the other one.",
-          "Flagged: the CCNL has no rule on the days for a month paid in part. The reader would pay the part of the days with pay; the file keeps the whole allowance, more favourable to the worker, and now declares the other reading and its amount. No value changes."
+          "Flagged: the CCNL has no rule on the days for a month paid in part. The reader would pay the part of the days with pay; the file keeps the whole allowance, more favourable to the worker, and now declares the other reading and its amount. No value changes.",
+          "MATCH: a month wholly in an unpaid leave suspends both shares of Fondo Est, the parental leave included; the compulsory maternity, the early interdiction and a sickness in the job protection keep them; a month with some paid days owes the whole amount; an employer that goes on paying bears it.",
+          "Flagged: the texts of the fund do not name an unjustified absence for a whole month. The reader would keep the contribution; the file suspends it and now declares the other reading and its amount. No value changes.",
+          "The regulation says 10 + 2 euro and the signed text 15 + 2: the reader prefers the signed text too. Declared before."
         ]
       }
     ],
@@ -1393,6 +1448,7 @@
         },
         "alternative_extra_months": true,
         "alternative_tfr": true,
+        "suspended_in_unpaid_leave": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -1408,7 +1464,7 @@
             "section": "Art. 46 - Fondo EST",
             "quote": "A decorrere dal 1° gennaio 2018 le parti hanno individuato il Fondo EST come fondo di riferimento, integrativo rispetto alle prestazioni garantite dal SSN, al quale sono iscritti tutti i lavoratori assunti a tempo indeterminato. La contribuzione è pari ad € 15,00 mensili a carico dell'azienda ed € 2,00 mensili a carico del lavoratore. L'azienda che omette il versamento del contributo, è tenuta ad erogare al lavoratore un Elemento Distintivo della Retribuzione non assorbibile di importo pari ad € 16,00 lordi per 14 mensilità, che rientra nella retribuzione globale di fatto."
           },
-          "transformation": "15 euro a month from the employer and 2 from the worker, for the permanent workers. 1 January 2018 is the day the fund was chosen ('A decorrere dal 1° gennaio 2018 le parti hanno individuato il Fondo EST'); art. 50 (p. 60) gives the 2023 text effect from 1 January 2021. Before it the employer owed 10: extract of the CCNL of 16 December 2016 published by the fund (sha256 828fb850...), '10 euro mensili a carico del datore di lavoro, e di 2 euro a carico del lavoratore'. The renewal of 18 November 2026 does not touch art. 46. The fund has not taken the change in: par. 4.1.7 of its regulation in force from 26 November 2026 (p. 6, sha256 813e3b86...) still applies the CCNL of December 2016 and asks for 12 euro, 10 and 2. The signed CCNL sets the amount, since the regulation itself leaves it to the parties ('potrà essere modificata solo ad opera delle parti stipulanti'). An employer that pays what the fund asks for spends 3.30 a month less, solidarity contribution included; the pay of the worker is the same. The quadri are in: art. 46 enrols 'tutti i lavoratori assunti a tempo indeterminato', where the CCNL of 2016 had 'con esclusione dei quadri'. The regulation still leaves them out, of every CCNL and with no condition (art. 2, p. 2: 'assumono la qualifica di iscritti ad EST i lavoratori dipendenti con contratto a tempo pieno e a tempo parziale, ad esclusione dei Quadri'): on it a quadro keeps the 2 euro a month and the firm spends 16.50 less. The regulation also asks for 30 euro a worker, once, when the firm first joins: the text of 2023 does not name them and they are not posted. The worker share leaves the IRPEF base and the employer share owes the 10% INPS solidarity contribution, as for any health fund (TUIR art. 51 c. 2 lett. a; L. 166/1991 art. 9-bis). A firm that does not pay owes the element of 16 euro on 14 months, in the retribuzione globale di fatto and so in the TFR base.",
+          "transformation": "15 euro a month from the employer and 2 from the worker, for the permanent workers. 1 January 2018 is the day the fund was chosen ('A decorrere dal 1° gennaio 2018 le parti hanno individuato il Fondo EST'); art. 50 (p. 60) gives the 2023 text effect from 1 January 2021. Before it the employer owed 10: extract of the CCNL of 16 December 2016 published by the fund (sha256 828fb850...), '10 euro mensili a carico del datore di lavoro, e di 2 euro a carico del lavoratore'. The renewal of 18 November 2026 does not touch art. 46. The fund has not taken the change in: par. 4.1.7 of its regulation in force from 26 November 2026 (p. 6, sha256 813e3b86...) still applies the CCNL of December 2016 and asks for 12 euro, 10 and 2. The signed CCNL sets the amount, since the regulation itself leaves it to the parties ('potrà essere modificata solo ad opera delle parti stipulanti'). An employer that pays what the fund asks for spends 3.30 a month less, solidarity contribution included; the pay of the worker is the same. The quadri are in: art. 46 enrols 'tutti i lavoratori assunti a tempo indeterminato', where the CCNL of 2016 had 'con esclusione dei quadri'. The regulation still leaves them out, of every CCNL and with no condition (art. 2, p. 2: 'assumono la qualifica di iscritti ad EST i lavoratori dipendenti con contratto a tempo pieno e a tempo parziale, ad esclusione dei Quadri'): on it a quadro keeps the 2 euro a month and the firm spends 16.50 less. The regulation also asks for 30 euro a worker, once, when the firm first joins: the text of 2023 does not name them and they are not posted. The worker share leaves the IRPEF base and the employer share owes the 10% INPS solidarity contribution, as for any health fund (TUIR art. 51 c. 2 lett. a; L. 166/1991 art. 9-bis). A firm that does not pay owes the element of 16 euro on 14 months, in the retribuzione globale di fatto and so in the TFR base. suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share and the share of the worker with it (FAQ of the fund: 'va sospeso sia il contributo ordinario che quello a carico dipendente'); an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them. An absence without pay that is no leave, as an unjustified one for the whole month, is suspended too: the texts of the fund do not name it. On the other reading the contribution is owed: 15.00 and 1.50 of solidarity from the employer, 2.00 from the worker.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -4045,7 +4101,7 @@
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "26e6a09c389c504d124c19db8235c31130b888b6214ed48332db291edfe93614",
+    "source_hash": "61f589903398e7a29b6d125965538b216ff93dd10266577e9aac4780fe2ec7e9",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
