@@ -89,6 +89,7 @@ as the allowance `vitto_alloggio`, flagged `in_kind`:
 | Tredicesima | Paid in cash: 1,193.84 + 199.80 = €1,393.64 for a full year | art. 39 c. 1, chiarimento a verbale 5 |
 | Ratei at termination | Included in the tredicesima ratei | art. 39 c. 2 |
 | Notice indemnity and ferie left | Included in the monthly pay they are measured on | arts. 17 c. 6 and 40 c. 4, chiarimento a verbale 5, art. 2121 c. 3 c.c. |
+| Unpaid absence | A day off is 1/26 of the cash pay, €40.52 for level B super; 1/26 of the value in kind, €7.68, leaves the TFR base. Hours stated without `working_days` leave it | art. 19 c. 6, chiarimento a verbale 1 |
 | Reduced hours | Not reduced | art. 14 c. 2 |
 
 Two values are paid in cash on the days the request states:
@@ -136,7 +137,9 @@ Art. 40 sets the days by weekly hours and service. On top of them:
 - `NoticeIndemnityEvent.maternity_leave_ended_on` doubles the notice of a
   dismissal received within 30 days of the end of the leave (c. 2);
 - `Employment.service_lodging` states the independent dwelling of the
-  employer: 30 days up to a year of service, 60 beyond it (c. 3);
+  employer: 30 days up to a year of service, 60 beyond it (c. 3). A worker who
+  resigns owes them whole, and a run that withholds them raises
+  `notice_housed_resignation_reading` with the amount if they were halved;
 - the role `first_hire_other_region` in `Employment.roles` gives three days of
   notice on a dismissal within the probation (art. 12 c. 4);
 - a resignation with `naspi_case` `PROTECTED_MATERNITY` owes no notice and has

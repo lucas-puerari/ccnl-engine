@@ -16,6 +16,9 @@ from ccnl_engine.sickness.cumulation.handlers import (
     cumulation_issues,
     year_issues,
 )
+from ccnl_engine.sickness.cumulation.year.contract_length.rules import (
+    contract_length_issues,
+)
 from ccnl_engine.sickness.day.rules import SickDayKind
 from ccnl_engine.sickness.history import relapse_chain
 from ccnl_engine.sickness.issue import daily_share as share
@@ -182,7 +185,7 @@ def episode_issues(
         issues.extend(cumulation_issues(episode, pay.report, terms))
     year = None if rules is None else rules.year(episode, terms.history)
     if year is not None:
-        issues.extend(year_issues(episode, year))
+        issues.extend((*year_issues(episode, year), *contract_length_issues(year)))
     return tuple(issues)
 
 

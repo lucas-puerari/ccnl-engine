@@ -28,6 +28,7 @@ from ccnl_engine.run.models import RunKind
 from ccnl_engine.sickness.cumulation.worker import worker_of
 from ccnl_engine.sickness.day.models import SickPayRules
 from ccnl_engine.sickness.fund.rules import fund_rules
+from ccnl_engine.sickness.holiday.category.rules import category_holidays
 from ccnl_engine.sickness.holiday.rules import covered_holidays
 from ccnl_engine.sickness.models import SicknessHistory
 from ccnl_engine.sickness.short.rules import applied_rules
@@ -166,6 +167,13 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
             str(competence.year) if ccnl.ruleset is None else ccnl.ruleset.version
         ),
         source=None if provenance is None else provenance.location,
+        category_holidays=category_holidays(
+            ccnl,
+            ctx.worker_category,
+            ctx.repo.load_national_holidays(),
+            competence.year,
+            ctx.request.employer,
+        ),
         cover_fact=cover_fact,
         fixed_term=ctx.request.contract_type.type == "fixed_term",
         apprentice=isinstance(ctx.request.contract_type, Apprentice),

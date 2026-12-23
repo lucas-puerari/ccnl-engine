@@ -98,6 +98,8 @@ class SicknessTerms:
             pay share of an agreed diaria, which no sick day is paid
             (Commercio, operatori di vendita arts. 11 and 12).  It enters
             neither the deduction nor the INPS indemnity.
+        category_holidays: Holidays some categories are paid in full, when
+            the one of the worker is not known.
     """
 
     employed: tuple[date, date] | None = None
@@ -125,3 +127,4 @@ class SicknessTerms:
     section_unstated: bool = False
     reference_wages: dict[int, Decimal] = field(default_factory=dict)
     agreed_share: Decimal = Decimal(0)
+    category_holidays: frozenset[date] = frozenset()

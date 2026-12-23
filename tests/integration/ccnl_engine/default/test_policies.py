@@ -97,6 +97,12 @@ _NOT_EXERCISED: dict[str, str] = {
         "read with supplementary_hours_before; tests/mutation/ccnl_engine/"
         "working_time/overtime/test_supplementary.py exercises it"
     ),
+    "OvertimeEvent.weekly_supplementary_hours_before": (
+        "read only by part-time supplementary hours of a CCNL whose premium "
+        "starts at a later hour of the week, which no registry pair reaches; "
+        "tests/mutation/ccnl_engine/working_time/overtime/tier/test_policies.py "
+        "exercises the notice and the stated hours"
+    ),
     "OvertimeEvent.multiweek_hours_before": (
         "read only by a multi-week event of a CCNL whose premiums rise past a "
         "threshold of hours; tests/mutation/ccnl_engine/working_time/overtime/"
@@ -193,11 +199,6 @@ _NOT_EXERCISED: dict[str, str] = {
         "an unknown cause takes the new-hire ramp and marks the leave balance "
         "inexact, without an issue to compare; "
         "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py shows it"
-    ),
-    "FixedTerm.planned_months": (
-        "a Chimica sickness episode of a fixed-term contract raises "
-        "MissingRequiredFactError without it: no result to compare; "
-        "tests/mutation/ccnl_engine/sickness/test_chimica_fixed_term.py shows it"
     ),
     "FixedTerm.term_ends_on": (
         "read only on the early end of a fixed-term contract of a CCNL that "

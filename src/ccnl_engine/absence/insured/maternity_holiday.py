@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 
 from ccnl_engine.calendar.holiday.loaders import load_national_holidays
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
@@ -29,6 +30,9 @@ class MaternityHoliday(BaseModel):
             one daily quota (Studi art. 110 c. 8: "le festività"); in the
             optional leave too (CED art. 157: "le festività cadenti nel
             periodo di assenza obbligatoria e facoltativa").
+        categories: Categories the clause covers, every one when empty (Terme
+            art. 30 III: "la retribuzione normale che l'operaio avrebbe
+            percepito").  Only the target of the compulsory leave has them.
         provenance: The clause.
     """
 
@@ -38,6 +42,7 @@ class MaternityHoliday(BaseModel):
     excluded_days: tuple[str, ...] = ()
     includes_patron_saint: bool = False
     includes_sundays: bool = False
+    categories: tuple[WorkerCategory, ...] = ()
     provenance: RuleProvenance
 
     def holidays(
@@ -62,6 +67,16 @@ class MaternityHoliday(BaseModel):
                 if first <= local <= last:
                     days.add(local)
         return frozenset(days)
+
+    def covers(self, category: WorkerCategory | None) -> bool | None:
+        """Return whether the clause covers a worker of ``category``.
+
+        Returns:
+            ``None`` when it goes by a category that is not known.
+        """
+        if not self.categories:
+            return True
+        return None if category is None else category in self.categories
 
 
 def holiday_top_up(

@@ -12,14 +12,18 @@ a continuous absence is an episode of a serious illness
 (``SicknessEpisode.serious_illness``) longer than ``serious_after_days``,
 whose days are left out up to ``serious_max_days`` over the window, the
 earliest first, each day once.
+
+Autoscuole art. 23 A c. 8: "si sommano tutti i periodi di assenza per
+malattia, ad esclusione di quelli per T.B.C.": the stated days alone, no
+serious illness.
 """
 
 from __future__ import annotations
 
 from datetime import date, timedelta
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Self
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
@@ -35,9 +39,10 @@ class CountExclusions(BaseModel):
     """The therapy days and serious illnesses both counts leave out.
 
     Attributes:
-        therapy_days: Whether the stated therapy days are left out.
+        therapy_days: Whether the stated days (therapies, T.B.C.) are left out.
         serious_after_days: Days an episode of a serious illness must last
-            for its days to be left out ("superiori ad un mese": 30).
+            for its days to be left out ("superiori ad un mese": 30);
+            ``None`` leaves none out.
         serious_max_days: Days of such episodes left out at most over the
             window ("entro il limite complessivo di 90 giorni").
         provenance: The clause.
@@ -46,9 +51,16 @@ class CountExclusions(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     therapy_days: bool = False
-    serious_after_days: int = Field(ge=1)
-    serious_max_days: int = Field(ge=1)
+    serious_after_days: int | None = Field(default=None, ge=1)
+    serious_max_days: int = Field(default=0, ge=0)
     provenance: RuleProvenance
+
+    @model_validator(mode="after")
+    def _check_serious(self) -> Self:
+        if (self.serious_after_days is None) != (self.serious_max_days == 0):
+            msg = "serious_after_days and serious_max_days go together"
+            raise ValueError(msg)
+        return self
 
 
 def excluded_days(
@@ -96,11 +108,14 @@ def _stay_days(episodes: list[SicknessEpisode], first: date, last: date) -> list
 def _serious_days(
     episodes: list[SicknessEpisode], first: date, last: date, other: CountExclusions
 ) -> list[date]:
+    after = other.serious_after_days
+    if after is None:
+        return []
     return [
         d
         for episode in episodes
         if episode.serious_illness
-        and (episode.ended_on - episode.started_on).days + 1 > other.serious_after_days
+        and (episode.ended_on - episode.started_on).days + 1 > after
         for d in _days(max(episode.started_on, first), min(episode.ended_on, last))
     ]
 

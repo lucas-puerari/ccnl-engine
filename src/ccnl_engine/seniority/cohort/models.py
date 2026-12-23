@@ -7,7 +7,9 @@ from datetime import date
 
 from pydantic import BaseModel, ConfigDict, Field
 
-__all__ = ["InServiceCohort"]
+from ccnl_engine.employment.category.models import WorkerCategory
+
+__all__ = ["FrozenCohort", "InServiceCohort"]
 
 
 class InServiceCohort(BaseModel):
@@ -34,3 +36,22 @@ class InServiceCohort(BaseModel):
     maximum_count: int = Field(ge=0)
     maximum_count_by_level: Mapping[str, int] = Field(default_factory=dict)
     legacy_section: bool | None = None
+
+
+class FrozenCohort(BaseModel):
+    """The staff whose increments matured by a day keep their amount.
+
+    Terme art. 36, norme transitorie: the workers "in forza alla data del 31
+    dicembre 1979 [...] manterranno in cifra gli importi degli scatti già
+    maturati" and have a maximum of their own.  Both are on the payslip, not
+    in the CCNL: the worker states them (``SeniorityFact.earned``).
+
+    Attributes:
+        in_service_on: The day the worker must have been in service on.
+        categories: The categories the clause names.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    in_service_on: date
+    categories: tuple[WorkerCategory, ...] = Field(min_length=1)

@@ -131,6 +131,8 @@ def test_a_ccnl_without_time_supplements_has_no_bank(missing: str) -> None:
             roles=None,
             events=(),
             weekly_rest_day=Weekday.SUNDAY,
+            weekly_hours=None,
+            full_time_weekly_hours=None,
             contract_type=_SEASONAL,
         ),
     )

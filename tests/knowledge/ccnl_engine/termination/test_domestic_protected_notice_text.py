@@ -165,8 +165,10 @@ def test_a_worker_from_another_region_has_three_days_on_probation(
     ("ccnl_id", "hired", "amount"),
     [
         (_LIVE_IN, "2025-03-11", "1357.62"),
+        (_REDUCED, "2025-03-11", "1015.29"),
         (_HOURLY, "2025-03-11", "1398.94"),
         (_LIVE_IN, "2025-01-01", "2715.25"),
+        (_REDUCED, "2025-01-01", "2030.58"),
         (_HOURLY, "2025-01-01", "2797.88"),
     ],
 )
@@ -175,8 +177,9 @@ def test_a_worker_housed_apart_has_thirty_or_sixty_days(
 ) -> None:
     """Art. 40 c. 3: 30 days up to a year of service, 60 beyond it.
 
-    1253.19 x 13 / 12 x 2 = 2715.25.  A leave just ended doubles the terms of
-    c. 1 alone.
+    1253.19 x 13 / 12 x 2 = 2715.25, and 937.19 x 13 / 12 x 2 = 2030.58 in the
+    reduced week: c. 3 reaches the "altri dipendenti" too.  A leave just ended
+    doubles the terms of c. 1 alone.
     """
     start = date.fromisoformat(hired)
     assert _notice(ccnl_id, hired=start, lodging=_DWELLING)[0] == _due(amount)
@@ -184,3 +187,76 @@ def test_a_worker_housed_apart_has_thirty_or_sixty_days(
         ccnl_id, hired=start, lodging=_DWELLING, maternity_ended=date(2026, 2, 8)
     )
     assert doubled[0] == _due(amount)
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "ended", "whole", "halved"),
+    [
+        (_LIVE_IN, "2026-03-01", "2715.25", "1357.62"),
+        (_REDUCED, "2026-03-01", "2030.58", "1015.29"),
+        (_HOURLY, "2026-03-01", "2797.88", "1398.94"),
+        (_LIVE_IN, "2026-03-11", "2262.70", "905.08"),
+    ],
+)
+def test_a_housed_worker_who_resigns_owes_the_whole_notice(
+    ccnl_id: str, ended: str, whole: str, halved: str
+) -> None:
+    """Art. 40: c. 1 halves "i suddetti termini", c. 3 sets others after it.
+
+    Sixty days beyond a year, or thirty if the halving reached them.  Ten days
+    worked leave 50, 1357.62 / 30 x 50 = 2262.70, or 20, 905.08.
+    """
+    last = date.fromisoformat(ended)
+    result = domestic_month(
+        ccnl_id,
+        "BS",
+        3,
+        NoticeIndemnityEvent(date(2026, 3, 1), withheld_from_worker=True),
+        period=EmploymentPeriod(
+            date(2025, 1, 1),
+            last,
+            TerminationCause.RESIGNATION,
+            just_cause=False,
+        ),
+        seniority=SeniorityFact.since(
+            date(2025, 1, 1), SenioritySource.EMPLOYER_RECORDS
+        ),
+        roles=frozenset(),
+        lodging=_DWELLING,
+    )
+    (debt,) = (
+        d for d in result.decisions if d.reason_code == "notice_withheld_from_worker"
+    )
+    (issue,) = (
+        i for i in result.issues if i.code == "notice_housed_resignation_reading"
+    )
+
+    assert debt.amount == Decimal(whole)
+    assert issue.message == (
+        f"{whole} is withheld for the whole notice of a worker with a dwelling "
+        "of the employer who resigns: the CCNL does not say whether the halving "
+        "of the other resignations reaches this notice; halved, the worker "
+        f"would owe {halved}"
+    )
+    assert not issue.blocks
+
+
+def test_another_resignation_has_no_reading_to_name() -> None:
+    """Without a dwelling the terms are those of c. 1, halved: 15 days are 7."""
+    result = domestic_month(
+        _LIVE_IN,
+        "BS",
+        3,
+        NoticeIndemnityEvent(_ENDED, withheld_from_worker=True),
+        period=EmploymentPeriod(
+            date(2025, 1, 1), _ENDED, TerminationCause.RESIGNATION, just_cause=False
+        ),
+        seniority=SeniorityFact.since(
+            date(2025, 1, 1), SenioritySource.EMPLOYER_RECORDS
+        ),
+        roles=frozenset(),
+    )
+    codes = {i.code for i in result.issues}
+
+    assert "notice_housed_resignation_reading" not in codes
+    assert "notice_withheld_from_worker" in {d.reason_code for d in result.decisions}

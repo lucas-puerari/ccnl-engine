@@ -33,6 +33,9 @@ class ParentalTopUp(BaseModel):
 
     ``only_standard_rate`` excludes enhanced statutory months. Three months
     are represented as 90 days under the INPS thirty-day convention.
+    ``of_monthly_pay`` measures the rate on a thirtieth of the monthly pay
+    (Autoscuole art. 24 c. 6: "il 40% della retribuzione mensile"), not on
+    the daily base of INPS, which holds the ratei of the extra months.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -41,7 +44,22 @@ class ParentalTopUp(BaseModel):
     max_days: int = Field(ge=1)
     valid_from: date | None = None
     only_standard_rate: bool = False
+    of_monthly_pay: bool = False
     provenance: RuleProvenance
+
+    def due(self, insurer_rate: Decimal, daily: Decimal, pay: MonthPay) -> Decimal:
+        """Return the supplement of one day above the share INPS pays.
+
+        Args:
+            insurer_rate: Rate INPS pays the day at.
+            daily: Daily base INPS pays on.
+            pay: Pay of the month.
+
+        Returns:
+            The unrounded supplement, zero when INPS pays as much or more.
+        """
+        base = pay.monthly / _MONTH_DAYS if self.of_monthly_pay else daily
+        return max(self.rate * base - insurer_rate * daily, Decimal(0))
 
 
 def sixth_month_days(
@@ -105,6 +123,7 @@ def top_up_integration(
     rates: dict[date, Decimal | None],
     daily: Decimal,
     rules: ParentalTopUp | None,
+    pay: MonthPay,
 ) -> Decimal:
     """Return the supplement of the eligible days net of the INPS share.
 
@@ -113,5 +132,5 @@ def top_up_integration(
     """
     if rules is None:
         return Decimal(0)
-    due = (max(Decimal(0), (rules.rate - (rates[d] or 0)) * daily) for d in days)
+    due = (rules.due(rates[day] or Decimal(0), daily, pay) for day in days)
     return money(sum(due, Decimal(0)))

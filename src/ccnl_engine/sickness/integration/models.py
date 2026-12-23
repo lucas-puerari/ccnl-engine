@@ -8,6 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from ccnl_engine.sickness.base.normal.types import CountedIndemnity
 from ccnl_engine.sickness.comporto.minimum import LastPeriodMinimum
 from ccnl_engine.sickness.comporto.models import (
     ComportoBand,
@@ -119,8 +120,7 @@ class SicknessRules(BaseModel):
         net_basis: The rates are of the net daily pay (Commercio Art. 187):
             the INPS share, free of contributions, is grossed up by the
             worker's INPS rate before the company tops it up.
-        normal_pay_indemnity: Only the INPS share of the normal pay is set
-            against it (:mod:`~ccnl_engine.sickness.base.normal.rules`).
+        counted_indemnity: The part of the INPS share set against the target.
         apprentices_excluded: The company owes apprentices no integration
             and no carenza (Commercio Art. 187: "né agli apprendisti").
         hospital_employer_share: Share of the gross daily pay the employer
@@ -207,7 +207,7 @@ class SicknessRules(BaseModel):
     max_duration_days: int = Field(default=_DEFAULT_MAX_DAYS, ge=1)
     cumulation: SicknessCumulation | None = None
     net_basis: bool = False
-    normal_pay_indemnity: bool = False
+    counted_indemnity: CountedIndemnity = CountedIndemnity.WHOLE
     apprentices_excluded: bool = False
     hospital_employer_share: Decimal | None = Field(default=None, gt=0, le=1)
     after_probation: bool = False

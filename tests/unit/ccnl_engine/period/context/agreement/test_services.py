@@ -19,11 +19,15 @@ def test_a_single_sector_ccnl_needs_no_stated_sector() -> None:
 
 
 def test_a_ccnl_of_several_sectors_leaves_them_open_when_none_is_stated() -> None:
-    """Logistica reads the industria and names both sectors as open."""
+    """Logistica reads the industria and names its three sectors as open."""
     ccnl, open_sectors = with_employer_sector(_LOGISTICA, None)
 
     assert ccnl is _LOGISTICA
-    assert open_sectors == (TaxSector.INDUSTRIA, TaxSector.TERZIARIO)
+    assert open_sectors == (
+        TaxSector.ARTIGIANATO,
+        TaxSector.INDUSTRIA,
+        TaxSector.TERZIARIO,
+    )
 
 
 def test_the_stated_sector_replaces_the_sector_of_the_ccnl() -> None:

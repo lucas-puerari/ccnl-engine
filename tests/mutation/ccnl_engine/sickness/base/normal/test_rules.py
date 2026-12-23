@@ -24,7 +24,9 @@ from ccnl_engine.sickness.base.normal.rules import (
     counted_share,
     episode_share,
     normal_share,
+    ratei_share,
 )
+from ccnl_engine.sickness.base.normal.types import CountedIndemnity
 from ccnl_engine.sickness.models import SicknessEpisode
 from ccnl_engine.sickness.term.rules import DailyQuota, SicknessTerms
 
@@ -108,7 +110,9 @@ def test_an_episode_reads_the_pay_it_states() -> None:
     """1900 * 0.9 / 30 = 57 of 76."""
     episode = replace(_EPISODE, inps_base=InpsSicknessBase(Decimal(1900), Decimal(0)))
 
-    share = episode_share(episode, SicknessTerms(), _CHAIN, Decimal(76))
+    share = episode_share(
+        episode, SicknessTerms(), _CHAIN, Decimal(76), CountedIndemnity.NORMAL_PAY
+    )
 
     assert share == Decimal("0.75")
 
@@ -124,7 +128,9 @@ def test_an_episode_without_a_general_base_takes_the_monthly_share(
     """Nothing stated, or the pay of the last daily contributions."""
     episode = replace(_EPISODE, inps_base=base)
 
-    share = episode_share(episode, SicknessTerms(), _CHAIN, Decimal(76))
+    share = episode_share(
+        episode, SicknessTerms(), _CHAIN, Decimal(76), CountedIndemnity.NORMAL_PAY
+    )
 
     assert share == _NINE_TENTHS
 
@@ -157,3 +163,47 @@ def test_a_maternity_without_a_stated_pay_leaves_the_ratei_out() -> None:
     assert round(maternity_offset(insurer, whole, pay, None, None), 2) == Decimal(
         "1555.56"
     )
+
+
+_TENTH = Decimal("0.1")
+
+
+@pytest.mark.parametrize(
+    ("stated", "rmgg", "share"),
+    [
+        (InpsSicknessBase(Decimal(1500), Decimal(0)), Decimal(60), "0.9833333333"),
+        (InpsSicknessBase(Decimal(2400), Decimal(0)), Decimal(100), "0.8466666667"),
+        (InpsSicknessBase(Decimal(1500), Decimal(0), 25), Decimal(75), "0.98"),
+        (None, Decimal(60), "1"),
+        (InpsSicknessBase(Decimal(1500), Decimal(0)), None, "1"),
+        (InpsSicknessBase(Decimal(0), Decimal(0)), Decimal(0), "1"),
+    ],
+    ids=["month", "overtime", "operaio", "no-pay", "no-base", "zero-base"],
+)
+def test_the_ratei_count_at_their_own_amount(
+    stated: InpsSicknessBase | None, rmgg: Decimal | None, share: str
+) -> None:
+    """The rate is 10%, so nine tenths of the ratei; the month is 2000.
+
+    1500 / 30 = 50 of 60, and 10 of ratei: (50 + 9) / 60.  Of 2400 / 30 = 80 the
+    month is 66.67, the ratei 20: (66.67 + 18) / 100.  An operaio of 25 days:
+    60 of 75 and 15 of ratei: (60 + 13.5) / 75.
+    """
+    assert round(ratei_share(_CHAIN, stated, rmgg, _TENTH), 10) == Decimal(share)
+
+
+@pytest.mark.parametrize(
+    ("counted", "share"),
+    [
+        (CountedIndemnity.WHOLE, "1"),
+        (CountedIndemnity.MONTHLY_PAY_AND_RATEI, "0.9833333333"),
+    ],
+)
+def test_the_part_the_ccnl_counts(counted: CountedIndemnity, share: str) -> None:
+    """All of the indemnity, or the month and nine tenths of the ratei."""
+    episode = replace(_EPISODE, inps_base=InpsSicknessBase(Decimal(1500), Decimal(0)))
+    terms = SicknessTerms(employee_rate=_TENTH)
+
+    part = episode_share(episode, terms, _CHAIN, Decimal(60), counted)
+
+    assert round(part, 10) == Decimal(share)
