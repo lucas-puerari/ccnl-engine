@@ -4022,6 +4022,37 @@
         "divisor": "30",
         "max_days": 15
       }
+    },
+    "supplement_tfr": {
+      "overtime": "included",
+      "premiums": "included",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-lavoro-domestico-2025-10-28",
+            "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+            "kind": "associazione",
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "published_on": "2025-10-28",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          },
+          "page": "47",
+          "section": "Art. 41 c. 1 - Trattamento di fine rapporto (T.F.R.)",
+          "quote": "il lavoratore ha diritto a un trattamento di fine rapporto (T.F.R.) determinato, a norma della legge 29 maggio 1982, n. 297, sull'ammontare delle retribuzioni percepite nell'anno, comprensive del valore convenzionale di vitto e alloggio: il totale è diviso per 13,5"
+        },
+        "transformation": "The clause takes the whole pay received in the year and leaves nothing out, so overtime and premiums are in the base whether regular or not. Open reading: 'a norma della legge 29 maggio 1982, n. 297' could bring in the 'a titolo non occasionale' of art. 2120 c. 2 c.c., which would keep the occasional ones out; art. 2120 c. 2 gives way to a different provision of the CCNL, and the reading favourable to the worker is taken.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T08:26:01Z",
+          "effective_from": "2025-11-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T08:26:01Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-domestic-supplement-tfr"
+        }
+      }
     }
   },
   "verification": {
@@ -4540,6 +4571,27 @@
         "independence": "same_process",
         "checked": [
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-domestic-supplement-tfr",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime and premiums in the TFR base: art. 41 c. 1 of the signed CCNL of 28 October 2025 (PDF p. 47).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          }
+        ],
+        "findings": [
+          "Every overtime and premium stayed out of the TFR base, with a notice, while art. 41 c. 1 takes the whole pay received in the year."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.supplement_tfr"
         ]
       }
     ],

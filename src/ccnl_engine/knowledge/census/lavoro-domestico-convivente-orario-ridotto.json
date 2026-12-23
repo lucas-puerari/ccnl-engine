@@ -994,6 +994,24 @@
       "remediation": "Recheck the linked tests against art. 41 c. 1 when the text changes"
     },
     {
+      "id": "termination_tfr_overtime_and_premiums_in_base",
+      "institute": "termination_tfr",
+      "variant": "overtime_and_premiums_in_base",
+      "source": {
+        "document_id": "ccnl-lavoro-domestico-2025-10-28",
+        "section": "Art. 41 c. 1"
+      },
+      "discriminant": "overtime_and_premiums_in_base",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.supplement_tfr",
+      "calculation": "termination_tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_domestic_supplement_tfr_text.py::test_overtime_and_premiums_are_in_the_tfr[lavoro-domestico-convivente-orario-ridotto-overtime]",
+        "tests/knowledge/ccnl_engine/working_time/test_domestic_supplement_tfr_text.py::test_overtime_and_premiums_are_in_the_tfr[lavoro-domestico-convivente-orario-ridotto-nights]"
+      ],
+      "remediation": "Recheck the linked tests against art. 41 c. 1 when the text changes"
+    },
+    {
       "id": "thirteenth_month_all",
       "institute": "thirteenth_month",
       "variant": "all",
