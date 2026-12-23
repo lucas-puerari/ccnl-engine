@@ -67,7 +67,9 @@ def test_hourly_rate_table_requires_a_selection_and_unique_rows() -> None:
     assert spec is not None
     payload = spec.model_dump()
     with pytest.raises(ValueError, match="needs categories or rates"):
-        HourlyPay.model_validate(payload | {"rates": (), "categories": ()})
+        HourlyPay.model_validate(
+            payload | {"rates": (), "categories": (), "subsector_rise": None}
+        )
     with pytest.raises(ValueError, match="minimum per service requires"):
         HourlyPay.model_validate(payload | {"minimum_service_provenance": None})
     with pytest.raises(ValueError, match="repeat a role and level"):
