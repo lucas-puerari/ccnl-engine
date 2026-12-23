@@ -34,8 +34,10 @@ from ccnl_engine import Employment, PayrollRun, PeriodFacts, PeriodInput
 from ccnl_engine.events import (
     AbsenceEvent,
     LeaveTakenEvent,
+    MaternityLeaveEvent,
     ParentalLeaveEvent,
     ParentalLeaveTaken,
+    PaternityLeaveEvent,
 )
 from ccnl_engine.inputs import (
     EmploymentPeriod,
@@ -229,14 +231,22 @@ def test_the_month_of_the_hire_gives_no_rest_with_an_absence_either() -> None:
 
 
 @pytest.mark.census("aziende-termali-federterme")
-def test_a_parental_leave_matures_the_rests() -> None:
-    """The whole of March on parental leave: the twelfth and San Giuseppe stay."""
-    leave = ParentalLeaveEvent(
-        date(2026, 3, 1),
-        date(2026, 3, 31),
-        date(2025, 6, 1),
-        ParentalLeaveTaken(0, 0, 0),
-    )
+@pytest.mark.parametrize(
+    "leave",
+    [
+        MaternityLeaveEvent(date(2026, 3, 1), date(2026, 3, 31)),
+        PaternityLeaveEvent((date(2026, 3, 18), date(2026, 3, 19), date(2026, 3, 20))),
+        ParentalLeaveEvent(
+            date(2026, 3, 1),
+            date(2026, 3, 31),
+            date(2025, 6, 1),
+            ParentalLeaveTaken(0, 0, 0),
+        ),
+    ],
+    ids=["maternity", "paternity", "parental"],
+)
+def test_the_leaves_of_the_parents_mature_the_rests(leave: WorkEvent) -> None:
+    """Point III spares the three of them: the twelfth and San Giuseppe stay."""
     worker, before = _worker(date(2026, 1, 1)), _state(date(2026, 1, 1), 2)
     accrued = _accrued(_run(3, worker, before, leave).closing_state)
 
