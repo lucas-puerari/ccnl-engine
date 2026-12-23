@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🟢 Verified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 42 verified / 8 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 42 verified / 11 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-11 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2026-07-01 |
 
 ## Review history
@@ -75,6 +75,7 @@ lavoratore non apprendista avente inquadramento corrispondente a quello al cui c
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 32 notice and page 7 classification in the cached agreement cited in the bundle | confirmed | Three inclusive service brackets apply to both causes; VIIQ is a 7th-level quadro. Article 32 starts at midmonth or month end and only states that notice counts toward TFR seniority. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 32 cc. 1-9 and art. 33 cc. 1-2 of section 15, personale di terra (PDF pp. 26-27, page images): the notice in the service for the TFR and the pay useful for the TFR. | corrected | Art. 32 c. 7 is the sentence other CCNL are read with as the indemnity in the TFR base: the flag was unset and is now true.<br>Art. 33 c. 2 gives an exclusive list of the pay useful for the TFR without the indemnity; the list is the same as the pay of the indemnity in art. 32 c. 5. The reading is worker-favourable and open to the opposite one. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 14 c. 6 (PDF p. 14) and art. 32 c. 5 (p. 27) of section 15, personale di terra: which institutes count the EAR. | corrected | The EAR was in the pay of the notice and unused leave indemnities and in the daily quota of an absence or a sickness: art. 14 c. 6 makes it 'omnicomprensivo di ogni sua incidenza economica su tutti gli istituti diretti, indiretti e differiti' and keeps it out of every institute that has the pay as its base, 'con l'eccezione del solo TFR', and art. 32 c. 5 does not list it. It is now out of all of them, as the EDR 2024 of Autoferrotranvieri, whose clause is the same. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 10 cc. 6 to 15 (PDF p. 11 and 12, page image) and the 7th level of art. 4 (p. 8) of section 15, personale di terra. | corrected | The quadri were paid the overtime of c. 7: c. 13 absorbs it in the yearly pay, and c. 14 gives the compensatory rest only for a Sunday or a holiday.<br>The Sunday and holiday bands named the levels 1 to 6, which the file calls I to VI: no level matched and every such event was refused. They now pay the 50% of the hourly quota of c. 11.<br>Overtime on a Sunday took the weekday 30%: c. 6 counts Sunday work as festive, 50%, and 60% at night. |
 
 ## Salary table
 
