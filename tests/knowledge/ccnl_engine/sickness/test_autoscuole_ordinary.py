@@ -5,10 +5,10 @@ months and half for five, summed over 24 months;
 above five years full for five months and half for seven over 30 months.
 INPS/INAIL benefits are subtracted, not added.  The months of one illness are of
 the calendar: from 1 July three months are 92 days, from 1 February 89.  With
-another illness in the window each is 30 days.  With illustrative EUR 100 of
-daily remuneration, a fresh ten-day episode totals EUR 1,000; after 90 counted
-days within the window a further ten-day episode totals EUR 500, including any
-INPS benefit.
+another illness in the window each is 365/12 days: 91 and 243, 152 and 365.
+With illustrative EUR 100 of daily remuneration, a fresh ten-day episode totals
+EUR 1,000; after 90 counted days within the window a further ten-day episode
+totals EUR 550, one day whole and nine at half, including any INPS benefit.
 
 The top-up, art. 23 D cc. 2-5, of a worker of level 4 hired on 4 November 2024
 and sick for the whole of June 2026.  The month is 1509.81 (22 days of 68.63).
@@ -73,7 +73,7 @@ from ccnl_engine.sickness.models import SicknessEpisode
 
 @pytest.mark.census("autoscuole-unasca")
 def test_level_one_first_episode_and_earlier_illness_in_window() -> None:
-    """The first ninety 30-day-convention days are full, later days half."""
+    """The first 91 days of illnesses that add up are full, later days half."""
     ccnl = load_ccnl("autoscuole-unasca")
     assert any(level.code == "1" for level in ccnl.levels)
     rules = ccnl.work_rules
@@ -96,14 +96,14 @@ def test_level_one_first_episode_and_earlier_illness_in_window() -> None:
     assert sum(
         (following.day(i, date(2026, 4, 9 + i)).rate * base for i in range(1, 11)),
         Decimal(0),
-    ) == Decimal(500)
-    assert (following.band.full_pay_days, following.band.comporto_days) == (90, 240)
+    ) == Decimal(550)
+    assert (following.band.full_pay_days, following.band.comporto_days) == (91, 243)
     assert following.band.window_months == 24
     senior = SicknessWorker(
         seniority=SeniorityFact(72, date(2026, 4, 10), SenioritySource.PAYSLIP)
     )
     longer = CumulativeTreatment(sick, sick.cumulation, first, (earlier,), senior)
-    assert (longer.band.full_pay_days, longer.band.comporto_days) == (150, 360)
+    assert (longer.band.full_pay_days, longer.band.comporto_days) == (152, 365)
     assert longer.band.window_months == 30
     assert longer.day(1, first.started_on).rate * base == Decimal(100)
 
