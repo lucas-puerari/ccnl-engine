@@ -43,9 +43,10 @@ def netted_apart(rules: InjuryRules, rates: InjuryRates) -> tuple[InjuryRules, .
     """Return the bands of ``rules`` whose top-ups are netted apart.
 
     A half pay that includes the INAIL indemnity is below the 60% or 75% INAIL
-    pays: what INAIL pays above it is the worker's, not set against the top-up
-    of the full-pay days of the same month (Commercio protocol art. 12,
-    Logistica art. 63).
+    pays.  No CCNL text settles whether the difference is by band or by month:
+    by the general criterion, what INAIL pays above the half is not set
+    against the top-up of the full-pay days of the same month.  The month as a
+    whole would give no top-up.
 
     Returns:
         ``rules`` alone, or the bands from the lowest INAIL rate up and

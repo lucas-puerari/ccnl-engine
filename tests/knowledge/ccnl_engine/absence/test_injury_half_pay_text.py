@@ -2,8 +2,9 @@
 
 Five CCNLs pay the whole pay and then half of it, the INAIL indemnity
 included.  In the half-pay days INAIL, at 60% or 75%, pays more than the half
-by itself: the excess is the worker's, as in any later month, and is not
-set against the top-up of the full-pay days of the same month.
+by itself.  No text settles whether the difference is by band or by month.  By
+the general criterion the excess is not set against the top-up of the full-pay
+days of the same month; the month as a whole would give no top-up.
 
 Injury on Friday 9 January 2026, worker hired on 1 January 2025.
 
