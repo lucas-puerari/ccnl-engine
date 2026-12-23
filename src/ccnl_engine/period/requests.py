@@ -115,11 +115,10 @@ class PeriodCalculationRequest:
             unknown, a ``missing_fact`` blocker when the level pays on seniority.
         roles: Role codes of allowances and former-worker pay; ``None`` unknown.
         fund_opt_ins: Funds whose optional worker share the worker pays, or
-            that the worker joins and has not waived in writing.
+            that it joins; ``funds_joined_before`` those it was in before hiring.
         presence_days: Days present at work in the month, ``site_presence_days``
             those at the work site; ``None`` means the count is missing, not zero.
         meal_benefit_days: Days of electronic meal vouchers; ``None`` is unknown.
-        individual_elements: Pay agreed above the CCNL minimum.
         hourly_pay_elements: Additional hourly remuneration elements (permits,
             a territorial extra rate), not monthly pay; ``None`` is unknown.
         commission_average: Average monthly commissions, ``commission_fixed_part``
@@ -208,6 +207,7 @@ class PeriodCalculationRequest:
     seniority: SeniorityFact | None = None
     roles: frozenset[str] | None = None
     fund_opt_ins: frozenset[str] | None = None
+    funds_joined_before: frozenset[str] | None = None
     presence_days: int | None = None
     site_presence_days: int | None = None
     meal_benefit_days: int | None = None

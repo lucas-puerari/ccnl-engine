@@ -281,6 +281,12 @@ _NOT_EXERCISED: dict[str, str] = {
         "tests/mutation/ccnl_engine/fund/health/test_opt_in.py shows its "
         "missing_fact"
     ),
+    "Employment.funds_joined_before": (
+        "read only for a fee owed at the first enrolment in a fund, by a worker "
+        "hired in the month of the run, which no registry pair states; "
+        "tests/mutation/ccnl_engine/fund/health/test_enrolment_rules.py shows "
+        "the notice and the stated values"
+    ),
     "Dependent.birth_date": (
         "a child without it raises InvalidInputError, and no other dependant "
         "reads it: no result to compare"

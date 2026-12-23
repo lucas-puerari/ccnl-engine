@@ -55,6 +55,15 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         "for it, with a missing_fact fund_opt_ins blocker; an empty set "
         "states that the worker pays none",
     ),
+    "Employment.funds_joined_before": requires_fact(
+        "contractual_funds",
+        "employment.funds_joined_before",
+        FactEnforcement.REPORTED,
+        "unknown earlier enrolment in a fund whose fee is owed at the first "
+        "one (QuAS, Turismo art. 144 c. 3): the fee is charged in the month of "
+        "hiring with a non-blocking fund_first_enrolment_unknown notice; an "
+        "empty set states that the worker was in none",
+    ),
     "Employment.roles": requires_fact(
         "base_salary",
         "employment.roles",
