@@ -731,8 +731,8 @@
       "institute": "fourteenth_month",
       "variant": "ordinary_july_payment",
       "source": {
-        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
-        "section": "Art. 161"
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 161 (2024)"
       },
       "discriminant": "service in twelve months before 1 July",
       "rule": "ccnl/turismo-federalberghi-alberghi-minori:fourteenth_month",
@@ -1051,8 +1051,8 @@
       "institute": "insured_absence",
       "variant": "maternity",
       "source": {
-        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
-        "section": "Art. 179"
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 179 (2024)"
       },
       "discriminant": "maternity",
       "rule": "work_rules.insured_absence.maternity",
@@ -1199,8 +1199,8 @@
       "institute": "maternity",
       "variant": "mandatory_five_month_net_topup",
       "source": {
-        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
-        "section": "Art. 179"
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 179 (2024)"
       },
       "discriminant": "mandatory maternity leave beginning after August 2003",
       "rule": "ccnl/turismo-federalberghi-alberghi-minori:maternity",
@@ -2543,8 +2543,8 @@
       "institute": "thirteenth_month",
       "variant": "ordinary_accrual",
       "source": {
-        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
-        "section": "Art. 160"
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 160 (2024)"
       },
       "discriminant": "Christmas bonus, partial service and unpaid absence",
       "rule": "ccnl/turismo-federalberghi-alberghi-minori:thirteenth_month",

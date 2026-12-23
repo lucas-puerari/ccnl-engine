@@ -5269,7 +5269,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "a34ce7869baa9e229af3d328eae2408dff47ff26b63e039dfb6177387972d993",
+    "source_hash": "98f470bc3843cb3f6270517c6af9dfb3f4e8746c1419a8fe21b0e45784bbb155",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5324,14 +5324,15 @@
           "transformation": "The retribuzione art. 151 divides is the one of art. 148: the voci it lists are all collective (the integrativi are those 'previsti per ciascun comparto' of the Contratto), so a superminimo or an ad personam element is not in the hourly base. Read on the page image.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-10-20T21:00:00Z",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-10-20T21:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T06:26:12Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T06:26:12Z",
             "verification_status": "verified",
-            "review_id": "2026-10-20-ai-individual-hourly-base",
+            "review_id": "2026-12-23-ai-turismo-federalberghi-inps-indemnity",
             "effective_from": "2010-01-01"
-          }
+          },
+          "note": "The renewal of 18 January 2014 (p. 18) repeals letter c) of c. 1, the contingenza now in the paga base conglobata, and cc. 3 and 4 (the elemento distinto della retribuzione): the voci left are still all collective."
         }
       },
       "hourly_divisor_weekly_hours": 40,
@@ -5906,17 +5907,17 @@
               "section": "Art. 126 c. 1 - Lavoro domenicale",
               "quote": "ai lavoratori che, ai sensi della legge 22 febbraio 1934, n. 370, godano del riposo settimanale in giornata diversa dalla domenica, verrà corrisposta una indennità in cifra fissa pari al dieci per cento della quota oraria della paga base e della contingenza per ciascuna ora di lavoro ordinario effettivamente prestato di domenica."
             },
-            "note": "Quote read on the OCR of the scanned pages, recognition glitches corrected.",
+            "note": "Quote read on the OCR of the scanned pages, recognition glitches corrected. The renewal of 18 January 2014 (p. 18) takes the contingenza out of this clause, merged into the paga base conglobata (art. 126 c. 1): the base is the same.",
             "transformation": "Each ordinary hour worked on a Sunday by a worker whose weekly rest falls on another day takes 10% of the hourly paga base and contingenza. Art. 152 as replaced on 5 July 2024 (p. 42 of that agreement) sets a 'paga base nazionale conglobata mensile': the contingenza is merged into the base_salary of the level, so the base of the band is the minimo tabellare alone over the divisor 172 of art. 151, without seniority, terzo elemento or other allowances.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-18T12:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T06:26:12Z",
               "effective_from": "2010-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-18T12:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T06:26:12Z",
               "verification_status": "verified",
-              "review_id": "2026-12-18-ai-turismo-federalberghi-sunday"
+              "review_id": "2026-12-23-ai-turismo-federalberghi-inps-indemnity"
             }
           }
         }
@@ -6261,10 +6262,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T06:21:25Z",
+          "extraction_timestamp": "2026-12-23T06:26:12Z",
           "effective_from": "2010-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T06:21:25Z",
+          "verified_at": "2026-12-23T06:26:12Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-turismo-federalberghi-inps-indemnity"
         }
@@ -6333,9 +6334,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T06:21:25Z",
+            "extraction_timestamp": "2026-12-23T06:26:12Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T06:21:25Z",
+            "verified_at": "2026-12-23T06:26:12Z",
             "review_id": "2026-12-23-ai-turismo-federalberghi-inps-indemnity",
             "verification_status": "verified",
             "effective_from": "2003-08-01"
@@ -7116,15 +7117,15 @@
               "transformation": "1% of the paga base with the contingenza (the bundle base salary, conglobata since art. 152 of 2024) in force on 1 January, on the 14 payments.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-18T14:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T06:26:12Z",
                 "effective_from": "2010-02-20",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-18T14:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T06:26:12Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-18-ai"
+                "review_id": "2026-12-23-ai-turismo-federalberghi-inps-indemnity"
               },
-              "note": "The 2010 text is a scan: the quote is read on the page image. The renewals of 2014 and 2024 do not amend art. 47."
+              "note": "The 2010 text is a scan: the quote is read on the page image. The renewal of 18 January 2014 (p. 18) takes the contingenza out of this clause, merged into the paga base conglobata: 'Agli articoli 23 (comma 1), 47 (comma 1), 126 (comma 1), 160 (comma 1), 161 (comma 1) sono eliminate le parole \"contingenza\" [...]'. The base is the same; the renewal of 2024 does not amend art. 47."
             }
           }
         ]
@@ -8223,11 +8224,13 @@
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "Arts. 178 cc. 9-10 and 179 of the renewal of 5 July 2024 (p. 54) and arts. 228 cc. 1 and 4 and 278 cc. 1 and 4 of the 2010 text, on the page images.",
+        "scope": "Arts. 178 cc. 9-10 and 179 of the renewal of 5 July 2024 (p. 54) and arts. 228 cc. 1 and 4 and 278 cc. 1 and 4 of the 2010 text, on the page images; every article the file cites from the 2010 text against the articles the renewals of 2014 and 2024 amend.",
         "independence": "same_process",
         "checked": [
           "work_rules.insured_absence",
-          "work_rules.sickness_rules"
+          "work_rules.sickness_rules",
+          "work_rules.time_supplements",
+          "work_rules.union_dues"
         ],
         "outcome": "corrected",
         "sources": [
@@ -8238,10 +8241,15 @@
           {
             "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
             "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
           }
         ],
         "findings": [
           "Arts. 228 c. 1 a) and 178 c. 10: the INPS indemnity of a seasonal worker was advanced by the employer, while INPS pays it.",
+          "Arts. 47, 126 and 148: the renewal of 2014 takes the contingenza out of them, and the file said that it does not amend art. 47; no amount moves.",
           "Art. 179: the file quoted the text of 2010 and said that the renewal of 2024 does not amend it, while it replaces it, with the same integration.",
           "Art. 228 c. 4: the indemnity INPS reduces in hospital for a worker without dependants was not modelled; the employer does not make up the reduction."
         ]
