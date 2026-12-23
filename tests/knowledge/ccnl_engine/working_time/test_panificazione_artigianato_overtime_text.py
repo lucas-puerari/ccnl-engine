@@ -19,6 +19,7 @@ import pytest
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.errors import MissingRequiredFactError
 from ccnl_engine.inputs import EmploymentPeriod
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.results import PeriodResult
@@ -36,7 +37,7 @@ _K = OvertimeKind
 _DAY = date(2026, 3, 12)
 
 
-def _paid(kind: OvertimeKind, roles: frozenset[str]) -> Decimal:
+def _paid(kind: OvertimeKind, roles: frozenset[str] | None) -> Decimal:
     result = calculate_period(
         PeriodCalculationRequest(
             employer=EmployerProfile(headcount=Headcount(20)),
@@ -93,3 +94,10 @@ def test_overtime_by_kind_of_day(
 ) -> None:
     """Four hours at the added premiums, 75% alone for bread on a Sunday."""
     assert _paid(kind, roles) == Decimal(pay)
+
+
+@pytest.mark.parametrize("kind", [_K.SUNDAY, _K.REST_DAY], ids=["sunday", "rest-day"])
+def test_a_sunday_needs_the_roles(kind: OvertimeKind) -> None:
+    """The rate depends on the goods the worker makes, so the roles are asked."""
+    with pytest.raises(MissingRequiredFactError, match="roles"):
+        _paid(kind, None)
