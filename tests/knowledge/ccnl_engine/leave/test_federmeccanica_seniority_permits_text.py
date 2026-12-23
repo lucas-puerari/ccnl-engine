@@ -34,6 +34,7 @@ from ccnl_engine.inputs import (
     Permanent,
     SeniorityFact,
     SenioritySource,
+    TerminationCause,
     WeeklyHours,
     WorkerCategory,
 )
@@ -51,8 +52,9 @@ def _run(
     subsector: str = "general",
     week: tuple[int, int] | None = None,
     opening: PeriodState | None = None,
+    ended: date | None = None,
 ) -> PeriodResult:
-    """Calculate a regular run of a C3 operaio.
+    """Calculate a regular run of a C3 operaio, dismissed on ``ended``, if any.
 
     Returns:
         The payroll result.
@@ -66,7 +68,12 @@ def _run(
                 level_code="C3",
                 contract_type=Permanent(),
                 category=WorkerCategory.OPERAIO,
-                employment_period=EmploymentPeriod(hired),
+                employment_period=EmploymentPeriod(
+                    hired,
+                    ended,
+                    TerminationCause.DISMISSAL if ended else None,
+                    just_cause=False if ended else None,
+                ),
                 seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
@@ -171,3 +178,29 @@ def test_the_ferie_left_from_2026_are_taken_as_ferie() -> None:
     assert (old.accrued_twelfths, new.accrued_twelfths) == (Decimal(25), Decimal(20))
     assert old.taken == Decimal(1)
     assert new.taken == Decimal(0)
+
+
+@pytest.mark.parametrize(
+    ("year", "ferie", "permits"),
+    [
+        pytest.param(2026, "227.32", "118.21", id="2026"),
+        pytest.param(2027, "186.45", "167.81", id="2027"),
+    ],
+)
+def test_the_end_pays_the_permits_in_place_of_the_ferie(
+    year: int, ferie: str, permits: str
+) -> None:
+    """19 years, dismissed on 30 June: the twelfth of June alone is left.
+
+    Minimo and five scatti: 2,211.43 + 148.20 = 2,359.63 in 2026, 2,271.01 +
+    148.20 = 2,419.21 in 2027.
+    2026: 25 / 12 days x 2,359.63 / 21.625 = 227.32 and
+          104 / 12 hours x 2,359.63 / 173 = 118.21
+    2027: 20 / 12 days x 2,419.21 / 21.625 = 186.45 and
+          144 / 12 hours x 2,419.21 / 173 = 167.81
+    """
+    result = _run(year, 6, date(2008, 1, 1), ended=date(year, 6, 30))
+    items = {item.item_id: item.amount for item in result.pay_items}
+
+    assert items[f"leave_ferie_{year}-06-regular"] == Decimal(ferie)
+    assert items[f"leave_rol_{year}-06-regular"] == Decimal(permits)

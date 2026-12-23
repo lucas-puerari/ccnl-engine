@@ -60,6 +60,35 @@
       "remediation": "Recheck the hours of permits of a week of 44 or 48 hours: 114.4 and 124.8 a year."
     },
     {
+      "id": "leave_seniority_permits",
+      "institute": "leave",
+      "variant": "seniority_permits",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. III arts. 5 and 10, pp. 114 and 124"
+      },
+      "discriminant": "Employment.seniority",
+      "rule": "work_rules.leave_rules.permits",
+      "calculation": "leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_extra_ferie_become_permits[eighteen-years]",
+        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_extra_ferie_become_permits[nine-years]",
+        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_extra_ferie_become_permits[seventeen-years]",
+        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_extra_ferie_become_permits[ten-years]",
+        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_tier_opens_in_the_month_the_service_is_reached[10]",
+        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_tier_opens_in_the_month_the_service_is_reached[18]",
+        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_hours_follow_the_sector_and_the_week[48-hours]",
+        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_hours_follow_the_sector_and_the_week[half-of-48]",
+        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_hours_follow_the_sector_and_the_week[half-time]",
+        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_hours_follow_the_sector_and_the_week[steel]",
+        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_ferie_left_from_2026_are_taken_as_ferie",
+        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_end_pays_the_permits_in_place_of_the_ferie[2026]",
+        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_seniority_permits_text.py::test_the_end_pays_the_permits_in_place_of_the_ferie[2027]"
+      ],
+      "remediation": "Recheck 8 hours a year past 10 years of service and 40 past 18 from 1 January 2027, in place of the extra ferie, which stay as accrued until 31 December 2026."
+    },
+    {
       "id": "minimum_pay_longer_week",
       "institute": "minimum_pay",
       "variant": "longer_week",
