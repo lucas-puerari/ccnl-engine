@@ -15,7 +15,12 @@ from ccnl_engine.absence.month.room.rules import (
     absent_days,
     deduction_order,
 )
-from ccnl_engine.absence.month.room.services import month_room, rest_deductions
+from ccnl_engine.absence.month.room.services import (
+    insured_in_room,
+    month_room,
+    rest_deductions,
+)
+from ccnl_engine.absence.month.room.validators import check_days_held_once
 from ccnl_engine.absence.month.services import month_deductions
 from ccnl_engine.balance.cash.account.models import RegimeCapAccount
 from ccnl_engine.employment.context.models import EffectiveDateContext
@@ -54,7 +59,6 @@ if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.absence.insured.services import InsuredTerms
-    from ccnl_engine.absence.month.room.models import MonthRoom
     from ccnl_engine.compensation.polling_duty.rules import PollingDutyTerms
     from ccnl_engine.event.handlers import FringeThreshold
     from ccnl_engine.leave.handlers import LeaveTerms
@@ -71,6 +75,8 @@ if TYPE_CHECKING:
 
 _NO_FACTS = RegimeFacts()
 _MAX_MONTHLY_HOURS = Decimal(240)
+#: What two halves of a month can leave of its pay by rounding alone.
+_CENTS = Decimal(1)
 
 
 def _check_event_date(
@@ -133,23 +139,6 @@ def _handler_of(event: WorkEvent) -> _EventHandlerFn:
     return handler
 
 
-def _in_room(
-    ctx: _EventHandlerCtx, room: MonthRoom | None, index: int
-) -> _EventHandlerCtx:
-    """Return ``ctx`` with what a leave without employer pay may deduct.
-
-    Returns:
-        ``ctx`` with the room left in its insured pay, and whether the leave
-        takes all of it; ``ctx`` itself without a room or an insured pay.
-    """
-    insured = ctx.insured
-    if room is None or insured is None or insured.pay is None:
-        return ctx
-    rest = room.covered and index == room.last_leave
-    pay = replace(insured.pay, room=room.left, takes_rest=rest)
-    return replace(ctx, insured=replace(insured, pay=pay))
-
-
 def _run_handlers(
     events: tuple[WorkEvent, ...],
     base_ctx: _EventHandlerCtx,
@@ -171,6 +160,7 @@ def _run_handlers(
     for i, event in order:
         _check_event_date(event, date_ctx, i)
     check_absences_off_sick_days(events)
+    check_days_held_once(events, terms.employed)
     hourly = base_ctx.hourly
     mixed = any(isinstance(e, (*PAID_SUSPENSIONS, SicknessEpisode)) for e in events)
     room = month_room(events, hourly, base_ctx.insured) if mixed else None
@@ -186,10 +176,10 @@ def _run_handlers(
             cumulative_fringe=acc.cumulative_fringe,
             cumulative_taxed=acc.cumulative_taxed,
             work_time_cap=acc.work_time_cap,
-            sickness=replace(terms, history=acc.sickness, counted=acc.sick_units),
+            sickness=replace(terms, history=acc.sickness, counted=acc.counted_units),
         )
         if isinstance(event, UNPAID_LEAVES):
-            ctx = _in_room(ctx, room, i)
+            ctx = replace(ctx, insured=insured_in_room(ctx.insured, room, i))
         effect = _handler_of(event)(event, ctx)
         if room is not None and not absence and deduction_order(event) is not None:
             hours = isinstance(event, HOURLY_SUSPENSIONS)
@@ -203,6 +193,7 @@ def _run_handlers(
             frozenset(acc.sick_days),
             acc.sick_units,
             absent=absent_days(events, terms.employed),
+            pay_left=room is not None and room.pay - acc.absences > _CENTS,
             one_quota=quota is absence_method(hourly),
         )
     )

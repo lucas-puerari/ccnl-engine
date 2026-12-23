@@ -14,6 +14,7 @@ from ccnl_engine.absence.month.room.rules import (
     absent_days,
     deduction_order,
     suspended_days,
+    whole_days,
 )
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.event.allocation.rules import processing_order
@@ -48,7 +49,9 @@ def _sick(first: int, last: int) -> SicknessEpisode:
     return SicknessEpisode(f"s{first}", date(2026, 7, first), date(2026, 7, last))
 
 
-_OFF = AbsenceEvent(date(2026, 7, 6), Decimal(16), end_date=date(2026, 7, 7))
+_OFF = AbsenceEvent(
+    date(2026, 7, 6), Decimal(16), end_date=date(2026, 7, 7), working_days=2
+)
 _RATED = AbsenceEvent(date(2026, 7, 9), Decimal(8), Decimal(10))
 _PATERNITY = PaternityLeaveEvent((
     date(2026, 6, 30),
@@ -100,3 +103,11 @@ def test_the_method_is_the_one_of_the_unpaid_absences() -> None:
     assert absence_method(terms) is DailyDivisorMethod.BY_26
     assert absence_method(replace(terms, employed=None)) is None
     assert absence_method(HourlyTerms(employed=_JULY)) is None
+
+
+def test_an_absence_of_hours_holds_no_whole_day() -> None:
+    """Hours alone leave the day worked; days stated, or no pay due, do not."""
+    days = (date(2026, 7, 6), date(2026, 7, 7))
+    assert whole_days(_OFF) == days
+    assert whole_days(replace(_OFF, working_days=None)) == ()
+    assert whole_days(replace(_OFF, working_days=None, no_pay_due=True)) == days

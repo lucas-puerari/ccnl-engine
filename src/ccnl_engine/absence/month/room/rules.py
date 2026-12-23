@@ -43,6 +43,7 @@ __all__ = [
     "absent_days",
     "deduction_order",
     "suspended_days",
+    "whole_days",
 ]
 
 #: Leaves without pay from the employer, who may advance the INPS share.
@@ -100,6 +101,16 @@ def suspended_days(event: object, employed: tuple[date, date]) -> frozenset[date
     return frozenset(days)
 
 
+def whole_days(event: AbsenceEvent) -> tuple[date, ...]:
+    """Return the days an unpaid absence holds whole.
+
+    Returns:
+        Its days, none for an absence of hours: neither ``working_days`` nor
+        ``no_pay_due`` is stated.
+    """
+    return event.days if event.working_days is not None or event.no_pay_due else ()
+
+
 def absent_days(
     events: tuple[object, ...], employed: tuple[date, date] | None
 ) -> frozenset[date]:
@@ -107,14 +118,15 @@ def absent_days(
 
     Returns:
         The days of the suspensions other than a sickness and of the unpaid
-        absences without the caller's rate, none without an employed month.
+        absences of whole days without the caller's rate; none without an
+        employed month.
     """
     if employed is None:
         return frozenset()
     days: set[date] = set()
     for event in events:
         if isinstance(event, AbsenceEvent):
-            days.update(event.days if event.hourly_rate is None else ())
+            days.update(whole_days(event) if event.hourly_rate is None else ())
         elif not isinstance(event, SicknessEpisode):
             days |= suspended_days(event, employed)
     return frozenset(days)

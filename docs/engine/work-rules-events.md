@@ -431,7 +431,10 @@ parental leave from 1 to 15 deducts 13/26, 921.83, and an absence from 16 to 31
 the other 921.83, not 14/26. With the 31st worked it deducts 850.92 and one
 quota of 70.91 is left. In February 2026, 24 working days, two such leaves
 deduct 850.93 and 992.73. The decision of the absence that takes the rest is
-`rest_of_month_without_pay`.
+`rest_of_month_without_pay`. A strike does not take the rest: beside a
+sickness the pay left in a month nobody worked is the issue
+`sickness_month_quota_mismatch`. A day held by one of these leaves and by another
+absence is refused, the hours and the day of an injury apart.
 
 ### Absences are bounded by the pay of the run
 

@@ -267,6 +267,7 @@ def _handle_sickness_episode(
     effect.sick_units = pay.units_of(SickDayKind.INDEMNIFIED) + pay.units_of(
         SickDayKind.CARENZA
     )
+    effect.counted_units = sum(pay.units, _ZERO)
     effect.sick_days = pay.sick_days
     effect.paid_sick_gap = pay.paid_gap
     effect.inps_delta, effect.tfr_delta, effect.irpef_delta = deltas

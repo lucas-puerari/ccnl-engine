@@ -193,6 +193,11 @@ def test_the_days_of_an_absence_at_the_quota_are_not_worked() -> None:
     sick = _days(date(2026, 2, 1), date(2026, 2, 14))
     terms = _terms(_FEBRUARY, _BY_26)
     assert month_issues((_EPISODE,), terms, sick, Decimal(12), absent=absent) == ()
+    left = month_issues(
+        (_EPISODE,), terms, sick, Decimal(12), absent=absent, pay_left=True
+    )
+    assert [i.code for i in left] == [QUOTA_MISMATCH]
+    assert "no payable day is worked" in left[0].message
 
     march = _days(date(2026, 3, 1), date(2026, 3, 30))
     by_30 = _terms(_MARCH, _BY_30)

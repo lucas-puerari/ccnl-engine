@@ -27,7 +27,7 @@ from ccnl_engine import (
 from ccnl_engine.absence.insured.rules import MonthPay
 from ccnl_engine.absence.insured.services import InsuredTerms
 from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.absence.month.room.services import month_room
+from ccnl_engine.absence.month.room.services import insured_in_room, month_room
 from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.events import (
     AbsenceEvent,
@@ -272,6 +272,25 @@ def test_the_elements_out_of_the_tfr_never_leave_it_twice() -> None:
     assert _tfr_base(result) == 0
 
 
+def test_a_strike_leaves_the_pay_of_february_and_an_issue() -> None:
+    """Sick 1 to 14 February, on strike from the 15th: 24/26, nobody works.
+
+    A strike deducts its days alone: 1,843.66 - 850.93 - 850.92 = 141.81 are left.
+    """
+    result = _run(_sick(1, 14, 2), _off(15, 28, 12, 2, unpaid=False), month=2)
+    assert _deductions(result) == ["850.93", "850.92"]
+    assert "sickness_month_quota_mismatch" in {i.code for i in result.issues}
+
+
+def test_two_sicknesses_past_the_comporto_are_one_month() -> None:
+    """Sick from 1 January, a relapse from 15 July: 12 and 14 days, 26 of 27."""
+    first = SicknessEpisode("s", date(2026, 1, 1), _day(14, 7))
+    again = SicknessEpisode("r", _day(15, 7), _day(31, 7), relapse_of="s")
+    result = _run(first, again)
+    assert _deductions(result) == ["850.93", "992.73"]
+    assert result.period_net == 0
+
+
 def test_a_strike_with_nothing_left_cites_its_quota() -> None:
     """Sick 1 to 30 July, on strike on the 31st: the quota, at zero."""
     result = _run(_sick(1, 30), _off(31, 31, 1, unpaid=False))
@@ -344,6 +363,10 @@ def test_no_room_without_a_monthly_pay_and_a_quota() -> None:
     assert room is not None
     assert (room.limit, room.days_left, room.covered) == (_D(1300), 14, False)
     assert month_room(leave, terms, None) is None
+    assert insured_in_room(insured, None, 0) is insured
+    assert insured_in_room(None, room, 0) is None
+    without = _insured(None)
+    assert insured_in_room(without, room, 0) is without
     assert month_room(leave, terms, _insured(None)) is None
     hourly = replace(insured, paid_by_the_hour=True)
     assert month_room(leave, terms, hourly) is None

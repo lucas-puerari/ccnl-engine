@@ -19,6 +19,7 @@ from ccnl_engine.absence.month.room.rules import (
     UNPAID_LEAVES,
     absence_method,
     suspended_days,
+    whole_days,
 )
 from ccnl_engine.absence.month.rules import (
     deduction_limit,
@@ -40,7 +41,7 @@ if TYPE_CHECKING:
     from ccnl_engine.absence.insured.services import InsuredTerms
     from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
-__all__ = ["month_room", "rest_deductions"]
+__all__ = ["insured_in_room", "month_room", "rest_deductions"]
 
 _ZERO = Decimal(0)
 
@@ -100,7 +101,12 @@ def month_room(
         if e.no_pay_due and not paid_share_of(e, terms)
         for day in e.days
     }
-    absent = {d for e in events if isinstance(e, AbsenceEvent) for d in e.days}
+    absent = {
+        day
+        for e in events
+        if isinstance(e, AbsenceEvent)
+        for day in (whole_days(e) if e.hourly_rate is None else e.days)
+    }
     left = payable(month - held - absent, quota.method, week)
     of_month = payable(month, quota.method, week)
     limit = deduction_limit(pay, _day_quota(insured.pay), left, of_month)
@@ -116,6 +122,27 @@ def month_room(
         if leaves and not derived
         else None,
     )
+
+
+def insured_in_room(
+    insured: InsuredTerms | None, room: MonthRoom | None, index: int
+) -> InsuredTerms | None:
+    """Return the terms of a leave with what it may deduct.
+
+    Args:
+        insured: What the suspensions of the run are paid with.
+        room: The room of the month, ``None`` without a limit.
+        index: Position of the leave in the events of the run.
+
+    Returns:
+        The terms with the room left in their pay, and whether the leave takes
+        all of it; ``insured`` itself without a room.
+    """
+    if room is None or insured is None or insured.pay is None:
+        return insured
+    rest = room.covered and index == room.last_leave
+    pay = replace(insured.pay, room=room.left, takes_rest=rest)
+    return replace(insured, pay=pay)
 
 
 def rest_deductions(
