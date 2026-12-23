@@ -649,7 +649,114 @@
           "review_id": "2026-11-16-ai-accrual-rule"
         }
       }
-    }
+    },
+    "una_tantum": [
+      {
+        "code": "UT_2025",
+        "covers_from": "2025-04-01",
+        "covers_until": "2025-08-31",
+        "month_min_days": 15,
+        "in_service_on": "2025-09-01",
+        "apprentice_pay_level": true,
+        "period_reductions": true,
+        "installments": [
+          {
+            "paid_in": "2025-09-01",
+            "amounts": {
+              "6": "80.00",
+              "5": "80.00",
+              "4": "80.00",
+              "3": "80.00",
+              "3S": "80.00",
+              "2": "120.00",
+              "1": "120.00",
+              "Q": "120.00",
+              "QDIR": "120.00"
+            }
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ced-assoced-rinnovo-2025-07-28",
+              "title": "Accordo di rinnovo CCNL CED, ICT, Professioni Digitali e STP, 28 luglio 2025",
+              "kind": "associazione",
+              "url": "https://www.ccnlced.it/ccnl-ced-ict-professioni-digitali-stp/ccnlced-ict-professioni-digitali-stp/accordo-ccnlced-versione-con-indice-e-testo-ricercabile-del-28-luglio-2025.pdf",
+              "published_on": "2025-07-28",
+              "sha256": "e197c24e9028d8f0924893d9bab708107b1ffb015d963ee06c8c2ddbe87a772e"
+            },
+            "page": "29",
+            "section": "Art. 172, Una tantum",
+            "quote": "a tutti i lavoratori in forza alla data di decorrenza del presente accordo, spetta la corresponsione di un importo forfettario una tantum pari a: - € 120,00 lordi per i Quadri di Direzione; Quadri; Primo livello e Secondo livello; - € 80,00 lordi per Terzo Livello S; Terzo Livello; Quarto Livello; Quinto Livello e Sesto Livello. da erogare con la retribuzione di settembre 2025."
+          },
+          "transformation": "The day of effect is 1 September 2025: art. 273, p. 50, 'entrerà in vigore il 1° settembre 2025'. An apprentice takes the amount of the level of inquadramento, below that of destination: art. 23 of the CCNL of 9 March 2022, pp. 40-41, sets lower 'livelli di inquadramento professionale' for the apprentices. Only destination level 2 moves: 80.00, against 120.00 on the level of destination.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T23:00:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T23:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-ced-una-tantum",
+            "effective_from": "2025-09-01"
+          }
+        },
+        "readings": {
+          "months": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ced-assoced-rinnovo-2025-07-28",
+                "title": "Accordo di rinnovo CCNL CED, ICT, Professioni Digitali e STP, 28 luglio 2025",
+                "kind": "associazione",
+                "url": "https://www.ccnlced.it/ccnl-ced-ict-professioni-digitali-stp/ccnlced-ict-professioni-digitali-stp/accordo-ccnlced-versione-con-indice-e-testo-ricercabile-del-28-luglio-2025.pdf",
+                "published_on": "2025-07-28",
+                "sha256": "e197c24e9028d8f0924893d9bab708107b1ffb015d963ee06c8c2ddbe87a772e"
+              },
+              "page": "29",
+              "section": "Art. 172, Una tantum",
+              "quote": "commisurato all'anzianità di servizio maturata nel periodo 1° aprile 2025 - 31 agosto 2025 con riduzione proporzionale per i casi di aspettativa, congedo parentale, sospensioni per mancanza di lavoro concordate."
+            },
+            "transformation": "Fifths of the months from April to August 2025; 15 days make a month (art. 161 of the CCNL of 9 March 2022, p. 104: 'computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni'). The months lost to unpaid leave, parental leave and agreed suspensions are stated by the caller (Employment.una_tantum_reduced_months, zero none); while they are not stated the run pays none and its decision is incomplete."
+          },
+          "part_time": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ced-assoced-rinnovo-2025-07-28",
+                "title": "Accordo di rinnovo CCNL CED, ICT, Professioni Digitali e STP, 28 luglio 2025",
+                "kind": "associazione",
+                "url": "https://www.ccnlced.it/ccnl-ced-ict-professioni-digitali-stp/ccnlced-ict-professioni-digitali-stp/accordo-ccnlced-versione-con-indice-e-testo-ricercabile-del-28-luglio-2025.pdf",
+                "published_on": "2025-07-28",
+                "sha256": "e197c24e9028d8f0924893d9bab708107b1ffb015d963ee06c8c2ddbe87a772e"
+              },
+              "page": "29",
+              "section": "Art. 172, Una tantum",
+              "quote": "Tale importo sarà riproporzionato per i lavoratori part-time"
+            },
+            "transformation": "The part time of the covered period is among the full-time months lost the caller states (five months at half time are 2.5), and the hours of the run do not reduce it."
+          },
+          "taxation": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ced-assoced-rinnovo-2025-07-28",
+                "title": "Accordo di rinnovo CCNL CED, ICT, Professioni Digitali e STP, 28 luglio 2025",
+                "kind": "associazione",
+                "url": "https://www.ccnlced.it/ccnl-ced-ict-professioni-digitali-stp/ccnlced-ict-professioni-digitali-stp/accordo-ccnlced-versione-con-indice-e-testo-ricercabile-del-28-luglio-2025.pdf",
+                "published_on": "2025-07-28",
+                "sha256": "e197c24e9028d8f0924893d9bab708107b1ffb015d963ee06c8c2ddbe87a772e"
+              },
+              "page": "29",
+              "section": "Art. 172, Una tantum",
+              "quote": "A copertura del periodo 1° aprile 2025 – 31 agosto 2025 [...] L'importo una tantum non è utile agli effetti del computo di alcun istituto contrattuale e legale né del trattamento di fine rapporto."
+            },
+            "transformation": "Paid in September 2025 for months of 2025: income of the run, no arrears of an earlier year. The 5% of L. 199/2025 art. 1 c. 7 covers the sums paid in 2026 alone. It is in the INPS base and out of the TFR base."
+          }
+        }
+      }
+    ]
   },
   "apprenticeship": [
     {
@@ -2680,7 +2787,7 @@
     "effective_until": null,
     "source": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
     "verification_status": "unverified",
-    "source_hash": "fc795e079163c68e7d4cb26bb4d055a62bd4005a074c2248c72e43a75bdf1c1f",
+    "source_hash": "c11ad17d3a3bb496777cf479ae2e914fe525b9087e1a30553668cd0fa4ad2e91",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4646,7 +4753,7 @@
         "sources": [
           {
             "url": "https://www.gazzettaufficiale.it/eli/gu/2025/10/10/236/sg/pdf",
-            "sha256": "8a28793ab75e1c7aa626cb0e1240fc91bf87c78821c7b7d6c41d3f6661ec28b59a335b9"
+            "sha256": "8a28793ab75e1c7aa626cb0e1240fc91bf87c78821c7b7d6c41d3f7f2da5107a"
           }
         ],
         "findings": [
@@ -4846,6 +4953,32 @@
           "The waiting days are paid at 50% in the fourth and fifth sickness of the year and not from the sixth: the file paid them whole every time.",
           "The holiday of art. 149 is measured on the gross pay: without the flag the net measures of art. 145 would lower it.",
           "An apprentice in hospital has the ordinary treatment, so 75% of the net pay on days 4 to 20: the engine still pays 100% there."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-ced-una-tantum",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The una tantum of the renewal of 28 July 2025, p. 29, its day of effect, art. 273, p. 50, and the level of the apprentices, arts. 22-23 of the CCNL of 9 March 2022, pp. 40-41.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.una_tantum"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ccnlced.it/ccnl-ced-ict-professioni-digitali-stp/ccnlced-ict-professioni-digitali-stp/accordo-ccnlced-versione-con-indice-e-testo-ricercabile-del-28-luglio-2025.pdf",
+            "sha256": "e197c24e9028d8f0924893d9bab708107b1ffb015d963ee06c8c2ddbe87a772e"
+          },
+          {
+            "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+            "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+          }
+        ],
+        "findings": [
+          "The one-off of September 2025 was missing: 120.00 for the quadri and levels 1 and 2, 80.00 for the others.",
+          "The sha256 of the Gazzetta Ufficiale n. 236 of 10 October 2025 had 70 characters: replaced with that of the file downloaded again, which starts with the same 54 characters."
         ]
       }
     ]

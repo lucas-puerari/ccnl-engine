@@ -21,7 +21,7 @@ from ccnl_engine.absence.insured.count.rules import counted_from, first_day_noti
 from ccnl_engine.absence.insured.holiday.rules import injury_holidays, leave_holidays
 from ccnl_engine.absence.insured.injury_hourly import with_hourly_injury
 from ccnl_engine.absence.insured.injury_integration import (
-    section_issues,
+    injury_issues,
     worker_rules,
 )
 from ccnl_engine.absence.insured.injury_pay import injury_pay
@@ -29,6 +29,12 @@ from ccnl_engine.absence.insured.inputs import (
     MaternityLeaveEvent,
     PaternityLeaveEvent,
     WorkInjuryEvent,
+)
+from ccnl_engine.absence.insured.payer.rules import (
+    advance_line,
+    advanced_amount,
+    employer_advances,
+    payer_inputs,
 )
 from ccnl_engine.absence.insured.posting.services import post_lines
 from ccnl_engine.absence.insured.probation.rules import probation_issues
@@ -47,7 +53,6 @@ from ccnl_engine.event.handlers import (
     EventEffect,
     _EventHandlerCtx,
 )
-from ccnl_engine.pay_item.services import _ZERO
 
 if TYPE_CHECKING:
     from datetime import date
@@ -143,12 +148,12 @@ def _decision(
             "last_day": span[1].isoformat(),
             "deduction": pay.deduction,
             "indemnity": pay.indemnity,
-            "indemnity_advanced": "yes" if advanced else "no",
+            **payer_inputs(pay, advanced=advanced),
             "integration": pay.integration,
             "carenza": pay.carenza,
         },
         source=terms.injury_source if capability == INJURY else terms.source,
-        amount=(pay.indemnity if advanced else _ZERO) + pay.integration + pay.carenza,
+        amount=advanced_amount(pay, advanced=advanced) + pay.integration + pay.carenza,
     )
 
 
@@ -268,21 +273,12 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
         holidays,
     )
     pay, rules = with_hourly_injury(pay, rules, terms, event.injury_on, span)
-    advanced = (
-        rules is not None
-        and rules.advanced
-        and (terms.permanent or not rules.advanced_permanent_only)
-    )
+    advanced = employer_advances(rules, terms)
     effect = post_lines(
         (
             ("abs", -pay.deduction, _INTEGRATION, pay.units),
             ("crnz", pay.carenza, _INTEGRATION, pay.carenza_units),
-            (
-                "inail",
-                pay.indemnity if advanced else _ZERO,
-                "work_injury_item",
-                Decimal(pay.days),
-            ),
+            advance_line(rules, event.injury_on, span[1], pay, advanced=advanced),
             ("intg", pay.integration, _INTEGRATION, Decimal(pay.days)),
         ),
         ctx,
@@ -291,7 +287,7 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
         _decision(INJURY, terms, span, pay, modelled=bool(rules), advanced=advanced)
     ]
     effect.issues = [] if rules is not None else [_not_modelled(INJURY)]
-    effect.issues.extend(section_issues(rules, terms, span))
+    effect.issues.extend(injury_issues(rules, terms, span, event.injury_on))
     effect.issues.extend((*asked, *probation_issues(rules, terms, event.injury_on)))
     with_injury_ratei(effect, event, span, terms, rules, pay, ctx, advanced=advanced)
     days = span_days(span[0], span[1], event.injury_on, 0)

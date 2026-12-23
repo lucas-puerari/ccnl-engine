@@ -1266,11 +1266,13 @@
         "section": "Art. 65(3)"
       },
       "discriminant": "first_three_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence",
-      "calculation": "workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific text-value pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_full_pay_text.py::test_anaste"
+      ],
+      "remediation": "Recheck arts. 65-67 at the next renewal"
     },
     {
       "id": "workplace_injury_inail_topup",
@@ -1281,11 +1283,13 @@
         "section": "Art. 65(3-4)"
       },
       "discriminant": "inail_topup",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence",
-      "calculation": "workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific text-value pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_full_pay_text.py::test_anaste"
+      ],
+      "remediation": "Recheck arts. 65-67 at the next renewal"
     }
   ]
 }

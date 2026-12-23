@@ -1293,6 +1293,33 @@
       "remediation": "Check 2x actual daily pay per trip with one-third reduction no overnight and 10% reduction >1 month; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
     },
     {
+      "id": "una_tantum_renewal_2025",
+      "institute": "una_tantum",
+      "variant": "renewal_2025",
+      "source": {
+        "document_id": "ccnl-ced-rinnovo-2025",
+        "section": "Art. 172, Una tantum"
+      },
+      "discriminant": "renewal_2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#parameters.una_tantum",
+      "calculation": "src/ccnl_engine/compensation/una_tantum/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_ced_pays_the_two_sums_in_september_2025[QDIR-120.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_ced_pays_the_two_sums_in_september_2025[Q-120.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_ced_pays_the_two_sums_in_september_2025[1-120.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_ced_pays_the_two_sums_in_september_2025[2-120.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_ced_pays_the_two_sums_in_september_2025[3S-80.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_ced_pays_the_two_sums_in_september_2025[3-80.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_ced_pays_the_two_sums_in_september_2025[4-80.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_ced_pays_the_two_sums_in_september_2025[5-80.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_ced_pays_the_two_sums_in_september_2025[6-80.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_ced_counts_five_months_and_what_was_lost",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_ced_pays_an_apprentice_on_the_level_of_inquadramento"
+      ],
+      "remediation": "Paid in September 2025, a year the bundle has no tax tables for: the sum and its year are tested."
+    },
+    {
       "id": "valuables_allowance_occasional",
       "institute": "valuables_allowance",
       "variant": "occasional",
