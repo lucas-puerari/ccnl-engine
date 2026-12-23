@@ -4988,7 +4988,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "83ad8bf723cb5ca87168c44f4dc18d992bc16e961d78bd27ad568b8fd112fcc4",
+    "source_hash": "416393540cf6d98d2605b56fe369bc58d182d9f4fec3984ccd92eff6dda24948",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -5722,7 +5722,7 @@
           "section": "Art. 150 c.1-2 - Determinazione della retribuzione giornaliera",
           "quote": "(1) La retribuzione giomaliera si ottiene dividendo la retribuzione mensile [...] per venti'iei."
         },
-        "note": "Valid for every contractual purpose, deductions for unpaid absences included (c.2).",
+        "note": "Valid for every contractual purpose, deductions for unpaid absences included (c. 2: 'Tale indice è valido a tutti i fini contrattuali ivi compresi i casi di trattenuta per assenze non retribuite'): each day of absence deducts 1/26 in a month of 27 working days too. The clause prices a day of absence and does not speak of the day worked: that it is paid is our reading, from the law (art. 36 Cost., art. 2094 c.c.), and not the clause's. Absent on 26 working days of the 27 of July 2026 the 4th level keeps one quota, 68.77, for the day worked. The clause taken alone deducts 26/26 and pays nothing for it.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -5733,7 +5733,8 @@
           "verification_status": "verified",
           "review_id": "2026-10-13-ai-production"
         }
-      }
+      },
+      "quota_per_absent_day": true
     },
     "leave_rules": {
       "default_annual_days": "26",
@@ -8303,6 +8304,37 @@
           "UNVERIFIABLE: the individual elements in the hourly pay. Arts. 148, 150 and 151 allow it and do not settle it; the word verified said more than they prove, and the value is now marked as derived. The cap of a fine was not among its pages.",
           "4 November: that 'senza alcuna maggiorazione' bars the holiday premium alone is arguable, not compelled; ten hours of a level 4 are 98.20 in the other reading, in place of 127.66. The file declares both.",
           "The end of art. 114 bis is not established by the pages it read. The file declares both readings."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-quota-per-absent-day",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 150 c. 1-2 of the 2010 text (page image), on the deduction of an unpaid absence past half of the month; the renewals of 2014 (text) and 5 July 2024 (OCR of the scan) searched for a change of the article.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          }
+        ],
+        "findings": [
+          "An unpaid absence of 1 to 20 July 2026 (17 working days) deducted 1,100.39 EUR at the 4th level, one quota less than the days: the clause deducts 17/26, 1,169.16 EUR.",
+          "Neither renewal replaces art. 150.",
+          "The note took the pay of the day worked from the clause: it is our reading, from art. 36 Cost. and art. 2094 c.c., and the note now says so. The clause taken alone deducts 26/26 for 26 days of absence. No amount changes."
         ]
       }
     ]
