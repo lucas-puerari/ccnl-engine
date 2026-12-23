@@ -83,6 +83,7 @@ def injury_pay(
     }
     indemnity = money(sum(shares.values(), _ZERO))
     integration = _ZERO
+    topped_up: frozenset[date] = frozenset()
     for part in netted_apart(rules, rates) if rules is not None and days else ():
         target = integration_target(
             part,
@@ -93,12 +94,14 @@ def injury_pay(
             pay.owed(after, last) - owed_waiting,
         )
         if target is not None:
-            covered = sum(
-                (s for day, s in shares.items() if tops_up(part, injury_on, day)),
-                _ZERO,
+            covered = {d for d in shares if tops_up(part, injury_on, d)}
+            insurer = pay.grossed(
+                money(sum((shares[d] for d in covered), _ZERO)),
+                net_basis=part.net_basis,
             )
-            insurer = pay.grossed(money(covered), net_basis=part.net_basis)
-            integration += money(max(target - insurer, _ZERO))
+            amount = money(max(target - insurer, _ZERO))
+            integration += amount
+            topped_up |= covered if amount else frozenset()
     if rules is not None and rules.holiday is not None:
         integration += holiday_extra(
             rules,
@@ -120,4 +123,5 @@ def injury_pay(
         integration,
         carenza,
         carenza_units,
+        topped_up,
     )

@@ -2,8 +2,9 @@
 
 Five CCNLs pay the whole pay and then half of it, the INAIL indemnity
 included.  In the half-pay days INAIL, at 60% or 75%, pays more than the half
-by itself: the excess is the worker's, as in any later month, and is not
-set against the top-up of the full-pay days of the same month.
+by itself.  No text settles whether the difference is by band or by month.  By
+the general criterion the excess is not set against the top-up of the full-pay
+days of the same month; the month as a whole would give no top-up.
 
 Injury on Friday 9 January 2026, worker hired on 1 January 2025.
 
@@ -13,6 +14,11 @@ Injury on Friday 9 January 2026, worker hired on 1 January 2025.
   1,946.84 / 168 x 40 / 6 x 0.6 x 9 = 417.18.  The top-up is 202.27.
 - Allevatori art. 26 (p. 30), "sei mesi di retribuzione intera": 183 days, to
   11 July.
+- Autoscuole art. 23 D (p. 25), level 3, to 9 April: 1,437.20 x 7 / 22 = 457.30
+  less 304.35 / 0.902433 = 337.25 is 120.05.  C. 2 tops up "per differenza,
+  nell'ambito dei singoli periodi di retribuzione mensile": to net each band
+  on its days is our reading, by the general criterion.  The month as a whole
+  would give no top-up.
 """
 
 from __future__ import annotations

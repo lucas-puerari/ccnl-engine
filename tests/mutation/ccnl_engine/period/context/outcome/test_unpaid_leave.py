@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
@@ -26,6 +27,7 @@ from ccnl_engine import (
 from ccnl_engine.absence.inputs import DISCIPLINARY_SUSPENSION
 from ccnl_engine.events import (
     AbsenceEvent,
+    BonusEvent,
     ParentalLeaveEvent,
     ParentalLeaveTaken,
     SicknessEpisode,
@@ -43,6 +45,10 @@ from ccnl_engine.inputs import (
     WorkerCategory,
 )
 from ccnl_engine.ledger.models import AccountKind
+from ccnl_engine.period.context.outcome.rules import _leave_days
+
+if TYPE_CHECKING:
+    from ccnl_engine.sickness.term.rules import SicknessTerms
 
 _D = Decimal
 _HIRED = date(2015, 1, 1)
@@ -253,3 +259,11 @@ def test_a_suspended_fund_is_not_named_as_not_withheld() -> None:
     assert len(named) == 1
     assert "ebt" in named[0]
     assert "fondo_est" not in named[0]
+
+
+def test_a_leave_of_another_month_holds_no_day_of_this_one() -> None:
+    """The parental leave of July holds no day of September, a bonus none ever."""
+    september = (date(2026, 9, 1), date(2026, 9, 30))
+    terms = cast("SicknessTerms", None)
+    assert _leave_days(_parental(), september, terms) == frozenset()
+    assert _leave_days(BonusEvent(_JULY[0], _D(100)), _JULY, terms) == frozenset()
