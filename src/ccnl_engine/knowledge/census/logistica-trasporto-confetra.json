@@ -894,11 +894,14 @@
         "section": "Art. 20"
       },
       "discriminant": "medical_bereavement_care",
-      "rule": "ccnl/logistica-trasporto-confetra:paid_leave",
-      "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 20 cc. 3-6 (pp. 42-43): the paid days and the ten paid hours of medical visits leave the pay of the month whole. Open: the unpaid hours of c. 3, because the CCNL deducts an absence by 1/22 a day and an AbsenceEvent of hours alone is refused without the hourly_rate, while art. 61 c. 3 gives it (1/168)"
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_logistica_hours_text.py::test_the_unpaid_hours_of_the_staff[False]",
+        "tests/knowledge/ccnl_engine/absence/test_logistica_hours_text.py::test_the_unpaid_hours_of_the_staff[True]"
+      ],
+      "remediation": "Recheck art. 20 cc. 3-6 and art. 61 c. 3 at the next renewal. The paid hours and days leave the pay of the month whole; the unpaid hours are deducted at 1/168"
     },
     {
       "id": "paid_leave_new_hire_cohort",
@@ -965,7 +968,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/union_meeting_small_employer per Art. 41 (text 0 p. 58), including eligibility, formula and a collected variant-specific test."
+      "remediation": "Art. 41 part II c. 1 (p. 58), up to fifteen employees: 'otto ore annue retribuite per assemblee da tenersi fuori dell’orario di lavoro'. Hours paid on top of the month, at the hourly pay. Open: it needs an event with the hours of assembly held outside the working time; the headcount is EmployerProfile.headcount and the eight hours a year need the hours already paid in the year"
     },
     {
       "id": "paid_leave_union_officers",
