@@ -40,3 +40,31 @@ def test_the_act_is_dated() -> None:
         "NoticeIndemnityEvent.received_on",
         "termination_notice",
     )
+
+
+def test_the_early_end_is_a_bool() -> None:
+    """``ended_by_employer`` is stated as a bool or left out."""
+    with pytest.raises(InvalidInputError) as error:
+        NoticeIndemnityEvent(_DAY, ended_by_employer="yes")  # type: ignore[arg-type]
+
+    assert (error.value.field, error.value.feature) == (
+        "NoticeIndemnityEvent.ended_by_employer",
+        "termination_notice",
+    )
+
+
+def test_a_notice_the_employer_ended_leaves_no_debt_to_withhold() -> None:
+    """The two statements exclude each other when both are true."""
+    with pytest.raises(InvalidInputError, match="owes no indemnity") as error:
+        NoticeIndemnityEvent(_DAY, withheld_from_worker=True, ended_by_employer=True)
+
+    assert (error.value.field, error.value.feature) == (
+        "NoticeIndemnityEvent.withheld_from_worker",
+        "termination_notice",
+    )
+    assert NoticeIndemnityEvent(
+        _DAY, withheld_from_worker=False, ended_by_employer=True
+    ).ended_by_employer
+    assert NoticeIndemnityEvent(
+        _DAY, withheld_from_worker=True, ended_by_employer=False
+    ).withheld_from_worker
