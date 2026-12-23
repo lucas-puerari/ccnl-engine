@@ -6,7 +6,7 @@ An injury of 1 July 2026: the day itself and three waiting days, then INAIL at
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
@@ -93,6 +93,22 @@ def test_above_half_pay_the_ratei_are_the_workers() -> None:
     assert _recorded(result) == 0
 
 
+@pytest.mark.parametrize(
+    ("last", "paid"),
+    [(date(2026, 9, 29), "145.99"), (date(2026, 12, 31), "152.28")],
+    ids=["ends-with-the-full-pay", "goes-on-at-half-pay"],
+)
+def test_the_half_pay_days_leave_the_part_recorded(last: date, paid: str) -> None:
+    """29 September is day 90: its 29 days at 60% are recorded, 145.99 and 87.52.
+
+    The 30th, at half pay and 75%, is paid (6.29) and is the worker's.
+    """
+    result = _month(9, last, "8.39", "5.03")
+    assert _paid(result) == Decimal(paid)
+    assert _recorded(result) == Decimal("73.00")
+    assert result.closing_state.accrual.leave.insurer_ferie == Decimal("87.52")
+
+
 def test_the_part_not_stated_is_a_notice() -> None:
     """Nothing paid, nothing recorded, and the field is named."""
     result = _month(7, date(2026, 7, 31), None)
@@ -161,7 +177,10 @@ def test_an_indemnity_inail_pays_itself_is_recorded(
     july = (date(2026, 7, 1), date(2026, 7, 31))
     event = WorkInjuryEvent(*july, Decimal(10), Decimal(0))
     terms = SimpleNamespace(rates=load_insured_absence_rates())
-    pay = InsuredPay(Decimal(0), Decimal(0), Decimal(0), 27, Decimal(1))
+    topped_up = frozenset(july[0] + timedelta(days=n) for n in range(31))
+    pay = InsuredPay(
+        Decimal(0), Decimal(0), Decimal(0), 27, Decimal(1), topped_up=topped_up
+    )
     effect = EventEffect()
     with_injury_ratei(
         effect,

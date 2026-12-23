@@ -71,6 +71,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 34, impiegati, of the CCNL 2021-2024 (PDF p. 45): the seniority of the third band. | corrected | Corrected: 'da 5 a 10 anni' and 'di oltre 10 anni': 121 to 120 months; the band from 5 years was already at 60.<br>The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday: Articolo 16 - Riposo settimanale e giorni festivi; Articolo 15, PDF p. 31, 34-35. | corrected | Art. 16 lists the 'Festa del S. Patrono del luogo' and pays 'una delle sopraddette giornate festive' on a Sunday a 26th. |
 | 2026-12-23 | claude-opus-5-6 (ai) | 4 October in the list of the holidays, text 2025-2028 of the renewal of 2 July 2025, PDF p. 35. | confirmed | 4 October searched on 23 December 2026: the text 2025-2028 of the renewal of 2 July 2025 (PDF p. 35, sha256 b52fa670...) has a closed list of holidays without it. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 6 (PDF pp. 23-24) and 12 (pp. 27-30) of the text 2025-2028, read on the images of the pages. | corrected | The apprentices counted A and B of categories 4 and 3 as two levels. The scale has seven categories and the table of art. 6 has one row for level 4 and one for level 3. |
 
 ## Salary table
 
@@ -107,8 +108,20 @@ Latest effective values per level (monthly gross, EUR).
 
 ## Apprenticeship
 
-**apprendistato professionalizzante (livelli 2-4)** (type: `under_classification`)  
-Destination levels: `2`, `3A`, `3B`, `4A`, `4B`
+**apprendistato professionalizzante (livello 4B)** (type: `under_classification`)  
+Destination levels: `4B`
+
+**apprendistato professionalizzante (livello 4A)** (type: `under_classification`)  
+Destination levels: `4A`
+
+**apprendistato professionalizzante (livello 3B)** (type: `under_classification`)  
+Destination levels: `3B`
+
+**apprendistato professionalizzante (livello 3A)** (type: `under_classification`)  
+Destination levels: `3A`
+
+**apprendistato professionalizzante (livello 2)** (type: `under_classification`)  
+Destination levels: `2`
 
 **apprendistato professionalizzante (livello 1)** (type: `under_classification`)  
 Destination levels: `1`
@@ -293,7 +306,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     CONTINGENZA: per-level amounts frozen at 01/11/1991 (Allegato B, CCNL 2021). EDR 10.33 EUR uniform for all levels (Accordo Interconfederale 31/07/1992).
     
-    APPRENTICESHIP (Art. 6): under_classification for destinations 2, 3A, 3B, 4A, 4B (36 months, 10/12/14), level 1 (36 months, 10/10/16) and level 5 (24 months: level 6 for the first 6 months, level 5 from the second period). Level 1S is not an apprenticeship destination.
+    APPRENTICESHIP (Art. 6): under_classification for destinations 2, 3A, 3B, 4A, 4B (36 months, 10/12/14), level 1 (36 months, 10/10/16) and level 5 (24 months: level 6 for the first 6 months, level 5 from the second period). Level 1S is not an apprenticeship destination. The levels below are counted on the seven categories of art. 12: A and B of categories 4 and 3 are one level each, paid at A where the category is the lower one; the other readings and their amounts are in the provenance of the tracks.
     
     APPRENTICE SENIORITY (Art. 6, p. 23 of the CCNL 2021-2024): a third of the apprenticeship counts for the aumenti periodici of the confirmed apprentice; no increment during it (seniority_increments.apprentice_amount 0.00).
     

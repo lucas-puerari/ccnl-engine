@@ -122,6 +122,20 @@ def test_a_short_permit_without_pay_keeps_the_ratei() -> None:
     assert result.extra_months == _march("5").extra_months
 
 
+def test_a_disciplinary_suspension_takes_its_days_off() -> None:
+    """Art. 62 II c (p. 61), three days: 1,464.11 / 173.33 x 24 = 202.73."""
+    suspension = AbsenceEvent(
+        _WEEK[0],
+        Decimal(24),
+        end_date=_WEEK[2],
+        suspends_accrual=False,
+        no_pay_due=True,
+        reason="disciplinary_suspension",
+    )
+
+    assert _items(_march("5", suspension), "absence_deduction") == [Decimal("202.73")]
+
+
 def _violence(before: int, days: tuple[date, ...] = _WEEK) -> GenderViolenceLeaveEvent:
     return GenderViolenceLeaveEvent(
         days=days,
