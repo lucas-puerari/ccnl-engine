@@ -1,4 +1,4 @@
-"""Absences the employer pays a share of, by their reason.
+"""Absences a CCNL names by their reason: paid in part, or out of the seniority.
 
 Unionmeccanica-Confapi art. 58 bis (ipotesi of 4 June 2026, PDF p. 30): the
 leave for the sickness of a child of at most 4 years (D.Lgs. 151/2001 art.
@@ -6,6 +6,12 @@ leave for the sickness of a child of at most 4 years (D.Lgs. 151/2001 art.
 azienda pari al 50% della normale retribuzione" from 1 January 2027, 80%
 from 1 January 2028.  An ``AbsenceEvent`` of that reason deducts the pay of
 its hours less that share.
+
+Autoscuole art. 23 E-F: an unpaid leave "senza decorrenza di anzianità".  An
+``AbsenceEvent`` of that reason suspends the accrual
+(:mod:`ccnl_engine.absence.named.rules`).  Past the leave of art. 23 A the
+employment "rimane sospeso, salvo la decorrenza dell'anzianità agli effetti
+del preavviso e del T.F.R." (c. 11): the TFR accrues on the pay deducted.
 """
 
 from __future__ import annotations
@@ -19,7 +25,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
-__all__ = ["PaidAbsence", "PaidShare", "paid_share"]
+__all__ = ["AbsenceReason", "PaidShare", "paid_share"]
 
 
 class PaidShare(BaseModel):
@@ -36,23 +42,36 @@ class PaidShare(BaseModel):
     share: Decimal = Field(gt=Decimal(0), lt=Decimal(1))
 
 
-class PaidAbsence(BaseModel):
-    """An absence of a reason the CCNL pays in part.
+class AbsenceReason(BaseModel):
+    """An absence of a reason the CCNL pays in part or keeps out of the seniority.
 
     Attributes:
         reason: The ``AbsenceEvent.reason`` code, lower snake case.
-        shares: The shares from their days, in increasing order.
+        shares: The shares from their days, in increasing order; none for an
+            unpaid leave.
+        suspends_accrual: Whether the days are out of the seniority for every
+            institute, the ratei and the ferie among them.
+        tfr_accrues: Whether the TFR accrues all the same, on the pay the
+            days deduct.
         provenance: The clause.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     reason: str = Field(pattern=r"^[a-z][a-z0-9_]*$")
-    shares: tuple[PaidShare, ...] = Field(min_length=1)
+    shares: tuple[PaidShare, ...] = ()
+    suspends_accrual: bool = False
+    tfr_accrues: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")
-    def _increasing(self) -> Self:
+    def _one_effect(self) -> Self:
+        if bool(self.shares) == self.suspends_accrual:
+            msg = "an absence reason has shares or suspends the accrual, one of the two"
+            raise ValueError(msg)
+        if self.tfr_accrues and not self.suspends_accrual:
+            msg = "tfr_accrues is for a reason that suspends the accrual"
+            raise ValueError(msg)
         days = [s.valid_from for s in self.shares]
         if any(b <= a for a, b in itertools.pairwise(days)):
             msg = f"paid absence shares must increase in date; got {days}"
@@ -60,7 +79,9 @@ class PaidAbsence(BaseModel):
         return self
 
 
-def paid_share(paid: tuple[PaidAbsence, ...], reason: str | None, day: date) -> Decimal:
+def paid_share(
+    paid: tuple[AbsenceReason, ...], reason: str | None, day: date
+) -> Decimal:
     """Return the share of the pay of an absence of ``reason`` on ``day``.
 
     Returns:

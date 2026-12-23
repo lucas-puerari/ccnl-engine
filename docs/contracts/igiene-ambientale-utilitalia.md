@@ -55,7 +55,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-12-09 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2027-12-01 |
 
 ## Review history
@@ -87,6 +87,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-10 | claude-opus-5-5 (ai) | The ERAP of the firms without a premio di risultato (ipotesi 9/12/2025 p. 3, accordo 10 febbraio 2023 in Allegato 3), the C.R.A. of art. 2 lett. C cc. 12-16 and the ad personam of levels Q and A1 (ipotesi p. 6). | corrected | Neither the ERAP of the firms without a premio di risultato nor the C.R.A. of art. 2 lett. C c. 12 was modelled.<br>The ipotesi was read on the page images of the scan at the FP-CGIL URL above (sha256 1b78a829..., created 10 December 2025); another FP-CGIL scan of the same signed text (Ipotesi-Accordo-rinnovo-CCNL-servizi-ambientali_09.12.25.-firmato-ultimo.pdf, sha256 46bd2576..., created 11 December 2025) carries the same wording on pp. 2-3 and 6 (OCR compared).<br>The ERAP table is on p. 3 of the ipotesi, not p. 2: 216 EUR for 2026 and 2027 on the parametro medio 130,07.<br>The ad personam of Q and A1 is a fact of the worker the caller states in individual_elements; a coverage note gives the amounts.<br>A termination pays the C.R.A. and the ERAP of the year of the termination up to the last day (art. 2 lett. C c. 13; ERAP accord premessa): the engine element termination_ratei.<br>Approximations left in the transformation, not as open limitations: the ERAP is the full amount (c. 4 of the 2023 accord owes it when the firm does not communicate the indicators; the measured indicators have no input), and the C.R.A. counts every month in force and leaves out the art. 43 G adjustments of c. 14. |
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 69 notice, CCNL Servizi ambientali consolidated text 2026, PDF pp. 175-176; level mapping from the confluenze table. | confirmed | Ordinary regime by level group (J-5, 6-Q) and 10 years; the 2016 regime by service for the companies that applied that CCNL; 8 days for a worker meeting the old-age pension requirements. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 27 c. 4 and its Chiarimento a verbale (PDF pp. 91-92) and art. 31 (p. 101) of the testo consolidato of 9 December 2025: the payments a year of the EDR and of the indennità integrativa, for the 16 levels. | corrected | The EDR of 10.33 was stored with 12 payments a year: art. 27 c. 4 lett. d says 13 and art. 31 lett. A leaves only the indennità integrativa out of the thirteenth. Every level now has it there.<br>The indennità integrativa keeps its 12 payments (art. 27 c. 4 lett. c) and the fourteenth has neither (art. 31 lett. B). |
+| 2026-12-23 | claude-opus-5-6 (ai) | How long the maternity top-up lasts: Art. 45 A(2), PDF p. 127 (page image). | corrected | The file counted 150 days of leave, which the clause does not say: "Durante il periodo di astensione obbligatoria dal lavoro per gravidanza e puerperio": the compulsory leave, with no length of its own.<br>The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone. |
 
 ## Salary table
 
@@ -313,6 +314,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `pension_fund_contribution` applies; the run takes the engine code path.
 
     **Remediation:** Resolved: the extra deduction is an input of the enrolment.
+
+!!! note "inps_minimum_extra_month · inps_employee · impact unknown · resolved"
+    A thirteenth or a fourteenth paid by a run of its own is contributed on its pay, and the ordinary run of the same month is still raised to the minimum daily pay of D.L. 463/1983 art. 7 c. 1 when it is below it. No source found says for every employee whether the extra month counts toward the minimum of the month it is paid in. Reading not taken: it counts, as INPS circ. 196/1995 says for the Fondo Volo, so all or part of the raise of the ordinary run is not due and the contributions shown are too high. The base of the run of the extra month is the same in both readings. Largest difference measured in 2026 (full time, no apprentices): sistemazioni-idraulico-forestali-impiegati level I1, June and December, 438 euros of base each, 38.72 for the worker and 112.26 for the employer.
+
+    **Applies when:** `inps_employee` applies; the run takes the engine code path.
+
+    **Remediation:** Closed as a declared reading, not by a source: general criterion for a silent text. The run of the extra month and the raised ordinary run carry the notice inps_minimum_base_extra_month, which does not block. An INPS text for every employee that counts the extra month in its month would lower the raise of the ordinary run. An adjustment and the ratei settled at termination stay blocked, since there the reading can move the base of the run.
 
 ## Sources
 

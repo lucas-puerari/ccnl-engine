@@ -2,7 +2,7 @@
 
 Each production CCNL (the three pilots, Ristorazione collettiva, Turismo,
 Pubblici esercizi, the ANCE operai, the Cooperative sociali and the
-Logistica Confetra) has a
+Logistica Confetra), and the Autoscuole, has a
 packet for each scenario of the minimum set of the validation review, ready
 to hand to a payroll provider.  Until a provider
 computes them they are ``engine_provisional``: valid, covering nothing,
@@ -50,6 +50,7 @@ _PILOTS = (
     "turismo-federalberghi",
     "pubblici-esercizi-fipe-angem",
     "logistica-trasporto-confetra",
+    "autoscuole-unasca",
 )
 _PACKETS: dict[str, dict[str, Any]] = {
     path.stem: json.loads(path.read_text(encoding="utf-8"))
@@ -64,6 +65,7 @@ def test_every_production_ccnl_has_a_packet_for_every_scenario() -> None:
 
 
 _PROVIDED = {
+    "autoscuole-unasca_ordinary_month": ("net", "tax", "tfr"),
     "commercio-confcommercio_ordinary_month": ("gross", "net", "tax", "tfr"),
     "cooperative-sociali_ordinary_month": ("gross", "net", "tax", "tfr"),
     "logistica-trasporto-confetra_ordinary_month": (

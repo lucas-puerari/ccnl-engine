@@ -334,8 +334,8 @@ agricoli is a floor is not settled (limitation
 The bundle cannot fix the minimum of a partly employed month, of a month
 with an absence or a sick leave (whose reduced pay circ. 6/2026 par. 1 and
 the Uniemens element `RispettoMinimale` exempt), of a run that adds pay to
-a month another run posted (an extra month, an adjustment, a termination
-after the regular run) or settles the extra-month ratei at termination, of a part-time week whose hourly minimum is not
+a month another run posted (an adjustment, a termination after the regular
+run) or settles the extra-month ratei at termination, of a part-time week whose hourly minimum is not
 published (only 40 and, for the Gestione pubblica, 36 hours are), of the
 Gestione pubblica (no sourced day count of a month), or of an agricultural
 level whose category is open. When the base of such a run is below the
@@ -346,7 +346,17 @@ scaled to the part-time hours), its `inps_employee` and
 `minimum_base_undetermined` and no amount, an issue
 `inps_minimum_base_undetermined` explains it (with `fact="category"` for
 the open category), and the result is not payable. A base above that bound
-needs no day count and is final. The rule is the `minimum_base` block of
+needs no day count and is final.
+
+An extra month paid by a run of its own has no minimum
+(`minimum_base_reason` `extra_month`): its contributions are on its pay. No
+source found says for every employee whether it counts toward the minimum
+of the month it is paid in, as INPS circ. 196/1995 says for the Fondo Volo.
+The base of its run is the same in both readings, so the run is not blocked:
+it has the notice `inps_minimum_base_extra_month`. The ordinary run of that
+month has the same notice when its base was raised, with the raise that
+would not be due, in whole or in part, in the other reading (limitation
+`inps_minimum_extra_month`). The rule is the `minimum_base` block of
 the INPS rules of the year.
 
 **API reference:** [`CalculationDecision`](../api/results.md),

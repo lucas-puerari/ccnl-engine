@@ -177,6 +177,8 @@ class OpeningBalances:
             to ``through`` and the ``liquidated`` part, the residual paid.
             ``None`` not known: the windows are known from the month after
             the last run imported.
+        insurer_ferie: Part of the INAIL indemnities paid for ferie still to
+            take, for a CCNL that withholds it; ``None`` not known.
     """
 
     tax_year: int
@@ -222,6 +224,7 @@ class OpeningBalances:
     tfr_quotas: tuple[TfrQuotaYtd, ...] | None = None
     leave_balances: tuple[LeaveBalance, ...] | None = None
     extra_month_windows: tuple[ImportedRatei, ...] | None = None
+    insurer_ferie: Decimal | None = None
 
     def __post_init__(self) -> None:
         """Validate every amount and the consistency of the totals.

@@ -21,6 +21,7 @@ from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
+    FixedTerm,
     NoPensionFund,
     Permanent,
     SeniorityFact,
@@ -47,9 +48,11 @@ def run(
     ended: date | None = None,
     ended_by: TerminationCause = TerminationCause.DISMISSAL,
     apprentice: Apprentice | None = None,
+    fixed_term: FixedTerm | None = None,
     earlier: tuple[SicknessEpisode, ...] = (),
     week: tuple[int, int] | None = None,
     thirteenth: bool = False,
+    company_premium: bool | None = None,
 ) -> PeriodResult:
     """Calculate a run of 2026 of a firm of 60 employees.
 
@@ -69,7 +72,7 @@ def run(
             employment=Employment(
                 ccnl_id="metalmeccanico-federmeccanica",
                 level_code="C3",
-                contract_type=apprentice or Permanent(),
+                contract_type=apprentice or fixed_term or Permanent(),
                 category=category,
                 employment_period=EmploymentPeriod(
                     hired,
@@ -84,7 +87,9 @@ def run(
                 weekly_hours=WeeklyHours(Decimal(week[0])) if week else None,
                 full_time_weekly_hours=WeeklyHours(Decimal(week[1])) if week else None,
             ),
-            employer=EmployerProfile(headcount=Headcount(60)),
+            employer=EmployerProfile(
+                headcount=Headcount(60), second_level_premium=company_premium
+            ),
             facts=PeriodFacts(events=events),
             opening_state=replace(
                 zero, accrual=replace(zero.accrual, sickness_episodes=earlier)
