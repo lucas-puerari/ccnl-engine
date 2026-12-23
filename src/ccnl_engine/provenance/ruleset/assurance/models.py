@@ -9,11 +9,12 @@ Only CCNL rulesets carry a readiness tier.  The tax, INPS and surtax files
 record provenance per rule and no tier, so their :attr:`RulesetAssurance\
 .readiness` is ``None``: not tracked, never assumed.
 
-A CCNL ruleset also reports three separate axes of evidence
+A CCNL ruleset also reports separate axes of evidence
 (:class:`AssuranceAxes`): whether its values were checked against their
-source, compared with an output the engine did not produce, and signed off
-by a person.  The tier summarises them; the axes keep them apart, so a
-``production`` tier never reads as a human sign-off it does not have.
+source, compared with a payslip or an official example, compared with what
+another payroll program generated, and signed off by a person.  The tier
+summarises them; the axes keep them apart, so a ``production`` tier never
+reads as a human sign-off it does not have.
 
 A CCNL ruleset also carries the date its next review is due.  The tier is a
 property of the file; whether the review is overdue depends on the day a
@@ -76,6 +77,9 @@ class AssuranceAxes:
         externally_compared: At least one ``verified`` reference case
             compares the engine with an output it did not produce (a
             payslip, an official worked example).
+        program_compared: At least one case compares the engine with a
+            payslip another payroll program generated on fictitious data.
+            Weaker than ``externally_compared``: nobody was paid with it.
         human_signed_off: A review records a person as independent of the
             extraction (``independence`` ``human``).  AI reviews never set
             it.
@@ -83,6 +87,7 @@ class AssuranceAxes:
 
     source_checked: bool
     externally_compared: bool
+    program_compared: bool
     human_signed_off: bool
 
 
