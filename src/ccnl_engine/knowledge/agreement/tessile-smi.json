@@ -2103,7 +2103,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "83a750a660afb324de7b5ea991d7c57a30478a4658a9a822f322903f55de386f",
+    "source_hash": "ad3773a032c07a9733474d6faf98fc607cb6e3722d015fb7afa46af2dbec2a63",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2255,7 +2255,8 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -2275,13 +2276,14 @@
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "extraction_timestamp": "2026-12-23T17:41:57Z",
               "effective_from": "2022-01-31",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-28T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T17:41:57Z",
               "verification_status": "verified",
-              "review_id": "2026-11-28-ai-tessile-smi"
-            }
+              "review_id": "2026-12-23-ai-tessile-smi-sunday-rest"
+            },
+            "note": "The Sunday of who rests on another day is festive work: art. 39 (PDF p. 58) 'È considerato lavoro festivo quello prestato nelle giornate domenicali e festive', with no exception. Not modelled: the 67% and 72% of the half hour of the workers in teams, and the 38% of the workers of discontinuous work (PDF p. 91)."
           }
         },
         {
@@ -2298,7 +2300,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday"
+            "night_holiday",
+            "night_sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -2318,13 +2321,14 @@
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "extraction_timestamp": "2026-12-23T17:41:57Z",
               "effective_from": "2022-01-31",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-28T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T17:41:57Z",
               "verification_status": "verified",
-              "review_id": "2026-11-28-ai-tessile-smi"
-            }
+              "review_id": "2026-12-23-ai-tessile-smi-sunday-rest"
+            },
+            "note": "The Sunday of who rests on another day is festive work: art. 39 (PDF p. 58) 'È considerato lavoro festivo quello prestato nelle giornate domenicali e festive', with no exception. Not modelled: the 67% and 72% of the half hour of the workers in teams, and the 38% of the workers of discontinuous work (PDF p. 91)."
           }
         }
       ],
@@ -3990,6 +3994,27 @@
           "Art. 45 divides the monthly pay by the working hours of the month, weekday holidays included.",
           "The sickness and injury clauses state no daily quota: the sick day keeps 1/26, declared, so the amounts of sickness and injury stay as they were.",
           "Art. 61 tops the INAIL indemnity up to the whole net pay from the first day, whatever the quota."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-tessile-smi-sunday-rest",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The Sunday of a worker who rests on another day: arts. 36 (PDF p. 56) and 39 (PDF pp. 58-59), page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days of the CCNL with no exception for a rest on another day: 61% by day, 66% at night."
         ]
       }
     ]
