@@ -1,5 +1,5 @@
 <!-- auto-generated -- run: uv run python scripts/documentation/coverage_matrix/generate.py -->
-<!-- generated: 2026-12-22 -->
+<!-- generated: 2026-12-23 -->
 
 # CCNL Coverage
 
