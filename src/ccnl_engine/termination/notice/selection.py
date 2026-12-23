@@ -62,8 +62,8 @@ def _unstated(
 
     The role is asked when a band of the level for ``cause`` is for roles;
     the weekly hours when some band is for some hours; the category when
-    every band of the level for ``cause`` is for some; the training hours on
-    a resignation the training of the level lengthens; the term of a
+    every band open to the worker is for some; the training hours on a
+    resignation the training of the level lengthens; the term of a
     fixed-term contract the notice may not run past.
 
     Returns:
@@ -145,7 +145,7 @@ def _unstated(
             "term_ends_on",
         ),
         (
-            terms.category is None and _by_category(rules, terms.level, cause),
+            terms.category is None and _by_category(rules, terms, cause),
             "notice_category_unknown",
             (
                 "the CCNL sets the notice of the level by the category of the "
@@ -164,14 +164,26 @@ def _unstated(
     )
 
 
-def _by_category(rules: NoticeRules, level: str, cause: TerminationCause) -> bool:
-    """Return whether every band of ``level`` for ``cause`` names categories.
+def _by_category(
+    rules: NoticeRules, terms: NoticeTerms, cause: TerminationCause
+) -> bool:
+    """Return whether every band open to the worker for ``cause`` names categories.
+
+    A band of a role the worker does not hold is not open to him (Vetro art.
+    73: the qualifica speciale of level E beside its operai and impiegati).
 
     Returns:
         ``True`` when the level has bands for ``cause`` and each is for some
         categories (Tabacco art. 39: level 3B holds impiegati and operai).
     """
-    mine = [b for b in rules.bands if level in b.levels and cause in b.causes]
+    held = terms.roles or frozenset()
+    mine = [
+        b
+        for b in rules.bands
+        if terms.level in b.levels
+        and cause in b.causes
+        and (not b.roles or not held.isdisjoint(b.roles))
+    ]
     return bool(mine) and all(b.categories for b in mine)
 
 

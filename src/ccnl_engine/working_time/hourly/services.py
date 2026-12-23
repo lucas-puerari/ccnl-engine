@@ -6,7 +6,10 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.apprentice.inputs import Apprentice
+from ccnl_engine.types import present
+from ccnl_engine.working_time.category.models import CategoryPremiums
 from ccnl_engine.working_time.hourly.policies import HourlyTerms
+from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
 
 if TYPE_CHECKING:
     from ccnl_engine.employment.fact.inputs import WeeklyHours
@@ -25,8 +28,8 @@ def hourly_terms(ctx: RunContext) -> HourlyTerms:
     Returns:
         The CCNL with its ruleset identity, the full-time chain and the
         chain of the run, the level, the roles, the full-time week, whether
-        the employment is part time or an apprenticeship, and the province
-        of work.
+        the employment is part time or an apprenticeship, the province of
+        work, and the premiums by category when it is not known.
     """
     ccnl, request = ctx.contract.ccnl, ctx.request
     weekly = _hours(request.weekly_hours)
@@ -48,4 +51,34 @@ def hourly_terms(ctx: RunContext) -> HourlyTerms:
             if ruleset is None
             else ruleset.version
         ),
+        by_category=_by_category(ctx),
     )
+
+
+def _by_category(ctx: RunContext) -> tuple[CategoryPremiums, ...]:
+    """Return the premiums of the worker in each category.
+
+    Returns:
+        One entry per CCNL of ``RunContract.by_category``: the CCNL of the
+        run with the time supplements of the category, and its overtime bands
+        for the level and roles; empty when no premium asks the category.
+    """
+    contract, request = ctx.contract, ctx.request
+    year = contract.tctx.competence.year
+    found: list[CategoryPremiums] = []
+    for category, ccnl in contract.by_category:
+        bands = CCNLOvertimeBands.of(
+            ccnl, year, request.level_code, roles=request.roles
+        )
+        rules = present(contract.ccnl.work_rules).model_copy(
+            update={"time_supplements": present(ccnl.work_rules).time_supplements}
+        )
+        found.append(
+            CategoryPremiums(
+                category,
+                contract.ccnl.model_copy(update={"work_rules": rules}),
+                bands.bands,
+                bands.unstated_role_kinds,
+            )
+        )
+    return tuple(found)
