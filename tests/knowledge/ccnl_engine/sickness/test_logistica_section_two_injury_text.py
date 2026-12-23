@@ -48,6 +48,7 @@ def _top_up(month: int, *, legacy: bool) -> Decimal:
             payment_date=date(2026, month, 27),
             employment=Employment(
                 ccnl_id="logistica-trasporto-confetra",
+                roles=frozenset(),
                 level_code="3",
                 contract_type=Permanent(),
                 employment_period=EmploymentPeriod(_HIRED, None),

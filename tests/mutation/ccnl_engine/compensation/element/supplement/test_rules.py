@@ -11,6 +11,7 @@ import pytest
 
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.compensation.element.supplement.rules import (
+    apprentice_supplements,
     monthly_equivalent,
     percentage_supplement,
     role_supplements,
@@ -200,3 +201,64 @@ def test_an_individual_element_paid_by_the_hour_counts_on_the_monthly_hours() ->
     allowances = ((_caposquadra(), Decimal(0)), (cottimo, Decimal(0)))
     priced = role_supplements(_ccnl(), allowances, Decimal(1000), Decimal(0), _DAY)
     assert priced[0][1] == Decimal("108.65")
+
+
+def _cash(*, reduced: bool = True, **extra: Any) -> Allowance:  # noqa: ANN401
+    return _allowance(
+        "CASH",
+        role="cassiere",
+        percentage_rate=Decimal("0.05"),
+        percentage_base_allowances=("EPA", "its"),
+        apprenticeship_pct_relevant=reduced,
+        **extra,
+    )
+
+
+def _shared(*items: tuple[Allowance, str]) -> list[Decimal]:
+    priced = apprentice_supplements(
+        _ccnl(),
+        tuple((a, Decimal(v)) for a, v in items),
+        Decimal(750),
+        Decimal(20),
+        _DAY,
+    )
+    assert [a for a, _ in priced] == [a for a, _ in items]
+    return [v for _, v in priced]
+
+
+def test_an_apprentice_supplement_counts_a_whole_element_whole() -> None:
+    """750 at the percentage and 30 whole: 780 x 5% = 39.00, not 38.62."""
+    epa = _allowance("EPA", apprenticeship_pct_relevant=False)
+
+    assert _shared((_cash(), "38.62"), (epa, "30")) == [Decimal("39.00"), Decimal(30)]
+
+
+def test_an_apprentice_supplement_counts_the_seniority_of_the_clause() -> None:
+    """(750 + 20 + 30) x 5% = 40.00."""
+    epa = _allowance("EPA", apprenticeship_pct_relevant=False)
+    cash = _cash(percentage_include_seniority=True)
+
+    assert _shared((epa, "30"), (cash, "1")) == [Decimal(30), Decimal("40.00")]
+
+
+def test_an_apprentice_supplement_counts_a_whole_hourly_element() -> None:
+    """Its rate on the 173 hours: (750 + 0.10 x 173) x 5% = 38.37 (38.365)."""
+    its = _allowance("its", hourly=_ts("0.10"), apprenticeship_pct_relevant=False)
+
+    assert _shared((_cash(), "1"), (its, "0")) == [Decimal("38.37"), Decimal(0)]
+
+
+@pytest.mark.parametrize(
+    ("cash", "other"),
+    [
+        (_cash(reduced=False), _allowance("EPA", apprenticeship_pct_relevant=False)),
+        (_cash(), _allowance("EPA")),
+        (_cash(), _allowance("OTHER", apprenticeship_pct_relevant=False)),
+    ],
+    ids=["paid-whole", "element-reduced", "element-not-named"],
+)
+def test_an_apprentice_supplement_is_left_as_it_is(
+    cash: Allowance, other: Allowance
+) -> None:
+    """Only a reduced supplement naming a whole element is priced again."""
+    assert _shared((cash, "1.23"), (other, "30")) == [Decimal("1.23"), Decimal(30)]

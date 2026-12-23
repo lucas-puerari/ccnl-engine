@@ -50,12 +50,16 @@ def with_contract_full_time(
     Returns:
         ``request`` whose ``full_time_weekly_hours`` is the week of the CCNL
         divisor, when the CCNL is domestic, the weekly hours are stated and
-        within that week, and the full time is not stated; else ``request``.
+        within that week, and the full time is not stated; else ``request``,
+        also for a pay that does not depend on the hours.
     """
     hours = request.weekly_hours
     rules = contract.ccnl.work_rules
     supplements = None if rules is None else rules.time_supplements
-    week = None if supplements is None else supplements.hourly_divisor_weekly_hours
+    flat = contract.ccnl.parameters.flat_pay_max_weekly_hours is not None
+    week = (
+        None if supplements is None or flat else supplements.hourly_divisor_weekly_hours
+    )
     if (
         hours is None
         or week is None

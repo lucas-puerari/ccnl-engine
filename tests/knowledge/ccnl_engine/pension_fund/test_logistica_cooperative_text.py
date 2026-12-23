@@ -49,6 +49,7 @@ def _pension(run: tuple[PayrollRun, date], rate: str = "0.01") -> dict[str, Deci
             payment_date=run[1],
             employment=Employment(
                 ccnl_id=_LOGISTICA,
+                roles=frozenset(),
                 level_code="3",
                 contract_type=Permanent(),
                 employment_period=EmploymentPeriod(_HIRED, None),

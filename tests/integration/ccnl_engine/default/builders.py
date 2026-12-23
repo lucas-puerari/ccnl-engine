@@ -212,6 +212,30 @@ def _portieri(lodging: ServiceLodging | None) -> PeriodInput:
     return _january(employment)
 
 
+def _domestic(pattern: WorkPattern | None) -> PeriodInput:
+    """Return the January run of an hourly domestic worker (art. 16 c. 2).
+
+    Returns:
+        The run with every other fact explicit.
+    """
+    hours = WeeklyHours(Decimal(40))
+    employment = replace(
+        CONCIA_D2,
+        ccnl_id="lavoro-domestico-non-convivente",
+        level_code="BS",
+        weekly_hours=hours,
+        full_time_weekly_hours=hours,
+        work_pattern=pattern,
+    )
+    run = _january(employment)
+    worked = ContributableHours(Decimal(173))
+    return replace(run, facts=replace(run.facts, contributable_hours=worked))
+
+
+_MONDAY_TO_FRIDAY = WorkPattern(
+    weekday_hours=tuple(Decimal(h) for h in (8, 8, 8, 8, 8, 0, 0))
+)
+
 _LODGING = ServiceLodging(
     heating="central",  # type: ignore[arg-type]
     cadastral_income=Decimal(600),
@@ -928,6 +952,9 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
             ),
             "meal_benefit_days",
         ),
+    ),
+    "Employment.work_pattern": (
+        DefaultCase(_domestic(_MONDAY_TO_FRIDAY), _domestic(None)),
     ),
     "Employment.service_lodging": (DefaultCase(_portieri(_LODGING), _portieri(None)),),
     "ServiceLodging.cadastral_income": (
