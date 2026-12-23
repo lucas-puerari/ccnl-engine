@@ -70,7 +70,7 @@ class IndividualElementsRule(BaseModel):
     Attributes:
         in_hourly_base: Where the elements enter.
         provenance: Source of the rule; the engine reads it only when
-            ``verified``.
+            ``verified``, or ``derived`` from a clause that does not settle it.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
