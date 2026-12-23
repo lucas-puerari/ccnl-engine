@@ -2,13 +2,21 @@
 
 from __future__ import annotations
 
+import subprocess
+import sys
+from typing import TYPE_CHECKING
+
 from scripts.documentation.validation_matrix.generate import Row
 from scripts.provenance.readiness.check import (
     load_baseline,
+    main,
     missing_outputs,
     readiness_errors,
 )
 from scripts.provenance.reference_case.check import AXES
+
+if TYPE_CHECKING:
+    import pytest
 
 _ALL = set(AXES)
 
@@ -112,3 +120,31 @@ def test_the_bundle_meets_its_baseline() -> None:
     """
     assert readiness_errors() == []
     assert load_baseline() == {"any": {}, "provider output": {}}
+
+
+def test_the_command_fails_on_a_production_ccnl_that_falls_short(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The error goes to stderr, the count to stdout, the exit code is 1."""
+    rows = {"x": _row("production", _ALL), "y": _row("reviewed", set())}
+    monkeypatch.setattr("scripts.provenance.readiness.check.matrix", lambda: rows)
+    monkeypatch.setattr("scripts.provenance.readiness.check.load_baseline", _baseline)
+
+    assert main() == 1
+
+    out, err = capsys.readouterr()
+    assert out == "Production CCNLs checked: 1; errors: 1\n"
+    assert err.startswith("agreement/x.json: production without provider output")
+
+
+def test_the_command_checks_the_bundle_and_says_so() -> None:
+    """Run as a module it prints what it checked: silence is not a pass."""
+    done = subprocess.run(
+        [sys.executable, "-m", "scripts.provenance.readiness.check"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    assert done.returncode == 0, done.stderr
+    assert done.stdout.startswith("Production CCNLs checked: ")
