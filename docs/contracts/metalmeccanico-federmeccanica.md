@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 97 verified / 18 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 106 verified / 18 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -108,6 +108,11 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | Definitive text: the pay of the first-level apprentices (pp. 229-230, the table on the page image) and of the third-level ones (p. 234). | corrected | Both apprenticeships were missing: the run refused them. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The permits for the sickness of a child of the definitive text (Title VI art. 5, pp. 163-164). | corrected | An absence for the sickness of a child lost the whole pay. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The recall to arms of the definitive text (Title VI art. 6, p. 164) with L. 653/1940 art. 1 and the INPS service page. | corrected | A stated recall posted nothing and the month was paid whole by the employer. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The ferie and the PAR of the first-level apprentice (first-level annex, art. 7, p. 231). | corrected | The first-level apprentice accrued the 104 hours of the other workers in place of 40. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The union dues of the definitive text (Section two art. 7, p. 36). | corrected | The dues of a worker with a delegation were not withheld and the run did not say so. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The standby of the definitive text (Title III art. 6, pp. 118-119): the travel after a call and the managers. | corrected | The travel after a call was neither paid nor asked for, and a manager was paid the standby of the level without a notice. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The yearly element of the monthly pay of the definitive text (Title IV art. 3, transitional rule, p. 132). | corrected | The 11 hours and 10 minutes of December of the workers in force at the end of 2008 were neither paid nor asked for. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The allowance for handling cash of the definitive text (Title IV art. 11, p. 136). | corrected | The allowance was neither paid nor asked for. |
 
 ## Salary table
 
@@ -394,7 +399,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     LEAVE AT TERMINATION (Sez. IV, Tit. III, Art. 10, p. 166 of the CCNL of 5 February 2021): 'L’indennità dovuta al lavoratore per le giornate di ferie non godute è costituita dalla retribuzione giornaliera globale di fatto'. No clause of the 2021 text or of the ipotesi of 22 November 2025 (OCR) defines that daily pay as a fraction of the monthly pay: the only daily quota stated (1/26 of the retribuzione mensile fissa, Art. 9, p. 164) is the pay of a festività falling on a Sunday, and the divisor 173 (Tit. IV, Art. 3, p. 173) gives the hourly pay. The engine pays no residual (termination_residual_leave incomplete, termination_basis_not_sourced).
     
-    APPRENTICE SENIORITY (Disciplina dell'apprendistato professionalizzante, Art. 13, p. 272 of the CCNL 5 February 2021): the apprenticeship counts for the aumenti periodici of the worker kept in service for 65% of its length; no increment during it (seniority_increments.apprentice_amount 0.00).
+    APPRENTICE SENIORITY (Disciplina dell'apprendistato professionalizzante, Art. 13, p. 272 of the CCNL 5 February 2021): the apprenticeship counts for the aumenti periodici of the worker kept in service for 65% of its length; no increment during it (seniority_increments.apprentice_amount 0.00). Dual apprentices kept in service: the first level counts for 50% of its length for every institute (definitive text of 22 November 2025, annex of the first level, art. 8, p. 231), the third level whole and for 65% in the aumenti periodici (annex of the third level, art. 7, p. 235). The caller states the seniority so counted.
     
     LEAVE, CONTO ORE (Sez. IV Tit. III Art. 5, p. 156): the PAR not taken in their year are carried 24 more months and the residual is paid with the December pay of the second year after, at the pay of that run (work_rules.leave_rules.permit_deadline, carry_years 2).
     

@@ -49,6 +49,7 @@ if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.capability.rule.services import Rule
     from ccnl_engine.period.context.services import RunContext
+    from ccnl_engine.sickness.integration.models import SicknessRules
 
 __all__ = ["sickness_rules", "sickness_terms"]
 
@@ -134,6 +135,22 @@ def _employed(ctx: RunContext) -> tuple[date, date] | None:
     return date(year, month, 1), date(year, month, calendar.monthrange(year, month)[1])
 
 
+def _holidays(ctx: RunContext, rules: SicknessRules) -> frozenset[date]:
+    """Return the holidays of the run the target of ``rules`` applies on.
+
+    Returns:
+        The weekday ones and, for a worker who rests on another day, those on
+        a Sunday (:func:`worked_sundays`).
+    """
+    weekdays = covered_holidays(
+        rules,
+        ctx.repo.load_national_holidays(),
+        ctx.contract.tctx.competence.year,
+        ctx.request.employer,
+    )
+    return weekdays | worked_sundays(ctx, rules.holiday)
+
+
 def sickness_terms(ctx: RunContext) -> SicknessTerms:
     """Return the rules and facts the run pays sickness episodes with.
 
@@ -166,13 +183,7 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
             worker=worker_of(ctx),
             fixed_term=contract.type == "fixed_term",
             seasonal_direct=paid_by_inps(contract, ccnl_rules.seasonal_advanced),
-            holidays=covered_holidays(
-                ccnl_rules,
-                ctx.repo.load_national_holidays(),
-                competence.year,
-                ctx.request.employer,
-            )
-            | worked_sundays(ctx, ccnl_rules.holiday),
+            holidays=_holidays(ctx, ccnl_rules),
         )
         cover_fact = _CATEGORY if cover is None and category is None else None
     provenance = None if ccnl_rules is None else ccnl_rules.provenance
@@ -194,11 +205,7 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
         ),
         source=None if provenance is None else provenance.location,
         category_holidays=category_holidays(
-            ccnl,
-            ctx.worker_category,
-            ctx.repo.load_national_holidays(),
-            competence.year,
-            ctx.request.employer,
+            ccnl, ctx.worker_category, lambda rules: _holidays(ctx, rules)
         ),
         cover_fact=cover_fact,
         fixed_term=contract.type == "fixed_term",

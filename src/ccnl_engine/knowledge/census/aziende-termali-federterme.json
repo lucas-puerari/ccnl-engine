@@ -1131,6 +1131,25 @@
       "remediation": "Recheck art. 32 (PDF p. 43) at the next renewal: 4 November pays 1/26 as a holiday on a Sunday"
     },
     {
+      "id": "sunday_holiday_patron_injured_operaio",
+      "institute": "sunday_holiday",
+      "variant": "patron_injured_operaio",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 30 III"
+      },
+      "discriminant": "patron holiday in an injury of an operaio",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.insured_absence.injury.holiday",
+      "calculation": "sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_terme_patron_saint_text.py::test_the_day_of_an_operaio_reaches_the_normal_pay[injury]",
+        "tests/knowledge/ccnl_engine/absence/test_terme_patron_saint_text.py::test_the_day_of_an_operaio_reaches_the_normal_pay[injury-in-its-fifth-month]",
+        "tests/knowledge/ccnl_engine/absence/test_terme_patron_saint_text.py::test_the_day_of_an_operaio_reaches_the_normal_pay[injury-waiting-day]"
+      ],
+      "remediation": "The day is raised to the normal pay, gross, less what INAIL pays; a waiting day is already whole. Recheck art. 30 III (PDF p. 42) at the next renewal."
+    },
+    {
       "id": "sunday_holiday_patron_sick_operaio",
       "institute": "sunday_holiday",
       "variant": "patron_sick_operaio",
@@ -1138,7 +1157,7 @@
         "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
         "section": "Art. 30 III"
       },
-      "discriminant": "patron holiday on sickness or injury for operai",
+      "discriminant": "patron holiday on sickness and maternity for operai",
       "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.sickness_rules_by_category[operaio].holiday; work_rules.insured_absence.maternity.holiday",
       "calculation": "sunday_holiday",
       "state": "implemented",
@@ -1162,7 +1181,7 @@
         "tests/knowledge/ccnl_engine/absence/test_terme_patron_saint_text.py::test_the_category_is_not_asked_when_the_day_is_the_same[events5-03-24]",
         "tests/knowledge/ccnl_engine/absence/test_terme_patron_saint_text.py::test_a_national_holiday_has_no_top_up"
       ],
-      "remediation": "The day is raised to the normal pay of the operaio in a sickness and in the maternity leave; an injury is already whole. Past the 180 days INPS pays, the general criterion (worker-favourable reading) keeps the day due."
+      "remediation": "The day is raised to the normal pay of the operaio, gross, in a sickness and in the maternity leave; the injury has its own row. Past the 180 days INPS pays, the general criterion (worker-favourable reading) keeps the day due."
     },
     {
       "id": "sunday_holiday_sunday_festivity",

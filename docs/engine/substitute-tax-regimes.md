@@ -180,9 +180,12 @@ Metalmeccanico C3 (July 2026) the engine taxes 5.55 of the 53.17 and that
 reading all of it, 8.93 more net in the month; on two weeks of sickness of
 Turismo level 4 it taxes 104.64 of the 145.00, 5.65 less net. The decision
 keeps the increment of the whole month in `increment` and what the run taxes
-in `eligible_amount`. A worker paid by the hour is taxed at 5% on the
-increment of the hours worked alone: the one inside a top-up stays under the
-ordinary IRPEF.
+in `eligible_amount`.
+
+A worker paid by the hour has no day deducted, so the top-up of the employer
+adds its increment to the one of the hours worked, in the proportion of the
+monthly pay it is computed on. A month without an hour worked and with a
+top-up is assessed too.
 
 | Worker facts | Decision | Effect on the run |
 |---|---|---|
@@ -203,6 +206,23 @@ Terziario Confesercenti (22 March 2024), Metalmeccanico Federmeccanica (22
 November 2025), Metalmeccanico Confapi (24 July 2025 and 4 June 2026). A run
 whose minimo has no table dated within the window (e.g. Farmacie private,
 last table of 2021) takes no decision on it.
+
+### Pay taxed apart in a month with little other pay
+
+The increments (5%) and the supplements (15%) leave the ordinary taxable at
+their gross, and the INPS of the worker on them stays on it. When the other
+pay of the month does not cover that INPS, the pay taxed apart stops at the
+taxable the run has with none of it taken out, so the ordinary taxable is
+never below zero: 100 euro of nights in a month without pay are taxed at 15%
+on 90.24.
+
+When several share that bound the lower rate is served first: the increments
+paid as an event, the one inside the minimo, then the supplements in the order
+of the events. No text sets an order; this one favours the worker, and what is
+left out of the 15% does not use its yearly cap. The other reading serves the
+supplements first: with 100 euro of nights and 100 of a renewal increment in a
+month without pay the substitute taxes are 19.02 instead of 17.07. The
+decision on an event records the bound in `taxable_left`.
 
 ## Night, holiday and shift supplements
 

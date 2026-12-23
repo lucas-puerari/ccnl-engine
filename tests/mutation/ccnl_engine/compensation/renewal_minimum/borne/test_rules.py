@@ -10,7 +10,11 @@ from datetime import date
 from decimal import Decimal
 from typing import Any
 
-from ccnl_engine.compensation.renewal_minimum.borne.rules import borne_increment
+from ccnl_engine.compensation.renewal_minimum.borne.rules import (
+    borne_increment,
+    top_up,
+    topped_up_increment,
+)
 from ccnl_engine.pay_item.facade import (
     AbsenceDeduction,
     AbsenceIntegrationItem,
@@ -84,3 +88,21 @@ def test_a_month_all_unpaid_carries_no_increment() -> None:
     """A deduction of the whole pay, or above the pay the absences reduce."""
     assert borne_increment(_D(100), _D(1300), (_absence("1300"),)) == 0
     assert borne_increment(_D(100), _D(1300), (_absence("1400"),)) == 0
+
+
+def test_the_top_up_of_who_is_paid_by_the_hour_comes_on_top() -> None:
+    """90 in the hours worked; 260 of 1,300 topped up carry 20 of the 100.
+
+    The day the run withholds from the hours, 100 of 900, takes a ninth.
+    """
+    employer = AbsenceIntegrationItem(
+        item_id="e", absence_days=_D(5), amount=_D(260), **_LINE
+    )
+    insurer = WorkInjuryItem(item_id="i", absence_days=_D(5), amount=_D(390), **_LINE)
+    items = (insurer, employer)
+    month = (_D(100), _D(1300))
+    assert top_up(items) == _D(260)
+    assert topped_up_increment(_D(90), items, _D(900), *month) == _D(110)
+    less = (*items, _absence("100"))
+    assert topped_up_increment(_D(90), less, _D(900), *month) == _D(100)
+    assert topped_up_increment(_D(0), less, _D(0), *month) == _D(20)
