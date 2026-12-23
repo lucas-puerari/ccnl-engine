@@ -158,7 +158,7 @@ def plan_year(
     opening = plan.opening_state
     windows = () if opening is None else opening.accrual.extra_month_windows
     stated, unstated = window_days(windows)
-    non_accruing = non_accruing_days(events, ccnl) | stated
+    non_accruing = non_accruing_days(events, ccnl, plan.employment.seniority) | stated
     unknown_days = unknown_accrual_days(events) | unstated
     kind_days = kind_non_accruing(parental, events)
     return YearPlan(

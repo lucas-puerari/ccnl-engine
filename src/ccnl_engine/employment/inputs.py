@@ -38,6 +38,7 @@ from ccnl_engine.employment.lodging.inputs import ServiceLodging
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.employment.rest_day.inputs import Weekday, check_rest_day
 from ccnl_engine.employment.rota.inputs import Rota, check_rota
+from ccnl_engine.employment.sharing.inputs import SharedWeeklyHours
 from ccnl_engine.employment.week_days.inputs import check_week_days
 from ccnl_engine.pension_fund.inputs import (
     NoPensionFund,
@@ -82,8 +83,7 @@ class Employment:
             surcharge and the art. 13 TUIR deduction minimum.
         category: Worker category, accepting string values. ``None`` uses the
             level's fixed category; incompatible or ambiguous categories raise.
-        employment_period: Start and optional end of the employment. ``None`` when not
-            tracked: a year then computes every run of the calendar with full ratei.
+        employment_period: Start and optional end; ``None`` gives a year full ratei.
         level_started_on: Entry date for time-limited levels (Confetra 6J).
         weekly_hours: Contracted weekly hours, required for domestic CCNLs (INPS
             bracket); below ``full_time_weekly_hours`` it scales the pay.
@@ -160,8 +160,8 @@ class Employment:
         elastic_clause_allowance: Yearly allowance agreed in place of the
             clause premiums (Turismo art. 76 c. 2); ``None`` for none.
         tax_returns: The 730-4 statements the payslips settle.
-        service_lodging: The lodging the worker is bound to live in, for its
-            TFR and fringe values (Portieri art. 119); ``None`` not stated.
+        service_lodging: The dwelling of the employer the worker lives in, for its TFR
+            and fringe values (Portieri art. 119) and notice; ``None`` not stated.
         impatriati: The worker's request for the impatriati regime (D.Lgs.
             209/2023 art. 5); ``None`` for none.
         contribution_exemption: The exemption of the employer contributions
@@ -184,7 +184,7 @@ class Employment:
     category: WorkerCategory | None = None
     employment_period: EmploymentPeriod | None = None
     level_started_on: date | None = None
-    weekly_hours: WeeklyHours | None = None
+    weekly_hours: WeeklyHours | SharedWeeklyHours | None = None
     full_time_weekly_hours: WeeklyHours | None = None
     full_time_week_days: int | None = None
     rota: Rota | None = None

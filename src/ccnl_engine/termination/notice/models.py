@@ -21,6 +21,7 @@ from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.termination.notice.band.models import NoticeBand
 from ccnl_engine.termination.notice.band.rules import applies, covers, fits, in_force
 from ccnl_engine.termination.notice.fixed_term.models import FixedTermEnd
+from ccnl_engine.termination.notice.protection.models import ProbationNotice
 from ccnl_engine.termination.notice.training.models import TrainingExtension
 from ccnl_engine.termination.notice.types import NoticeAbsence, NoticeStart
 from ccnl_engine.termination.notice.validators import grows, ladders
@@ -107,6 +108,17 @@ class NoticeRules(BaseModel):
         fixed_term_resignation: The notice a fixed-term worker owes who
             resigns before the term; ``None`` when the CCNL sets none, and
             the notice of art. 2118 c.c. ends an open-ended contract only.
+        protected_resignation_indemnity: Whether a resignation in the
+            protected period of a parent has the indemnity of a dismissal
+            (D.Lgs. 151/2001 art. 55 c. 1); ``False`` for the domestic
+            workers, whom art. 62 does not give that article.
+        doubled_after_maternity_days: Days after the maternity leave within
+            which a dismissal has twice the notice (Lavoro domestico art. 40
+            c. 2: "prima del trentunesimo giorno", 30); ``None`` for none.
+        housed_bands: The bands of a worker who has an independent dwelling
+            of the employer (``Employment.service_lodging``), in place of
+            ``bands`` (Lavoro domestico art. 40 c. 3); empty for none.
+        probation_notice: The notice within the probation of some workers.
         worker_debt_without_ratei: Whether the worker who resigns without
             notice owes the monthly pay alone, without the ratei of the
             extra months (Farmacie private art. 75: "una somma corrispondente
@@ -134,6 +146,10 @@ class NoticeRules(BaseModel):
     apprentice_end_by_level: bool = False
     fixed_term_end: FixedTermEnd | None = None
     fixed_term_resignation: FixedTermResignation | None = None
+    protected_resignation_indemnity: bool = True
+    doubled_after_maternity_days: int | None = Field(default=None, ge=1)
+    housed_bands: tuple[NoticeBand, ...] = ()
+    probation_notice: ProbationNotice | None = None
     worker_debt_without_ratei: bool = False
     provenance: RuleProvenance
 
@@ -142,12 +158,14 @@ class NoticeRules(BaseModel):
         if self.apprentice_end_by_level and self.apprentice_end_days is not None:
             msg = "the notice at the end of the training is in days or by level"
             raise ValueError(msg)
-        if self.seasonal_bands:
-            type(self).model_validate({
-                **self.__dict__,
-                "bands": self.seasonal_bands,
-                "seasonal_bands": (),
-            })
+        for name in ("seasonal_bands", "housed_bands"):
+            if apart := getattr(self, name):
+                type(self).model_validate({
+                    **self.__dict__,
+                    "bands": apart,
+                    "seasonal_bands": (),
+                    "housed_bands": (),
+                })
         for level, cause, category, cohort, grounds, roles, hours, acts in ladders(
             self.bands
         ):

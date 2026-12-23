@@ -1,0 +1,182 @@
+"""The notice the clauses of lavoro domestico shift, clause by clause.
+
+Arts. 12 c. 4 and 40 cc. 1-3 of the CCNL of 28 October 2025; D.Lgs. 151/2001
+arts. 55 and 62.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from typing import TYPE_CHECKING
+
+import pytest
+
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.events import NoticeIndemnityEvent
+from ccnl_engine.inputs import LodgingHeating, ServiceLodging, TerminationCause
+from ccnl_engine.termination.notice.band.models import NoticeBand
+from ccnl_engine.termination.notice.protection.rules import (
+    PROBATION,
+    PROTECTED_RESIGNATION,
+    after_maternity,
+    housed_notice,
+    in_probation,
+    nil_reason,
+    probation_period,
+    probation_role_unknown,
+)
+from tests.mutation.ccnl_engine.termination.notice.test_worker import _terms
+
+if TYPE_CHECKING:
+    from ccnl_engine.termination.notice.models import NoticeRules
+    from ccnl_engine.termination.notice.services import NoticeTerms
+
+_D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
+_DAY = date(2026, 3, 10)
+_ROLE = "first_hire_other_region"
+_ACT = NoticeIndemnityEvent(_DAY)
+
+
+def _rules(ccnl_id: str = "lavoro-domestico-convivente") -> NoticeRules:
+    work = load_ccnl(ccnl_id).work_rules
+    assert work is not None
+    assert work.notice is not None
+    return work.notice
+
+
+def _domestic(**changes: object) -> NoticeTerms:
+    return _terms(**{"rules": _rules(), "roles": frozenset(), "level": "BS", **changes})
+
+
+@pytest.mark.parametrize(
+    ("until", "within"),
+    [(None, False), (date(2026, 3, 9), False), (_DAY, True), (date(2026, 4, 1), True)],
+)
+def test_the_last_day_of_the_probation_is_within_it(
+    until: date | None, within: bool
+) -> None:
+    """An act received on the last day needs no notice."""
+    terms = _domestic(probation_until=until)
+
+    assert in_probation(_ACT, terms) is within
+    assert nil_reason(_ACT, terms, _D) == (PROBATION if within else None)
+
+
+@pytest.mark.parametrize(
+    ("changes", "cause", "nil"),
+    [
+        ({"roles": frozenset({_ROLE})}, _D, False),
+        ({"roles": None}, _D, False),
+        ({"roles": frozenset({"other"})}, _D, True),
+        ({"roles": frozenset({_ROLE}), "just_cause": True}, _D, True),
+        ({"roles": frozenset({_ROLE}), "just_cause": None}, _D, True),
+        ({"roles": frozenset({_ROLE})}, _R, True),
+        (
+            {"roles": frozenset({_ROLE}), "rules": _rules("poste-italiane-k700")},
+            _D,
+            True,
+        ),
+        ({"roles": frozenset({_ROLE}), "rules": None}, _D, True),
+    ],
+)
+def test_the_notice_within_the_probation_is_of_one_dismissal(
+    changes: dict[str, object], cause: TerminationCause, nil: bool
+) -> None:
+    """Art. 12 c. 4: the first hire from another region, without just cause."""
+    terms = _domestic(probation_until=_DAY, **changes)
+
+    assert nil_reason(_ACT, terms, cause) == (PROBATION if nil else None)
+
+
+def test_the_roles_are_asked_within_the_probation_alone() -> None:
+    """Past the probation, or with the roles stated, nothing is missing."""
+    assert probation_role_unknown(_ACT, _domestic(probation_until=_DAY, roles=None))
+    assert not probation_role_unknown(_ACT, _domestic(probation_until=_DAY))
+    assert not probation_role_unknown(_ACT, _domestic(roles=None))
+
+
+def test_the_three_days_run_from_the_day_after_the_act() -> None:
+    """Received on 10 March: 11, 12 and 13 March."""
+    terms = _domestic(probation_until=_DAY, roles=frozenset({_ROLE}))
+    period = probation_period(_ACT, terms, _D)
+
+    assert period is not None
+    assert (period.first_day, period.last_day) == (date(2026, 3, 11), date(2026, 3, 13))
+    assert period.band.days == 3
+    assert probation_period(_ACT, _domestic(), _D) is None
+    for rules in (None, _rules("poste-italiane-k700")):
+        other = _domestic(probation_until=_DAY, rules=rules)
+        assert probation_period(_ACT, other, _D) is None
+
+
+@pytest.mark.parametrize(
+    ("changes", "cause", "reason"),
+    [
+        ({}, _R, PROTECTED_RESIGNATION),
+        ({"just_cause": None}, _R, PROTECTED_RESIGNATION),
+        ({"just_cause": True}, _R, None),
+        ({}, _D, None),
+        ({"protected_parent": False}, _R, None),
+        ({"rules": None}, _R, None),
+        ({"rules": _rules("poste-italiane-k700")}, _R, None),
+    ],
+)
+def test_a_protected_resignation_is_nil_for_domestic_work_alone(
+    changes: dict[str, object], cause: TerminationCause, reason: str | None
+) -> None:
+    """D.Lgs. 151/2001 art. 62 does not list art. 55 for domestic workers."""
+    terms = _domestic(**{"protected_parent": True, **changes})
+
+    assert nil_reason(_ACT, terms, cause) == reason
+
+
+@pytest.mark.parametrize(
+    ("ended", "doubled"),
+    [
+        (None, False),
+        (date(2026, 2, 7), False),
+        (date(2026, 2, 8), True),
+        (date(2026, 3, 9), True),
+    ],
+)
+def test_the_notice_doubles_for_thirty_days_after_the_leave(
+    ended: date | None, doubled: bool
+) -> None:
+    """Art. 40 c. 2: before the 31st day, twice the months and the days."""
+    band = NoticeBand(levels=("BS",), causes=(_D,), months=1, days=15)
+    act = NoticeIndemnityEvent(_DAY, maternity_leave_ended_on=ended)
+    found = after_maternity(band, act, _domestic())
+
+    assert (found.months, found.days) == ((2, 30) if doubled else (1, 15))
+
+
+def test_a_contract_without_the_clause_doubles_nothing() -> None:
+    """No rules, or rules without the days: the band as it is."""
+    band = NoticeBand(levels=("BS",), causes=(_D,), days=15)
+    act = NoticeIndemnityEvent(_DAY, maternity_leave_ended_on=date(2026, 3, 1))
+    for rules in (None, _rules("poste-italiane-k700")):
+        assert after_maternity(band, act, _domestic(rules=rules)) is band
+
+
+def test_a_housed_worker_reads_the_bands_of_the_dwelling() -> None:
+    """Art. 40 c. 3: 30 and 60 days, not doubled after a leave."""
+    rules, lodging = _rules(), ServiceLodging(LodgingHeating.CENTRAL)
+    housed = housed_notice(rules, lodging)
+
+    assert housed is not None
+    assert [b.days for b in housed.bands] == [30, 60]
+    assert housed.doubled_after_maternity_days is None
+    assert housed.probation_notice == rules.probation_notice
+    assert housed_notice(rules, None) is rules
+    assert housed_notice(None, lodging) is None
+    portieri = _rules("poste-italiane-k700")
+    assert housed_notice(portieri, lodging) is portieri
+
+
+def test_the_housed_bands_are_checked_like_the_others() -> None:
+    """Bands of the dwelling that end with a ceiling are refused."""
+    rules = _rules()
+    data = {**rules.__dict__, "housed_bands": rules.housed_bands[:1]}
+
+    with pytest.raises(ValueError, match="notice"):
+        type(rules).model_validate(data)

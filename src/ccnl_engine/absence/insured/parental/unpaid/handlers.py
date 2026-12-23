@@ -1,0 +1,50 @@
+"""Posting of a parental leave the CCNL leaves without any pay.
+
+The parental leave of D.Lgs. 151/2001 does not reach domestic work (art. 62):
+the CCNL gives each parent up to four months "senza maturazione di alcun
+istituto retributivo diretto e indiretto" (lavoro domestico art. 25 c. 7).
+The run deducts the days as an unpaid absence and pays no indemnity; their
+pay and their board and lodging leave the TFR base.
+"""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from ccnl_engine.absence.insured.handlers import _decision
+from ccnl_engine.absence.insured.posting.services import post_lines
+from ccnl_engine.absence.insured.rules import InsuredPay
+
+if TYPE_CHECKING:
+    from datetime import date
+
+    from ccnl_engine.absence.insured.rules import MonthPay
+    from ccnl_engine.absence.insured.services import InsuredTerms
+    from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
+
+__all__ = ["post_unpaid_leave"]
+
+
+def post_unpaid_leave(
+    capability: str,
+    terms: InsuredTerms,
+    pay: MonthPay,
+    span: tuple[date, date],
+    ctx: _EventHandlerCtx,
+) -> EventEffect:
+    """Post the deduction of the days of ``span`` alone.
+
+    Returns:
+        The deduction and the decision; the TFR delta takes off the value of
+        board and lodging of the days too.
+    """
+    units, deduction = pay.deducted(*span)
+    days = (span[1] - span[0]).days + 1
+    effect = post_lines((("abs", -deduction, "absence_deduction", units),), ctx)
+    effect.tfr_delta -= pay.chain.prorated(units, pay.quota.divisor).in_kind_total
+    paid = InsuredPay(units, deduction, Decimal(0), days)
+    effect.decisions = [
+        _decision(capability, terms, span, paid, modelled=True, advanced=False)
+    ]
+    return effect
