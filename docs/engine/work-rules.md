@@ -79,7 +79,11 @@ validated outside the engine.
 `REST_DAY` is overtime on the weekly rest day for the CCNLs that pay it apart
 from the public holidays (Logistica travelling staff, art. 13 c. 6: 30% on
 Saturday and Sunday, 65% on the festività); a CCNL without a `rest_day` band
-pays it with its `HOLIDAY` band. The band used is the
+pays it with its `HOLIDAY` band. `REST_DAY` is daytime overtime: at night state
+`NIGHT_HOLIDAY` where the CCNL pays the rest day like a holiday, and `NIGHT`
+where its festive premium is for the holidays alone (Turismo art. 220: ten
+night hours of a level 4 on the rest day are 157.74, and 177.46 on a holiday).
+The band used is the
 first tier: the percentage band with code `OT_*` that has no hour threshold
 and no context condition. When the CCNL also has bands that start beyond an
 hour threshold, the hours of the event are split between them and paid at
@@ -173,8 +177,8 @@ decision reports the restated `multiplier_on_hour`). A band whose own `base` is
 the paga base, with the contingenza at most, never counts them (Turismo art. 126
 and Terme art. 24 X: the 10% of a Sunday). Every derived decision
 reports `individual_elements` (`included`, `not_included` or `none`); a
-worker with individual elements under a CCNL without the verified rule has
-no derived rate. A CCNL that sets `hourly_divisor_weekly_hours` (Turismo, Pubblici
+worker with individual elements under a CCNL without a `verified` or `derived`
+rule has no derived rate. A CCNL that sets `hourly_divisor_weekly_hours` (Turismo, Pubblici
 Esercizi, Terziario: 40) derives nothing for an employment whose stated
 full-time week differs, whose divisor is not modelled.
 

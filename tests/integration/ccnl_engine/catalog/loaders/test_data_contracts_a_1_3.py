@@ -74,14 +74,15 @@ class TestLoadLogisticaTrasportoConfetra:
         """Every level holds the EPA and the EDRs of 2011 and 2021 (4J, 6J no 2011).
 
         The EDR of 2011 has the amount of each section; every level holds the
-        elemento perequativo and the 4% of the workers who handle money, and
-        the levels of impiegati the 5% of the cassiere.  The Quadri also hold
-        51.65 of indennità di funzione.
+        elemento perequativo, the 4% of the workers who handle money and the
+        indennità of the special transports, and the levels of impiegati the 5%
+        of the cassiere.  The Quadri also hold 51.65 of indennità di funzione.
         """
         ccnl = load_ccnl("logistica-trasporto-confetra")
         codes = {lv.code: {a.code for a in lv.fixed_allowances} for lv in ccnl.levels}
         every = {"EPA", "EDR_2021", "ELEMENTO_PEREQUATIVO"}
         every |= {"MANEGGIO_DENARO", "MANEGGIO_DENARO_SEZIONE_SECONDA"}
+        every |= {"INDENNITA_TRASPORTI_SPECIALI"}
         edr = {"EDR_2011", "EDR_2011_SEZIONE_SECONDA"}
         cashier = {"INDENNITA_CASSA", "INDENNITA_CASSA_SEZIONE_SECONDA"}
         assert codes.pop("Q") == every | edr | cashier | {"IND_FUN"}
