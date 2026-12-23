@@ -108,7 +108,9 @@ def covered_target_holidays(
     year: int,
     employer: EmployerProfile | None = None,
 ) -> frozenset[date]:
-    """Return the weekday national holidays eligible for this target.
+    """Return the weekday holidays eligible for this target.
+
+    4 November counts for a clause that names it.
 
     Returns:
         The covered dates, or none when no holiday clause is present.
@@ -123,6 +125,8 @@ def covered_target_holidays(
         }
     )
     days = set().union(*(covered.in_year(y) for y in range(year - 2, year + 1)))
+    if target.includes_fourth_november:
+        days |= {date(y, 11, 4) for y in range(year - 2, year + 1)}
     patron = None if employer is None else employer.patron_saint_day
     if target.includes_patron_saint and patron is not None:
         month, day = (int(part) for part in patron.split("-"))

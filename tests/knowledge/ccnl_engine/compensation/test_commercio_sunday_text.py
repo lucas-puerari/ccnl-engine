@@ -3,7 +3,13 @@
 - art. 157 (PDF pp. 184-185): a holiday of the list on a Sunday adds the
   daily quota of the retribuzione di fatto (the monthly pay over 26) to
   the month; 4 November, moved to the first Sunday of November, takes the
-  same treatment.  4 October comes from the statutory calendar;
+  same treatment.  4 October and the patron saint day are in the list;
+- in 2026 4 October, 1 November and 8 November are Sundays.  Level IV with
+  two scatti earns 1,823.00 in October (1,823.00 / 26 = 70.12) and 1,858.00
+  in November, after the last tranche (1,858.00 / 26 = 71.46): one quota in
+  October, two in November (1 and 4 November, 142.92), a third where the
+  patron is 8 November (214.38).  A patron on 4 October (Bologna) is a
+  second holiday of the list on that Sunday: 140.23;
 - art. 156 (PDF p. 184): ordinary work on a Sunday at 30%, all-inclusive;
 - art. 160 (PDF p. 185): 10% at a motorway fuel station.
 """
@@ -15,7 +21,9 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine import EmployerProfile, Headcount
 from ccnl_engine.catalog.loaders import load_ccnl
+from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
 
 _WORK = load_ccnl("commercio-confcommercio").work_rules
 _DAY = date(2026, 6, 1)
@@ -36,13 +44,36 @@ def test_the_holidays_on_a_sunday_of_art_157() -> None:
         "05-01",
         "06-02",
         "08-15",
+        "10-04",
         "11-01",
         "11-04",
         "12-08",
         "12-25",
         "12-26",
+        "patron",
     }
     assert clause.divisor == Decimal(26)
+
+
+@pytest.mark.census("commercio-confcommercio")
+@pytest.mark.parametrize(
+    ("month", "patron", "quota"),
+    [
+        (10, None, "70.12"),
+        (10, "10-04", "140.23"),
+        (11, None, "142.92"),
+        (11, "11-08", "214.38"),
+    ],
+    ids=["4-october", "patron-4-october", "november", "patron-8-november"],
+)
+def test_the_sunday_quotas_of_autumn_2026(
+    month: int, patron: str | None, quota: str
+) -> None:
+    """A twenty-sixth of the month for each listed holiday on a Sunday."""
+    employer = EmployerProfile(headcount=Headcount(20), patron_saint_day=patron)
+    result = commercio_run(month=month, employer=employer)
+
+    assert amounts(result, "sunday_holiday") == [Decimal(quota)]
 
 
 @pytest.mark.census("commercio-confcommercio")

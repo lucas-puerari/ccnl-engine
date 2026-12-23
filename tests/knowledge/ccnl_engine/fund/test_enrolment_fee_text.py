@@ -49,7 +49,12 @@ _TURISMO = "turismo-federalberghi"
 
 
 def _employer_share(
-    ccnl_id: str, level: str, hired: date, fund: str, hours: int | None = None
+    ccnl_id: str,
+    level: str,
+    hired: date,
+    fund: str,
+    hours: int | None = None,
+    joined: frozenset[str] | None = None,
 ) -> dict[str, Decimal]:
     weekly = None if hours is None else WeeklyHours(Decimal(hours))
     result = PayrollEngine.bundled().calculate_period(
@@ -63,6 +68,7 @@ def _employer_share(
                 employment_period=EmploymentPeriod(hired, None),
                 seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=NoPensionFund(),
+                funds_joined_before=joined,
                 weekly_hours=weekly,
                 full_time_weekly_hours=WeeklyHours(Decimal(40)),
             ),
@@ -115,6 +121,14 @@ def test_the_quas_fee_of_art_153() -> None:
 def test_the_quas_fee_of_art_144(ccnl: str, hired: date, employer: Decimal) -> None:
     """340 EUR on top of the twelfth of 380, in the month of hiring only."""
     assert _employer_share(ccnl, "A", hired, "quas")["er"] == employer
+
+
+@pytest.mark.parametrize("ccnl", [_TURISMO, f"{_TURISMO}-alberghi-minori"])
+def test_the_quas_fee_is_of_the_first_enrolment(ccnl: str) -> None:
+    """A quadro already in owes 31.67: "All'atto della prima iscrizione"."""
+    joined = frozenset({"quas"})
+    shares = _employer_share(ccnl, "A", date(2026, 6, 1), "quas", joined=joined)
+    assert shares["er"] == Decimal("31.67")
 
 
 @pytest.mark.census("commercio-confcommercio")

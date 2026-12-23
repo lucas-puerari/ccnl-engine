@@ -173,9 +173,9 @@ def test_a_dismissal_in_probation_owes_nothing() -> None:
     assert _reasons(result) == [("fixed_term_end_in_probation", Decimal(0))]
 
 
-def test_a_resignation_owes_nothing() -> None:
-    """The worker who leaves is not paid the pay left."""
-    period = EmploymentPeriod(_HIRED, _ENDED, TerminationCause.RESIGNATION, False)
+def test_a_resignation_for_just_cause_owes_nothing() -> None:
+    """The worker who leaves is not paid the pay left, and owes none."""
+    period = EmploymentPeriod(_HIRED, _ENDED, TerminationCause.RESIGNATION, True)
 
     assert _reasons(_run(period)) == [("fixed_term_end_not_owed", Decimal(0))]
 

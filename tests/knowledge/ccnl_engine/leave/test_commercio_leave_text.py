@@ -43,7 +43,9 @@ def test_the_permits_of_art_161() -> None:
     assert [h.hours for h in permits[LeaveBucket.EX_FESTIVITA].annual_hours] == [
         Decimal(32)
     ]
-    assert [(h.hours, h.headcount_above) for h in rol.annual_hours] == [
+    assert [
+        (h.hours, h.headcount_above) for h in rol.annual_hours if not h.subsectors
+    ] == [
         (Decimal(56), None),
         (Decimal(72), 15),
     ]

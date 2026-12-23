@@ -128,6 +128,19 @@ def test_both_languages_have_the_same_keys() -> None:
     assert set(_LANGS["it"]) == set(_LANGS["en"])
 
 
+def _gaps() -> set[str]:
+    """Return the names renderTrust can give to what the engine does not know.
+
+    Returns:
+        The names of the GAPS table of simulator.js and its fallback.
+    """
+    table = _JS[_JS.index("const GAPS = [") :]
+    table = table[: table.index("];")]
+    named = set(re.findall(r', "(\w+)"\],', table))
+    assert named
+    return named | {"other"}
+
+
 def _dynamic_keys() -> set[str]:
     """Return the keys the script builds from values.
 
@@ -148,10 +161,11 @@ def _dynamic_keys() -> set[str]:
         ),
         *(f"sources.kind.{k.value}" for k in SourceKind),
         *(
-            f"trace.{part}.{c}"
-            for part in ("cat", "label")
-            for c in ("base_salary", "seniority", "allowance", "gross")
+            f"trace.label.{c}"
+            for c in ("base_salary", "seniority", "allowance", "other", "gross")
         ),
+        *(f"form.tier.{r.value}" for r in RulesetReadiness),
+        *(f"trust.gap.{gap}" for gap in _gaps()),
         *(f"trust.total.{total}" for total in AXES),
     }
 
@@ -256,7 +270,7 @@ def test_readiness_shows_in_the_picker() -> None:
     assert "TIER_SYMBOL[c.readiness]" in _JS
     assert 'id="compare"' not in _HTML
     for strings in _LANGS.values():
-        assert "form.ccnl.tiers" in strings
+        assert {f"form.tier.{r.value}" for r in RulesetReadiness} <= set(strings)
 
 
 def test_trust_panel_shows_blockers_and_external_coverage() -> None:

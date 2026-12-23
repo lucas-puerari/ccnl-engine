@@ -11,7 +11,8 @@ By hand, level 4 hired on 1 January 2024: 1,257.46 + 524.22 = 1,781.68 a month,
 with the ratei of the 13th and the 14th x 14 / 12 = 2,078.63.  Fifteen days
 from 16 March on an act of 10 March, the last day of work the 26th: four days,
 2,078.6267 x 4 / 30 = 277.15.  It is in the INPS base and not in the TFR base,
-so the quota loses only the 0.50% of L. 297/1982 on it: 1.38.
+so the quota loses only the 0.50% of L. 297/1982 on it: 1.3858, or 1.39 between
+the two quotas, each rounded to the cent (230.61 and 229.22).
 """
 
 from __future__ import annotations
@@ -46,7 +47,7 @@ def test_the_employer_pays_the_days_it_took_off() -> None:
     assert "withheld_from_worker" not in {b.detail for b in owed.blockers}
     assert decision(debt, "notice_withheld_from_worker").amount == Decimal("277.15")
     assert owed.period_gross - debt.period_gross == Decimal("277.15")
-    assert tfr_quota(debt) - tfr_quota(owed) == Decimal("1.38")
+    assert tfr_quota(debt) - tfr_quota(owed) == Decimal("1.39")
 
 
 @pytest.mark.census("commercio-confcommercio")

@@ -21,7 +21,11 @@ if TYPE_CHECKING:
 
 _ZERO = Decimal(0)
 
-__all__ = ["AbsenceEvent", "SickLeaveEvent"]
+__all__ = ["DISCIPLINARY_SUSPENSION", "AbsenceEvent", "SickLeaveEvent"]
+
+
+#: Reason of an absence that is a disciplinary suspension.
+DISCIPLINARY_SUSPENSION = "disciplinary_suspension"
 
 
 @dataclass(frozen=True)
@@ -36,7 +40,9 @@ class AbsenceEvent:
             deduction from the CCNL absence rule when it is sourced: ``hours``
             at the hourly quota of a ``by_hourly`` CCNL, ``working_days`` at
             the daily quota of a CCNL with a daily divisor; otherwise the run
-            is rejected.
+            is rejected.  A month without any work or pay needs none
+            (``no_pay_due``).  An amount stated here is never limited: above
+            the pay of the run it is rejected.
         end_date: Last day of the absence range.  ``None`` for single-day
             absences where ``event_date`` is both start and end.
             When set must be >= ``event_date``.
@@ -57,15 +63,25 @@ class AbsenceEvent:
             one whose days stay paid in part, which reduce nothing ("nessuna
             riduzione [...] in caso di giornate di sciopero").  ``None`` means
             not known: the days stay counted and a withholding run has a
-            ``missing_fact`` blocker.
+            ``missing_fact`` blocker.  Absences with ``True`` and no
+            ``hourly_rate`` that together cover every payable day of the
+            employed month deduct the whole pay of the month, whatever their hours,
+            ``working_days`` and the divisor of the CCNL.
         working_days: Whole working days of the absence, at least 1 and at
             most its calendar days; a CCNL with a daily divisor (``by_26``)
-            deducts each at its daily quota.  ``None`` for an absence of
-            hours.
+            deducts each at its daily quota.  They are the days that divisor
+            counts: Mondays to Saturdays for ``by_26`` and ``by_25``, so a
+            whole week is six also for a worker on five days (Commercio art.
+            162 and FIPE art. 134 count it so for the ferie), Mondays to
+            Fridays for ``by_22``.  Five days for a week of a ``by_26`` CCNL
+            have a notice and are deducted as stated.  ``None`` for an
+            absence of hours.
         reason: Why the worker is absent, when the CCNL pays absences of
             that reason in part (``AbsenceRules.paid_reasons``, e.g.
             ``child_sickness``): the deduction is the pay less that share.
-            ``None`` for an unpaid absence.
+            :data:`DISCIPLINARY_SUSPENSION` for a suspension as a sanction: a
+            CCNL may owe no holiday pay in it.  ``None`` for an unpaid absence
+            of a reason not stated.
     """
 
     event_date: date

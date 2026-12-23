@@ -10,9 +10,13 @@ from typing import TYPE_CHECKING
 import pytest
 
 from ccnl_engine.agreement.validity.rules import TimeSeries
+from ccnl_engine.decision.models import CalculationStatus, IssueCause
 from ccnl_engine.employment.fact.inputs import WeeklyHours
 from ccnl_engine.fund.health.enrolment.models import EnrolmentFee
-from ccnl_engine.fund.health.enrolment.rules import enrolment_fee
+from ccnl_engine.fund.health.enrolment.rules import (
+    enrolment_fee,
+    first_enrolment_notice,
+)
 from ccnl_engine.run.models import RunKind
 
 if TYPE_CHECKING:
@@ -37,20 +41,22 @@ def _ctx(
     competence: date = date(2026, 6, 1),
     kind: RunKind = RunKind.REGULAR,
     weekly: str | None = None,
+    joined: frozenset[str] | None = None,
 ) -> RunContext:
     period = None if hired is None else SimpleNamespace(started_on=hired)
     hours = None if weekly is None else WeeklyHours(Decimal(weekly))
     request = SimpleNamespace(
         employment_period=period,
         weekly_hours=hours,
+        funds_joined_before=joined,
         full_time_weekly_hours=WeeklyHours(Decimal(40)),
     )
     contract = SimpleNamespace(tctx=SimpleNamespace(competence=competence))
     return SimpleNamespace(request=request, contract=contract, run_kind=kind)  # type: ignore[return-value]
 
 
-def _fund(fee: EnrolmentFee | None = _FEE) -> ContractualFund:
-    return SimpleNamespace(enrolment_fee=fee)  # type: ignore[return-value]
+def _fund(fee: EnrolmentFee | None = _FEE, code: str = "quas") -> ContractualFund:
+    return SimpleNamespace(enrolment_fee=fee, code=code)  # type: ignore[return-value]
 
 
 @pytest.mark.parametrize(
@@ -96,3 +102,59 @@ def test_no_fee_before_the_clause() -> None:
     """Hired before the fee applied: nothing."""
     fee = EnrolmentFee(employer=_series("340", since="2027-01-01"))
     assert enrolment_fee(_fund(fee), _ctx()) == 0
+
+
+_FIRST = EnrolmentFee(employer=_series("340"), first_only=True)
+
+
+@pytest.mark.parametrize(
+    ("fee", "joined", "due"),
+    [
+        (_FIRST, None, "340"),
+        (_FIRST, frozenset(), "340"),
+        (_FIRST, frozenset({"est"}), "340"),
+        (_FIRST, frozenset({"quas"}), "0"),
+        (_FEE, frozenset({"quas"}), "15"),
+    ],
+)
+def test_a_first_enrolment_fee_is_owed_once_in_a_life(
+    fee: EnrolmentFee, joined: frozenset[str] | None, due: str
+) -> None:
+    """A worker an earlier employer enrolled owes none, if the fee says so."""
+    assert enrolment_fee(_fund(fee), _ctx(joined=joined)) == Decimal(due)
+
+
+def test_the_unstated_enrolment_has_a_notice() -> None:
+    """It names the funds that charge the fee, and does not stop the run."""
+    funds = (_fund(_FIRST), _fund(_FIRST, "cadiprof"), _fund(_FEE, "est"), _fund(None))
+    (notice,) = first_enrolment_notice(funds, _ctx())
+    assert notice.code == "fund_first_enrolment_unknown"
+    assert notice.message == (
+        "the funds quas, cadiprof charge a fee at the first enrolment of the "
+        "worker only: it is charged as if this were the first; state "
+        "Employment.funds_joined_before"
+    )
+    assert notice.cause is IssueCause.FACT
+    assert notice.status is CalculationStatus.PROVISIONAL
+    assert (notice.fact, notice.capability) == (
+        "funds_joined_before",
+        "contractual_funds",
+    )
+    assert not notice.blocks
+
+
+@pytest.mark.parametrize(
+    ("fee", "ctx"),
+    [
+        (_FIRST, _ctx(joined=frozenset())),
+        (_FIRST, _ctx(competence=date(2026, 7, 1))),
+        (_FEE, _ctx()),
+        (None, _ctx()),
+    ],
+    ids=["stated", "no-fee-in-the-month", "fee-of-every-hiring", "no-fee"],
+)
+def test_no_notice_when_nothing_is_guessed(
+    fee: EnrolmentFee | None, ctx: RunContext
+) -> None:
+    """Only a fee charged on an unstated fact is told."""
+    assert first_enrolment_notice((_fund(fee),), ctx) == ()

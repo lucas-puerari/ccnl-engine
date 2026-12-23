@@ -9,12 +9,8 @@ import pytest
 from pydantic import ValidationError
 
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.leave.accrual.rules import (
-    AccrualFacts,
-    MonthService,
-    accrue_month,
-    month_service,
-)
+from ccnl_engine.leave.accrual.models import AccrualFacts, MonthService
+from ccnl_engine.leave.accrual.rules import accrue_month, month_service
 from ccnl_engine.leave.balance.models import LeaveAccount
 from ccnl_engine.leave.models import FerieAccrual, LeaveEntitlementTier, LeaveRules
 from ccnl_engine.leave.permit.models import PermitHours, PermitRules

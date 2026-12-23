@@ -17,7 +17,11 @@ def _rules(excluded: tuple[str, ...] | None) -> SicknessRules:
     holiday = (
         None
         if excluded is None
-        else SimpleNamespace(excluded_days=excluded, includes_patron_saint=False)
+        else SimpleNamespace(
+            excluded_days=excluded,
+            includes_patron_saint=False,
+            includes_fourth_november=False,
+        )
     )
     return cast("SicknessRules", SimpleNamespace(holiday=holiday))
 
