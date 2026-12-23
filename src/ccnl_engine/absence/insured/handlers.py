@@ -30,6 +30,7 @@ from ccnl_engine.absence.insured.inputs import (
     PaternityLeaveEvent,
     WorkInjuryEvent,
 )
+from ccnl_engine.absence.insured.maternity.rules import top_up_of_category
 from ccnl_engine.absence.insured.payer.rules import (
     advance_line,
     advanced_amount,
@@ -199,7 +200,7 @@ def _handle_maternity_leave(
     span = _span(event, terms, MATERNITY)
     if terms is None or terms.pay is None:
         return _no_quota(MATERNITY)
-    rules = None if terms.rules is None else terms.rules.maternity
+    rules, unknown = top_up_of_category(terms.rules, terms.category)
     base = leave_base(
         event.maternity_base_pay,
         terms,
@@ -234,7 +235,7 @@ def _handle_maternity_leave(
         _decision(MATERNITY, terms, span, pay, modelled=modelled, advanced=advanced)
     ]
     effect.issues = [] if modelled else [_not_modelled(MATERNITY)]
-    effect.issues.extend((*base.issues, *asked, *terms.payer(MATERNITY)))
+    effect.issues.extend((*base.issues, *unknown, *asked, *terms.payer(MATERNITY)))
     effect.issues.extend(
         first_day_notice(event, rules, topped_up=bool(pay.integration))
     )

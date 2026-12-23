@@ -87,6 +87,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 10 of the CCNL of 8 June 2021 (PDF pp. 22-34), the categories named under each level. | corrected | Art. 10 names impiegati and operai at each level from II to VI; the file reserved 2, 3 and 4 to operai and 5 and 6 to impiegati, so the other category was refused.<br>The scatti of the impiegati of levels 2 to 6 moved from the default to the impiegato amounts: a run without the category would have been paid them without a word. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The signatories of the renewal of 13 June 2025 and of the tables of 6 August 2025, first page of both. | confirmed | ANIP signed neither text: the minimi of this file do not change. The notice names the file of the four associations that signed. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 51, PDF pp. 23-24 of the 2021 text and pp. 9-10 of the renewal of 13 June 2025, on the page images: the pay of a work injury. | corrected | Art. 51 pays the operai 100% of the pay to the recovery and the impiegati the whole pay for five months and half for seven: the file held the waiting days alone, for everybody, and never topped up the INAIL indemnity. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 52 of the text of 31 May 2011, PDF p. 69, on the page image, and the renewals of 2021 and 2025. | corrected | The file topped up the maternity leave of everybody for 150 days; the clause is for the impiegate alone, for four months. |
 
 ## Salary table
 

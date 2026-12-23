@@ -45,6 +45,7 @@ from ccnl_engine.inputs import (
 )
 
 _MULTI = "multiservizi-anip"
+_COOPERATIVES = "multiservizi-cooperative-confapi"
 _TLC = "telecomunicazioni-asstel"
 _ENERGIA = "energia-petrolio-confindustria"
 _OPERAIO = WorkerCategory.OPERAIO
@@ -151,6 +152,23 @@ def test_multiservizi_impiegati() -> None:
     assert _injury(_MULTI, "4", _IMPIEGATO, date(2026, 6, 30)).top_up == "83.79"
     probation = _injury(_MULTI, "4", _IMPIEGATO, hired=_IN_PROBATION)
     assert probation == ("78.70", "200.17", "0", "no", ())
+
+
+@pytest.mark.census("multiservizi-cooperative-confapi")
+def test_multiservizi_cooperatives_impiegati() -> None:
+    """1,489.83 / 22 = 67.72: 135.44; 338.60 - 206.68 = 131.92.
+
+    The same clause in the renewal of 2025, p. 9.  From May 1,530.93 / 22 =
+    69.59: 7 days 487.11 less 9 of INAIL 398.22 = 88.90, unrounded.  The operai
+    have no limit: 1,378.50 less 30 of INAIL 1,195.23 = 183.27.
+    """
+    paid = _injury(_COOPERATIVES, "4", _IMPIEGATO)
+    assert paid == ("135.44", "206.68", "131.92", "no", ())
+    june = date(2026, 6, 30)
+    assert _injury(_COOPERATIVES, "4", _IMPIEGATO, june).top_up == "88.90"
+    assert _injury(_COOPERATIVES, "2", _OPERAIO, june).top_up == "183.27"
+    probation = _injury(_COOPERATIVES, "4", _IMPIEGATO, hired=_IN_PROBATION)
+    assert probation == ("81.26", "206.68", "0", "no", ())
 
 
 @pytest.mark.census("telecomunicazioni-asstel")
