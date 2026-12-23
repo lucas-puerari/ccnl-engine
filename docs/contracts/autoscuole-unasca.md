@@ -8,7 +8,7 @@
 | **Tax sector** | `terziario` |
 | **Last renewal** | 2026-11-18 |
 | **Workers (est.)** | — |
-| **Ruleset version** | `2026.8` |
+| **Ruleset version** | `2026.9` |
 | **Readiness** | 🔍 Reviewed |
 
 [← Contracts index](index.md)
@@ -73,6 +73,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 7, 8, 14, 20, 23 B, 26, 30, 33, 35, 36, 39 and 42 of the CCNL of 28 February 2023 on the page images (pp. 12-14, 17, 20-21, 24, 30, 34-37, 39, 46-47); Nota informativa of the fund Priamo of 29 October 2026, PDF p. 18. | corrected | The 1% every employer owes Priamo for every worker was missing, with the 1.50% more of a member.<br>The cash allowance, the union dues and the part-time supplements (18% and 15%) were missing: a part-time worker's extra hours stopped the run.<br>The divisor of the days without pay (22, 26 on a six-day week) was right but not verified, so an unpaid absence stopped the run: read again on the page image. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 23 A and D of the CCNL of 28 February 2023 on the page images (pp. 23-25). | corrected | The top-up counted the INPS indemnity at its own amount. Art. 23 D c. 3 raises the part of the monthly pay by the worker's contributions, and c. 5 withholds the part of the 13th and 14th at its amount: a month of sickness at level 4 paid 413.45 of top-up and owes 333.73.<br>The days of tuberculosis, which c. 8 leaves out of the counts, were counted. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The tables of the rectification of 14 March 2023 (page image 1) and arts. 5, 6, 13, 15-19, 22, 32, 43 and 46 of the CCNL of 28 February 2023 on the page images (pp. 7, 11-12, 15-20, 22, 34, 50, 57-58) against every table, allowance, increment and band of the file. | corrected | The eighteen minimi of 2021 and 2022 match the table and its totals to the cent, as do the contingenza, the EDR, the function allowance and the increments of seniority.<br>The overtime a worker banks (art. 16 cc. 8-15) and the pay to the half or the end of the month of an exit in probation (art. 5 c. 5) were not computed.<br>A promotion repriced the increments of seniority already matured; art. 17 c. 5 keeps their amount.<br>The record of 16 December 2026 on the notice had no 'checked' and no 'independence', which a verified file must state: filled from its scope, the weakest independence. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 50 and 51 of the renewal of 18 November 2026 (pp. 8-9): who is owed the una tantum. | corrected | A worker hired from January 2024 was paid the months of service over 34. The clause writes no period and no reduction: the whole installment is owed to the worker in service in its month. |
 
 ## Salary table
 
@@ -317,6 +318,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     APPRENTICE SENIORITY (Apprendistato professionalizzante, punto 5 lett. h, p. 50 of the signed CCNL of 28 February 2023, read on the page image): 'L'intero periodo di apprendistato professionalizzante è utile ai fini della maturazione dell'anzianità aziendale, anche ai fini degli aumenti periodici di anzianità; tali aumenti saranno corrisposti nelle misure previste dal livello di appartenenza': the apprentice accrues the scatti of art. 17 at the amount of the level he is classified at (seniority_increments.apprentice_level_amount).
     
     TERMINATION NOTICE: art. 32, quadri 4 months and the other workers 2, halved on the resignation of an impiegato. Level 1 holds operai and impiegati: on resignation the worker's category (Employment.category) sets its notice. The quadro who resigns gives half, 2 months: L. 190/1985 art. 2 c. 2 applies to quadri the rules of the impiegati.
+    
+    UNA TANTUM 2027 (renewal of 18 November 2026, art. 50): the text does not state who is owed it. Every worker in service in January and in March 2027 is paid the whole installment, a part time by the hours. A pro-rata on the months from January 2024 to October 2026 is the other reading for a worker hired from 1 January 2024: level 4 hired on 1 June 2025, 450 euro in place of 900.
     
 
 ## Raw data

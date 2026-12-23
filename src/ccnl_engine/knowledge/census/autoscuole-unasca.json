@@ -993,7 +993,13 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_two_installments_make_the_table[4-900.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_a_hire_within_the_vacancy_takes_its_months"
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_whole_amount_to_the_worker_in_service[hired-2025]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_whole_amount_to_the_worker_in_service[half-time]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_whole_amount_to_the_worker_in_service[after-the-vacancy]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_whole_amount_to_the_worker_in_service[last-day]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_whole_amount_to_the_worker_in_service[leaves-in-january]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_whole_amount_to_the_worker_in_service[hired-later]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_whole_amount_to_the_worker_in_service[gone-before]"
       ],
       "remediation": "Recheck the linked tests if the parties publish who is owed the una tantum: the clause is silent on the hires of the vacancy."
     },

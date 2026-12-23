@@ -308,3 +308,69 @@ def test_the_earlier_years_carry_the_declared_unused_deductions() -> None:
     assert [(e.reference_period, e.unused_deductions) for e in events] == [
         (PeriodId(2025, 4), Decimal("40.00")),
     ]
+
+
+@pytest.mark.parametrize(
+    "condition",
+    [
+        {"period_reductions": True},
+        {"permanent_only": True},
+        {"in_service_on": date(2025, 1, 1)},
+        {"hired_by_day": 15},
+        {"accrual_denominator": 12},
+    ],
+    ids=lambda c: next(iter(c)),
+)
+def test_a_whole_una_tantum_has_no_other_condition(condition: dict[str, Any]) -> None:
+    """Nothing it would leave out in silence."""
+    assert _una(whole_in_service=True).whole_in_service is True
+    with pytest.raises(ValidationError, match="takes no other condition"):
+        _una(whole_in_service=True, **condition)
+
+
+def test_a_whole_una_tantum_needs_the_employment_period() -> None:
+    """Autoscuole, January 2027: nothing without it, the clause still met."""
+    ccnl = load_ccnl("autoscuole-unasca")
+    request = cast(
+        "PeriodCalculationRequest",
+        SimpleNamespace(
+            period_id=PeriodId(year=2027, month=1),
+            level_code="4",
+            contract_type=None,
+            employment_period=None,
+        ),
+    )
+
+    events, met = una_tantum_events(request, ccnl, RunKind.REGULAR)
+
+    assert (events, met) == ((), ccnl.parameters.una_tantum)
+
+
+def test_a_whole_una_tantum_paid_within_its_period_ends_with_the_service() -> None:
+    """Left on 20 October 2024: the last month served is October, 1.00 whole."""
+    una = _una(
+        whole_in_service=True,
+        installments=(
+            UnaTantumInstallment(paid_in=date(2024, 10, 1), amounts={"A": Decimal(1)}),
+        ),
+    )
+    parameters = _FIAIP.parameters.model_copy(update={"una_tantum": (una,)})
+    ccnl = _FIAIP.model_copy(update={"parameters": parameters})
+    request = cast(
+        "PeriodCalculationRequest",
+        SimpleNamespace(
+            period_id=PeriodId(year=2024, month=10),
+            payment_date=date(2024, 10, 27),
+            level_code="A",
+            employment_period=EmploymentPeriod(date(2024, 9, 1), date(2024, 10, 20)),
+            weekly_hours=None,
+            full_time_weekly_hours=None,
+            prior_year=PriorYearTaxFacts(),
+        ),
+    )
+
+    events, _ = una_tantum_events(request, ccnl, RunKind.REGULAR)
+
+    assert [(e.reference_period, e.amount) for e in events] == [
+        (PeriodId(2024, 10), Decimal("1.00"))
+    ]

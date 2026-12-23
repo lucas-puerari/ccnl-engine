@@ -8,7 +8,9 @@ funzione (art. 6).
 Una tantum: "900,00 euro al quarto livello da erogare con le mensilità di
 gennaio 2027 con importo di euro 500,00 e i restanti 400,00 euro con la
 mensilità di marzo 2027"; the other levels by the table of p. 9, in the same
-shares: level 3 833,33 x 5/9 = 462,96 and 370,37.
+shares: level 3 833,33 x 5/9 = 462,96 and 370,37.  The clause names no period
+and no reduction: the whole amount to the worker in service in the month of the
+installment, in proportion to the part-time hours (art. 42).
 """
 
 from __future__ import annotations
@@ -44,6 +46,7 @@ from ccnl_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
     from ccnl_engine.period.requests import PeriodCalculationRequest
+    from ccnl_engine.variable_pay.arrears.inputs import ArrearsEvent
 
 _ID = "autoscuole-unasca"
 _HIRED = date(2025, 11, 3)
@@ -96,16 +99,20 @@ def test_the_totals_of_art_52(level: str, october: str, november: str) -> None:
     assert paid == (Decimal(october), Decimal(november))
 
 
-def _una_tantum(
-    month: int, level: str = "4", hired: date = _ALWAYS, hours: str = "39"
-) -> Decimal:
+def _events(
+    month: int,
+    level: str = "4",
+    hired: date = _ALWAYS,
+    ended: date | None = None,
+    hours: str = "39",
+) -> tuple[ArrearsEvent, ...]:
     request = cast(
         "PeriodCalculationRequest",
         SimpleNamespace(
             period_id=PeriodId(year=2027, month=month),
             payment_date=date(2027, month, 27),
             level_code=level,
-            employment_period=EmploymentPeriod(hired),
+            employment_period=EmploymentPeriod(hired, ended),
             weekly_hours=WeeklyHours(Decimal(hours)),
             full_time_weekly_hours=WeeklyHours(Decimal(39)),
             contract_type=Permanent(),
@@ -115,6 +122,17 @@ def _una_tantum(
         ),
     )
     events, _ = una_tantum_events(request, load_ccnl(_ID), RunKind.REGULAR)
+    return events
+
+
+def _una_tantum(
+    month: int,
+    level: str = "4",
+    hired: date = _ALWAYS,
+    ended: date | None = None,
+    hours: str = "39",
+) -> Decimal:
+    events = _events(month, level, hired, ended, hours)
     return sum((e.amount for e in events), Decimal(0))
 
 
@@ -144,13 +162,38 @@ def test_the_two_installments_make_the_table(level: str, total: str) -> None:
 
 
 @pytest.mark.census("autoscuole-unasca")
-def test_a_hire_within_the_vacancy_takes_its_months() -> None:
-    """Hired 1 June 2025: 17 of the 34 months, 250; half time 125; later 0."""
-    hired = date(2025, 6, 1)
-    amounts = (
-        _una_tantum(1, hired=hired),
-        _una_tantum(1, hired=hired, hours="19.5"),
-        _una_tantum(1, hired=date(2026, 11, 2)),
-    )
+@pytest.mark.parametrize(
+    ("hired", "ended", "hours", "paid"),
+    [
+        (date(2025, 6, 1), None, "39", "500"),
+        (date(2025, 6, 1), None, "19.5", "250"),
+        (date(2026, 11, 2), None, "39", "500"),
+        (date(2027, 1, 31), None, "39", "500"),
+        (_ALWAYS, date(2027, 1, 1), "39", "500"),
+        (date(2027, 2, 1), None, "39", "0"),
+        (_ALWAYS, date(2026, 12, 31), "39", "0"),
+    ],
+    ids=[
+        "hired-2025",
+        "half-time",
+        "after-the-vacancy",
+        "last-day",
+        "leaves-in-january",
+        "hired-later",
+        "gone-before",
+    ],
+)
+def test_the_whole_amount_to_the_worker_in_service(
+    hired: date, ended: date | None, hours: str, paid: str
+) -> None:
+    """January 2027 at level 4: 500, whatever the hire; half at half time."""
+    assert _una_tantum(1, hired=hired, ended=ended, hours=hours) == Decimal(paid)
 
-    assert amounts == (Decimal(250), Decimal(125), Decimal(0))
+
+def test_the_arrears_of_a_worker_hired_after_the_vacancy() -> None:
+    """Taxed with the run: no earlier month; hired in 2025, October 2026."""
+    late = _events(1, hired=date(2026, 11, 2))
+    vacancy = _events(1, hired=date(2025, 6, 1))
+
+    assert [e.reference_period for e in late] == [PeriodId(2027, 1)]
+    assert [e.reference_period for e in vacancy] == [PeriodId(2026, 10)]
