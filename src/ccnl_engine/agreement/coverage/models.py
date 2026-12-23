@@ -46,6 +46,7 @@ from ccnl_engine.variable_pay.commission.models import (
 )
 from ccnl_engine.working_time.availability.models import IntermittentAvailability
 from ccnl_engine.working_time.models import TimeSupplements
+from ccnl_engine.working_time.presence.models import PresenceWork
 from ccnl_engine.working_time.standby.models import StandbyRules
 from ccnl_engine.working_time.subsector.models import SubsectorRules
 from ccnl_engine.working_time.tfr.models import SupplementTfrRule
@@ -164,7 +165,8 @@ class CCNLWorkRules(BaseModel):
     time; ``probation_exit`` the pay past the last day of an employment ended in
     probation; ``study_permits`` the hours of the paid study permits (Commercio
     arts. 169, 174 and 95); ``tfr_advance`` the advance on the TFR a worker
-    may ask for (Lavoro domestico art. 41 c. 2).
+    may ask for (Lavoro domestico art. 41 c. 2);
+    ``presence_work`` the work asked for in a night of presence (art. 11 c. 2).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -207,6 +209,7 @@ class CCNLWorkRules(BaseModel):
     study_permits: StudyPermits | None = None
     probation_exit: ProbationExitPay | None = None
     tfr_advance: TfrAdvanceRule | None = None
+    presence_work: PresenceWork | None = None
 
 
 class CCNLCoverage(BaseModel):

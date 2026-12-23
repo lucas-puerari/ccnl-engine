@@ -64,6 +64,7 @@ if TYPE_CHECKING:
     from ccnl_engine.variable_pay.models import TravelAllowanceRules
     from ccnl_engine.variable_pay.travel.terms import TravelTerms
     from ccnl_engine.working_time.availability.handlers import AvailabilityTerms
+    from ccnl_engine.working_time.presence.handlers import PresenceTerms
     from ccnl_engine.working_time.standby.handlers import StandbyTerms
 
 
@@ -224,6 +225,7 @@ def _process_events(
     travel_allowance: TravelAllowanceRules | None = None,
     standby: StandbyTerms | None = None,
     availability: AvailabilityTerms | None = None,
+    presence: PresenceTerms | None = None,
     ccnl_travel: TravelTerms | None = None,
     leave: LeaveTerms | None = None,
     notice: NoticeTerms | None = None,
@@ -276,6 +278,7 @@ def _process_events(
         travel_allowance=travel_allowance,
         standby=standby,
         availability=availability,
+        presence=presence,
         ccnl_travel=ccnl_travel,
         leave=leave,
         notice=notice,

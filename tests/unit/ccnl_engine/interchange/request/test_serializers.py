@@ -163,6 +163,7 @@ from ccnl_engine.working_time.inputs import (
     ShiftKind,
     ShiftWorkEvent,
 )
+from ccnl_engine.working_time.presence.inputs import PresenceWorkEvent
 from ccnl_engine.working_time.standby.inputs import StandbyEvent, StandbyKind
 from ccnl_engine.working_time.supplement.employer.inputs import (
     RateUnit,
@@ -262,6 +263,9 @@ _EVENTS: dict[type, WorkEvent] = {
         # Dated on the end of the employment, as every settlement is.
         TerminationTFREvent(date(2030, 12, 31), _AMOUNT, Decimal("0.23")),
         TfrAdvanceEvent(_DAY, _AMOUNT),
+        PresenceWorkEvent(
+            _DAY, Decimal(2), Decimal(1), "BS", rest_day_or_holiday=False
+        ),
         TravelAllowanceEvent(
             _DAY, 2, True, "one", daily_amount=Decimal("46.48"), tfr_base="whole"
         ),
