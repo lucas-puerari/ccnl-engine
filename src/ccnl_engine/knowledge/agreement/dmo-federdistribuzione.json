@@ -4604,7 +4604,7 @@
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
     "verification_status": "unverified",
-    "source_hash": "7fffe07cd5178cdaa68b1c9eaff056aa92faaacd47dbeed5485d2462bc62b3da",
+    "source_hash": "4cf17b7f65d47ccc9c01c197918c9ed04c7c8b209b592fa73da2612b0c936275",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5958,11 +5958,12 @@
         "12-25",
         "12-26",
         "10-04",
-        "11-04"
+        "11-04",
+        "patron"
       ],
       "divisor": "26",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "ccnl-dmo-testo-unico-2025-09-29",
@@ -5976,14 +5977,17 @@
           "section": "Art. 137 - Festività; Art. 193 - Quota giornaliera",
           "quote": "4. In caso di coincidenza di una delle festività sopra elencate con una domenica, in aggiunta alla retribuzione mensile sarà corrisposto ai lavoratori un ulteriore importo pari alla quota giornaliera della retribuzione di fatto di cui all'art. 191. 5. Per la festività civile del 4 novembre la cui celebrazione è stata spostata alla prima domenica del mese, ai sensi dell'art. 1, secondo comma, della Legge 5 marzo 1977, n. 54, il lavoratore beneficerà del trattamento previsto per le festività che coincidono con la domenica. [Dichiarazione a verbale] Le Parti si danno atto che, in caso di entrata in vigore della Legge istitutiva della festività del 4 ottobre - Festa Nazionale di San Francesco d'Assisi Patrono d'Italia, quest'ultima si intende automaticamente recepita quale festività retribuita. [Art. 193] La quota giornaliera della retribuzione, sia normale che di fatto, si ottiene, in tutti i casi, dividendo l'importo mensile per il divisore convenzionale 26"
         },
-        "transformation": "The holidays of art. 137 (but the Patrono), 4 October once in force (L. 151/2025, from 2026) by the dichiarazione a verbale, on a Sunday, and 4 November on the first Sunday of November: the retribuzione di fatto of art. 191 (every continuing element of the chain) over 26 (art. 193).",
-        "note": "The Patrono is not in the national calendar and is not paid.",
+        "transformation": "The holidays of art. 137, 4 October once in force (L. 151/2025, from 2026) by the dichiarazione a verbale, on a Sunday, and 4 November on the first Sunday of November: the retribuzione di fatto of art. 191 (every continuing element of the chain) over 26 (art. 193). The patron saint day of the place of work (item 9) is EmployerProfile.patron_saint_day: on a Sunday it pays the same quota.",
+        "note": "A patron saint of 4 October on a Sunday is two festività of the list and pays two quotas (general criterion, the worker-favourable reading; one quota, for the single day, is the other reading).",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-03T14:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T04:54:00Z",
           "effective_from": "2025-09-29",
-          "verification_status": "unverified"
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T04:54:00Z",
+          "review_id": "2026-12-23-ai-patron-saint-holiday"
         }
       }
     },
@@ -6875,6 +6879,27 @@
         ],
         "findings": [
           "The enrolment fee of Fon.Te., 11.88 EUR of the employer and 3.62 of the worker, was not modelled; the CCNL text is silent on it and the fund's instructions set it for all member employees."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-patron-saint-holiday",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The holidays paid on a Sunday: Art. 137 - Festività; Art. 193 - Quota giornaliera, PDF p. 44, 58.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          }
+        ],
+        "findings": [
+          "Art. 137 lists 'La solennità del Patrono del luogo ove si svolge il lavoro' (item 9); c. 4 pays 'una delle festività sopra elencate' on a Sunday a daily quota; art. 193, divisor 26."
         ]
       }
     ],

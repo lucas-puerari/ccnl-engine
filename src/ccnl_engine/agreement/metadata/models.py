@@ -75,6 +75,22 @@ class CCNLVerification(BaseModel):
         return self
 
 
+class OtherSubsector(BaseModel):
+    """Sub-sectors an older text of the CCNL held and another CCNL governs now.
+
+    Attributes:
+        subsectors: Codes refused as ``EmployerProfile.subsector``.
+        ccnl_id: The CCNL of the bundle that governs them now.
+        provenance: The parties and the scope that leave them out.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    subsectors: tuple[str, ...] = Field(min_length=1)
+    ccnl_id: str = Field(min_length=1)
+    provenance: RuleProvenance
+
+
 class CCNLValidity(BaseModel):
     """Contractual validity window of the modelled agreement."""
 
@@ -142,6 +158,8 @@ class CCNLMeta(BaseModel):
             rate. An empty set leaves the sector rates unchanged.
         cigo_provenance: Source of the statutory activity-dependent CIGO
             contribution for the listed activities.
+        other_subsectors: Sub-sectors that have left the CCNL for another
+            one; a run that states one of them is refused with its name.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -169,6 +187,7 @@ class CCNLMeta(BaseModel):
     )
     cigo_activities: frozenset[EmployerActivity] = frozenset()
     cigo_provenance: RuleProvenance | None = None
+    other_subsectors: tuple[OtherSubsector, ...] = ()
 
     @property
     def withholding_agent(self) -> bool:
