@@ -6,6 +6,10 @@ collettivi"; c. 3: "In caso di sopravvenienza di eventi, quali malattia,
 infortunio, congedo di maternità o paternità obbligatori, il periodo di prova
 è prolungato in misura corrispondente alla durata dell'assenza".  Art. 16 c. 1
 applies it to the employments already in place on 1 August 2022 too.
+
+Limits: art. 1 c. 4 lett. d) leaves out the relatives who live with the
+employer, which no input states.  A change of contractor counts from the new
+hire, also where the CCNL excludes a new probation (Multiservizi art. 4).
 """
 
 from __future__ import annotations
