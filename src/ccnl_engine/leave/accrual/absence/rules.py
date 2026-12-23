@@ -9,23 +9,28 @@ absence, not the month it falls in.
 The working days run from Monday to the last day of the full-time week, the
 national holidays left out: a worker absent on each of them accrues nothing,
 whether or not the absence is stated for the holidays too.
+
+A rest day or a holiday inside an absence of whole days is without pay as
+well: a festivity on a Sunday of a month of leave gives no right (art. 32).
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date, timedelta
-from decimal import Decimal
+from decimal import ROUND_DOWN, Decimal
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
+    from collections.abc import Iterable, Sequence
 
     from ccnl_engine.absence.inputs import AbsenceEvent
 
 __all__ = ["MonthAbsences", "unpaid_absences", "working_days"]
 
 _ZERO, _ONE = Decimal(0), Decimal(1)
+_CENT = Decimal("0.01")
+_EVERY_DAY = 7
 
 
 @dataclass(frozen=True)
@@ -34,7 +39,8 @@ class MonthAbsences:
 
     Attributes:
         share: Share of the working days of the month they take.
-        whole: Working days absent from first to last hour.
+        whole: Days absent from first to last hour, the rest days and the
+            holidays inside an absence of whole days among them.
     """
 
     share: Decimal
@@ -64,19 +70,53 @@ def _taken(event: AbsenceEvent, day_hours: Decimal, held: int) -> Decimal:
     """Return the part of each of the ``held`` working days ``event`` takes.
 
     Returns:
-        One when no pay is due for its days, else its working days or hours
-        over ``held``.
+        One when no pay is due for its days or its hours fill them to the
+        cent (two days of a week of 40 hours on six days are 13.33 hours),
+        else its working days or hours over ``held``.
     """
     if event.no_pay_due:
         return _ONE
     if event.working_days is not None:
         return Decimal(event.working_days) / held
-    return event.hours / (day_hours * held)
+    full = day_hours * held
+    if event.hours >= full.quantize(_CENT, ROUND_DOWN):
+        return _ONE
+    return event.hours / full
+
+
+def _whole(
+    absent: dict[date, Decimal], absences: Iterable[AbsenceEvent], day_hours: Decimal
+) -> frozenset[date]:
+    """Return the days without any pay of a month.
+
+    Args:
+        absent: Part of each working day of the month absent.
+        absences: The unpaid absences of the run.
+        day_hours: Hours of a working day of the worker.
+
+    Returns:
+        The working days absent whole; the days of an absence whose working
+        days are all among them, or that has none and takes whole days; the
+        whole month when every working day is absent.
+    """
+    whole = frozenset(day for day, share in absent.items() if share == _ONE)
+    if len(whole) == len(absent):
+        return frozenset(working_days(min(absent), _EVERY_DAY, frozenset()))
+    found = whole
+    for event in absences:
+        held = [day for day in event.days if day in absent]
+        if (
+            whole.issuperset(held)
+            if held
+            else _taken(event, day_hours, len(event.days)) >= _ONE
+        ):
+            found |= frozenset(event.days)
+    return found
 
 
 def unpaid_absences(
     days: tuple[date, ...],
-    absences: Iterable[AbsenceEvent],
+    absences: Sequence[AbsenceEvent],
     suspended: frozenset[date],
     day_hours: Decimal,
 ) -> MonthAbsences:
@@ -92,7 +132,7 @@ def unpaid_absences(
         day_hours: Hours of a working day of the worker.
 
     Returns:
-        The share of ``days`` absent and the days absent whole.
+        The share of ``days`` absent and the days without any pay.
     """
     absent = {day: _ONE if day in suspended else _ZERO for day in days}
     for event in absences:
@@ -101,5 +141,5 @@ def unpaid_absences(
             absent[day] = min(_ONE, absent[day] + _taken(event, day_hours, len(held)))
     return MonthAbsences(
         share=sum(absent.values(), _ZERO) / len(days),
-        whole=frozenset(day for day, share in absent.items() if share == _ONE),
+        whole=_whole(absent, absences, day_hours),
     )
