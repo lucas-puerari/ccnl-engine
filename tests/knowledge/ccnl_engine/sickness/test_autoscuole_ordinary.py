@@ -157,7 +157,11 @@ def test_the_overtime_of_the_month_before_stays_with_the_worker() -> None:
 
 @pytest.mark.census("autoscuole-unasca")
 def test_the_days_of_tuberculosis_stay_out_of_the_counts() -> None:
-    """Ninety days of tuberculosis leave the following illness at full pay."""
+    """Ninety days of tuberculosis leave the following illness at full pay.
+
+    Its months stay of the calendar: from 10 April to 9 July, 91 days, and to 9
+    December, 244.
+    """
     rules = load_ccnl("autoscuole-unasca").work_rules
     assert rules is not None
     assert rules.sickness_rules is not None
@@ -176,6 +180,7 @@ def test_the_days_of_tuberculosis_stay_out_of_the_counts() -> None:
     )
     after = CumulativeTreatment(sick, sick.cumulation, illness, (tuberculosis,), worker)
     assert after.day(1, illness.started_on).rate == 1
+    assert (after.band.full_pay_days, after.band.comporto_days) == (91, 244)
 
 
 #: The rates of the days of one illness from ``first``, 0 past the comporto.
