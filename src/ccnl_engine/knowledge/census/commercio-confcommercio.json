@@ -1263,6 +1263,31 @@
       "remediation": "Recheck the linked test against art. 14 of the protocol when the text changes"
     },
     {
+      "id": "severance_overtime_and_premiums_in_base",
+      "institute": "severance",
+      "variant": "overtime_and_premiums_in_base",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 253 (p. 245)"
+      },
+      "discriminant": "OvertimeEvent.non_occasional; .regular of NightShiftEvent, HolidayWorkEvent and ShiftWorkEvent",
+      "rule": "ccnl/commercio-confcommercio:work_rules.supplement_tfr",
+      "calculation": "severance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_nights_not_stated_as_regular_stay_out[commercio]",
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[commercio-elastic-increase]",
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[commercio-elastic-placement]",
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[commercio-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[commercio-month]",
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[commercio-nights]",
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[commercio-overtime]",
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[commercio-sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[commercio-supplementary]"
+      ],
+      "remediation": "Recheck that overtime and holiday work stay out and that night, Sunday and rest-day work are in when regular. If 'lavoro festivo' also meant the Sundays, eight regular Sunday hours of a level 4 would leave the base: 1.88 of TFR."
+    },
+    {
       "id": "sickness_agenzie_scommesse",
       "institute": "sickness",
       "variant": "agenzie_scommesse",

@@ -148,9 +148,10 @@ def settlement_issues(
 
     Returns:
         An incomplete issue per extra month of the window an earlier run
-        already paid, and a provisional issue when the window holds months
-        closed before this run, whose suspending absences the state does
-        not record; empty when a year plan passed the ratei.
+        already paid, by the name of its kind, and a provisional issue when
+        the window holds months closed before this run, whose suspending
+        absences the state does not record; empty when a year plan passed
+        the ratei.
     """
     if request.extra_month_settlements is not None:
         return ()

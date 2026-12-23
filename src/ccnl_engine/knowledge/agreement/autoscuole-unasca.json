@@ -653,6 +653,32 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-autoscuole-welfare-limits",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 22 c. 7, 41 c. 15, 42 cc. 17 and 23 and 51 of the CCNL of 28 February 2023.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.welfare_credit",
+          "work_rules.leave_rules.termination",
+          "work_rules.fixed_term_probation",
+          "work_rules.time_supplements.annual_limits"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "Ferie taken beyond the accrual left the whole settlement unpaid: art. 22 c. 7 lets the employer withhold them.",
+          "The welfare of art. 51, the probation of art. 41 c. 15 and the two yearly limits of art. 42 gave no notice.",
+          "Art. 41 c. 15 allows a probation longer than D.Lgs. 104/2022 art. 7 c. 2 does from 12 January 2025: written in the provenance, not checked by the run."
+        ]
+      },
+      {
         "id": "2026-12-23-ai-autoscuole-tfr-element",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -1291,7 +1317,46 @@
           }
         }
       }
-    ]
+    ],
+    "welfare_credit": {
+      "yearly": {
+        "periods": [
+          {
+            "valid_from": "2022-01-01",
+            "valid_until": null,
+            "value": "200.00"
+          }
+        ]
+      },
+      "fixed_term_months": 3,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-autoscuole-2023",
+            "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "published_on": "2023-02-28",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          },
+          "page": "60",
+          "section": "Art. 51",
+          "quote": "a decorrere dal 1° gennaio 2022 le autoscuole dovranno mettere a disposizione dei lavoratori strumenti di welfare per un valore di 200,00 euro. Tali strumenti di welfare devono essere utilizzati entro il 31 dicembre di ogni anno e spettano ai lavoratori, superato il periodo di prova, in forza alla data del 1° gennaio di ogni anno, con contratto a tempo indeterminato o con contratto a tempo determinato purché abbiano maturato almeno tre mesi di anzianità di servizio nel corso di ciascun anno."
+        },
+        "transformation": "Made available in kind, not paid: the January run names it and posts nothing. The clause does not name part time: the whole value (general criterion, the reading more favourable to the worker; the other one takes it by the hours, art. 42 c. 14). A worker on probation on 1 January gets it once the probation is over; the other reading asks the probation to be over on that day. The renewal of 18 November 2026 does not name the article nor repeal it: read as still in force.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T04:15:21Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T04:15:21Z",
+          "review_id": "2026-12-23-ai-autoscuole-welfare-limits",
+          "effective_from": "2022-01-01"
+        }
+      }
+    }
   },
   "levels": [
     {
@@ -3532,12 +3597,12 @@
   ],
   "ruleset": {
     "id": "ccnl/autoscuole-unasca",
-    "version": "2026.11",
+    "version": "2026.12",
     "effective_from": "2022-02-01",
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "47f12122e44f13690d146df805cf3a4f5dac4b12f535e7cc701a56ee6cf587e2",
+    "source_hash": "a1e9e4a5e05ea60568926d5d3626edc228899b73bbacb69482f7aed364face02",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
@@ -4606,6 +4671,38 @@
           "review_id": "2026-12-23-ai-autoscuole-tables",
           "effective_from": "2023-02-28"
         }
+      },
+      "annual_limits": {
+        "elastic_share": "0.20",
+        "elastic_patterned_only": true,
+        "supplementary_share": "0.30",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-autoscuole-2023",
+              "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+              "published_on": "2023-02-28",
+              "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+            },
+            "page": "46, 47",
+            "section": "Art. 42 cc. 17 e 23",
+            "quote": "ll numero massimo di ore di lavoro supplementare, effettuabili in ragione d'anno è pari al 30% della prestazione concordata [...] Nel rapporto di lavoro a tempo parziale di tipo verticale o misto le prestazioni lavorative rese secondo modalità elastiche non possono superare, in ogni anno solare, il limite massimo complessivo di ore pro-capite pari al 20% della prestazione già concordata."
+          },
+          "transformation": "Shares of the agreed annual hours. The hours are paid as worked: a limit passed is a notice, no amount changes.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T04:15:21Z",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T04:15:21Z",
+            "review_id": "2026-12-23-ai-autoscuole-welfare-limits",
+            "effective_from": "2023-02-28"
+          }
+        }
       }
     },
     "capability_basis": {
@@ -5234,6 +5331,33 @@
             "review_id": "2026-12-23-ai-autoscuole-tables",
             "effective_from": "2023-02-28"
           }
+        },
+        "excess_recovery": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-autoscuole-2023",
+              "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+              "published_on": "2023-02-28",
+              "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+            },
+            "page": "22",
+            "section": "Art. 22 c. 7",
+            "quote": "Qualora il lavoratore abbia invece goduto un numero di giorni di ferie superiori a quelli maturati, il datore di lavoro avrà diritto di trattenere in sede di liquidazione l'importo corrispondente ai giorni di ferie goduti e non maturati."
+          },
+          "transformation": "A faculty of the employer: the caller states it. The day is that of the ferie paid at the end, the monthly pay of the settlement over 22 (art. 13 c. 3); the clause does not say at which pay. The ferie alone: the permits of art. 12 taken in excess are not named.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T04:15:21Z",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T04:15:21Z",
+            "review_id": "2026-12-23-ai-autoscuole-welfare-limits",
+            "effective_from": "2023-02-28"
+          }
         }
       },
       "permit_deadline": {
@@ -5419,6 +5543,36 @@
           }
         }
       }
-    ]
+    ],
+    "fixed_term_probation": {
+      "divisor": 3,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-autoscuole-2023",
+            "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "published_on": "2023-02-28",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          },
+          "page": "44",
+          "section": "Art. 41 c. 15",
+          "quote": "La durata dell'eventuale periodo di prova è pari a 1/3 della durata prevista per il rapporto di lavoro a tempo determinato e sarà considerato assolto in caso di trasformazione a tempo indeterminato."
+        },
+        "transformation": "A third of the planned months: whole months by the calendar, the rest as days of a month of thirty, rounded up. A longer probation stated is only noticed. D.Lgs. 104/2022 art. 7 c. 2, as amended from 12 January 2025, sets one day of work every fifteen calendar days, at most fifteen for a term up to six months and thirty for one under twelve, unless the CCNL is more favourable: not checked.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T04:15:21Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T04:15:21Z",
+          "review_id": "2026-12-23-ai-autoscuole-welfare-limits",
+          "effective_from": "2023-02-28"
+        }
+      }
+    }
   }
 }

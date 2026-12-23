@@ -32,6 +32,7 @@ if TYPE_CHECKING:
 
 _LOGISTICA = load_ccnl("logistica-trasporto-confetra")
 _MONTH = PeriodId(year=2026, month=3)
+_ASKED = ["missing_fact:absence", "missing_fact:sickness"]
 
 
 def _rules(ccnl_id: str, legacy: bool | None) -> object:
@@ -85,16 +86,23 @@ def _run(month: int, first: date, last: date, legacy: bool | None) -> PeriodResu
 
 
 def _section_issues(result: PeriodResult) -> list[str]:
-    return [i.code for i in result.issues if i.fact == "legacy_section_applicable"]
+    return sorted(
+        f"{i.code}:{i.capability}"
+        for i in result.issues
+        if i.fact == "legacy_section_applicable"
+    )
 
 
 @pytest.mark.parametrize(
-    ("legacy", "issues"), [(None, ["missing_fact"]), (False, []), (True, [])]
+    ("legacy", "issues"), [(None, _ASKED), (False, []), (True, [])]
 )
 def test_an_unstated_section_is_a_missing_fact_without_holidays(
     legacy: bool | None, issues: list[str]
 ) -> None:
-    """March 2-13, no holiday: the sections differ, the unstated one is reported."""
+    """March 2-13, no holiday: the sections differ, the unstated one is reported.
+
+    Once for the sickness rules and once for the pay of a day (arts. 61, 73).
+    """
     result = _run(3, date(2026, 3, 2), date(2026, 3, 13), legacy)
     assert _section_issues(result) == issues
 
@@ -116,7 +124,7 @@ def test_an_unstated_section_pays_the_section_in_force() -> None:
 
 
 @pytest.mark.parametrize(
-    ("legacy", "top_up"), [(False, None), (True, Decimal("85.16")), (None, None)]
+    ("legacy", "top_up"), [(False, None), (True, Decimal("72.06")), (None, None)]
 )
 def test_past_twelve_months_section_two_pays_the_holiday_alone(
     legacy: bool | None, top_up: Decimal | None
@@ -124,7 +132,8 @@ def test_past_twelve_months_section_two_pays_the_holiday_alone(
     """May 2026, days 377-384 since 20 April 2025: art. 77 pays nothing more.
 
     Only the holiday of art. 71 c. 5 on 1 May remains for section two:
-    510.95 / 6 = 85.16; an unstated section withholds it and is reported once.
+    seven days at 1/26 are 504.40, one 72.06; an unstated section withholds it
+    and is reported for the sickness rules and for the pay of a day.
     """
     result = _run(5, date(2025, 4, 20), date(2026, 5, 8), legacy)
     items = {
@@ -133,4 +142,4 @@ def test_past_twelve_months_section_two_pays_the_holiday_alone(
         if "_evt" in i.item_id
     }
     assert items.get("intg") == top_up
-    assert len(_section_issues(result)) == (1 if legacy is None else 0)
+    assert _section_issues(result) == (_ASKED if legacy is None else [])

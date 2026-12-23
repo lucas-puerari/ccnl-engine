@@ -16,6 +16,7 @@ import pytest
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.compensation.models import Allowance
+from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.leave.handlers import LeaveTerms
 from ccnl_engine.leave.services import _settlement_terms
 from ccnl_engine.pay_item.facade import CompetencePeriod
@@ -37,7 +38,11 @@ _PAID = Allowance.model_validate({
 _EDR = _PAID.model_copy(update={"code": "EDR", "indemnity_relevant": False})
 
 
-def _ctx(competence: date, roles: frozenset[str] | None) -> RunContext:
+def _ctx(
+    competence: date,
+    roles: frozenset[str] | None,
+    period: EmploymentPeriod | None = None,
+) -> RunContext:
     request = SimpleNamespace(
         roles=roles,
         hourly_pay_elements=Decimal("1.50"),
@@ -45,6 +50,7 @@ def _ctx(competence: date, roles: frozenset[str] | None) -> RunContext:
         full_time_weekly_hours=None,
         level_code="9",
         agreed_diaria_average=None,
+        employment_period=period,
     )
     contract = SimpleNamespace(
         ccnl=_CCNL,
@@ -111,4 +117,18 @@ def test_the_other_terms_come_from_the_context() -> None:
     assert settlement.tag == "run-x"
     assert settlement.resolver is _RESOLVER
     assert settlement.context == PolicyContext(year=2026, as_of=date(2026, 3, 1))
+    assert settlement.recover_excess is None
     assert settlement.premiums == {}
+
+
+@pytest.mark.parametrize("recover", [True, False, None])
+def test_the_choice_on_the_ferie_in_excess_is_the_employers(
+    recover: bool | None,
+) -> None:
+    """The settlement reads it from the employment period as stated."""
+    period = EmploymentPeriod(date(2025, 1, 1), recover_excess_ferie=recover)
+    ctx = _ctx(date(2026, 3, 1), None, period)
+
+    settlement = _settlement_terms(ctx, LeaveTerms(None, "ccnl/x", "1"))
+
+    assert settlement.recover_excess is recover

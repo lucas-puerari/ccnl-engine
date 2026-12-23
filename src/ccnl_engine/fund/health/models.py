@@ -147,8 +147,7 @@ class ContractualFund(EmployerSubsectors):
             also stands for this one, when the CCNL owes a single element for
             several funds (Studi professionali Art. 13: 43 EUR for CADIPROF
             and EBIPRO); owed once when either is not paid.
-        alternative_extra_months: Whether the element is paid on the extra
-            months too (e.g. "per 14 mensilità").
+        alternative_extra_months: Whether the extra months pay the element too.
         alternative_extra_payments: Payments a year the element is owed on
             beyond the monthly payments of the CCNL, each regular run paying
             a twelfth of them (Vigilanza FEDERDAT servizi fiduciari arts. 21
@@ -158,7 +157,8 @@ class ContractualFund(EmployerSubsectors):
             run (part time, partial month) like the pay it belongs to;
             false when the CCNL owes it in full ("non riproporzionato").
         alternative_in_pay: Whether the element is of the retribuzione di fatto
-            (Commercio art. 106): an allowance (``alternative.pay``).
+            (Commercio art. 106), an allowance (``alternative.pay``): the
+            overtime hour holds it (Terme art. 77 VIII).
         charged_in_month: Month (1-12, by year) the yearly amounts are charged
             whole; ``None`` charges them a twelfth a month.
         charged_in_months: Months the yearly amounts are charged in equal

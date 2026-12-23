@@ -1,4 +1,4 @@
-"""Missing sub-sector input for work premiums, the trasferta and the funds."""
+"""Missing sector or sub-sector: work premiums, the trasferta and the funds."""
 
 from __future__ import annotations
 
@@ -18,6 +18,38 @@ if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
 
 SUBSECTOR_FACT = "subsector"
+SECTOR_FACT = "inps_sector"
+
+
+def sector_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Return the missing-fact issue of an INPS sector left open.
+
+    Returns:
+        An issue naming ``inps_sector`` for an unstated sector of a CCNL of
+        several: a notice under ``inps_sector_default``; else ``None``.
+    """
+    sectors = ctx.contract.sector_unknown
+    if not sectors:
+        return None
+    meta = ctx.contract.ccnl.meta
+    default = meta.inps_sector_default
+    return CalculationIssue(
+        code="inps_sector_unknown",
+        capability="inps_employer",
+        message=(
+            f"the employers of the CCNL are classified in {', '.join(sectors)} "
+            "by the activity they carry out, and the employer does not state "
+            f"its own: the amounts shown read {meta.tax_sector}"
+            + (", the core activity of the CCNL" if default else "")
+            + "; state EmployerProfile.inps_sector"
+            + (" when the employer is classified otherwise" if default else "")
+        ),
+        status=CalculationStatus.PROVISIONAL
+        if default
+        else CalculationStatus.INCOMPLETE,
+        fact=SECTOR_FACT,
+        blocks=not default,
+    )
 
 
 def subsector_issue(ctx: RunContext) -> CalculationIssue | None:

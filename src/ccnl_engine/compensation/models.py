@@ -26,6 +26,7 @@ from ccnl_engine.compensation.renewal_minimum.models import RenewalAgreement
 from ccnl_engine.compensation.seasonal.models import SeasonalSupplement
 from ccnl_engine.compensation.service_percentage.models import ServicePercentage
 from ccnl_engine.compensation.una_tantum.models import UnaTantum
+from ccnl_engine.compensation.welfare.models import WelfareCredit
 from ccnl_engine.contribution.fpls.models import FplsDiscontinuousWorkers
 from ccnl_engine.contribution.special_fund.models import SpecialPensionFund
 from ccnl_engine.employer.option.models import EmployerOption, check_declared
@@ -105,6 +106,8 @@ class CCNLParameters(BaseModel):
     art. 12 c. 6: 15%), on the provincial fund rates and the caller's
     ``BilateralFundEvent``, the worker's sums leaving the base in full;
     ``None`` for a CCNL without a Cassa Edile.
+    ``welfare_credit``: the welfare the employer makes available each year,
+    noticed in January (Autoscuole art. 51).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -149,6 +152,7 @@ class CCNLParameters(BaseModel):
     renewals: tuple[RenewalAgreement, ...] = ()
     health_funds: tuple[ContractualFund, ...] = ()
     una_tantum: tuple[UnaTantum, ...] = ()
+    welfare_credit: WelfareCredit | None = None
     equalisation_element: EqualisationElement | None = None
     equalisation_elements: tuple[EqualisationElement, ...] = ()
     loyalty_premium: LoyaltyPremium | None = None

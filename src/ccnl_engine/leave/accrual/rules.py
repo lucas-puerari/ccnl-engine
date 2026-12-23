@@ -27,6 +27,7 @@ from ccnl_engine.leave.accrual.abolished.rules import festivity_twelfths
 from ccnl_engine.leave.accrual.credit.rules import month_credit
 from ccnl_engine.leave.accrual.models import MonthService
 from ccnl_engine.leave.accrual.ramp import ramp_factor
+from ccnl_engine.leave.permit.seniority.rules import seniority_hours
 from ccnl_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
@@ -134,6 +135,9 @@ def _permit(
         roles=facts.roles,
         hired_on=facts.hired_on,
     )
+    more, sure = seniority_hours(
+        permit.seniority_hours, facts.seniority_months, facts.last_day
+    )
     if any(
         item.shift_fact_unknown(
             facts.last_day,
@@ -148,8 +152,7 @@ def _permit(
     ):
         exact = False
     share, known = ramp_factor(permit, facts, facts.months_since_hire())
-    hours *= share
-    exact = exact and known
+    hours, exact = (hours + more) * share, exact and known and sure
     if facts.part_time_ratio is not None and permit.bucket.unit == "hours":
         hours *= facts.part_time_ratio
     return hours * credited, exact, summed

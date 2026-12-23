@@ -8,6 +8,7 @@ from typing import Annotated, Literal
 from pydantic import Field
 
 from ccnl_engine.pay_item.base.models import PayItemBase
+from ccnl_engine.pay_item.presence.models import PresenceWorkEarning
 from ccnl_engine.pay_item.severance.models import (
     TfrAccrualItem,
     TfrAdvanceItem,
@@ -287,6 +288,7 @@ PayItem = Annotated[
     | HourlyPercentageEarning
     | PublicTfrReduction
     | FringeBenefitItem
+    | PresenceWorkEarning
     | StandbyEarning
     | TravelAllowanceItem
     | WelfareItem
