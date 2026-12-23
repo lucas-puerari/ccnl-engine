@@ -2210,11 +2210,13 @@
         "section": "Art. 73"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.insured_absence.injury",
       "calculation": "src/ccnl_engine: workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement impiegati workplace-injury/professional-disease continuation and non-cumulation; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_full_pay_text.py::test_metal_crafts_impiegati"
+      ],
+      "remediation": "Recheck arts. 58 and 65 at the next renewal"
     },
     {
       "id": "workplace_injury_operai_100",
@@ -2225,11 +2227,13 @@
         "section": "Art. 61"
       },
       "discriminant": "operai_100",
-      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.workplace_injury",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.insured_absence.injury",
       "calculation": "src/ccnl_engine: workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confermare le condizioni con un test specifico."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_full_pay_text.py::test_metal_crafts_operai"
+      ],
+      "remediation": "Recheck arts. 58 and 65 at the next renewal"
     },
     {
       "id": "workplace_injury_operai_comporto",
@@ -2240,11 +2244,13 @@
         "section": "Art. 61"
       },
       "discriminant": "operai_comporto",
-      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.insured_absence.injury",
       "calculation": "src/ccnl_engine: workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify job preservation to certified clinical recovery for workplace injury; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_full_pay_text.py::test_metal_crafts_past_150_days"
+      ],
+      "remediation": "Recheck arts. 58 and 65 at the next renewal"
     }
   ]
 }

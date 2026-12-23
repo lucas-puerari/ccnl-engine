@@ -9,7 +9,8 @@ half the other's, two years without income the rate of the first bracket.
 
 Arrears of June 2025 paid in March 2026, EUR 2,000.00.  Income 30,000 and
 32,000: half 31,000, IRPEF 2026 28,000 x 23% + 3,000 x 33% = 7,430, rate
-7,430 / 31,000, tax 2,000 x rate = 479.35.
+7,430 / 31,000; the taxable is 2,000 less 189.80 of employee INPS (9.49%),
+tax 1,810.20 x rate = 433.86.
 """
 
 from __future__ import annotations
@@ -103,7 +104,7 @@ def test_the_engine_rates_the_arrears_on_half_the_biennio(
     """Half the income of the two years at the 2026 brackets."""
     result = _run(biennio)
     decision = _decision(result)
-    tax = (Decimal("2000.00") * rate).quantize(Decimal("0.01"), ROUND_HALF_UP)
+    tax = (Decimal("1810.20") * rate).quantize(Decimal("0.01"), ROUND_HALF_UP)
 
     assert _separate(result) == tax
     assert decision.status is CalculationStatus.PROVISIONAL
@@ -121,9 +122,9 @@ def test_the_engine_rates_the_arrears_on_half_the_biennio(
     assert "arrears_unused_deductions" not in {lim.id for lim in result.limitations}
 
 
-def test_thirty_and_thirty_two_thousand_tax_479_35() -> None:
+def test_thirty_and_thirty_two_thousand_tax_433_86() -> None:
     """The hand figure of the module docstring."""
-    assert _separate(_run((Decimal(30_000), Decimal(32_000)))) == Decimal("479.35")
+    assert _separate(_run((Decimal(30_000), Decimal(32_000)))) == Decimal("433.86")
 
 
 def test_a_caller_rate_prevails() -> None:
@@ -131,7 +132,7 @@ def test_a_caller_rate_prevails() -> None:
     stated = replace(_ARREARS, separate_tax_rate=Decimal("0.23"))
     result = _run((Decimal(30_000), Decimal(32_000)), stated)
 
-    assert _separate(result) == Decimal("460.00")
+    assert _separate(result) == Decimal("416.35")
     assert _decision(result).inputs["rate_source"] == "caller"
     assert UNUSED_DEDUCTIONS_UNKNOWN in {i.code for i in result.issues}
 
@@ -139,8 +140,8 @@ def test_a_caller_rate_prevails() -> None:
 @pytest.mark.parametrize(
     ("unused", "tax"),
     [
-        (Decimal(0), Decimal("479.35")),
-        (Decimal("100.00"), Decimal("379.35")),
+        (Decimal(0), Decimal("433.86")),
+        (Decimal("100.00"), Decimal("333.86")),
         (Decimal("600.00"), Decimal(0)),
     ],
 )

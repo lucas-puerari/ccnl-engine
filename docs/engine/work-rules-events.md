@@ -125,7 +125,10 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   waiting-period rate (60% by law), from the fourth day the INAIL
   indemnity, 60% of the daily base to the ninetieth day and 75% after it
   (`work_injury_item` when the CCNL makes the employer advance it), and the
-  CCNL top-up. Where the CCNL withholds the part of the indemnity for the 13th
+  CCNL top-up. The top-up can differ by worker category, also within a
+  sub-sector (`injury_rules_by_category`), and a day from which the text
+  leaves it open is told by the run (`injury_top_up_open`). Where the CCNL
+  withholds the part of the indemnity for the 13th
   and 14th when it pays them (`extra_months_withheld`), the caller states their
   daily pay in the INAIL base (`WorkInjuryEvent.inail_extra_months_pay`) and
   that of the ferie (`inail_ferie_pay`): the run pays those parts and records
@@ -560,12 +563,22 @@ paid by 12 January belongs to its year):
 
 | `reference_period` | Taxation | `contract_renewal_arrears` decision |
 |---|---|---|
-| An earlier tax year | Separate, `amount x rate` on `separate_tax` (code 1002) | `separate_taxation`, final |
+| An earlier tax year | Separate, `(amount - INPS) x rate` on `separate_tax` (code 1002) | `separate_taxation`, final |
 | The tax year of the run | Ordinary IRPEF with the run; the rate is not used | `ordinary_taxation`, final |
 | `None` | Separate, as a simulation, with an `arrears_reference_period_unknown` issue and a `missing_fact reference_period` blocker | `reference_period_unknown`, incomplete |
 | A later year | `InvalidInputError` | |
 
-The arrears enter the INPS base of the run in every case.
+The arrears enter the INPS base of the run in every case, and their employee
+contributions follow them. Those of the arrears taxed separately reduce the
+separate taxable and not the ordinary one: art. 51 c. 2 lett. a TUIR leaves
+the contributions paid by law out of the income, and the Certificazione Unica
+states the arrears "al netto dei contributi previdenziali e assistenziali a
+carico del dipendente" (AdE, [istruzioni CU 2026](https://www.agenziaentrate.gov.it/portale/documents/20143/9602395/CU_istr_2026_agg+24+02.pdf/4184818b-05a3-acce-5956-70811c7d2233),
+punti 511-516, p. 43). Their part is that of the arrears in the INPS base of
+the run, so the additional 1%, the IVS ceiling and a base raised to the
+minimum are shared with the other pay. The decision records it as
+`employee_inps`, with the `taxable`. An employer that is not a withholding
+agent withholds none (`not_withholding_agent`) and is not asked for the rate.
 
 ---
 

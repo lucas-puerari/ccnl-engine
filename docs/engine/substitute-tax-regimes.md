@@ -133,11 +133,9 @@ renewal = BonusEvent(
 ### Increments paid inside the minimo
 
 A renewal usually raises the minimo tabellare, so its increments are paid in
-the base salary of every month, not as a separate event. The bundle does not
-record which agreement set each table of the minimo, and how much of the
-minimo counts as a renewal increment is a reading the engine does not
-settle. It never posts the 5% on the minimo; it decides what the worker
-facts alone decide.
+the base salary of every month, not as a separate event. The 5% is posted on
+the minimo of a CCNL that lists the renewal and the table before it; for the
+others the engine decides what the worker facts alone decide.
 
 A run of tax year 2026 by a withholding agent assesses the regime on its
 minimo when the level has a table dated within the signing window, on or
@@ -157,7 +155,9 @@ seniority increments. The engine takes the increment of the full-time table
 (the minimo of the run's date less the minimo in force the day before the
 first tranche of the earliest qualifying renewal) and scales it like the
 minimo of the run (part time, proration, extra month). Like a renewal
-increment paid as an event, it is taxed at its gross.
+increment paid as an event, it is taxed at its gross. The circular does not
+name the holidays taken: the engine reads them as ordinary pay, so their share
+of the increment bears the 5% too.
 
 In a month with absences only the part inside the pay the employer bears is
 taxed at 5%. The circular counts "le assenze, per la sola parte integrata dal

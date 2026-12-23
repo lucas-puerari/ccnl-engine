@@ -3350,11 +3350,13 @@
         "section": "Art. 66 comma 10"
       },
       "discriminant": "inail_offset",
-      "rule": "ccnl/bancari-abi:workplace_injury",
-      "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add explicit INAIL deduction for occupational injury pay; collect test."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_full_pay_text.py::test_abi"
+      ],
+      "remediation": "Recheck art. 62 at the next renewal"
     }
   ]
 }

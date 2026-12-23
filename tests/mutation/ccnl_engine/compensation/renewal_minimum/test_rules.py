@@ -332,6 +332,36 @@ def test_a_minimum_before_needs_its_source_and_a_value(
         RenewalAgreement.model_validate(data)
 
 
+@pytest.mark.parametrize(
+    ("signed_on", "covered"),
+    [
+        (date(2023, 12, 31), False),
+        (date(2024, 1, 1), True),
+        (date(2026, 12, 31), True),
+        (date(2027, 1, 1), False),
+    ],
+)
+def test_the_signing_window_includes_its_first_and_last_day(
+    signed_on: date, covered: bool
+) -> None:
+    """Signed "dal 1° gennaio 2024 al 31 dicembre 2026", both days included."""
+    start = date(2026, 1, 1)
+
+    starts = qualifying_starts((_renewal(signed_on, start),), _RINNOVO, start)
+
+    assert starts == ((start,) if covered else ())
+
+
+@pytest.mark.parametrize("bound", ["agreements_signed_from", "agreements_signed_until"])
+def test_a_window_open_on_one_side_covers_no_renewal(bound: str) -> None:
+    """A regime that states one bound only has no window to test."""
+    regime = _RINNOVO.model_copy(update={bound: None})
+    renewals = (_renewal(date(2024, 7, 5), date(2024, 7, 1)),)
+
+    assert qualifying_starts(renewals, regime, date(2026, 1, 1)) == ()
+    assert renewal_table_from(_TABLES, regime, date(2026, 6, 15)) is None
+
+
 def test_a_regime_without_a_signing_window_has_no_renewal() -> None:
     """Without a window no renewal qualifies."""
     regime = _RINNOVO.model_copy(
