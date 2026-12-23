@@ -8,14 +8,24 @@ from typing import TYPE_CHECKING, Annotated
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from ccnl_engine.absence.insured.rules import maternity_offset
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 if TYPE_CHECKING:
     from ccnl_engine.absence.insured.models import MaternityRules
     from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
+    from ccnl_engine.absence.insured.rules import MonthPay
+    from ccnl_engine.sickness.base.inputs import InpsSicknessBase
 
-__all__ = ["ParentalTopUp", "sixth_month_days"]
+__all__ = [
+    "ParentalTopUp",
+    "sixth_month_days",
+    "sixth_month_integration",
+    "top_up_integration",
+]
+
+_MONTH_DAYS = 30
 
 
 class ParentalTopUp(BaseModel):
@@ -57,18 +67,51 @@ def sixth_month_integration(
     rates: dict[date, Decimal | None],
     daily: Decimal,
     rules: MaternityRules | None,
+    pay: MonthPay,
+    base_pay: InpsSicknessBase | None,
+    rmgg: Decimal | None,
 ) -> Decimal:
     """Return the nonnegative sixth-month top-up net of the INPS share.
+
+    The target is the CCNL share of a thirtieth of the monthly pay (Logistica
+    art. 64 c. 1 b: "il 50% di essa per il 6° mese"); the INPS share is set
+    against it as in the compulsory leave.
+
+    Args:
+        days: The eligible days.
+        rates: The INPS rate of each day of the leave.
+        daily: The daily base INPS pays on.
+        rules: The CCNL clause, ``None`` without one.
+        pay: The pay of the month.
+        base_pay: The stated pay of the month before.
+        rmgg: The daily base of that pay, ``None`` when not known.
 
     Returns:
         Employer integration on eligible parental days, rounded to cents.
     """
     if rules is None:
         return Decimal(0)
-    rate = rules.next_integration_rate or Decimal(0)
-    return money(
-        sum(
-            (max(Decimal(0), (rate - (rates[day] or 0)) * daily) for day in days),
-            Decimal(0),
-        )
-    )
+    target = (rules.next_integration_rate or Decimal(0)) * pay.monthly / _MONTH_DAYS
+    total = Decimal(0)
+    for day in days:
+        insurer = (rates[day] or Decimal(0)) * daily
+        offset = maternity_offset(insurer, rules, pay, base_pay, rmgg)
+        total += max(target - offset, Decimal(0))
+    return money(total)
+
+
+def top_up_integration(
+    days: list[date],
+    rates: dict[date, Decimal | None],
+    daily: Decimal,
+    rules: ParentalTopUp | None,
+) -> Decimal:
+    """Return the supplement of the eligible days net of the INPS share.
+
+    Returns:
+        The employer supplement, rounded to cents; zero without a clause.
+    """
+    if rules is None:
+        return Decimal(0)
+    due = (max(Decimal(0), (rules.rate - (rates[d] or 0)) * daily) for d in days)
+    return money(sum(due, Decimal(0)))

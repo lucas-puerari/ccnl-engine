@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from ccnl_engine.sickness.window.rules import months_after
 
 __all__ = ["SicknessDayBand", "SicknessSeniorityBand", "SicknessTermBand"]
 
@@ -85,6 +88,10 @@ class SicknessSeniorityBand(BaseModel):
             the three months several illnesses add, 'l'intero trattamento
             economico per il primo mese e del 50% per i mesi restanti'): a
             day of an extra step takes its rate, not the one of its illness.
+        full_pay_months: ``full_pay_days`` in calendar months, for a single
+            illness in the window (Commercio protocol 1 art. 12: 5 months);
+            stated with ``comporto_months`` and ``window_months``.
+        comporto_months: ``comporto_days`` in calendar months, likewise.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -101,6 +108,39 @@ class SicknessSeniorityBand(BaseModel):
     steps: tuple[SicknessDayBand, ...] = ()
     serious_steps: tuple[SicknessDayBand, ...] = ()
     extra_steps: tuple[SicknessDayBand, ...] = ()
+    full_pay_months: int | None = Field(default=None, ge=1)
+    comporto_months: int | None = Field(default=None, ge=1)
+
+    @model_validator(mode="after")
+    def _months_together(self) -> Self:
+        stated = {self.full_pay_months is None, self.comporto_months is None}
+        if len(stated) > 1 or (self.comporto_months and self.window_months is None):
+            msg = "full_pay_months and comporto_months go together, with window_months"
+            raise ValueError(msg)
+        return self
+
+    def by_calendar(self, first: date) -> Self:
+        """Return the band of a single illness that starts on ``first``.
+
+        Returns:
+            The band with the full pay, the comporto and the steps that start
+            or end with them on the days of the calendar months.
+        """
+        full = (months_after(first, self.full_pay_months or 0) - first).days
+        comporto = (months_after(first, self.comporto_months or 0) - first).days
+        moved = {self.full_pay_days + 1: full + 1, self.comporto_days + 1: comporto + 1}
+        steps = tuple(
+            step.model_copy(
+                update={
+                    "day_from": moved.get(step.day_from, step.day_from),
+                    "day_until": moved.get(step.day_until or 0, step.day_until),
+                }
+            )
+            for step in self.steps
+        )
+        return self.model_copy(
+            update={"full_pay_days": full, "comporto_days": comporto, "steps": steps}
+        )
 
     @model_validator(mode="after")
     def _extra_steps_after_single(self) -> Self:

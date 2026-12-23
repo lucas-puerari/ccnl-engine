@@ -594,6 +594,28 @@
           "The tables are all in calendar days: the weeks of the earlier note are not in this text.",
           "The article has five tables by sector, two of them by service; the sentence that counts the notice for the TFR closes the textile area, occhialeria included, and is not in the chemical and ceramics sectors."
         ]
+      },
+      {
+        "id": "2026-12-22-ai-tessile-moda-artigianato-confartigianato-notice-tfr",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 103 (PDF pp. 121-123, page images): the tables, read a second time by an independent reader, and the sentence on the TFR.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+            "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+          }
+        ],
+        "findings": [
+          "The days of every table agree with the second reading.",
+          "The provenance now says that the indemnity in the TFR base is a worker-favourable reading: the sentence names the period of notice alone."
+        ]
       }
     ]
   },
@@ -9769,7 +9791,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
     "verification_status": "unverified",
-    "source_hash": "ddfb1da6c388ee7668923baad1b9ebce9fb8b7e020901dded5a0ce2160d216a8",
+    "source_hash": "4cd3d807717bc813e193a3d11c10bbf733c52c27fc63d80341fd010af96d800a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12530,7 +12552,7 @@
           "section": "Art. 103 - Preavviso di licenziamento o dimissioni, Area Tessile/Moda",
           "quote": "Il licenziamento e le dimissioni del lavoratore non in prova e non determinate da giusta causa, potranno aver luogo in qualunque giorno del mese con preavviso di: 6° livello super Quadri 135 giorni di calendario; 6° livello Impiegati 120; 5° livello Impiegati 90, Intermedi 75; 4° livello 60; 3° livello 45; 2° livello 30; 1° livello Operai 10 [...] Il periodo di preavviso sarà computato agli effetti t.f.r."
         },
-        "transformation": "Read on the page images: calendar days by level, either party, any service, from the day after the act, for tessile, abbigliamento, calzaturiero and pulitintolavanderia; the lavorazioni a mano, which the article does not name, are read with the clothing they belong to. Level 5 holds impiegati (90) and intermedi (75, role intermedio); from 4 down the days are the same for impiegati and operai. The sick or injured worker 'non può essere considerato [...] in preavviso' (art. 97, p. 116): both suspend it. The notice counts 'agli effetti t.f.r.': the indemnity in the TFR base. At the end of an apprenticeship the notice runs 'dal termine del suddetto periodo' (p. 97), its days not named: those of the level.",
+        "transformation": "Read on the page images: calendar days by level, either party, any service, from the day after the act, for tessile, abbigliamento, calzaturiero and pulitintolavanderia; the lavorazioni a mano, which the article does not name, are read with the clothing they belong to. Level 5 holds impiegati (90) and intermedi (75, role intermedio); from 4 down the days are the same for impiegati and operai. The sick or injured worker 'non può essere considerato [...] in preavviso' (art. 97, p. 116): both suspend it. 'Il periodo di preavviso sarà computato agli effetti t.f.r.' (p. 122) does not say 'anche se sostituito dalla indennità', as other CCNLs do: the indemnity is read in the TFR base, since the worked notice is in it by itself and the sentence would add nothing. The opposite reading counts the worked period alone and leaves the indemnity out. The first is kept (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). At the end of an apprenticeship the notice runs 'dal termine del suddetto periodo' (p. 97), its days not named: those of the level.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",

@@ -618,6 +618,27 @@
         "findings": [
           "The enrolment fee of Fon.Te., 11.88 EUR of the employer and 3.62 of the worker, was not modelled; the CCNL text is silent on it and the fund's instructions set it for all member employees."
         ]
+      },
+      {
+        "id": "2026-12-22-ai-ortofrutticoli-agrumari-notice-ratei",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 94 and 95 (PDF pp. 49-50): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Ortofrutticolo-Agrumario-2025-FLAI.pdf",
+            "sha256": "0264d1857a1f61cf0ff2e4028e78cb6e7d5c74ca133b765acef993dd2edfa38e"
+          }
+        ],
+        "findings": [
+          "The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause names both ratei. The amount does not change."
+        ]
       }
     ]
   },
@@ -2998,7 +3019,7 @@
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Ortofrutticolo-Agrumario-2025-FLAI.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "78c290ac7efa64f2193db5fffa32452ba1c6d460d2f6f65ececf734ed7227463",
+    "source_hash": "34e1226e8efca7452ceb5b12f78d6dc11e79a064675b2f10cbd594b28987d1e7",
     "source_type": "contracting_party"
   },
   "work_rules": {
@@ -3821,7 +3842,7 @@
           "section": "Artt. 94–95",
           "quote": "I termini di preavviso per il personale a tempo indeterminato sono pari ai seguenti giorni di calendario:"
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice; the ratei of the extra months and the TFR treatment are set only where the text states them.",
+        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice. Art. 94 (p. 50) pays the 'retribuzione complessiva di fatto' of the period, 'comprensiva dei ratei di 13ª e 14ª mensilità'. Art. 95 (p. 50) keeps 'indennità sostitutiva del preavviso, di cui all'articolo 94' out of the TFR.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",

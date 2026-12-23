@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-07-28 |
-| **Last review** | 2026-12-19 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -82,6 +82,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-16 | claude-opus-5-5 (ai) | The notice of arts. 188, 193 and 194 of the CCNL CED as renewed on 28 July 2025. | corrected | Arts. 188, 193 and 194: the notice was not encoded; the resignation notice grows after the training the employer gave, now EmploymentPeriod.training_hours. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Elastic clauses of part time, art. 90. | corrected | The bundle had no premium for the hours of an elastic clause; art. 90 pays 15% of the hourly quota of art. 171. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 17 of the accordo on the apprenticeship (PDF pp. 191-192), the sickness of the apprentices. | corrected | The bundle gave the apprentices the ordinary 100% for 180 days; art. 17 integrates at most 12 days a year without a hospital stay, and treats a hospital stay as the ordinary sickness. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Artt. 266 and 268 (PDF p. 151, text layer): the fixed terms EASI covers. | corrected | 'Superiore a 12 mesi' was written as at least 13 months, which left out a term of 12 months and some days: it is more than 12. |
 
 ## Salary table
 

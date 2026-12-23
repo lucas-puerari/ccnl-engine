@@ -12,6 +12,7 @@ import pytest
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.employment.fact.inputs import WeeklyHours
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.events import (
     LeaveTakenEvent,
     PollingDutyEvent,
@@ -46,13 +47,18 @@ def _taken(days: str, bucket: LeaveBucket = LeaveBucket.FERIE) -> LeaveTakenEven
 
 
 def _request(
-    *events: object, average: str = "1000.01", half_time: bool = False
+    *events: object,
+    average: str = "1000.01",
+    half_time: bool = False,
+    days: str | None = None,
+    level: str = "OV1",
 ) -> PeriodCalculationRequest:
     return cast(
         "PeriodCalculationRequest",
         SimpleNamespace(
-            level_code="OV1",
+            level_code=level,
             agreed_diaria_average=Decimal(average),
+            agreed_diaria_days=None if days is None else Decimal(days),
             events=events,
             weekly_hours=WeeklyHours(Decimal(20)) if half_time else None,
             full_time_weekly_hours=WeeklyHours(Decimal(40)) if half_time else None,
@@ -127,6 +133,29 @@ def test_a_day_is_a_26th_and_an_hour_a_168th() -> None:
     assert _added(_pay(_CCNL, _request(*events))) == [Decimal("151.10")]
     assert _added(_pay(_CCNL, _request(*events, half_time=True))) == [Decimal("186.82")]
     assert _added(_pay(_CCNL, _request(_taken("3")))) == [Decimal("57.69")]
+
+
+def test_the_days_without_an_event_are_stated() -> None:
+    """Two holidays: 2 x 500.005 / 26 = 38.46; with three of ferie 5 / 26 = 96.15."""
+    assert _added(_pay(_CCNL, _request(days="2"))) == [Decimal("38.46")]
+    assert _added(_pay(_CCNL, _request(_taken("3"), days="2"))) == [Decimal("96.15")]
+    assert _pay(_CCNL, _request(days="0")) is _CHAIN
+
+
+def test_the_days_of_a_level_without_a_diaria_are_rejected() -> None:
+    """Level 4 has no agreed diaria; zero days state none."""
+    with pytest.raises(InvalidInputError) as raised:
+        _pay(_CCNL, _request(average="0", days="1", level="4"))
+
+    assert str(raised.value) == (
+        "level 4 of commercio-confcommercio has no agreed diaria "
+        "that is part of the pay"
+    )
+    assert raised.value.field == "PeriodFacts.agreed_diaria_days"
+    assert raised.value.feature == "travel_allowance"
+    share = SimpleNamespace(**vars(_request(days="0", level="4")))
+    share.agreed_diaria_average = None
+    assert _pay(_CCNL, cast("PeriodCalculationRequest", share)) is _CHAIN
 
 
 def test_no_day_no_share_or_no_divisor_adds_nothing() -> None:

@@ -63,6 +63,14 @@ class PeriodFacts:
             Leave it out of ``commission_average``; zero states no diaria
             fissa, or one still paid on the days of absence.  ``None`` is unknown:
             those runs pay none of it, with a notice.
+        agreed_diaria_days: Paid days of the month without the diaria fissa
+            that no event states, on which the same part of its average is
+            pay, a 26th of the month each (Commercio arts. 213 and 214): the
+            weekday holidays not spent travelling, the union permits and
+            assemblies, the working days at a poll, the leaves for a death or
+            serious illness in the family or for a marriage; not the days
+            inside another absence.  ``None`` is unknown: a regular run with
+            an average pays none, with a notice; zero states none.
         service_percentage_pay: Gross percentage of service received in the
             month by a worker the CCNL pays by it (Pubblici esercizi arts.
             166-179, role ``percentualista``), overtime and holidays
@@ -127,6 +135,7 @@ class PeriodFacts:
     commission_average: Decimal | None = None
     commission_fixed_part: Decimal | None = None
     agreed_diaria_average: Decimal | None = None
+    agreed_diaria_days: Decimal | None = None
     service_percentage_pay: Decimal | None = None
     presence_days: int | None = None
     site_presence_days: int | None = None
@@ -175,6 +184,7 @@ class PeriodFacts:
             "commission_average",
             "commission_fixed_part",
             "agreed_diaria_average",
+            "agreed_diaria_days",
             "service_percentage_pay",
         ):
             require_decimal(

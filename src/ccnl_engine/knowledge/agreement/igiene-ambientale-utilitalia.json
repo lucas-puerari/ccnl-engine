@@ -1636,36 +1636,45 @@
                   },
                   "extraction": {
                     "method": "ai",
-                    "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T22:26:43Z",
                     "effective_from": "2026-01-01",
-                    "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T22:26:43Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-igiene-ambientale-utilitalia-tables"
-                  }
+                    "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
+                  },
+                  "transformation": "'per 13 mensilità': paid in the 13th (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th."
                 }
               }
             ]
           },
-          "months_per_year": 12,
+          "months_per_year": 13,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. d - Retribuzione globale",
+              "quote": "d) l'EDR di cui all'Accordo interconfederale 31 luglio 1992, pari a euro 10,33 per 13 mensilità."
             },
+            "transformation": "Thirteen payments (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         },
@@ -1684,21 +1693,29 @@
           "months_per_year": 12,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
+              "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         }
@@ -1940,36 +1957,45 @@
                   },
                   "extraction": {
                     "method": "ai",
-                    "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T22:26:43Z",
                     "effective_from": "2026-01-01",
-                    "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T22:26:43Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-igiene-ambientale-utilitalia-tables"
-                  }
+                    "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
+                  },
+                  "transformation": "'per 13 mensilità': paid in the 13th (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th."
                 }
               }
             ]
           },
-          "months_per_year": 12,
+          "months_per_year": 13,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. d - Retribuzione globale",
+              "quote": "d) l'EDR di cui all'Accordo interconfederale 31 luglio 1992, pari a euro 10,33 per 13 mensilità."
             },
+            "transformation": "Thirteen payments (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         },
@@ -1988,21 +2014,29 @@
           "months_per_year": 12,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
+              "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         }
@@ -2244,36 +2278,45 @@
                   },
                   "extraction": {
                     "method": "ai",
-                    "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T22:26:43Z",
                     "effective_from": "2026-01-01",
-                    "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T22:26:43Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-igiene-ambientale-utilitalia-tables"
-                  }
+                    "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
+                  },
+                  "transformation": "'per 13 mensilità': paid in the 13th (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th."
                 }
               }
             ]
           },
-          "months_per_year": 12,
+          "months_per_year": 13,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. d - Retribuzione globale",
+              "quote": "d) l'EDR di cui all'Accordo interconfederale 31 luglio 1992, pari a euro 10,33 per 13 mensilità."
             },
+            "transformation": "Thirteen payments (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         },
@@ -2292,21 +2335,29 @@
           "months_per_year": 12,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
+              "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         }
@@ -2548,36 +2599,45 @@
                   },
                   "extraction": {
                     "method": "ai",
-                    "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T22:26:43Z",
                     "effective_from": "2026-01-01",
-                    "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T22:26:43Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-igiene-ambientale-utilitalia-tables"
-                  }
+                    "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
+                  },
+                  "transformation": "'per 13 mensilità': paid in the 13th (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th."
                 }
               }
             ]
           },
-          "months_per_year": 12,
+          "months_per_year": 13,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. d - Retribuzione globale",
+              "quote": "d) l'EDR di cui all'Accordo interconfederale 31 luglio 1992, pari a euro 10,33 per 13 mensilità."
             },
+            "transformation": "Thirteen payments (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         },
@@ -2596,21 +2656,29 @@
           "months_per_year": 12,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
+              "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         }
@@ -2852,36 +2920,45 @@
                   },
                   "extraction": {
                     "method": "ai",
-                    "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T22:26:43Z",
                     "effective_from": "2026-01-01",
-                    "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T22:26:43Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-igiene-ambientale-utilitalia-tables"
-                  }
+                    "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
+                  },
+                  "transformation": "'per 13 mensilità': paid in the 13th (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th."
                 }
               }
             ]
           },
-          "months_per_year": 12,
+          "months_per_year": 13,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. d - Retribuzione globale",
+              "quote": "d) l'EDR di cui all'Accordo interconfederale 31 luglio 1992, pari a euro 10,33 per 13 mensilità."
             },
+            "transformation": "Thirteen payments (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         },
@@ -2900,21 +2977,29 @@
           "months_per_year": 12,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
+              "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         }
@@ -3126,36 +3211,45 @@
                   },
                   "extraction": {
                     "method": "ai",
-                    "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T22:26:43Z",
                     "effective_from": "2026-01-01",
-                    "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T22:26:43Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-igiene-ambientale-utilitalia-tables"
-                  }
+                    "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
+                  },
+                  "transformation": "'per 13 mensilità': paid in the 13th (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th."
                 }
               }
             ]
           },
-          "months_per_year": 12,
+          "months_per_year": 13,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. d - Retribuzione globale",
+              "quote": "d) l'EDR di cui all'Accordo interconfederale 31 luglio 1992, pari a euro 10,33 per 13 mensilità."
             },
+            "transformation": "Thirteen payments (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         },
@@ -3174,21 +3268,29 @@
           "months_per_year": 12,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
+              "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         }
@@ -3400,36 +3502,45 @@
                   },
                   "extraction": {
                     "method": "ai",
-                    "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T22:26:43Z",
                     "effective_from": "2026-01-01",
-                    "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T22:26:43Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-igiene-ambientale-utilitalia-tables"
-                  }
+                    "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
+                  },
+                  "transformation": "'per 13 mensilità': paid in the 13th (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th."
                 }
               }
             ]
           },
-          "months_per_year": 12,
+          "months_per_year": 13,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. d - Retribuzione globale",
+              "quote": "d) l'EDR di cui all'Accordo interconfederale 31 luglio 1992, pari a euro 10,33 per 13 mensilità."
             },
+            "transformation": "Thirteen payments (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         },
@@ -3448,21 +3559,29 @@
           "months_per_year": 12,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
+              "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         }
@@ -3674,36 +3793,45 @@
                   },
                   "extraction": {
                     "method": "ai",
-                    "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T22:26:43Z",
                     "effective_from": "2026-01-01",
-                    "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T22:26:43Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-igiene-ambientale-utilitalia-tables"
-                  }
+                    "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
+                  },
+                  "transformation": "'per 13 mensilità': paid in the 13th (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th."
                 }
               }
             ]
           },
-          "months_per_year": 12,
+          "months_per_year": 13,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. d - Retribuzione globale",
+              "quote": "d) l'EDR di cui all'Accordo interconfederale 31 luglio 1992, pari a euro 10,33 per 13 mensilità."
             },
+            "transformation": "Thirteen payments (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         },
@@ -3722,21 +3850,29 @@
           "months_per_year": 12,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
+              "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         }
@@ -3948,36 +4084,45 @@
                   },
                   "extraction": {
                     "method": "ai",
-                    "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T22:26:43Z",
                     "effective_from": "2026-01-01",
-                    "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T22:26:43Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-igiene-ambientale-utilitalia-tables"
-                  }
+                    "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
+                  },
+                  "transformation": "'per 13 mensilità': paid in the 13th (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th."
                 }
               }
             ]
           },
-          "months_per_year": 12,
+          "months_per_year": 13,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. d - Retribuzione globale",
+              "quote": "d) l'EDR di cui all'Accordo interconfederale 31 luglio 1992, pari a euro 10,33 per 13 mensilità."
             },
+            "transformation": "Thirteen payments (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         },
@@ -3996,21 +4141,29 @@
           "months_per_year": 12,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
+              "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         }
@@ -4222,36 +4375,45 @@
                   },
                   "extraction": {
                     "method": "ai",
-                    "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T22:26:43Z",
                     "effective_from": "2026-01-01",
-                    "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T22:26:43Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-igiene-ambientale-utilitalia-tables"
-                  }
+                    "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
+                  },
+                  "transformation": "'per 13 mensilità': paid in the 13th (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th."
                 }
               }
             ]
           },
-          "months_per_year": 12,
+          "months_per_year": 13,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. d - Retribuzione globale",
+              "quote": "d) l'EDR di cui all'Accordo interconfederale 31 luglio 1992, pari a euro 10,33 per 13 mensilità."
             },
+            "transformation": "Thirteen payments (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         },
@@ -4270,21 +4432,29 @@
           "months_per_year": 12,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
+              "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         }
@@ -4496,36 +4666,45 @@
                   },
                   "extraction": {
                     "method": "ai",
-                    "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T22:26:43Z",
                     "effective_from": "2026-01-01",
-                    "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T22:26:43Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-igiene-ambientale-utilitalia-tables"
-                  }
+                    "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
+                  },
+                  "transformation": "'per 13 mensilità': paid in the 13th (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th."
                 }
               }
             ]
           },
-          "months_per_year": 12,
+          "months_per_year": 13,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. d - Retribuzione globale",
+              "quote": "d) l'EDR di cui all'Accordo interconfederale 31 luglio 1992, pari a euro 10,33 per 13 mensilità."
             },
+            "transformation": "Thirteen payments (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         },
@@ -4544,21 +4723,29 @@
           "months_per_year": 12,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
+              "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         }
@@ -4770,36 +4957,45 @@
                   },
                   "extraction": {
                     "method": "ai",
-                    "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T22:26:43Z",
                     "effective_from": "2026-01-01",
-                    "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T22:26:43Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-igiene-ambientale-utilitalia-tables"
-                  }
+                    "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
+                  },
+                  "transformation": "'per 13 mensilità': paid in the 13th (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th."
                 }
               }
             ]
           },
-          "months_per_year": 12,
+          "months_per_year": 13,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. d - Retribuzione globale",
+              "quote": "d) l'EDR di cui all'Accordo interconfederale 31 luglio 1992, pari a euro 10,33 per 13 mensilità."
             },
+            "transformation": "Thirteen payments (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         },
@@ -4818,21 +5014,29 @@
           "months_per_year": 12,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
+              "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         }
@@ -5044,36 +5248,45 @@
                   },
                   "extraction": {
                     "method": "ai",
-                    "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T22:26:43Z",
                     "effective_from": "2026-01-01",
-                    "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T22:26:43Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-igiene-ambientale-utilitalia-tables"
-                  }
+                    "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
+                  },
+                  "transformation": "'per 13 mensilità': paid in the 13th (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th."
                 }
               }
             ]
           },
-          "months_per_year": 12,
+          "months_per_year": 13,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. d - Retribuzione globale",
+              "quote": "d) l'EDR di cui all'Accordo interconfederale 31 luglio 1992, pari a euro 10,33 per 13 mensilità."
             },
+            "transformation": "Thirteen payments (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         },
@@ -5092,21 +5305,29 @@
           "months_per_year": 12,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
+              "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         }
@@ -5318,36 +5539,45 @@
                   },
                   "extraction": {
                     "method": "ai",
-                    "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T22:26:43Z",
                     "effective_from": "2026-01-01",
-                    "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T22:26:43Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-igiene-ambientale-utilitalia-tables"
-                  }
+                    "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
+                  },
+                  "transformation": "'per 13 mensilità': paid in the 13th (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th."
                 }
               }
             ]
           },
-          "months_per_year": 12,
+          "months_per_year": 13,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. d - Retribuzione globale",
+              "quote": "d) l'EDR di cui all'Accordo interconfederale 31 luglio 1992, pari a euro 10,33 per 13 mensilità."
             },
+            "transformation": "Thirteen payments (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         },
@@ -5366,21 +5596,29 @@
           "months_per_year": 12,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
+              "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         }
@@ -5592,36 +5830,45 @@
                   },
                   "extraction": {
                     "method": "ai",
-                    "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T22:26:43Z",
                     "effective_from": "2026-01-01",
-                    "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T22:26:43Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-igiene-ambientale-utilitalia-tables"
-                  }
+                    "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
+                  },
+                  "transformation": "'per 13 mensilità': paid in the 13th (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th."
                 }
               }
             ]
           },
-          "months_per_year": 12,
+          "months_per_year": 13,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. d - Retribuzione globale",
+              "quote": "d) l'EDR di cui all'Accordo interconfederale 31 luglio 1992, pari a euro 10,33 per 13 mensilità."
             },
+            "transformation": "Thirteen payments (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         },
@@ -5640,21 +5887,29 @@
           "months_per_year": 12,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
+              "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         }
@@ -5867,36 +6122,45 @@
                   },
                   "extraction": {
                     "method": "ai",
-                    "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-22T22:26:43Z",
                     "effective_from": "2026-01-01",
-                    "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-22T22:26:43Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-igiene-ambientale-utilitalia-tables"
-                  }
+                    "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
+                  },
+                  "transformation": "'per 13 mensilità': paid in the 13th (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th."
                 }
               }
             ]
           },
-          "months_per_year": 12,
+          "months_per_year": 13,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. d - Retribuzione globale",
+              "quote": "d) l'EDR di cui all'Accordo interconfederale 31 luglio 1992, pari a euro 10,33 per 13 mensilità."
             },
+            "transformation": "Thirteen payments (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         },
@@ -5915,21 +6179,29 @@
           "months_per_year": 12,
           "apprenticeship_pct_relevant": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aspx-c-551",
-                "title": "ccnl-aspx-c-551",
-                "kind": "rivista",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Tabella retributiva"
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
+              "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-22T22:26:43Z",
+              "effective_from": "2020-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T22:26:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth"
             }
           }
         }
@@ -5961,7 +6233,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551",
     "verification_status": "unverified",
-    "source_hash": "4662c7841a304585c82c128b4f626b8c74045039a9b53ea2137fc35556dfa280",
+    "source_hash": "9c5a45e2433f152fac1bc1980506744a0773475681236126a9daf5a4e5e487cb",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -8249,6 +8521,28 @@
         ],
         "findings": [
           "Ordinary regime by level group (J-5, 6-Q) and 10 years; the 2016 regime by service for the companies that applied that CCNL; 8 days for a worker meeting the old-age pension requirements."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-igiene-ambientale-utilitalia-edr-thirteenth",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 27 c. 4 and its Chiarimento a verbale (PDF pp. 91-92) and art. 31 (p. 101) of the testo consolidato of 9 December 2025: the payments a year of the EDR and of the indennità integrativa, for the 16 levels.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+            "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+          }
+        ],
+        "findings": [
+          "The EDR of 10.33 was stored with 12 payments a year: art. 27 c. 4 lett. d says 13 and art. 31 lett. A leaves only the indennità integrativa out of the thirteenth. Every level now has it there.",
+          "The indennità integrativa keeps its 12 payments (art. 27 c. 4 lett. c) and the fourteenth has neither (art. 31 lett. B)."
         ]
       }
     ]

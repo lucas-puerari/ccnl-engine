@@ -57,11 +57,11 @@ def integration_target(
     target = _ZERO
     bands = rules.integration_bands
     for band, after in zip(bands, (*bands[1:], None), strict=True):
-        start = max(first, injury_on + timedelta(days=band.day_from))
+        start = max(first, band.starts_on(injury_on))
         end = (
             last
             if after is None
-            else min(last, injury_on + timedelta(days=after.day_from - 1))
+            else min(last, after.starts_on(injury_on) - timedelta(days=1))
         )
         target += band.rate * pay.owed(start, end)
     return target
@@ -76,8 +76,7 @@ def tops_up(rules: InjuryRules, injury_on: date, day: date) -> bool:
         before (Commercio art. 193: none after the 180th day); ``True``
         otherwise.
     """
-    offset = (day - injury_on).days
-    held = [b for b in rules.integration_bands if b.day_from <= offset]
+    held = [b for b in rules.integration_bands if b.starts_on(injury_on) <= day]
     return not held or held[-1].rate > 0
 
 

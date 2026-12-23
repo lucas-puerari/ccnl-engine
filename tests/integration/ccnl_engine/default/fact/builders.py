@@ -995,6 +995,16 @@ def _diaria_ferie(average: Decimal | None) -> PeriodInput:
     return _operatore(PeriodFacts(events=(ferie,), agreed_diaria_average=average))
 
 
+def _diaria_days(days: Decimal | None) -> PeriodInput:
+    """Return the March run of an operatore with an average diaria.
+
+    Returns:
+        The run, the days without the diaria that no event states given.
+    """
+    facts = PeriodFacts(agreed_diaria_average=Decimal(1000), agreed_diaria_days=days)
+    return _operatore(facts)
+
+
 def _polling_duty(rest: bool | None) -> PeriodInput:
     """Return the March run of a Commercio level 4 at a polling station.
 
@@ -1349,6 +1359,9 @@ def sickness_cases[C](
         ),
         "PeriodFacts.agreed_diaria_average": (
             case(_diaria_ferie(Decimal(1000)), _diaria_ferie(None)),
+        ),
+        "PeriodFacts.agreed_diaria_days": (
+            case(_diaria_days(Decimal(2)), _diaria_days(None)),
         ),
         "BoardTakenEvent.live_in_charged": tuple(
             case(_live_in(charged), _live_in(None), "live_in_charged")

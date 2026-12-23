@@ -56,6 +56,15 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "agreed_diaria_average notice that does not block; "
         "zero states no diaria fissa; a level without one rejects an average",
     ),
+    "PeriodFacts.agreed_diaria_days": requires_fact(
+        "base_salary",
+        "facts.agreed_diaria_days",
+        _PERIOD_REPORTED,
+        "unknown paid days without the diaria that no event states (the weekday "
+        "holidays, the union permits): a regular run with an average diaria pays "
+        "none of them, with a provisional agreed_diaria_days notice that does "
+        "not block; a level without an agreed diaria rejects days",
+    ),
     "PeriodFacts.service_percentage_pay": requires_fact(
         "base_salary",
         "facts.service_percentage_pay",
