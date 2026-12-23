@@ -113,6 +113,10 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | The standby of the definitive text (Title III art. 6, pp. 118-119): the travel after a call and the managers. | corrected | The travel after a call was neither paid nor asked for, and a manager was paid the standby of the level without a notice. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The yearly element of the monthly pay of the definitive text (Title IV art. 3, transitional rule, p. 132). | corrected | The 11 hours and 10 minutes of December of the workers in force at the end of 2008 were neither paid nor asked for. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The allowance for handling cash of the definitive text (Title IV art. 11, p. 136). | corrected | The allowance was neither paid nor asked for. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The marriage leave and the ten hours of L. 106/2025 (Section four, Title VI art. 3 and Title VII art. 12, pp. 161 and 182-183). | corrected | The INPS part of the marriage leave of an operaio and of the ten hours of L. 106/2025 was not offset. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The increase in the high mountains and underground, the pay of the travel time and the limit in an illness away (Section four, Title I art. 7, pp. 56-57). | corrected | Hours of travel outside the working hours were paid nothing, with no word on it.<br>The 10% increase and the ten days of illness away were not applied. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The piecework (Section four, Title IV art. 2, pp. 128-131) the premiums of a pieceworker (p. 121), the indirect works of the steel crews and the pay of an absent member (Title II arts. 7 and 9, pp. 76-77). | corrected | A piecework profit under the minimum was paid as stated, with no word on it. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The passages of level by the months at it (Section four, Title II art. 1 point 1.2, p. 68). | corrected | A worker past the months of a passage was paid at the level before with no word on it. |
 
 ## Salary table
 
