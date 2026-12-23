@@ -866,7 +866,50 @@
           "review_id": "2026-12-23-ai-aziende-termali-federterme-pay-items"
         }
       }
-    }
+    },
+    "renewals": [
+      {
+        "signed_on": "2024-10-08",
+        "tables_from": "2024-10-01",
+        "source": {
+          "source_document": {
+            "document_id": "aziende-termali-federterme-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro per i lavoratori dipendenti delle aziende termali - Codice CNEL K461 - 8 ottobre 2024",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "published_on": "2024-10-08",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          },
+          "page": "69",
+          "section": "Art. 82 - Minimi tabellari, colonna 10/2024",
+          "quote": "1° SA 1.736,72 240,00 375,00 112,50 65,63 65,63 65,63 65,63 2.111,72"
+        },
+        "minimum_before": {
+          "1SA": "1736.72",
+          "1SB": "1628.08",
+          "1": "1476.11",
+          "2": "1208.38",
+          "3": "1013.01",
+          "4S": "955.14",
+          "4": "926.20",
+          "5": "824.69",
+          "6": "723.72"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "aziende-termali-federterme-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro per i lavoratori dipendenti delle aziende termali - Codice CNEL K461 - 8 ottobre 2024",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "published_on": "2024-10-08",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          },
+          "page": "69",
+          "section": "Art. 82 - Minimi tabellari, prima colonna \"A regime €/mese\"",
+          "quote": "5° 824,69 114,00 178,13 53,44 31,17 31,17 31,17 31,17 1.002,82"
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -3686,7 +3729,7 @@
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "1b8fdc7b9f378cce0a2091e477bec3f15d066d126e450c2a9a9101ac6597807e",
+    "source_hash": "0ffb90502ca88d5b9411dcf79b60c69af4cf20244ed562b39fcc43dbd3b2fcb2",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -6985,6 +7028,28 @@
           "Added: art. 30 III names \"malattia od infortunio\"; the patron saint's day was raised to the normal pay in a sickness and a maternity leave, not in an injury.",
           "Corrected: the patron saint's day of a sickness was measured on the net pay; art. 30 III says \"retribuzione normale\", where arts. 44 and 46 say net.",
           "Open: the text does not say how the days of a relapse add up to months; 180 days are kept and the other reading is in the notes."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-aziende-termali-federterme-renewal-2024",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 82 (PDF p. 69) and the opening of the agreement (p. 2): the minimo before the renewal of 8 October 2024, against L. 199/2025 art. 1 c. 7 and Agenzia delle Entrate circ. 2/E of 24 February 2026, par. 1.",
+        "checked": [
+          "parameters.renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "Added: the first column of art. 82 is the minimo before the renewal, signed 'Addì 8 ottobre 2024, in Roma' (p. 2). The increase inside the minimo was not measured: in 2026 a worker with an income of 33,000 or less in 2025 paid the ordinary tax on it and not the 5%.",
+          "Every tranche of that renewal counts, the one of October 2024 too: the circular taxes at 5% what is paid in 2026 'ancorché la loro erogazione sia iniziata precedentemente'. The tranches are the only increases of the minimo. The contingenza and the EDR do not change with it, and the seniority increments and the allowances stay out."
         ]
       }
     ]
