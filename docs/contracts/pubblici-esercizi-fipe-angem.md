@@ -109,6 +109,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | Overtime and premiums in the TFR base: Articolo 217 - Trattamento di fine rapporto (p. 147). | corrected | Every overtime and premium stayed out of the TFR base, with a notice that the clause was not read.<br>Art. 217 names neither overtime nor premiums (c. 5 left out the scatti only, from 1 January 2018 to 31 October 2021) and c. 2 sends the calculation to L. 297/1982, so art. 2120 c. 2 c.c. decides: every sum paid 'a titolo non occasionale' is in, regular overtime too. The part-time bands of arts. 79 and 82 have their own rule. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 11 c. 6 of the 2018 text (PDF p. 27) and the guarantee element of the renewal of 5 June 2024 (art. 13 c. 10, p. 7). | corrected | Art. 11 c. 6 of the 2018 text (page image, PDF p. 27) keeps the premio di risultato from the seasonal businesses: the guarantee element of November 2027 was paid to them and no longer is, unless a local agreement is stated. Level 4: 140 before, nothing now. The stabilimenti balneari, which art. 240 c. 3 leaves out of art. 95, keep it. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 144 and 145 of the 2018 text, on the page images (PDF pp. 110-112). | corrected | The fine for an unjustified absence stops at the three hours of every fine too, by the general criterion: art. 144 c. 7 a) names those absences among the cases of its own fine and art. 145 c. 2 does not set the cap aside. Level 4 in March 2026, five days: 31.78 before, 28.83 now; six days and more, which had the four hours of the law alone, 28.83 too. Up to four days nothing changes. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Regulation of Fondo Est, arts. 3, 4.1 and 4.2, on the contribution in a month without pay. | corrected | A month of 2026 wholly in an unpaid leave charged the employer 12.0 EUR and the 10% of solidarity. Nothing is due: the regulation suspends the contribution. |
 
 ## Salary table
 
@@ -331,6 +332,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `pension_fund_contribution` applies; the run takes the engine code path.
 
     **Remediation:** Resolved: the extra deduction is an input of the enrolment.
+
+!!! note "inps_minimum_extra_month · inps_employee · impact unknown · resolved"
+    A thirteenth or a fourteenth paid by a run of its own is contributed on its pay, and the ordinary run of the same month is still raised to the minimum daily pay of D.L. 463/1983 art. 7 c. 1 when it is below it. No source found says for every employee whether the extra month counts toward the minimum of the month it is paid in. Reading not taken: it counts, as INPS circ. 196/1995 says for the Fondo Volo, so all or part of the raise of the ordinary run is not due and the contributions shown are too high. The base of the run of the extra month is the same in both readings. Largest difference measured in 2026 (full time, no apprentices): sistemazioni-idraulico-forestali-impiegati level I1, June and December, 438 euros of base each, 38.72 for the worker and 112.26 for the employer.
+
+    **Applies when:** `inps_employee` applies; the run takes the engine code path.
+
+    **Remediation:** Closed as a declared reading, not by a source: general criterion for a silent text. The run of the extra month and the raised ordinary run carry the notice inps_minimum_base_extra_month, which does not block. An INPS text for every employee that counts the extra month in its month would lower the raise of the ordinary run. An adjustment and the ratei settled at termination stay blocked, since there the reading can move the base of the run.
 
 ### Without monetary impact
 

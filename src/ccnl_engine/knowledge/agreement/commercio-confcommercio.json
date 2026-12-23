@@ -830,6 +830,7 @@
         },
         "alternative_extra_months": true,
         "alternative_tfr": true,
+        "suspended_in_unpaid_leave": true,
         "provenance": {
           "status": "derived",
           "location": {
@@ -843,7 +844,7 @@
             "page": "17",
             "quote": "A decorrere dal 1°aprile 2025 il contributo obbligatorio a favore del Fondo è incrementato di euro 3,00 mensile, a carico del datore di lavoro. [...] l'azienda che ometta il versamento delle suddette quote è tenuta ad erogare al lavoratore un elemento distinto della retribuzione non assorbibile di importo pari ad euro 16,00 lordi, da corrispondere per 14 mensilità e che rientra nella retribuzione di fatto, di cui all'art. 208."
           },
-          "transformation": "Also: CCNL Terziario Distribuzione e Servizi (Confcommercio), Testo Unico 30 luglio 2019, p. 102: per il personale assunto a tempo pieno, 10 euro mensili per ciascun iscritto, con decorrenza dal 1° settembre 2005; ... A decorrere dal 1° giugno 2011 il contributo obbligatorio a favore del Fondo è incrementato di euro 1,00 mensile, a carico del lavoratore. A decorrere dal 1° gennaio 2012 il contributo obbligatorio a favore del Fondo è incrementato di euro 1,00 mensile, a carico del lavoratore. Art. 57 of the 2026 text (PDF p. 75): 'gli apprendisti rispondono ai requisiti di iscrivibilità al Fondo di Assistenza Sanitaria Integrativa di categoria (EST)': the professionalising apprenticeship is a contract a tempo indeterminato (art. 41 D.Lgs. 81/2015), so an apprentice counts as permanent for art. 106 (apprentices_permanent). The operatori di vendita (OV1, OV2) are enrolled too: art. 106 leaves out the quadri alone, and the protocollo aggiuntivo of the operatori di vendita (2026 text, PDF p. 491) applies to them 'Tutti gli articoli compresi nel presente CCNL escluso quanto espressamente previsto dal presente protocollo aggiuntivo', which has no health fund of its own. The 10 euro start on 1 January 2014, when the quota of the part-time workers (7 euro) was made equal to that of the full-time ones.",
+          "transformation": "Also: CCNL Terziario Distribuzione e Servizi (Confcommercio), Testo Unico 30 luglio 2019, p. 102: per il personale assunto a tempo pieno, 10 euro mensili per ciascun iscritto, con decorrenza dal 1° settembre 2005; ... A decorrere dal 1° giugno 2011 il contributo obbligatorio a favore del Fondo è incrementato di euro 1,00 mensile, a carico del lavoratore. A decorrere dal 1° gennaio 2012 il contributo obbligatorio a favore del Fondo è incrementato di euro 1,00 mensile, a carico del lavoratore. Art. 57 of the 2026 text (PDF p. 75): 'gli apprendisti rispondono ai requisiti di iscrivibilità al Fondo di Assistenza Sanitaria Integrativa di categoria (EST)': the professionalising apprenticeship is a contract a tempo indeterminato (art. 41 D.Lgs. 81/2015), so an apprentice counts as permanent for art. 106 (apprentices_permanent). The operatori di vendita (OV1, OV2) are enrolled too: art. 106 leaves out the quadri alone, and the protocollo aggiuntivo of the operatori di vendita (2026 text, PDF p. 491) applies to them 'Tutti gli articoli compresi nel presente CCNL escluso quanto espressamente previsto dal presente protocollo aggiuntivo', which has no health fund of its own. The 10 euro start on 1 January 2014, when the quota of the part-time workers (7 euro) was made equal to that of the full-time ones. suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share and the share of the worker with it (FAQ of the fund: 'va sospeso sia il contributo ordinario che quello a carico dipendente'); an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them.",
           "note": "Employer share 13 EUR from 1 April 2025 (10 + 3), worker share 2 EUR; the observed payslip p17 (January 2026) prints 'contributo fondo EST' 2.00 and 'c/ditta' 13.00. The element is dated 'dal mese successivo alla data di sottoscrizione' of an earlier CCNL whose signature date was not identified: its valid_from is floored to the Testo Unico of 30 July 2019, before every period the bundle computes. The one-off 30 EUR of a first enrolment is not modelled.",
           "extraction": {
             "review_id": "2026-12-17-ai-commercio-confcommercio-apprentice-est",
@@ -5146,7 +5147,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "6f060b3343801a86f49bb9a119caf5e7b8a46528a2ce700e39745e9bfa58465e",
+    "source_hash": "7ac41e54ec1cca89d9614bf495848859fcd2d27dffe3d4e9c90e229deac2d878",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11539,6 +11540,39 @@
         "findings": [
           "Every overtime and premium stayed out of the TFR base, with a notice that the clause was not read.",
           "Overtime is out. Of the premiums on ordinary hours the list names the 'lavoro festivo' alone, so the holiday band (art. 158) is out by its own value; night work (art. 154), Sunday work (art. 156) and the weekly rest day (art. 159) are not in the list, and art. 2120 c. 2 c.c. puts them in when regular."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-commercio-confcommercio-fondo-est-unpaid-leave",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Regulation of Fondo Est, arts. 3, 4.1 and 4.2, on the contribution in a month without pay.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds fondo_est"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondoest.it/public/uploads/2026-11-26/Regolamento-delle-attivit%C3%A0-2027.pdf",
+            "sha256": "813e3b864457858332fa60489b58e3e67d85f7fd5937eca2ce322d7871033e6a"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/2023-06-21/Circ-3-23-Modifiche-Regolamento-Attivit%C3%A0.pdf",
+            "sha256": "84653f4cc7f0b2ee97f6c4b1fd4f4f600793af808bca9ca85cd6efda9b9c28fb"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/files/circolare%202.16%20mod.%20Regolamento%20+%20all..pdf",
+            "sha256": "58d46b88bb99079e1d0bfd7b5c28beda31a75f6845e7040cd77aebe6bd0b5d96"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/files/CIRCOLARE_2_2010%20-%20Versamento%20volontario.pdf",
+            "sha256": "d309e2e86a79c14dce16c49a25df3e3f1e27fce74316fc8879368b822d0858fa"
+          }
+        ],
+        "findings": [
+          "A month of 2026 wholly in an unpaid leave charged the employer 13.0 EUR and the 10% of solidarity, and the worker 2.0 EUR. Nothing is due: the regulation suspends the contribution."
         ]
       },
       {

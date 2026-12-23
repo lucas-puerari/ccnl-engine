@@ -841,11 +841,13 @@
         "section": "Art. 57"
       },
       "discriminant": "full_pay",
-      "rule": "ccnl/metalmeccanico-confapi:maternity",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement maternity/full_pay per Art. 57 and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_whole_leave_maternity_text.py::test_a_late_birth_is_topped_up_to_its_end[metalmeccanico-confapi]"
+      ],
+      "remediation": "100% for the whole compulsory leave, a late birth included."
     },
     {
       "id": "night_work_night_25_35",

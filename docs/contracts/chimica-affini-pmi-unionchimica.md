@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-02-23 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2028-12-01 |
 
 ## Review history
@@ -71,6 +71,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | Tabelle retributive Chimica - Concia of the ipotesi of 23 February 2026 (PDF p. 18), every level at the five tranches. | confirmed | All 40 values match the minimo of 31/12/2025 plus the tranches of 01/01/2026, 01/04/2027, 01/12/2027, 01/06/2028 and 01/12/2028.<br>The 'aumento a regime' column is off by a cent on A, B, F and H against the sum of the tranches: a rounding of the text; the tranches govern. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Artt. 17, 21 and 62 of the text of 2010 (PDF pp. 146, 149, 261) and art. 45 of the ipotesi of 23 February 2026 (PDF p. 11), read on the page images. | corrected | Art. 45, from 1 January 2026: 90 more days of comporto for a certified disability, without pay; they were past the comporto.<br>Art. 17, note: the maggiorazioni of the quadri are a share of the monthly pay over 165; they were on 175.<br>Art. 21 C: 27 days of ferie for impiegati and quadri hired by 31 July 1990; they had 25.<br>Art. 62: one month of notice at the end of an apprenticeship; the band of the level applied. The month of a withdrawal during the training stays open.<br>Not modelled: the seniority the 90 days of art. 45 stop for every institute. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Artt. 11, 21 and 62 of the text of 2010 (PDF pp. 56, 149-150, 261) and the cover and artt. 62 and 77 of the ipotesi of 23 February 2026 (PDF pp. 1, 15, 17). | corrected | Art. 11 puts impiegati and operai in B, C and D, and the qualifica speciale in C and D; the file reserved B and C to operai and D to impiegati.<br>Art. 62 as renewed has no date of its own: with art. 77 the month added after a training starts on 1 January 2026; it started on 23 February.<br>Not read: allegato 10 of the CCNL of 5 October 2006, named by the Concia note of art. 21. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 24 and 45 (PDF pp. 160, 161 and 209, page images), on the daily quota of a sick or injured day. | corrected | The sick day followed the hours of the month: it goes to the daily pay of art. 24, 1/25. |
 
 ## Salary table
 

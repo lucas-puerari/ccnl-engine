@@ -42,6 +42,7 @@ from ccnl_engine.pension_fund.decision.services import pension_terms
 from ccnl_engine.period.step.input.projection import upcoming_adjustments
 from ccnl_engine.period.step.input.terms import (
     availability_terms,
+    event_hourly_terms,
     presence_terms,
     standby_terms,
     travel_terms,
@@ -52,7 +53,6 @@ from ccnl_engine.severance.provision.services import tfr_treasury_fund
 from ccnl_engine.sickness.services import sickness_terms
 from ccnl_engine.termination.notice.services import notice_terms
 from ccnl_engine.variable_pay.benefit.handlers import fringe_threshold_of
-from ccnl_engine.working_time.hourly.services import hourly_terms
 from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
 
 if TYPE_CHECKING:
@@ -105,7 +105,7 @@ def variable_events(
             request, ctx.withholding_agent, ctx.contract.year_rules.irpef_brackets
         ),
         overtime_bands=CCNLOvertimeBands.of_run(ctx),
-        hourly=hourly_terms(ctx),
+        hourly=event_hourly_terms(ctx),
         sickness=sickness_terms(ctx),
         insured=insured_terms(ctx),
         travel_allowance=var_pay.travel_allowance,

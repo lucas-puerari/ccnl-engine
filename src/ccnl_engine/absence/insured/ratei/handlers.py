@@ -21,6 +21,7 @@ from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
+    from collections.abc import Iterable
     from datetime import date
 
     from ccnl_engine.absence.insured.inputs import WorkInjuryEvent
@@ -55,26 +56,32 @@ def _unknown(name: str, part: str, when: str) -> CalculationIssue:
     )
 
 
-def _indemnity(
-    event: WorkInjuryEvent,
-    daily: Decimal,
-    span: tuple[date, date],
-    rates: InjuryRates,
-    rules: InjuryRules,
-) -> Decimal:
-    """Return the INAIL indemnity on ``daily`` for the days INAIL pays.
+def _paid_days(
+    injury_on: date, span: tuple[date, date], rates: InjuryRates, rules: InjuryRules
+) -> tuple[date, ...]:
+    """Return the days INAIL pays in ``span``, up to the end of the top-up.
 
     Returns:
-        ``daily`` at the rate of each day past the waiting period, up to
-        the end of the top-up.
+        The days past the waiting period.
     """
-    paid_from = event.injury_on + timedelta(days=rates.carenza_days + 1)
-    day, amount = max(span[0], paid_from), _ZERO
-    while day <= span[1]:
-        if tops_up(rules, event.injury_on, day):
-            amount += rates.rate_on((day - event.injury_on).days) * daily
-        day += timedelta(days=1)
-    return money(amount)
+    first = max(span[0], injury_on + timedelta(days=rates.carenza_days + 1))
+    days = (first + timedelta(days=n) for n in range((span[1] - first).days + 1))
+    return tuple(day for day in days if tops_up(rules, injury_on, day))
+
+
+def _indemnity(
+    injury_on: date, daily: Decimal | None, days: Iterable[date], rates: InjuryRates
+) -> Decimal:
+    """Return the INAIL indemnity on ``daily`` for ``days``.
+
+    Returns:
+        ``daily`` at the rate of each day; zero when it is not stated.
+    """
+    if daily is None:
+        return _ZERO
+    return money(
+        sum((rates.rate_on((day - injury_on).days) * daily for day in days), _ZERO)
+    )
 
 
 def with_injury_ratei(
@@ -90,9 +97,10 @@ def with_injury_ratei(
 ) -> None:
     """Add the ratei and the ferie in the INAIL indemnity to ``effect``.
 
-    Each part is paid with the indemnity and recorded, to withhold with the
-    extra months or the ferie.  Without a top-up the whole indemnity is the worker's
-    (Autoscuole art. 23 D c. 6): nothing is recorded.
+    Each part is paid with the indemnity.  That of the days in the bands with a
+    top-up is recorded, to withhold with the extra months or the ferie.  In the
+    other bands the whole indemnity is the worker's (Autoscuole art. 23 D c. 6):
+    the half-pay days of a month are not withheld for its full-pay ones.
     """
     if rules is None or not rules.extra_months_withheld or not pay.days:
         return
@@ -100,8 +108,11 @@ def with_injury_ratei(
         effect.issues.append(_unknown("inail_extra_months_pay", "the ratei", "paid"))
     if event.inail_ferie_pay is None:
         effect.issues.append(_unknown("inail_ferie_pay", "the ferie", "taken"))
-    ratei, ferie = (
-        _indemnity(event, daily or _ZERO, span, terms.rates.injury, rules)
+    rates = terms.rates.injury
+    paid = _paid_days(event.injury_on, span, rates, rules)
+    kept = [day for day in paid if day in pay.topped_up]
+    (ratei, kept_ratei), (ferie, kept_ferie) = (
+        [_indemnity(event.injury_on, daily, days, rates) for days in (paid, kept)]
         for daily in (event.inail_extra_months_pay, event.inail_ferie_pay)
     )
     if advanced:
@@ -114,5 +125,4 @@ def with_injury_ratei(
         effect.items.extend(posted.items)
         effect.intents.extend(posted.intents)
         effect.irpef_delta += posted.irpef_delta
-    if pay.integration:
-        effect.insurer_ratei, effect.insurer_ferie = ratei, ferie
+    effect.insurer_ratei, effect.insurer_ferie = kept_ratei, kept_ferie
