@@ -11,12 +11,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ccnl_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.termination.notice.band.models import NoticeBand
 from ccnl_engine.termination.notice.types import NoticeStart
 from ccnl_engine.termination.notice.workdays import period_of
+from ccnl_engine.types import present
 
 if TYPE_CHECKING:
+    from decimal import Decimal
+
     from ccnl_engine.employment.lodging.inputs import ServiceLodging
     from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
     from ccnl_engine.termination.notice.models import NoticeRules
@@ -32,6 +40,7 @@ __all__ = [
     "nil_reason",
     "probation_period",
     "probation_role_unknown",
+    "protected_reading",
 ]
 
 #: Reason of a nil decision within the probation.
@@ -140,6 +149,44 @@ def probation_period(
     return period_of(
         band, event.received_on, NoticeStart.DAY_AFTER, None, terms.holidays, ()
     )
+
+
+def protected_reading(terms: NoticeTerms, amount: Decimal) -> list[CalculationIssue]:
+    """Return the notice on an indemnity the text leaves open.
+
+    Lavoro domestico art. 25 c. 1 applies the law on maternity "con le
+    limitazioni ivi indicate": D.Lgs. 151/2001 art. 55 c. 1 gives the
+    indemnity, art. 62 c. 1 does not name that article for domestic work.
+    The caller has an ``amount`` the employer owes.
+
+    Returns:
+        A notice that does not block, with both amounts, on a resignation in
+        the protected period of a parent; nothing with a stated just cause,
+        which is owed the indemnity by any reading, nor in another CCNL.
+    """
+    if (
+        terms.ended_by is not TerminationCause.RESIGNATION
+        or not terms.protected_parent
+        or terms.just_cause is True
+        or not present(terms.rules).protected_resignation_is_reading
+    ):
+        return []
+    return [
+        CalculationIssue(
+            code="notice_protected_resignation_reading",
+            capability="termination_notice",
+            message=(
+                f"{amount} is paid as the notice indemnity of a resignation in "
+                "the protected period of a parent (D.Lgs. 151/2001 art. 55 c. "
+                "1): the CCNL applies the law on maternity 'con le limitazioni "
+                "ivi indicate', and art. 62 of the decree does not name art. 55 "
+                "for domestic work; by that reading 0.00 is owed"
+            ),
+            status=CalculationStatus.PROVISIONAL,
+            cause=IssueCause.RULE,
+            blocks=False,
+        )
+    ]
 
 
 def after_maternity(

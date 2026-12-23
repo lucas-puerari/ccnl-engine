@@ -161,8 +161,10 @@ Art. 40 sets the days by weekly hours and service. On top of them:
   c. 5) and has the notice indemnity of a dismissal, €754.89 for 15 days of
   level C super: art. 25 c. 1 applies the law on maternity, and D.Lgs. 151/2001
   art. 55 c. 1 gives it. The case is also that of a father, only after a
-  paternity leave (art. 55 c. 2). It is a reading: art. 62 of the decree does
-  not name art. 55 for domestic work, and by it nothing is owed.
+  paternity leave (art. 55 c. 2). It is a reading: art. 25 c. 1 applies that law
+  "con le limitazioni ivi indicate", and art. 62 of the decree does not name art.
+  55 for domestic work. By it nothing is owed: the run says so with both
+  amounts, in the notice `notice_protected_resignation_reading`.
 
 ## A shared job
 

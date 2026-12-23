@@ -35,7 +35,10 @@ from ccnl_engine.pay_item.services import (
 from ccnl_engine.termination.notice.debt.rules import worker_debt_effect
 from ccnl_engine.termination.notice.early_end.rules import owed_period
 from ccnl_engine.termination.notice.fixed_term.handlers import handle_fixed_term_end
-from ccnl_engine.termination.notice.protection.rules import nil_reason
+from ccnl_engine.termination.notice.protection.rules import (
+    nil_reason,
+    protected_reading,
+)
 from ccnl_engine.termination.notice.selection import (
     NOTICE,
     _issue,
@@ -253,6 +256,7 @@ def _handle_notice_indemnity(
     else:
         amount = money(monthly * pays * unworked / Decimal(period.counted))
         effect = _post(amount, terms, inputs, ctx, (), tfr=rules.in_tfr_base(band))
+        effect.issues = protected_reading(terms, amount)
     effect.issues = [*effect.issues, *_week_issues(band, terms)]
     return effect
 

@@ -108,6 +108,7 @@ def test_a_protected_resignation_has_the_indemnity_of_a_dismissal(
 
     assert paid == _due(amount)
     assert "notice_just_cause_unknown" not in issues
+    assert "notice_protected_resignation_reading" in issues
 
 
 @pytest.mark.parametrize(
@@ -117,8 +118,11 @@ def test_a_protected_resignation_has_the_indemnity_of_a_dismissal(
 def test_a_protected_resignation_for_just_cause_keeps_the_indemnity(
     ccnl_id: str, amount: str
 ) -> None:
-    """Art. 40 c. 6: the just cause of the worker owes the notice, 15 days."""
-    paid, _ = _notice(
+    """Art. 40 c. 6: the just cause of the worker owes the notice, 15 days.
+
+    No reading of the law on maternity changes it.
+    """
+    paid, issues = _notice(
         ccnl_id,
         TerminationCause.RESIGNATION,
         just_cause=True,
@@ -126,6 +130,7 @@ def test_a_protected_resignation_for_just_cause_keeps_the_indemnity(
     )
 
     assert paid == _due(amount)
+    assert "notice_protected_resignation_reading" not in issues
 
 
 @pytest.mark.parametrize(
