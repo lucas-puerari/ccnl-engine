@@ -1317,6 +1317,17 @@
       "requirement_ids": [
         "welfare_lavoro_agile"
       ]
+    },
+    {
+      "id": "severance",
+      "variant": "overtime_and_premiums_in_base",
+      "clause": "Art. 253 (p. 245)",
+      "text": 0,
+      "page": 246,
+      "quote": "compensi per lavoro straordinario e per lavoro festivo",
+      "requirement_ids": [
+        "severance_overtime_and_premiums_in_base"
+      ]
     }
   ],
   "exclusions": [

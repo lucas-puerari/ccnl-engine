@@ -1533,6 +1533,17 @@
       "requirement_ids": [
         "health_fund_nonpayment_renewal_16"
       ]
+    },
+    {
+      "id": "severance",
+      "variant": "overtime_and_premiums_in_base",
+      "clause": "Articolo 217",
+      "text": 0,
+      "page": 147,
+      "quote": "verrà calcolato in base a quanto",
+      "requirement_ids": [
+        "severance_overtime_and_premiums_in_base"
+      ]
     }
   ],
   "exclusions": [

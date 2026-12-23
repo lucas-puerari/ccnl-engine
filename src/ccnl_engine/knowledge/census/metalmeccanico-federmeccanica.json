@@ -53,6 +53,27 @@
       "remediation": "Verify the exempt-quota supplement against an exact scenario for each applicable threshold."
     },
     {
+      "id": "severance_overtime_and_premiums_in_base",
+      "institute": "severance",
+      "variant": "overtime_and_premiums_in_base",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. VIII art. 5, p. 193"
+      },
+      "discriminant": "OvertimeEvent.non_occasional; .regular of NightShiftEvent, HolidayWorkEvent and ShiftWorkEvent",
+      "rule": "ccnl/metalmeccanico-federmeccanica:work_rules.supplement_tfr",
+      "calculation": "severance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_nights_not_stated_as_regular_stay_out[metal]",
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[metal-month]",
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[metal-nights]",
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[metal-overtime]",
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[metal-supplementary]"
+      ],
+      "remediation": "Recheck that the work beyond the normal hours stays out and that the premiums on normal hours are in when regular. The other reading of 'onnicomprensiva' takes 19.19 of TFR from a month of regular night shifts of a C3 with one scatto."
+    },
+    {
       "id": "sickness_holiday",
       "institute": "sickness",
       "variant": "holiday",

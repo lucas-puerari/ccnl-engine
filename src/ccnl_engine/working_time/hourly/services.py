@@ -6,6 +6,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.apprentice.inputs import Apprentice
+from ccnl_engine.employment.fact.inputs import PublicEndOfService
 from ccnl_engine.types import present
 from ccnl_engine.working_time.category.models import CategoryPremiums
 from ccnl_engine.working_time.hourly.policies import HourlyTerms
@@ -29,7 +30,8 @@ def hourly_terms(ctx: RunContext) -> HourlyTerms:
         The CCNL with its ruleset identity, the full-time chain and the
         chain of the run, the level, the roles, the full-time week, whether
         the employment is part time or an apprenticeship, the province of
-        work, and the premiums by category when it is not known.
+        work, the premiums by category when it is not known, and whether the
+        worker is under the TFS.
     """
     ccnl, request = ctx.contract.ccnl, ctx.request
     weekly = _hours(request.weekly_hours)
@@ -52,6 +54,7 @@ def hourly_terms(ctx: RunContext) -> HourlyTerms:
             else ruleset.version
         ),
         by_category=_by_category(ctx),
+        tfs=request.public_end_of_service is PublicEndOfService.TFS,
     )
 
 

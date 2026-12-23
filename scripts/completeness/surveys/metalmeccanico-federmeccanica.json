@@ -154,6 +154,17 @@
       "requirement_ids": [
         "workplace_injury_waiting_days"
       ]
+    },
+    {
+      "id": "severance",
+      "variant": "overtime_and_premiums_in_base",
+      "clause": "Sez. IV Tit. VIII art. 5, p. 193",
+      "text": 1,
+      "page": 193,
+      "quote": "effettuate oltre il normale orario di lavoro",
+      "requirement_ids": [
+        "severance_overtime_and_premiums_in_base"
+      ]
     }
   ],
   "exclusions": [],
