@@ -1309,7 +1309,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-convivente-orario-ridotto",
       "ruleset_version": "2026.3",
-      "source_hash": "013ca02ca7a57fa3d539e6637a8a651a4cc500781f279fbcc0677b93a5d14ee3",
+      "source_hash": "0357792d1cecebcaf63c88753b8d6c6e2a7dbd4ced8bbe52f8400b2e6f1049e4",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-convivente-orario-ridotto.json.gz"
@@ -1326,7 +1326,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-convivente",
       "ruleset_version": "2026.3",
-      "source_hash": "f1c6f015a45df569608d3d7c22e24b44864a8fd761c929abdda373cbd70292fa",
+      "source_hash": "67a178a4a374e46d15a4ef4c6a940f4dff238b0a9f9fad0b8caa08a5297d099c",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-convivente.json.gz"
@@ -1343,7 +1343,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-non-convivente",
       "ruleset_version": "2026.3",
-      "source_hash": "d9d4cb986ea75a345eed34068a4fde5ede81962da84e87c684d798d7be2d7e4d",
+      "source_hash": "03f748008da92665ad92db8f2ef50e40bc4fa8ad2655cb0c8069441e04894a16",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-non-convivente.json.gz"
@@ -1530,7 +1530,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-federmeccanica",
       "ruleset_version": "2026.3",
-      "source_hash": "edae731f2f58248552ed3e42757b9c90d22678a6e2bf4468a9e9576181419107",
+      "source_hash": "18b5d817146d76184bfee0255a2a1903f75534a9a0e98a4566070f7edb6a24d3",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-federmeccanica.json.gz"
@@ -4198,7 +4198,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "404cbe533feafc1c802ed99cd4866c8da90f549e86e9472c721772634242af44",
+      "source_hash": "759727c23c2fd3065718512e0c3fe1d367a87a0ec12a392f774bbb7c97fe171e",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/metalmeccanico-federmeccanica.json.gz",

@@ -34,6 +34,7 @@ from ccnl_engine import (
 )
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.inputs import (
+    ContributableHours,
     CurrentYearTaxFacts,
     EmploymentPeriod,
     EmploymentSector,
@@ -46,6 +47,7 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
     TaxSector,
+    WeeklyHours,
     WorkerCategory,
 )
 
@@ -272,3 +274,46 @@ def test_base_case_blockers(
     expected = _expected(ccnl_id, income, comune)
     assert blockers == expected
     assert year.is_payable is (not expected)
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "level", "week", "full_time"),
+    [
+        ("lavoro-domestico-convivente", "CS", 54, WeeklyHours(Decimal(54))),
+        ("lavoro-domestico-convivente-orario-ridotto", "BS", 30, None),
+        ("lavoro-domestico-non-convivente", "BS", 30, None),
+    ],
+)
+def test_a_household_pays_the_year_of_a_domestic_worker(
+    engine: PayrollEngine,
+    ccnl_id: str,
+    level: str,
+    week: int,
+    full_time: WeeklyHours | None,
+) -> None:
+    """A household withholds no tax: its base case states hours, not a comune."""
+    year = engine.calculate_competence_year(
+        CompetenceYearPlan(
+            year=2026,
+            employment=Employment(
+                ccnl_id=ccnl_id,
+                level_code=level,
+                weekly_hours=WeeklyHours(Decimal(week)),
+                full_time_weekly_hours=full_time,
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(_HIRED, None),
+                seniority=SeniorityFact(
+                    months=0, as_of=_HIRED, source=SenioritySource.EMPLOYER_RECORDS
+                ),
+                roles=frozenset(),
+                pension_fund=NoPensionFund(),
+            ),
+            employer=EmployerProfile(headcount=Headcount(1)),
+            default_facts=PeriodFacts(
+                contributable_hours=ContributableHours(Decimal(week) * 52 / 12)
+            ),
+        )
+    )
+
+    assert year.blockers == ()
+    assert year.is_payable
