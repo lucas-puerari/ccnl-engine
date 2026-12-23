@@ -4,8 +4,8 @@ Every day of an episode has an index, counted on through a relapse.  The
 index decides, for that day:
 
 - the *carenza*: the first ``carenza_days``, at the CCNL ``carenza`` rate;
-- the INPS band and rate, while INPS covers the worker and has paid fewer
-  than its annual maximum of days in the calendar year of the day;
+- the INPS band and rate, while INPS covers the worker and the sick days of
+  the calendar year are within its maximum (:mod:`~ccnl_engine.sickness.day.annual`);
 - the CCNL treatment: the integration rate of the day and whether it is
   past the comporto, from the index or from the sickness of several
   episodes (:mod:`~ccnl_engine.sickness.day.models`);
@@ -30,14 +30,19 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.proration.rules import payable_days
 from ccnl_engine.sickness.agricultural import rules as agricultural
-from ccnl_engine.sickness.day.annual import InpsDays, daily_share, take
+from ccnl_engine.sickness.day.annual import InpsDays, JobState, daily_share
 from ccnl_engine.sickness.day.condition import day_conditions
+from ccnl_engine.sickness.day.fixed_term.rules import (
+    FixedTermLimit,
+    fixed_term_limit,
+    paid_by_inps,
+)
 from ccnl_engine.sickness.day.previous import used_before
 from ccnl_engine.sickness.day.recognition import denied_day, recognised_share
 from ccnl_engine.sickness.day.worker import rate_below_inps, worker_rate
+from ccnl_engine.sickness.history import unbroken_since
 from ccnl_engine.sickness.holiday.rules import gross_holiday_boundary
 from ccnl_engine.sickness.hospital.rules import paid_share
-from ccnl_engine.sickness.window.rules import window_start
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -75,6 +80,10 @@ class SickDayKind(StrEnum):
     FIXED_TERM_LIMIT = "fixed_term_limit"
 
 
+#: Days INPS does not pay whatever the year has left.
+_NO_INPS = frozenset({SickDayKind.CARENZA, SickDayKind.FIXED_TERM_LIMIT})
+
+
 @dataclass(frozen=True)
 class SickDaySegment:
     """Consecutive sick days of a month with the same treatment.
@@ -90,6 +99,8 @@ class SickDaySegment:
         daily_share: Additional employer fraction of the reference-date wage.
         lost: Share of the daily pay INPS does not pay in a hospital stay and
             the CCNL does not make up; the integration is measured before it.
+        restart: What the job bore on 1 January, when INPS had run out of
+            days before it and its share of these days depends on that.
         ccnl_rate: CCNL rate below the INPS one, which the integration tops up.
     """
 
@@ -103,6 +114,7 @@ class SickDaySegment:
     daily_share: Decimal = _ZERO
     lost: Decimal = _ZERO
     ccnl_rate: Decimal | None = None
+    restart: JobState | None = None
 
     @property
     def employer_rate(self) -> Decimal:
@@ -121,72 +133,7 @@ class _Day:
     daily_share: Decimal = _ZERO
     lost: Decimal = _ZERO
     ccnl_rate: Decimal | None = None
-
-
-@dataclass(frozen=True)
-class _FixedTermLimit:
-    """Days of an episode a fixed-term contract pays (D.L. 463/1983 art. 5).
-
-    Attributes:
-        days: Days of the episode paid at most (c. 1); ``None`` under c. 3.
-        direct_after: Episode day after which INPS pays its share directly
-            (c. 3 and c. 5); ``None`` when the employer advances every day.
-        short_days: Days of the calendar year of c. 3.
-    """
-
-    days: int | None
-    direct_after: int | None
-    short_days: int
-
-    def allows(self, index: int, day: date, inps: InpsDays) -> bool:
-        if self.days is not None:
-            return index <= self.days
-        return take(inps.short_term, day, self.short_days)
-
-
-def _fixed_term_limit(
-    episode: SicknessEpisode, rules: SickPayRules
-) -> _FixedTermLimit | agricultural.AgriculturalLimit | None:
-    """Return the limit of a fixed-term episode, ``None`` without one.
-
-    Returns:
-        INPS paying directly where the regime says so (in the elenchi days);
-        else the days with this employer in the 12 months before the episode;
-        ``None`` for an open-ended contract or the days of work not stated.
-    """
-    worked, statute = episode.prior_worked_days, rules.inps.fixed_term
-    if not rules.fixed_term or statute is None:
-        return None
-    short = statute.short_work_days
-    if statute.paid_directly:
-        listed = agricultural.agricultural_limit(episode.agricultural_days, rules.inps)
-        return listed or _FixedTermLimit(rules.inps.annual_max_days, 0, short)
-    if worked is None:
-        return None
-    if worked <= short:
-        return _FixedTermLimit(None, 0, short)
-    hired = rules.worker.hired_on
-    start = episode.started_on
-    if hired is None:
-        return _FixedTermLimit(worked, None, short)
-    year_before = window_start(start - timedelta(days=1), 1)
-    employed = (start - max(hired, year_before)).days
-    return _FixedTermLimit(worked, max(employed, 0), short)
-
-
-def _paid_by_inps(
-    index: int,
-    rules: SickPayRules,
-    limit: _FixedTermLimit | agricultural.AgriculturalLimit | None,
-) -> bool:
-    """Return whether INPS pays the indemnity of day ``index`` to the worker.
-
-    Returns:
-        ``True`` for a seasonal worker the employer does not advance it to, and
-        past the days it advances to another fixed-term worker.
-    """
-    after = None if limit is None else limit.direct_after
-    return rules.seasonal_direct is True or (after is not None and index > after)
+    restart: JobState | None = None
 
 
 def _classify(
@@ -194,17 +141,19 @@ def _classify(
     day: date,
     rules: SickPayRules,
     inps: InpsDays,
-    days: tuple[CcnlDay, _FixedTermLimit | agricultural.AgriculturalLimit | None],
+    days: tuple[CcnlDay, FixedTermLimit | agricultural.AgriculturalLimit | None],
     daily_share: Decimal = _ZERO,
     *,
     hospital: bool = False,
     share: Decimal = _ONE,
+    within: bool = True,
 ) -> _Day:
     """Return the kind, INPS rate and worker rate of sick day ``index``.
 
     A day of the probation of a CCNL that pays after it has the INPS share
     alone; a day of a hospital stay adds the hospital share of the CCNL.
-    ``share`` is the fraction of the band INPS pays on it (:mod:`..hospital`).
+    ``share`` is the fraction of the band INPS pays on it (:mod:`..hospital`),
+    ``within`` whether the day is within the INPS days of its year.
 
     Returns:
         The treatment; an ``employer_share`` adds to the INPS rate it pays.
@@ -218,9 +167,9 @@ def _classify(
         carenza = _ZERO if unpaid else max(ccnl.carenza_rate, stay)
         return _Day(SickDayKind.CARENZA, _ZERO, carenza, daily_share=daily_share)
     band = rules.inps.band_rate(index) if rules.inps_cover else _ZERO
-    paid = band > _ZERO and inps.take(day, rules.inps.annual_max_days)
+    paid = band > _ZERO and within
     rate = band * share if paid else _ZERO
-    direct = paid and _paid_by_inps(index, rules, limit)
+    direct = paid and paid_by_inps(index, rules, limit)
     if ccnl.beyond_comporto:
         return _Day(SickDayKind.BEYOND_COMPORTO, rate, rate, direct)
     kind = SickDayKind.INDEMNIFIED
@@ -231,6 +180,25 @@ def _classify(
     worker = worker_rate(ccnl, rules.ccnl, rate + lost, paid, stay)
     own = rate_below_inps(ccnl, worker, rate + lost)
     return _Day(kind, rate, worker - lost, direct, daily_share, lost, own)
+
+
+def _job_state(day: _Day, rules: SickPayRules, index: int, length: int) -> JobState:
+    """Return what the job bears on ``day``, a sick day without INPS.
+
+    ``index`` and ``length`` are the day and the days of the episode, which a
+    direct hourly pay of the employer (operai edili) reads.
+
+    Returns:
+        ``SUSPENDED`` past the comporto; ``PAID`` when the employer pays a
+        part of the day, ``UNPAID`` otherwise.
+    """
+    if day.kind is SickDayKind.BEYOND_COMPORTO:
+        return JobState.SUSPENDED
+    excluded = rules.ccnl.apprentices_excluded and rules.worker.apprentice
+    hourly = rules.ccnl.hourly_employer_integration
+    direct = hourly.coefficient(index, length, _ZERO) if hourly else _ZERO
+    pays = day.worker_rate + day.daily_share + direct > _ZERO and not excluded
+    return JobState.PAID if pays else JobState.UNPAID
 
 
 def _walk(
@@ -251,7 +219,8 @@ def _walk(
     if chain_days is None:
         chain_days = history.chain_days(episode)
     ccnl: DayTreatment = rules.treatment(episode, history)
-    limit = _fixed_term_limit(episode, rules)
+    since = unbroken_since(episode, history)
+    limit = fixed_term_limit(episode, rules, since)
     required = rules.inps.min_daily_contributions
     stated = episode.daily_contributions
     if required is not None and stated is not None and stated < required:
@@ -280,9 +249,27 @@ def _walk(
         stay = any(start <= day <= end for start, end in stays)
         treated = (treatment, limit)
         part = paid_share(rules, episode, day)
+        job = None
+        if (day.month, day.day) == (1, 1):
+            free = (treatment, None)
+            alone = _classify(
+                index, day, rules, inps, free, extra, hospital=stay, within=False
+            )
+            job = _job_state(alone, rules, index, chain_days)
+        within, state = inps.pays(day, since, rules.inps.annual_max_days, job)
         kind = _classify(
-            index, day, rules, inps, treated, extra, hospital=stay, share=part
+            index,
+            day,
+            rules,
+            inps,
+            treated,
+            extra,
+            hospital=stay,
+            share=part,
+            within=within,
         )
+        if rules.inps_cover and kind.kind not in _NO_INPS:
+            kind = replace(kind, restart=state)
         yield day, index, denied_day(kind, index, day, rules)
 
 
