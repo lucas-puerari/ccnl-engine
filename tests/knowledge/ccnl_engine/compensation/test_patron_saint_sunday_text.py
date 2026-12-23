@@ -33,6 +33,11 @@ impiegato without increments, over the divisor of the clause:
 - Turismo Confesercenti, level 4: 1,695.69 / 26 = 65.22.
 - Industria turistica Federturismo, C1: 1,808.30 / 26 = 69.55.
 - Pubblici esercizi FIPE, both files, level 4: 1,692.69 / 26 = 65.10.
+- Farmacie municipalizzate art. 13 cc. 5-6, level 1: 2,109.97 / 26 = 81.15,
+  and 2,229.97 / 26 = 85.77 from the tranche of October 2026; the holidays are
+  "quelli stabiliti dalla legge", 4 October among them.
+- Consorzi agrari art. 24, level 3: (1,574.42 + 530.19) / 26 = 80.95; the
+  clause sends to art. 2 of L. 260/1949, where L. 151/2025 puts 4 October.
 """
 
 from __future__ import annotations
@@ -88,9 +93,11 @@ _QUOTAS = {
     "industria-turistica-federturismo": ("C1", "69.55"),
     "pubblici-esercizi-fipe-angem": ("4", "65.10"),
     "pubblici-esercizi-fipe-angem-ristorazione-collettiva": ("4", "65.10"),
+    "farmacie-municipalizzate-assofarm": ("1", "81.15"),
+    "consorzi-agrari-assocap": ("3", "80.95"),
 }
 _PATRON = [pytest.param(s, marks=pytest.mark.census(s), id=s) for s in _QUOTAS]
-#: The agreements whose signed text lists 4 October, paid from 2026.
+#: The agreements whose signed text lists 4 October, or sends to the law.
 _OCTOBER = [
     pytest.param(s, marks=pytest.mark.census(s), id=s)
     for s in (
@@ -102,8 +109,14 @@ _OCTOBER = [
         "metalmeccanico-confapi",
         "alimentari-pmi-unionalimentari",
         "cinema-audiovisivi-industria",
+        "terziario-confesercenti",
+        "farmacie-municipalizzate-assofarm",
+        "consorzi-agrari-assocap",
     )
 ]
+
+#: The quota of October where a tranche starts that month.
+_FROM_OCTOBER = {"farmacie-municipalizzate-assofarm": "85.77"}
 
 
 def _run(ccnl_id: str, month: int, patron: str | None) -> PeriodResult:
@@ -150,7 +163,8 @@ def test_a_patron_saint_day_not_stated_is_a_notice(ccnl_id: str) -> None:
 @pytest.mark.parametrize("ccnl_id", _OCTOBER)
 def test_the_fourth_of_october_on_a_sunday_pays_a_day_more(ccnl_id: str) -> None:
     """4 October 2026 pays one quota."""
-    assert _paid(_run(ccnl_id, 10, "06-24")) == [Decimal(_QUOTAS[ccnl_id][1])]
+    quota = _FROM_OCTOBER.get(ccnl_id, _QUOTAS[ccnl_id][1])
+    assert _paid(_run(ccnl_id, 10, "06-24")) == [Decimal(quota)]
 
 
 @pytest.mark.census("cinema-audiovisivi-industria")
