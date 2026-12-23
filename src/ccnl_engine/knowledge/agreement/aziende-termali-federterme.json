@@ -140,6 +140,18 @@
       {
         "kind": "source",
         "text": "PART TIME (art. 20; PDF pp. 35-36): the premiums of the elastic clauses are not due when the whole company or a department changes its hours after telling the RSU or RSA (VI), nor when the worker asks for the change (IX): the caller does not state those hours as elastic. The 60 supplementary hours a year can be raised by a company agreement (XII): past them the engine pays the normal hour with a notice."
+      },
+      {
+        "kind": "source",
+        "text": "TRAVEL AND TRANSFERS (arts. 40 and 41; PDF pp. 49-50): the hours of travel within the working hours are in the monthly pay and use the first 8 of the day; the pay of the others is wage (\"normale retribuzione\"), taxed whole, not an allowance exempt under art. 51 c. 5 TUIR. The clause is not for the travelling staff of the transports (dichiarazione a verbale), nor art. 41 for who asks for the transfer (IX): no event is stated for them. The indennità of art. 41 is taxed under art. 51 c. 7 TUIR."
+      },
+      {
+        "kind": "source",
+        "text": "SEASON BONUS (art. 38; PDF pp. 47-48): it is absorbed by what the company agreements in force give the seasonal staff: the engine does not know them and pays it whole. The absences of the month of the hire are not known to the run that closes the contract."
+      },
+      {
+        "kind": "source",
+        "text": "UNION DUES (art. 69 V; PDF p. 64): withheld only on the delegation of the worker (Employment.union_dues_from), at the least share of the clause."
       }
     ]
   },
@@ -534,6 +546,284 @@
           "review_id": "2026-12-19-ai-termali-parental-fourteenth"
         }
       }
+    },
+    "season_end_bonus": {
+      "rates": [
+        {
+          "levels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "8.52"
+              }
+            ]
+          }
+        },
+        {
+          "levels": [
+            "4S",
+            "4",
+            "5",
+            "6"
+          ],
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "5.68"
+              }
+            ]
+          }
+        }
+      ],
+      "day_divisor": "26",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+            "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          },
+          "page": "47-48",
+          "section": "Art. 38",
+          "quote": "Alle lavoratrici ed ai lavoratori assunti a tempo determinato in relazione alla stagione termale viene corrisposto, contestualmente al trattamento di fine rapporto, un importo commisurato come segue: - 1°, 2° e 3° livello: Euro 8,52 per ogni mese di durata del rapporto di lavoro. - 4° S, 4°, 5° e 6° livello: Euro 5,68 per ogni mese di durata del rapporto di lavoro. III. Quando si debba determinare il premio spettante in frazione di mese, si procede alla corresponsione delle quote giornaliere (26 esimi) rapportate alla presenza effettiva. IV. Il predetto importo non sarà considerato utile ai fini della determinazione dei vari istituti, legali e contrattuali né del trattamento di fine rapporto."
+        },
+        "transformation": "The amount of the level for each calendar month of the contract, a fraction of a month by its days from Monday to Saturday over 26. The quadri of 1SA and 1SB are not named and are paid none. Readings, with the other one at level 5. The months are those of the calendar: from 15 October to 20 March 4 months and 32 days, 29.71; counted from the day of the hire they are 5 months and 5 days, 29.49. Point III speaks of 'presenza effettiva': the days of the part months are those of the contract, and an absence among them is not taken off; the other reading takes off 5.68 / 26 = 0.22 a day.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T05:18:16Z",
+          "effective_from": "2024-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T05:18:16Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-aziende-termali-federterme-pay-items"
+        }
+      }
+    },
+    "hourly_pay": {
+      "categories": [],
+      "rates": [
+        {
+          "role": "extra",
+          "level": "4S",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "14.10",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                      "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                      "kind": "associazione",
+                      "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                      "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+                    },
+                    "page": "39",
+                    "section": "Art. 23-bis, III and V",
+                    "quote": "La prestazione lavorativa giornaliera non potrà essere di durata inferiore a quattro ore, non frazionabili. [...] Il compenso orario lordo omnicomprensivo è fissato nelle misure di cui alla seguente tabella: livello 4° e 4° super 14,10; 5° 13,55; 6° 12,45"
+                  },
+                  "transformation": "Role extra: the all-inclusive hour of the level; a service is of four hours at least.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-23T05:18:16Z",
+                    "effective_from": "2024-10-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-23T05:18:16Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-23-ai-aziende-termali-federterme-pay-items"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "extra",
+          "level": "4",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "14.10",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                      "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                      "kind": "associazione",
+                      "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                      "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+                    },
+                    "page": "39",
+                    "section": "Art. 23-bis, III and V",
+                    "quote": "La prestazione lavorativa giornaliera non potrà essere di durata inferiore a quattro ore, non frazionabili. [...] Il compenso orario lordo omnicomprensivo è fissato nelle misure di cui alla seguente tabella: livello 4° e 4° super 14,10; 5° 13,55; 6° 12,45"
+                  },
+                  "transformation": "Role extra: the all-inclusive hour of the level; a service is of four hours at least.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-23T05:18:16Z",
+                    "effective_from": "2024-10-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-23T05:18:16Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-23-ai-aziende-termali-federterme-pay-items"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "extra",
+          "level": "5",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "13.55",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                      "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                      "kind": "associazione",
+                      "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                      "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+                    },
+                    "page": "39",
+                    "section": "Art. 23-bis, III and V",
+                    "quote": "La prestazione lavorativa giornaliera non potrà essere di durata inferiore a quattro ore, non frazionabili. [...] Il compenso orario lordo omnicomprensivo è fissato nelle misure di cui alla seguente tabella: livello 4° e 4° super 14,10; 5° 13,55; 6° 12,45"
+                  },
+                  "transformation": "Role extra: the all-inclusive hour of the level; a service is of four hours at least.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-23T05:18:16Z",
+                    "effective_from": "2024-10-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-23T05:18:16Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-23-ai-aziende-termali-federterme-pay-items"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "extra",
+          "level": "6",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "12.45",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                      "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                      "kind": "associazione",
+                      "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                      "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+                    },
+                    "page": "39",
+                    "section": "Art. 23-bis, III and V",
+                    "quote": "La prestazione lavorativa giornaliera non potrà essere di durata inferiore a quattro ore, non frazionabili. [...] Il compenso orario lordo omnicomprensivo è fissato nelle misure di cui alla seguente tabella: livello 4° e 4° super 14,10; 5° 13,55; 6° 12,45"
+                  },
+                  "transformation": "Role extra: the all-inclusive hour of the level; a service is of four hours at least.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-23T05:18:16Z",
+                    "effective_from": "2024-10-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-23T05:18:16Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-23-ai-aziende-termali-federterme-pay-items"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "minimum_service_hours": "4",
+      "minimum_service_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+            "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          },
+          "page": "39",
+          "section": "Art. 23-bis, III and V",
+          "quote": "La prestazione lavorativa giornaliera non potrà essere di durata inferiore a quattro ore, non frazionabili. [...] Il compenso orario lordo omnicomprensivo è fissato nelle misure di cui alla seguente tabella: livello 4° e 4° super 14,10; 5° 13,55; 6° 12,45"
+        },
+        "transformation": "Role extra: the all-inclusive hour of the level; a service is of four hours at least.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T05:18:16Z",
+          "effective_from": "2024-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T05:18:16Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-aziende-termali-federterme-pay-items"
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+            "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          },
+          "page": "39",
+          "section": "Art. 23-bis, III and V",
+          "quote": "La prestazione lavorativa giornaliera non potrà essere di durata inferiore a quattro ore, non frazionabili. [...] Il compenso orario lordo omnicomprensivo è fissato nelle misure di cui alla seguente tabella: livello 4° e 4° super 14,10; 5° 13,55; 6° 12,45"
+        },
+        "transformation": "Role extra: the all-inclusive hour of the level; a service is of four hours at least.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T05:18:16Z",
+          "effective_from": "2024-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T05:18:16Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-aziende-termali-federterme-pay-items"
+        }
+      }
     }
   },
   "levels": [
@@ -750,7 +1040,7 @@
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-aziende-termali-federterme-corrections"
                   },
-                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR is not one."
+                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR of the month is not one; the thirteenth, which holds it, is listed whole."
                 }
               }
             ]
@@ -774,7 +1064,8 @@
             }
           },
           "months_per_year": 13,
-          "tfr_relevant": false
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         }
       ],
       "category": "operaio",
@@ -1010,7 +1301,7 @@
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-aziende-termali-federterme-corrections"
                   },
-                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR is not one."
+                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR of the month is not one; the thirteenth, which holds it, is listed whole."
                 }
               }
             ]
@@ -1034,7 +1325,55 @@
             }
           },
           "months_per_year": 13,
-          "tfr_relevant": false
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 7% (art. 49)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_include_individual": false,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "58",
+              "section": "Art. 49, I",
+              "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro, per pagamenti e riscossioni, con responsabilità, per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7% del minimo di stipendio della categoria di appartenenza e delle indennità di contingenza."
+            },
+            "transformation": "7% of the minimo and the contingenza of the level, with the role 'maneggio_denaro' of Employment.roles, which the caller states for an impiegato alone. Paid each month and in the thirteenth and the fourteenth, which art. 37 I (PDF p. 47) sets at the 'retribuzione mensile di fatto percepita'; the other reading, an 'indennità mensile' for the twelve months alone, takes 109.97 off each of the two at level 4 (March 2026). Art. 43 II does not list the indemnity for the TFR, but lists the two extra months whole.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T05:18:16Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T05:18:16Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-aziende-termali-federterme-pay-items"
+            }
+          }
         }
       ],
       "category": null,
@@ -1270,7 +1609,7 @@
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-aziende-termali-federterme-corrections"
                   },
-                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR is not one."
+                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR of the month is not one; the thirteenth, which holds it, is listed whole."
                 }
               }
             ]
@@ -1294,7 +1633,55 @@
             }
           },
           "months_per_year": 13,
-          "tfr_relevant": false
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 7% (art. 49)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_include_individual": false,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "58",
+              "section": "Art. 49, I",
+              "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro, per pagamenti e riscossioni, con responsabilità, per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7% del minimo di stipendio della categoria di appartenenza e delle indennità di contingenza."
+            },
+            "transformation": "7% of the minimo and the contingenza of the level, with the role 'maneggio_denaro' of Employment.roles, which the caller states for an impiegato alone. Paid each month and in the thirteenth and the fourteenth, which art. 37 I (PDF p. 47) sets at the 'retribuzione mensile di fatto percepita'; the other reading, an 'indennità mensile' for the twelve months alone, takes 109.97 off each of the two at level 4 (March 2026). Art. 43 II does not list the indemnity for the TFR, but lists the two extra months whole.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T05:18:16Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T05:18:16Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-aziende-termali-federterme-pay-items"
+            }
+          }
         }
       ],
       "category": null,
@@ -1530,7 +1917,7 @@
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-aziende-termali-federterme-corrections"
                   },
-                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR is not one."
+                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR of the month is not one; the thirteenth, which holds it, is listed whole."
                 }
               }
             ]
@@ -1554,7 +1941,55 @@
             }
           },
           "months_per_year": 13,
-          "tfr_relevant": false
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 7% (art. 49)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_include_individual": false,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "58",
+              "section": "Art. 49, I",
+              "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro, per pagamenti e riscossioni, con responsabilità, per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7% del minimo di stipendio della categoria di appartenenza e delle indennità di contingenza."
+            },
+            "transformation": "7% of the minimo and the contingenza of the level, with the role 'maneggio_denaro' of Employment.roles, which the caller states for an impiegato alone. Paid each month and in the thirteenth and the fourteenth, which art. 37 I (PDF p. 47) sets at the 'retribuzione mensile di fatto percepita'; the other reading, an 'indennità mensile' for the twelve months alone, takes 109.97 off each of the two at level 4 (March 2026). Art. 43 II does not list the indemnity for the TFR, but lists the two extra months whole.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T05:18:16Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T05:18:16Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-aziende-termali-federterme-pay-items"
+            }
+          }
         }
       ],
       "category": "operaio",
@@ -1790,7 +2225,7 @@
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-aziende-termali-federterme-corrections"
                   },
-                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR is not one."
+                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR of the month is not one; the thirteenth, which holds it, is listed whole."
                 }
               }
             ]
@@ -1814,7 +2249,55 @@
             }
           },
           "months_per_year": 13,
-          "tfr_relevant": false
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 7% (art. 49)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_include_individual": false,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "58",
+              "section": "Art. 49, I",
+              "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro, per pagamenti e riscossioni, con responsabilità, per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7% del minimo di stipendio della categoria di appartenenza e delle indennità di contingenza."
+            },
+            "transformation": "7% of the minimo and the contingenza of the level, with the role 'maneggio_denaro' of Employment.roles, which the caller states for an impiegato alone. Paid each month and in the thirteenth and the fourteenth, which art. 37 I (PDF p. 47) sets at the 'retribuzione mensile di fatto percepita'; the other reading, an 'indennità mensile' for the twelve months alone, takes 109.97 off each of the two at level 4 (March 2026). Art. 43 II does not list the indemnity for the TFR, but lists the two extra months whole.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T05:18:16Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T05:18:16Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-aziende-termali-federterme-pay-items"
+            }
+          }
         }
       ],
       "category": null,
@@ -2050,7 +2533,7 @@
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-aziende-termali-federterme-corrections"
                   },
-                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR is not one."
+                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR of the month is not one; the thirteenth, which holds it, is listed whole."
                 }
               }
             ]
@@ -2074,7 +2557,55 @@
             }
           },
           "months_per_year": 13,
-          "tfr_relevant": false
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 7% (art. 49)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_include_individual": false,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "58",
+              "section": "Art. 49, I",
+              "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro, per pagamenti e riscossioni, con responsabilità, per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7% del minimo di stipendio della categoria di appartenenza e delle indennità di contingenza."
+            },
+            "transformation": "7% of the minimo and the contingenza of the level, with the role 'maneggio_denaro' of Employment.roles, which the caller states for an impiegato alone. Paid each month and in the thirteenth and the fourteenth, which art. 37 I (PDF p. 47) sets at the 'retribuzione mensile di fatto percepita'; the other reading, an 'indennità mensile' for the twelve months alone, takes 109.97 off each of the two at level 4 (March 2026). Art. 43 II does not list the indemnity for the TFR, but lists the two extra months whole.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T05:18:16Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T05:18:16Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-aziende-termali-federterme-pay-items"
+            }
+          }
         }
       ],
       "category": "impiegato",
@@ -2310,7 +2841,7 @@
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-aziende-termali-federterme-corrections"
                   },
-                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR is not one."
+                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR of the month is not one; the thirteenth, which holds it, is listed whole."
                 }
               }
             ]
@@ -2334,7 +2865,55 @@
             }
           },
           "months_per_year": 13,
-          "tfr_relevant": false
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 7% (art. 49)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "percentage_include_individual": false,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "58",
+              "section": "Art. 49, I",
+              "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro, per pagamenti e riscossioni, con responsabilità, per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7% del minimo di stipendio della categoria di appartenenza e delle indennità di contingenza."
+            },
+            "transformation": "7% of the minimo and the contingenza of the level, with the role 'maneggio_denaro' of Employment.roles, which the caller states for an impiegato alone. Paid each month and in the thirteenth and the fourteenth, which art. 37 I (PDF p. 47) sets at the 'retribuzione mensile di fatto percepita'; the other reading, an 'indennità mensile' for the twelve months alone, takes 109.97 off each of the two at level 4 (March 2026). Art. 43 II does not list the indemnity for the TFR, but lists the two extra months whole.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T05:18:16Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T05:18:16Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-aziende-termali-federterme-pay-items"
+            }
+          }
         }
       ],
       "category": "impiegato",
@@ -2570,7 +3149,7 @@
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-aziende-termali-federterme-corrections"
                   },
-                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR is not one."
+                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR of the month is not one; the thirteenth, which holds it, is listed whole."
                 }
               }
             ]
@@ -2594,7 +3173,8 @@
             }
           },
           "months_per_year": 13,
-          "tfr_relevant": false
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         }
       ],
       "category": "quadro",
@@ -2830,7 +3410,7 @@
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-aziende-termali-federterme-corrections"
                   },
-                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR is not one."
+                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR of the month is not one; the thirteenth, which holds it, is listed whole."
                 }
               }
             ]
@@ -2854,7 +3434,8 @@
             }
           },
           "months_per_year": 13,
-          "tfr_relevant": false
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         }
       ],
       "category": "quadro",
@@ -2967,7 +3548,7 @@
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "93318d4e125b09a7084781605646274d33b30f2e09bba38747db0e78156041d2",
+    "source_hash": "c41d6ff8feeb6e07e7a569d964ce5fdbbd2853427d75108fc411f6ffdb289ace",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -4781,38 +5362,40 @@
             "review_id": "2026-12-23-ai-aziende-termali-federterme-leave-part-time"
           }
         }
-      }
-    },
-    "capability_basis": {
-      "travel_allowance": {
-        "kind": "none_in_ccnl",
-        "provenance": {
-          "status": "verified",
-          "location": {
-            "source_document": {
-              "document_id": "travel-5032131e3e37",
-              "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
-              "kind": "associazione",
-              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
-              "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+      },
+      "week_divisors": [
+        {
+          "weekly_hours": 45,
+          "divisor": "194.99625",
+          "pay_share": "1.125",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "34",
+              "section": "Art. 19, V",
+              "quote": "Per le lavoratrici o i lavoratori discontinui o addetti a mansioni di semplice custodia di cui sopra, le ore prestate fino al loro orario di lavoro contrattuale (45 ore settimanali) saranno compensate con quote orarie di retribuzione normale. Le ore prestate oltre le 45 ore settimanali saranno maggiorate con la percentuale di cui all’art. 24"
             },
-            "page": "49",
-            "section": "Art. 40, I",
-            "quote": "Alle lavoratrici ed ai lavoratori temporaneamente incaricati di prestazioni di servizio fuori della circoscrizione del Comune ove ha sede lo stabilimento presso il quale sono in forza, sarà corrisposta la normale retribuzione per le ore di servizio effettivamente prestato e sarà rimborsato l'importo delle spese di viaggio, di vitto e di alloggio, nei limiti della normalità, liquidato in base a nota documentata; salvo, su richiesta dalla lavoratrice/del lavoratore, accordi forfettari fra le parti interessate."
-          },
-          "transformation": "The CCNL pays no travel allowance: the trasferta is refunded at documented cost.",
-          "extraction": {
-            "method": "ai",
-            "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-12-04T00:00:00Z",
-            "effective_from": "2026-01-01",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-04T00:00:00Z",
-            "verification_status": "verified",
-            "review_id": "2026-12-04-ai-aziende-termali-federterme-time-supplements"
+            "transformation": "A discontinuous worker on 45 hours is paid them all at the normal hourly quota: the monthly pay x 45/40, and the hour is the pay over 173.33 x 45/40 = 194.99625, the same hour of 173.33. The premiums of art. 24 start past the 45.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T05:18:16Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T05:18:16Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-aziende-termali-federterme-pay-items"
+            }
           }
         }
-      }
+      ]
     },
     "sunday_holidays": {
       "holidays": [
@@ -5196,6 +5779,148 @@
         }
       }
     ],
+    "travel_allowance": {
+      "outside_municipality_only": true,
+      "travel_hours_share": "0.5",
+      "travel_hours_tiers": {
+        "whole_hours": "8"
+      },
+      "relocation_months": {
+        "alone": "0.5",
+        "family": "1",
+        "lodged_share": "0.5"
+      },
+      "tfr_base": "none",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+            "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          },
+          "page": "49-50",
+          "section": "Art. 40, I to III; art. 41, III and IV",
+          "quote": "Le ore di effettivo viaggio saranno compensate con la normale retribuzione fino ad un massimo di otto ore; le ore di effettivo viaggio eccedenti le otto ore, saranno compensate con il 50% della retribuzione normale. [...] Inoltre alla lavoratrice/al lavoratore trasferito è dovuta una indennità pari ad una mensilità di retribuzione se avente familiari a carico e mezza mensilità se non avente carichi di famiglia. IV. Nel caso che l’Azienda metta a disposizione del lavoratore un alloggio nella nuova sede di lavoro tali indennità sono ridotte alla metà."
+        },
+        "transformation": "The hours of travel of a day at the hourly quota (art. 35 II b): 100% up to 8 hours, 50% later. A transfer pays a whole month of pay with dependants, half a month without, half of it with a lodging of the employer. No daily allowance: the costs are refunded. Neither is in the closed list of the TFR (art. 43 II). The 8 hours are of travel ('le ore di effettivo viaggio'), those travelled within the working hours, already in the month, included: with 5 hours after 6 of travel at work, 2 are paid whole and 3 at half, 29.56 at level 5. The words settle it, not the general criterion: every hour of travel of the day counts, and point III only forbids adding up different days. The reading not taken counts the 5 alone, 42.23.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T05:18:16Z",
+          "effective_from": "2024-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T05:18:16Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-aziende-termali-federterme-pay-items"
+        }
+      }
+    },
+    "union_dues": {
+      "rate": {
+        "periods": [
+          {
+            "valid_from": "2024-10-01",
+            "valid_until": null,
+            "value": "0.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                  "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                  "kind": "associazione",
+                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                  "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+                },
+                "page": "64",
+                "section": "Art. 69, V",
+                "quote": "le parti convengono che il contributo associativo alle OO.SS non potrà essere inferiore all’1% della retribuzione globale di fatto"
+              },
+              "transformation": "1% of the whole monthly pay, the least the clause sets, on the twelve monthly payslips: the clause names no number of payments. The other reading takes them on the thirteenth and the fourteenth too, 14.64 and 14.54 more a year at level 5 (March 2026).",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T05:18:16Z",
+                "effective_from": "2024-10-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T05:18:16Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-23-ai-aziende-termali-federterme-pay-items"
+              }
+            }
+          }
+        ]
+      },
+      "payments": 12,
+      "whole_pay": true
+    },
+    "study_permits": {
+      "right_to_study": {
+        "hours": "90",
+        "years": 3,
+        "part_time_proportional": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+              "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+              "kind": "associazione",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+              "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+            },
+            "page": "57",
+            "section": "Art. 48, V",
+            "quote": "I permessi retribuiti potranno essere richiesti per un massimo di 90 ore pro-capite per triennio utilizzabili anche in un solo anno, sempreché il corso al quale il lavoratore intende partecipare si svolga per un numero di ore doppio di quelle richieste come permesso retribuito."
+          },
+          "transformation": "90 hours in three years; the clause sets no proportion for a part-time worker. The other reading takes them in proportion to the hours: 45 at half time.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T05:18:16Z",
+            "effective_from": "2024-10-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T05:18:16Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-aziende-termali-federterme-pay-items"
+          }
+        }
+      },
+      "compulsory_schooling": {
+        "hours": "150",
+        "years": 3,
+        "part_time_proportional": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+              "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+              "kind": "associazione",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+              "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+            },
+            "page": "57",
+            "section": "Art. 48, VI",
+            "quote": "lavoratrici/i lavoratori che frequentino i corsi di recupero della scuola dell’obbligo. Per tali lavoratrici/lavoratori le ore di permesso retribuito sono elevate fino ad un massimo di 150 ore in un triennio, usufruibili anche in un solo anno."
+          },
+          "transformation": "150 hours in three years.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T05:18:16Z",
+            "effective_from": "2024-10-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T05:18:16Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-aziende-termali-federterme-pay-items"
+          }
+        }
+      }
+    },
     "supplement_tfr": {
       "overtime": "excluded",
       "premiums": "excluded",
@@ -5893,6 +6618,34 @@
         "findings": [
           "The EDR and the indemnity of the ferie were in the TFR, though the clause takes 'esclusivamente' the elements it lists.",
           "The 6.5% of the continuous hours (art. 25), which the clause lists, was out of it."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-aziende-termali-federterme-pay-items",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 19 V (PDF p. 34), 23-bis (p. 39), 37 I (p. 47), 38 (pp. 47-48), 40 and 41 (pp. 49-50), 43 II (p. 51), 48 (p. 57), 49 (p. 58) and 69 V (p. 64), read on the OCR of the pages.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.travel_allowance",
+          "work_rules.union_dues",
+          "work_rules.study_permits",
+          "work_rules.time_supplements.week_divisors",
+          "parameters.season_end_bonus",
+          "parameters.hourly_pay",
+          "levels.fixed_allowances"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "The hours of travel, the transfers, the bonus of the end of the season, the extra workers, the cash handling, the 45 hours of the discontinuous workers, the study permits and the union dues had no data.",
+          "The EDR inside the thirteenth was out of the TFR, though art. 43 II lists the thirteenth whole."
         ]
       }
     ]

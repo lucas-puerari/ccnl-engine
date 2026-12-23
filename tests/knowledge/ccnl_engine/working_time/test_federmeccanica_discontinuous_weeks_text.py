@@ -9,6 +9,9 @@ C3 with one scatto, from June 2026: minimo 2,211.43 and scatto 29.64, 2,241.07.
 At 44 hours, times 1.1: 2,432.57 and 32.60, 2,465.17; at 48, times 1.2:
 2,653.72 and 35.57, 2,689.29.  The hour is the same: 2,689.29 / 207.6 =
 2,241.07 / 173 = 12.954, with 25% 16.19.
+
+The 485 of June (Tit. IV art. 13, p. 138): x 1.1 = 533.50, x 1.2 = 582.00.  A
+part time is not cut: the clause cuts it by the months of service only.
 """
 
 from __future__ import annotations
@@ -105,6 +108,27 @@ def test_the_thirteenth_follows_the_week() -> None:
     result = run(12, week=_48, thirteenth=True)
 
     assert _sum(result, *_PAY) == Decimal("2689.29")
+
+
+@pytest.mark.parametrize(
+    ("week", "amount"),
+    [
+        pytest.param(_40, "485.00", id="40"),
+        pytest.param(_44, "533.50", id="44"),
+        pytest.param(_48, "582.00", id="48"),
+        pytest.param((24, 48), "582.00", id="half-of-48"),
+        pytest.param((20, 40), "485.00", id="20-of-40"),
+        pytest.param((24, 40), "485.00", id="24-of-40"),
+    ],
+)
+def test_the_equalising_element_follows_the_week(
+    week: tuple[int, int], amount: str
+) -> None:
+    """The yearly 485 of a firm without company bargaining, paid in June."""
+    result = run(6, week=week, company_premium=False)
+    without = run(6, week=week, company_premium=True)
+
+    assert result.period_gross - without.period_gross == Decimal(amount)
 
 
 def test_a_holiday_on_sunday_follows_the_week() -> None:

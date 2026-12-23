@@ -30,6 +30,10 @@ _ENTRY = (
 )
 
 PARENTAL_DEFAULTS: Mapping[str, FieldDefault] = {
+    "MaternityLeaveEvent.first_day_of_leave": absence_is_fact(
+        "the leave starts with this event; a CCNL that counts its top-up in "
+        "months has a maternity_first_day_assumed notice when the event is shorter"
+    ),
     "MaternityLeaveEvent.variable_pay": absence_is_fact(
         "no variable pay in the CCNL top-up: the fixed monthly pay"
     ),

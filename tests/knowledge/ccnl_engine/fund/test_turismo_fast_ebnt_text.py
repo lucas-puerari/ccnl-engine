@@ -13,6 +13,8 @@ assorbibile, pari a 14,00 euro lordi" for fourteen months
 (scan, OCR corrected).
 Art. 144, p. 48: QUAS annual employer share for 2026 is 380 EUR
 (scan, OCR corrected).
+Art. 199 c. 1, p. 57 (page image): the renewal "decorre dal 1° luglio 2024"
+where it sets no other date, and arts. 23 c. 3 and 163 c. 10 set none.
 """
 
 from datetime import date
@@ -40,6 +42,7 @@ def test_ebnt_nonpayment_owes_060_percent_edr() -> None:
     if rate is None:
         pytest.fail("missing EBNT alternative rate")
     assert rate.value_at(date(2026, 6, 1)) == Decimal(".006")
+    assert rate.periods[0].valid_from == date(2024, 7, 1)
     assert fund.alternative_extra_months
     assert fund.alternative_tfr
 
@@ -68,6 +71,7 @@ def test_fast_nonpayment_owes_14_euros_per_month() -> None:
     if monthly is None:
         pytest.fail("missing FAST alternative")
     assert monthly.value_at(date(2026, 6, 1)) == Decimal(14)
+    assert monthly.periods[0].valid_from == date(2024, 7, 1)
     assert fund.alternative_extra_months
     assert fund.alternative_tfr
 
