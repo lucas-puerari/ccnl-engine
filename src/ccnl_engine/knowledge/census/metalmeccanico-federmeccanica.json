@@ -443,18 +443,21 @@
     },
     {
       "id": "marriage_leave",
-      "institute": "paid_permits",
+      "institute": "disability_permits",
       "variant": "marriage",
       "source": {
         "document_id": "fim-ccnl-federmeccanica-2025-11-22",
         "section": "Sez. IV Tit. VI art. 3, p. 161"
       },
-      "discriminant": "LeaveTakenEvent",
-      "rule": "work_rules.leave_rules",
-      "calculation": "leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Fifteen consecutive days with the normal pay, the allowance of INPS included for an operaio of the industry. No event states the marriage: without it the month is paid whole by the employer and the INPS part is not offset."
+      "discriminant": "DisabilityPermitEvent.kind, Employment.category",
+      "rule": "work_rules.insured_absence.marriage_leave",
+      "calculation": "disability_permits",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_insured_permits_text.py::test_the_marriage_leave_of_an_operaio_costs_the_employer_less",
+        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_insured_permits_text.py::test_the_marriage_leave_of_an_impiegato_is_the_employer_s"
+      ],
+      "remediation": "Recheck seven days of an operaio offset, the net pay unchanged; an impiegato paid whole by the employer."
     },
     {
       "id": "maternity_whole_pay",
@@ -564,12 +567,14 @@
         "document_id": "fim-ccnl-federmeccanica-2025-11-22",
         "section": "Sez. IV Tit. VII art. 12, pp. 182-183"
       },
-      "discriminant": "the certified illness",
-      "rule": "work_rules.insured_absence",
+      "discriminant": "DisabilityPermitEvent.kind",
+      "rule": "work_rules.insured_absence.medical_permit",
       "calculation": "disability_permits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Ten hours a year of L. 106/2025 for the oncological and seriously disabled patients and the parents of a minor with the same illness, topped up to the normal pay. No event states them: ten hours of a C3 with one scatto are 129.54."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_insured_permits_text.py::test_the_medical_permit_is_topped_up_to_the_whole_pay"
+      ],
+      "remediation": "Recheck 66.66% of the average daily pay by INPS and the top-up to the whole pay of the hours."
     },
     {
       "id": "overtime_bank",

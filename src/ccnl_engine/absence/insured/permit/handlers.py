@@ -9,6 +9,9 @@ are paid and counted in the seniority (L. 104/1992 art. 33 c. 4, D.Lgs.
 151/2001 artt. 43 and 34 c. 5), by the maintainer's decision of
 2026-11-15 (the resolved engine limitation ``disability_permit_tfr``).
 
+A medical permit and a marriage leave, which INPS pays in part, are of
+:mod:`~ccnl_engine.absence.insured.permit.allowance.handlers`.
+
 An hour of permit is paid as :mod:`~ccnl_engine.absence.insured.hours.rules`
 says.  Where the engine cannot derive its base the hours post nothing: the
 run records the ``incomplete`` issue
@@ -30,6 +33,11 @@ from ccnl_engine.absence.insured.handlers import (
     _span,
 )
 from ccnl_engine.absence.insured.hours.rules import hours_pay
+from ccnl_engine.absence.insured.permit.allowance.handlers import (
+    handle_marriage_leave,
+    handle_medical_permit,
+)
+from ccnl_engine.absence.insured.permit.inputs import InsuredPermitKind
 from ccnl_engine.absence.insured.posting.services import post_lines
 from ccnl_engine.absence.insured.rules import InsuredPay
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
@@ -65,6 +73,10 @@ def _handle_disability_permit(
     span = _span(event, terms, PERMITS)
     if terms is None or terms.pay is None:
         return _no_quota(PERMITS)
+    if event.kind is InsuredPermitKind.MEDICAL:
+        return handle_medical_permit(event, ctx, terms, terms.pay, span)
+    if event.kind is InsuredPermitKind.MARRIAGE:
+        return handle_marriage_leave(event, ctx, terms, terms.pay, span)
     days = event.days_within(*span)
     units, deduction = deducted_days(terms.pay, days)
     rate = terms.rates.disability_permit.indemnity_rate

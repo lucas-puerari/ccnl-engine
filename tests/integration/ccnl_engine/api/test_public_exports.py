@@ -184,6 +184,7 @@ EXPECTED_PUBLIC: dict[str, frozenset[str]] = {
         "HolidayWorkKind",
         "HourlyParentalLeaveEvent",
         "InpsSicknessBase",
+        "InsuredPermitKind",
         "LeaveBucket",
         "LeaveTakenEvent",
         "FlexibilityWeekEvent",

@@ -28,6 +28,12 @@ from ccnl_engine.absence.insured.maternity_rules import MaternityRules
 from ccnl_engine.absence.insured.parental.models import ParentalRates
 from ccnl_engine.absence.insured.parental.top_up import ParentalTopUp
 from ccnl_engine.absence.insured.paternity.models import PaternityRules
+from ccnl_engine.absence.insured.permit.models import (
+    MarriageLeaveRates,
+    MarriageLeaveRules,
+    MedicalPermitRates,
+    MedicalPermitRules,
+)
 from ccnl_engine.absence.insured.recall.models import (
     MilitaryRecallRates,
     MilitaryRecallRules,
@@ -180,6 +186,8 @@ class InsuredAbsenceRates(BaseModel):
         military_recall: The indemnity of a recall to arms.
         parental: The INPS indemnity of the parental leave.
         disability_permit: The INPS indemnity of the L. 104/1992 permits.
+        medical_permit: The INPS indemnity of the hours of L. 106/2025.
+        marriage_leave: The INPS allowance of the marriage leave.
         nursing_rest: The INPS indemnity of the daily rests of the first
             year of a child (artt. 39-41).
         extraordinary_leave: The INPS indemnity of the extraordinary leave.
@@ -195,6 +203,8 @@ class InsuredAbsenceRates(BaseModel):
     military_recall: MilitaryRecallRates
     parental: ParentalRates
     disability_permit: RestPermitRates
+    medical_permit: MedicalPermitRates
+    marriage_leave: MarriageLeaveRates
     nursing_rest: RestPermitRates
     extraordinary_leave: ExtraordinaryLeaveRates
     injury: InjuryRates
@@ -222,7 +232,9 @@ class InsuredAbsenceRules(BaseModel):
     clause has not been read.
     ``gender_violence`` the days the CCNL adds to the leave of art. 24
     D.Lgs. 80/2015, paid by the employer; ``military_recall`` what a recall
-    to arms does to the employment.  ``legacy_section_injury``
+    to arms does to the employment; ``medical_permit`` the top-up of the hours
+    of L. 106/2025; ``marriage_leave`` the pay of the marriage leave, for a
+    CCNL whose operai INPS owes the allowance to.  ``legacy_section_injury``
     replaces ``injury`` for an employer of the legacy section
     (``EmployerProfile.legacy_section_applicable``; Logistica viaggianti:
     art. 77 of section two, art. 63 B 5 bis for the others).
@@ -241,6 +253,8 @@ class InsuredAbsenceRules(BaseModel):
     paternity: PaternityRules | None = None
     gender_violence: GenderViolenceRules | None = None
     military_recall: MilitaryRecallRules | None = None
+    medical_permit: MedicalPermitRules | None = None
+    marriage_leave: MarriageLeaveRules | None = None
 
     @model_validator(mode="after")
     def _check_direct(self) -> Self:

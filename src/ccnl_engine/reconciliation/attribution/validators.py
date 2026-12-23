@@ -97,6 +97,7 @@ KIND_CAPABILITIES: dict[str, frozenset[str]] = {
     }),
     "work_injury_item": frozenset({"workplace_injury"}),
     "absence_integration_item": frozenset({
+        "disability_permits",
         "maternity_leave",
         "parental_leave",
         "paternity_leave",

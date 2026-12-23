@@ -7,7 +7,7 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
-from ccnl_engine.absence.insured.base.rules import _payments_before
+from ccnl_engine.absence.insured.base.rules import payments_before
 from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 
 if TYPE_CHECKING:
@@ -38,11 +38,11 @@ def test_the_payments_are_those_of_the_last_day_of_the_month_before() -> None:
         )
     )
 
-    assert _payments_before(_terms(series), date(2026, 3, 1)) == Decimal(14)
-    assert _payments_before(_terms(series), date(2026, 3, 31)) == Decimal(14)
+    assert payments_before(_terms(series), date(2026, 3, 1)) == Decimal(14)
+    assert payments_before(_terms(series), date(2026, 3, 31)) == Decimal(14)
 
 
-def test_without_payments_before_the_series_none_is_known() -> None:
+def test_withoutpayments_before_the_series_none_is_known() -> None:
     """No series, or a leave before it starts, has no payments."""
     series = TimeSeries(
         periods=(
@@ -52,5 +52,5 @@ def test_without_payments_before_the_series_none_is_known() -> None:
         )
     )
 
-    assert _payments_before(_terms(None), date(2026, 3, 1)) is None
-    assert _payments_before(_terms(series), date(2026, 3, 1)) is None
+    assert payments_before(_terms(None), date(2026, 3, 1)) is None
+    assert payments_before(_terms(series), date(2026, 3, 1)) is None

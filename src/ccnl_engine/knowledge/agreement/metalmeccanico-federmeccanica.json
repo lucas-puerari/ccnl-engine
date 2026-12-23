@@ -4408,7 +4408,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "98d48328463a6686824e7c81cf8fb2f20b9fdf2dc76dbbc33e6958c58041c047",
+    "source_hash": "eead83efb34471ee7bbb041ffff19e532b0ff28856084855cdb96d9da95c140c",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -8358,6 +8358,64 @@
           },
           "note": "Who advances the indemnity rests on the INPS service page alone."
         }
+      },
+      "marriage_leave": {
+        "net_basis": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+              "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+              "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+            },
+            "page": "161",
+            "section": "Sez. Quarta, Titolo VI, Art. 3 - Congedo matrimoniale",
+            "quote": "Durante il periodo di congedo matrimoniale le aziende riconosceranno una integrazione di quanto il lavoratore percepisce in forza di disposizioni legislative e/o di altre norme fino al raggiungimento del normale trattamento economico complessivo netto che il lavoratore avrebbe percepito se avesse lavorato."
+          },
+          "transformation": "Fifteen consecutive days, not in the probation, counted as service: the month is paid whole. For an operaio INPS owes seven days of it, free of contributions, and the employer pays what keeps the net pay of a month worked; an impiegato is paid whole by the employer.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T15:45:59Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T15:45:59Z",
+            "verification_status": "verified",
+            "effective_from": "2025-11-22",
+            "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-insured-permits"
+          }
+        }
+      },
+      "medical_permit": {
+        "integration_rate": "1",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+              "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+              "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+            },
+            "page": "182-183",
+            "section": "Sez. Quarta, Titolo VII, Art. 12",
+            "quote": "Per tali permessi sarà riconosciuta un’integrazione a carico azienda fino al raggiungimento della normale retribuzione che avrebbe percepito se avesse lavorato."
+          },
+          "transformation": "The hours of L. 106/2025 art. 2 are paid whole: 66.66% of the average daily pay by INPS, the rest by the employer.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T15:45:59Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T15:45:59Z",
+            "verification_status": "verified",
+            "effective_from": "2025-11-22",
+            "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-insured-permits"
+          }
+        }
       }
     },
     "parental_hourly": {
@@ -10094,6 +10152,28 @@
         ],
         "findings": [
           "The allowance was neither paid nor asked for."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-federmeccanica-insured-permits",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The marriage leave and the ten hours of L. 106/2025 (Section four, Title VI art. 3 and Title VII art. 12, pp. 161 and 182-183).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.marriage_leave",
+          "work_rules.insured_absence.medical_permit"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "The INPS part of the marriage leave of an operaio and of the ten hours of L. 106/2025 was not offset."
         ]
       }
     ],

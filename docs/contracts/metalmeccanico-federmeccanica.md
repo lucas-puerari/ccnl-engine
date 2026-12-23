@@ -112,6 +112,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | The standby of the definitive text (Title III art. 6, pp. 118-119): the travel after a call and the managers. | corrected | The travel after a call was neither paid nor asked for, and a manager was paid the standby of the level without a notice. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The yearly element of the monthly pay of the definitive text (Title IV art. 3, transitional rule, p. 132). | corrected | The 11 hours and 10 minutes of December of the workers in force at the end of 2008 were neither paid nor asked for. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The allowance for handling cash of the definitive text (Title IV art. 11, p. 136). | corrected | The allowance was neither paid nor asked for. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The marriage leave and the ten hours of L. 106/2025 (Section four, Title VI art. 3 and Title VII art. 12, pp. 161 and 182-183). | corrected | The INPS part of the marriage leave of an operaio and of the ten hours of L. 106/2025 was not offset. |
 
 ## Salary table
 
