@@ -1359,7 +1359,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
     "verification_status": "unverified",
-    "source_hash": "283c5c2a0e4b56d2a5cd68b0523d9525ec84a362530765b8dbbbe736f8a154e7",
+    "source_hash": "54a40ec4221370eee5d2de344f4037a425b698579792e7fba4d07b652f6a772d",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2309,6 +2309,29 @@
         ],
         "findings": [
           "The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause names the rateo of the 13th. The amount does not change."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-funzioni-locali-aran-notice-pay",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.notice.tfr_base",
+          "work_rules.notice.provenance"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+            "sha256": "b08e21d819f677203e914f4925afbdf0dcd916fc92c1cdb260a1144f4656cd08"
+          }
+        ],
+        "findings": [
+          "Confirmed: art. 39 c. 9 names 'il rateo della tredicesima mensilità maturato'.",
+          "Not verifiable on this text: the monthly pay of art. 74 of the CCNL of 2022 and the TFR items the clause sends to. Silent on the indemnity in the TFR base: out of it, as the file has it by default."
         ]
       }
     ],

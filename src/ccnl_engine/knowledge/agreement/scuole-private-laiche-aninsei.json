@@ -5457,7 +5457,7 @@
     "effective_until": null,
     "source": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
     "verification_status": "unverified",
-    "source_hash": "3bc206c3f89b1ec9524288755cfccf4f31d79a85dd917a1b90df5476d7bbedaa",
+    "source_hash": "2657f2a3c5759f839e7c3feff46e3f5f01a56227d36ec9678b47164930392c62",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6247,6 +6247,29 @@
         ],
         "findings": [
           "The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause takes the computation of art. 2121 c.c., which holds the rateo. The amount does not change."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-scuole-private-laiche-aninsei-notice-pay",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.notice.tfr_base",
+          "work_rules.notice.provenance"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+            "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
+          }
+        ],
+        "findings": [
+          "The clause computes the pay 'ai sensi dell'Art. 2121 CC' and does not name the 13th: its rateo rests on that article, which the model was not given.",
+          "Silent on the indemnity in the TFR base: out of it, as the file has it by default."
         ]
       }
     ]

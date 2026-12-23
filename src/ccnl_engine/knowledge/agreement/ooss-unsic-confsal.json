@@ -325,6 +325,29 @@
           "The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause does not name the extra months: the ratei rest on the civil code. The amount does not change.",
           "The indemnity was out of the TFR base while the text counts the notice there: it is now in it."
         ]
+      },
+      {
+        "id": "2026-12-23-gpt-ooss-unsic-confsal-notice-pay",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; the PDF has no text layer, and the clauses the findings rest on were then read on the page images (PDF pp. 84, 93 and 95).",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.notice.tfr_base",
+          "work_rules.notice.provenance"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
+            "sha256": "25f8b7efbb81b8eb2dc36c8bbb0157a7125fbcaa0e30c9da0f19e453dcbe9db3"
+          }
+        ],
+        "findings": [
+          "Not confirmed by the text, nor denied: the clause does not say whether the ratei of the extra months enter. The run counts them by art. 2121 c.c., which the model was not given.",
+          "Open, with the two readings the file records: 'il periodo di preavviso sarà computato agli effetti del T.F.R.' names the period and not the indemnity."
+        ]
       }
     ]
   },
@@ -1451,7 +1474,7 @@
     "effective_until": null,
     "source": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
     "verification_status": "unverified",
-    "source_hash": "002b2401e2c2c9c13dcb69afd20378bb5504d4edabc1fc325292ffa688783f29",
+    "source_hash": "51a0bf2f0d459f2648fccfcfc8fa5217d8f81bef5df97dbe4fcffa38175be286",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

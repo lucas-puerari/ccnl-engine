@@ -111,6 +111,10 @@
         "kind": "info",
         "text": "TERMINATION NOTICE: art. G38 is twenty days for each year of service within a minimum and a maximum in months, counted as 30 days each; a part of a day is rounded up on a dismissal and down on a resignation, an assumption the text does not settle.",
         "capability": "termination_notice"
+      },
+      {
+        "kind": "info",
+        "text": "CASH HANDLING ALLOWANCE AND SICKNESS (arts. G27, G28 and G34): the daily quota of a sickness still counts the allowance, 370.95 at level 5 for five days of March 2026 where the pay of art. G19 c. 1 gives 337.23; at full sick pay the deduction and the top-up offset each other."
       }
     ]
   },
@@ -370,6 +374,60 @@
           "The EDR was paid on 14 months and counted in the leave and notice indemnities and in the daily quota of an absence or a sickness: art. G22 c. 1 pays it 'per 12 mensilità annue e senza effetti sugli altri istituti/elementi retributivi contrattuali o di legge, fatta eccezione per il TFR'. It is now on 12 months and in the TFR alone.",
           "The daily quota of a holiday on a Sunday held them too: now left out.",
           "The hourly base held them too: now left out."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-trasporto-aereo-assaeroporti-cash-handling",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. G15 c. 10, G17, G19, G27, G28, G29, G30 and G38 (PDF pp. 34-48), read whole: which institutes count the cash handling allowance.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances",
+          "work_rules.sunday_holidays",
+          "work_rules.time_supplements",
+          "work_rules.notice.tfr_base"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+            "sha256": "a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de"
+          }
+        ],
+        "findings": [
+          "The allowance was paid on 14 months and counted in the hourly base and in the quota of a holiday on a Sunday. Art. G19 c. 3 (p. 37) closes the 'retribuzione mensile di fatto': 'è costituita dallo stipendio di fatto (minimo tabellare più aumenti periodici di anzianità più eventuali aumenti di merito o altre eccedenze sul minimo tabellare) e dalla contingenza'. The monthly pay of c. 1, which art. G28 divides by 26 and by 173, has the same elements. The article puts the 'eventuali ulteriori indennità' apart (c. 2 c). It is now on 12 months and out of the two quotas.",
+          "Level 5: 14th of June 2026 1753.58 and no longer 1928.94; 13th of December 2026 1810.17 and no longer 1991.19; hourly base from January to June 2026 10.14 and no longer 11.15; Sunday quota of November 2026 69.62 and no longer 76.58; monthly pay of the notice indemnity in March 2026 2221.20 and no longer 2250.43; TFR of that last month 296.21 and no longer 308.32.",
+          "It stays in the TFR base and, without ratei, in the leave and notice indemnities. The daily quota of a sickness is left as it was, 370.95 for five days in March 2026 where the text gives 337.23: see the provenance.",
+          "Notice: the opposite reading of art. G38 c. 9 on the TFR is now in the provenance; the value is unchanged."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-trasporto-aereo-assaeroporti-pay-elements",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading by a separate model of the text alone: on how many months the EDR, the contribution for the washing of the DPI and the cash handling allowance are paid and which institutes count them. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text.",
+        "independence": "separate_model",
+        "checked": [
+          "levels[*].fixed_allowances EDR",
+          "levels[*].fixed_allowances IND_MANEGGIO_DENARO",
+          "levels[*].fixed_allowances CONTRIBUTO_DPI",
+          "work_rules.notice.tfr_base"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+            "sha256": "a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de"
+          }
+        ],
+        "findings": [
+          "EDR, art. G22: confirmed. 12 months, in the TFR, out of the 13th, the 14th, the daily and hourly quotas, the Sunday quota, the leave, the sickness and the notice indemnity.",
+          "Cash handling allowance: out of the hourly and daily quotas by arts. G28 and G19 (the run still counts it in the daily quota of a sickness) and out of the Sunday quota. For the 13th and the 14th the model leaves open that the allowance be paid in them as an indemnity of its own (art. G19 c. 2 c): no clause does so. It also leaves open the TFR (a fixed amount, paid while the duty lasts), the notice indemnity, the leave and the sickness.",
+          "Contribution for the DPI: the text gives a monthly amount and not the number of months; its exclusion from the TFR is read in 'istituti indiretti e differiti'.",
+          "Open: art. G38 c. 9 counts the notice paid in lieu 'nell'anzianità agli effetti del TFR', which speaks of the service and not of the pay: the file reads the indemnity in the TFR base."
         ]
       }
     ]
@@ -1118,16 +1176,18 @@
               "section": "Art. G27 - Indennità maneggio denaro",
               "quote": "Il dipendente la cui normale mansione consista nel maneggio di denaro e/o utilizzo di apparecchi elettronici per pagamenti e riscossioni, con responsabilità per errori, anche finanziari, ha diritto ad una indennità in misura pari al 10% del minimo tabellare mensile e dell'indennità di contingenza del livello di appartenenza. 2. Detta indennità non è frazionabile a giorno in presenza di mansione prevalente."
             },
-            "transformation": "10% of the minimo tabellare (base_salary) and of the contingenza (509.83) of level 9 in force in each period, rounded to the cent; reserved to the role cassiere of Employment.roles (the worker whose normal duty is handling money). A continuous element of the pay.",
+            "transformation": "10% of the minimo tabellare (base_salary) and of the contingenza (509.83) of level 9 in force in each period, rounded to the cent; reserved to the role cassiere of Employment.roles (the worker whose normal duty is handling money). On 12 months (months_per_year 12): the 13th is the 'retribuzione mensile di fatto' (art. G29) and the 14th has the same elements (art. G30, p. 43). Art. G19 c. 3 (p. 37) closes the 'retribuzione mensile di fatto': 'è costituita dallo stipendio di fatto (minimo tabellare più aumenti periodici di anzianità più eventuali aumenti di merito o altre eccedenze sul minimo tabellare) e dalla contingenza'. The monthly pay of c. 1, which art. G28 divides by 26 and by 173, has the same elements. The article puts the 'eventuali ulteriori indennità' apart (c. 2 c). In the TFR base (art. G19 c. 4: 'tutte le indennità continuative di ammontare determinato') and, as continuous pay of art. 2121 c.c., in the leave and notice indemnities, without ratei. The opposite reading, that art. G27 leaves these effects unsaid while arts. G22 and G24 exclude theirs in words, does not stand against a closed definition; nor does the one that takes it as one of the 'altre eccedenze sul minimo tabellare' of art. G19 c. 1 a), since c. 2 c) sets the further indemnities apart and c. 4 has to name the continuous ones to bring them into the TFR. A separate model left the 13th and the 14th open (review of the same day). The run still counts it in the daily quota of a sickness, a maternity or an injury: art. G28 c. 1 divides the pay of art. G19 c. 1, without it, and art. G27 c. 2 makes it 'non [...] frazionabile a giorno', but the text does not say whether a whole month of absence pays it.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T19:32:54Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:02:18Z",
               "verification_status": "unverified",
-              "effective_from": "2025-01-01"
+              "effective_from": "2025-01-01",
+              "review_id": "2026-12-23-ai-trasporto-aereo-assaeroporti-cash-handling"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "months_per_year": 12
         },
         {
           "code": "CONTRIBUTO_DPI",
@@ -1500,16 +1560,18 @@
               "section": "Art. G27 - Indennità maneggio denaro",
               "quote": "Il dipendente la cui normale mansione consista nel maneggio di denaro e/o utilizzo di apparecchi elettronici per pagamenti e riscossioni, con responsabilità per errori, anche finanziari, ha diritto ad una indennità in misura pari al 10% del minimo tabellare mensile e dell'indennità di contingenza del livello di appartenenza. 2. Detta indennità non è frazionabile a giorno in presenza di mansione prevalente."
             },
-            "transformation": "10% of the minimo tabellare (base_salary) and of the contingenza (513.95) of level 8 in force in each period, rounded to the cent; reserved to the role cassiere of Employment.roles (the worker whose normal duty is handling money). A continuous element of the pay.",
+            "transformation": "10% of the minimo tabellare (base_salary) and of the contingenza (513.95) of level 8 in force in each period, rounded to the cent; reserved to the role cassiere of Employment.roles (the worker whose normal duty is handling money). On 12 months (months_per_year 12): the 13th is the 'retribuzione mensile di fatto' (art. G29) and the 14th has the same elements (art. G30, p. 43). Art. G19 c. 3 (p. 37) closes the 'retribuzione mensile di fatto': 'è costituita dallo stipendio di fatto (minimo tabellare più aumenti periodici di anzianità più eventuali aumenti di merito o altre eccedenze sul minimo tabellare) e dalla contingenza'. The monthly pay of c. 1, which art. G28 divides by 26 and by 173, has the same elements. The article puts the 'eventuali ulteriori indennità' apart (c. 2 c). In the TFR base (art. G19 c. 4: 'tutte le indennità continuative di ammontare determinato') and, as continuous pay of art. 2121 c.c., in the leave and notice indemnities, without ratei. The opposite reading, that art. G27 leaves these effects unsaid while arts. G22 and G24 exclude theirs in words, does not stand against a closed definition; nor does the one that takes it as one of the 'altre eccedenze sul minimo tabellare' of art. G19 c. 1 a), since c. 2 c) sets the further indemnities apart and c. 4 has to name the continuous ones to bring them into the TFR. A separate model left the 13th and the 14th open (review of the same day). The run still counts it in the daily quota of a sickness, a maternity or an injury: art. G28 c. 1 divides the pay of art. G19 c. 1, without it, and art. G27 c. 2 makes it 'non [...] frazionabile a giorno', but the text does not say whether a whole month of absence pays it.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T19:32:54Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:02:18Z",
               "verification_status": "unverified",
-              "effective_from": "2025-01-01"
+              "effective_from": "2025-01-01",
+              "review_id": "2026-12-23-ai-trasporto-aereo-assaeroporti-cash-handling"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "months_per_year": 12
         },
         {
           "code": "CONTRIBUTO_DPI",
@@ -1882,16 +1944,18 @@
               "section": "Art. G27 - Indennità maneggio denaro",
               "quote": "Il dipendente la cui normale mansione consista nel maneggio di denaro e/o utilizzo di apparecchi elettronici per pagamenti e riscossioni, con responsabilità per errori, anche finanziari, ha diritto ad una indennità in misura pari al 10% del minimo tabellare mensile e dell'indennità di contingenza del livello di appartenenza. 2. Detta indennità non è frazionabile a giorno in presenza di mansione prevalente."
             },
-            "transformation": "10% of the minimo tabellare (base_salary) and of the contingenza (516.28) of level 7 in force in each period, rounded to the cent; reserved to the role cassiere of Employment.roles (the worker whose normal duty is handling money). A continuous element of the pay.",
+            "transformation": "10% of the minimo tabellare (base_salary) and of the contingenza (516.28) of level 7 in force in each period, rounded to the cent; reserved to the role cassiere of Employment.roles (the worker whose normal duty is handling money). On 12 months (months_per_year 12): the 13th is the 'retribuzione mensile di fatto' (art. G29) and the 14th has the same elements (art. G30, p. 43). Art. G19 c. 3 (p. 37) closes the 'retribuzione mensile di fatto': 'è costituita dallo stipendio di fatto (minimo tabellare più aumenti periodici di anzianità più eventuali aumenti di merito o altre eccedenze sul minimo tabellare) e dalla contingenza'. The monthly pay of c. 1, which art. G28 divides by 26 and by 173, has the same elements. The article puts the 'eventuali ulteriori indennità' apart (c. 2 c). In the TFR base (art. G19 c. 4: 'tutte le indennità continuative di ammontare determinato') and, as continuous pay of art. 2121 c.c., in the leave and notice indemnities, without ratei. The opposite reading, that art. G27 leaves these effects unsaid while arts. G22 and G24 exclude theirs in words, does not stand against a closed definition; nor does the one that takes it as one of the 'altre eccedenze sul minimo tabellare' of art. G19 c. 1 a), since c. 2 c) sets the further indemnities apart and c. 4 has to name the continuous ones to bring them into the TFR. A separate model left the 13th and the 14th open (review of the same day). The run still counts it in the daily quota of a sickness, a maternity or an injury: art. G28 c. 1 divides the pay of art. G19 c. 1, without it, and art. G27 c. 2 makes it 'non [...] frazionabile a giorno', but the text does not say whether a whole month of absence pays it.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T19:32:54Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:02:18Z",
               "verification_status": "unverified",
-              "effective_from": "2025-01-01"
+              "effective_from": "2025-01-01",
+              "review_id": "2026-12-23-ai-trasporto-aereo-assaeroporti-cash-handling"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "months_per_year": 12
         },
         {
           "code": "CONTRIBUTO_DPI",
@@ -2264,16 +2328,18 @@
               "section": "Art. G27 - Indennità maneggio denaro",
               "quote": "Il dipendente la cui normale mansione consista nel maneggio di denaro e/o utilizzo di apparecchi elettronici per pagamenti e riscossioni, con responsabilità per errori, anche finanziari, ha diritto ad una indennità in misura pari al 10% del minimo tabellare mensile e dell'indennità di contingenza del livello di appartenenza. 2. Detta indennità non è frazionabile a giorno in presenza di mansione prevalente."
             },
-            "transformation": "10% of the minimo tabellare (base_salary) and of the contingenza (518.79) of level 6 in force in each period, rounded to the cent; reserved to the role cassiere of Employment.roles (the worker whose normal duty is handling money). A continuous element of the pay.",
+            "transformation": "10% of the minimo tabellare (base_salary) and of the contingenza (518.79) of level 6 in force in each period, rounded to the cent; reserved to the role cassiere of Employment.roles (the worker whose normal duty is handling money). On 12 months (months_per_year 12): the 13th is the 'retribuzione mensile di fatto' (art. G29) and the 14th has the same elements (art. G30, p. 43). Art. G19 c. 3 (p. 37) closes the 'retribuzione mensile di fatto': 'è costituita dallo stipendio di fatto (minimo tabellare più aumenti periodici di anzianità più eventuali aumenti di merito o altre eccedenze sul minimo tabellare) e dalla contingenza'. The monthly pay of c. 1, which art. G28 divides by 26 and by 173, has the same elements. The article puts the 'eventuali ulteriori indennità' apart (c. 2 c). In the TFR base (art. G19 c. 4: 'tutte le indennità continuative di ammontare determinato') and, as continuous pay of art. 2121 c.c., in the leave and notice indemnities, without ratei. The opposite reading, that art. G27 leaves these effects unsaid while arts. G22 and G24 exclude theirs in words, does not stand against a closed definition; nor does the one that takes it as one of the 'altre eccedenze sul minimo tabellare' of art. G19 c. 1 a), since c. 2 c) sets the further indemnities apart and c. 4 has to name the continuous ones to bring them into the TFR. A separate model left the 13th and the 14th open (review of the same day). The run still counts it in the daily quota of a sickness, a maternity or an injury: art. G28 c. 1 divides the pay of art. G19 c. 1, without it, and art. G27 c. 2 makes it 'non [...] frazionabile a giorno', but the text does not say whether a whole month of absence pays it.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T19:32:54Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:02:18Z",
               "verification_status": "unverified",
-              "effective_from": "2025-01-01"
+              "effective_from": "2025-01-01",
+              "review_id": "2026-12-23-ai-trasporto-aereo-assaeroporti-cash-handling"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "months_per_year": 12
         },
         {
           "code": "CONTRIBUTO_DPI",
@@ -2646,16 +2712,18 @@
               "section": "Art. G27 - Indennità maneggio denaro",
               "quote": "Il dipendente la cui normale mansione consista nel maneggio di denaro e/o utilizzo di apparecchi elettronici per pagamenti e riscossioni, con responsabilità per errori, anche finanziari, ha diritto ad una indennità in misura pari al 10% del minimo tabellare mensile e dell'indennità di contingenza del livello di appartenenza. 2. Detta indennità non è frazionabile a giorno in presenza di mansione prevalente."
             },
-            "transformation": "10% of the minimo tabellare (base_salary) and of the contingenza (520.40) of level 5 in force in each period, rounded to the cent; reserved to the role cassiere of Employment.roles (the worker whose normal duty is handling money). A continuous element of the pay.",
+            "transformation": "10% of the minimo tabellare (base_salary) and of the contingenza (520.40) of level 5 in force in each period, rounded to the cent; reserved to the role cassiere of Employment.roles (the worker whose normal duty is handling money). On 12 months (months_per_year 12): the 13th is the 'retribuzione mensile di fatto' (art. G29) and the 14th has the same elements (art. G30, p. 43). Art. G19 c. 3 (p. 37) closes the 'retribuzione mensile di fatto': 'è costituita dallo stipendio di fatto (minimo tabellare più aumenti periodici di anzianità più eventuali aumenti di merito o altre eccedenze sul minimo tabellare) e dalla contingenza'. The monthly pay of c. 1, which art. G28 divides by 26 and by 173, has the same elements. The article puts the 'eventuali ulteriori indennità' apart (c. 2 c). In the TFR base (art. G19 c. 4: 'tutte le indennità continuative di ammontare determinato') and, as continuous pay of art. 2121 c.c., in the leave and notice indemnities, without ratei. The opposite reading, that art. G27 leaves these effects unsaid while arts. G22 and G24 exclude theirs in words, does not stand against a closed definition; nor does the one that takes it as one of the 'altre eccedenze sul minimo tabellare' of art. G19 c. 1 a), since c. 2 c) sets the further indemnities apart and c. 4 has to name the continuous ones to bring them into the TFR. A separate model left the 13th and the 14th open (review of the same day). The run still counts it in the daily quota of a sickness, a maternity or an injury: art. G28 c. 1 divides the pay of art. G19 c. 1, without it, and art. G27 c. 2 makes it 'non [...] frazionabile a giorno', but the text does not say whether a whole month of absence pays it.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T19:32:54Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:02:18Z",
               "verification_status": "unverified",
-              "effective_from": "2025-01-01"
+              "effective_from": "2025-01-01",
+              "review_id": "2026-12-23-ai-trasporto-aereo-assaeroporti-cash-handling"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "months_per_year": 12
         },
         {
           "code": "CONTRIBUTO_DPI",
@@ -3028,16 +3096,18 @@
               "section": "Art. G27 - Indennità maneggio denaro",
               "quote": "Il dipendente la cui normale mansione consista nel maneggio di denaro e/o utilizzo di apparecchi elettronici per pagamenti e riscossioni, con responsabilità per errori, anche finanziari, ha diritto ad una indennità in misura pari al 10% del minimo tabellare mensile e dell'indennità di contingenza del livello di appartenenza. 2. Detta indennità non è frazionabile a giorno in presenza di mansione prevalente."
             },
-            "transformation": "10% of the minimo tabellare (base_salary) and of the contingenza (522.19) of level 4 in force in each period, rounded to the cent; reserved to the role cassiere of Employment.roles (the worker whose normal duty is handling money). A continuous element of the pay.",
+            "transformation": "10% of the minimo tabellare (base_salary) and of the contingenza (522.19) of level 4 in force in each period, rounded to the cent; reserved to the role cassiere of Employment.roles (the worker whose normal duty is handling money). On 12 months (months_per_year 12): the 13th is the 'retribuzione mensile di fatto' (art. G29) and the 14th has the same elements (art. G30, p. 43). Art. G19 c. 3 (p. 37) closes the 'retribuzione mensile di fatto': 'è costituita dallo stipendio di fatto (minimo tabellare più aumenti periodici di anzianità più eventuali aumenti di merito o altre eccedenze sul minimo tabellare) e dalla contingenza'. The monthly pay of c. 1, which art. G28 divides by 26 and by 173, has the same elements. The article puts the 'eventuali ulteriori indennità' apart (c. 2 c). In the TFR base (art. G19 c. 4: 'tutte le indennità continuative di ammontare determinato') and, as continuous pay of art. 2121 c.c., in the leave and notice indemnities, without ratei. The opposite reading, that art. G27 leaves these effects unsaid while arts. G22 and G24 exclude theirs in words, does not stand against a closed definition; nor does the one that takes it as one of the 'altre eccedenze sul minimo tabellare' of art. G19 c. 1 a), since c. 2 c) sets the further indemnities apart and c. 4 has to name the continuous ones to bring them into the TFR. A separate model left the 13th and the 14th open (review of the same day). The run still counts it in the daily quota of a sickness, a maternity or an injury: art. G28 c. 1 divides the pay of art. G19 c. 1, without it, and art. G27 c. 2 makes it 'non [...] frazionabile a giorno', but the text does not say whether a whole month of absence pays it.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T19:32:54Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:02:18Z",
               "verification_status": "unverified",
-              "effective_from": "2025-01-01"
+              "effective_from": "2025-01-01",
+              "review_id": "2026-12-23-ai-trasporto-aereo-assaeroporti-cash-handling"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "months_per_year": 12
         },
         {
           "code": "CONTRIBUTO_DPI",
@@ -3410,16 +3480,18 @@
               "section": "Art. G27 - Indennità maneggio denaro",
               "quote": "Il dipendente la cui normale mansione consista nel maneggio di denaro e/o utilizzo di apparecchi elettronici per pagamenti e riscossioni, con responsabilità per errori, anche finanziari, ha diritto ad una indennità in misura pari al 10% del minimo tabellare mensile e dell'indennità di contingenza del livello di appartenenza. 2. Detta indennità non è frazionabile a giorno in presenza di mansione prevalente."
             },
-            "transformation": "10% of the minimo tabellare (base_salary) and of the contingenza (524.52) of level 3 in force in each period, rounded to the cent; reserved to the role cassiere of Employment.roles (the worker whose normal duty is handling money). A continuous element of the pay.",
+            "transformation": "10% of the minimo tabellare (base_salary) and of the contingenza (524.52) of level 3 in force in each period, rounded to the cent; reserved to the role cassiere of Employment.roles (the worker whose normal duty is handling money). On 12 months (months_per_year 12): the 13th is the 'retribuzione mensile di fatto' (art. G29) and the 14th has the same elements (art. G30, p. 43). Art. G19 c. 3 (p. 37) closes the 'retribuzione mensile di fatto': 'è costituita dallo stipendio di fatto (minimo tabellare più aumenti periodici di anzianità più eventuali aumenti di merito o altre eccedenze sul minimo tabellare) e dalla contingenza'. The monthly pay of c. 1, which art. G28 divides by 26 and by 173, has the same elements. The article puts the 'eventuali ulteriori indennità' apart (c. 2 c). In the TFR base (art. G19 c. 4: 'tutte le indennità continuative di ammontare determinato') and, as continuous pay of art. 2121 c.c., in the leave and notice indemnities, without ratei. The opposite reading, that art. G27 leaves these effects unsaid while arts. G22 and G24 exclude theirs in words, does not stand against a closed definition; nor does the one that takes it as one of the 'altre eccedenze sul minimo tabellare' of art. G19 c. 1 a), since c. 2 c) sets the further indemnities apart and c. 4 has to name the continuous ones to bring them into the TFR. A separate model left the 13th and the 14th open (review of the same day). The run still counts it in the daily quota of a sickness, a maternity or an injury: art. G28 c. 1 divides the pay of art. G19 c. 1, without it, and art. G27 c. 2 makes it 'non [...] frazionabile a giorno', but the text does not say whether a whole month of absence pays it.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T19:32:54Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:02:18Z",
               "verification_status": "unverified",
-              "effective_from": "2025-01-01"
+              "effective_from": "2025-01-01",
+              "review_id": "2026-12-23-ai-trasporto-aereo-assaeroporti-cash-handling"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "months_per_year": 12
         },
         {
           "code": "CONTRIBUTO_DPI",
@@ -3792,16 +3864,18 @@
               "section": "Art. G27 - Indennità maneggio denaro",
               "quote": "Il dipendente la cui normale mansione consista nel maneggio di denaro e/o utilizzo di apparecchi elettronici per pagamenti e riscossioni, con responsabilità per errori, anche finanziari, ha diritto ad una indennità in misura pari al 10% del minimo tabellare mensile e dell'indennità di contingenza del livello di appartenenza. 2. Detta indennità non è frazionabile a giorno in presenza di mansione prevalente."
             },
-            "transformation": "10% of the minimo tabellare (base_salary) and of the contingenza (527.39) of level 2B in force in each period, rounded to the cent; reserved to the role cassiere of Employment.roles (the worker whose normal duty is handling money). A continuous element of the pay.",
+            "transformation": "10% of the minimo tabellare (base_salary) and of the contingenza (527.39) of level 2B in force in each period, rounded to the cent; reserved to the role cassiere of Employment.roles (the worker whose normal duty is handling money). On 12 months (months_per_year 12): the 13th is the 'retribuzione mensile di fatto' (art. G29) and the 14th has the same elements (art. G30, p. 43). Art. G19 c. 3 (p. 37) closes the 'retribuzione mensile di fatto': 'è costituita dallo stipendio di fatto (minimo tabellare più aumenti periodici di anzianità più eventuali aumenti di merito o altre eccedenze sul minimo tabellare) e dalla contingenza'. The monthly pay of c. 1, which art. G28 divides by 26 and by 173, has the same elements. The article puts the 'eventuali ulteriori indennità' apart (c. 2 c). In the TFR base (art. G19 c. 4: 'tutte le indennità continuative di ammontare determinato') and, as continuous pay of art. 2121 c.c., in the leave and notice indemnities, without ratei. The opposite reading, that art. G27 leaves these effects unsaid while arts. G22 and G24 exclude theirs in words, does not stand against a closed definition; nor does the one that takes it as one of the 'altre eccedenze sul minimo tabellare' of art. G19 c. 1 a), since c. 2 c) sets the further indemnities apart and c. 4 has to name the continuous ones to bring them into the TFR. A separate model left the 13th and the 14th open (review of the same day). The run still counts it in the daily quota of a sickness, a maternity or an injury: art. G28 c. 1 divides the pay of art. G19 c. 1, without it, and art. G27 c. 2 makes it 'non [...] frazionabile a giorno', but the text does not say whether a whole month of absence pays it.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T19:32:54Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:02:18Z",
               "verification_status": "unverified",
-              "effective_from": "2025-01-01"
+              "effective_from": "2025-01-01",
+              "review_id": "2026-12-23-ai-trasporto-aereo-assaeroporti-cash-handling"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "months_per_year": 12
         },
         {
           "code": "CONTRIBUTO_DPI",
@@ -4174,16 +4248,18 @@
               "section": "Art. G27 - Indennità maneggio denaro",
               "quote": "Il dipendente la cui normale mansione consista nel maneggio di denaro e/o utilizzo di apparecchi elettronici per pagamenti e riscossioni, con responsabilità per errori, anche finanziari, ha diritto ad una indennità in misura pari al 10% del minimo tabellare mensile e dell'indennità di contingenza del livello di appartenenza. 2. Detta indennità non è frazionabile a giorno in presenza di mansione prevalente."
             },
-            "transformation": "10% of the minimo tabellare (base_salary) and of the contingenza (530.07) of level 2A in force in each period, rounded to the cent; reserved to the role cassiere of Employment.roles (the worker whose normal duty is handling money). A continuous element of the pay.",
+            "transformation": "10% of the minimo tabellare (base_salary) and of the contingenza (530.07) of level 2A in force in each period, rounded to the cent; reserved to the role cassiere of Employment.roles (the worker whose normal duty is handling money). On 12 months (months_per_year 12): the 13th is the 'retribuzione mensile di fatto' (art. G29) and the 14th has the same elements (art. G30, p. 43). Art. G19 c. 3 (p. 37) closes the 'retribuzione mensile di fatto': 'è costituita dallo stipendio di fatto (minimo tabellare più aumenti periodici di anzianità più eventuali aumenti di merito o altre eccedenze sul minimo tabellare) e dalla contingenza'. The monthly pay of c. 1, which art. G28 divides by 26 and by 173, has the same elements. The article puts the 'eventuali ulteriori indennità' apart (c. 2 c). In the TFR base (art. G19 c. 4: 'tutte le indennità continuative di ammontare determinato') and, as continuous pay of art. 2121 c.c., in the leave and notice indemnities, without ratei. The opposite reading, that art. G27 leaves these effects unsaid while arts. G22 and G24 exclude theirs in words, does not stand against a closed definition; nor does the one that takes it as one of the 'altre eccedenze sul minimo tabellare' of art. G19 c. 1 a), since c. 2 c) sets the further indemnities apart and c. 4 has to name the continuous ones to bring them into the TFR. A separate model left the 13th and the 14th open (review of the same day). The run still counts it in the daily quota of a sickness, a maternity or an injury: art. G28 c. 1 divides the pay of art. G19 c. 1, without it, and art. G27 c. 2 makes it 'non [...] frazionabile a giorno', but the text does not say whether a whole month of absence pays it.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T19:32:54Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:02:18Z",
               "verification_status": "unverified",
-              "effective_from": "2025-01-01"
+              "effective_from": "2025-01-01",
+              "review_id": "2026-12-23-ai-trasporto-aereo-assaeroporti-cash-handling"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "months_per_year": 12
         },
         {
           "code": "CONTRIBUTO_DPI",
@@ -4556,16 +4632,18 @@
               "section": "Art. G27 - Indennità maneggio denaro",
               "quote": "Il dipendente la cui normale mansione consista nel maneggio di denaro e/o utilizzo di apparecchi elettronici per pagamenti e riscossioni, con responsabilità per errori, anche finanziari, ha diritto ad una indennità in misura pari al 10% del minimo tabellare mensile e dell'indennità di contingenza del livello di appartenenza. 2. Detta indennità non è frazionabile a giorno in presenza di mansione prevalente."
             },
-            "transformation": "10% of the minimo tabellare (base_salary) and of the contingenza (533.12) of level 1 in force in each period, rounded to the cent; reserved to the role cassiere of Employment.roles (the worker whose normal duty is handling money). A continuous element of the pay.",
+            "transformation": "10% of the minimo tabellare (base_salary) and of the contingenza (533.12) of level 1 in force in each period, rounded to the cent; reserved to the role cassiere of Employment.roles (the worker whose normal duty is handling money). On 12 months (months_per_year 12): the 13th is the 'retribuzione mensile di fatto' (art. G29) and the 14th has the same elements (art. G30, p. 43). Art. G19 c. 3 (p. 37) closes the 'retribuzione mensile di fatto': 'è costituita dallo stipendio di fatto (minimo tabellare più aumenti periodici di anzianità più eventuali aumenti di merito o altre eccedenze sul minimo tabellare) e dalla contingenza'. The monthly pay of c. 1, which art. G28 divides by 26 and by 173, has the same elements. The article puts the 'eventuali ulteriori indennità' apart (c. 2 c). In the TFR base (art. G19 c. 4: 'tutte le indennità continuative di ammontare determinato') and, as continuous pay of art. 2121 c.c., in the leave and notice indemnities, without ratei. The opposite reading, that art. G27 leaves these effects unsaid while arts. G22 and G24 exclude theirs in words, does not stand against a closed definition; nor does the one that takes it as one of the 'altre eccedenze sul minimo tabellare' of art. G19 c. 1 a), since c. 2 c) sets the further indemnities apart and c. 4 has to name the continuous ones to bring them into the TFR. A separate model left the 13th and the 14th open (review of the same day). The run still counts it in the daily quota of a sickness, a maternity or an injury: art. G28 c. 1 divides the pay of art. G19 c. 1, without it, and art. G27 c. 2 makes it 'non [...] frazionabile a giorno', but the text does not say whether a whole month of absence pays it.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T19:32:54Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:02:18Z",
               "verification_status": "unverified",
-              "effective_from": "2025-01-01"
+              "effective_from": "2025-01-01",
+              "review_id": "2026-12-23-ai-trasporto-aereo-assaeroporti-cash-handling"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "months_per_year": 12
         },
         {
           "code": "CONTRIBUTO_DPI",
@@ -4938,16 +5016,18 @@
               "section": "Art. G27 - Indennità maneggio denaro",
               "quote": "Il dipendente la cui normale mansione consista nel maneggio di denaro e/o utilizzo di apparecchi elettronici per pagamenti e riscossioni, con responsabilità per errori, anche finanziari, ha diritto ad una indennità in misura pari al 10% del minimo tabellare mensile e dell'indennità di contingenza del livello di appartenenza. 2. Detta indennità non è frazionabile a giorno in presenza di mansione prevalente."
             },
-            "transformation": "10% of the minimo tabellare (base_salary) and of the contingenza (536.70) of level 1S in force in each period, rounded to the cent; reserved to the role cassiere of Employment.roles (the worker whose normal duty is handling money). A continuous element of the pay.",
+            "transformation": "10% of the minimo tabellare (base_salary) and of the contingenza (536.70) of level 1S in force in each period, rounded to the cent; reserved to the role cassiere of Employment.roles (the worker whose normal duty is handling money). On 12 months (months_per_year 12): the 13th is the 'retribuzione mensile di fatto' (art. G29) and the 14th has the same elements (art. G30, p. 43). Art. G19 c. 3 (p. 37) closes the 'retribuzione mensile di fatto': 'è costituita dallo stipendio di fatto (minimo tabellare più aumenti periodici di anzianità più eventuali aumenti di merito o altre eccedenze sul minimo tabellare) e dalla contingenza'. The monthly pay of c. 1, which art. G28 divides by 26 and by 173, has the same elements. The article puts the 'eventuali ulteriori indennità' apart (c. 2 c). In the TFR base (art. G19 c. 4: 'tutte le indennità continuative di ammontare determinato') and, as continuous pay of art. 2121 c.c., in the leave and notice indemnities, without ratei. The opposite reading, that art. G27 leaves these effects unsaid while arts. G22 and G24 exclude theirs in words, does not stand against a closed definition; nor does the one that takes it as one of the 'altre eccedenze sul minimo tabellare' of art. G19 c. 1 a), since c. 2 c) sets the further indemnities apart and c. 4 has to name the continuous ones to bring them into the TFR. A separate model left the 13th and the 14th open (review of the same day). The run still counts it in the daily quota of a sickness, a maternity or an injury: art. G28 c. 1 divides the pay of art. G19 c. 1, without it, and art. G27 c. 2 makes it 'non [...] frazionabile a giorno', but the text does not say whether a whole month of absence pays it.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T19:32:54Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:02:18Z",
               "verification_status": "unverified",
-              "effective_from": "2025-01-01"
+              "effective_from": "2025-01-01",
+              "review_id": "2026-12-23-ai-trasporto-aereo-assaeroporti-cash-handling"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "months_per_year": 12
         },
         {
           "code": "CONTRIBUTO_DPI",
@@ -5140,7 +5220,7 @@
     "effective_until": "2027-12-31",
     "source": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
     "verification_status": "unverified",
-    "source_hash": "ae4ce5a4fd0d3b4757d81173ba7aae6a90c0f6ca905d4daf35f90e1b665fc4e6",
+    "source_hash": "6525a0b10df599e58c2bff39b51b5570cd9379bc17b559e3eb57213b1f66d003",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5271,16 +5351,16 @@
           "section": "Art. G28 cc. 1–2; rinvio all'art. G19 c. 1",
           "quote": "1. Per calcolare la quota giornaliera della retribuzione, la retribuzione mensile di cui al punto 1) dell'art. G19 viene divisa per 26. 2. La quota oraria si ottiene dividendo la predetta retribuzione mensile per 173."
         },
-        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL. The CONTRIBUTO_DPI and the EDR are left out: arts. G37 ter and G22 keep them out of every other institute.",
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL. The CONTRIBUTO_DPI and the EDR are left out: arts. G37 ter and G22 keep them out of every other institute. The cash handling allowance of art. G27 is left out too: art. G28 divides the pay of art. G19 c. 1, which does not hold it, and art. G15 c. 10 makes that pay the 'unico riferimento' of the supplements.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
           "extraction_timestamp": "2026-12-05T00:00:00Z",
           "effective_from": "2026-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-05T00:00:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T01:02:18Z",
           "verification_status": "verified",
-          "review_id": "2026-12-05-ai-trasporto-aereo-assaeroporti-time-supplements"
+          "review_id": "2026-12-23-ai-trasporto-aereo-assaeroporti-cash-handling"
         }
       },
       "supplement_bands": [
@@ -5575,7 +5655,8 @@
       ],
       "hourly_base_excluded": [
         "CONTRIBUTO_DPI",
-        "EDR"
+        "EDR",
+        "IND_MANEGGIO_DENARO"
       ]
     },
     "absence_rules": {
@@ -5713,7 +5794,7 @@
           "section": "art. G17, commi 1–2",
           "quote": "1. Agli effetti del presente Contratto, sono considerati giorni festivi:\n\na) tutte le domeniche o, in sostituzione, il giorno di riposo compensativo per le Lavoratrici /\n   Lavoratori turnisti;\nb) le festività previste dalle vigenti norme di legge;\nc) per tutto il territorio nazionale la festività dei SS. Pietro e Paolo (29 giugno) sostituirà il giorno\n   della Santa Patrona dell’Aeronautica (10 dicembre). Restano salve eventuali pattuizioni a livello\n   aziendale che, in alternativa, individuano una diversa giornata per il Santo Patrono."
         },
-        "transformation": "L'art. G17, c. 2, riconosce una quota giornaliera aggiuntiva quando le festività del c. 1 cadono di domenica o, per i turnisti, nel giorno di riposo settimanale: si includono le festività nazionali di legge e il 29 giugno, salvo diversa festa patronale pattuita in azienda. L'art. G28, c. 1, divide la retribuzione mensile per 26. Per il 4 novembre, ricompreso nel trattamento delle ex festività della L. 54/1977, il c. 3 sostituisce i precedenti trattamenti con quattro giornate di R.O.L., senza prevedere una quota aggiuntiva per la ricorrenza domenicale né una quota fissa in un altro mese. Citazione verbatim: art. G17, c. 3, PDF p. 36 (stampata 34), sha256 a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de: «trattamento delle ex festività soppresse di cui alla Legge n. 54/1977 e ss.mm.ii. e della Santa Patrona\ndell’Aeronautica (10 dicembre) e di conseguire effettivi recuperi di produttività, si conviene che i\npregressi e diversificati trattamenti nelle singole Aziende (giornate di ferie aggiuntive, giornate od\nore di riduzione orario di lavoro nelle quantità aziendalmente definite, eventuali diversi trattamenti\nretributivi delle stesse) vengono integralmente sostituiti dalla compensazione con 4 giornate di R.O.L\nda fruirsi anche ad ore.» Nessuna previsione espressa per il sabato o la coincidenza fra festività. The CONTRIBUTO_DPI ('non inciderà in alcun modo sul calcolo di tutti gli istituti indiretti e differiti', art. G37 ter) and the EDR ('senza effetti sugli altri istituti', art. G22) are out of the quota.",
+        "transformation": "L'art. G17, c. 2, riconosce una quota giornaliera aggiuntiva quando le festività del c. 1 cadono di domenica o, per i turnisti, nel giorno di riposo settimanale: si includono le festività nazionali di legge e il 29 giugno, salvo diversa festa patronale pattuita in azienda. L'art. G28, c. 1, divide la retribuzione mensile per 26. Per il 4 novembre, ricompreso nel trattamento delle ex festività della L. 54/1977, il c. 3 sostituisce i precedenti trattamenti con quattro giornate di R.O.L., senza prevedere una quota aggiuntiva per la ricorrenza domenicale né una quota fissa in un altro mese. Citazione verbatim: art. G17, c. 3, PDF p. 36 (stampata 34), sha256 a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de: «trattamento delle ex festività soppresse di cui alla Legge n. 54/1977 e ss.mm.ii. e della Santa Patrona\ndell’Aeronautica (10 dicembre) e di conseguire effettivi recuperi di produttività, si conviene che i\npregressi e diversificati trattamenti nelle singole Aziende (giornate di ferie aggiuntive, giornate od\nore di riduzione orario di lavoro nelle quantità aziendalmente definite, eventuali diversi trattamenti\nretributivi delle stesse) vengono integralmente sostituiti dalla compensazione con 4 giornate di R.O.L\nda fruirsi anche ad ore.» Nessuna previsione espressa per il sabato o la coincidenza fra festività. The CONTRIBUTO_DPI ('non inciderà in alcun modo sul calcolo di tutti gli istituti indiretti e differiti', art. G37 ter) and the EDR ('senza effetti sugli altri istituti', art. G22) are out of the quota. The cash handling allowance is out too: the quota is a day of the 'retribuzione mensile di fatto' (art. G17 c. 2 ii), which art. G19 c. 3 closes without it.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -5724,7 +5805,8 @@
       },
       "excluded": [
         "CONTRIBUTO_DPI",
-        "EDR"
+        "EDR",
+        "IND_MANEGGIO_DENARO"
       ]
     },
     "parental_hourly": {
@@ -5860,7 +5942,7 @@
           "section": "Art. G38 - Preavviso di licenziamento e dimissioni",
           "quote": "giorni 20 per ogni anno di anzianità, con un minimo di 2 mesi ed un massimo di 8 mesi per i livelli 1S, 1, 2A e 2B; giorni 20 per ogni anno di anzianità, con un minimo di 1 mese ed un massimo di 7 mesi per gli altri livelli. L'anno di anzianità non compiuto verrà conteggiato per dodicesimi, computandosi come mese intero la frazione di mese pari a superiore ai 15 giorni. [...] Se la risoluzione avviene per dimissioni i termini di cui al precedente punto 2 sono ridotti alla metà. [...] I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese"
         },
-        "transformation": "Twenty calendar days for each year of service, the year counted in twelfths and a part of a month of 15 days or more as a whole month (part_month_from_days 15; 'pari a superiore' is read as 'pari o superiore', as in art. G29). The months of the minimum and the maximum count 30 days: 60 and 240 days for 1S, 1, 2A and 2B, 30 and 210 for the other levels. A resignation halves the terms: ten days a year, 30 to 120 days and 15 to 105 days. A part of a day is rounded up on a dismissal and down on a resignation. 'Dalla metà o dalla fine di ciascun mese' is first_or_sixteenth. Point 9 counts the notice, also when paid as an indemnity, in the service for the TFR, read as the indemnity in the TFR base as for Federterme. Level 9 stays among the other levels for the workers classified before 1 March 2026.",
+        "transformation": "Twenty calendar days for each year of service, the year counted in twelfths and a part of a month of 15 days or more as a whole month (part_month_from_days 15; 'pari a superiore' is read as 'pari o superiore', as in art. G29). The months of the minimum and the maximum count 30 days: 60 and 240 days for 1S, 1, 2A and 2B, 30 and 210 for the other levels. A resignation halves the terms: ten days a year, 30 to 120 days and 15 to 105 days. A part of a day is rounded up on a dismissal and down on a resignation. 'Dalla metà o dalla fine di ciascun mese' is first_or_sixteenth. Point 9 counts the notice, also when paid as an indemnity, in the service for the TFR, read as the indemnity in the TFR base as for Federterme. Level 9 stays among the other levels for the workers classified before 1 March 2026. The opposite reading: point 9 counts the period 'nell'anzianità agli effetti del TFR', the service and not the pay, so the indemnity stays out. The first is kept (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)).",
         "note": "Text layer of the accessible edition, checked against the scanned signed edition of the same agreement (page 48); art. G38 is unchanged from the edition of June 2025.",
         "extraction": {
           "method": "ai",
