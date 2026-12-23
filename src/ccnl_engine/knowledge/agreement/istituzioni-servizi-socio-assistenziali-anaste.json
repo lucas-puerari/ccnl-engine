@@ -422,6 +422,10 @@
           {
             "url": "https://www.anaste.com/download/?wpdmdl=11171",
             "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+          },
+          {
+            "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
+            "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
           }
         ],
         "findings": [
@@ -3027,7 +3031,7 @@
     "effective_until": null,
     "source": "https://snalv.it/docs/anaste25/pdf6.pdf",
     "verification_status": "verified",
-    "source_hash": "7389e350035c99b4498539c4594ef1c1189231128f732c2db703203402df908c",
+    "source_hash": "bfa72138327225d2f213611881f16a63b0f8770bc7f9c664924bbc9d2cd44487",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
