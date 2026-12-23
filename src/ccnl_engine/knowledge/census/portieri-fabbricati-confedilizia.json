@@ -291,6 +291,21 @@
       "remediation": "Model free lodging, 40 kWh monthly electricity, 120 cubic metres annual water and heating."
     },
     {
+      "id": "board_lodging_heat_in_unpaid_leave",
+      "institute": "board_lodging",
+      "variant": "heat_in_unpaid_leave",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Tabella A, indennità sostitutive"
+      },
+      "discriminant": "heat_in_unpaid_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine: board_lodging",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause on the lodging during an unpaid leave. The heating substitute (33.96) and the refund of the autonomous heating stay in a month wholly without pay, on the reading that the porter still lives in the lodging; if the lodging is not kept, neither is owed."
+    },
+    {
       "id": "board_lodging_substitute_housing_heat",
       "institute": "board_lodging",
       "variant": "substitute_housing_heat",

@@ -729,6 +729,27 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-autoscuole-unasca-month-without-pay",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 14 on the indennità di cassa (p. 17), from the quote stored in the file. Whether each is owed in a month wholly without pay.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances IND_CASSA"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "IND_CASSA: In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3)."
+        ]
+      },
+      {
         "id": "2026-12-23-ai-autoscuole-ratei",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -905,6 +926,221 @@
           "The note on the parental leave by the hour named a document that has nothing on it: taken out.",
           "Declared with the other reading and its amount: the una tantum of who left before January 2027, of who was hired after October 2026 and of a part time; the base of the four hours of L. 300/1970.",
           "Corrected: the maternity top-up stopped after 150 days. Art. 24 c. 2 pays it 'durante il periodo di astensione obbligatoria': the whole leave, a late or an early birth included."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-autoscuole-recheck",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Recheck by a separate model in eight parts, each with its pages of the CCNL of 28 February 2023, the verbale of 14 March 2023 and the renewal of 18 November 2026: readings; pay; other pay; hours; leave; insured absences; employment; the laws. Each difference was then read on the page image by the process that keeps this file. It covers the values as they stood before 2026-12-23-ai-autoscuole-recheck-fixes.",
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship",
+          "levels",
+          "levels.fixed_allowances",
+          "levels[*].base_salary",
+          "levels[*].fixed_allowances",
+          "parameters.additional_months",
+          "parameters.employer_funds",
+          "parameters.health_funds",
+          "parameters.renewals",
+          "parameters.seniority_increments",
+          "parameters.una_tantum",
+          "parameters.welfare_credit",
+          "work_rules.absence_rules",
+          "work_rules.absence_rules.reasons",
+          "work_rules.fine_caps",
+          "work_rules.fixed_term_probation",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.injury.extra_months_withheld",
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.parental",
+          "work_rules.leave_rules",
+          "work_rules.leave_rules.banked_overtime",
+          "work_rules.leave_rules.termination",
+          "work_rules.notice",
+          "work_rules.probation_exit",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules.after_probation",
+          "work_rules.sickness_rules.counted_indemnity",
+          "work_rules.sickness_rules.cumulation",
+          "work_rules.study_permits",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.annual_limits",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.union_dues"
+        ],
+        "outcome": "corrected",
+        "rechecks": [
+          "2026-12-11-ai-autoscuole-sickness",
+          "2026-12-16-ai-autoscuole-notice",
+          "2026-12-22-ai-autoscuole-unasca-seniority-threshold",
+          "2026-12-23-ai-autoscuole-renewal-2026",
+          "2026-12-23-ai-autoscuole-2023-clauses",
+          "2026-12-23-ai-autoscuole-pay-elements",
+          "2026-12-23-ai-autoscuole-leave",
+          "2026-12-23-ai-autoscuole-elements",
+          "2026-12-23-ai-autoscuole-sickness",
+          "2026-12-23-ai-autoscuole-tables",
+          "2026-12-23-ai-autoscuole-una-tantum",
+          "2026-12-23-ai-autoscuole-supplementary-hours",
+          "2026-12-23-ai-autoscuole-fixed-term",
+          "2026-12-23-ai-autoscuole-fine-meetings",
+          "2026-12-23-ai-autoscuole-welfare-limits",
+          "2026-12-23-ai-autoscuole-leaves",
+          "2026-12-23-ai-autoscuole-tfr-element",
+          "2026-12-23-ai-autoscuole-ratei",
+          "2026-12-23-ai-autoscuole-inail-ferie",
+          "2026-12-23-ai-autoscuole-supplement-tfr",
+          "2026-12-23-ai-autoscuole-generated-payslip"
+        ],
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          },
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+            "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
+          },
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL%20AUT-STU%20IPOTESI%20DI%20ACCORDO%2018-11-2026.pdf",
+            "sha256": "d71199d26a8c1fb4f847a6a4ee980ce9fa59b110ab5a60efd7319366b3dc16de"
+          }
+        ],
+        "findings": [
+          "Corrected after it: the month and the TFR of the banked overtime left at the end of the year; the first day of the 15 euro to Fondo Est; the pay of a work injury in the probation.",
+          "Declared after it with the other reading and its amount: the cash allowance, the element for the 4 November, the parental top-up over six years and to the father, the length of a fixed-term probation.",
+          "Not taken: a third increase of the minimi in March 2023. Points 1, 2 and 4 of the verbale and the renewal give 1509.81 and then 1649.81 at level 4."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-autoscuole-second-recheck",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Second recheck by a separate model in three parts: hours and leaves; funds and TFR; pay and rules. It read the pages and answered open questions before it opened the file, without the review log. It covers the values corrected after the first recheck, and the maternity top-up as it stood at 150 days.",
+        "independence": "separate_model",
+        "checked": [
+          "levels[*].base_salary",
+          "levels[*].fixed_allowances",
+          "parameters.health_funds",
+          "parameters.una_tantum",
+          "parameters.welfare_credit",
+          "work_rules.absence_rules",
+          "work_rules.absence_rules.reasons",
+          "work_rules.fine_caps",
+          "work_rules.fixed_term_probation",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.parental",
+          "work_rules.leave_rules.banked_overtime",
+          "work_rules.leave_rules.termination",
+          "work_rules.notice",
+          "work_rules.parental_hourly",
+          "work_rules.sickness_rules",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.overtime_bank_provenance",
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "outcome": "corrected",
+        "rechecks": [
+          "2026-12-23-ai-autoscuole-march-2023",
+          "2026-12-23-ai-autoscuole-recheck-fixes"
+        ],
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          },
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+            "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
+          },
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL%20AUT-STU%20IPOTESI%20DI%20ACCORDO%2018-11-2026.pdf",
+            "sha256": "d71199d26a8c1fb4f847a6a4ee980ce9fa59b110ab5a60efd7319366b3dc16de"
+          }
+        ],
+        "findings": [
+          "Corrected after it: the maternity top-up stopped after 150 days; art. 24 c. 2 pays it for the whole compulsory leave.",
+          "MATCH: the 24 minimi of the file, with no further increase in March 2023, and the pay of an injury in the probation.",
+          "Declared after it with the other reading and its amount: the pay the banked hours are paid on and their TFR, the first supplementary hour, the night of a holiday, the EDR in the extra months, the quadri and Fondo Est, the una tantum, the base of the fine."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-autoscuole-corrections-recheck",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Third recheck by a separate model: what the worker is paid in a maternity, a sickness and a work injury, and what is withheld of the indemnities of INPS and INAIL. It answered the questions on the page images before it opened the file. It covers the maternity top-up for the whole leave, the injury in the probation and the ratei withheld.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.injury.extra_months_withheld",
+          "work_rules.insured_absence.maternity",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules.after_probation",
+          "work_rules.sickness_rules.counted_indemnity",
+          "work_rules.sickness_rules.cumulation"
+        ],
+        "outcome": "flagged",
+        "rechecks": [
+          "2026-12-23-ai-autoscuole-inail-ferie",
+          "2026-12-23-ai-autoscuole-ratei"
+        ],
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          },
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+            "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
+          },
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL%20AUT-STU%20IPOTESI%20DI%20ACCORDO%2018-11-2026.pdf",
+            "sha256": "d71199d26a8c1fb4f847a6a4ee980ce9fa59b110ab5a60efd7319366b3dc16de"
+          }
+        ],
+        "findings": [
+          "MATCH: the maternity top-up to the whole net pay for the whole leave; the injury treatment after the probation alone; the part of the indemnity counted for the monthly pay; the ratei withheld with the 13th, the 14th and the ferie. No value changes.",
+          "Flagged, a page: c. 8 of art. 24 is on p. 29. Corrected in the location.",
+          "Flagged: the top-up of an early interdiction does not follow from the words of c. 2. Checked on art. 4 and art. 5 L. 1204/1971: declared now with the other reading and its amount.",
+          "Flagged: the longer band at exactly 60 months. The clause says 'superiore a 5 anni': the two differ on the day of the fifth anniversary alone. Declared before.",
+          "UNVERIFIABLE from the text, declared: months of 30 days, the division by one less the INPS rate, the days of ferie that hold the part of INAIL.",
+          "Not taken: the withholding of the ratei of a sickness is missing. The engine withholds them with counted_indemnity monthly_pay (tests/knowledge/ccnl_engine/sickness/test_autoscuole_ratei_text.py)."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-autoscuole-month-without-pay-recheck",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Recheck by a separate model of the cash allowance (art. 14) in a month wholly without pay and in a month paid in part, with the unpaid leaves (arts. 13, 20, 23, 24, 28). It answered open questions on the page images and had neither the file nor our answer.",
+        "independence": "separate_model",
+        "checked": [
+          "levels[*].fixed_allowances IND_CASSA"
+        ],
+        "outcome": "flagged",
+        "rechecks": [
+          "2026-12-23-ai-autoscuole-unasca-month-without-pay"
+        ],
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "MATCH: 5% of the minimo tabellare, paid on the ordinary monthly payslips, out of the 13th, the 14th and the TFR; not owed in a month wholly without pay. The CCNL does not state it as a rule: it is the reading preferred on both sides, declared with the amount of the other one.",
+          "Flagged: the CCNL has no rule on the days for a month paid in part. The reader would pay the part of the days with pay; the file keeps the whole allowance, more favourable to the worker, and now declares the other reading and its amount. No value changes."
         ]
       }
     ],
@@ -1911,7 +2147,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 112.39 in place of 89.23.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 112.39 in place of 89.23. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The CCNL has no rule on the days: the whole is the reading more favourable to the worker (general criterion); the other reading pays the part of the days with pay, 44.62 in place of 89.23 for half of a month from 1 November 2026. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level until October 2026, 44.62 to 89.23 after. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2259,7 +2495,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 92.29 in place of 69.48.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 92.29 in place of 69.48. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The CCNL has no rule on the days: the whole is the reading more favourable to the worker (general criterion); the other reading pays the part of the days with pay, 34.74 in place of 69.48 for half of a month from 1 November 2026. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level until October 2026, 44.62 to 89.23 after. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2607,7 +2843,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 82.49 in place of 59.85.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 82.49 in place of 59.85. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The CCNL has no rule on the days: the whole is the reading more favourable to the worker (general criterion); the other reading pays the part of the days with pay, 29.93 in place of 59.85 for half of a month from 1 November 2026. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level until October 2026, 44.62 to 89.23 after. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2955,7 +3191,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 78.34 in place of 55.83.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 78.34 in place of 55.83. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The CCNL has no rule on the days: the whole is the reading more favourable to the worker (general criterion); the other reading pays the part of the days with pay, 27.92 in place of 55.83 for half of a month from 1 November 2026. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level until October 2026, 44.62 to 89.23 after. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3303,7 +3539,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 75.60 in place of 53.09.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 75.60 in place of 53.09. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The CCNL has no rule on the days: the whole is the reading more favourable to the worker (general criterion); the other reading pays the part of the days with pay, 26.55 in place of 53.09 for half of a month from 1 November 2026. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level until October 2026, 44.62 to 89.23 after. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3651,7 +3887,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 67.01 in place of 44.62.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 67.01 in place of 44.62. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The CCNL has no rule on the days: the whole is the reading more favourable to the worker (general criterion); the other reading pays the part of the days with pay, 22.31 in place of 44.62 for half of a month from 1 November 2026. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level until October 2026, 44.62 to 89.23 after. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3809,7 +4045,7 @@
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "52ef0d7ea8f7bacada1bb44307956d340bf0481e2eddfcde2fcf6176bd01f692",
+    "source_hash": "26e6a09c389c504d124c19db8235c31130b888b6214ed48332db291edfe93614",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
@@ -3911,7 +4147,7 @@
           "section": "Art. 23 A cc. 7-8 and D, Disposizioni economiche comuni, cc. 1-6",
           "quote": "1) corresponsione dell'intera retribuzione globale mensile per 3 mesi e della metà di essa per altri 5 mesi, se aventi anzianità di servizio non superiore a 5 anni; 2) corresponsione dell'intera retribuzione globale mensile per 5 mesi e della metà di essa per altri 7, se aventi anzianità di servizio superiore a 5 anni. 2. Il trattamento sopra stabilito non si cumula con le indennità dovute dall'INPS e dall'INAIL ma le integra per differenza [...] 3 [...] si prende in considerazione unicamente la parte di indennità afferente la normale retribuzione globale mensile aumentata figurativamente dall'incidenza contributiva a carico del dipendente. [...] 5. La parte di indennità afferente i ratei di 13a e 14a mensilità [...] sarà trattenuta dall'azienda all'atto del loro pagamento e/o fruizione."
         },
-        "transformation": "Full pay for three months and half for five up to five years of seniority, five and seven above, over 24 and 30 months. A month is 30 days: 90/240 and 150/360 days; the second band starts at 60 completed months. The employer tops the INPS indemnity up: the part of the monthly pay counts for its amount over one less the worker's INPS rate (c. 3), the part of overtime stays with the worker (c. 4), the part of the ratei of the 13th and 14th is recorded and withheld by the run that pays those months, or by the last one of the employment (c. 5). A segment whose indemnity is above the pay of the CCNL has neither top-up nor withholding (c. 6). The unpaid leave after the job protection (A c. 9) is an AbsenceEvent the caller states.",
+        "transformation": "Full pay for three months and half for five up to five years of seniority, five and seven above, over 24 and 30 months. A month is 30 days: 90/240 and 150/360 days; the second band starts at 60 completed months. The employer tops the INPS indemnity up: the part of the monthly pay counts for its amount over one less the worker's INPS rate (c. 3, 'aumentata figurativamente dall'incidenza contributiva'; added as a percentage of the indemnity instead, a whole June 2026 at level 4 has 7.54 more of top-up), the part of overtime stays with the worker (c. 4), the part of the ratei of the 13th and 14th is recorded and withheld by the run that pays those months, or by the last one of the employment (c. 5). A segment whose indemnity is above the pay of the CCNL has neither top-up nor withholding (c. 6). The unpaid leave after the job protection (A c. 9) is an AbsenceEvent the caller states.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -5451,11 +5687,11 @@
               "published_on": "2023-02-28",
               "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
             },
-            "page": "28",
+            "page": "28-29",
             "section": "Art. 24 cc. 2 e 8",
             "quote": "Durante il periodo di astensione obbligatoria dal lavoro [...] la lavoratrice ha diritto a una indennita a carico dell'INPS pari all'80% della retribuzione. Tale indennità verrà integrata dal datore di lavoro in modo da raggiungere il 100% della retribuzione mensile netta cui la lavoratrice avrebbe avuto diritto in caso di normale svolgimento del rapporto, salvo che l'indennità economica dell'INPS non raggiunga un importo superiore."
           },
-          "transformation": "The whole compulsory leave, with the days a late or an early birth adds (art. 16 c. 1 b and d D.Lgs. 151/2001), topped up to the net monthly pay: the INPS share, free of contributions, counts for its amount over one less the worker's INPS rate. Adoption and fostering are the same (c. 8). The event does not tell the months of an early interdiction (art. 17 of the same decree) apart: they are topped up too when it includes them.",
+          "transformation": "The whole compulsory leave, with the days a late or an early birth adds (art. 16 c. 1 b and d D.Lgs. 151/2001), topped up to the net monthly pay: the INPS share, free of contributions, counts for its amount over one less the worker's INPS rate. Adoption and fostering are the same (c. 8). Early interdiction (art. 17 of the same decree) is topped up too when the event includes its months, general criterion: c. 2 speaks of the 'periodo di astensione obbligatoria' and c. 1 of the article refers to the whole decree. Other reading: c. 2 names art. 4 c. 1 L. 1204/1971 (Normattiva), which is the two months before the birth, the days of a late birth and the three months after; the interdiction was art. 5, and the earlier start of heavy work c. 2. On it those months have no top-up: at level 4, 57.23 less in February 2026, nothing in a month of 30 days, where the INPS indemnity is above the net pay.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
