@@ -924,8 +924,18 @@
           "section": "Art. 13 commi 5-10 - Premio di risultato, elemento di garanzia",
           "quote": "(10) Qualora, nonostante la presentazione di una piattaforma integrativa ai sensi delle disposizioni dei precedenti articoli, non venga definito un accordo sul premio di risultato entro il 31 ottobre 2026, il datore di lavoro erogherà, con la retribuzione del mese di novembre 2027, i seguenti importi: [...] Si applicano a tali importi le disposizioni di cui ai commi 5, 6, 7 e 8 del presente articolo. (11) In alternativa, alle modalità e alle somme descritte al comma 10, a seguito di accordo aziendale/territoriale, l'azienda destinerà la somma di euro 140,00 a strumenti di welfare di cui alla normativa vigente. Tale somma sarà riproporzionata per il personale a tempo parziale."
         },
-        "transformation": "The table of comma 10 (livello / Euro: A, B 186,00; 1, 2, 3 158,00; 4, 5 140,00; 6S, 6, 7 112,00) by level code (Qa and Qb for A and B, 6s for 6S), paid with the November 2027 pay; commi 5-8 apply ('Si applicano a tali importi le disposizioni di cui ai commi 5, 6, 7 e 8'): in proportion to a part-time (comma 6), outside every legal and contractual institute, the TFR included (comma 7). Readings settled by the maintainer decision of 2026-12-05 (note on art. 13 c. 10): the condition of comma 10 (a platform presented and no agreement on the premio di risultato by 31 October 2026) is read from the employer's second-level facts of 2026 (EmployerProfile.second_level_premium, second_level_elements); the eligibility of comma 5 ('in forza nel mese precedente la scadenza', six months in the LUL) is read as in service in October 2027 with six months of service by 1 October; the proportion 'alle giornate di effettiva prestazione lavorativa' of 2026 (c. 5, the same words as Turismo art. 13 c. 5) is the days of employment less the unpaid absence days over 365 (worked_days, maintainer decision of 2026-12-07 for Turismo, worker-favourable reading); the absorption of comma 8 (treatments granted after 1 June 2024) deducts only the individual elements of the run. The option guarantee_element settles it in cash (default, with a notice), as the 140 EUR welfare of c. 11 in proportion to a part time, or not at all when no platform was presented (c. 10); the renewal has no crisis exemption like Turismo c. 13."
-      }
+        "transformation": "The table of comma 10 (livello / Euro: A, B 186,00; 1, 2, 3 158,00; 4, 5 140,00; 6S, 6, 7 112,00) by level code (Qa and Qb for A and B, 6s for 6S), paid with the November 2027 pay; commi 5-8 apply ('Si applicano a tali importi le disposizioni di cui ai commi 5, 6, 7 e 8'): in proportion to a part-time (comma 6), outside every legal and contractual institute, the TFR included (comma 7). Readings settled by the maintainer decision of 2026-12-05 (note on art. 13 c. 10): the condition of comma 10 (a platform presented and no agreement on the premio di risultato by 31 October 2026) is read from the employer's second-level facts of 2026 (EmployerProfile.second_level_premium, second_level_elements); the eligibility of comma 5 ('in forza nel mese precedente la scadenza', six months in the LUL) is read as in service in October 2027 with six months of service by 1 October; the proportion 'alle giornate di effettiva prestazione lavorativa' of 2026 (c. 5, the same words as Turismo art. 13 c. 5) is the days of employment less the unpaid absence days over 365 (worked_days, maintainer decision of 2026-12-07 for Turismo, worker-favourable reading); the absorption of comma 8 (treatments granted after 1 June 2024) deducts only the individual elements of the run. The option guarantee_element settles it in cash (default, with a notice), as the 140 EUR welfare of c. 11 in proportion to a part time, or not at all when no platform was presented (c. 10); the renewal has no crisis exemption like Turismo c. 13. A seasonal business (option seasonal_business) owes it only by a local agreement: art. 11 c. 6 of the 2018 text (PDF p. 27), which the renewal of 5 June 2024 leaves in force, 'Salvo diverse intese locali, per le aziende stagionali continuano a trovare applicazione le norme di cui all'articolo 95 del presente CCNL, con conseguente inapplicabilità delle disposizioni inerenti il premio di risultato'. Such an agreement is stated with the option guarantee_element (cash or welfare). The stabilimenti balneari, which art. 240 c. 3 leaves out of art. 95, have nothing in its place and keep the element (general criterion). The other reading, the comma for the premio alone, pays a level 4 140 in November 2027.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T11:01:12Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T11:01:12Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-guarantee-element-seasonal"
+        }
+      },
+      "local_for_seasonal_business": true
     },
     "parental_leave_accrual": {
       "kinds": [
@@ -7391,7 +7401,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "04b69b8d420373c5db7e3c9952491c291fcbd22d134ff053a8fdc2b995410884",
+    "source_hash": "0e54bde719203339cd935d3ab0f61e6ce42de8a3ca95dc929722b8f26d2b10b3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10218,6 +10228,31 @@
         ],
         "findings": [
           "Art. 131 c. 1 and c. 4 (page image, PDF p. 102) and art. 159 (PDF p. 116): the list of the festività holds the 'Patrono della Città', and 'a tutto il personale assente nelle giornate di festività, per riposo settimanale' a day of pay is owed: the weekly rest day, whatever day it is, over 26."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-guarantee-element-seasonal",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 11 c. 6 of the 2018 text (PDF p. 27) and the guarantee element of the renewal of 5 June 2024 (art. 13 c. 10, p. 7).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.equalisation_element"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          }
+        ],
+        "findings": [
+          "Art. 11 c. 6 of the 2018 text (page image, PDF p. 27) keeps the premio di risultato from the seasonal businesses: the guarantee element of November 2027 was paid to them and no longer is, unless a local agreement is stated. Level 4: 140 before, nothing now. The stabilimenti balneari, which art. 240 c. 3 leaves out of art. 95, keep it."
         ]
       }
     ],

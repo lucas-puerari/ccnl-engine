@@ -8,6 +8,11 @@ retribuzione ragguagliata ad ore maggiorata del trenta per cento"
 (scan, OCR corrected); night overtime is 60%.
 Art. 220, p. 182: "le ore di servizio effettivamente prestate, con la
 maggiorazione del venti per cento per lavoro festivo" (scan, OCR corrected).
+Overtime of a holiday: art. 219 c. 4 keeps from adding up the two premiums for
+the night only, so the 20% of art. 220 goes on top of the 30% or the 60%
+(general criterion).  Level 4, ten hours on 15 August 2026, 1,695.69 / 172 =
+9.858663: x 1.50 x 10 = 147.88 by day, x 1.80 x 10 = 177.46 by night.  On
+4 November art. 128 c. 2 owes no 20%: 9.858663 x 1.30 x 10 = 128.16.
 Art. 127(4), p. 123: a holiday falling on the rest day takes one daily
 share, i.e. monthly pay / 26 (scan, OCR corrected).
 Art. 187, p. 158: notice bands for A/B are 4, 5, 6 months; level 1 is
@@ -22,6 +27,8 @@ import pytest
 
 from ccnl_engine.agreement.coverage.models import CCNLWorkRules
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.events import OvertimeEvent, OvertimeKind
+from tests.knowledge.ccnl_engine.turismo_cases import MAIN, SMALL, amount, run
 
 
 def _work() -> CCNLWorkRules:
@@ -66,6 +73,33 @@ def test_day_and_night_overtime_carry_30_and_60_percent() -> None:
         for b in supplements.overtime_bands
         if b.code in {"OT_DIURNO", "OT_NOTTURNO"}
     } == {"OT_DIURNO": Decimal(".30"), "OT_NOTTURNO": Decimal(".60")}
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "day", "kind", "due"),
+    [
+        (MAIN, date(2026, 8, 15), OvertimeKind.HOLIDAY, "147.88"),
+        (MAIN, date(2026, 8, 15), OvertimeKind.NIGHT_HOLIDAY, "177.46"),
+        (MAIN, date(2026, 11, 4), OvertimeKind.WEEKDAY, "128.16"),
+        (SMALL, date(2026, 8, 15), OvertimeKind.HOLIDAY, "147.29"),
+        (SMALL, date(2026, 8, 15), OvertimeKind.NIGHT_HOLIDAY, "176.75"),
+    ],
+    ids=[
+        "turismo-federalberghi-day",
+        "turismo-federalberghi-night",
+        "turismo-federalberghi-fourth-november",
+        "turismo-federalberghi-alberghi-minori-day",
+        "turismo-federalberghi-alberghi-minori-night",
+    ],
+)
+def test_overtime_on_a_holiday_adds_its_20_percent(
+    ccnl: str, day: date, kind: OvertimeKind, due: str
+) -> None:
+    """Small hotels, 1,688.98: 9.819651 x 15 = 147.29 and x 18 = 176.75."""
+    overtime = OvertimeEvent(day, Decimal(10), kind=kind)
+    result = run("regular", day.month, ccnl=ccnl, events=(overtime,))
+
+    assert amount(result, "_evt0") == Decimal(due)
 
 
 @pytest.mark.census("turismo-federalberghi")

@@ -39,6 +39,7 @@ from ccnl_engine.compensation.equalisation.ratei import (
 )
 from ccnl_engine.compensation.equalisation.share import served
 from ccnl_engine.compensation.individual.rules import monthly_on
+from ccnl_engine.compensation.seasonal.rules import seasonal_business
 from ccnl_engine.employer.option.models import (
     GUARANTEE,
     GUARANTEE_CASH,
@@ -218,7 +219,8 @@ def owed_elements(
 
     Returns:
         The elements of the run's month, the employer stating no
-        second-level bargaining in their year.
+        second-level bargaining in their year; none a seasonal business
+        owes only by an agreement it does not state.
     """
     if request.employer.second_level_premium:
         return ()
@@ -226,9 +228,29 @@ def owed_elements(
         element
         for element in elements_of(ccnl)
         if _pays(element, request, kind)
+        and not _left_to_agreements(element, request, ccnl)
         and not bargained_in(
             request, request.period_id.year - element.bargaining_year_before
         )
+    )
+
+
+def _left_to_agreements(
+    element: EqualisationElement, request: PeriodCalculationRequest, ccnl: CCNL
+) -> bool:
+    """Return whether a seasonal business owes ``element`` only by agreement.
+
+    Returns:
+        ``True`` for a seasonal business that does not state how it settles
+        the element, but in the sub-sectors its seasonal supplement leaves
+        out: the clause gives that supplement in place of the element.
+    """
+    if not element.local_for_seasonal_business or GUARANTEE in request.employer.options:
+        return False
+    rule = ccnl.parameters.seasonal_supplement
+    apart = () if rule is None else rule.excluded_subsectors
+    return request.employer.subsector not in apart and seasonal_business(
+        ccnl, request.employer.options
     )
 
 

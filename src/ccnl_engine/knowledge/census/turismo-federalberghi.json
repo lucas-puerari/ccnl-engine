@@ -615,6 +615,9 @@
       "calculation": "equalisation_element",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_guarantee_element_seasonal_text.py::test_a_seasonal_business_does_not_owe_it[turismo-federalberghi-ordinary]",
+        "tests/knowledge/ccnl_engine/compensation/test_guarantee_element_seasonal_text.py::test_a_seasonal_business_does_not_owe_it[turismo-federalberghi-seasonal-by-agreement]",
+        "tests/knowledge/ccnl_engine/compensation/test_guarantee_element_seasonal_text.py::test_a_seasonal_business_does_not_owe_it[turismo-federalberghi-seasonal]",
         "tests/knowledge/ccnl_engine/compensation/test_turismo_equalisation_and_quadri_text.py::test_november_2027_equalisation_follows_level_table"
       ],
       "remediation": "Recheck the linked test against Art. 13 commi 5–14 when the text changes"
@@ -1512,7 +1515,10 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_day_and_night_overtime_carry_30_and_60_percent"
+        "tests/knowledge/ccnl_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_day_and_night_overtime_carry_30_and_60_percent",
+        "tests/knowledge/ccnl_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_overtime_on_a_holiday_adds_its_20_percent[turismo-federalberghi-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_overtime_on_a_holiday_adds_its_20_percent[turismo-federalberghi-fourth-november]",
+        "tests/knowledge/ccnl_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_overtime_on_a_holiday_adds_its_20_percent[turismo-federalberghi-night]"
       ],
       "remediation": "Recheck the linked test against Art. 219 when the text changes"
     },

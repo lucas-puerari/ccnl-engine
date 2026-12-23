@@ -601,7 +601,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2024-07-05",
+                "valid_from": "2024-07-01",
                 "valid_until": null,
                 "value": "0.006"
               }
@@ -611,7 +611,7 @@
         "alternative_extra_months": true,
         "alternative_tfr": true,
         "provenance": {
-          "status": "derived",
+          "status": "verified",
           "location": {
             "source_document": {
               "document_id": "turismo2024",
@@ -623,7 +623,16 @@
             "page": "13",
             "quote": "la quota contrattuale di servizio per il relativo finanziamento è fissata nella misura globale dello 0,40 per cento di paga base, per quattordici mensilità, di cui lo 0,20 per cento a carico del datore di lavoro e lo 0,20 per cento a carico del lavoratore. [...] (3) Conseguentemente, il datore di lavoro che ometta il versamento della suddetta quota è tenuto a corrispondere al lavoratore, per quattordici mensilità, un elemento distinto della retribuzione non assorbibile, pari allo 0,60% della paga base conglobata di cui all'articolo 152 del presente Contratto, comprensiva della ex indennità di contingenza. Tale elemento è utile ai fini del calcolo di tutti gli istituti contrattuali e di legge, incluso il trattamento di fine rapporto."
           },
-          "note": "Comma 1 (0.40% = 0.20 + 0.20, x14) is in roman type, i.e. carried over from Art. 23 CCNL 2010; its original valid_from was not confirmed (2010 scan OCR unreadable). Commi 2-3 (the 0.60% EDR) are in italics, i.e. new 2024 wording: valid_from set to the ipotesi date 2024-07-05, effective date not stated on the page. Paying the EDR does not release the employer from liability for lost EBT benefits (c. 4). valid_from floored at CCNL 2010 (Art. 23 of 2010 is the text replaced in 2024; the 2010 scan was unreadable). Unconfirmed: Origin date of the 0.20+0.20 rate not readable in the 2010 scan; EDR effective date not stated (ipotesi date used)."
+          "note": "Comma 1 (0.40% = 0.20 + 0.20, 14 months) is the rate of art. 23 c. 1 of the 2010 text (p. 66: '0,40 per cento di paga base e contingenza, per quattordici mensilità'), whose date, 20 February 2010, is the valid_from. Cc. 3 and 4, the element of 0.60%, are the new wording of 2024. The renewal has effect from 1 July 2024 where no other date is set (art. 199 c. 1, p. 57: 'decorre dal 1° luglio 2024'), so the element starts then. Paying the element does not release the employer from the benefits lost (c. 4). Read on the page image.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T11:01:12Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T11:01:12Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-turismo-federalberghi-independent-recheck"
+          }
         }
       },
       {
@@ -659,15 +668,16 @@
               "quote": "(3) E' consentita l'iscrizione di lavoratori dipendenti assunti con contratto a tempo determinato di durata iniziale superiore a tre mesi, a condizione che il lavoratore ne faccia richiesta al datore di lavoro per iscritto all'atto dell'assunzione, assumendo a proprio carico l'intero onere relativo ai periodi dell'anno non lavorati ed autorizzando la trattenuta del relativo importo dalle competenze di fine rapporto."
             },
             "transformation": "A fixed term whose initial term is longer than three months joins FAST when the worker names it in Employment.fund_opt_ins (the written request at the hiring), at the shares of a permanent worker; in the run of the end the worker is withheld the whole contribution (employer and worker shares) of each month of the calendar year after the month of the end, deductible like the worker share.",
-            "note": "'Periodi dell'anno non lavorati' read as the months of the calendar year left after the end (worker-favourable: the fund does not cover the months before the hiring); the FAST regulation, not read, may set another year. Comma 2: apprentices enrolled from 1 July 2009 (apprentices_permanent). The 2024 ipotesi is a scan: quote read by OCR and checked on the page image.",
+            "note": "'Periodi dell'anno non lavorati' read as the months of the calendar year left after the end: 'anno' with no other year named, and the fund does not cover the months before the hiring. The fund counts its own year from 1 July to 30 June (page 'Aggiornamento degli archivi 2026-2027' of www.fondofast.it, read on 22 December 2026), and its regulation, which could count these months so, was not found. With that year an end on 30 September leaves 9 months, 108 in place of 36, and an end on 31 May one, 12 in place of 84. The run of the end says it with a notice that does not block. Comma 2: apprentices enrolled from 1 July 2009 (apprentices_permanent). Quote checked on the page image.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-12-19T00:00:00Z",
+              "method": "ai",
+              "extraction_timestamp": "2026-12-23T11:01:12Z",
               "effective_from": "2024-07-05",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-19T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T11:01:12Z",
               "verification_status": "verified",
-              "review_id": "2026-12-19-ai-turismo-federalberghi-fast-fixed-term-apprentices"
+              "review_id": "2026-12-23-ai-turismo-federalberghi-independent-recheck",
+              "model": "claude-opus-5-6"
             }
           }
         },
@@ -709,7 +719,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2024-07-05",
+                "valid_from": "2024-07-01",
                 "valid_until": null,
                 "value": "14.0"
               }
@@ -730,7 +740,7 @@
           }
         },
         "provenance": {
-          "status": "derived",
+          "status": "verified",
           "location": {
             "source_document": {
               "document_id": "turismo2024",
@@ -742,7 +752,16 @@
             "page": "47",
             "quote": "(5) All'atto dell'iscrizione è dovuta al fondo una quota costitutiva una tantum. A decorrere dal 1° luglio 2014, tale quota è pari a euro 15,00 per ciascun lavoratore iscritto, a carico del datore di lavoro. [...] A decorrere dal 1° luglio 2015, per il finanziamento del fondo è dovuto un contributo pari a 12,00 euro mensili per ciascun iscritto, di cui 10,00 euro a carico del datore di lavoro e 2,00 euro a carico del lavoratore. A decorrere dal 1° luglio 2027, per il finanziamento del fondo è dovuto un contributo pari a 15,00 euro mensili per ciascun iscritto, di cui 13,00 euro a carico del datore di lavoro e 2,00 euro a carico del lavoratore. [...] (10) Conseguentemente, il datore di lavoro che ometta il versamento della suddetta quota è tenuto a corrispondere al lavoratore, per quattordici mensilità, un elemento distinto della retribuzione, non assorbibile, pari a 14,00 euro lordi, che rientra nella retribuzione di cui all'articolo 148 del presente Contratto, fermo restando il diritto al lavoratore al risarcimento del maggior danno subito. Tale elemento è utile ai fini del calcolo di tutti gli istituti contrattuali e di legge, incluso il trattamento di fine rapporto."
           },
-          "note": "Comma 10 is italic (new 2024 wording); before it the 2014 text only provided liability for lost benefits (turismo2014 p. 20, c. 9), no fixed EDR. EDR valid_from = ipotesi date, effective date not stated. Unconfirmed: Effective date of the new 14 EUR EDR not stated; ipotesi date 2024-07-05 used."
+          "note": "Comma 10, the 14 EUR of the firm that does not pay, is the new wording of 2024; before it the 2014 text (p. 20, c. 9) had only the liability for the benefits lost. The renewal has effect from 1 July 2024 where no other date is set (art. 199 c. 1, p. 57: 'decorre dal 1° luglio 2024'), so the element starts then. Read on the page image.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T11:01:12Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T11:01:12Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-turismo-federalberghi-independent-recheck"
+          }
         }
       },
       {
@@ -881,7 +900,16 @@
             "quote": "sulle retribuzioni corrisposte ai lavoratori dipendenti. [...] viene complessivamente fissata nella misura dello 0,20 per cento di cui lo 0,10 per cento a carico dei lavoratori e lo 0,10 per cento a carico del datore di lavoro."
           },
           "transformation": "0.10% each of the pay of every run, the extra months included ('retribuzioni corrisposte'). The hotels (artt. 244-249) and the campeggi (artt. 282-287) have the same rates. Art. 249 c. 2: withheld from every worker who does not refuse in writing by the next pay period; art. 247 c. 2: the firm pays as much as its workers do. A refusal therefore leaves out both shares, and the fund is posted only when the employer names it in EmployerProfile.contractual_funds. Distinct from the 0.20% each of the bilateral bodies (art. 23).",
-          "note": "Collection today: INPS circular 105 of 14 July 2021 opens the UniEmens code W551 to the firms of Federalberghi for the 'contributi per assistenza contrattuale stabiliti dai contratti di lavoro', under a convention to 31 December 2023 renewable once for three years; the UniEmens technical annex 4.34.0 of 30 November 2026, p. 189 (https://www.inps.it/content/dam/inps-site/pdf/prestazioni-e-servizi/uniemens-aziende-private/UniemensInd_AllegatoTecnico.pdf, sha256 df82a1f7bc00c3bbe54dfba76e4bafb10c3588631e774a7b29dfb7c77fb6a18a) lists W551 with no end date, while it prints one for the codes that ended. The act of renewal was not found, and the circular gives no rate and speaks of what the firms owe. A trade union summary of the 2014 text reads the rate on the paga base; art. 246, on the way to compute it, says the pay. The worker's share is not left out of the IRPEF base: no rule of art. 51 TUIR was found for it."
+          "note": "The renewal of 5 July 2024 has the bilateral fee hold a contribution to the joint commissions too: art. 23 c. 5 (p. 13), 'La quota di cui al comma 1 è comprensiva del contributo a sostegno delle attività delle commissioni paritetiche, con le modalità ed entro i limiti definiti con apposito accordo tra le organizzazioni nazionali stipulanti il presente Contratto. Salvo diverso accordo tra le parti interessate, restano ferme eventuali ulteriori contribuzioni alle suddette commissioni attualmente stabilite a livello territoriale'. That agreement was not found: a firm whose bilateral fee covers the commissions does not name this fund, and owes nothing here; one that names it pays 1.70 a month for each side at level 4 from May 2026. Collection today: INPS circular 105 of 14 July 2021 opens the UniEmens code W551 to the firms of Federalberghi for the 'contributi per assistenza contrattuale stabiliti dai contratti di lavoro', under a convention to 31 December 2023 renewable once for three years; the UniEmens technical annex 4.34.0 of 30 November 2026, p. 189 (https://www.inps.it/content/dam/inps-site/pdf/prestazioni-e-servizi/uniemens-aziende-private/UniemensInd_AllegatoTecnico.pdf, sha256 df82a1f7bc00c3bbe54dfba76e4bafb10c3588631e774a7b29dfb7c77fb6a18a) lists W551 with no end date, while it prints one for the codes that ended. The act of renewal was not found, and the circular gives no rate and speaks of what the firms owe. A trade union summary of the 2014 text reads the rate on the paga base; art. 246, on the way to compute it, says the pay. The worker's share is not left out of the IRPEF base: no rule of art. 51 TUIR was found for it.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T11:01:12Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T11:01:12Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-turismo-federalberghi-independent-recheck"
+          }
         }
       },
       {
@@ -928,17 +956,17 @@
             "section": "Articolo 146 - Formazione ed aggiornamento",
             "quote": "Il contributo annuo a favore di Quadrifor è pari a euro 75,00, di cui euro 50,00 a carico dell’azienda ed euro 25,00 a carico del Quadro. (3) La decorrenza della contribuzione di cui al comma precedente sarà stabilita dalle parti, previa definizione di apposita convenzione e relativa armonizzazione statutaria."
           },
-          "transformation": "50 EUR a year from the firm and 25 from the quadro, a twelfth a month, posted only when the employer names the fund in EmployerProfile.contractual_funds (the criterion of Commercio art. 259). The start of the periods is the start of the validity of this file, not the date of c. 3.",
+          "transformation": "50 EUR a year from the firm and 25 from the quadro, a twelfth a month, posted only when the employer names the fund in EmployerProfile.contractual_funds (the criterion of Commercio art. 259). The start of the periods, 1 July 2024, is the first day of the pay table of this file and not a date of the contract: c. 3 leaves the start to an agreement that was not found. A firm that names the fund is paying it.",
           "note": "The convention of c. 3 and its date were not found. Searched on 22 December 2026: the renewals of 18 January 2014 and 5 July 2024 and the accords of 30 March 2016, 30 November 2016, 9 February 2017 and 31 October 2018 on the site of Federalberghi, none of which names Quadrifor, and the page of Quadrifor for the firms (aziende.quadrifor.it), which names only art. 109 of the CCNL Terziario. A firm that does not pay it owes nothing here.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-22T20:29:02Z",
+            "extraction_timestamp": "2026-12-23T11:01:12Z",
             "effective_from": "2024-07-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-22T20:29:02Z",
+            "verified_at": "2026-12-23T11:01:12Z",
             "verification_status": "verified",
-            "review_id": "2026-12-22-ai-turismo-federalberghi-seasonal-quadrifor"
+            "review_id": "2026-12-23-ai-turismo-federalberghi-independent-recheck"
           }
         }
       }
@@ -979,17 +1007,18 @@
           "section": "Art. 13 commi 5-10",
           "quote": "(5) Il premio compete ai lavoratori qualificati in forza nel mese precedente la scadenza stabilita nei sopraindicati contratti e che risultino iscritti nel libro unico del lavoro da almeno sei mesi. L'azienda calcolerà l'importo spettante in proporzione alle giornate di effettiva prestazione lavorativa prestate alle proprie dipendenze nell'anno precedente. (6) Per i lavoratori a tempo parziale, l'ammontare del premio sarà calcolato in proporzione all'entità della prestazione lavorativa. (7) Il premio non è utile ai fini del calcolo di nessun istituto di legge o contrattuale [...] ivi compreso il trattamento di fine rapporto. (8) Il premio è assorbito, sino a concorrenza, da ogni trattamento economico individuale o collettivo aggiuntivo rispetto a quanto previsto dal presente Contratto, che venga riconosciuto successivamente al 1° luglio 2024. [...] (10) Qualora, nonostante la presentazione di una piattaforma integrativa ai sensi delle disposizioni dei precedenti articoli non venga definito un accordo integrativo entro il 31 ottobre 2026, il datore di lavoro erogherà, con la retribuzione del mese di novembre 2027, i seguenti importi: A, B 186,00; 1, 2, 3 158,00; 4, 5 140,00; 6S, 6, 7 112,00. Si applicano a tali importi le disposizioni di cui ai commi 5, 6, 7 e 8 del presente articolo."
         },
-        "transformation": "Paid with the November 2027 pay to the worker in service in October 2027 with six months of service (commi 5 and 10), in proportion to the days of employment of 2026 less the unpaid absence days over 365 (c. 5, maintainer decision of 2026-12-07, worker-favourable reading) and to a part time (c. 6), outside the TFR and every institute (c. 7), less the individual treatments granted after 1 July 2024 stated as pay_above_ccnl (c. 8), when the employer has no second-level bargaining in 2026; the option guarantee_element settles it in cash (default), as the welfare of c. 11 or not at all (c. 13).",
+        "transformation": "Paid with the November 2027 pay to the worker in service in October 2027 with six months of service (commi 5 and 10), in proportion to the days of employment of 2026 less the unpaid absence days over 365 (c. 5, maintainer decision of 2026-12-07, worker-favourable reading) and to a part time (c. 6), outside the TFR and every institute (c. 7), less the individual treatments granted after 1 July 2024 stated as pay_above_ccnl (c. 8), when the employer has no second-level bargaining in 2026; the option guarantee_element settles it in cash (default), as the welfare of c. 11 or not at all (c. 13). A seasonal business (option seasonal_business) owes it only by a local or company agreement: art. 11 c. 8 (p. 9), 'Salvo diverse intese locali o aziendali, per le aziende stagionali continuano a trovare applicazione le norme di cui agli articoli [...] (articoli 209 e 260 del CCNL Turismo 20 febbraio 2010), con conseguente inapplicabilità delle disposizioni inerenti il premio di risultato': the element stands in for the missing premio di risultato (c. 10). Such an agreement is stated with the option guarantee_element (cash or welfare). The other reading, the comma for the premio alone, pays a level 4 140 in November 2027.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-08T09:00:00Z",
-          "verified_by": "gpt-6-sol",
-          "verified_at": "2026-11-08T09:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T11:01:12Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T11:01:12Z",
           "verification_status": "verified",
-          "review_id": "2026-12-07-ai-turismo-federalberghi-guarantee-element"
+          "review_id": "2026-12-23-ai-turismo-federalberghi-independent-recheck"
         }
-      }
+      },
+      "local_for_seasonal_business": true
     },
     "hourly_pay": {
       "rates": [
@@ -5269,7 +5298,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "e77a6664b822e9b48eddb496c4ea3a7c261cfb2f04088aea5eed40314347b602",
+    "source_hash": "01f59dc064494a4d1f308cc1c36b00a0ae50b8c5911613a8deb22a80dac1d911",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5321,15 +5350,15 @@
             "quote": "(1) Di norma, la retribuzione del lavoratore è distinta nelle seguenti voci: a) paga base nazionale conglobata di cui all'articolo 152 comprensiva dell'indennità di caro pane prevista dalla legge; b) eventuali trattamenti salariali integrativi comunque denominati previsti per ciascun comparto nelle parti generale e speciale del presente Contratto; c) indennità di contingenza (allegato C); d) eventuali scatti di anzianità nelle misure e con le modalità previste sia nella parte generale che in quella relativa a ciascun comparto del presente Contratto;",
             "page": "134"
           },
-          "transformation": "The retribuzione art. 151 divides is the one of art. 148: the voci it lists are all collective (the integrativi are those 'previsti per ciascun comparto' of the Contratto), so a superminimo or an ad personam element is not in the hourly base. Read on the page image.",
+          "transformation": "The retribuzione art. 151 divides is the one of art. 148: the voci it lists are all collective (the integrativi are those 'previsti per ciascun comparto' of the Contratto), so a superminimo or an ad personam element is not in the hourly base. Read on the page image. The other reading ('Di norma', so the list is open): a superminimo of 100 a month adds 7.56 to ten hours of daytime overtime.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T07:34:38Z",
+            "extraction_timestamp": "2026-12-23T11:01:12Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T07:34:38Z",
+            "verified_at": "2026-12-23T11:01:12Z",
             "verification_status": "verified",
-            "review_id": "2026-12-23-ai-turismo-federalberghi-inps-indemnity",
+            "review_id": "2026-12-23-ai-turismo-federalberghi-independent-recheck",
             "effective_from": "2010-01-01"
           },
           "note": "The renewal of 18 January 2014 (p. 18) repeals letter c) of c. 1, the contingenza now in the paga base conglobata, and cc. 3 and 4 (the elemento distinto della retribuzione): the voci left are still all collective."
@@ -5497,7 +5526,7 @@
             "periods": [
               {
                 "valid_from": "2010-01-01",
-                "value": 0.3,
+                "value": 0.5,
                 "provenance": null,
                 "valid_until": null
               }
@@ -5518,17 +5547,66 @@
                 "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
               },
               "page": "181-182",
-              "section": "Art. 219 c.1; art. 220 - Maggiorazione per festività",
-              "quote": "(l) Il lavoro ~tmordinario dhU110 è compensato ..::on la retribuzione [...] ad ore maggiorata deJ trenta per cento. [...] dfertivilU'lente prestate, con la maggiofllzione del venti per cento per lavoro"
+              "section": "Art. 219 cc. 1, 2 e 4; art. 220 - Straordinario e festività (aria aperta: artt. 270 e 271, p. 201)",
+              "quote": "(1) Il lavoro straordinario diurno è compensato con la retribuzione ragguagliata ad ore maggiorata del trenta per cento. (2) Il lavoro straordinario notturno è compensato con la retribuzione ragguagliata ad ore maggiorata del sessanta per cento. [...] (4) La maggiorazione per il lavoro straordinario notturno non è cumulabile con la maggiorazione per il lavoro ordinario notturno e la maggiore assorbe la minore. [...] [Art. 220] (1) Al personale che presta la propria opera nelle festività di cui all'articolo 127 è dovuta, oltre alla normale retribuzione, quella per le ore di servizio effettivamente prestate, con la maggiorazione del venti per cento per lavoro festivo."
             },
-            "transformation": "Art. 219 c.1: daytime overtime 30% on any day; the CCNL sets no festive overtime rate.",
-            "note": "Whether the 20% of art. 220 for work on a festività adds to the 30% is not stated: left out.",
+            "transformation": "The 30% of art. 219 plus the 20% of art. 220 for the overtime of a festività of art. 127: 50%, by the general criterion (worker-favourable reading): c. 4 keeps from adding up only the two premiums for the night. The open-air businesses have the same words (arts. 270 and 271).",
+            "note": "The other reading, the overtime premium alone (30%): ten hours of a level 4 on 15 August 2026 are 128.16 in place of 147.88. On 4 November the 20% is not due (art. 128 c. 2, p. 123): the caller states that overtime as weekday or night overtime. Read on the page images.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-10-13T07:33:05Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T11:01:12Z",
               "effective_from": "2010-01-01",
-              "verification_status": "unverified"
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T11:01:12Z",
+              "review_id": "2026-12-23-ai-turismo-federalberghi-independent-recheck"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO",
+          "description": "Straordinario festivo notturno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2010-01-01",
+                "value": 0.8,
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-turismo-2010",
+                "title": "CCNL Turismo 20 febbraio 2010, testo firmato (UILTuCS)",
+                "kind": "associazione",
+                "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+                "published_on": "2010-02-20",
+                "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+              },
+              "page": "181-182",
+              "section": "Art. 219 cc. 1, 2 e 4; art. 220 - Straordinario e festività (aria aperta: artt. 270 e 271, p. 201)",
+              "quote": "(1) Il lavoro straordinario diurno è compensato con la retribuzione ragguagliata ad ore maggiorata del trenta per cento. (2) Il lavoro straordinario notturno è compensato con la retribuzione ragguagliata ad ore maggiorata del sessanta per cento. [...] (4) La maggiorazione per il lavoro straordinario notturno non è cumulabile con la maggiorazione per il lavoro ordinario notturno e la maggiore assorbe la minore. [...] [Art. 220] (1) Al personale che presta la propria opera nelle festività di cui all'articolo 127 è dovuta, oltre alla normale retribuzione, quella per le ore di servizio effettivamente prestate, con la maggiorazione del venti per cento per lavoro festivo."
+            },
+            "transformation": "The 60% of art. 219 plus the 20% of art. 220 for the overtime of a festività of art. 127: 80%, by the general criterion (worker-favourable reading): c. 4 keeps from adding up only the two premiums for the night. The open-air businesses have the same words (arts. 270 and 271).",
+            "note": "The other reading, the overtime premium alone (60%): ten hours of a level 4 on 15 August 2026 are 157.74 in place of 177.46. On 4 November the 20% is not due (art. 128 c. 2, p. 123): the caller states that overtime as weekday or night overtime. Read on the page images.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T11:01:12Z",
+              "effective_from": "2010-01-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T11:01:12Z",
+              "review_id": "2026-12-23-ai-turismo-federalberghi-independent-recheck"
             }
           }
         },
@@ -5699,16 +5777,16 @@
               "section": "Art. 216 c.1 - Lavoro notturno",
               "quote": "Le ore di lavoro notturno svolto dalle ore ventiquattro alle ore sei verranno retribuite con la retribuzione oraria maggiorata del 25 per cento, fatte salve le condizioni di miglior favore."
             },
-            "note": "Quote read on the OCR of the scanned page, recognition glitches corrected.",
+            "note": "Quote read on the OCR of the scanned page, recognition glitches corrected. For the lavoratori notturni of art. 121 the premium runs from 23:30 to 6:30 (art. 218 c. 2, p. 181): the caller states the hours.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-10-19T09:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T11:01:12Z",
               "verification_status": "verified",
               "effective_from": "2010-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-19T09:00:00Z",
-              "review_id": "2026-10-19-ai-hourly-rates"
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T11:01:12Z",
+              "review_id": "2026-12-23-ai-turismo-federalberghi-independent-recheck"
             }
           }
         },
@@ -5745,16 +5823,16 @@
               "quote": "A decorrere dal 1° giugno 1990, al personale con qualifica notturna la maggiorazione di cui sopra compete nella misura del 12 per cento"
             },
             "transformation": "Reserved to the role qualifica_notturna of Employment.roles. In the TFR base: the CCNL is silent (art. 196) and the night work of staff of a night qualifica is not occasional (art. 2120 c. 2 c.c.).",
-            "note": "Quote read on the OCR of the scanned page, recognition glitches corrected.",
+            "note": "Quote read on the OCR of the scanned page, recognition glitches corrected. For the lavoratori notturni of art. 121 the premium runs from 23:30 to 6:30 (art. 218 c. 2, p. 181): the caller states the hours.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-10-19T09:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T11:01:12Z",
               "verification_status": "verified",
               "effective_from": "2010-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-19T09:00:00Z",
-              "review_id": "2026-10-19-ai-hourly-rates"
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T11:01:12Z",
+              "review_id": "2026-12-23-ai-turismo-federalberghi-independent-recheck"
             }
           }
         },
@@ -6096,15 +6174,15 @@
             },
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-10-19T08:50:55Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T11:01:12Z",
               "effective_from": "2010-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-19T08:50:55Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T11:01:12Z",
               "verification_status": "verified",
-              "review_id": "2026-10-19-ai-leave"
+              "review_id": "2026-12-23-ai-turismo-federalberghi-independent-recheck"
             },
-            "note": "One pool of 104 hours holding the 32 hours of the abolished festivities. The month fractions follow the cumulated rule of Art. 111 c.8, not modelled: a partial month accrues nothing and the balance is marked inexact. No new-hire ramp found in the 2010 text, the 2014 version and the 2024 ipotesi. Quote read on the OCR of the scan. In alberghi and campeggi the days worked in a partial month, counted in 26ths, accrue as many 26ths of a monthly rateo of ferie and permessi (art. 225 c. 1, p. 183; art. 277 for the campeggi): month_credit twenty_sixths.",
+            "note": "One pool of 104 hours holding the 32 hours of the abolished festivities. No new-hire ramp found in the 2010 text, the 2014 version and the 2024 ipotesi. Quote read on the OCR of the scan. In alberghi and campeggi the days worked in a partial month, counted in 26ths, accrue as many 26ths of a monthly rateo of ferie and permessi (art. 225 c. 1, p. 183; art. 277 for the campeggi): month_credit twenty_sixths.",
             "transformation": "Art. 111 c.2: 108 hours for the stabilimenti balneari (EmployerProfile.subsector 'stabilimenti_balneari'), read on the OCR of p. 114 on 2026-11-06."
           }
         }
@@ -8297,6 +8375,45 @@
           "Ten overtime hours of a level 4 in July 2026 are paid 128.16 (1,695.69 / 172 x 1.30 x 10) where they were paid 0 when stated as rested; the run now refuses them and says they are to be paid. A month from July 2024 with hours stated as rested is to be computed again.",
           "Art. 219 c. 1 (page image, p. 181): the quote of the daytime overtime held misread letters and is written again.",
           "The INPS base of the indemnity of arts. 211 and 262 is decided (contributions due, maintainer decision of 2026-12-23) and the reading not taken is in the provenance; no amount changes."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-turismo-federalberghi-independent-recheck",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Independent recheck of the whole file against the texts of 2010, 2014 and 2024: guarantee element, funds, overtime of a holiday, night premium.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.equalisation_element",
+          "parameters.health_funds",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.time_supplements.individual_elements",
+          "work_rules.leave_rules.permits"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          },
+          {
+            "url": "https://www.federalberghi.it/ccnl/ccnl-turismo-20-febbraio-2010.aspx",
+            "sha256": "efa7c43d517ca4be8d13c5ec48cd48cb4106a88262231dbabdd92cc54adfb0a5"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          }
+        ],
+        "findings": [
+          "Art. 11 c. 8 of the renewal of 2024 (page image, p. 9) keeps the premio di risultato from the seasonal businesses: the guarantee element of November 2027 was paid to them and no longer is, unless a local or company agreement is stated. Level 4: 140 before, nothing now.",
+          "Overtime on a holiday (arts. 219 and 220, page images, pp. 181-182; open air, arts. 270 and 271, p. 201) takes the 20% of the holiday on top of the 30% or 60%, by the general criterion, as FIPE for the same words. Ten hours of a level 4 on 15 August 2026: 128.16 before, 147.88 now. The night of a holiday had no band and stopped the run: 177.46 now. A month of 2026 with overtime on a holiday is to be computed again.",
+          "The elements in place of the bilateral fee and of FAST start on 1 July 2024, the start of the renewal (art. 199 c. 1, page image, p. 57), and not on the day of its signature. No run reaches that month.",
+          "The months of the year not worked of art. 163 c. 3 stay those of the calendar year; the fund's own year, July to June, is declared with its amounts and the run of the end gives a notice that does not block.",
+          "The start of the Quadrifor contribution is declared as the start of the pay table and not a date of the contract; art. 23 c. 5 of 2024 is added to the contribution for the joint commissions. No amount changes.",
+          "The note on the permits said that a partial month accrues nothing: art. 225 c. 1 counts it in twenty-sixths, as the file does. No amount changes."
         ]
       }
     ],

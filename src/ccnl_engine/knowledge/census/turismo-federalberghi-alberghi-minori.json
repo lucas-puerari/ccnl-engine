@@ -603,7 +603,8 @@
       "calculation": "equalisation_element",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/agreement/test_turismo_small_hotels_shared_rules.py::test_the_block_is_the_one_of_the_main_file[parameters.equalisation_element]"
+        "tests/knowledge/ccnl_engine/agreement/test_turismo_small_hotels_shared_rules.py::test_the_block_is_the_one_of_the_main_file[parameters.equalisation_element]",
+        "tests/knowledge/ccnl_engine/compensation/test_guarantee_element_seasonal_text.py::test_a_seasonal_business_does_not_owe_it[turismo-federalberghi-alberghi-minori-seasonal]"
       ],
       "remediation": "Recheck the linked test against Art. 13 commi 5–14 when the text changes"
     },
@@ -1494,7 +1495,9 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/agreement/test_turismo_small_hotels_shared_rules.py::test_the_block_is_the_one_of_the_main_file[work_rules.time_supplements]"
+        "tests/knowledge/ccnl_engine/agreement/test_turismo_small_hotels_shared_rules.py::test_the_block_is_the_one_of_the_main_file[work_rules.time_supplements]",
+        "tests/knowledge/ccnl_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_overtime_on_a_holiday_adds_its_20_percent[turismo-federalberghi-alberghi-minori-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_overtime_on_a_holiday_adds_its_20_percent[turismo-federalberghi-alberghi-minori-night]"
       ],
       "remediation": "Recheck the linked test against Art. 219 when the text changes"
     },
