@@ -36,7 +36,9 @@ __all__ = [
     "contributions_base",
     "daily_base",
     "episode_daily_base",
+    "extra_payments",
     "indemnified_days",
+    "share_divisor",
     "stated_base",
     "weekdays_only",
 ]
@@ -47,6 +49,16 @@ _CALENDAR_DIVISOR = Decimal(30)
 #: Divisor of an operaio's monthly share of recurring payments (point 11.3 e).
 _OPERAIO_SHARE_DIVISOR = Decimal(25)
 _SUNDAY = 7
+
+
+def share_divisor(category: WorkerCategory | None) -> Decimal:
+    """Return what the monthly share of the recurring payments is divided by.
+
+    Returns:
+        ``25`` for an operaio, ``30`` for an impiegato.
+    """
+    operaio = category is WorkerCategory.OPERAIO
+    return _OPERAIO_SHARE_DIVISOR if operaio else _CALENDAR_DIVISOR
 
 
 def daily_base(
@@ -76,7 +88,7 @@ def daily_base(
     if category is WorkerCategory.OPERAIO:
         if days is None:
             return None
-        return base.theoretical_pay / days + share / _OPERAIO_SHARE_DIVISOR
+        return base.theoretical_pay / days + share / share_divisor(category)
     if days is None:
         return (base.theoretical_pay + share) / _CALENDAR_DIVISOR
     if base.full_month_pay is None:
@@ -126,6 +138,30 @@ def contributions_base(
     return rmgg if ceiling is None else min(rmgg, ceiling)
 
 
+def _payments_before(terms: SicknessTerms, started_on: date) -> Decimal | None:
+    """Return the monthly payments a year in the month before an illness.
+
+    Returns:
+        Those of the CCNL on its last day; ``None`` when not known.
+    """
+    if terms.monthly_payments is None:
+        return None
+    month_before = started_on.replace(day=1) - timedelta(days=1)
+    period = terms.monthly_payments.period_at(month_before)
+    return None if period is None else period.value
+
+
+def extra_payments(episode: SicknessEpisode, terms: SicknessTerms) -> Decimal:
+    """Return the extra months a year in the daily base of ``episode``.
+
+    Returns:
+        The monthly payments above twelve; zero when not known.
+    """
+    stated = stated_base(episode, terms)
+    payments = None if stated is None else _payments_before(terms, stated[1])
+    return Decimal(0) if payments is None else max(payments - _MONTHS, Decimal(0))
+
+
 def episode_daily_base(
     episode: SicknessEpisode, terms: SicknessTerms
 ) -> Decimal | None:
@@ -149,13 +185,10 @@ def episode_daily_base(
             return None
         ceiling = regime.fixed_term_ceiling if terms.fixed_term else None
         return contributions_base(base, ceiling)
-    if not isinstance(base, InpsSicknessBase) or terms.monthly_payments is None:
+    payments = _payments_before(terms, started_on)
+    if not isinstance(base, InpsSicknessBase) or payments is None:
         return None
-    month_before = started_on.replace(day=1) - timedelta(days=1)
-    period = terms.monthly_payments.period_at(month_before)
-    if period is None or period.value is None:
-        return None
-    return daily_base(base, terms.category, period.value)
+    return daily_base(base, terms.category, payments)
 
 
 def weekdays_only(terms: SicknessTerms) -> bool:
