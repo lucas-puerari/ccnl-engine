@@ -241,12 +241,12 @@ class LeaveAccount:
             A new account.
 
         Raises:
-            InvalidInputError: When every balance of ``bucket`` was settled
-                at the end of the employment: no leave is taken after it.
+            InvalidInputError: When every balance of ``bucket`` was already
+                paid: no leave is taken after it.
         """
         own = [b for b in self.balances if b.bucket is bucket]
         if own and all(b.settled for b in own):
-            msg = f"the {bucket} leave was paid at the end of the employment"
+            msg = f"every {bucket} balance was already paid: none is left to take"
             raise InvalidInputError(msg, field="LeaveTakenEvent", feature=_FEATURE)
         left = quantity * _TWELVE
         changed: list[LeaveBalance] = []
