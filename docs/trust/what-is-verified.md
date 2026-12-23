@@ -324,7 +324,7 @@ point 2.3): a stay of a single day is read as its own discharge.
 
 The INPS share is computed on the INPS daily base the episode states
 (`SicknessEpisode.inps_base`, see
-[Work rules](../engine/work-rules.md#inps-daily-base)); a sick month is
+[Sickness base](../engine/work-rules-sickness.md#inps-daily-base)); a sick month is
 compared only when the packet states it.
 
 Until it closes, a sick month is compared, if at all, only on the gross
