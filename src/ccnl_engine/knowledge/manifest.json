@@ -439,7 +439,7 @@
       "valid_to": "2028-12-31",
       "ruleset_id": "ccnl/chimica-affini-pmi-unionchimica",
       "ruleset_version": "2026.2",
-      "source_hash": "d58e01fada8885f1bdda5fd3567c7f93c035fa223b68cc142efadfdc512c788a",
+      "source_hash": "aabf3fdda4ad4bab70bab3b100d32b5291434c57df96c14933869161c2d4e5dc",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/chimica-affini-pmi-unionchimica.json.gz"
@@ -524,7 +524,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/concia-unic",
       "ruleset_version": "2026.1",
-      "source_hash": "ac80e2d072d90aee3c6bd76b69a2fc5ae19eb2f3a680992344e9045358c49bca",
+      "source_hash": "5d58e7e48a46e7dab5a9bf2f365419d7853275ebe15aa3f051f79b8a42b0a722",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/concia-unic.json.gz"
@@ -1717,7 +1717,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pelli-cuoio-industria-assopellettieri",
       "ruleset_version": "2026.2",
-      "source_hash": "18d7029681ff94e9b45cf92ef800d6225020bfdfec56b7e785fb5ad367a6a2dd",
+      "source_hash": "d784f7c2f635a0c2d7dd303a5ca77e0f872dca8a4ebfd2c9ad7bc271de9de796",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/pelli-cuoio-industria-assopellettieri.json.gz"
@@ -2108,7 +2108,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-pmi-uniontessile",
       "ruleset_version": "2026.2",
-      "source_hash": "3b6985a3a94228467fa632410d85454ff016046512d6b17f80bf3e84994811bb",
+      "source_hash": "2d389fbc6c3f5e3739bf7a86ff7c8bdc6af7b63e9a6a77b7baf096b74ba0567a",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tessile-pmi-uniontessile.json.gz"
