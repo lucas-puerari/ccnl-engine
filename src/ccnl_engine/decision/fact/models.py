@@ -63,6 +63,7 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "extra_legem_fund_member": "EmployerProfile.extra_legem_fund_member",
     "meal_benefit_days": "PeriodFacts.meal_benefit_days",
     "individual_income": "ParentalLeaveEvent.individual_income",
+    "prolonged": "ParentalLeaveEvent.prolonged",
     "local_hourly_agreement": "HourlyParentalLeaveEvent.local_hourly_agreement",
     "installment": "PersonalWithholding.installment",
     "whole_at_end": "PersonalWithholding.whole_at_end",

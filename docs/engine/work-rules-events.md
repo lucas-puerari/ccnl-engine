@@ -42,8 +42,21 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   of the couple (nine months for a sole parent). `ParentalLeaveTaken` states
   the INPS counters before the event, in days, thirty to a month; a calendar
   month of the span counts as one month. The days beyond the indemnified
-  months are paid nothing under the open engine limitation
-  `parental_income_condition`; a counter ending inside a calendar month not
+  months are paid 30% when `individual_income` is below 2.5 times the
+  yearly trattamento minimo (art. 34 c. 3), with a `missing_fact` when it is
+  not stated and the limitation `parental_income_condition` in a year whose
+  minimum is not published. `prolonged=True` marks an event that is the
+  prolongation for a child with a serious disability (art. 33, up to three
+  years with the ordinary leave, not checked): every day is paid 30% at any
+  income, outside the counters and outside a CCNL top-up of the ordinary
+  months. Art. 34 c. 2 D.Lgs. 151/2001, in force since 1 January 2026
+  (Normattiva, read on 23 December 2026): "Per tutto il periodo di
+  prolungamento del congedo di cui all'articolo 33 è dovuta alle lavoratrici e
+  ai lavoratori un'indennità pari al 30 per cento della retribuzione". The
+  income limit is only in c. 3, for the further months of art. 32. It starts when the longest parental leave of the parent
+  ends, so it is an event of its own; when it is not stated and the income
+  leaves days unpaid, `parental_prolongation_unstated` names it without
+  blocking. A counter ending inside a calendar month not
   of thirty days falls under `parental_month_split`, and the base of an
   operaio or of a month not worked in full under `parental_daily_base`. An
   unstated `protection_ended_on` that could give more months at 80% is a
