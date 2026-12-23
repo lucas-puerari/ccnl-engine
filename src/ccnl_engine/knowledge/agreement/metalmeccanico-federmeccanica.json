@@ -4408,7 +4408,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "eead83efb34471ee7bbb041ffff19e532b0ff28856084855cdb96d9da95c140c",
+    "source_hash": "e58a80641d526db6229499c4faa705067c2ccc3c05017b97e0341419728e37dc",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -8801,24 +8801,44 @@
             "quote": "In alternativa al rimborso delle spese come sopra specificato, è possibile sostituire, anche in modo parziale, il rimborso con un'indennità di trasferta forfettaria per ciascun pasto, meridiano o serale e per il pernottamento i cui importi sono pari a"
           },
           "transformation": "The forfait in place of the reimbursement: 'Trasferta intera' for both meals and the overnight stay, otherwise each meal and the overnight stay at their quota, from 1 June 2021 44,12, 11,92, 20,28, adjusted each June by the verbali on the IPCA (renewal of 22 November 2025: 'con le stesse modalità'). The lunch is due beyond 20 km or without a return for the unpaid break, the dinner without a return home by 21, the overnight stay without a return home by 22: the event states them (meals, overnight). The indemnity 'continua ad essere esclusa dal calcolo della retribuzione spettante per tutti gli istituti di legge e/o di Contratto': tfr_base none."
-        }
+        },
+        "harsh_site_increase": "0.10"
       },
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-federmeccanica-2021-uilm",
-            "title": "CCNL Metalmeccanici Federmeccanica-Assistal 5 febbraio 2021 (versione integrale UILM)",
+            "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+            "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
             "kind": "associazione",
-            "url": "https://www.uilmnazionale.it/wp-content/uploads/2022/11/CCNL-140x206-DEF-Fim-Fiom-Uilm-1.pdf",
-            "sha256": "620e18590c0ebe3a4cdc36c367a4005b9775eae60b359914e8b6f286a2479147"
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
           },
-          "page": "62-63",
+          "page": "56-57",
           "section": "Sez. Quarta, Titolo I, Art. 7 (trasferta)",
-          "quote": "In alternativa al rimborso delle spese come sopra specificato, è possibile sostituire, anche in modo parziale, il rimborso con un'indennità di trasferta forfettaria per ciascun pasto, meridiano o serale e per il pernottamento i cui importi sono pari a"
+          "quote": "Ai lavoratori comandati in trasferta in alta montagna o in sottosuolo gli importi di cui alla precedente tabella sono maggiorati del 10 per cento."
         },
-        "transformation": "The forfait in place of the reimbursement: 'Trasferta intera' for both meals and the overnight stay, otherwise each meal and the overnight stay at their quota, from 1 June 2021 44,12, 11,92, 20,28, adjusted each June by the verbali on the IPCA (renewal of 22 November 2025: 'con le stesse modalità'). The lunch is due beyond 20 km or without a return for the unpaid break, the dinner without a return home by 21, the overnight stay without a return home by 22: the event states them (meals, overnight). The indemnity 'continua ad essere esclusa dal calcolo della retribuzione spettante per tutti gli istituti di legge e/o di Contratto': tfr_base none."
-      }
+        "transformation": "The amounts and their conditions are those of the 2021 text and of the yearly verbali (quotas.provenance). The three clauses below are the same in the 2021 text (printed pp. 59-61, sha256 620e1859...), so they have no start date. High mountains and underground: each amount of the table, raised by 10% and rounded to the cent. Travel outside the working hours, 'la corresponsione di un importo pari all'85 per cento per le ore eccedenti il normale orario di lavoro', without the premiums of overtime, night or holidays and 'escluso dal calcolo della retribuzione spettante per tutti gli istituti contrattuali e/o di legge': out of the TFR base. Our reading: it is a compenso for the time, not the indennità di trasferta, so IRPEF and contributions are due on all of it; the other reading puts it under the exempt daily cap of art. 51 c. 5 TUIR, and three hours of a C3 with one scatto, 33.03, would then be free of both on a day with room under the cap. It is not owed to the 'personale direttivo', the role personale_direttivo of Employment.roles, as for the standby; the text does not name the levels. Hours not stated raise a notice, but not for a quadro or an A1; an A1 whose hours are stated without the role is paid them. Illness or injury away: 'il trattamento di trasferta è dovuto per un periodo massimo di giorni 10'; from the day of admission to a hospital only the costs of the overnight stay are refunded, up to 15 days: a refund, not an allowance, so those days are not days of the event. The indemnity enters no institute: tfr_base none.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T15:47:14Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T15:47:14Z",
+          "verification_status": "verified",
+          "effective_from": "2025-11-22",
+          "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-travel"
+        }
+      },
+      "travel_hours_share": "0.85",
+      "travel_hours_tiers": {
+        "whole_hours": "0",
+        "excluded_role": "personale_direttivo",
+        "quiet_levels": [
+          "A1"
+        ]
+      },
+      "sickness_days": 10
     },
     "subsector_rules": {
       "general": {}
@@ -10174,6 +10194,28 @@
         ],
         "findings": [
           "The INPS part of the marriage leave of an operaio and of the ten hours of L. 106/2025 was not offset."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-federmeccanica-travel",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The increase in the high mountains and underground, the pay of the travel time and the limit in an illness away (Section four, Title I art. 7, pp. 56-57).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.travel_allowance"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "Hours of travel outside the working hours were paid nothing, with no word on it.",
+          "The 10% increase and the ten days of illness away were not applied."
         ]
       }
     ],

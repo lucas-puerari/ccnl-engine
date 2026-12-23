@@ -1209,12 +1209,16 @@
         "document_id": "fim-ccnl-federmeccanica-2025-11-22",
         "section": "Sez. IV Tit. I art. 7, p. 56"
       },
-      "discriminant": "TravelAllowanceEvent",
-      "rule": "work_rules.travel_allowance",
+      "discriminant": "TravelAllowanceEvent.harsh_site",
+      "rule": "work_rules.travel_allowance.quotas.harsh_site_increase",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Travel in the high mountain or underground adds 10% to the quotas: 5.13 on a whole day. No fact says it; the caller can state the daily amount, 56.42."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_harsh_site_raises_each_amount[meal]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_harsh_site_raises_each_amount[night]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_harsh_site_raises_each_amount[whole]"
+      ],
+      "remediation": "Recheck 14.44 for a meal, 27.53 for the night and 56.42 for the whole day, from 1 June 2026."
     },
     {
       "id": "travel_allowance_quotas",
@@ -1244,12 +1248,15 @@
         "document_id": "fim-ccnl-federmeccanica-2025-11-22",
         "section": "Sez. IV Tit. I art. 7, p. 57"
       },
-      "discriminant": "TravelAllowanceEvent.days",
-      "rule": "work_rules.travel_allowance",
+      "discriminant": "TravelAllowanceEvent.sick_days and sick_days_before",
+      "rule": "work_rules.travel_allowance.sickness_days",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Sick or injured while away the allowance is due for ten days at most, 512.90 at the whole quota. The engine pays the days of the event and does not compare them with the absence."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_days_already_paid_count",
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_illness_away_is_paid_ten_days"
+      ],
+      "remediation": "Recheck ten days of illness away, 512.90 at the whole quota, and the days of the same illness already paid by another event or run."
     },
     {
       "id": "travel_time_outside_hours",
@@ -1260,11 +1267,16 @@
         "section": "Sez. IV Tit. I art. 7, p. 57"
       },
       "discriminant": "TravelAllowanceEvent.travel_hours",
-      "rule": "work_rules.travel_allowance",
+      "rule": "work_rules.travel_allowance.travel_hours_share",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Travel time past the normal hours is paid 85% of the hour, without premiums and out of every institute. Three hours of a C3 with one scatto: 12.954 x 3 x 85% = 33.03. The event takes travel_hours and the run neither pays them nor says so."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_personale_direttivo_has_no_pay_for_the_travel",
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_travel_hours_alone",
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_travel_hours_are_wage",
+        "tests/knowledge/ccnl_engine/variable_pay/test_federmeccanica_travel_text.py::test_the_travel_hours_not_stated_raise_a_notice"
+      ],
+      "remediation": "Recheck 85% of the hour as taxed wage, out of the TFR: 33.03 for three hours of a C3 with one scatto; the other reading is in the provenance."
     },
     {
       "id": "union_dues_share",
