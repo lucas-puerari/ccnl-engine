@@ -130,6 +130,18 @@ def test_the_end_of_the_employment_closes_both_extra_months() -> None:
     assert _withheld(july) == _PART + 2 * Decimal("66.40")
 
 
+def test_an_extra_month_without_ratei_withholds_nothing() -> None:
+    """Hired on 20 July and out on the 31st: 12 days accrue no month."""
+    result = autoscuole_run(
+        PayrollRun.regular(2026, 7),
+        PeriodState.zero(),
+        hired=date(2026, 7, 20),
+        ended=date(2026, 7, 31),
+    )
+    assert _withheld(result) == 0
+    assert RATEI_UNKNOWN not in {i.code for i in result.issues}
+
+
 def test_an_illness_of_june_after_the_fourteenth() -> None:
     """June withholds its part of the 14th already paid and keeps the other."""
     may = autoscuole_run(PayrollRun.regular(2026, 5), PeriodState.zero())

@@ -8,18 +8,26 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
 from ccnl_engine import PayrollRun
+from ccnl_engine.absence.insured.injury_models import InjuryIntegrationBand
+from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
+from ccnl_engine.absence.insured.ratei.handlers import with_injury_ratei
+from ccnl_engine.absence.insured.rules import InsuredPay
 from ccnl_engine.balance.models import PeriodState
+from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
 from ccnl_engine.events import WorkInjuryEvent
 from tests.knowledge.ccnl_engine.builders_autoscuole import autoscuole_run
 
 if TYPE_CHECKING:
+    from ccnl_engine.absence.insured.services import InsuredTerms
     from ccnl_engine.period.results import PeriodResult
 
 
@@ -128,3 +136,42 @@ def test_the_pay_stated_is_an_amount(name: str, value: object) -> None:
     assert raised.value.field == f"WorkInjuryEvent.{name}"
     stated = WorkInjuryEvent(day, day, **{name: Decimal(0)})
     assert getattr(stated, name) == 0
+
+
+@pytest.mark.parametrize(
+    ("bands", "ratei"),
+    [
+        ((), "162"),
+        ((InjuryIntegrationBand(day_from=10, rate=Decimal(0)),), "36"),
+    ],
+    ids=["all-july", "to-the-tenth"],
+)
+def test_an_indemnity_inail_pays_itself_is_recorded(
+    bands: tuple[InjuryIntegrationBand, ...], ratei: str
+) -> None:
+    """No item of the company, but the part to withhold, while the top-up runs.
+
+    10 a day at 60%: 27 days are 162, the 6 days from the 5th to the 10th 36.
+    """
+    work = load_ccnl("autoscuole-unasca").work_rules
+    assert work is not None
+    assert work.insured_absence is not None
+    assert work.insured_absence.injury is not None
+    rules = work.insured_absence.injury.model_copy(update={"integration_bands": bands})
+    july = (date(2026, 7, 1), date(2026, 7, 31))
+    event = WorkInjuryEvent(*july, Decimal(10), Decimal(0))
+    terms = SimpleNamespace(rates=load_insured_absence_rates())
+    pay = InsuredPay(Decimal(0), Decimal(0), Decimal(0), 27, Decimal(1))
+    effect = EventEffect()
+    with_injury_ratei(
+        effect,
+        event,
+        july,
+        cast("InsuredTerms", terms),
+        rules,
+        pay,
+        cast("_EventHandlerCtx", None),
+        advanced=False,
+    )
+    assert (effect.items, effect.issues) == ([], [])
+    assert (effect.insurer_ratei, effect.insurer_ferie) == (Decimal(ratei), Decimal(0))
