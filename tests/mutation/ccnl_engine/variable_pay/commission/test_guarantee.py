@@ -79,7 +79,7 @@ def test_no_fixed_part_and_no_commission_leaves_the_table() -> None:
 
 def test_a_commission_needs_the_fixed_part() -> None:
     """Unstated, a month with commissions stops: no silent table."""
-    with pytest.raises(MissingRequiredFactError, match="commission_fixed_part"):
+    with pytest.raises(MissingRequiredFactError, match="fixed_part"):
         _paid(None, "30")
 
 

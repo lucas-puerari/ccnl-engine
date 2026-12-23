@@ -156,6 +156,7 @@ def _ending(
 
 
 def _case_issue() -> CalculationIssue:
+    # The run decides from the cause: the case can change the result.
     return CalculationIssue(
         code=CASE_UNKNOWN,
         message=(

@@ -2167,7 +2167,7 @@
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=13",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "0ca48de59fbaf30b4503eec356023585ad885cd012265195849f624eb23b12c2",
+    "source_hash": "3567948b911c0bcdc540f7caf56a95c8d8ab8b559f56e1036b6893cc1792c5ea",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -2750,6 +2750,7 @@
       },
       "holiday": {
         "rate": "1",
+        "gross_basis": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -2764,15 +2765,15 @@
             "section": "Art. 107 - Festività nel periodo di malattia o infortunio",
             "quote": "Ai sensi della legge 31 marzo 1954, n. 90, per le festività cadenti nel periodo di malattia o infortunio, il lavoratore ha diritto a un'indennità integrativa di quella a carico rispettivamente dell'INPS e dell'INAIL da corrispondersi a carico del datore di lavoro in modo da raggiungere complessivamente il 100% (cento per cento) della retribuzione di fatto di cui all'art. 117."
           },
-          "transformation": "On a national holiday (not a Sunday) falling in a sickness within the comporto, the integration target of the day is 100% of the daily pay, the INPS share of the day netted (sickness_rules.holiday). The injury holiday target nets the INAIL indemnity and ordinary daily integration.151/2025), which this text, signed before, does not list: excluded (excluded_days 10-04). The stated local patron saint day is covered on weekdays. From 2026 4 October is a national holiday (L. 151/2025): the clause names the festività without a closed list, so it covers it (decision of 2026-11-17).",
+          "transformation": "On a national holiday (not a Sunday) falling in a sickness within the comporto, the employer brings the day to 100% of the gross daily pay, the INPS share of the day netted. Art. 107 reaches 'il 100% [...] della retribuzione di fatto di cui all'art. 117' and does not say net, as art. 103 does for the ordinary days ('retribuzione giornaliera netta'): the reading more favourable to the worker (general criterion of 2026-12-06). On the net reading the INPS share is grossed up first and the day takes less. The stated local patron saint day is covered on weekdays. From 2026 4 October is a national holiday (L. 151/2025): the clause names the festività without a closed list, so it covers it (decision of 2026-11-17).",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-08T12:42:01Z",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-08T12:42:01Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T07:23:38Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T07:23:38Z",
             "verification_status": "verified",
-            "review_id": "2026-11-08-ai-impianti-sportivi-sport-patron-holiday"
+            "review_id": "2026-12-23-ai-impianti-sportivi-sport-sickness-holiday-gross"
           }
         },
         "includes_patron_saint": true
@@ -3820,6 +3821,27 @@
         ],
         "findings": [
           "The references to art. 132 for the indemnity are read as art. 130, with the reason in the provenance; no value changes."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-impianti-sportivi-sport-sickness-holiday-gross",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The holiday falling in a sickness: Art. 107 (p. 85).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules.holiday"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf",
+            "sha256": "aa156c97c7ab6cb27632cec71025d6bedb6fb7bc015799881379c1c9abff4bca"
+          }
+        ],
+        "findings": [
+          "The holiday was measured on the net pay as the ordinary days of art. 103; Art. 107 says 'retribuzione di fatto', without 'netta'."
         ]
       }
     ]

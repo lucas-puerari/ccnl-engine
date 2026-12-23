@@ -50,11 +50,8 @@ from ccnl_engine.period.context.request.chain import (
 from ccnl_engine.period.context.request.month.services import month_chains
 from ccnl_engine.period.context.services import RunContext
 from ccnl_engine.period.payslip.services import resolve_payment
-from ccnl_engine.variable_pay.travel.agreed.services import (
-    absence_pay,
-    month_pay,
-    run_month_pay,
-)
+from ccnl_engine.variable_pay.reflection.services import absence_pay, run_month_pay
+from ccnl_engine.variable_pay.travel.agreed.services import month_pay
 from ccnl_engine.withholding.plan.services import (
     resolve_withholding_schedule,
     upcoming_recurring_gross,

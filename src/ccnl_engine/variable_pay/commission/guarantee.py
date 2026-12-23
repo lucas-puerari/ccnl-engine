@@ -19,6 +19,7 @@ __all__ = ["COMMISSION_GUARANTEE", "with_commission_guarantee"]
 #: Code of the allowance that tops the month up to the minimum.
 COMMISSION_GUARANTEE = "commission_guarantee"
 _CENT = Decimal("0.01")
+_ZERO = Decimal(0)
 
 
 def _constant(value: Decimal) -> TimeSeries:
@@ -58,6 +59,7 @@ def with_commission_guarantee(
     hours_share: Decimal,
     *,
     regular: bool,
+    paid_absences: Decimal = _ZERO,
 ) -> CCNL:
     """Return the CCNL paying the commission worker's fixed part and minimum.
 
@@ -65,7 +67,8 @@ def with_commission_guarantee(
     (contingenza, terzo elemento, scatti) stay owed apart.  On a regular run
     the minimum, ``share`` times the paga base (times ``hours_share`` for a
     part-time worker), is compared with the fixed part actually paid and
-    the commissions of the month, and the shortfall is paid on top.  The
+    the commissions of the month, those the ferie and the paid absences are
+    paid with (``paid_absences``) included, and the shortfall is paid on top.  The
     year-end conguaglio is not modelled: the clause states no recovery of
     the monthly sums already paid.
 
@@ -85,7 +88,7 @@ def with_commission_guarantee(
         if fixed_part is not None:
             msg = f"{ccnl.meta.ccnl_id} sets no fixed part of a commission worker"
             raise InvalidInputError(
-                msg, field="PeriodFacts.commission_fixed_part", feature="base_salary"
+                msg, field="CommissionFacts.fixed_part", feature="base_salary"
             )
         return ccnl
     if fixed_part is None:
@@ -93,7 +96,7 @@ def with_commission_guarantee(
             msg = (
                 f"{ccnl.meta.ccnl_id} pays a commission worker at least "
                 f"{guarantee.share} times the paga base: state "
-                "PeriodFacts.commission_fixed_part, the monthly fixed part "
+                "CommissionFacts.fixed_part, the monthly fixed part "
                 "agreed in writing (the table for a worker paid the table)"
             )
             raise MissingRequiredFactError(msg, feature="base_salary")
@@ -102,9 +105,9 @@ def with_commission_guarantee(
     short = Decimal(0)
     if regular:
         minimum = guarantee.share * level.base_salary.value_at(as_of)
-        short = ((minimum - fixed_part) * hours_share - commissions).quantize(
-            _CENT, ROUND_HALF_UP
-        )
+        short = (
+            (minimum - fixed_part) * hours_share - commissions - paid_absences
+        ).quantize(_CENT, ROUND_HALF_UP)
     paid = _with_fixed_part(level, fixed_part, short)
     levels = tuple(paid if lvl.code == level_code else lvl for lvl in ccnl.levels)
     return ccnl.model_copy(update={"levels": levels})

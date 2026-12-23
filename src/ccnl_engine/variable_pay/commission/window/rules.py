@@ -1,0 +1,172 @@
+"""Which stated average of the commissions each institute reads.
+
+A stated amount no clause of the CCNL reads is refused, never ignored.
+"""
+
+from __future__ import annotations
+
+from dataclasses import fields
+from decimal import Decimal
+from enum import StrEnum
+from typing import TYPE_CHECKING
+
+from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.variable_pay.inputs import BonusEvent
+
+if TYPE_CHECKING:
+    from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.period.requests import PeriodCalculationRequest
+
+__all__ = [
+    "Window",
+    "check_commission",
+    "commission_worker",
+    "field_of",
+    "month_commissions",
+    "reads_average_only",
+    "window_amount",
+]
+
+_ZERO = Decimal(0)
+_AVERAGE = "twelve_month_average"
+_FEATURE = "sales_commission"
+
+
+class Window(StrEnum):
+    """An institute, valued as the field of the facts it reads."""
+
+    THIRTEENTH = "year_average"
+    FOURTEENTH = "fourteenth"
+    LEAVE = "leave_amount"
+    NOTICE = "notice_average"
+    OVERTIME = "half_year_average"
+    OTHER = _AVERAGE
+
+
+def reads_average_only(ccnl: CCNL, level_code: str) -> bool:
+    """Return whether every institute of the level reads the yearly average.
+
+    Returns:
+        ``True`` for a level of ``CommissionPay.average_levels``.
+    """
+    rules = ccnl.work_rules
+    pay = None if rules is None else rules.commission_pay
+    return pay is not None and level_code in pay.average_levels
+
+
+def month_commissions(request: PeriodCalculationRequest) -> Decimal:
+    """Return the commissions of the month the events of the run state.
+
+    Returns:
+        The sum of the ``BonusEvent`` of kind ``commission``.
+    """
+    return sum(
+        (
+            event.amount
+            for event in request.events
+            if isinstance(event, BonusEvent) and event.kind == "commission"
+        ),
+        _ZERO,
+    )
+
+
+def commission_worker(ccnl: CCNL, request: PeriodCalculationRequest) -> bool:
+    """Return whether the institutes of the worker hold commissions.
+
+    Returns:
+        ``True`` under a CCNL with ``commission_pay``, for a level that reads
+        the average only, a run that states ``PeriodFacts.commission`` or a
+        month with commissions.
+    """
+    rules = ccnl.work_rules
+    if rules is None or rules.commission_pay is None:
+        return False
+    return (
+        reads_average_only(ccnl, request.level_code)
+        or request.commission is not None
+        or month_commissions(request) > 0
+    )
+
+
+def _by_role(ccnl: CCNL, request: PeriodCalculationRequest, window: Window) -> bool:
+    """Return whether ``commission_levels`` gives the window to the worker.
+
+    Returns:
+        ``True`` for an extra month the CCNL names, at a level and in a role
+        paid by commission.
+    """
+    rules = ccnl.work_rules
+    levels = None if rules is None else rules.commission_levels
+    if levels is None or request.level_code not in levels.levels:
+        return False
+    if levels.role is not None and levels.role not in (request.roles or frozenset()):
+        return False
+    return window.name.lower() in levels.runs
+
+
+def field_of(
+    ccnl: CCNL, request: PeriodCalculationRequest, window: Window
+) -> str | None:
+    """Return the field of the facts the institute of the worker reads.
+
+    Returns:
+        The name of a field of ``CommissionFacts``, ``None`` when the
+        institute holds no commissions.
+    """
+    if commission_worker(ccnl, request):
+        own = window not in {Window.FOURTEENTH, Window.OTHER}
+        return (
+            window.value
+            if own and not reads_average_only(ccnl, request.level_code)
+            else _AVERAGE
+        )
+    return _AVERAGE if _by_role(ccnl, request, window) else None
+
+
+def window_amount(
+    ccnl: CCNL, request: PeriodCalculationRequest, window: Window
+) -> Decimal | None:
+    """Return the amount of commissions the institute of the worker holds.
+
+    Returns:
+        The stated amount, ``None`` when it is needed and not stated, zero
+        when the institute holds no commissions.
+    """
+    name = field_of(ccnl, request, window)
+    if name is None:
+        return _ZERO
+    facts = request.commission
+    value: Decimal | None = None if facts is None else getattr(facts, name)
+    return value
+
+
+def check_commission(ccnl: CCNL, request: PeriodCalculationRequest) -> None:
+    """Refuse the stated averages that no clause of the CCNL reads.
+
+    The fixed part is checked with the minimum it is compared to.
+
+    Raises:
+        InvalidInputError: Naming the field.
+    """
+    facts = request.commission
+    if facts is None:
+        return
+    level = request.level_code
+    if commission_worker(ccnl, request):
+        read = {f.name for f in fields(facts)}
+        if reads_average_only(ccnl, level):
+            read = {_AVERAGE}
+    else:
+        extra = (Window.THIRTEENTH, Window.FOURTEENTH)
+        read = {_AVERAGE} if any(_by_role(ccnl, request, w) for w in extra) else set()
+    for field in fields(facts):
+        if field.name in read or field.name == "fixed_part":
+            continue
+        if getattr(facts, field.name) is not None:
+            msg = (
+                f"no clause of {ccnl.meta.ccnl_id} reads "
+                f"CommissionFacts.{field.name} for a worker of level {level}"
+            )
+            raise InvalidInputError(
+                msg, field=f"CommissionFacts.{field.name}", feature=_FEATURE
+            )

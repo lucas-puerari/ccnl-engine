@@ -42,7 +42,7 @@ from ccnl_engine.events import (
     NoticeIndemnityEvent,
     TravelAllowanceEvent,
 )
-from ccnl_engine.inputs import EmploymentPeriod, Permanent
+from ccnl_engine.inputs import CommissionFacts, EmploymentPeriod, Permanent
 from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.ledger.models import AccountKind
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
@@ -64,7 +64,6 @@ def _run(
     average: Decimal | None = None,
     period: EmploymentPeriod | None = None,
 ) -> PeriodResult:
-    extra = run.month in {6, 12}
     return _ENGINE.calculate_period(
         PeriodInput(
             run=run,
@@ -79,7 +78,7 @@ def _run(
             employer=EmployerProfile(headcount=Headcount(20)),
             facts=PeriodFacts(
                 events=events,
-                commission_average=Decimal(0) if extra else None,
+                commission=CommissionFacts(twelve_month_average=Decimal(0)),
                 agreed_diaria_average=average,
             ),
         )

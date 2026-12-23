@@ -44,6 +44,7 @@ from ccnl_engine.termination.notice.models import NoticeRules
 from ccnl_engine.variable_pay.commission.models import (
     CommissionGuarantee,
     CommissionLevels,
+    CommissionPay,
 )
 from ccnl_engine.working_time.availability.models import IntermittentAvailability
 from ccnl_engine.working_time.models import TimeSupplements
@@ -148,10 +149,13 @@ class CCNLWorkRules(BaseModel):
     a category (Pelli art. 94: the impiegati's fifth week).
     ``legacy_section_sickness_rules`` replace ``sickness_rules`` for an
     employer of the legacy section (``EmployerProfile.legacy_section_applicable``;
-    Logistica art. 77 c. 8: six months of the net pay and six at half).
+    Logistica art. 77 c. 8: six months of the net pay and six at half), as
+    ``legacy_section_absence_rules`` replace ``absence_rules`` (art. 73 c. 5:
+    a day is 1/26 of the month).
     ``commission_levels`` names the levels paid partly by commission (their
-    extra months hold the commission average), ``commission_guarantee`` their
-    monthly minimum (Commercio art. 217); ``intermittent_availability`` the
+    extra months hold the commission average), ``commission_pay`` the CCNL
+    whose institutes hold it, each on its window, ``commission_guarantee`` the
+    monthly minimum (Commercio art. 221); ``intermittent_availability`` the
     lavoro intermittente allowance; ``capability_basis`` the capabilities
     whose amount the CCNL hands to the employer; ``board_prices`` the price
     of the meals and lodging the worker takes, ``live_in_board`` the shares
@@ -186,6 +190,7 @@ class CCNLWorkRules(BaseModel):
     injury_rules_by_level: Mapping[str, InjuryRules] = Field(default_factory=dict)
     apprentice_sickness_rules: SicknessRules | None = None
     legacy_section_sickness_rules: SicknessRules | None = None
+    legacy_section_absence_rules: AbsenceRules | None = None
     subsector_rules: dict[str, SubsectorRules] = Field(default_factory=dict)
     hire_cohorts: tuple[HireCohort, ...] = ()
     insured_absence: InsuredAbsenceRules | None = None
@@ -198,6 +203,7 @@ class CCNLWorkRules(BaseModel):
     legacy_holiday_payment: LegacyHolidayPayment | None = None
     capability_basis: dict[str, CapabilityBasis] = Field(default_factory=dict)
     commission_levels: CommissionLevels | None = None
+    commission_pay: CommissionPay | None = None
     commission_guarantee: CommissionGuarantee | None = None
     intermittent_availability: IntermittentAvailability | None = None
     board_prices: BoardPrices | None = None
