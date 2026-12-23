@@ -15,7 +15,9 @@
 - An allowance the CCNL restricts to a role is paid only to a worker who
   holds it.  ``Employment.roles`` left ``None`` does not state that the
   worker holds none: when the level has a role-restricted allowance in
-  force, the run leaves it out and names the missing roles.
+  force, the run leaves it out and names the missing roles; for a role
+  few workers hold (``Allowance.uncommon_role``) with a notice that does not
+  block the run.
 """
 
 from __future__ import annotations
@@ -46,7 +48,11 @@ from ccnl_engine.employment.fact.cigo import cigo_activity_issue
 from ccnl_engine.employment.fact.premium import premium_issue
 from ccnl_engine.employment.fact.province import province_issues
 from ccnl_engine.employment.fact.reflection.services import reflected_issues
-from ccnl_engine.employment.fact.roles import ROLES_FACT, roles_issue
+from ccnl_engine.employment.fact.roles import (
+    ROLES_FACT,
+    roles_issue,
+    uncommon_role_issue,
+)
 from ccnl_engine.employment.fact.subsector import (
     SUBSECTOR_FACT,
     sector_issue,
@@ -254,6 +260,7 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         full_time_issue(ctx),
         no_pay_issue(ctx),
         roles_issue(ctx),
+        uncommon_role_issue(ctx),
         *presence_issues(ctx),
         provincial_issue(ctx),
         premium_issue(ctx),

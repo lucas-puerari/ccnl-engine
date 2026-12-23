@@ -12,6 +12,12 @@
       "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d",
       "version": "CCNL 22 November 2025, definitive text of 29 July 2026",
       "signed_on": "2026-07-29"
+    },
+    {
+      "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260616-CCNL-Federmeccanica-Assistal-IPCA-Minimi-giugno-2026-trasferta.pdf",
+      "sha256": "67faca45b8d363b7d9c11e309daea103f05ccc1d4793321846c8ed0b0e4b0195",
+      "version": "Minutes on the minimi, the trasferta and the standby from June 2026",
+      "signed_on": "2026-06-16"
     }
   ],
   "institutes": [
@@ -46,6 +52,28 @@
       "quote": "sarà determinata dall’applicazione delle percentuali di seguito",
       "requirement_ids": [
         "apprenticeship_first_and_third_level"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "first_level_ferie_under_16",
+      "clause": "Apprenticeship annex of the first level, art. 7, p. 231",
+      "text": 1,
+      "page": 231,
+      "quote": "4 settimane di ferie (30 giorni lavorativi fino a 16 anni",
+      "requirement_ids": [
+        "apprenticeship_first_level_ferie_under_16"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "first_level_permits",
+      "clause": "Apprenticeship annex of the first level, art. 7, p. 231",
+      "text": 1,
+      "page": 231,
+      "quote": "40 ore a titolo di PAR",
+      "requirement_ids": [
+        "apprenticeship_first_level_permits"
       ]
     },
     {
@@ -843,5 +871,5 @@
   ],
   "exclusions": [],
   "perimeter_verified": false,
-  "perimeter_reason": ""
+  "perimeter_reason": "Signed texts in force on 23 December 2026: the CCNL of 22 November 2025, in force until 30 June 2028, in its definitive text of 29 July 2026 (236 pages), which takes the place of the renewal agreement of 22 November 2025 and of the CCNL of 5 February 2021; and the minutes of 16 June 2026 on the minimi, the trasferta and the standby. Later texts were looked for on 23 December 2026 on the public pages of the signatories: the CCNL page of Uilm, the news and the files of Fim, the pages of Fiom on the contract of the industry and on its negotiation, the CCNL documents of Federmeccanica and the home page of Assistal. None shows an agreement signed after 29 July 2026; the notes of Fim and Fiom of October 2026 on ferie and permits from 2027 explain the same text. The archive of CNEL, searched by the code C011, lists nothing signed after 11 June 2024: it does not hold the renewal of 2025 either, so it says nothing on later texts. Not certified yet: every page was read in its text layer for the clauses on pay and paid time, except the examples of job profiles (pp. 78-109), searched for the words of pay and hours; a second reading by another model is due before the perimeter is certified."
 }

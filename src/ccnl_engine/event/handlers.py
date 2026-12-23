@@ -32,6 +32,7 @@ if TYPE_CHECKING:
     from ccnl_engine.regime.models import (
         PreferentialTaxRegime,
     )
+    from ccnl_engine.regime.room.rules import SubstituteRoom
     from ccnl_engine.sickness.models import SicknessEpisode
     from ccnl_engine.termination.notice.services import NoticeTerms
     from ccnl_engine.variable_pay.models import TravelAllowanceRules
@@ -94,7 +95,9 @@ class _EventHandlerCtx:
     CCNL notice the indemnity of a termination is computed with;
     ``polling_duty`` what a day of electoral duty is paid on;
     ``cassa_edile_share`` the share of a bilateral fund contribution the
-    INPS base takes (``CCNLParameters.cassa_edile_inps_base_share``).
+    INPS base takes (``CCNLParameters.cassa_edile_inps_base_share``);
+    ``substitute_room`` what the taxable of the run still lets each substitute
+    tax take, ``None`` for no bound.
     """
 
     evt_id: str
@@ -123,6 +126,7 @@ class _EventHandlerCtx:
     notice: NoticeTerms | None = None
     polling_duty: PollingDutyTerms | None = None
     cassa_edile_share: Decimal = _ZERO
+    substitute_room: SubstituteRoom | None = None
 
     @property
     def tax_year(self) -> int:

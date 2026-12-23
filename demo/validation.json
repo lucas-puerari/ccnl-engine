@@ -385,28 +385,26 @@
           "explained": [
             "gross",
             "employee_contributions",
+            "employer_contributions",
             "tax",
             "net",
-            "tfr"
-          ],
-          "not_compared": [
-            "employer_contributions",
+            "tfr",
             "employer_cost"
-          ]
+          ],
+          "not_compared": []
         }
       ],
       "covered": [
         "base_salary",
         "gross",
         "employee_contributions",
+        "employer_contributions",
         "tax",
         "net",
-        "tfr"
-      ],
-      "uncovered": [
-        "employer_contributions",
+        "tfr",
         "employer_cost"
-      ]
+      ],
+      "uncovered": []
     },
     "pubblici-esercizi-fipe-angem-ristorazione-collettiva": {
       "scenarios": [],

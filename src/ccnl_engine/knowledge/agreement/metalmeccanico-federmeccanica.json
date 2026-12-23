@@ -207,7 +207,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICE SENIORITY (Disciplina dell'apprendistato professionalizzante, Art. 13, p. 272 of the CCNL 5 February 2021): the apprenticeship counts for the aumenti periodici of the worker kept in service for 65% of its length; no increment during it (seniority_increments.apprentice_amount 0.00)."
+        "text": "APPRENTICE SENIORITY (Disciplina dell'apprendistato professionalizzante, Art. 13, p. 272 of the CCNL 5 February 2021): the apprenticeship counts for the aumenti periodici of the worker kept in service for 65% of its length; no increment during it (seniority_increments.apprentice_amount 0.00). Dual apprentices kept in service: the first level counts for 50% of its length for every institute (definitive text of 22 November 2025, annex of the first level, art. 8, p. 231), the third level whole and for 65% in the aumenti periodici (annex of the third level, art. 7, p. 235). The caller states the seniority so counted."
       },
       {
         "kind": "info",
@@ -914,6 +914,44 @@
           "verification_status": "unverified"
         }
       }
+    },
+    "holiday_bonus": {
+      "minutes": 670,
+      "name": "Elemento individuale annuo di mensilizzazione",
+      "code": "ELEMENTO_ANNUO_MENSILIZZAZIONE",
+      "payment_month": 12,
+      "calendar_year": true,
+      "in_service_on": "2008-12-31",
+      "categories": [
+        "operaio"
+      ],
+      "role": "disciplina_speciale_parte_prima_2008",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+            "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+            "kind": "associazione",
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          },
+          "page": "132",
+          "section": "Sez. Quarta, Titolo IV, Art. 3, Norma transitoria",
+          "quote": "Ai lavoratori in forza al 31 dicembre 2008 a cui si applicava la Disciplina Speciale, Parte Prima, a partire dall’anno 2009 con la retribuzione del mese di dicembre verrà riconosciuta un’erogazione annua ragguagliata a 11 ore e 10 minuti quale Elemento individuale annuo di mensilizzazione non assorbibile ex CCNL 20 gennaio 2008. In caso di risoluzione del rapporto di lavoro al lavoratore spetterà il pagamento dell’Elemento sopra definito in proporzione dei dodicesimi maturati. La frazione di mese superiore ai 15 giorni sarà considerata, a questi effetti, come mese intero."
+        },
+        "transformation": "670 minutes of the hour of the same article: the minimo, the scatti, the merit and the other monthly elements over 173. The Disciplina Speciale Parte Prima was that of the operai: a worker who is an operaio today and was in force on 31 December 2008 is taken as covered; one of another category today holds the role disciplina_speciale_parte_prima_2008 when it was an operaio then. The twelfths are of the calendar year.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T20:02:43Z",
+          "verification_status": "verified",
+          "effective_from": "2009-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T20:02:43Z",
+          "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-yearly-element"
+        }
+      }
     }
   },
   "levels": [
@@ -1175,7 +1213,52 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio denaro, 6% del minimo tabellare (art. 11)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-06-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+                "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+                "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+              },
+              "page": "136",
+              "section": "Sez. Quarta, Titolo IV, Art. 11",
+              "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro per riscossioni e pagamenti, con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento del minimo tabellare del livello di appartenenza."
+            },
+            "transformation": "6% of the minimo, without the scatti and the individual elements, for the role maneggio_denaro of Employment.roles. The clause takes it out of no institute: it enters the thirteenth, 'ragguagliato alla retribuzione globale di fatto' (art. 7, p. 135), and the TFR. An apprentice at a percentage has 6% of the whole minimo of the level, as the clause says: the annex (art. 8, p. 226) scales the 'retribuzione minima contrattuale', not the allowance. The other reading scales it too: at 85%, 112.79 in place of 132.69 for a C3.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T20:02:43Z",
+              "verification_status": "verified",
+              "effective_from": "2025-11-22",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T20:02:43Z",
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -1461,7 +1544,52 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio denaro, 6% del minimo tabellare (art. 11)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-06-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+                "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+                "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+              },
+              "page": "136",
+              "section": "Sez. Quarta, Titolo IV, Art. 11",
+              "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro per riscossioni e pagamenti, con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento del minimo tabellare del livello di appartenenza."
+            },
+            "transformation": "6% of the minimo, without the scatti and the individual elements, for the role maneggio_denaro of Employment.roles. The clause takes it out of no institute: it enters the thirteenth, 'ragguagliato alla retribuzione globale di fatto' (art. 7, p. 135), and the TFR. An apprentice at a percentage has 6% of the whole minimo of the level, as the clause says: the annex (art. 8, p. 226) scales the 'retribuzione minima contrattuale', not the allowance. The other reading scales it too: at 85%, 112.79 in place of 132.69 for a C3.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T20:02:43Z",
+              "verification_status": "verified",
+              "effective_from": "2025-11-22",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T20:02:43Z",
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -1747,7 +1875,52 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio denaro, 6% del minimo tabellare (art. 11)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-06-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+                "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+                "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+              },
+              "page": "136",
+              "section": "Sez. Quarta, Titolo IV, Art. 11",
+              "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro per riscossioni e pagamenti, con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento del minimo tabellare del livello di appartenenza."
+            },
+            "transformation": "6% of the minimo, without the scatti and the individual elements, for the role maneggio_denaro of Employment.roles. The clause takes it out of no institute: it enters the thirteenth, 'ragguagliato alla retribuzione globale di fatto' (art. 7, p. 135), and the TFR. An apprentice at a percentage has 6% of the whole minimo of the level, as the clause says: the annex (art. 8, p. 226) scales the 'retribuzione minima contrattuale', not the allowance. The other reading scales it too: at 85%, 112.79 in place of 132.69 for a C3.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T20:02:43Z",
+              "verification_status": "verified",
+              "effective_from": "2025-11-22",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T20:02:43Z",
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -2033,7 +2206,52 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio denaro, 6% del minimo tabellare (art. 11)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-06-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+                "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+                "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+              },
+              "page": "136",
+              "section": "Sez. Quarta, Titolo IV, Art. 11",
+              "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro per riscossioni e pagamenti, con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento del minimo tabellare del livello di appartenenza."
+            },
+            "transformation": "6% of the minimo, without the scatti and the individual elements, for the role maneggio_denaro of Employment.roles. The clause takes it out of no institute: it enters the thirteenth, 'ragguagliato alla retribuzione globale di fatto' (art. 7, p. 135), and the TFR. An apprentice at a percentage has 6% of the whole minimo of the level, as the clause says: the annex (art. 8, p. 226) scales the 'retribuzione minima contrattuale', not the allowance. The other reading scales it too: at 85%, 112.79 in place of 132.69 for a C3.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T20:02:43Z",
+              "verification_status": "verified",
+              "effective_from": "2025-11-22",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T20:02:43Z",
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -2319,7 +2537,52 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio denaro, 6% del minimo tabellare (art. 11)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-06-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+                "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+                "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+              },
+              "page": "136",
+              "section": "Sez. Quarta, Titolo IV, Art. 11",
+              "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro per riscossioni e pagamenti, con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento del minimo tabellare del livello di appartenenza."
+            },
+            "transformation": "6% of the minimo, without the scatti and the individual elements, for the role maneggio_denaro of Employment.roles. The clause takes it out of no institute: it enters the thirteenth, 'ragguagliato alla retribuzione globale di fatto' (art. 7, p. 135), and the TFR. An apprentice at a percentage has 6% of the whole minimo of the level, as the clause says: the annex (art. 8, p. 226) scales the 'retribuzione minima contrattuale', not the allowance. The other reading scales it too: at 85%, 112.79 in place of 132.69 for a C3.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T20:02:43Z",
+              "verification_status": "verified",
+              "effective_from": "2025-11-22",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T20:02:43Z",
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -2605,7 +2868,52 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio denaro, 6% del minimo tabellare (art. 11)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-06-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+                "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+                "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+              },
+              "page": "136",
+              "section": "Sez. Quarta, Titolo IV, Art. 11",
+              "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro per riscossioni e pagamenti, con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento del minimo tabellare del livello di appartenenza."
+            },
+            "transformation": "6% of the minimo, without the scatti and the individual elements, for the role maneggio_denaro of Employment.roles. The clause takes it out of no institute: it enters the thirteenth, 'ragguagliato alla retribuzione globale di fatto' (art. 7, p. 135), and the TFR. An apprentice at a percentage has 6% of the whole minimo of the level, as the clause says: the annex (art. 8, p. 226) scales the 'retribuzione minima contrattuale', not the allowance. The other reading scales it too: at 85%, 112.79 in place of 132.69 for a C3.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T20:02:43Z",
+              "verification_status": "verified",
+              "effective_from": "2025-11-22",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T20:02:43Z",
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -2891,7 +3199,52 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio denaro, 6% del minimo tabellare (art. 11)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-06-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+                "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+                "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+              },
+              "page": "136",
+              "section": "Sez. Quarta, Titolo IV, Art. 11",
+              "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro per riscossioni e pagamenti, con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento del minimo tabellare del livello di appartenenza."
+            },
+            "transformation": "6% of the minimo, without the scatti and the individual elements, for the role maneggio_denaro of Employment.roles. The clause takes it out of no institute: it enters the thirteenth, 'ragguagliato alla retribuzione globale di fatto' (art. 7, p. 135), and the TFR. An apprentice at a percentage has 6% of the whole minimo of the level, as the clause says: the annex (art. 8, p. 226) scales the 'retribuzione minima contrattuale', not the allowance. The other reading scales it too: at 85%, 112.79 in place of 132.69 for a C3.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T20:02:43Z",
+              "verification_status": "verified",
+              "effective_from": "2025-11-22",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T20:02:43Z",
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -3177,7 +3530,52 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio denaro, 6% del minimo tabellare (art. 11)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-06-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+                "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+                "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+              },
+              "page": "136",
+              "section": "Sez. Quarta, Titolo IV, Art. 11",
+              "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro per riscossioni e pagamenti, con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento del minimo tabellare del livello di appartenenza."
+            },
+            "transformation": "6% of the minimo, without the scatti and the individual elements, for the role maneggio_denaro of Employment.roles. The clause takes it out of no institute: it enters the thirteenth, 'ragguagliato alla retribuzione globale di fatto' (art. 7, p. 135), and the TFR. An apprentice at a percentage has 6% of the whole minimo of the level, as the clause says: the annex (art. 8, p. 226) scales the 'retribuzione minima contrattuale', not the allowance. The other reading scales it too: at 85%, 112.79 in place of 132.69 for a C3.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T20:02:43Z",
+              "verification_status": "verified",
+              "effective_from": "2025-11-22",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T20:02:43Z",
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -3463,7 +3861,52 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio denaro, 6% del minimo tabellare (art. 11)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-06-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+                "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+                "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+              },
+              "page": "136",
+              "section": "Sez. Quarta, Titolo IV, Art. 11",
+              "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro per riscossioni e pagamenti, con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento del minimo tabellare del livello di appartenenza."
+            },
+            "transformation": "6% of the minimo, without the scatti and the individual elements, for the role maneggio_denaro of Employment.roles. The clause takes it out of no institute: it enters the thirteenth, 'ragguagliato alla retribuzione globale di fatto' (art. 7, p. 135), and the TFR. An apprentice at a percentage has 6% of the whole minimo of the level, as the clause says: the annex (art. 8, p. 226) scales the 'retribuzione minima contrattuale', not the allowance. The other reading scales it too: at 85%, 112.79 in place of 132.69 for a C3.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T20:02:43Z",
+              "verification_status": "verified",
+              "effective_from": "2025-11-22",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T20:02:43Z",
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -3641,7 +4084,7 @@
           "section": "Apprendistato di primo livello, Art. 5",
           "quote": "Per le ore di formazione a carico del datore di lavoro è riconosciuta all’apprendista una retribuzione pari al 10 per cento del minimo tabellare di cui al comma precedente [...] La retribuzione per le ore di lavoro svolte dall’apprendista, oltre il c.d. “orario ordinamentale”, sarà determinata dall’applicazione delle percentuali di seguito riportate sul minimo tabellare del livello D2"
         },
-        "transformation": "Qualifica di istruzione e formazione professionale: second year 55%, third 60%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination.",
+        "transformation": "Qualifica di istruzione e formazione professionale: second year 55%, third 60%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination. Art. 5 pays the hours of the year in equal monthly quotas, whatever the hours of the month (p. 230): with the hours of the year in Apprentice.hours each month is that quota.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -3709,7 +4152,7 @@
           "section": "Apprendistato di primo livello, Art. 5",
           "quote": "Per le ore di formazione a carico del datore di lavoro è riconosciuta all’apprendista una retribuzione pari al 10 per cento del minimo tabellare di cui al comma precedente [...] La retribuzione per le ore di lavoro svolte dall’apprendista, oltre il c.d. “orario ordinamentale”, sarà determinata dall’applicazione delle percentuali di seguito riportate sul minimo tabellare del livello D2"
         },
-        "transformation": "Diploma di istruzione e formazione professionale o di istruzione secondaria superiore: second year 55%, third 60%, fourth 65%, fifth (state five-year courses only) 70%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination.",
+        "transformation": "Diploma di istruzione e formazione professionale o di istruzione secondaria superiore: second year 55%, third 60%, fourth 65%, fifth (state five-year courses only) 70%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination. Art. 5 pays the hours of the year in equal monthly quotas, whatever the hours of the month (p. 230): with the hours of the year in Apprentice.hours each month is that quota.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -3764,7 +4207,7 @@
           "section": "Apprendistato di primo livello, Art. 5",
           "quote": "Per le ore di formazione a carico del datore di lavoro è riconosciuta all’apprendista una retribuzione pari al 10 per cento del minimo tabellare di cui al comma precedente [...] La retribuzione per le ore di lavoro svolte dall’apprendista, oltre il c.d. “orario ordinamentale”, sarà determinata dall’applicazione delle percentuali di seguito riportate sul minimo tabellare del livello D2"
         },
-        "transformation": "Diploma for a holder of the IeFP qualifica of the same field, one year: 65%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination.",
+        "transformation": "Diploma for a holder of the IeFP qualifica of the same field, one year: 65%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination. Art. 5 pays the hours of the year in equal monthly quotas, whatever the hours of the month (p. 230): with the hours of the year in Apprentice.hours each month is that quota.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -3824,7 +4267,7 @@
           "section": "Apprendistato di primo livello, Art. 5",
           "quote": "Per le ore di formazione a carico del datore di lavoro è riconosciuta all’apprendista una retribuzione pari al 10 per cento del minimo tabellare di cui al comma precedente [...] La retribuzione per le ore di lavoro svolte dall’apprendista, oltre il c.d. “orario ordinamentale”, sarà determinata dall’applicazione delle percentuali di seguito riportate sul minimo tabellare del livello D2"
         },
-        "transformation": "Corso integrativo per l'ammissione all'esame di Stato: first year 65%, second 70%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination.",
+        "transformation": "Corso integrativo per l'ammissione all'esame di Stato: first year 65%, second 70%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination. Art. 5 pays the hours of the year in equal monthly quotas, whatever the hours of the month (p. 230): with the hours of the year in Apprentice.hours each month is that quota.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -3879,7 +4322,7 @@
           "section": "Apprendistato di primo livello, Art. 5",
           "quote": "Per le ore di formazione a carico del datore di lavoro è riconosciuta all’apprendista una retribuzione pari al 10 per cento del minimo tabellare di cui al comma precedente [...] La retribuzione per le ore di lavoro svolte dall’apprendista, oltre il c.d. “orario ordinamentale”, sarà determinata dall’applicazione delle percentuali di seguito riportate sul minimo tabellare del livello D2"
         },
-        "transformation": "Certificato di specializzazione tecnica superiore, one year: 70%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination.",
+        "transformation": "Certificato di specializzazione tecnica superiore, one year: 70%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination. Art. 5 pays the hours of the year in equal monthly quotas, whatever the hours of the month (p. 230): with the hours of the year in Apprentice.hours each month is that quota.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -3965,7 +4408,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "edae731f2f58248552ed3e42757b9c90d22678a6e2bf4468a9e9576181419107",
+    "source_hash": "18b5d817146d76184bfee0255a2a1903f75534a9a0e98a4566070f7edb6a24d3",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -5621,6 +6064,11 @@
           "service_months_min": 216,
           "annual_days": "25",
           "valid_until": "2027-01-01"
+        },
+        {
+          "service_months_min": 0,
+          "annual_days": "30",
+          "role": "apprendista_primo_livello_fino_16_anni"
         }
       ],
       "provenance": {
@@ -5645,7 +6093,7 @@
           "verification_status": "unverified",
           "effective_from": "2021-06-01"
         },
-        "note": "Weeks of five working days (20/21/25); a six-day week gives 24/25/30, not modelled. The norme transitorie (p. 167) for workers of the former Disciplina speciale, Parte prima, in force at 31 December 2007 (seniority for the extra days counted from 1 January 2008; one extra day with ten years of service and age 55) are not modelled. The extra days end on 31 December 2026: CCNL of 22 November 2025 (sha256 4feefd5872ef...), art. 10, p. 124: 'Le ferie aggiuntive di cui al comma precedente che maturerebbero a partire dal 1° gennaio 2027 confluiscono nell'istituto dei Par a fruizione individuale'; what accrued before stays ferie."
+        "note": "Weeks of five working days (20/21/25); a six-day week gives 24/25/30, not modelled. The norme transitorie (p. 167) for workers of the former Disciplina speciale, Parte prima, in force at 31 December 2007 (seniority for the extra days counted from 1 January 2008; one extra day with ten years of service and age 55) are not modelled. The extra days end on 31 December 2026: CCNL of 22 November 2025 (sha256 4feefd5872ef...), art. 10, p. 124: 'Le ferie aggiuntive di cui al comma precedente che maturerebbero a partire dal 1° gennaio 2027 confluiscono nell'istituto dei Par a fruizione individuale'; what accrued before stays ferie. The role apprendista_primo_livello_fino_16_anni has 30 days (definitive text of 22 November 2025, first-level annex, art. 7, p. 231: '4 settimane di ferie (30 giorni lavorativi fino a 16 anni compiuti)'), counted as working days of the five-day week the balance uses. The other reading takes them on a week of six days: 25, five fewer a year."
       },
       "ferie_accrual": {
         "month_credit": "more_than_half",
@@ -5718,7 +6166,7 @@
               "verification_status": "verified",
               "review_id": "2026-10-19-ai-leave"
             },
-            "note": "One PAR pool of 104 hours (72 of reduction and 32 of ex festività). The text reduces the hours 'proporzionalmente' for fractions of a year without a month rule: a partial month accrues nothing and the balance is marked inexact."
+            "note": "One PAR pool of 104 hours (72 of reduction and 32 of ex festività). The text reduces the hours 'proporzionalmente' for fractions of a year without a month rule: a partial month accrues nothing and the balance is marked inexact. first_level_hours: the apprentice of the first level has 40 hours, whole (definitive text of 22 November 2025, first-level annex, art. 7, p. 231: 'All’apprendista sono riconosciute 4 settimane di ferie (30 giorni lavorativi fino a 16 anni compiuti) e 40 ore a titolo di PAR')."
           },
           "extra_hours": [
             {
@@ -5929,7 +6377,8 @@
                 }
               }
             }
-          ]
+          ],
+          "first_level_hours": "40"
         }
       ],
       "termination": {
@@ -7427,6 +7876,41 @@
         ]
       },
       "in_tfr_base": false,
+      "travel_share": "0.85",
+      "managers": {
+        "role": "personale_direttivo",
+        "levels": [
+          "B2",
+          "B3",
+          "A1"
+        ]
+      },
+      "calls_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+            "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+            "kind": "associazione",
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          },
+          "page": "119",
+          "section": "Sez. Quarta, Titolo III, Art. 6 - Reperibilità",
+          "quote": "Dal momento della chiamata e per il tempo necessario a raggiungere il luogo dell’intervento e di quello necessario al successivo rientro verrà riconosciuto un trattamento pari all’85% della normale retribuzione oraria lorda senza maggiorazioni. [...] Il personale direttivo è escluso dall’applicazione della presente normativa."
+        },
+        "transformation": "The hours of travel of the calls (StandbyEvent.travel_hours) are paid 85% of the hourly base, out of the TFR base like every amount of the article. The managers are the role personale_direttivo of Employment.roles. The text defines them by function ('i lavoratori con funzioni gerarchiche o dotati di autonomia tecnica organizzativa in funzione del relativo livello di inquadramento', p. 64) and does not say which levels they are: the declaratorie name 'i lavoratori direttivi' at B2 (p. 66) and build B3 and A1 on it, while the standby table prices 'B1 e superiore' (p. 118). So a worker of B2, B3 or A1 without the role is paid the band, and the run asks for the roles when they are not stated: the reading more favourable to the worker.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T20:02:43Z",
+          "verification_status": "verified",
+          "effective_from": "2021-06-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T20:02:43Z",
+          "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-standby-calls"
+        }
+      },
       "provenance": {
         "status": "derived",
         "location": {
@@ -7450,7 +7934,7 @@
           "effective_from": "2021-06-01"
         },
         "transformation": "Bands D1-D2-C1, C2-C3, B1 and above ('superiore al C3' in 2021); the hourly rate is the 16-hour column divided by 16; 5.00 euro for each call followed by an intervention; excluded from the TFR base (art. 2120 c. 2 c.c.). Rates from 1 June 2025 and 1 June 2026 from the IPCA verbali; the 2021 table of p. 155 and the updates of 2022-2024 are not extracted (gap missing).",
-        "note": "Not modelled here: the travel time after a call (85% of the ordinary hourly pay) and the intervention hours (overtime or ordinary hours), which take their own events; the 'personale direttivo' is excluded from the standby rules."
+        "note": "Not modelled here: the intervention hours (overtime or ordinary hours), which take their own events."
       }
     },
     "notice": {
@@ -8400,7 +8884,46 @@
           }
         }
       }
-    ]
+    ],
+    "union_dues": {
+      "rate": {
+        "periods": [
+          {
+            "valid_from": "2025-11-22",
+            "valid_until": null,
+            "value": "0.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+                  "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+                  "kind": "associazione",
+                  "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+                  "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+                },
+                "page": "36",
+                "section": "Sez. Seconda, Art. 7 - Versamento dei contributi sindacali",
+                "quote": "il contributo che sarà commisurato alla percentuale dell’1% del minimo tabellare in vigore nel mese di giugno di ciascun anno, per tredici mensilità all’anno. Il contributo così determinato per ciascun anno, avrà decorrenza dal successivo mese di luglio."
+              },
+              "transformation": "1% of the minimo of June, from July to the next June and on the thirteenth, from the month of the delegation (Employment.union_dues_from). A higher contribution in force in the firm ('Restano salve le condizioni in atto che prevedano contributi sindacali di importo superiore') is not modelled.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T20:02:43Z",
+                "verification_status": "verified",
+                "effective_from": "2025-11-22",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T20:02:43Z",
+                "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-union-dues"
+              }
+            }
+          }
+        ]
+      },
+      "reference": "june",
+      "payments": 13
+    }
   },
   "verification": {
     "confidence": "verified",
@@ -9517,6 +10040,113 @@
         ],
         "findings": [
           "A stated recall posted nothing and the month was paid whole by the employer."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-federmeccanica-first-level-permits",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The ferie and the PAR of the first-level apprentice (first-level annex, art. 7, p. 231).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.permits[rol].first_level_hours",
+          "work_rules.leave_rules.entitlement_tiers"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "The first-level apprentice accrued the 104 hours of the other workers in place of 40."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-federmeccanica-union-dues",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The union dues of the definitive text (Section two art. 7, p. 36).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.union_dues"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "The dues of a worker with a delegation were not withheld and the run did not say so."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-federmeccanica-standby-calls",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The standby of the definitive text (Title III art. 6, pp. 118-119): the travel after a call and the managers.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.standby_rules.travel_share",
+          "work_rules.standby_rules.managers"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "The travel after a call was neither paid nor asked for, and a manager was paid the standby of the level without a notice."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-federmeccanica-yearly-element",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The yearly element of the monthly pay of the definitive text (Title IV art. 3, transitional rule, p. 132).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.holiday_bonus"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "The 11 hours and 10 minutes of December of the workers in force at the end of 2008 were neither paid nor asked for."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The allowance for handling cash of the definitive text (Title IV art. 11, p. 136).",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[MANEGGIO_DENARO]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "The allowance was neither paid nor asked for."
         ]
       }
     ],
