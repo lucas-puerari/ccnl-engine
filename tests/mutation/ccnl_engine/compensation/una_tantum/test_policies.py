@@ -20,7 +20,10 @@ from ccnl_engine.compensation.una_tantum.policies import (
     due_installments,
     worker_share,
 )
-from ccnl_engine.compensation.una_tantum.rules import una_tantum_events
+from ccnl_engine.compensation.una_tantum.rules import (
+    reductions_missing,
+    una_tantum_events,
+)
 from ccnl_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
@@ -40,6 +43,7 @@ _CLAUSE = _FIAIP.parameters.una_tantum[0]
 _SHARES = PartTimeShares(
     share=Decimal("0.6"), above_monthly_hours=Decimal(78), above_share=Decimal("0.7")
 )
+_ZERO = Decimal(0)
 _MARCH, _JUNE = date(2025, 3, 1), date(2025, 6, 1)
 
 
@@ -65,6 +69,8 @@ def _request(
     hours: str = "40",
     contract: Permanent | Apprentice | FixedTerm | None = None,
     closed: frozenset[object] = frozenset(),
+    lost: Decimal | None = _ZERO,
+    hired: date = date(2020, 1, 1),
 ) -> PeriodCalculationRequest:
     return cast(
         "PeriodCalculationRequest",
@@ -72,13 +78,13 @@ def _request(
             period_id=PeriodId(year=2025, month=month),
             payment_date=date(2025, month, 27),
             level_code="A",
-            employment_period=EmploymentPeriod(date(2020, 1, 1), ended),
+            employment_period=EmploymentPeriod(hired, ended),
             weekly_hours=WeeklyHours(Decimal(hours)),
             full_time_weekly_hours=WeeklyHours(Decimal(40)),
             contract_type=contract or Permanent(),
             category=None,
             prior_year=PriorYearTaxFacts(),
-            una_tantum_reduced_months=Decimal(0),
+            una_tantum_reduced_months=lost,
             opening_state=SimpleNamespace(
                 accrual=SimpleNamespace(competence_runs=closed)
             ),
@@ -184,6 +190,17 @@ def test_a_permanent_una_tantum_leaves_out_the_fixed_term_alone() -> None:
     for contract in (Permanent(), Apprentice(months_elapsed=1)):
         events, _ = _events(una, _request(contract=contract))
         assert [e.amount for e in events] == [Decimal("12.00")]
+
+
+def test_the_months_lost_are_asked_of_a_worker_owed_it_alone() -> None:
+    """Not of a fixed term, of a later hire, nor of a clause without them."""
+    una = _una(period_reductions=True, permanent_only=True)
+    assert reductions_missing(_request(lost=None), (una,))
+    assert not reductions_missing(_request(), (una,))
+    fixed = _request(lost=None, contract=FixedTerm(renewals=0))
+    assert not reductions_missing(fixed, (una,))
+    assert not reductions_missing(_request(lost=None, hired=_MARCH), (una,))
+    assert not reductions_missing(_request(lost=None), (_una(),))
 
 
 @pytest.mark.parametrize(

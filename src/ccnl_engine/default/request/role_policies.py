@@ -44,7 +44,8 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         "time (left out where the clause pays it a flat share) and agreed "
         "reductions of hours: an una tantum whose clause "
         "reduces for them is not paid and its decision is incomplete with "
-        "una_tantum_reduced_months_missing; zero states none",
+        "una_tantum_reduced_months_missing, with a missing_fact blocker; zero "
+        "states none",
     ),
     "Employment.fund_opt_ins": requires_fact(
         "contractual_funds",

@@ -354,6 +354,6 @@ def test_pulizia_is_taxed_apart_and_asks_for_the_months_lost() -> None:
         for d in paid.decisions
         if d.capability == "contract_renewal_arrears"
     ] == [("separate_taxation", Decimal("11.96"))]
-    missing = "una_tantum_reduced_months_missing"
-    assert missing in {b.detail for b in without.blockers}
-    assert missing not in {b.detail for b in paid.blockers}
+    asked = {b.detail for b in without.blockers if b.code == "missing_fact"}
+    assert "una_tantum_reduced_months" in asked
+    assert "una_tantum_reduced_months" not in {b.detail for b in paid.blockers}

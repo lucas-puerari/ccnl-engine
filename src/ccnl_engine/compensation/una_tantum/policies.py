@@ -126,6 +126,8 @@ def due_installments(
     Returns:
         That of the month of the run; from the last month of an employment
         whose exit pays ``una``, all those left in that month and none later.
+        A regular run of the last month closed before the exit was known
+        leaves them unpaid: compute it again with the end date.
     """
     if not _pays_month(request, kind):
         return ()

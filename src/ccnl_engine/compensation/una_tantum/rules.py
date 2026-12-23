@@ -177,6 +177,25 @@ def _whole(
     )
 
 
+def _owed_months(
+    request: PeriodCalculationRequest, una: UnaTantum
+) -> list[tuple[int, int]]:
+    """Return the months of the covered period the worker is owed ``una`` for.
+
+    Returns:
+        The months served, before those lost come off; none when the
+        employment is not stated or not eligible.
+    """
+    period = request.employment_period
+    if period is None or not _eligible(una, period):
+        return []
+    if una.permanent_only and isinstance(request.contract_type, FixedTerm):
+        return []
+    first = max(period.started_on, una.covers_from)
+    last = min(period.ended_on or una.covers_until, una.covers_until)
+    return _served(una, first, last) if first <= last else []
+
+
 def _installment(
     request: PeriodCalculationRequest,
     una: UnaTantum,
@@ -189,16 +208,7 @@ def _installment(
         The arrears of its earlier years and of its year, none when the
         employment is not eligible or served no month of the period.
     """
-    period = request.employment_period
-    if period is None or not _eligible(una, period):
-        return ()
-    if una.permanent_only and isinstance(request.contract_type, FixedTerm):
-        return ()
-    days = una.month_min_days
-    covered = _months(una.covers_from, una.covers_until, days)
-    first = max(period.started_on, una.covers_from)
-    last = min(period.ended_on or una.covers_until, una.covers_until)
-    served = _served(una, first, last) if first <= last else []
+    served = _owed_months(request, una)
     if not served:
         return ()
     months = Decimal(len(served))
@@ -207,6 +217,7 @@ def _installment(
         if lost is None:
             return ()
         months = max(_ZERO, months - lost)
+    covered = _months(una.covers_from, una.covers_until, una.month_min_days)
     whole = una.accrual_denominator or len(covered)
     amount = money(base * months / whole * worker_share(request, una))
     return _arrears(paid, amount, served, request) if amount else ()
@@ -244,9 +255,10 @@ def reductions_missing(
     """Return whether the run lacks the reduced months an una tantum needs.
 
     Returns:
-        ``True`` when a met una tantum reduces for the covered period and
-        ``Employment.una_tantum_reduced_months`` is not stated.
+        ``True`` when a met una tantum owed to the worker reduces for the
+        covered period and ``Employment.una_tantum_reduced_months`` is not
+        stated.
     """
     return request.una_tantum_reduced_months is None and any(
-        una.period_reductions for una in met
+        una.period_reductions and _owed_months(request, una) for una in met
     )
