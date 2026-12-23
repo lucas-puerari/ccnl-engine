@@ -739,7 +739,7 @@
             "subject": "Net pay of March 2026, level 4: 1369.31 in PagheOpen, 1358.27 in the engine.",
             "decision": "accepted_external_variance",
             "cause": "The tax-free sum of L. 207/2024 art. 1 c. 4. PagheOpen pays a twelfth of 4.8% of the year it presumes (77.26); the engine 4.8% of the pay of the month (66.22), and the rest with the 13th and the 14th, as AdE circ. 4/E of 16 May 2025, par. 1.2, says: 'riconosce la somma spettante applicando tale percentuale al reddito effettivamente corrisposto mensilmente'.",
-            "evidence": "tests/knowledge/ccnl_engine/period/reference_case/autoscuole-unasca_4_2026_generated.json, run by tests/knowledge/ccnl_engine/period/validation_packet/test_generated_payslip.py",
+            "evidence": "tests/knowledge/ccnl_engine/period/reference_case/autoscuole-unasca_4_2026_generated.json, and its packet, run by tests/knowledge/ccnl_engine/period/validation_packet/test_packets.py",
             "review_by": "2027-06-23"
           }
         ]
@@ -3640,7 +3640,7 @@
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "82010d7140f8b2c69b323c0f51566449d5f279173c8776aa48a42699fef16e82",
+    "source_hash": "dd6c17f616007bcf5e0547ee4427ed2abe7b474833323c2f24c9247c7c3e7824",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },

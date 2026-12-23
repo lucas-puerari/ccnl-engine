@@ -31,7 +31,7 @@ output, or list what it still misses at each level in
 
 | CCNL | Level | Scenario | Compared with | Totals matched | Difference explained | Not compared |
 |---|---|---|---|---|---|---|
-| `autoscuole-unasca` | 4 | ordinary month, 2026-06, synthetic inputs | PagheOpen 02.80.34 | tfr | tax, net | base_salary, gross, employee_contributions, employer_contributions, employer_cost |
+| `autoscuole-unasca` | 4 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | tax, tfr | net | base_salary, gross, employee_contributions, employer_contributions, employer_cost |
 | `commercio-confcommercio` | 4 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34 | gross, tfr | tax, net | base_salary, employee_contributions, employer_contributions, employer_cost |
 | `cooperative-sociali` | C1 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34 | gross, tfr | tax, net | base_salary, employee_contributions, employer_contributions, employer_cost |
 | `edilizia-ance-impiegati` | 4 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34 | gross | tax, net, tfr | base_salary, employee_contributions, employer_contributions, employer_cost |
