@@ -24,6 +24,7 @@ __all__ = [
     "ASSIGNMENT_LIMIT",
     "FIFTH_LIMIT",
     "INSTALLMENT_LIMITS",
+    "SET_OFF",
     "LegalLimit",
     "half_rule",
     "tax_collection_limit",
@@ -77,6 +78,13 @@ _CPC_545 = SourceDocument(
     url=f"{_NORMATTIVA}regio.decreto:1940-10-28;1443:1~art545{_VIG}",
     sha256="1fa0acce41c8fa68d80eba137bd4fcbe903016fa97ac4df183cc0ce55897ce66",
 )
+_CC_1252 = SourceDocument(
+    document_id="cc-art1252",
+    title="Codice civile (R.D. 16 marzo 1942, n. 262), art. 1252",
+    kind=SourceKind.LEGGE,
+    url=f"{_NORMATTIVA}regio.decreto:1942-03-16;262:2~art1252",
+    sha256="5a54f28043e62b7de7d8e0ea6a30d19fdf0d2f98d59bafa9d651dc977274830e",
+)
 _DPR_602 = SourceDocument(
     document_id="dpr-602-1973-art72ter",
     title="D.P.R. 29 settembre 1973, n. 602, art. 72-ter",
@@ -113,6 +121,14 @@ ASSIGNMENT_LIMIT = _limit(
     _dpr_180("5", "461c2014ffdc7d93ddc0761877b9cd4b4964c256165ef252412a3c38a78a4919"),
     "art. 5 c. 1",
     "fino al quinto dell'ammontare di tali emolumenti valutato al netto di ritenute",
+)
+#: Art. 1252 c.c.: the set-off the parties agree on, of an advance.
+SET_OFF = _limit(
+    "cc-art1252",
+    _CC_1252,
+    "art. 1252 c. 1",
+    "Per volontà delle parti può aver luogo compensazione anche se non "
+    "ricorrono le condizioni previste dagli articoli precedenti.",
 )
 _ASSIGNMENT_AND_DELEGATION = _limit(
     "dpr180-1950-art70",

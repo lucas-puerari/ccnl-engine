@@ -22,6 +22,10 @@ from ccnl_engine.decision.models import CalculationStatus, IssueCause
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.events import DisciplinaryFineEvent
 from ccnl_engine.inputs import Permanent, WeeklyHours
+from ccnl_engine.personal_withholding.fine.absence.models import (
+    AbsenceFineBand,
+    AbsenceFineCap,
+)
 from ccnl_engine.personal_withholding.fine.handlers import _handle_disciplinary_fine
 from ccnl_engine.personal_withholding.fine.rules import ccnl_cap, daily_pay
 from ccnl_engine.working_time.hourly.policies import HourlyTerms
@@ -215,6 +219,28 @@ def _with_caps(share: str) -> CCNL:
 def test_the_law_caps_a_fine_under_a_higher_ccnl_cap() -> None:
     """A whole day of pay, 66.12, is above the four hours: 40.93 holds."""
     effect = _handled(_with_caps("1"), _fine("50.00", absence=True))
+
+    (decision,) = effect.decisions
+    assert decision.amount == Decimal("40.93")
+    assert decision.inputs["ccnl_cap"] == Decimal("66.12")
+    assert decision.source is None
+    (issue,) = effect.issues
+    assert "four hours of base pay, 40.93" in issue.message
+
+
+def test_the_law_caps_a_fine_under_a_higher_share_of_the_absence() -> None:
+    """A fifth of five days is a whole day, 66.12: the 40.93 of the law holds."""
+    work = _CCNL.work_rules
+    assert work is not None
+    clause = AbsenceFineCap(
+        bands=(AbsenceFineBand(days_to=5, share=Decimal("0.2")),),
+        provenance=work.fine_caps[0].provenance,
+    )
+    changed = work.model_copy(update={"absence_fine_cap": clause})
+    effect = _handled(
+        _CCNL.model_copy(update={"work_rules": changed}),
+        DisciplinaryFineEvent(_DAY, Decimal(50), True, 5),
+    )
 
     (decision,) = effect.decisions
     assert decision.amount == Decimal("40.93")

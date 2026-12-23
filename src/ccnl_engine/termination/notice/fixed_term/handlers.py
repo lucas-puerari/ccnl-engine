@@ -41,6 +41,11 @@ from ccnl_engine.pay_item.services import (
     _require_resolution,
     _treatment_from_resolution,
 )
+from ccnl_engine.termination.notice.fixed_term.debt.rules import (
+    early_end_debt,
+    fault_notice,
+    worker_owes,
+)
 from ccnl_engine.termination.notice.fixed_term.rules import months_left, owed_share
 from ccnl_engine.termination.notice.protection.rules import in_probation
 from ccnl_engine.termination.notice.selection import NOTICE, _issue
@@ -114,12 +119,17 @@ def _decision(
     )
 
 
-def _cause(terms: NoticeTerms) -> tuple[TerminationCause, bool | None] | EventEffect:
+def _cause(
+    terms: NoticeTerms, rule: FixedTermEnd
+) -> tuple[TerminationCause, bool | None] | EventEffect:
     """Return how the contract ends, or the fact it misses.
 
     Returns:
         The cause and the just cause, or the ``missing_fact`` issue of
-        ``ended_by``, or of ``just_cause`` on a dismissal.
+        ``ended_by``, or of ``just_cause`` on a dismissal, and on a
+        resignation when the CCNL makes the worker owe the pay left.  A
+        resignation in the protected period of a parent counts as one for
+        just cause (D.Lgs. 151/2001 art. 55 cc. 1 and 5).
     """
     cause = terms.ended_by
     if cause is None:
@@ -128,6 +138,17 @@ def _cause(terms: NoticeTerms) -> tuple[TerminationCause, bool | None] | EventEf
             "the pay left to the term of a fixed-term contract depends on how "
             "it ends (EmploymentPeriod.ended_by), which is not stated",
             fact="ended_by",
+        )
+    resigned = cause is TerminationCause.RESIGNATION and rule.worker_owes is not None
+    if resigned and terms.protected_parent:
+        return cause, True
+    if resigned and terms.just_cause is None:
+        return _issue(
+            "fixed_term_end_just_cause_unknown",
+            "a resignation before the term owes the employer the pay left to it "
+            "according to its just cause (EmploymentPeriod.just_cause), which is "
+            "not stated",
+            fact="just_cause",
         )
     if cause is TerminationCause.DISMISSAL and terms.just_cause is None:
         return _issue(
@@ -146,7 +167,8 @@ def handle_fixed_term_end(
 
     Returns:
         The item, entry, base deltas and decision; the ``missing_fact``
-        issue of an unstated term or cause; a nil decision when nothing is
+        issue of an unstated term or cause; the debt of a worker who ends the
+        contract, when the CCNL has it; a nil decision when nothing is
         owed.
     """
     rule = present(present(terms.rules).fixed_term_end)  # checked by the caller
@@ -173,25 +195,54 @@ def handle_fixed_term_end(
                 _decision(terms, rule, "fixed_term_ended_at_term", _ZERO, inputs)
             ]
         )
-    stated = _cause(terms)
+    stated = _cause(terms, rule)
     if isinstance(stated, EventEffect):
         return stated
     cause, just_cause = stated
     inputs |= {"cause": cause.value, "just_cause": str(just_cause).lower()}
     if terms.ground is not None:
         inputs["dismissal_ground"] = terms.ground.value
+    return _settle(event, terms, rule, (cause, just_cause, left), inputs, ctx)
+
+
+def _settle(
+    event: NoticeIndemnityEvent,
+    terms: NoticeTerms,
+    rule: FixedTermEnd,
+    end: tuple[TerminationCause, bool | None, Decimal],
+    inputs: _Inputs,
+    ctx: _EventHandlerCtx,
+) -> EventEffect:
+    """Return who owes the pay left to the term, and how much.
+
+    ``end`` is the cause, the just cause and the monthly pays left.
+
+    Returns:
+        Nil in a probation or when nobody owes it, with the notice of a
+        dismissal that may be for the worker's fault; the debt of the
+        worker; the indemnity of the employer.
+    """
+    cause, just_cause, left = end
     if in_probation(event, terms):
         reason = "fixed_term_end_in_probation"
         return EventEffect(decisions=[_decision(terms, rule, reason, _ZERO, inputs)])
     share = owed_share(
         rule, cause, just_cause, terms.ground, covered=terms.closure_covered
     )
-    if share is None:
+    owes = share is None and worker_owes(rule, cause, just_cause, terms.disciplinary)
+    if share is None and not owes:
         reason = "fixed_term_end_not_owed"
-        return EventEffect(decisions=[_decision(terms, rule, reason, _ZERO, inputs)])
+        notice = fault_notice(rule, terms)
+        return EventEffect(
+            decisions=[_decision(terms, rule, reason, _ZERO, inputs)],
+            issues=[] if notice is None else [notice],
+        )
+    share = share or Decimal(1)
     monthly = terms.monthly_with_ratei
     inputs |= {"months_left": left, "monthly_pay": monthly, "share": share}
     amount = money(monthly * left * share)
+    if owes:
+        return early_end_debt(event, terms, rule, amount, inputs)
     return _post(amount, terms, rule, inputs, ctx)
 
 
