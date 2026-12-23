@@ -54,6 +54,10 @@ because a raise is taxed at 5%.
 | Art. 12 and 13 TUIR deductions | out | out | out | circ. 2/E/2026 p. 7; circ. 28/E/2016 par. 1.5 |
 | Regional and municipal surtax | out | out | out | L. 199/2025 art. 1 cc. 7 and 10; D.Lgs. 446/1997 art. 50 c. 2; D.Lgs. 360/1998 art. 1 c. 4 |
 
+Income other than employment, which the worker states, counts in the thresholds
+and stays out of both sides of the gross tax test (circolare 730/2026 par.
+8.2.3.3).
+
 The circolare di liquidazione rules on the income of 2025, when the premio di
 risultato was the only one of the three; the circulars of 2026 give the other
 two the same treatment.

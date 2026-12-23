@@ -32,6 +32,7 @@ passes above 1,880.00.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from functools import cache
@@ -51,6 +52,7 @@ from ccnl_engine import (
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.events import BonusEvent, NightShiftEvent
 from ccnl_engine.inputs import (
+    CurrentYearTaxFacts,
     EmployerActivity,
     EmploymentPeriod,
     EmploymentSector,
@@ -93,6 +95,7 @@ def _run(
     events: tuple[BonusEvent | NightShiftEvent, ...] = (),
     opening: PeriodState | None = None,
     waived: bool = False,
+    other_income: Decimal | None = None,
     kind: Callable[[int, int], PayrollRun] = PayrollRun.regular,
 ) -> PeriodResult:
     regimes = frozenset({SubstituteTaxRegime.RINNOVO}) if waived else frozenset()
@@ -120,6 +123,12 @@ def _run(
             ),
             prior_year=PriorYearTaxFacts(
                 employment_income=_D(12000), waived_regimes=regimes
+            ),
+            current_year=None
+            if other_income is None
+            else replace(
+                CurrentYearTaxFacts.employment_only(2026, date(2026, 1, 1)),
+                other_income=other_income,
             ),
             facts=PeriodFacts(
                 regione="IT-25",
@@ -227,6 +236,22 @@ def test_every_substitute_tax_counts_and_the_state_keeps_it(
     following = _credit(_run(_METAL, "C1", 14, 2, opening=paid.closing_state))
     assert following.reason_code == "full_amount"
     assert following.inputs["substitute_income"] == _D(income)
+
+
+def test_other_income_does_not_enter_the_test() -> None:
+    """Turismo, level 4, 18 hours: 8,748.60 of pay and 6,200 of other income.
+
+    The reddito complessivo is 14,948.60, under 15,000; with the 693.00 taxed
+    at 5% the sum would be 15,641.60, where the deduction is above 3,000.  The
+    deduction of the test is taken "in base ai soli redditi che danno
+    potenzialmente diritto al credito" (circolare 730/2026 par. 8.2.3.3).
+    """
+    decision = _credit(_run(_TURISMO, "4", 18, 3, other_income=_D(6200)))
+
+    assert decision.reason_code == "full_amount"
+    assert decision.inputs["taxable_income"] == _D("14948.60")
+    assert decision.inputs["substitute_income"] == _D("693.00")
+    assert decision.inputs["tested_work_deduction"] == _D("1955.00")
 
 
 def test_full_time_pay_does_not_move() -> None:

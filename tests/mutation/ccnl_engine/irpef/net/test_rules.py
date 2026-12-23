@@ -139,12 +139,12 @@ def test_the_capacity_test_adds_the_substitute_income_to_both_sides() -> None:
     )
 
 
-def test_the_capacity_test_reads_days_term_and_other_income() -> None:
+def test_the_capacity_test_reads_days_and_term_not_other_income() -> None:
     """The deduction of the test follows the same facts as the one withheld.
 
     92 days, minimum of 2,400 for a fixed term: 604.93 (as above), against
-    504.11 open-ended.  A year with 10,000 of other income reads 18,000:
-    1,910 + 1,190 x 0.7692 = 2,825.35.
+    504.11 open-ended.  With 10,000 of other income the deduction withheld is
+    of 17,000, that of the test still of 8,000, the minimum of 2,000.
     """
     rules = make_year_rules().model_copy(
         update={
@@ -171,7 +171,7 @@ def test_the_capacity_test_reads_days_term_and_other_income() -> None:
 
     assert tested(92, 0, fixed_term=True) == Decimal("604.93")
     assert tested(92, 0, fixed_term=False) == Decimal("504.11")
-    assert tested(365, 10000, fixed_term=False) == Decimal("2825.35")
+    assert tested(365, 10000, fixed_term=False) == Decimal(2000)
 
 
 def test_without_a_test_the_ordinary_amounts_are_compared() -> None:

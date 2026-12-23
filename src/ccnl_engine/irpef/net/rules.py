@@ -142,7 +142,8 @@ def net_irpef(
             them on its own pay only without another indication of the
             worker (AdE circ. 15/E/2007 par. 2.1).
         substitute_income: Pay of the year under a substitute tax, which
-            only :class:`CapacityTest` reads.
+            only :class:`CapacityTest` reads.  That test leaves out
+            ``other_income`` on both sides: it is on employment income.
 
     Returns:
         The net IRPEF and its components.
@@ -172,7 +173,7 @@ def net_irpef(
         substitute_income,
         irpef_gross(tested, rules),
         work_income_deduction(
-            tested + other_income,
+            tested,
             eligible_work_days,
             constants=rules.work_deduction,
             fixed_term=fixed_term,
