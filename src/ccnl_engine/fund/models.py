@@ -122,7 +122,7 @@ class PensionEnrolmentFee(BaseModel):
 
 
 class EmployerFund(BaseModel):
-    """An employer-side contribution to a contractual fund (e.g. a pension fund).
+    """An employer-side contribution to a contractual fund (a pension fund).
 
     ``rate`` is a fraction of the pay ``contribution_base`` names, as the
     engine computes it: the INPS contribution base (the default) or the TFR
@@ -167,6 +167,8 @@ class EmployerFund(BaseModel):
     (superminimi, assegni ad personam: Logistica art. 50).
     ``fixed_base_by_level`` holds dated fixed monthly bases for funds whose
     contribution base is ``FIXED_BY_LEVEL``; each level has its own source.
+    ``universal_rate`` is a rate the employer owes for every worker, enrolled
+    or not, beside ``rate`` (Autoscuole art. 35: 1%).
     ``enrolment_fee`` is the fee the fund charges once at the enrolment
     (``PensionFundEnrolment.enrolled_on``); ``minimum_service_months`` the
     service with the employer before contributions and fee are due.
@@ -197,6 +199,7 @@ class EmployerFund(BaseModel):
     fixed_base_by_level: dict[str, TimeSeries] = Field(default_factory=dict)
     enrolment_fee: PensionEnrolmentFee | None = None
     minimum_service_months: int | None = Field(default=None, ge=1)
+    universal_rate: TimeSeries | None = None
 
     def rate_series(self) -> tuple[tuple[str, TimeSeries | None], ...]:
         """Return the series of the fund a run may read, by key.

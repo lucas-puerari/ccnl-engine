@@ -1,10 +1,11 @@
-"""The ferie of a year of hire or termination rounded up to the half day.
+"""The ferie of a year of hire or termination rounded up at the settlement.
 
 Logistica Confetra art. 24 c. 3: "Per il personale entrato in servizio o
 cessatone in corso d'anno, il conteggio per dodicesimi sarà fatto con
-arrotondamento alla mezza giornata superiore."  A full year accrues whole
-days, so only a year served in part moves; the run that closes the
-employment rounds every ferie balance it pays.
+arrotondamento alla mezza giornata superiore."  Autoscuole art. 22 c. 5
+rounds the ferie paid at the end "al secondo decimale superiore".  A full
+year accrues whole days, so only a year served in part moves; the run that
+closes the employment rounds every ferie balance it pays.
 """
 
 from __future__ import annotations
@@ -21,27 +22,28 @@ if TYPE_CHECKING:
 
 __all__ = ["rounded_ferie"]
 
-#: Twelfths of half a day.
-_HALF_DAY = Decimal(6)
+#: Twelfths of a day.
+_DAY = Decimal(12)
 
 
 def rounded_ferie(account: LeaveAccount, rules: LeaveRules | None) -> LeaveAccount:
-    """Return ``account`` with the ferie accrued rounded up to the half day.
+    """Return ``account`` with the ferie accrued rounded up to the CCNL step.
 
     Returns:
         The account with every unsettled ferie balance rounded up when the
         CCNL rounds them, else ``account`` unchanged.
     """
     accrual = None if rules is None else rules.ferie_accrual
-    if accrual is None or not accrual.half_day_rounding:
+    if accrual is None or accrual.settlement_step is None:
         return account
+    step = accrual.settlement_step * _DAY
     rounded = (
         replace(
             b,
-            accrued_twelfths=(b.accrued_twelfths / _HALF_DAY).to_integral_value(
+            accrued_twelfths=(b.accrued_twelfths / step).to_integral_value(
                 rounding=ROUND_CEILING
             )
-            * _HALF_DAY,
+            * step,
         )
         for b in account.unsettled()
         if b.bucket is LeaveBucket.FERIE

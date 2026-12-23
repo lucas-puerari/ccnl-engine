@@ -74,15 +74,18 @@ class FerieAccrual(BaseModel):
         month_credit: Which months accrue a twelfth of the days; ``None``
             when the text does not say how a month fraction counts: a month
             served in part accrues nothing and the accrual is not exact.
-        half_day_rounding: Whether the days a year of hire or termination
-            accrues round up to the half day (Logistica art. 24 c. 3).
+        settlement_step: Days the ferie accrued round up to when the
+            employment ends: half a day in Logistica (art. 24 c. 3), a
+            hundredth in Autoscuole (art. 22 c. 5: "al secondo decimale
+            superiore nel caso di pagamento per cessazione di rapporto");
+            ``None`` does not round them.
         provenance: Source of the twelfths and of the month rule.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     month_credit: MonthCredit | None = None
-    half_day_rounding: bool = False
+    settlement_step: Decimal | None = Field(default=None, gt=_ZERO)
     provenance: RuleProvenance | None = None
 
 

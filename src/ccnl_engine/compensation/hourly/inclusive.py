@@ -21,7 +21,7 @@ from ccnl_engine.compensation.proration.hourly_rules import selected_hourly_rate
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.proration.services import RunProration
+    from ccnl_engine.compensation.proration.results import RunProration
 
 __all__ = ["all_inclusive", "inclusive_tfr_excluded", "with_all_inclusive_rate"]
 

@@ -8573,7 +8573,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "bad672d39775d255d7ce706ccee7008b061fb52b88fa0dd55c495fe3c38b0984",
+    "source_hash": "2fd5fd71c52e2bd522dd083505df896a6c4052d07c6809fbcd68f6505249325f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9207,7 +9207,7 @@
       },
       "ferie_accrual": {
         "month_credit": "more_than_half",
-        "half_day_rounding": true,
+        "settlement_step": "0.5",
         "provenance": {
           "status": "verified",
           "location": {
@@ -9511,7 +9511,7 @@
         "note": "Malattie particolarmente gravi (INPS circ. 95/2016): left out of the comporto count (c. 8: 'ad esclusione di quelli per malattie particolarmente gravi') and paid 'con la corresponsione dell'intera retribuzione globale mensile per 18 mesi' (c. 12): 540 days of 30-day months from the first day of the episode, stated by SicknessEpisode.serious_illness."
       },
       "net_basis": true,
-      "normal_pay_indemnity": true
+      "counted_indemnity": "normal_pay"
     },
     "sunday_holidays": {
       "holidays": [

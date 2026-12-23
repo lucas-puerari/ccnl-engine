@@ -4,7 +4,8 @@ The law caps a fine at four hours of base pay (art. 7 c. 4 L. 300/1970,
 "la multa non può essere disposta per un importo superiore a quattro ore
 della retribuzione base"); Commercio art. 242 point 3 repeats it on the
 normal pay of art. 210.  A CCNL may cap the fines of some levels lower, at a
-share of one day of pay (:mod:`~ccnl_engine.personal_withholding.fine.rules`).
+share of one day or some hours of pay
+(:mod:`~ccnl_engine.personal_withholding.fine.rules`).
 The handler values four hours at the CCNL hourly base and records the fine,
 the caps and the amount to withhold in a ``disciplinary_fine`` decision; a
 fine above the lowest cap is withheld up to it, and a notice reports the
@@ -28,7 +29,7 @@ from ccnl_engine.errors import InvalidInputError, MissingRuleError
 from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.personal_withholding.fine.inputs import FEATURE
-from ccnl_engine.personal_withholding.fine.rules import ccnl_cap, daily_pay
+from ccnl_engine.personal_withholding.fine.rules import cap_amount, cap_name, ccnl_cap
 
 if TYPE_CHECKING:
     from ccnl_engine.personal_withholding.fine.inputs import DisciplinaryFineEvent
@@ -81,8 +82,8 @@ def _limit(event: DisciplinaryFineEvent, ctx: _EventHandlerCtx) -> _Limit:
     """Return the lowest of the legal and the CCNL cap of the fine.
 
     Returns:
-        Four hours of the hourly base, or the CCNL share of a day of pay
-        when lower; the whole fine and a notice without an hourly base.
+        Four hours of the hourly base, or the CCNL cap when lower; the whole
+        fine and a notice without an hourly base.
     """
     try:
         base = ctx.hourly.base(event.event_date, _FIELD, FEATURE)
@@ -119,28 +120,30 @@ def _with_ccnl_cap(
         of a part-time worker, or the fine would pass the cap of an
         unjustified absence the event does not rule out.
     """
-    share = clause.rule.daily_share
-    day = daily_pay(event, ctx.hourly, base)
-    if day is None:
+    cap = cap_amount(clause.rule, event, ctx.hourly, base)
+    if cap is None:
         issue = _notice(
             "disciplinary_fine_ccnl_cap_unchecked",
-            f"the CCNL caps the fine at {share:.0%} of a day of pay and has no "
+            f"the CCNL caps the fine at {cap_name(clause.rule)} and has no "
             "verified rule on the day: the fine is checked against four hours of "
             f"base pay only ({_SOURCE})",
         )
         return replace(legal, issues=(issue,))
-    cap = money(share * day)
-    limit = replace(
-        legal, inputs={**legal.inputs, "ccnl_cap_share": share, "ccnl_cap": cap}
+    hours, share = clause.rule.hours, clause.rule.daily_share
+    measure = (
+        {"ccnl_cap_hours": hours}
+        if hours is not None
+        else {"ccnl_cap_share": share or Decimal(0)}
     )
+    limit = replace(legal, inputs={**legal.inputs, **measure, "ccnl_cap": cap})
     if cap < legal.amount:
         limit = replace(
             limit,
             amount=cap,
-            name=f"{share:.0%} of a day of pay, {cap} (CCNL)",
+            name=f"{cap_name(clause.rule)}, {cap} (CCNL)",
             source=clause.rule.provenance.location,
         )
-    if ctx.hourly.part_time:
+    if ctx.hourly.part_time and hours is None:
         issue = _notice(
             "disciplinary_fine_part_time_day",
             f"the CCNL cap of {cap} is measured on a full-time day of pay: the "
@@ -149,14 +152,14 @@ def _with_ccnl_cap(
         limit = replace(limit, issues=(issue,))
     if clause.absence_rule is None:
         return limit
-    absence = clause.absence_rule.daily_share
-    if event.amount <= money(absence * day):
+    absence = cap_amount(clause.absence_rule, event, ctx.hourly, base)
+    if absence is None or event.amount <= absence:
         return limit
     issue = _notice(
         "disciplinary_fine_reason_unstated",
-        f"the CCNL caps the fine for an unjustified absence at {absence:.0%} of a "
-        f"day of pay, {money(absence * day)}, and the event does not say whether "
-        f"the fine of {event.amount} is one: state "
+        "the CCNL caps the fine for an unjustified absence at "
+        f"{cap_name(clause.absence_rule)}, {absence}, and the event does not say "
+        f"whether the fine of {event.amount} is one: state "
         "DisciplinaryFineEvent.unjustified_absence",
         "unjustified_absence",
     )

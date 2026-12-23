@@ -25,7 +25,7 @@ from ccnl_engine.compensation.hourly.inclusive import (
     with_all_inclusive_rate,
 )
 from ccnl_engine.compensation.proration.hourly import HourlyBasis
-from ccnl_engine.compensation.proration.services import RunProration
+from ccnl_engine.compensation.proration.results import RunProration
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.errors import OutOfScopeError

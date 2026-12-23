@@ -26,6 +26,7 @@ from ccnl_engine.decision.models import (
 from ccnl_engine.decision.rules import _ccnl_rule
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.fund.contractual.rules import contractual_run
+from ccnl_engine.fund.universal.rules import contractual_clause
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pension_fund.conversion.services import (
     converted_seniority,
@@ -239,8 +240,7 @@ def pension_decision(
         ccnl: The applicable CCNL.
         pension: Contributions of the run, ``None`` when not enrolled.
         year: Competence year, the rule version when the CCNL has no ruleset.
-        unknown: Whether the enrolment is unknown (see
-            :func:`enrolment_unknown`).
+        unknown: Whether the enrolment is unknown (:func:`enrolment_unknown`).
 
     Returns:
         A decision with reason ``enrolled`` and the employer and employee
@@ -253,7 +253,6 @@ def pension_decision(
     """
     rule, version = _ccnl_rule(ccnl, year)
     funds = ",".join(f.code for f in ccnl.parameters.employer_funds)
-    contractual = ccnl.parameters.contractual_fund_contribution
     if unknown:
         return CalculationDecision(
             capability=CAPABILITY,
@@ -277,14 +276,15 @@ def pension_decision(
         )
     terms = pension.terms
     if terms is None:
+        clause, source = contractual_clause(ccnl)
         return CalculationDecision(
             capability=CAPABILITY,
             status=CalculationStatus.FINAL,
             reason_code=CONTRACTUAL_ONLY,
-            rule=f"{rule}:contractual_fund_contribution",
+            rule=f"{rule}:{clause}",
             rule_version=version,
             inputs=_inputs(pension),
-            source=None if contractual is None else contractual.provenance.location,
+            source=None if source is None else source.location,
             amount=pension.employer,
         )
     provenance = terms.rate_period.provenance or terms.fund.provenance

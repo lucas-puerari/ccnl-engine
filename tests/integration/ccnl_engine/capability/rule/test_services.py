@@ -14,7 +14,7 @@ from ccnl_engine.capability.rule.services import (
     tax_rules,
 )
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.proration.services import FULL_MONTH
+from ccnl_engine.compensation.proration.results import FULL_MONTH
 from ccnl_engine.employment.inputs import Apprentice, FixedTerm, Permanent
 from ccnl_engine.period.repositories import (
     BundledKnowledgeRepository,
