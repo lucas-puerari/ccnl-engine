@@ -509,6 +509,7 @@
         },
         "alternative_extra_months": true,
         "alternative_tfr": true,
+        "suspended_in_unpaid_leave": true,
         "provenance": {
           "status": "derived",
           "location": {
@@ -522,7 +523,8 @@
             "page": "17",
             "quote": "(5) A decorrere dal 1° febbraio 2018, per il finanziamento del fondo è dovuto un contributo pari a 11,00 euro mensili, per dodici mensilità, a carico del datore di lavoro. A decorrere dal 1° gennaio 2019, per il finanziamento del fondo è dovuto un contributo pari a 12,00 euro mensili, per dodici mensilità, a carico del datore di lavoro. A decorrere dal 1° gennaio 2027, il contributo obbligatorio a favore del Fondo è incrementato di tre euro mensili a carico del datore di lavoro. [...] (12) L'azienda che ometta il versamento delle suddette quote è tenuta ad erogare al lavoratore un elemento distinto della retribuzione non assorbibile di importo pari ad euro 16,00 lordi, da corrispondere per 14 mensilità e che rientra nella retribuzione, di cui all'articolo 157, fermo restando il diritto del lavoratore al risarcimento del maggior danno subito."
           },
-          "note": "No worker share in this CCNL (unlike TDS). Alternative valid_from = CCNL 2018 signature (exact start not stated in the clause). Art. 186 c. 3 enrols the workers 'dipendenti da aziende dei Settori', ristorazione collettiva included (OCR of p. 17 read on 2026-11-05)."
+          "note": "No worker share in this CCNL (unlike TDS). Alternative valid_from = CCNL 2018 signature (exact start not stated in the clause). Art. 186 c. 3 enrols the workers 'dipendenti da aziende dei Settori', ristorazione collettiva included (OCR of p. 17 read on 2026-11-05).",
+          "transformation": "suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share; an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them."
         }
       }
     ],
@@ -2822,7 +2824,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "233460331e09d133a90558e80470d20c21ea28f4adf373b2c8e6cf90c4392e99",
+    "source_hash": "8fe0128c680a0ce771a19436e4b6e3c0bcae7af77a62e78fbf91c51e0140ac6a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4844,6 +4846,39 @@
         ],
         "findings": [
           "The fine for an unjustified absence stops at the three hours of every fine too, by the general criterion: art. 144 c. 7 a) names those absences among the cases of its own fine and art. 145 c. 2 does not set the cap aside. Level 4 in March 2026, five days: 31.78 before, 28.83 now; six days and more, which had the four hours of the law alone, 28.83 too. Up to four days nothing changes."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-fondo-est-unpaid-leave",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Regulation of Fondo Est, arts. 3, 4.1 and 4.2, on the contribution in a month without pay.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds fondo_est"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondoest.it/public/uploads/2026-11-26/Regolamento-delle-attivit%C3%A0-2027.pdf",
+            "sha256": "813e3b864457858332fa60489b58e3e67d85f7fd5937eca2ce322d7871033e6a"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/2023-06-21/Circ-3-23-Modifiche-Regolamento-Attivit%C3%A0.pdf",
+            "sha256": "84653f4cc7f0b2ee97f6c4b1fd4f4f600793af808bca9ca85cd6efda9b9c28fb"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/files/circolare%202.16%20mod.%20Regolamento%20+%20all..pdf",
+            "sha256": "58d46b88bb99079e1d0bfd7b5c28beda31a75f6845e7040cd77aebe6bd0b5d96"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/files/CIRCOLARE_2_2010%20-%20Versamento%20volontario.pdf",
+            "sha256": "d309e2e86a79c14dce16c49a25df3e3f1e27fce74316fc8879368b822d0858fa"
+          }
+        ],
+        "findings": [
+          "A month of 2026 wholly in an unpaid leave charged the employer 12.0 EUR and the 10% of solidarity. Nothing is due: the regulation suspends the contribution."
         ]
       }
     ],

@@ -3965,7 +3965,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "4ae5b433ed4352935325fc7b61c4b4f2ad485ee613b4818df17dab428390b74d",
+    "source_hash": "edae731f2f58248552ed3e42757b9c90d22678a6e2bf4468a9e9576181419107",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -5989,7 +5989,9 @@
         "permits_hourly": true,
         "hourly_elements": true
       },
-      "banked_overtime": "rol"
+      "banked_overtime": {
+        "bucket": "rol"
+      }
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",

@@ -89,8 +89,8 @@ class ContractualFund(EmployerSubsectors):
         categories: Worker categories it covers, ``None`` for all.
         levels: Level codes it covers, ``None`` for all.
         permanent_only: Whether only permanent workers are covered.
-        apprentices_permanent: Whether an apprentice counts as permanent for
-            ``permanent_only`` (Cooperative sociali art. 28).
+        apprentices_permanent: Whether an apprentice counts as permanent, when
+            the CCNL calls it "a tempo indeterminato" (Cooperative sociali 28).
         fixed_term_opt_in: Fixed terms a ``permanent_only`` fund enrols on
             request (``Employment.fund_opt_ins``); ``None`` for none.
         fixed_term_only: Whether only fixed terms are covered (EBAN 0.60%).
@@ -108,19 +108,17 @@ class ContractualFund(EmployerSubsectors):
             EBM contribution of a firm with or without an internal RLS): the
             employer names the one it pays; none owes the first's element.
         rate_allowances: Codes of the fixed allowances of the level a rate
-            reads besides the base salary: the contingenza of a CCNL whose
-            table lists it apart from the paga base (Commercio Art. 23,
-            "paga base e contingenza").
-        rate_base: ``minimum`` reads the rate on the base salary and the
-            ``rate_allowances``, ``monthly_pay`` on the whole pay of the run.
+            reads besides the base salary, e.g. the contingenza of a CCNL
+            whose table lists it apart from the paga base (Commercio Art. 23).
+        rate_base: ``minimum`` reads the rate on the base salary and
+            ``rate_allowances``, ``monthly_pay`` on the pay of the run.
         employer: Employer share a month.
         reduced_employer: Employer share of a part-timer working at most
             ``reduced_up_to_weekly_hours`` a week, when the fund sets one.
         reduced_up_to_weekly_hours: Weekly hours of the reduced shares.
         employee: Worker share a month, withheld from the pay.
         reduced_employee: Worker share of a part-timer working at most
-            ``reduced_up_to_weekly_hours`` a week, when the fund sets one
-            (Multiservizi art. 66: ONBSI 0.25 EUR each below 20 hours).
+            ``reduced_up_to_weekly_hours`` a week (Multiservizi art. 66).
         extra_months: Whether the shares are due on the extra months too.
         employee_deductible: Whether the worker share leaves the IRPEF base.
         inps_base_share: Share of the shares that enters the INPS base of
@@ -154,11 +152,10 @@ class ContractualFund(EmployerSubsectors):
         alternative_scaled: Whether the element follows the minimo of the
             run (part time, partial month) like the pay it belongs to;
             false when the CCNL owes it in full ("non riproporzionato").
-        charged_in_month: Month the yearly amounts are charged whole (0: none);
-            ``None`` charges them a twelfth a month.
-        charged_in_months: Months the yearly amounts are charged in equal
-            instalments (FIA, impiegati agricoli art. 42: January and June);
-            empty charges them as ``charged_in_month`` says.
+        charged_in_month: Month (1-12, by year; 0: none) the yearly amounts
+            are charged whole; ``None`` for a twelfth a month.
+        charged_in_months: Months of their equal instalments (FIA, impiegati
+            agricoli art. 42: January and June); empty: ``charged_in_month``.
         prior_year_staff: Whether a worker hired in the year is left out.
         enrolment_twelfths: For a fund with ``charged_in_months``: a worker
             hired after 10 January owes, in the month of hiring, as many
@@ -175,6 +172,8 @@ class ContractualFund(EmployerSubsectors):
             every worker joins unless waiving it in writing (FIA,
             impiegati agricoli art. 42, "salvo rinuncia scritta"): the
             worker who has not waived it is named.
+        suspended_in_unpaid_leave: Whether a month wholly in an unpaid leave
+            owes no share of it (``fund.health.suspension.rules``).
         provenance: Source of the clause.
     """
 
@@ -222,6 +221,7 @@ class ContractualFund(EmployerSubsectors):
     enrolment_fee: EnrolmentFee | None = None
     welfare: bool = False
     opt_in_from: date | None = None
+    suspended_in_unpaid_leave: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")

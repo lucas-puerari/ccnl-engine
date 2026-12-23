@@ -61,7 +61,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "Sickness, art. 44: On request, permanent employees hospitalised or requiring treatment for tuberculosis, or with oncological or cardiovascular illness, AIDS or vital-organ transplants, retain the job for an additional 120 days after comporto without any pay. The conditional unpaid retention extension is not modelled; no employer pay is inferred for it. The special carenza treatment for fixed-term contracts of at most four months and for life-saving treatment, hospital stays and pregnancy is not modelled. Ten months of comporto and six months of pay are approximated as 300 and 180 days respectively (30-day engine months)."
+        "text": "Sickness, art. 44: On request, permanent employees hospitalised or requiring treatment for tuberculosis, or with oncological or cardiovascular illness, AIDS or vital-organ transplants, retain the job for an additional 120 days after comporto without any pay. The conditional unpaid retention extension is not modelled; no employer pay is inferred for it. Ten months of comporto and six months of pay are approximated as 300 and 180 days respectively (30-day engine months). Six months of the calendar are 181 to 184 days: counted so, the top-up lasts one to four days more, each with the pay of its working day, 71.63 gross at level 5 (a sickness from 9 January 2026: Wednesday 8 July is day 181). Job kept by a fixed term (nota a verbale I and II, PDF p. 54): half the length of the contract, four months at most, in the calendar year; seasonal staff injured at work (art. 46, chiarimento a verbale, p. 56): four months. They are limits on the job and the text does not stop the pay there: the run pays on while the contract lasts and does not report them; the other reading stops the pay at the limit, 1,464.11 a month at level 5 (March 2026). The advance of the INPS and INAIL indemnities is subject to agreements with them (allegato, II and III, p. 55): the engine advances them. On six working days a week the sick days are counted Monday to Friday at 8 hours: the whole week is the same 40 hours, a single day is 67.58 and not 56.31 at level 5, which shows only where it is not paid in full."
       },
       {
         "kind": "info",
@@ -77,7 +77,7 @@
       },
       {
         "kind": "info",
-        "text": "Seniority: 5 scatti biennali (cadence_months=24, maximum_count=5). Amounts from Art. 36 CCNL PDF page 46: 1SA/1SB=18.07, 1=16.01, 2=13.68, 3=12.13, 4S/4=11.62, 5=11.36, 6=10.58 EUR. PDF confirmed directly from scanned image."
+        "text": "Seniority: 5 scatti biennali (cadence_months=24, maximum_count=5). Amounts from Art. 36 CCNL PDF page 46: 1SA/1SB=18.07, 1=16.01, 2=13.68, 3=12.13, 4S/4=11.62, 5=11.36, 6=10.58 EUR. PDF confirmed directly from scanned image. Art. 36, 2) and 3) (p. 46): on a change of level the increments matured stay at their amount and the next ones are of the new level, up to its maximum; the part of the two years run counts. The caller states them in SeniorityFact.earned and promotion."
       },
       {
         "kind": "info",
@@ -85,11 +85,11 @@
       },
       {
         "kind": "info",
-        "text": "EDR: 10,32 EUR al mese per 13 mensilità, tutti i livelli (art. 83.II, testo firmato 8/10/2024 p. 69: 'euro 10,32 mensili per 13 mensilità'); non entra nella quattordicesima. Le tabelle commerciali con 10,33 non prevalgono sul testo firmato."
+        "text": "EDR: 10,32 EUR al mese per 13 mensilità, tutti i livelli (art. 83.II, testo firmato 8/10/2024 p. 69: 'euro 10,32 mensili per 13 mensilità'); non entra nella quattordicesima. Le tabelle commerciali con 10,33 non prevalgono sul testo firmato. L'altra lettura (art. 37 I, 'retribuzione mensile di fatto', p. 47) lo mette nella quattordicesima: 10,32 euro in più l'anno."
       },
       {
         "kind": "info",
-        "text": "Apprenticeship: apprendistato professionalizzante (Art. 13), under-classification model. Three tracks: L5 (18 months, first half at L6, second half at midpoint L6-L5); L4+L4S (24 months, first half 2 below, second half 1 below); L3 (36 months, first half 2 below, second half 1 below). Higher levels (1SA, 1SB, 1, 2) have no duration specified in Art. 13 and are not modelled. Art. 13 lett. g (CCNL 2024-2027 PDF, p. 22): for the second half the pay of level 6 is 'maggiorato di un importo pari al 50% del differenziale previsto tra il 5° e il 6° livello': the engine pays the mean of the whole monthly pay (minimo, contingenza, EDR) of the two levels."
+        "text": "Apprenticeship: apprendistato professionalizzante (Art. 13), under-classification model. Three tracks: L5 (18 months, first half at L6, second half at midpoint L6-L5); L4 and L4S (24 months, first half at level 6, second half at level 5); L3 (36 months, first half at level 5, second half at level 4): 4 super is a parameter of level 4 and not a level of the count (art. 15 I). Higher levels (1SA, 1SB, 1, 2) have no duration specified in Art. 13 and are not modelled. Art. 13 lett. g (CCNL 2024-2027 PDF, p. 22): for the second half the pay of level 6 is 'maggiorato di un importo pari al 50% del differenziale previsto tra il 5° e il 6° livello': the engine pays the mean of the whole monthly pay (minimo, contingenza, EDR) of the two levels."
       },
       {
         "kind": "source",
@@ -131,11 +131,11 @@
       },
       {
         "kind": "source",
-        "text": "DISCIPLINARY SUSPENSION (art. 62 II c, PDF p. 61): up to three days without pay. The caller states them as an unpaid absence (AbsenceEvent), which does not say its reason: the engine does not check the three days."
+        "text": "DISCIPLINARY SUSPENSION (art. 62 II c, PDF p. 61): 'sospensione dal lavoro e dalla retribuzione fino a tre giorni di effettivo lavoro'. The caller states it as an AbsenceEvent of reason 'disciplinary_suspension': three days at level 5 in March 2026 take 202.73 off. The three days bound what the employer may do, and the caller states a suspension that may be applied: the engine does not check them. Five days would take 337.88, 135.15 too much."
       },
       {
         "kind": "source",
-        "text": "LEAVE (arts. 18, 31, 32; PDF pp. 33, 43-44): the ferie accrue in the probation too, against the words \"non in prova\" of art. 31 I: D.Lgs. 66/2003 art. 10 c. 1 grants \"un periodo annuale di ferie retribuite non inferiore a quattro settimane\" to every \"prestatore di lavoro\". The 64 hours of art. 18 are absorbed by the shorter hours or special schedules of the company (dichiarazione a verbale 3): that agreement is of the company, the engine reads no figure for it. The days of art. 32 of a discontinuous worker on more than 40 hours a week have the hours of his own day; the engine counts 8. Santi Pietro e Paolo is a day of art. 32 for every employer, Rome included, where it is the patron saint's day. A parental leave keeps the days of art. 32 too, which asks for a right to the pay: D.Lgs. 151/2001 art. 34 c. 5, the leave causes no reduction of the \"riposi\". The end of the employment pays the rests and the days left at the hourly quota: the text is silent on it. SILENT POINTS, each with the other reading. (1) A day without pay takes off its share of the working days of the month from the 64 hours (one day of March 2026: 5.33 hours become 5.09); the other reading applies the whole month of point II to the absences too, and the month gives nothing. (2) A day of art. 32 is due when the worker is in service with a right to pay on the festivity itself; the other reading is a twelfth of 32 hours a month. The clause calls the four \"infrasettimanali\": one that falls on a Sunday (29 June 2025, 19 March 2028) gives its 8 hours here, the reading more favourable to the worker; the other reading gives nothing for it, as not a day of the week. (3) The rests and the days of art. 32 left at the end of the employment are paid at the hourly quota of art. 35 II b); the text says so of the ferie alone. The hours of an absence count over the working day of the worker; an absence of an hour stated in no event is not seen."
+        "text": "LEAVE (arts. 18, 31, 32; PDF pp. 33, 43-44): the ferie accrue in the probation too, against the words \"non in prova\" of art. 31 I: D.Lgs. 66/2003 art. 10 c. 1 grants \"un periodo annuale di ferie retribuite non inferiore a quattro settimane\" to every \"prestatore di lavoro\". The 64 hours of art. 18 are absorbed by the shorter hours or special schedules of the company (dichiarazione a verbale 3): that agreement is of the company, the engine reads no figure for it. The days of art. 32 of a discontinuous worker on more than 40 hours a week have the hours of his own day; the engine counts 8. Santi Pietro e Paolo is a day of art. 32 for every employer, Rome included, where it is the patron saint's day. A parental leave keeps the days of art. 32 too, which asks for a right to the pay: D.Lgs. 151/2001 art. 34 c. 5, the leave causes no reduction of the \"riposi\". The end of the employment pays the rests and the days left at the hourly quota: the text is silent on it. SILENT POINTS, each with the other reading. (1) A day without pay takes off its share of the working days of the month from the 64 hours (one day of March 2026: 5.33 hours become 5.09); the other reading applies the whole month of point II to the absences too, and the month gives nothing. (2) A day of art. 32 is due when the worker is in service with a right to pay on the festivity itself; the other reading is a twelfth of 32 hours a month. The clause calls the four \"infrasettimanali\": one that falls on a Sunday (29 June 2025, 19 March 2028) gives its 8 hours here, the reading more favourable to the worker; the other reading gives nothing for it, as not a day of the week. (3) The rests and the days of art. 32 left at the end of the employment are paid at the hourly quota of art. 35 II b); the text says so of the ferie alone. The hours of an absence count over the working day of the worker; an absence of an hour stated in no event is not seen. (4) The months over 15 days that count whole (art. 31 VII) are read for the year of the hire too; the reading that keeps them to the end of the employment ('a questo fine') gives 13.33 hours less in that year at most. Art. 33 II (p. 44): the marriage leave of a fixed term of six months or more is in proportion to the length of the contract, 15 calendar days x months / 12, and a shorter one has none from this clause: the caller states the paid days."
       },
       {
         "kind": "source",
@@ -152,6 +152,18 @@
       {
         "kind": "source",
         "text": "UNION DUES (art. 69 V; PDF p. 64): withheld only on the delegation of the worker (Employment.union_dues_from), at the least share of the clause."
+      },
+      {
+        "kind": "info",
+        "text": "DUTIES, RECALLS, INJURIES AND PERMITS THE CALLER JUDGES (PDF pp. 32, 43, 48, 56, 58, 65). Art. 16 III-IV: the duties of a higher level become the level after three months (levels 1 and 2) or a month and a half (the others), unless they replace an absent worker; periods not continuous add up within twelve months for the passage to level 1 and within six for the others, level 2 included; the quadri pass after six months without a break (art. 15 V): the days are paid at the higher level all along, and the caller states the new level when the passage falls; a passage left out costs 117.27 a month from level 5 to 4 (March 2026). Art. 31 V: who is called back from the ferie has the treatment of the trasferta, stated as a TravelAllowanceEvent (the clause says art. 38; the trasferte are art. 40). Art. 46 V: no pay for an injury the insurer does not admit: the caller states an unpaid absence, not a WorkInjuryEvent, which would pay 368.28 net more for 9 to 20 March 2026 at level 5. Art. 48, note: the study permits are of the fixed terms of more than six months too, not of the shorter ones, whose hours are an unpaid absence (8.45 an hour at level 5): the engine does not check the term. Art. 71 I: the hours of the delegations that negotiate in the province are paid with the month, so no event is due; they are of the pool of the company, an hour a year for each employee and 10% more (VII and note, 'di cui ai precedenti commi'), which the engine does not count. Art. 16 II (p. 32) sets the difference from 'quella massima del predetto livello superiore': towards level 4 the minimo of level 4 is taken, as 4 super is of one closed profile; the reading that takes the higher parameter gives 33.00 more a month (March 2026). Art. 15, II (p. 31): a doctor stays in level 2 for two years at most, then he is of level 1. Art. 15, level 5, note 1 (p. 29): 15 months in the duties of the bagnino at level 6 lead to level 5. The caller states the new level."
+      },
+      {
+        "kind": "info",
+        "text": "LOANS (art. 66, PDF p. 63): the employer takes a loan back 'con ritenute per ogni periodo di paga normalmente corrispondenti al 10% del prestito stesso', in the ways the parties agree. The caller states it as a PersonalWithholding of kind employer_advance with its installment: 100.00 a month for a loan of 1,000.00. The engine does not compare the installment with the 10%, the usual measure and not a limit."
+      },
+      {
+        "kind": "source",
+        "text": "AGREED ALLOWANCES (arts. 50, 52 and 59 II; PDF pp. 58-60): the lodging where there is none, the worker's own vehicle and the operaio's own tools are paid 'una indennità da concordarsi': the CCNL sets no amount and the caller states it as an IndividualElement."
       }
     ]
   },
@@ -324,19 +336,19 @@
               "sha256": "e9d91808f8484356bc9126ac044eb9f55b7edade0f188c7b29a1a209e29ccb95"
             },
             "page": "1-2",
-            "section": "Art. 2(2,5), Art. 3(2,3,3.1); CCNL Art. 77(III, IV, VIII), pp. 67-68",
-            "quote": "è obbligatoria l’iscrizione in relazione ai rapporti di lavoro a tempo indeterminato, compresi gli apprendisti. [...] A decorrere dal 1° gennaio 2025 il contributo annuale è pari a centoquarantaquattro euro (€ 144), di cui centoventi euro a carico del datore di lavoro, per ciascun lavoratore assunto sia a tempo pieno sia a tempo parziale, e ventiquattro euro a carico del lavoratore. [...] la quota a carico del lavoratore, che sarà trattenuta mensilmente dalla retribuzione del dipendente."
+            "section": "Art. 2(2,5), Art. 3(2,3,3.1), Art. 4(4); CCNL Art. 77(III, IV, VIII), pp. 67-68",
+            "quote": "è obbligatoria l’iscrizione in relazione ai rapporti di lavoro a tempo indeterminato, compresi gli apprendisti. [...] A decorrere dal 1° gennaio 2025 il contributo annuale è pari a centoquarantaquattro euro (€ 144), di cui centoventi euro a carico del datore di lavoro, per ciascun lavoratore assunto sia a tempo pieno sia a tempo parziale, e ventiquattro euro a carico del lavoratore. [...] la quota a carico del lavoratore, che sarà trattenuta mensilmente dalla retribuzione del dipendente. [...] Di norma nei periodi di aspettativa non retribuita [...] l'Azienda non ha l'obbligo della contribuzione al Fondo Fontur, salvo che l'Azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti"
           },
-          "transformation": "Accrue the annual EUR 120/24 as EUR 10/2 per ordinary month; the regulation requires one annual advance payment and prorates first-year enrolments, neither of which is represented by this accrual. CCNL Art. 77(VIII), PDF pp. 67-68, provides a EUR 16 gross non-absorbable element for 14 payments when the employer omits fund payments; it enters remuneration under Arts. 82-83. The EUR 15 first-enrolment fee is not a recurring amount and remains a limitation. Art. 77 V (p. 67): 'I contributi saranno versati al Fondo con la periodicità e le modalità stabilite nella regolamentazione dello stesso': the CCNL hands the periodicity of the 10 and 2 EUR of comma IV to the fund regulation, whose 120 and 24 EUR a year are these shares a month (maintainer check of 2026-12-19). A health fund: the employer owes the INPS solidarity contribution of 10% on its share (L. 166/1991 art. 9-bis), as for FONTUR in Turismo.",
+          "transformation": "Accrue the annual EUR 120/24 as EUR 10/2 per ordinary month; the regulation requires one annual advance payment and prorates first-year enrolments, neither of which is represented by this accrual. CCNL Art. 77(VIII), PDF pp. 67-68, provides a EUR 16 gross non-absorbable element for 14 payments when the employer omits fund payments; it enters remuneration under Arts. 82-83. The EUR 15 first-enrolment fee is not a recurring amount and remains a limitation. Art. 77 V (p. 67): 'I contributi saranno versati al Fondo con la periodicità e le modalità stabilite nella regolamentazione dello stesso': the CCNL hands the periodicity of the 10 and 2 EUR of comma IV to the fund regulation, whose 120 and 24 EUR a year are these shares a month (maintainer check of 2026-12-19). A health fund: the employer owes the INPS solidarity contribution of 10% on its share (L. 166/1991 art. 9-bis), as for FONTUR in Turismo. At the end of the employment the fund regulation (art. 3.2) lets the employer withhold the shares paid in advance for the months after it, 12.00 a month: 'e' facolta' dell'Azienda', so the run withholds nothing for permanent staff. A month wholly in an unpaid leave owes no share: regulation art. 4 c. 4 (p. 2), 'Di norma nei periodi di aspettativa non retribuita [...] l'Azienda non ha l'obbligo della contribuzione al Fondo Fontur, salvo che l'Azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti'. LIMIT: the year is paid by 31 January (art. 3 c. 3) and no clause gives an instalment back; a firm that paid it before the leave has borne 11.00 EUR for the month, the solidarity contribution included. The worker's 2.00 is withheld 'mensilmente dalla retribuzione' (c. 3.1) and not from a month without pay; in the other reading it stays a debt, withheld when the pay starts again. OUR READING of the leaves, which the regulation does not list: a parental leave with the INPS indemnity and a sickness past the job protection (CCNL art. 44, point 3 VII, p. 53: 'il rapporto rimane sospeso') are such periods; in the other one the employer owes 11.00 a month. The element of 16.00 (art. 77 VIII) is not paid in a month wholly without pay: it 'rientra nella retribuzione' and follows it. In the other reading a firm that never joined the fund owes 16.00 gross for that month too, as the clause has no exception.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
             "extraction_timestamp": "2026-11-09T23:05:30Z",
             "effective_from": "2025-01-01",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-09T23:05:30Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T16:34:13Z",
             "verification_status": "verified",
-            "review_id": "2026-11-10-ai-terme-funds"
+            "review_id": "2026-12-23-ai-aziende-termali-federterme-recheck-corrections"
           }
         },
         "fixed_term_opt_in": {
@@ -352,7 +364,7 @@
                 "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
                 "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
               },
-              "page": "67",
+              "page": "68",
               "section": "Art. 77 VI - Assistenza sanitaria integrativa",
               "quote": "E' consentita l'iscrizione al Fondo di lavoratrici/lavoratori dipendenti assunti con contratto a tempo determinato di durata iniziale superiore a tre mesi, a condizione che la lavoratrice/il lavoratore ne faccia richiesta per iscritto all'azienda all'atto dell'assunzione, dichiarando di assumere a proprio carico l'intero onere relativo ai periodi dell'anno non lavorati - che sarà pari a quello delle lavoratrici/dei lavoratori assunti a tempo indeterminato - ed autorizzando la trattenuta dei relativi importi dalle competenze di fine rapporto."
             },
@@ -369,7 +381,8 @@
             }
           }
         },
-        "solidarity_rate": "0.1"
+        "solidarity_rate": "0.1",
+        "suspended_in_unpaid_leave": true
       }
     ],
     "seniority_increments": {
@@ -515,6 +528,35 @@
         "note": "Quote read by OCR of a scanned PDF."
       }
     },
+    "accrual_rule_fixed_term": {
+      "comparison": "working_days_26",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+            "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          },
+          "page": "47",
+          "section": "Art. 37 III",
+          "quote": "Per le competenze relative alle retribuzioni differite (13° e 14°), limitatamente alle lavoratrici e ai lavoratori assunti con contratto a tempo determinato, per la determinazione della retribuzione spettante in frazione di mese, si procede alla corresponsione delle quote giornaliere (26esimi) rapportate alla presenza effettiva."
+        },
+        "transformation": "In place of the threshold of II, a month served in part accrues its days from Monday to Saturday over 26; a month served whole a twelfth. 'Presenza effettiva': the days that suspend the accrual are taken off, an absence with pay is kept; the other reading takes it off too, 1/26 of a twelfth a day in a month served in part, 4.69 and 4.66 at level 5 in March 2026. Other readings, for a fixed term of level 5 from 10 January to 20 March 2026 (here 290.95 of 13th and 288.90 of 14th): the rounding of II for a fixed term too, as III does not say 'in deroga', 366.03 and 363.45, more favourable to the worker and not taken because III, written 'limitatamente' for the fixed terms and their 'frazione di mese', would rule only the fractions of 15 days or fewer; the calendar days over 26, 319.10 and 316.85; the days from Monday to Friday, 262.79 and 260.94.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T10:39:05Z",
+          "effective_from": "2024-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T10:39:05Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-aziende-termali-federterme-fixed-term-ratei"
+        }
+      }
+    },
     "parental_leave_accrual": {
       "kinds": [
         "fourteenth"
@@ -598,16 +640,16 @@
           "section": "Art. 38",
           "quote": "Alle lavoratrici ed ai lavoratori assunti a tempo determinato in relazione alla stagione termale viene corrisposto, contestualmente al trattamento di fine rapporto, un importo commisurato come segue: - 1°, 2° e 3° livello: Euro 8,52 per ogni mese di durata del rapporto di lavoro. - 4° S, 4°, 5° e 6° livello: Euro 5,68 per ogni mese di durata del rapporto di lavoro. III. Quando si debba determinare il premio spettante in frazione di mese, si procede alla corresponsione delle quote giornaliere (26 esimi) rapportate alla presenza effettiva. IV. Il predetto importo non sarà considerato utile ai fini della determinazione dei vari istituti, legali e contrattuali né del trattamento di fine rapporto."
         },
-        "transformation": "The amount of the level for each calendar month of the contract, a fraction of a month by its days from Monday to Saturday over 26. The quadri of 1SA and 1SB are not named and are paid none. Readings, with the other one at level 5. The months are those of the calendar: from 15 October to 20 March 4 months and 32 days, 29.71; counted from the day of the hire they are 5 months and 5 days, 29.49. Point III speaks of 'presenza effettiva': the days of the part months are those of the contract, and an absence among them is not taken off; the other reading takes off 5.68 / 26 = 0.22 a day.",
+        "transformation": "The amount of the level for each calendar month of the contract, a fraction of a month by its days from Monday to Saturday over 26. The quadri of 1SA and 1SB are not named and are paid none. Readings, with the other one at level 5. The months are those of the calendar: from 15 October to 20 March 4 months and 32 days, 29.71; counted from the day of the hire they are 5 months and 5 days, 29.49. Point III speaks of 'presenza effettiva': the days of the part months are those of the contract, less the absences without pay stated on the run that closes it, 5.68 / 26 = 0.22 each. An absence with pay is kept; the other reading takes it off too, 0.22 a day.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T05:18:16Z",
+          "extraction_timestamp": "2026-12-23T10:29:26Z",
           "effective_from": "2024-10-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T05:18:16Z",
+          "verified_at": "2026-12-23T10:29:26Z",
           "verification_status": "verified",
-          "review_id": "2026-12-23-ai-aziende-termali-federterme-pay-items"
+          "review_id": "2026-12-23-ai-aziende-termali-federterme-monthly-pay-and-leaves"
         }
       }
     },
@@ -637,7 +679,7 @@
                     "section": "Art. 23-bis, III and V",
                     "quote": "La prestazione lavorativa giornaliera non potrà essere di durata inferiore a quattro ore, non frazionabili. [...] Il compenso orario lordo omnicomprensivo è fissato nelle misure di cui alla seguente tabella: livello 4° e 4° super 14,10; 5° 13,55; 6° 12,45"
                   },
-                  "transformation": "Role extra: the all-inclusive hour of the level; a service is of four hours at least.",
+                  "transformation": "Role extra: the all-inclusive hour of the level; a service is of four hours at least. The surroga of the title has the same pay: the role is extra for it too. A hire is of three days at most (I), which the engine does not check.",
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
@@ -676,7 +718,7 @@
                     "section": "Art. 23-bis, III and V",
                     "quote": "La prestazione lavorativa giornaliera non potrà essere di durata inferiore a quattro ore, non frazionabili. [...] Il compenso orario lordo omnicomprensivo è fissato nelle misure di cui alla seguente tabella: livello 4° e 4° super 14,10; 5° 13,55; 6° 12,45"
                   },
-                  "transformation": "Role extra: the all-inclusive hour of the level; a service is of four hours at least.",
+                  "transformation": "Role extra: the all-inclusive hour of the level; a service is of four hours at least. The surroga of the title has the same pay: the role is extra for it too. A hire is of three days at most (I), which the engine does not check.",
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
@@ -715,7 +757,7 @@
                     "section": "Art. 23-bis, III and V",
                     "quote": "La prestazione lavorativa giornaliera non potrà essere di durata inferiore a quattro ore, non frazionabili. [...] Il compenso orario lordo omnicomprensivo è fissato nelle misure di cui alla seguente tabella: livello 4° e 4° super 14,10; 5° 13,55; 6° 12,45"
                   },
-                  "transformation": "Role extra: the all-inclusive hour of the level; a service is of four hours at least.",
+                  "transformation": "Role extra: the all-inclusive hour of the level; a service is of four hours at least. The surroga of the title has the same pay: the role is extra for it too. A hire is of three days at most (I), which the engine does not check.",
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
@@ -754,7 +796,7 @@
                     "section": "Art. 23-bis, III and V",
                     "quote": "La prestazione lavorativa giornaliera non potrà essere di durata inferiore a quattro ore, non frazionabili. [...] Il compenso orario lordo omnicomprensivo è fissato nelle misure di cui alla seguente tabella: livello 4° e 4° super 14,10; 5° 13,55; 6° 12,45"
                   },
-                  "transformation": "Role extra: the all-inclusive hour of the level; a service is of four hours at least.",
+                  "transformation": "Role extra: the all-inclusive hour of the level; a service is of four hours at least. The surroga of the title has the same pay: the role is extra for it too. A hire is of three days at most (I), which the engine does not check.",
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
@@ -830,7 +872,7 @@
     {
       "code": "6",
       "order": 1,
-      "description": "Lavoratori con mansioni elementari e di semplice attesa o custodia",
+      "description": "Lavoratori con mansioni che richiedono attitudini e conoscenze conseguibili con breve tirocinio",
       "base_salary": {
         "periods": [
           {
@@ -1707,7 +1749,7 @@
     {
       "code": "4S",
       "order": 4,
-      "description": "Lavoratori specializzati con specifiche capacità superiori (4° Super)",
+      "description": "4° livello, parametro superiore: massofisioterapia, con il diploma del corso biennale (profilo tassativo)",
       "base_salary": {
         "periods": [
           {
@@ -3493,7 +3535,7 @@
           "section": "Art. 13 lett. g",
           "quote": "maggiorato di un importo pari al 50% del differenziale previsto tra il 5° e il 6° livello"
         },
-        "transformation": "The second half pays level 6 plus half the gap to level 5, that is the mean of the whole monthly pay (minimo, contingenza, EDR) of the two levels.",
+        "transformation": "The second half pays level 6 plus half the gap to level 5, that is the mean of the whole monthly pay (minimo, contingenza, EDR) of the two levels. The clause speaks of 'trattamento economico' and of the 'differenziale previsto tra il 5° e il 6° livello'; the reading on the minimo alone gives 1.21 less a month (March 2026).",
         "extraction": {
           "method": "manual",
           "extraction_timestamp": "2026-09-12T00:00:00",
@@ -3504,9 +3546,8 @@
     },
     {
       "type": "under_classification",
-      "name": "L4-L4S-terme-24m",
+      "name": "L4-terme-24m",
       "destination_levels": [
-        "4S",
         "4"
       ],
       "periods": [
@@ -3520,7 +3561,78 @@
           "months_until": null,
           "levels_below": 1
         }
-      ]
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+            "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          },
+          "page": "22-23",
+          "section": "Art. 13 II b and h",
+          "quote": "livello di inquadramento durata in mesi [...] 3 36 [...] 4 e 4 super 24 [...] h) all’apprendista che al termine della formazione verrà inquadrato nei restanti livelli spetta un inquadramento di due livelli inferiori rispetto a quello finale per la prima metà del periodo di formazione prevista e di un livello inferiore per la restante metà"
+        },
+        "transformation": "4 super is the higher parameter of level 4 and not a level: art. 15 I (PDF p. 24) counts '7 livelli e 9 parametri retributivi', p. 27 names it '4° livello, Parametro superiore' for one 'profilo tassativo', p. 32 'parametro superiore del livello 4°', and art. 13 II b puts '4 e 4 super' in one row. Towards level 4: level 6, then level 5.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T10:29:26Z",
+          "effective_from": "2024-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T10:29:26Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-aziende-termali-federterme-monthly-pay-and-leaves"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "L4S-terme-24m",
+      "destination_levels": [
+        "4S"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 3
+        },
+        {
+          "months_from": 12,
+          "months_until": null,
+          "levels_below": 2
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+            "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          },
+          "page": "22-23",
+          "section": "Art. 13 II b and h",
+          "quote": "livello di inquadramento durata in mesi [...] 3 36 [...] 4 e 4 super 24 [...] h) all’apprendista che al termine della formazione verrà inquadrato nei restanti livelli spetta un inquadramento di due livelli inferiori rispetto a quello finale per la prima metà del periodo di formazione prevista e di un livello inferiore per la restante metà"
+        },
+        "transformation": "4 super is the higher parameter of level 4 and not a level: art. 15 I (PDF p. 24) counts '7 livelli e 9 parametri retributivi', p. 27 names it '4° livello, Parametro superiore' for one 'profilo tassativo', p. 32 'parametro superiore del livello 4°', and art. 13 II b puts '4 e 4 super' in one row. Towards 4 super the levels are those of level 4, 6 and then 5: three and two rows of the table of art. 82 below. The other reading, 4 super as a level of its own for the column 'Livelli' of art. 82 (p. 69), pays level 5 and then level 4: 117.62 more a month in the first half and 117.27 in the second (March 2026).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T10:29:26Z",
+          "effective_from": "2024-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T10:29:26Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-aziende-termali-federterme-monthly-pay-and-leaves"
+        }
+      }
     },
     {
       "type": "under_classification",
@@ -3532,14 +3644,40 @@
         {
           "months_from": 0,
           "months_until": 18,
-          "levels_below": 2
+          "levels_below": 3
         },
         {
           "months_from": 18,
           "months_until": null,
-          "levels_below": 1
+          "levels_below": 2
         }
-      ]
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+            "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          },
+          "page": "22-23",
+          "section": "Art. 13 II b and h",
+          "quote": "livello di inquadramento durata in mesi [...] 3 36 [...] 4 e 4 super 24 [...] h) all’apprendista che al termine della formazione verrà inquadrato nei restanti livelli spetta un inquadramento di due livelli inferiori rispetto a quello finale per la prima metà del periodo di formazione prevista e di un livello inferiore per la restante metà"
+        },
+        "transformation": "4 super is the higher parameter of level 4 and not a level: art. 15 I (PDF p. 24) counts '7 livelli e 9 parametri retributivi', p. 27 names it '4° livello, Parametro superiore' for one 'profilo tassativo', p. 32 'parametro superiore del livello 4°', and art. 13 II b puts '4 e 4 super' in one row. Towards level 3: level 5, then level 4: three and two rows of the table of art. 82 below. The other reading, 4 super as a level of its own for the column 'Livelli' of art. 82 (p. 69), pays level 4 and then 4 super: 117.27 more a month in the first half and 33.15 in the second (March 2026).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T10:29:26Z",
+          "effective_from": "2024-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T10:29:26Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-aziende-termali-federterme-monthly-pay-and-leaves"
+        }
+      }
     }
   ],
   "ruleset": {
@@ -3548,7 +3686,7 @@
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "c41d6ff8feeb6e07e7a569d964ce5fdbbd2853427d75108fc411f6ffdb289ace",
+    "source_hash": "005088b49f51909252efaf90889fbe3956a8c85fa10d3b248a444a93f8821b0a",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -3796,7 +3934,7 @@
           "section": "Art. 44, points 3 II-V and 4 I-II",
           "quote": "Cesseranno per l’Azienda gli obblighi della conservazione del posto qualora il dipendente raggiunga, in complesso, nell’arco di un biennio, anche in caso di diverse malattie, il limite massimo di 10 mesi. [...] l’azienda integrerà l’indennità corrisposta dall'INPS fino al 100% della retribuzione netta dal quarto giorno di malattia fino a sei mesi. [...] a) al 100% limitatamente ai primi due eventi di malattia; b) al 66% per il terzo evento di malattia; c) al 50% per il quarto evento di malattia [...] d) dal quinto evento di malattia in poi: 1. per il primo e secondo giorno, l’azienda non corrisponderà alcuna retribuzione e/o integrazione; 2. peril terzo giorno l'azienda corrisponderà il 50% della retribuzione netta. [...] IV. L'integrazione di cui al precedente comma I è sempre corrisposta nella misura del 100% anche per i primi tre giorni di malattia a tutte la lavoratrici e tutti i lavoratori che svolgono le c.d. ‘terapie salvavita’, nel caso di ricovero ospedaliero e per gli eventi morbosi delle lavoratrici verificatisi durante il periodo di gravidanza. [...] III. Alle lavoratrici/ai lavoratori assunti con contratto di lavoro a tempo determinato con durata pari o inferiore a quattro mesi, l’integrazione di cui al precedente comma II è corrisposta nelle misura del 100% limitatamente ai primi due eventi di malattia, mentre dal terzo evento di malattia in poi si applica unicamente quanto previsto dalla lettera d) dello stesso comma."
         },
-        "transformation": "Sum illness days in a rolling 24-month window. Convert the contractual 10-month comporto to 300 days and the six-month employer integration limit to 180 days using the engine's 30-day month convention. The episode limit is also set to 300 days. Apply net-basis INPS top-up to 100% from day four, and zero employer top-up from month seven. Count calendar-year events for carenza at 100%, 100%, 66%, 50%, then 0% on waiting days one and two and 50% on waiting day three. The requested diagnosis-qualified 120-day extension is unpaid and is not represented as a payable period. Point IV (life-saving therapy, hospital stay, pregnancy) is SicknessEpisode.short_absence_exempt: such an episode is paid in full and, on the worker-favourable reading, does not raise the event count. Point III (fixed term of four months or less: letter d from the third event) is not modelled: those contracts get the ordinary event rates. Art. 44 point 4 c. III: a contract of up to four months has nothing for the first two days and 50% for the third from its third event (carenza_by_event.short_term_months).",
+        "transformation": "Sum illness days in a rolling 24-month window. Convert the contractual 10-month comporto to 300 days and the six-month employer integration limit to 180 days using the engine's 30-day month convention. The episode limit is also set to 300 days. Apply net-basis INPS top-up to 100% from day four, and zero employer top-up from month seven. Count calendar-year events for carenza at 100%, 100%, 66%, 50%, then 0% on waiting days one and two and 50% on waiting day three. The requested diagnosis-qualified 120-day extension is unpaid and is not represented as a payable period. Point IV (life-saving therapy, hospital stay, pregnancy) is SicknessEpisode.short_absence_exempt: such an episode is paid in full and, on the worker-favourable reading, does not raise the event count. Art. 44 point 4 c. III: a contract of up to four months has nothing for the first two days and 50% for the third from its third event (carenza_by_event.short_term_months). The other reading of point IV counts the exempt episode as an event: after one, the second ordinary event of three days is paid 133.80 and not 202.73 at level 5 (March 2026).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -3856,7 +3994,7 @@
             "section": "Art. 44, points 3 II-V and 4 I-II",
             "quote": "Cesseranno per l’Azienda gli obblighi della conservazione del posto qualora il dipendente raggiunga, in complesso, nell’arco di un biennio, anche in caso di diverse malattie, il limite massimo di 10 mesi. [...] l’azienda integrerà l’indennità corrisposta dall'INPS fino al 100% della retribuzione netta dal quarto giorno di malattia fino a sei mesi. [...] a) al 100% limitatamente ai primi due eventi di malattia; b) al 66% per il terzo evento di malattia; c) al 50% per il quarto evento di malattia [...] d) dal quinto evento di malattia in poi: 1. per il primo e secondo giorno, l’azienda non corrisponderà alcuna retribuzione e/o integrazione; 2. peril terzo giorno l'azienda corrisponderà il 50% della retribuzione netta. [...] IV. L'integrazione di cui al precedente comma I è sempre corrisposta nella misura del 100% anche per i primi tre giorni di malattia a tutte la lavoratrici e tutti i lavoratori che svolgono le c.d. ‘terapie salvavita’, nel caso di ricovero ospedaliero e per gli eventi morbosi delle lavoratrici verificatisi durante il periodo di gravidanza. [...] III. Alle lavoratrici/ai lavoratori assunti con contratto di lavoro a tempo determinato con durata pari o inferiore a quattro mesi, l’integrazione di cui al precedente comma II è corrisposta nelle misura del 100% limitatamente ai primi due eventi di malattia, mentre dal terzo evento di malattia in poi si applica unicamente quanto previsto dalla lettera d) dello stesso comma."
           },
-          "transformation": "Sum illness days in a rolling 24-month window. Convert the contractual 10-month comporto to 300 days and the six-month employer integration limit to 180 days using the engine's 30-day month convention. The episode limit is also set to 300 days. Apply net-basis INPS top-up to 100% from day four, and zero employer top-up from month seven. Count calendar-year events for carenza at 100%, 100%, 66%, 50%, then 0% on waiting days one and two and 50% on waiting day three. The requested diagnosis-qualified 120-day extension is unpaid and is not represented as a payable period. Point IV (life-saving therapy, hospital stay, pregnancy) is SicknessEpisode.short_absence_exempt: such an episode is paid in full and, on the worker-favourable reading, does not raise the event count. Point III (fixed term of four months or less: letter d from the third event) is not modelled: those contracts get the ordinary event rates. Art. 44 point 4 c. III: a contract of up to four months has nothing for the first two days and 50% for the third from its third event (carenza_by_event.short_term_months).",
+          "transformation": "Sum illness days in a rolling 24-month window. Convert the contractual 10-month comporto to 300 days and the six-month employer integration limit to 180 days using the engine's 30-day month convention. The episode limit is also set to 300 days. Apply net-basis INPS top-up to 100% from day four, and zero employer top-up from month seven. Count calendar-year events for carenza at 100%, 100%, 66%, 50%, then 0% on waiting days one and two and 50% on waiting day three. The requested diagnosis-qualified 120-day extension is unpaid and is not represented as a payable period. Point IV (life-saving therapy, hospital stay, pregnancy) is SicknessEpisode.short_absence_exempt: such an episode is paid in full and, on the worker-favourable reading, does not raise the event count. Art. 44 point 4 c. III: a contract of up to four months has nothing for the first two days and 50% for the third from its third event (carenza_by_event.short_term_months). The other reading of point IV counts the exempt episode as an event: after one, the second ordinary event of three days is paid 133.80 and not 202.73 at level 5 (March 2026).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -4145,16 +4283,16 @@
               "section": "Art. 24, X",
               "quote": "Non si considera festivo il lavoro prestato nei giorni di domenica da lavoratrici/lavoratori che godono del riposo settimanale compensativo in altro giorno della settimana a norma di legge. A tali lavoratrici/lavoratori sarà corrisposta una indennità in cifra fissa pari al 10% della quota oraria della paga base e della contingenza per ciascuna ora di lavoro ordinario effettivamente prestato di domenica."
             },
-            "transformation": "Domenica ordinaria con riposo settimanale compensativo in altro giorno: indennità per ogni ora lavorata, calcolata solo su paga base e contingenza. Hours within the normal schedule the monthly pay covers: only the supplement is due.",
+            "transformation": "Domenica ordinaria con riposo settimanale compensativo in altro giorno: indennità per ogni ora lavorata, calcolata solo su paga base e contingenza. Hours within the normal schedule the monthly pay covers: only the supplement is due. Ordinary hours of that Sunday worked at night take this 10% beside the night premium of row 5 or 8: c. XIII ('Le predette percentuali di maggiorazione non sono cumulabili') follows the table, and c. X calls this an 'indennità in cifra fissa'. The text does not settle it: the reading favourable to the worker is kept. In the other one the night premium absorbs the 10%: 7.25 EUR less for eight hours of an operaio of level 4 in March 2026.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-11-28T00:00:00Z",
               "effective_from": "2024-10-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-28T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:55:00Z",
               "verification_status": "verified",
-              "review_id": "2026-11-28-ai-aziende-termali-federterme-time-supplements"
+              "review_id": "2026-12-23-ai-aziende-termali-federterme-recheck-corrections"
             }
           }
         },
@@ -4352,7 +4490,7 @@
           "section": "Art. 24, XII; orario settimanale: art. 18, punto 1 (p. 32)",
           "quote": "Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile (e cioè minimo tabellare, eventuale superminimo, eventuali scatti di anzianità ed eventuale terzo elemento) più la contingenza."
         },
-        "transformation": "The plain hour is the monthly pay, the EDR of art. 83 included, over 173.33: c. XII sets the base of the percentages only. They are measured on its closed list, minimo, scatti and contingenza (premium_base of each overtime band, base of each supplement band), which does not name the EDR. The 6.5% of art. 25 is on the whole retribuzione.",
+        "transformation": "The plain hour is the monthly pay, the EDR of art. 83 included, over 173.33: c. XII sets the base of the percentages only. They are measured on its closed list, minimo, scatti and contingenza (premium_base of each overtime band, base of each supplement band), which does not name the EDR. The 6.5% of art. 25 is on the whole retribuzione. The other reading takes the EDR for the 'eventuale terzo elemento' and puts it in the base: 0.24 EUR more for ten hours at 40%. Art. 83 II gives the EDR to every worker under a name of its own.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -4422,19 +4560,19 @@
                 "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
               },
               "page": "40-41",
-              "section": "Art. 24, tabella (operai e intermedi | impiegati) e comma XII",
-              "quote": "1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
+              "section": "Art. 24, comma X, tabella (operai e intermedi | impiegati) e comma XII",
+              "quote": "Non si considera festivo il lavoro prestato nei giorni di domenica da lavoratrici/lavoratori che godono del riposo settimanale compensativo in altro giorno della settimana a norma di legge. [...] 1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
             },
-            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The overtime of the turnisti after a night shift (50%) is not modelled.",
+            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The overtime of a Sunday with the weekly rest on another day is of this row too (c. X).",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-04T00:00:00Z",
               "effective_from": "2024-10-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:30:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-termali-overtime-absence"
+              "review_id": "2026-12-23-ai-aziende-termali-federterme-recheck-corrections"
             }
           }
         },
@@ -4498,7 +4636,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night"
+            "night",
+            "night_holiday"
           ],
           "premium_base": "minimo_anzianita_e_contingenza",
           "categories": [
@@ -4515,19 +4654,19 @@
                 "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
               },
               "page": "40-41",
-              "section": "Art. 24, tabella (operai e intermedi | impiegati) e comma XII",
-              "quote": "1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
+              "section": "Art. 24, comma X, tabella (operai e intermedi | impiegati) e comma XII",
+              "quote": "Non si considera festivo il lavoro prestato nei giorni di domenica da lavoratrici/lavoratori che godono del riposo settimanale compensativo in altro giorno della settimana a norma di legge. [...] 1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
             },
-            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The night overtime a turnista adds to a night shift of 8 hours takes row 9 (OT_NOTTURNO_TURNISTI), any other this row.",
+            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The night overtime a turnista adds to a night shift of 8 hours takes row 9 (OT_NOTTURNO_TURNISTI), any other this row. The night overtime of the first 8 hours worked on a holiday or on the rest day is of this row too: row 7 is '(oltre le 8 ore)', and the higher of the rows absorbs the others (c. XIII). The overtime of a Sunday with the weekly rest on another day is of this row too (c. X).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-22T21:47:00Z",
               "effective_from": "2024-10-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-22T21:47:00Z",
+              "verified_at": "2026-12-23T15:30:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-22-ai-termali-night-overtime-turnisti"
+              "review_id": "2026-12-23-ai-aziende-termali-federterme-recheck-corrections"
             }
           }
         },
@@ -4545,7 +4684,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night"
+            "night",
+            "night_holiday"
           ],
           "premium_base": "minimo_anzianita_e_contingenza",
           "categories": [
@@ -4563,19 +4703,19 @@
                 "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
               },
               "page": "40-41",
-              "section": "Art. 24, tabella (operai e intermedi | impiegati) e comma XII",
-              "quote": "1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
+              "section": "Art. 24, comma X, tabella (operai e intermedi | impiegati) e comma XII",
+              "quote": "Non si considera festivo il lavoro prestato nei giorni di domenica da lavoratrici/lavoratori che godono del riposo settimanale compensativo in altro giorno della settimana a norma di legge. [...] 1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
             },
-            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The night overtime a turnista adds to a night shift of 8 hours takes row 9 (OT_NOTTURNO_TURNISTI), any other this row.",
+            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The night overtime a turnista adds to a night shift of 8 hours takes row 9 (OT_NOTTURNO_TURNISTI), any other this row. The night overtime of the first 8 hours worked on a holiday or on the rest day is of this row too: row 7 is '(oltre le 8 ore)', and the higher of the rows absorbs the others (c. XIII). The overtime of a Sunday with the weekly rest on another day is of this row too (c. X).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-22T21:47:00Z",
               "effective_from": "2024-10-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-22T21:47:00Z",
+              "verified_at": "2026-12-23T15:30:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-22-ai-termali-night-overtime-turnisti"
+              "review_id": "2026-12-23-ai-aziende-termali-federterme-recheck-corrections"
             }
           }
         },
@@ -4613,7 +4753,7 @@
               "section": "Art. 24, tabella (operai e intermedi | impiegati) e comma XII",
               "quote": "1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
             },
-            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The overtime of the turnisti after a night shift (50%) is not modelled.",
+            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -4661,7 +4801,7 @@
               "section": "Art. 24, tabella (operai e intermedi | impiegati) e comma XII",
               "quote": "1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
             },
-            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The overtime of the turnisti after a night shift (50%) is not modelled.",
+            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -4676,7 +4816,7 @@
         },
         {
           "code": "OT_FESTIVO_OPERAI",
-          "description": "Straordinario di domenica o nel riposo compensativo, operai e intermedi",
+          "description": "Straordinario nel giorno di riposo settimanale, operai e intermedi",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -4688,7 +4828,6 @@
             ]
           },
           "applies_to_kinds": [
-            "sunday",
             "rest_day"
           ],
           "premium_base": "minimo_anzianita_e_contingenza",
@@ -4706,25 +4845,25 @@
                 "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
               },
               "page": "40-41",
-              "section": "Art. 24, tabella (operai e intermedi | impiegati) e comma XII",
-              "quote": "1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
+              "section": "Art. 24, comma X, tabella (operai e intermedi | impiegati) e comma XII",
+              "quote": "Non si considera festivo il lavoro prestato nei giorni di domenica da lavoratrici/lavoratori che godono del riposo settimanale compensativo in altro giorno della settimana a norma di legge. [...] 1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
             },
-            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The overtime of the turnisti after a night shift (50%) is not modelled.",
+            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The Sunday of a worker who rests on another day is not lavoro festivo (c. X): its overtime (kinds sunday and night_sunday) takes row 1, 40%, or row 6, 55% / 65%. Overtime on the day of the weekly rest is stated as rest_day, and as night_holiday at night.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-04T00:00:00Z",
               "effective_from": "2024-10-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:30:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-termali-overtime-absence"
+              "review_id": "2026-12-23-ai-aziende-termali-federterme-recheck-corrections"
             }
           }
         },
         {
           "code": "OT_FESTIVO_IMPIEGATI",
-          "description": "Straordinario di domenica o nel riposo compensativo, impiegati",
+          "description": "Straordinario nel giorno di riposo settimanale, impiegati",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -4736,7 +4875,6 @@
             ]
           },
           "applies_to_kinds": [
-            "sunday",
             "rest_day"
           ],
           "premium_base": "minimo_anzianita_e_contingenza",
@@ -4755,19 +4893,19 @@
                 "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
               },
               "page": "40-41",
-              "section": "Art. 24, tabella (operai e intermedi | impiegati) e comma XII",
-              "quote": "1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
+              "section": "Art. 24, comma X, tabella (operai e intermedi | impiegati) e comma XII",
+              "quote": "Non si considera festivo il lavoro prestato nei giorni di domenica da lavoratrici/lavoratori che godono del riposo settimanale compensativo in altro giorno della settimana a norma di legge. [...] 1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
             },
-            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The overtime of the turnisti after a night shift (50%) is not modelled.",
+            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The Sunday of a worker who rests on another day is not lavoro festivo (c. X): its overtime (kinds sunday and night_sunday) takes row 1, 40%, or row 6, 55% / 65%. Overtime on the day of the weekly rest is stated as rest_day, and as night_holiday at night.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-04T00:00:00Z",
               "effective_from": "2024-10-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:30:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-termali-overtime-absence"
+              "review_id": "2026-12-23-ai-aziende-termali-federterme-recheck-corrections"
             }
           }
         },
@@ -4785,7 +4923,6 @@
             ]
           },
           "applies_to_kinds": [
-            "sunday",
             "rest_day"
           ],
           "premium_base": "minimo_anzianita_e_contingenza",
@@ -4805,19 +4942,19 @@
                 "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
               },
               "page": "40-41",
-              "section": "Art. 24, tabella (operai e intermedi | impiegati) e comma XII",
-              "quote": "1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
+              "section": "Art. 24, comma X, tabella (operai e intermedi | impiegati) e comma XII",
+              "quote": "Non si considera festivo il lavoro prestato nei giorni di domenica da lavoratrici/lavoratori che godono del riposo settimanale compensativo in altro giorno della settimana a norma di legge. [...] 1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
             },
-            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The overtime of the turnisti after a night shift (50%) is not modelled. The 8 hours are the hours worked on the rest day (row 2 of the table, 'Lavoro festivo'), not overtime hours (daily_count worked): on the weekly rest day they are the holiday work and the earlier overtime of the date, which place this tier. The Sunday of a worker who rests on another day is not lavoro festivo (c. X): its overtime is stated as WEEKDAY; stated as SUNDAY it takes row 2 and this tier is reported (overtime_tier_not_applied).",
+            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The 8 hours are the hours worked on the rest day (row 2 of the table, 'Lavoro festivo'), not overtime hours (daily_count worked): on the weekly rest day they are the holiday work and the earlier overtime of the date, which place this tier. The Sunday of a worker who rests on another day is not lavoro festivo (c. X): its overtime (kinds sunday and night_sunday) takes row 1, 40%, or row 6, 55% / 65%. Overtime on the day of the weekly rest is stated as rest_day, and as night_holiday at night.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-22T21:02:28Z",
               "effective_from": "2024-10-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-22T21:02:28Z",
+              "verified_at": "2026-12-23T15:30:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-22-ai-aziende-termali-federterme-daily-hours-worked"
+              "review_id": "2026-12-23-ai-aziende-termali-federterme-recheck-corrections"
             }
           }
         },
@@ -4835,7 +4972,6 @@
             ]
           },
           "applies_to_kinds": [
-            "sunday",
             "rest_day"
           ],
           "premium_base": "minimo_anzianita_e_contingenza",
@@ -4856,19 +4992,19 @@
                 "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
               },
               "page": "40-41",
-              "section": "Art. 24, tabella (operai e intermedi | impiegati) e comma XII",
-              "quote": "1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
+              "section": "Art. 24, comma X, tabella (operai e intermedi | impiegati) e comma XII",
+              "quote": "Non si considera festivo il lavoro prestato nei giorni di domenica da lavoratrici/lavoratori che godono del riposo settimanale compensativo in altro giorno della settimana a norma di legge. [...] 1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
             },
-            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The overtime of the turnisti after a night shift (50%) is not modelled. The 8 hours are the hours worked on the rest day (row 2 of the table, 'Lavoro festivo'), not overtime hours (daily_count worked): on the weekly rest day they are the holiday work and the earlier overtime of the date, which place this tier. The Sunday of a worker who rests on another day is not lavoro festivo (c. X): its overtime is stated as WEEKDAY; stated as SUNDAY it takes row 2 and this tier is reported (overtime_tier_not_applied).",
+            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The 8 hours are the hours worked on the rest day (row 2 of the table, 'Lavoro festivo'), not overtime hours (daily_count worked): on the weekly rest day they are the holiday work and the earlier overtime of the date, which place this tier. The Sunday of a worker who rests on another day is not lavoro festivo (c. X): its overtime (kinds sunday and night_sunday) takes row 1, 40%, or row 6, 55% / 65%. Overtime on the day of the weekly rest is stated as rest_day, and as night_holiday at night.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-22T21:02:28Z",
               "effective_from": "2024-10-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-22T21:02:28Z",
+              "verified_at": "2026-12-23T15:30:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-22-ai-aziende-termali-federterme-daily-hours-worked"
+              "review_id": "2026-12-23-ai-aziende-termali-federterme-recheck-corrections"
             }
           }
         },
@@ -4886,8 +5022,7 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday",
-            "night_sunday"
+            "night_holiday"
           ],
           "premium_base": "minimo_anzianita_e_contingenza",
           "provenance": {
@@ -4901,21 +5036,23 @@
                 "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
               },
               "page": "40-41",
-              "section": "Art. 24, tabella (operai e intermedi | impiegati) e comma XII",
-              "quote": "1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
+              "section": "Art. 24, comma X, tabella (operai e intermedi | impiegati) e comma XII",
+              "quote": "Non si considera festivo il lavoro prestato nei giorni di domenica da lavoratrici/lavoratori che godono del riposo settimanale compensativo in altro giorno della settimana a norma di legge. [...] 1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
             },
-            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The overtime of the turnisti after a night shift (50%) is not modelled.",
+            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. Row 7: 'Lavoro straordinario festivo notturno (oltre le 8 ore)': the 8 hours are those worked on the day, as in row 3 (the caller states them for a holiday in OvertimeEvent.daily_hours_before). Before them the row of the night overtime, 55% or 65%. The Sunday of a worker who rests on another day is not lavoro festivo (c. X): its overtime (kinds sunday and night_sunday) takes row 1, 40%, or row 6, 55% / 65%. Overtime on the day of the weekly rest is stated as rest_day, and as night_holiday at night. Row 7 is read for the holidays of art. 30 I too ('giorni festivi'). In the other reading lavoro festivo is the weekly rest alone (c. IX) and a holiday on another day stays at row 6 past 8 hours: two hours of level 4 in March 2026, 8.16 less for an operaio and 6.35 for an impiegato.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-04T00:00:00Z",
               "effective_from": "2024-10-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:30:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-termali-overtime-absence"
+              "review_id": "2026-12-23-ai-aziende-termali-federterme-recheck-corrections"
             }
-          }
+          },
+          "hour_threshold_per_day": 8,
+          "daily_count": "worked"
         },
         {
           "code": "OT_NOTTURNO_INTERMEDI",
@@ -4931,7 +5068,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night"
+            "night",
+            "night_holiday"
           ],
           "premium_base": "minimo_anzianita_e_contingenza",
           "levels": [
@@ -4950,19 +5088,19 @@
                 "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
               },
               "page": "40-41",
-              "section": "Art. 24, tabella (operai e intermedi | impiegati) e comma XII",
-              "quote": "1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
+              "section": "Art. 24, comma X, tabella (operai e intermedi | impiegati) e comma XII",
+              "quote": "Non si considera festivo il lavoro prestato nei giorni di domenica da lavoratrici/lavoratori che godono del riposo settimanale compensativo in altro giorno della settimana a norma di legge. [...] 1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
             },
-            "transformation": "The column 'Operai e Int.' of the table for a worker of the qualifica categoria intermedia (art. 15, nota a verbale I c: levels 2 and 3, second paragraph).",
+            "transformation": "The column 'Operai e Int.' of the table for a worker of the qualifica categoria intermedia (art. 15, nota a verbale I c: levels 2 and 3, second paragraph). The night overtime of the first 8 hours worked on a holiday or on the rest day is of this row too: row 7 is '(oltre le 8 ore)', and the higher of the rows absorbs the others (c. XIII). The overtime of a Sunday with the weekly rest on another day is of this row too (c. X).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-23T01:22:17Z",
               "effective_from": "2024-10-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T01:22:17Z",
+              "verified_at": "2026-12-23T15:30:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-23-ai-aziende-termali-federterme-mixed-levels"
+              "review_id": "2026-12-23-ai-aziende-termali-federterme-recheck-corrections"
             }
           }
         },
@@ -5017,7 +5155,7 @@
         },
         {
           "code": "OT_FESTIVO_INTERMEDI",
-          "description": "Lavoro straordinario di domenica o nel riposo compensativo, intermedi",
+          "description": "Lavoro straordinario nel giorno di riposo settimanale, intermedi",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -5029,7 +5167,6 @@
             ]
           },
           "applies_to_kinds": [
-            "sunday",
             "rest_day"
           ],
           "premium_base": "minimo_anzianita_e_contingenza",
@@ -5049,19 +5186,19 @@
                 "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
               },
               "page": "40-41",
-              "section": "Art. 24, tabella (operai e intermedi | impiegati) e comma XII",
-              "quote": "1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
+              "section": "Art. 24, comma X, tabella (operai e intermedi | impiegati) e comma XII",
+              "quote": "Non si considera festivo il lavoro prestato nei giorni di domenica da lavoratrici/lavoratori che godono del riposo settimanale compensativo in altro giorno della settimana a norma di legge. [...] 1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
             },
-            "transformation": "The column 'Operai e Int.' of the table for a worker of the qualifica categoria intermedia (art. 15, nota a verbale I c: levels 2 and 3, second paragraph).",
+            "transformation": "The column 'Operai e Int.' of the table for a worker of the qualifica categoria intermedia (art. 15, nota a verbale I c: levels 2 and 3, second paragraph). The Sunday of a worker who rests on another day is not lavoro festivo (c. X): its overtime (kinds sunday and night_sunday) takes row 1, 40%, or row 6, 55% / 65%. Overtime on the day of the weekly rest is stated as rest_day, and as night_holiday at night.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-23T01:22:17Z",
               "effective_from": "2024-10-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T01:22:17Z",
+              "verified_at": "2026-12-23T15:30:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-23-ai-aziende-termali-federterme-mixed-levels"
+              "review_id": "2026-12-23-ai-aziende-termali-federterme-recheck-corrections"
             }
           }
         },
@@ -5079,7 +5216,6 @@
             ]
           },
           "applies_to_kinds": [
-            "sunday",
             "rest_day"
           ],
           "premium_base": "minimo_anzianita_e_contingenza",
@@ -5101,19 +5237,19 @@
                 "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
               },
               "page": "40-41",
-              "section": "Art. 24, tabella (operai e intermedi | impiegati) e comma XII",
-              "quote": "1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
+              "section": "Art. 24, comma X, tabella (operai e intermedi | impiegati) e comma XII",
+              "quote": "Non si considera festivo il lavoro prestato nei giorni di domenica da lavoratrici/lavoratori che godono del riposo settimanale compensativo in altro giorno della settimana a norma di legge. [...] 1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
             },
-            "transformation": "The column 'Operai e Int.' of the table for a worker of the qualifica categoria intermedia (art. 15, nota a verbale I c: levels 2 and 3, second paragraph).",
+            "transformation": "The column 'Operai e Int.' of the table for a worker of the qualifica categoria intermedia (art. 15, nota a verbale I c: levels 2 and 3, second paragraph). The Sunday of a worker who rests on another day is not lavoro festivo (c. X): its overtime (kinds sunday and night_sunday) takes row 1, 40%, or row 6, 55% / 65%. Overtime on the day of the weekly rest is stated as rest_day, and as night_holiday at night.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-23T01:22:17Z",
               "effective_from": "2024-10-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T01:22:17Z",
+              "verified_at": "2026-12-23T15:30:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-23-ai-aziende-termali-federterme-mixed-levels"
+              "review_id": "2026-12-23-ai-aziende-termali-federterme-recheck-corrections"
             }
           }
         },
@@ -5382,7 +5518,7 @@
               "section": "Art. 19, V",
               "quote": "Per le lavoratrici o i lavoratori discontinui o addetti a mansioni di semplice custodia di cui sopra, le ore prestate fino al loro orario di lavoro contrattuale (45 ore settimanali) saranno compensate con quote orarie di retribuzione normale. Le ore prestate oltre le 45 ore settimanali saranno maggiorate con la percentuale di cui all’art. 24"
             },
-            "transformation": "A discontinuous worker on 45 hours is paid them all at the normal hourly quota: the monthly pay x 45/40, and the hour is the pay over 173.33 x 45/40 = 194.99625, the same hour of 173.33. The premiums of art. 24 start past the 45.",
+            "transformation": "A discontinuous worker on 45 hours is paid them all at the normal hourly quota: the monthly pay x 45/40, and the hour is the pay over 173.33 x 45/40 = 194.99625, the same hour of 173.33. The premiums of art. 24 start past the 45. The other reading, the monthly pay alone for the 45 hours, gives 183.01 less a month at level 5 (March 2026).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5613,7 +5749,7 @@
           "section": "Art. 42 - Preavviso di licenziamento e di dimissioni",
           "quote": "II. La parte che risolve il rapporto senza l'osservanza dei previsti termini di preavviso, deve corrispondere all'altra una indennità pari all'importo della normale retribuzione per il periodo di mancato preavviso. [...] IV. Il periodo di preavviso, anche se sostituito dalla corrispondente indennità, sarà computato nell'anzianità agli effetti del trattamento di fine rapporto. [...] VIII. I termini di preavviso sia per il caso di licenziamento che dimissioni sono stabiliti come segue: a) fino a 5 anni di servizio compiuti. 1° livello super (A e B) mesi 2 1° livello mesi 2 2° e 3° livello mesi 1 4° S, 4° e 5° livello giorni 20 6° livello giorni 15 b) oltre 5 anni di servizio compiuti 1° livello super mesi 3 1° livello mesi 3 2° e 3° livello mesi 1 e mezzo 4° S, 4° e 5° livello mesi 1 6° livello giorni 20 IX. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
         },
-        "transformation": "'fino a 5 anni di servizio compiuti' closes the first band at 60 months; 'mesi 1 e mezzo' is 1 month and 15 days; the days are calendar days; 'dalla metà o dalla fine di ciascun mese' is first_or_sixteenth; point IV puts the notice in the TFR.",
+        "transformation": "'fino a 5 anni di servizio compiuti' closes the first band at 60 months; 'mesi 1 e mezzo' is 1 month and 15 days; the days are calendar days; 'dalla metà o dalla fine di ciascun mese' is first_or_sixteenth; point IV puts the notice in the TFR. The other reading of point IX starts it on the 15th and on the last day themselves, a day earlier.",
         "note": "Scanned PDF: the quote is read from the OCR of pages 50-51 (the threshold digit re-read at 300 dpi).",
         "extraction": {
           "method": "ai",
@@ -5733,6 +5869,36 @@
             "verified_at": "2026-12-23T03:35:51Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-aziende-termali-federterme-legacy-and-patron-saint"
+          }
+        }
+      },
+      "gender_violence": {
+        "employer_days": 90,
+        "employer_rate": "1",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "federterme-ccnl-2024-2027",
+              "title": "CCNL Aziende termali 2024-2027",
+              "kind": "associazione",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+              "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+            },
+            "page": "15",
+            "section": "Art. 1 F) VII",
+            "quote": "a richiesta della lavoratrice, il congedo di cui al comma II sarà prorogato per ulteriori tre mesi con diritto al pagamento di un’indennità corrispondente all’ultima retribuzione, con riferimento alle voci fisse e continuative del trattamento."
+          },
+          "transformation": "employer_days 90 after the 90 statutory days INPS pays (II and V, art. 24 D.Lgs. 80/2015): 'ulteriori tre mesi' read in the unit of the 'tre mesi' of II, which INPS circ. 65/2016 par. 1 equates to 90 days of planned work. employer_rate 1: VII names no payer and does not repeat the advance and set-off of V, which the law limits to its three months, so the employer pays the last pay. VI counts the leave of II for the ferie, the 13th, the 14th and the TFR; the three months more are that leave prolonged and count too. The other reading, VI for the first three months alone, takes a twelfth of the 13th and of the 14th for each month more, 140.16 and 139.30 at level 3 in March 2026.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T10:29:26Z",
+            "effective_from": "2024-10-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T10:29:26Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-aziende-termali-federterme-monthly-pay-and-leaves"
           }
         }
       }
@@ -5938,7 +6104,7 @@
           "section": "Art. 43 II",
           "quote": "La retribuzione annua da prendere in considerazione agli effetti del trattamento di fine rapporto è costituita, ai sensi del secondo comma dell’art. 2120 del codice civile (sub 1 della legge n. 297/1982), esclusivamente dai seguenti elementi: [...] - maggiorazione per lavoro di 8 ore continuative di cui all’art. 25;"
         },
-        "transformation": "The list is closed: overtime and the other premiums (night, night shift, Sunday, rest day, holiday) are not in it, so they stay out even when regular. The band of the continuous hours has its own value.",
+        "transformation": "The list is closed: overtime and the other premiums (night, night shift, Sunday, rest day, holiday) are not in it, so they stay out even when regular. The band of the continuous hours has its own value. The list also names the 'premio di produzione in atto al 23 maggio 1995' and the company items an agreement makes count: the caller states them as an IndividualElement that enters the TFR.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -6646,6 +6812,102 @@
         "findings": [
           "The hours of travel, the transfers, the bonus of the end of the season, the extra workers, the cash handling, the 45 hours of the discontinuous workers, the study permits and the union dues had no data.",
           "The EDR inside the thirteenth was out of the TFR, though art. 43 II lists the thirteenth whole."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-aziende-termali-federterme-monthly-pay-and-leaves",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 1 E XIV and F (PDF pp. 14-15), 4 II b (p. 17), 10 and 10-bis (pp. 19-20), 11 (p. 20), 13 II (pp. 22-23), 14 (pp. 23-24), 15 (pp. 24-32), 30 IV and 32 (pp. 42-43), 33 (p. 44), 35 (p. 45), 36 and 37 (pp. 45-47), 38 and 39 (pp. 47-49), 42 (pp. 50-51), 44 4) (pp. 53-54), 46 III (p. 55), 47 (pp. 56-57), 50, 52 and 53 (pp. 58-59), 71 and 75 (pp. 65-66) and 82 (p. 69), each read to its end on the OCR of the pages.",
+        "independence": "same_process",
+        "checked": [
+          "levels.base_salary",
+          "parameters.seniority_increments",
+          "parameters.additional_months",
+          "parameters.season_end_bonus",
+          "apprenticeship",
+          "work_rules.insured_absence.gender_violence",
+          "coverage.notes"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "The three months of leave art. 1 F VII adds for the victims of violence were not paid: the employer pays them after the 90 days of INPS.",
+          "Art. 13 II h, apprentices towards levels 3 and 4 super: 4 super is counted as a level, the reading in favour of the worker; the amounts of the other one are in the provenance of the two schemes.",
+          "Art. 38: the note said that no absence is taken off a part month; the absences without pay are.",
+          "Art. 10-bis VIII, care leave at 'lo stesso trattamento economico corrisposto in caso di assenza per malattia': read as a leave paid whole. The other reading applies the scale of the first three days of sickness (art. 44 4) II): from the fifth event of the year about 169 less at level 5.",
+          "Art. 52, own vehicle: the indemnity pays the use of a thing of the worker and is stated out of the 13th and the 14th; if it were pay received in fact (art. 37 I) each would be higher by its amount. The caller states it on the element.",
+          "Declared in the notes: arts. 16 III-IV, 31 V, 46 V, 48 note, 66 and 71 I, whose facts the caller states."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-aziende-termali-federterme-fixed-term-ratei",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 35 V (PDF p. 45), 37 (p. 47), read to its end, and 62 II c (p. 61), read on the images of the pages.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.accrual_rule_fixed_term",
+          "coverage.notes"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "The 13th and the 14th of a fixed term counted a fraction of a month over 15 days as a whole month and a shorter one as none: point III pays its days in twenty-sixths.",
+          "Art. 62 II c: the note said that an absence does not state its reason; it does. The limit of three days is the employer's to keep and is declared with its amount."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-aziende-termali-federterme-recheck-corrections",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 13 II g and h, 15, 16, 23-bis, 24 X and XIII, 31, 33, 36, 42, 43, 44, 46, 50, 52, 59 and 77, read on the images of the pages after a second reading of the whole text by another model; Fontur regulation, arts. 3 and 4.",
+        "independence": "same_process",
+        "checked": [
+          "apprenticeship",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.sickness_rules",
+          "work_rules.notice",
+          "work_rules.supplement_tfr",
+          "parameters.health_funds",
+          "parameters.hourly_pay",
+          "coverage.notes",
+          "parameters.accrual_rule_fixed_term",
+          "work_rules.time_supplements.hourly_base_provenance"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          },
+          {
+            "url": "https://www.fontur.it/Fontur.PORTAL.WEB/Upload/docs/REGOLAMENTO_FONTUR_CCNL_TERME_2025.pdf",
+            "sha256": "e9d91808f8484356bc9126ac044eb9f55b7edade0f188c7b29a1a209e29ccb95"
+          }
+        ],
+        "findings": [
+          "Art. 24 X: the Sunday of a worker who rests on another day is not lavoro festivo. Its overtime was paid as festivo, 50% or 65% and 65% or 90% over 8 hours, and is paid as day overtime, 40%; at night as night overtime.",
+          "Art. 24 X and XIII: whether the 10% of that Sunday adds to the night premium of ordinary hours is not settled by the text. Both are paid and the other reading is declared.",
+          "Art. 13 II h counts levels, and art. 15 I has seven levels and nine parameters: 4 super is a parameter of level 4. The apprentices for level 3 and for 4 super were paid one step too high.",
+          "Art. 24 XIII, row 7: the 100% of night overtime on a holiday is for the hours over 8; the first ones take the higher of the other rows.",
+          "Readings and limits of the text were missing from the notes and are written with their amounts.",
+          "A second blind reading by another model, without the data, moved no value. Its other readings of arts. 24 and 37 are declared with their amounts.",
+          "Fontur, regulation arts. 3 and 4: the contribution is suspended in a month wholly in an unpaid leave. It was charged to the employer, 10.00 and 1.00."
         ]
       }
     ]
