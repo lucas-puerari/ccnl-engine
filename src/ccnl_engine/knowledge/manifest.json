@@ -490,7 +490,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/commercio-confcommercio",
       "ruleset_version": "2026.2",
-      "source_hash": "9bb44384ae8ef1f650bc3956e506ae12448fc589a4c23035e4de0b1ca4d412d5",
+      "source_hash": "69a70d13d69760da9fa43524c1961d12819feecfb870e8b1c099f52286602c75",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/commercio-confcommercio.json.gz"
@@ -1156,7 +1156,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/impianti-sportivi-sport",
       "ruleset_version": "2024.1",
-      "source_hash": "3567948b911c0bcdc540f7caf56a95c8d8ab8b559f56e1036b6893cc1792c5ea",
+      "source_hash": "07091826210f6b75a56489a7ed47ad3bbb88f41d35a666b6b1a6aea063829a10",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/impianti-sportivi-sport.json.gz"
@@ -1224,7 +1224,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/istituzioni-servizi-socio-assistenziali-anaste",
       "ruleset_version": "2026.2",
-      "source_hash": "e1de5e98435667ae086bce5706581fa9517dcd84dc769e40a1018ee86ae32e16",
+      "source_hash": "540f0ce57411af467677d56ff668c314e9a084e6af038858dfa3d143a39a4877",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/istituzioni-servizi-socio-assistenziali-anaste.json.gz"
@@ -2091,7 +2091,7 @@
       "valid_to": "2027-03-31",
       "ruleset_id": "ccnl/terziario-confesercenti",
       "ruleset_version": "2026.2",
-      "source_hash": "d1c8b3981ee244a9aefa5ab36cde5c9221779510c896bbd040feb701d0f0a16b",
+      "source_hash": "2c7571655fc50921802498f6c7f9b032f27800764af6646e93fe90f9999cf7e4",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/terziario-confesercenti.json.gz"

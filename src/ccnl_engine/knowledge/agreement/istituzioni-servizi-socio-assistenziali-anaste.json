@@ -375,7 +375,7 @@
         "sources": [
           {
             "url": "https://www.gazzettaufficiale.it/eli/gu/2025/10/10/236/sg/pdf",
-            "sha256": "8a28793ab75e1c7aa626cb0e1240fc91bf87c78821c7b7d6c41d3f6661ec28b59a335b9"
+            "sha256": "8a28793ab75e1c7aa626cb0e1240fc91bf87c78821c7b7d6c41d3f7f2da5107a"
           }
         ],
         "findings": [
@@ -3045,7 +3045,7 @@
     "effective_until": null,
     "source": "https://snalv.it/docs/anaste25/pdf6.pdf",
     "verification_status": "verified",
-    "source_hash": "e1de5e98435667ae086bce5706581fa9517dcd84dc769e40a1018ee86ae32e16",
+    "source_hash": "540f0ce57411af467677d56ff668c314e9a084e6af038858dfa3d143a39a4877",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
