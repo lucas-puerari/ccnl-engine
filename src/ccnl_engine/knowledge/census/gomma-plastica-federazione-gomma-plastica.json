@@ -205,14 +205,19 @@
       "variant": "unpaid_absence",
       "source": {
         "document_id": "ccnl-gomma-plastica-2021-04-12",
-        "section": "Art. 50 c. 2"
+        "section": "Art. 20 cc. 6-9; Art. 50 c. 2"
       },
       "discriminant": "unpaid_absence",
-      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.absence_rules",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 50 c. 2 variant unpaid_absence and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_gomma_plastica_month_hours_text.py::test_the_month_is_divided_by_its_working_hours[a day of July]",
+        "tests/knowledge/ccnl_engine/absence/test_gomma_plastica_month_hours_text.py::test_the_month_is_divided_by_its_working_hours[all July but a day]",
+        "tests/knowledge/ccnl_engine/absence/test_gomma_plastica_month_hours_text.py::test_the_month_is_divided_by_its_working_hours[a week of February]",
+        "tests/knowledge/ccnl_engine/absence/test_gomma_plastica_month_hours_text.py::test_the_month_is_divided_by_its_working_hours[2 June]"
+      ],
+      "remediation": "Recheck art. 20 at the next renewal."
     },
     {
       "id": "base_salary_work_interruption",

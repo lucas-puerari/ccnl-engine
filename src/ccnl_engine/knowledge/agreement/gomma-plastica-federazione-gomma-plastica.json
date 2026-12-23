@@ -416,6 +416,40 @@
         "findings": [
           "The fund was not modelled: 1.56% each of the TFR pay, 1.78% of the employer from 2027, and the one-off fee of 3.62 EUR of the worker."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-gomma-plastica-federazione-gomma-plastica-month-hours",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 18, 20 and 50 c. 2 of the CCNL (CNEL 138012, p. 46, and the stesura of 12 April 2021, pp. 30 and 31, page images), with the articles the renewals of 2023 and of 2026-2028 amend, on the deduction of an unpaid absence.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.studiobergonzini.it/uploads/3004241047572021-04-12-ccnlpdf.pdf",
+            "sha256": "31758caf2480d3645bf46c30b70c28c921d0eb13e36d52ca49d9d858f960adb8"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf",
+            "sha256": "64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573"
+          }
+        ],
+        "findings": [
+          "The file held 1/26 from an aggregator and no clause of the CCNL states it: an unpaid absence was refused.",
+          "Art. 20 cc. 8-9 divides the monthly pay by the working hours of the month, weekday holidays included."
+        ]
       }
     ]
   },
@@ -3447,7 +3481,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "133ef8bbaa94c7867b773901ef992d0773b6b9ffeb90f731847212959c3f7ce8",
+    "source_hash": "921891d46a1370d98ff69818740bb91318d59448449e94c49161ba53b9b70658",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5022,25 +5056,33 @@
       ]
     },
     "absence_rules": {
-      "daily_divisor_method": "by_26",
+      "daily_divisor_method": "by_month_hours",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-gomma-plastica-industria",
-            "title": "CCNL Gomma e Plastica — Industria (Federazione Gomma Plastica)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.contratticcnl.it/gomma-plastica/"
+            "document_id": "cnel-b371-138012",
+            "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
           },
-          "section": "Art. orario — divisore mensile standard"
+          "page": "46",
+          "section": "Art. 20 cc. 6-9 - Corresponsione della retribuzione",
+          "quote": "Le quote relative alle ore normali non lavorate, o comunque non retribuibili, nell'ambito dell'orario contrattuale, saranno calcolate applicando al suddetto numero di ore il coefficiente risultante dal seguente rapporto (riferito al singolo lavoratore): 173 / ore lavorative del mese"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T16:00:00Z",
+          "effective_from": "2023-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T16:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-gomma-plastica-federazione-gomma-plastica-month-hours"
+        },
+        "transformation": "An unworked hour is the hourly pay of art. 18 (the month over 173) times 173 over the working hours of the month, so the monthly pay over those hours: by_month_hours. Art. 20 c. 9 counts the hours of the whole schedule 'come se non ci fossero state assenze di alcun genere (malattia, ferie, festività, ecc.)', weekday holidays included; art. 20 c. 7 b) applies it to a period shorter than a month too. A day is 8 hours of the 40-hour week on five days (art. 8): July 2026 has 23, February 20. The renewals of 26 January 2023 and of 10 December 2025 do not amend art. 20. It replaces a daily divisor of 26 no clause stated."
       }
     },
     "leave_rules": {
