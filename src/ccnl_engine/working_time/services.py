@@ -141,7 +141,7 @@ def _overtime(
         decisions.extend(() if band is None else (band,))
         paid, missing = _with_yearly_rules(event, paid, bands, decisions)
     issues = overtime_issues(event, rate) + missing
-    notices = exception_notices(event, rate)
+    notices = exception_notices(event, rate, bands)
     notices += limit_notices(event, bands.annual_limits)
     return WorkResolution(paid, tuple(decisions), issues + notices)
 

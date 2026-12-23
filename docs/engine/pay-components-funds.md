@@ -283,7 +283,8 @@ an operaio qualificato of the industria with 160 hours owes 0.0801 x 160 =
 12.82, 13 EUR. Without the hours the run has the issue
 `contractual_fund_hours_unknown`; a level the table has no row for,
 `contractual_fund_not_computed`; a level that leaves the category open,
-`contractual_fund_category_unknown`.
+`contractual_fund_category_unknown`, or `pay_category_unknown` where the CCNL
+sets the pay itself by category.
 
 A worker enrolled in a compulsory scheme before 29 April 1993 may pay the
 fund only part of the TFR maturando (D.Lgs. 252/2005 art. 8 c. 7 lett. c),

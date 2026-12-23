@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-11 |
-| **Last review** | 2026-12-11 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2026-07-01 |
 
 ## Review history
@@ -73,6 +73,7 @@ lavoratore non apprendista avente inquadramento corrispondente a quello al cui c
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:sunday], bands[1:holiday_compensatory_rest], none.shift_work.<br>Left out: travel: kind bands applied by hand; none.night_work: skipped; none.rest_day: skipped. |
 | 2026-11-29 | claude-opus-5-5 (ai) | Arts. 10, 12, 13, 24 and 33 of the Sezione 15 Personale di Terra of 11 July 2024 (PDF pp. 11-13, 19, 27), text layer. | corrected | Art. 10 c. 7: holiday overtime 50% and night holiday overtime 60%, not 65% and 75% (unsourced); Saturday daytime overtime 35% was missing.<br>Art. 12: holidays on a Sunday, or Saturday on a five-day week, owe a 26th of minimo, superminimo, scatti and indennità di funzione; recorded as work_rules.sunday_holidays.<br>Art. 24 c. 4: 15.00 a day for a trasferta over 4 hours, out of the TFR base (art. 33); recorded as work_rules.travel_allowance.<br>Art. 10: no premium for ordinary night hours; night_work none_in_ccnl. |
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 32 notice and page 7 classification in the cached agreement cited in the bundle | confirmed | Three inclusive service brackets apply to both causes; VIIQ is a 7th-level quadro. Article 32 starts at midmonth or month end and only states that notice counts toward TFR seniority. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Art. 32 cc. 1-9 and art. 33 cc. 1-2 of section 15, personale di terra (PDF pp. 26-27, page images): the notice in the service for the TFR and the pay useful for the TFR. | corrected | Art. 32 c. 7 is the sentence other CCNL are read with as the indemnity in the TFR base: the flag was unset and is now true.<br>Art. 33 c. 2 gives an exclusive list of the pay useful for the TFR without the indemnity; the list is the same as the pay of the indemnity in art. 32 c. 5. The reading is worker-favourable and open to the opposite one. |
 
 ## Salary table
 
@@ -316,6 +317,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     Allegato 1 nn. 2-5 (p. 32; not art. 18): the superminimi by years in the level are fixed allowances gated on Employment.level_started_on: 7 EUR in level IV after 8 years; 7 EUR in level III after 4 years with the role 'diplomato', or after 8 years with the role 'non_diplomato'; 11 EUR in level II after 10 years with the role 'senza_passaggio'.
     
     SUNDAY AND SATURDAY HOLIDAYS, art. 12 (PDF p. 13): 16 August (letter c) is paid like the other holidays (sunday_holidays.ccnl_days) and the semifestive days (Good Friday, 2 November, 24 and 31 December) owe half a daily quota on a Sunday, or a Saturday on the Monday-to-Friday week (cc. 4-5, sunday_holidays.half_days).
+    
+    TERMINATION NOTICE, the pay of the indemnity: art. 32 c. 5 (p. 27) lists it (minimo, superminimo, aumenti periodici, contributo mensa, provvigioni and premi of a continuous kind, indennità di funzione) and does not name the 13th and 14th; the run measures the indemnity on art. 2121 c.c., with the ratei of the extra months.
     
 
 ## Raw data

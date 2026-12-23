@@ -70,29 +70,37 @@ def _notice(
 @pytest.mark.parametrize(
     ("received", "amount", "days"),
     [
-        (date(2026, 1, 20), Decimal("305.54"), "6"),
-        (date(2026, 1, 31), Decimal("305.54"), "6"),
-        (date(2026, 2, 2), Decimal("611.08"), "12"),
+        (date(2026, 1, 20), Decimal("304.07"), "6"),
+        (date(2026, 1, 31), Decimal("304.07"), "6"),
+        (date(2026, 2, 2), Decimal("608.14"), "12"),
     ],
 )
 def test_the_operai_days_double_for_acts_from_february_2026(
     received: date, amount: Decimal, days: str
 ) -> None:
-    """Level 5, two years of service: 6 days to 31 January, 12 after."""
+    """Level 5, two years of service: 6 days to 31 January, 12 after.
+
+    The indennità speciale is paid on twelve months, the rest on 13:
+    ((1304.97 + 17.04) * 13 + 88.17 * 12) / 12 = 1520.3475 a month;
+    * 6 / 30 = 304.07, * 12 / 30 = 608.14.
+    """
     assert _notice("5", None, received)[:2] == (amount, days)
 
 
 @pytest.mark.parametrize(
     ("category", "amount", "days"),
     [
-        (WorkerCategory.OPERAIO, Decimal("632.99"), "12"),
-        (WorkerCategory.IMPIEGATO, Decimal("1582.48"), "28"),
+        (WorkerCategory.OPERAIO, Decimal("629.86"), "12"),
+        (WorkerCategory.IMPIEGATO, Decimal("1574.64"), "28"),
     ],
 )
 def test_level_4_follows_the_category(
     category: WorkerCategory, amount: Decimal, days: str
 ) -> None:
-    """An impiegato d'ordine of level 4 has one month from the 16th."""
+    """An impiegato d'ordine of level 4 has one month from the 16th.
+
+    ((1348.10 + 18.59) * 13 + 94.06 * 12) / 12 = 1574.64; * 12 / 30 = 629.86.
+    """
     assert _notice("4", category, date(2026, 2, 2))[:2] == (amount, days)
 
 
@@ -106,8 +114,11 @@ def test_level_4_without_the_category_asks_it() -> None:
 
 
 def test_level_3s_takes_the_months_of_art_49() -> None:
-    """3S, up to 5 years: 1 1/2 months from 16 February, to 31 March."""
-    assert _notice("3S", None, date(2026, 2, 2))[:2] == (Decimal("2618.87"), "43")
+    """3S, up to 5 years: 1 1/2 months from 16 February, to 31 March.
+
+    ((1476.67 + 23.76) * 13 + 111.18 * 12) / 12 = 1736.6458; * 1.5 = 2604.97.
+    """
+    assert _notice("3S", None, date(2026, 2, 2))[:2] == (Decimal("2604.97"), "43")
 
 
 def test_the_bundled_ladders_split_by_the_act_date() -> None:
