@@ -219,11 +219,14 @@ def _packets(folder: Path) -> list[tuple[Path, object]]:
     ]
 
 
-def coverage(folder: Path = PACKETS_DIR) -> set[tuple[str, str, str]]:
+def coverage(
+    folder: Path = PACKETS_DIR, *, matched_only: bool = False
+) -> set[tuple[str, str, str]]:
     """Return the ``(ccnl, output, independence)`` triples the packets cover.
 
     Only a valid packet whose artifact is independent counts, and only the
-    outputs it matched or explained.
+    outputs it matched or explained; with ``matched_only``, not the
+    explained ones.
 
     Returns:
         The covered triples.
@@ -238,7 +241,7 @@ def coverage(folder: Path = PACKETS_DIR) -> set[tuple[str, str, str]]:
         found |= {
             (packet["inputs"]["ccnl_id"], o["output"], independence)
             for o in packet["outputs"]
-            if RESULTS[o["result"]]
+            if o["result"] == "match" or (RESULTS[o["result"]] and not matched_only)
         }
     return found
 

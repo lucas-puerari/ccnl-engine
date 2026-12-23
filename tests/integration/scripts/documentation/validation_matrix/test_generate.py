@@ -170,7 +170,8 @@ def test_a_packet_pins_its_outputs_with_its_independence(
     """Each covered triple of a validation packet lands on its CCNL row."""
     triple = ("commercio-confcommercio", "net", "provider output")
     monkeypatch.setattr(
-        "scripts.documentation.validation_matrix.generate.coverage", lambda: {triple}
+        "scripts.documentation.validation_matrix.generate.coverage",
+        lambda **_: {triple},
     )
 
     row = matrix()["commercio-confcommercio"]
@@ -227,9 +228,11 @@ def test_each_production_total_shows_its_strongest_proof() -> None:
     """A provider match beats an explained difference, which beats a hand oracle."""
     row = generate.Row(readiness="production", last_review="", review_due="")
     row.pin(["base_salary", "net"], "provider output")
+    row.pin(["gross"], "provider output")
+    row.explained.add("gross")
     row.pin(["gross", "net", "tax"], "hand oracle")
 
-    lines = generate.production_coverage({"x": row}, {"x": {"gross"}})
+    lines = generate.production_coverage({"x": row})
     table = next(line for line in lines if line.startswith("| `x`"))
 
     assert table.split(" | ")[1:4] == ["independent", "explained", "—"]
@@ -239,10 +242,30 @@ def test_each_production_total_shows_its_strongest_proof() -> None:
     )
 
 
+def test_an_explained_difference_is_no_independent_match() -> None:
+    """Turismo: gross and TFR match PagheOpen, a payslip the base; net is explained."""
+    row = matrix()["turismo-federalberghi"]
+
+    assert row.explained == {
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "employer_cost",
+    }
+    assert row.covered("net", "provider output")
+    assert "- `turismo-federalberghi`: base_salary, gross, tfr\n" in summary(matrix())
+
+
+def test_a_match_in_another_scenario_beats_an_explained_difference() -> None:
+    """Federmeccanica: March matches the net the termination explains."""
+    assert matrix()["metalmeccanico-federmeccanica"].explained == set()
+
+
 def test_an_exploratory_ccnl_is_not_counted() -> None:
     """Only the production CCNLs enter the proof table and its counts."""
     row = generate.Row(readiness="reviewed", last_review="", review_due="")
     row.pin(["net"], "provider output")
 
-    lines = generate.production_coverage({"x": row}, {})
+    lines = generate.production_coverage({"x": row})
     assert lines[-1].startswith("Totals with an independent match: 0 of 0")
