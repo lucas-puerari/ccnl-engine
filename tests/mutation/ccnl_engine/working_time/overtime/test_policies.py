@@ -153,7 +153,7 @@ def test_no_multiplier_takes_the_ccnl_band() -> None:
     assert (
         result.capability_report.rule_sources["overtime"] is ProvenanceStatus.VERIFIED
     )
-    assert not _codes(result)
+    assert _codes(result) == ["overtime_shift_status_unknown"]
 
 
 def test_weekday_hours_split_at_the_daily_tier() -> None:

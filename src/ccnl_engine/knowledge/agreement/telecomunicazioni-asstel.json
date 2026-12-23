@@ -428,10 +428,11 @@
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "Overtime table of art. 30 c. 11 with its definitions (cc. 1 to 10), PDF p. 81 to 83 (page images); art. 26 c. 6, p. 74 (page image); art. 29 c. 2, p. 80. Same table in the 2020 text, p. 62.",
+        "scope": "Overtime table of art. 30 c. 11 with its definitions (cc. 1 to 10) and the time bank, PDF p. 81 to 83; art. 26 cc. 3, 6 and 12, p. 73 to 75; art. 29 c. 2, p. 80 (page images). Same table in the 2020 text, p. 62.",
         "independence": "same_process",
         "checked": [
-          "work_rules.time_supplements.overtime_bands"
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.overtime_bank_share"
         ],
         "outcome": "corrected",
         "sources": [
@@ -443,7 +444,9 @@
         "findings": [
           "The bands had 25% for every daytime hour, 50% on holidays, 70% at night on holidays and one rate at night: the table has 30% after two hours, 55%, 75% (65% on shifts), and 40% and 45% at night on shifts.",
           "The festive overtime with a compensatory rest had no band and took the weekday or the night rate: 35%, and 55% at night (50% on shifts).",
-          "Not encoded: the hours put in the time bank take half of the premium (p. 83), and the 15% past 45 hours of a multi-week schedule (art. 26 c. 3)."
+          "The festive overtime with rest of a worker on shifts is a reading of the table (derived): arts. 29 c. 2 and 30 c. 8 point to the weekday rates.",
+          "Added: half of the premium on the hours put in the time bank (p. 83) and the 15% past 45 hours of a multi-week schedule (art. 26 c. 3, p. 73). The supplementary hours of c. 2 take the same table.",
+          "Not encoded: the account of the banked hours, and the part-time supplementary hours of art. 18 c. 8."
         ]
       }
     ]
@@ -2256,7 +2259,7 @@
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
     "verification_status": "unverified",
-    "source_hash": "feaf73508afb6763cdca235c9c8e3271506abbba72dd94aa702265fb9d56ad6c",
+    "source_hash": "867209767e1c9935bcb02e98d54429bed3c68d148c24cdc54fd993f05f5224a6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2281,7 +2284,7 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-tlc-2025-11-11",
@@ -2332,7 +2335,7 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-tlc-2025-11-11",
@@ -2384,7 +2387,7 @@
             "holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-tlc-2025-11-11",
@@ -2448,7 +2451,7 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario festivo con riposo compensativo 35% 35%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 62). Paid where the weekly rest falls on another day. For a worker on shifts art. 29 c. 2 and art. 30 c. 8 call that Sunday a working day, which would give 25% by day (30% after two hours) and 40% at night (45%): the row 'con riposo compensativo' has a column for them too, and is the one that pays more.",
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 62). Paid where the weekly rest falls on another day, as a reading: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 64.19 by day and 71.33 at night on shifts; read the other way, 60.63 and 67.76.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2486,7 +2489,7 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-tlc-2025-11-11",
@@ -2538,7 +2541,7 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-tlc-2025-11-11",
@@ -2590,7 +2593,7 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-tlc-2025-11-11",
@@ -2643,7 +2646,7 @@
             "night_holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-tlc-2025-11-11",
@@ -2695,7 +2698,7 @@
             "night_holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-tlc-2025-11-11",
@@ -2760,7 +2763,7 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario notturno festivo con riposo compensativo 50% 55%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 62). Paid where the weekly rest falls on another day. For a worker on shifts art. 29 c. 2 and art. 30 c. 8 call that Sunday a working day, which would give 25% by day (30% after two hours) and 40% at night (45%): the row 'con riposo compensativo' has a column for them too, and is the one that pays more.",
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 62). Paid where the weekly rest falls on another day, as a reading: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 64.19 by day and 71.33 at night on shifts; read the other way, 60.63 and 67.76.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2812,7 +2815,7 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario notturno festivo con riposo compensativo 50% 55%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 62). Paid where the weekly rest falls on another day. For a worker on shifts art. 29 c. 2 and art. 30 c. 8 call that Sunday a working day, which would give 25% by day (30% after two hours) and 40% at night (45%): the row 'con riposo compensativo' has a column for them too, and is the one that pays more.",
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 62). Paid where the weekly rest falls on another day, as a reading: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 64.19 by day and 71.33 at night on shifts; read the other way, 60.63 and 67.76.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2835,6 +2838,111 @@
           "shift_workers": true
         },
         {
+          "code": "OT_PLURI",
+          "description": "Orario plurisettimanale: ore fino alla 45ª settimanale, nessuna maggiorazione",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-11-12",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale",
+            "plurisettimanale_sabato"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL Telecomunicazioni 11 novembre 2025, testo coordinato (Fistel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+              },
+              "page": "73",
+              "section": "Art. 26 c. 3",
+              "quote": "In tali casi, le prestazioni eccedenti il normale orario di lavoro giornaliero e settimanale non daranno luogo a compensi per lavoro supplementare/straordinario sino a concorrenza degli orari da compensare."
+            },
+            "transformation": "The hours above the normal week are in the monthly pay and take nothing up to 45 a week.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:49:46Z",
+              "effective_from": "2020-11-12",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:49:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-table"
+            }
+          },
+          "levels": [
+            "A1",
+            "A2",
+            "B1",
+            "B2",
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "code": "OT_PLURI_OLTRE_45",
+          "description": "Orario plurisettimanale: ore oltre le 45 settimanali",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-11-12",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale",
+            "plurisettimanale_sabato"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL Telecomunicazioni 11 novembre 2025, testo coordinato (Fistel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+              },
+              "page": "73",
+              "section": "Art. 26 c. 3",
+              "quote": "Per le prestazioni eventualmente eccedenti le 45 ore settimanali sarà riconosciuta una maggiorazione della retribuzione nella misura onnicomprensiva del 15% da computare sugli elementi utili al calcolo delle maggiorazioni per lavoro straordinario."
+            },
+            "transformation": "The 15% alone, on the hours of the week past 45 (OvertimeEvent.weekly_hours_before): the pay of the hour is in the month. The levels C3, C4 and D1 take nothing past the normal hours, by the note of p. 74.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:49:46Z",
+              "effective_from": "2020-11-12",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:49:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-table"
+            }
+          },
+          "levels": [
+            "A1",
+            "A2",
+            "B1",
+            "B2",
+            "C1",
+            "C2"
+          ],
+          "hour_threshold_per_week": 45
+        },
+        {
           "code": "OT_FUNZIONI_DIRETTIVE",
           "description": "Levels C3, C4 and D1: no pay for overtime (art. 26, nota a verbale)",
           "kind": "percentage",
@@ -2853,7 +2961,9 @@
             "night",
             "night_sunday",
             "holiday",
-            "night_holiday"
+            "night_holiday",
+            "plurisettimanale",
+            "plurisettimanale_sabato"
           ],
           "provenance": {
             "status": "derived",
@@ -3326,7 +3436,34 @@
             }
           }
         }
-      ]
+      ],
+      "overtime_bank_share": "0.50",
+      "overtime_bank_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-tlc-2025-11-11",
+            "title": "CCNL Telecomunicazioni 11 novembre 2025, testo coordinato (Fistel-CISL)",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+            "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+          },
+          "page": "83",
+          "section": "Art. 30 - Banca ore",
+          "quote": "Per le ore di straordinario che confluiscono nella banca ore verrà corrisposta la maggiorazione onnicomprensiva pari al 50% di quella prevista per il lavoro straordinario nelle varie modalità di esplicazione, computata sugli elementi utili al calcolo delle maggiorazioni per lavoro straordinario, notturno e festivo."
+        },
+        "transformation": "Half of the premium of the band of the hours (OvertimeEvent.banked); the hour itself is taken as rest, as the conto ore of art. 26 c. 12 (p. 75). The hours are not credited to a permit account: the file has no permits yet.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T12:49:46Z",
+          "effective_from": "2020-11-12",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T12:49:46Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-overtime-table"
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",

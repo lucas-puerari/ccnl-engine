@@ -11,6 +11,13 @@ con riposo compensativo" 35% and 35%, "notturno prime due ore" 40% and 50%,
 Level C2, March 2026, 2,056.60 a month over 173: 11.8879 an hour, 47.5514 for
 four.  By day two hours at 1.25 and two at 1.30: 60.63.  At night on shifts two
 at 1.40 and two at 1.45: 67.76.
+
+Time bank (p. 83): "la maggiorazione onnicomprensiva pari al 50% di quella
+prevista per il lavoro straordinario": by day half of 13.0766 (two hours at 25%
+and two at 30%), 6.54, on a holiday half of 26.1533, 13.08.
+
+Multi-week schedule (art. 26 c. 3, p. 73): "Per le prestazioni eventualmente
+eccedenti le 45 ore settimanali [...] del 15%": two hours are 3.57, four 7.13.
 """
 
 from __future__ import annotations
@@ -41,14 +48,14 @@ _THURSDAY = date(2026, 3, 12)
 _SUNDAY = date(2026, 3, 8)
 
 
-def _paid(*events: OvertimeEvent) -> list[Decimal]:
+def _result(*events: OvertimeEvent, level: str = "C2") -> PeriodResult:
     result = calculate_period(
         PeriodCalculationRequest(
             employer=EmployerProfile(headcount=Headcount(20)),
             period_id=PeriodId(year=2026, month=3),
             payment_date=date(2026, 3, 27),
             ccnl_id="telecomunicazioni-asstel",
-            level_code="C2",
+            level_code=level,
             category=WorkerCategory.IMPIEGATO,
             opening_state=PeriodState.zero(),
             employment_period=EmploymentPeriod(date(2025, 1, 1), None),
@@ -58,7 +65,12 @@ def _paid(*events: OvertimeEvent) -> list[Decimal]:
         resolver=bundled_policies(),
     )
     assert isinstance(result, PeriodResult)
-    return [i.amount for i in result.pay_items if "_evt" in i.item_id]
+    return result
+
+
+def _paid(*events: OvertimeEvent, level: str = "C2") -> list[Decimal]:
+    items = _result(*events, level=level).pay_items
+    return [i.amount for i in items if "_evt" in i.item_id]
 
 
 def _hours(
@@ -107,3 +119,67 @@ def test_four_overtime_hours(
 ) -> None:
     """Each row of the table, by the kind of the hours and the shifts."""
     assert _paid(*events) == [Decimal(p) for p in paid]
+
+
+def test_supplementary_hours_take_the_same_table() -> None:
+    """C. 2: past a company week of 38 hours, two up to 40 and two beyond."""
+    event = OvertimeEvent(_THURSDAY, Decimal(4), weekly_hours_before=Decimal(38))
+
+    assert _paid(event) == [Decimal("60.63")]
+
+
+@pytest.mark.parametrize(
+    ("kind", "level", "paid"),
+    [
+        (_K.WEEKDAY, "C2", "6.54"),
+        (_K.HOLIDAY, "C2", "13.08"),
+        (_K.WEEKDAY, "C3", "0.00"),
+    ],
+    ids=["day", "holiday", "level-without-overtime"],
+)
+def test_banked_hours_take_half_of_the_premium(
+    kind: OvertimeKind, level: str, paid: str
+) -> None:
+    """The hour becomes a rest; no premium, so nothing, at level C3."""
+    event = OvertimeEvent(_THURSDAY, Decimal(4), kind=kind, banked=True)
+
+    assert _paid(event, level=level) == [Decimal(paid)]
+
+
+@pytest.mark.parametrize(
+    ("kind", "level", "before", "paid"),
+    [
+        (_K.MULTIWEEK, "C2", 40, "0.00"),
+        (_K.MULTIWEEK, "C2", 45, "7.13"),
+        (_K.MULTIWEEK, "C2", 43, "3.57"),
+        (_K.MULTIWEEK_SATURDAY, "C2", 45, "7.13"),
+        (_K.MULTIWEEK, "C3", 45, "0.00"),
+    ],
+    ids=["up-to-45", "past-45", "across-45", "saturday-past-45", "level-c3"],
+)
+def test_multi_week_hours(
+    kind: OvertimeKind, level: str, before: int, paid: str
+) -> None:
+    """The 15% alone, on the hours of the week past 45."""
+    event = OvertimeEvent(
+        _THURSDAY, Decimal(4), kind=kind, weekly_hours_before=Decimal(before)
+    )
+
+    assert _paid(event, level=level) == [Decimal(paid)]
+
+
+def test_multi_week_hours_without_the_week_ask_for_it() -> None:
+    """The run says that it left out the 15%."""
+    result = _result(_hours(_K.MULTIWEEK))
+
+    assert "overtime_tier_not_applied" in {i.code for i in result.issues}
+
+
+@pytest.mark.parametrize(("shifts", "asked"), [(None, True), (False, False)])
+def test_a_night_without_the_shifts_asks_for_them(
+    *, shifts: bool | None, asked: bool
+) -> None:
+    """The column of the others is taken, and the run says so."""
+    found = {i.code for i in _result(_hours(_K.NIGHT, shifts=shifts)).issues}
+
+    assert ("overtime_shift_status_unknown" in found) is asked

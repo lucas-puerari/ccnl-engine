@@ -107,3 +107,21 @@ def test_bank_decision_cites_the_bank_share() -> None:
     assert decision.source is not None
     assert decision.source.page
     assert decision.amount == Decimal("2.00")
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "level", "kind", "paid"),
+    [
+        ("telecomunicazioni-asstel", "C3", OvertimeKind.WEEKDAY, "0.00"),
+        ("metalmeccanico-confapi", "5", OvertimeKind.MULTIWEEK, "1.50"),
+    ],
+    ids=["band-without-the-hour", "kind-without-the-hour"],
+)
+def test_no_hour_is_taken_out_of_a_premium_alone(
+    ccnl: str, level: str, kind: OvertimeKind, paid: str
+) -> None:
+    """Two hours at EUR 10: half of nothing; half of 15%, EUR 1.50."""
+    event = OvertimeEvent(
+        date(2026, 3, 10), Decimal(2), Decimal(10), kind=kind, banked=True
+    )
+    assert _overtime_paid(_run(event, ccnl, level)) == Decimal(paid)
