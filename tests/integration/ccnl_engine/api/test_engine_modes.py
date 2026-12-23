@@ -190,6 +190,7 @@ def test_a_production_ccnl_pays_its_net_and_its_employer_cost() -> None:
 def _logistica(sector: TaxSector | None) -> PeriodResult:
     employment = Employment(
         ccnl_id="logistica-trasporto-confetra",
+        roles=frozenset(),
         level_code="3S",
         category=WorkerCategory.IMPIEGATO,
         contract_type=Permanent(),

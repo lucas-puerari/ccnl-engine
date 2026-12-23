@@ -45,6 +45,7 @@ from ccnl_engine.inputs import (
     CurrentYearTaxFacts,
     Dependent,
     DependentRelationship,
+    EarnedIncrements,
     EmploymentPeriod,
     FamilyComposition,
     FixedTerm,
@@ -675,6 +676,25 @@ def _apprenticeship_credit(duration: int | None) -> PeriodInput:
     return _january(employment)
 
 
+def _staff_of_1979(earned: EarnedIncrements | None) -> PeriodInput:
+    """Return the January run of an operaio of the Terme hired in 1975.
+
+    Returns:
+        The run, with the increments the payslip prints or without them.
+    """
+    hired = date(1975, 1, 1)
+    seniority = SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS)
+    employment = replace(
+        CONCIA_D2,
+        ccnl_id="aziende-termali-federterme",
+        level_code="5",
+        category=WorkerCategory.OPERAIO,
+        seniority=replace(seniority, earned=earned),
+        employment_period=EmploymentPeriod(hired),
+    )
+    return _january(employment)
+
+
 DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
     "Employment.prior_extra_month_amount": (
         DefaultCase(
@@ -1091,6 +1111,13 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
             _apprenticeship_credit(None),
             "apprenticeship_months",
             PayrollEngine(repository=_FractionalCreditRepository()),
+        ),
+    ),
+    "SeniorityFact.earned": (
+        DefaultCase(
+            _staff_of_1979(EarnedIncrements(6, Decimal("68.16"))),
+            _staff_of_1979(None),
+            "earned",
         ),
     ),
     "SeniorityFact.birth_date": tuple(

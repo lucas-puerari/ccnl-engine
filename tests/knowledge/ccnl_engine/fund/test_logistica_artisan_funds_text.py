@@ -80,6 +80,7 @@ def _items(
             payment_date=run[1],
             employment=Employment(
                 ccnl_id=ccnl,
+                roles=frozenset(),
                 level_code=_LEVEL[ccnl] if track is None else _TRAINED[ccnl],
                 contract_type=contract,
                 employment_period=EmploymentPeriod(_HIRED, ended),

@@ -153,7 +153,13 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
     "IndividualElement.as_of": absence_is_fact("read only when absorbable"),
     "IndividualElement.extra_months": absence_is_fact("paid on the extra months"),
     "IndividualElement.tfr_relevant": absence_is_fact("in the TFR base"),
-    "SeniorityFact.earned": absence_is_fact("the table prices every increment"),
+    "SeniorityFact.earned": requires_fact(
+        "seniority",
+        "seniority.earned",
+        _REPORTED,
+        "the table prices every increment; the staff whose matured increments "
+        "a CCNL froze has a missing_fact earned blocker",
+    ),
     "SeniorityFact.promotion": absence_is_fact("no promotion since the last increment"),
     "Permanent.entry_pay": absence_is_fact("the pay of the level, no entry pay"),
     "Employment.elastic_clause_allowance": absence_is_fact(

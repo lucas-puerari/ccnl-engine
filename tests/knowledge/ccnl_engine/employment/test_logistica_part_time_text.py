@@ -64,6 +64,7 @@ def _two_hours(ccnl: str, kind: OvertimeKind, before: int = 0) -> Decimal:
             payment_date=date(2026, 3, 27),
             employment=Employment(
                 ccnl_id=ccnl,
+                roles=frozenset(),
                 level_code=_LEVEL[ccnl],
                 contract_type=Permanent(),
                 employment_period=EmploymentPeriod(_HIRED, None),

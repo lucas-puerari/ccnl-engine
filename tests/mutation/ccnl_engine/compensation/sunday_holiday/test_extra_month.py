@@ -32,6 +32,7 @@ def _holiday_quota(kind: RunKind) -> Decimal:
             period_id=PeriodId(year=2026, month=12),
             payment_date=date(2026, 12, 16),
             ccnl_id="logistica-trasporto-confetra",
+            roles=frozenset(),
             level_code="3S",
             opening_state=PeriodState.zero(),
             run=PayrollRun(run_kind=kind, month=12, year=2026),
