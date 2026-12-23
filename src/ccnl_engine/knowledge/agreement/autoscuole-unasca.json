@@ -679,30 +679,6 @@
         ]
       },
       {
-        "id": "2026-12-23-ai-autoscuole-leaves",
-        "date": "2026-12-23",
-        "reviewer": "claude-opus-5-6",
-        "reviewer_kind": "ai",
-        "scope": "Arts. 23 A cc. 9-11, 23 E, 23 F and 34 of the CCNL of 28 February 2023.",
-        "independence": "same_process",
-        "checked": [
-          "work_rules.absence_rules.reasons",
-          "work_rules.notice"
-        ],
-        "outcome": "corrected",
-        "sources": [
-          {
-            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
-            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
-          }
-        ],
-        "findings": [
-          "The unpaid leaves of art. 23 counted for the ratei unless the caller knew they do not: named now by their reason.",
-          "The suspension of art. 23 A c. 11, past the six months of leave, is a clause of its own: out of the seniority, with the TFR, on the full monthly pay by the general criterion.",
-          "The notice indemnity of a death (art. 34) was already computed: only its test was missing."
-        ]
-      },
-      {
         "id": "2026-12-23-ai-autoscuole-tfr-element",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -728,6 +704,67 @@
           "Confirmed in the base: minimo, contingenza, EDR, scatti, function allowance of the quadri, 13th and 14th, the element for the 4 November (p. 16, 'incide su tutti gli istituti legali e contrattuali'), the 16 euro in place of Fondo EST.",
           "Confirmed out: the cash allowance, which art. 14 c. 3 (p. 17) excludes by name; the premiums of overtime, night, Sunday, holiday and supplementary work and the una tantum, neither listed nor fixed and continuous.",
           "Open to two readings: the day paid for a holiday on a Saturday or a Sunday (art. 11 c. 4) and the indemnity of ferie and permits not taken. They stay in the base, the reading more favourable to the worker."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-autoscuole-generated-payslip",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The payslip of March 2026 at level 4 against one PagheOpen 02.80.34 generated on fictitious data (reference case autoscuole-unasca_4_2026_generated). No value of the file moves.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances",
+          "parameters.health_funds"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          },
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+            "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
+          }
+        ],
+        "findings": [
+          "Equal, and computed by the program itself: tax 87.58 and TFR 105.60.",
+          "Equal, but no evidence, since they follow from the pay and the INPS rates typed into the program: gross 1528.81 and employee contributions 149.18.",
+          "It is not a real payslip: no published one was found for this CCNL."
+        ],
+        "divergences": [
+          {
+            "subject": "Net pay of March 2026, level 4: 1369.31 in PagheOpen, 1358.27 in the engine.",
+            "decision": "accepted_external_variance",
+            "cause": "The tax-free sum of L. 207/2024 art. 1 c. 4. PagheOpen pays a twelfth of 4.8% of the year it presumes (77.26); the engine 4.8% of the pay of the month (66.22), and the rest with the 13th and the 14th, as AdE circ. 4/E of 16 May 2025, par. 1.2, says: 'riconosce la somma spettante applicando tale percentuale al reddito effettivamente corrisposto mensilmente'.",
+            "evidence": "tests/knowledge/ccnl_engine/period/reference_case/autoscuole-unasca_4_2026_generated.json, and its packet, run by tests/knowledge/ccnl_engine/period/validation_packet/test_packets.py",
+            "review_by": "2027-06-23"
+          }
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-autoscuole-leaves",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 23 A cc. 9-11, 23 E, 23 F and 34 of the CCNL of 28 February 2023.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules.reasons",
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "The unpaid leaves of art. 23 counted for the ratei unless the caller knew they do not: named now by their reason.",
+          "The suspension of art. 23 A c. 11, past the six months of leave, is a clause of its own: out of the seniority, with the TFR, on the full monthly pay by the general criterion.",
+          "The notice indemnity of a death (art. 34) was already computed: only its test was missing."
         ]
       },
       {
@@ -775,7 +812,8 @@
       }
     ],
     "owner": "maintainer",
-    "review_due": "2027-01-31"
+    "review_due": "2027-01-31",
+    "generated_cases": 1
   },
   "parameters": {
     "hourly_divisor": {
@@ -3669,7 +3707,7 @@
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "ff216cbdec7b77f94711f0f2c06d0eb03c3d1d41546ba3f793773d364ead6a95",
+    "source_hash": "9c8edaaf4d34ba2152c85ac53582351195d72c87708890c3a4b4996f367dad4d",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },

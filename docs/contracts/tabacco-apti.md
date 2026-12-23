@@ -70,6 +70,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-16 | claude-opus-5-5 (ai) | The notice of art. 39 and the categories of level 3B (art. 12) against the signed CCNL 2021-2024, and the renewal of 2 July 2025 for changes to art. 39. | corrected | Art. 39 (PDF p. 47): operai one week from any day; impiegati 2, 3, 4 months, the same on resignation, from the middle or the end of the month.<br>Corrected: level 3B named only impiegato; art. 12 profile B lists operai too, so the level names no category. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 34, impiegati, of the CCNL 2021-2024 (PDF p. 45): the seniority of the third band. | corrected | Corrected: 'da 5 a 10 anni' and 'di oltre 10 anni': 121 to 120 months; the band from 5 years was already at 60.<br>The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday: Articolo 16 - Riposo settimanale e giorni festivi; Articolo 15, PDF p. 31, 34-35. | corrected | Art. 16 lists the 'Festa del S. Patrono del luogo' and pays 'una delle sopraddette giornate festive' on a Sunday a 26th. |
+| 2026-12-23 | claude-opus-5-6 (ai) | 4 October in the list of the holidays, text 2025-2028 of the renewal of 2 July 2025, PDF p. 35. | confirmed | 4 October searched on 23 December 2026: the text 2025-2028 of the renewal of 2 July 2025 (PDF p. 35, sha256 b52fa670...) has a closed list of holidays without it. |
 
 ## Salary table
 

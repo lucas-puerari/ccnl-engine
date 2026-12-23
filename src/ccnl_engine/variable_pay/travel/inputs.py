@@ -27,6 +27,7 @@ _TRAVEL_SPANS = (
     ("distance_km", None),
     ("documented_expenses", None),
     ("travel_hours", Decimal(24)),
+    ("travel_hours_at_work", Decimal(24)),
     ("worked_hours", Decimal(24)),
 )
 _TRAVEL_FLAGS = (
@@ -115,6 +116,9 @@ class TravelAllowanceEvent:
             which a CCNL pays a share (Tabacco art. 36: 20%).
         travel_hours: Hours of travel outside the working hours of the day
             (Laterizi art. 89 lett. a: 35% of the hourly pay).
+        travel_hours_at_work: Hours of travel of the day within the working
+            hours, already in the monthly pay; read by a CCNL that pays
+            whole the first hours of travel of a day (Terme art. 40 II).
         night_overlap: Whether the absence of the day overlaps, even in
             part, the night hours (Logistica art. 16: the night allowance).
         worked_hours: Hours worked on a day of trasferta that ends within
@@ -161,6 +165,7 @@ class TravelAllowanceEvent:
     rest_day_part: bool | None = None
     documented_expenses: Decimal | None = None
     travel_hours: Decimal | None = None
+    travel_hours_at_work: Decimal | None = None
     night_overlap: bool | None = None
     worked_hours: Decimal | None = None
     relocation: bool = False
