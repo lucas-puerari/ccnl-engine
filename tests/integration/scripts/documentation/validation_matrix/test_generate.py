@@ -17,7 +17,7 @@ from scripts.documentation.validation_matrix.generate import (
     matrix,
     summary,
 )
-from scripts.provenance.reference_case.check import AXES, AXIS_OF
+from scripts.provenance.reference_case.check import AXES, AXIS_OF, CaseEvidence
 from scripts.provenance.replay.check import credited_records
 
 if TYPE_CHECKING:
@@ -81,6 +81,30 @@ def test_the_page_shows_the_strongest_independence_of_each_output() -> None:
 
 def _row() -> Row:
     return Row(readiness="production", last_review="—", review_due="—")
+
+
+def test_a_generated_payslip_credits_what_its_program_computed(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Typed and explained totals are not credited; the source names its kind."""
+    axes = ("gross", "tax", "net", "tfr")
+    kind = "independent_payroll_output"
+    cases = {
+        "a": CaseEvidence("a", "verified", axes, (), kind, ("gross",), ("net",)),
+        "b": CaseEvidence("b", "verified", axes, (), kind, ("gross",)),
+    }
+    monkeypatch.setattr(generate, "_agreements", lambda: {"a": _row(), "b": _row()})
+    monkeypatch.setattr(generate, "index", lambda: {k: (c,) for k, c in cases.items()})
+    for other in ("_add_payslips", "_add_oracles", "_add_packets"):
+        monkeypatch.setattr(generate, other, lambda _: None)
+
+    rows = matrix()
+
+    assert rows["a"].outputs.keys() == {"tax", "tfr"}
+    assert rows["a"].outcomes == {"explained variance"}
+    assert rows["b"].outputs.keys() == {"tax", "net", "tfr"}
+    assert rows["b"].outcomes == {"match"}
+    assert rows["a"].sources == {"payslip generated on fictitious data"}
 
 
 def test_fixed_allowances_do_not_cover_the_gross() -> None:

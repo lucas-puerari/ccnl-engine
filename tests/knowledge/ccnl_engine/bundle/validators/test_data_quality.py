@@ -28,6 +28,8 @@ from scripts.provenance.reference_case.check import (
 from scripts.provenance.reference_case.check import (
     count_by_status as count_cases,
 )
+from scripts.provenance.reference_case.generated import is_generated
+from scripts.provenance.replay.check import INPUT_KEYS
 from scripts.provenance.rules import (
     STATUSES,
     ccnl_rules,
@@ -244,10 +246,15 @@ def _runnable(path: Path) -> bool:
     case = load_case(path)
     inputs = case.get("inputs")
     expected = case.get("expected")
+    allowed = (
+        INPUT_KEYS | {"scenario", "opening"}
+        if is_generated(case)
+        else _INPUT_KEYS | _OPTIONAL_INPUT_KEYS
+    )
     return (
         isinstance(inputs, dict)
         and isinstance(expected, dict)
-        and _INPUT_KEYS <= set(inputs) <= _INPUT_KEYS | _OPTIONAL_INPUT_KEYS
+        and _INPUT_KEYS <= set(inputs) <= allowed
         and bool(expected)
         and set(expected) <= _EXPECTED_KEYS
     )
