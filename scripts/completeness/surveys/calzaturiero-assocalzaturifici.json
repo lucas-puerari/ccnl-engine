@@ -1504,14 +1504,6 @@
       "requirement_ids": [
         "workplace_injury_inail_net_100_percent"
       ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "unpaid_absence",
-      "clause": "Art. 44; Art. 78",
-      "text": 0,
-      "page": 96,
-      "quote": "Per procedere alle detrazioni si opererà secondo la seguente formula: retribuzione mensile / ore lavorative del mese"
     }
   ],
   "exclusions": [

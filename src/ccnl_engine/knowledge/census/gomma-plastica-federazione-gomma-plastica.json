@@ -133,11 +133,13 @@
         "section": "Art. 20 cc. 6-10"
       },
       "discriminant": "partial_month",
-      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.absence_rules",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 20 cc. 6-10 variant partial_month and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_gomma_plastica_part_of_a_month"
+      ],
+      "remediation": "Recheck art. 20 at the next renewal."
     },
     {
       "id": "base_salary_pay_components",

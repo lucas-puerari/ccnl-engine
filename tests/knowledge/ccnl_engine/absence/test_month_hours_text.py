@@ -22,7 +22,15 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine import Employment
 from ccnl_engine.events import AbsenceEvent
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+)
 from tests.knowledge.ccnl_engine.support import regular_period
 
 _DAY = (date(2026, 7, 1), date(2026, 7, 1), 1)
@@ -122,3 +130,51 @@ def test_tessile_smi(absence: tuple[date, date, int], amount: str) -> None:
         Decimal("1853.17"),
         Decimal(amount),
     )
+
+
+def _hired_on_16_july(ccnl_id: str, level: str) -> Decimal:
+    """Return the gross pay of July 2026 for a worker hired on the 16th.
+
+    Returns:
+        The gross pay of the month.
+    """
+    hired = date(2026, 7, 16)
+    return regular_period(
+        year=2026,
+        month=7,
+        employment=Employment(
+            ccnl_id=ccnl_id,
+            level_code=level,
+            employment_period=EmploymentPeriod(hired, None),
+            seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+            contract_type=Permanent(),
+            roles=frozenset(),
+            pension_fund=NoPensionFund(),
+            tfr_treasury_fund=False,
+        ),
+    ).period_gross
+
+
+@pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
+def test_gomma_plastica_part_of_a_month() -> None:
+    """Art. 20 c. 7 b), "un periodo inferiore ad un mese": 2,021.12 x 12/23.
+
+    C. 10 keeps the 40-hour week of a schedule over several weeks, so the
+    weekdays of the month stay the measure.
+    """
+    assert _hired_on_16_july(
+        "gomma-plastica-federazione-gomma-plastica", "F"
+    ) == Decimal("1054.50")
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "level", "amount"),
+    [
+        ("lavanderie-industriali-assosistema", "B1", "1021.20"),
+        ("calzaturiero-assocalzaturifici", "3", "962.06"),
+        ("tessile-smi", "3", "966.87"),
+    ],
+)
+def test_part_of_a_month(ccnl_id: str, level: str, amount: str) -> None:
+    """12 of the 23 weekdays of 1,957.30, 1,843.95 and 1,853.17."""
+    assert _hired_on_16_july(ccnl_id, level) == Decimal(amount)
