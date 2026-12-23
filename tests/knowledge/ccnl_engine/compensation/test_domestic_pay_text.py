@@ -176,6 +176,25 @@ def test_two_hours_beyond_the_week(
 
 
 @pytest.mark.census("lavoro-domestico-non-convivente")
+def test_the_extra_hours_of_a_part_timer_stay_in_the_tfr_base() -> None:
+    """Five hours, 25 a week: 5 x 7.45 x 1.15 = 42.84 and 42.84 / 13.5 of TFR.
+
+    TFR (7.45 x 25 x 52 / 12 + 42.84) / 13.5 = 62.96 against 59.78 without
+    the hours.  The law calls the 15% "comprensiva" of its effect on deferred
+    pay (D.Lgs. 81/2015 art. 6 c. 2): on that reading the TFR stays at 59.78.
+    """
+    event = OvertimeEvent(_DAY, Decimal(5), kind=OvertimeKind.SUPPLEMENTARY)
+    week = Decimal(25)
+
+    plain = domestic_month(_HOURLY, "BS", 3, weekly_hours=week)
+    extra = domestic_month(_HOURLY, "BS", 3, event, weekly_hours=week)
+
+    assert _event_pay(extra) == Decimal("42.84")
+    assert _items(plain, "tfr_accrual_item") == [Decimal("59.78")]
+    assert _items(extra, "tfr_accrual_item") == [Decimal("62.96")]
+
+
+@pytest.mark.census("lavoro-domestico-non-convivente")
 def test_the_hours_from_the_41st_to_the_44th_add_a_tenth() -> None:
     """Art. 15 c. 4: 2 x 7.45 x 1.10 = 16.39."""
     event = OvertimeEvent(_DAY, Decimal(2), weekly_hours_before=Decimal(40))
