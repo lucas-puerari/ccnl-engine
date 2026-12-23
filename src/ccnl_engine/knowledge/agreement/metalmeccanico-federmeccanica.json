@@ -3452,7 +3452,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "d12916a2a9b3f64cc1105e6386c31e37233a883c8bcd707dad01e63d8527bb98",
+    "source_hash": "fa76d20f99d9e7a3ba445ae1b8c44e59b75d9411cd9ba3e846e2e504b7d12803",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -4737,7 +4737,76 @@
           },
           "transformation": "From the 81st hour of the orario plurisettimanale each of its premiums (15%, 25%, 20%, 30%) rises by 8 points (23%, 33%, 28%, 38%), read as the 'maggiorazione aggiuntiva pari all'8%' of the quote esenti of art. 7 (decision of 2026-11-15: the text and the renewal commentaries do not settle 8 points against 8% of the premium). The hours are counted over the period of the schedule, at most 12 months from its activation ('al termine dei 12 mesi dall'attivazione', same page): the hours worked earlier in it are OvertimeEvent.multiweek_hours_before. Scan read by OCR, checked on 2026-11-15."
         }
-      }
+      },
+      "hourly_divisor_weekly_hours": "40",
+      "week_divisors": [
+        {
+          "weekly_hours": "44",
+          "divisor": "190.3",
+          "pay_share": "1.1",
+          "direct_proportion": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+                "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+                "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+              },
+              "page": "75",
+              "section": "Sez. IV Tit. II art. 6, punti II e III",
+              "quote": "le ore prestate oltre la quarantesima ora e fino al normale orario individuale saranno retribuite senza le maggiorazioni previste dall’articolo 7, Sezione quarta, Titolo III per il lavoro straordinario, ai fini di tutti gli istituti contrattuali si applica il principio della proporzionalità diretta"
+            },
+            "transformation": "A discontinuous worker hired for a normal week of 44 hours (Employment.full_time_weekly_hours): the minimo is of 173 hours a month, 40 a week, so the monthly pay is times 44/40 = 1.1 and its hourly quota is over 173 x 1.1 = 190.3. The scatti and the hours of the permits follow, the overtime premiums start past the 44 hours.",
+            "note": "Two readings. Point III cites 'i commi secondo e terzo del punto II', which name the workers 'già assunti' at 10 and 9 hours a day: read closely, it says nothing of who is hired at 44 or 48 hours today, and a C3 of 48 hours with one scatto would lose 448.21 a month in October 2026. Taken: every worker of those weeks, whom point II c. 1 lets a firm hire today and whose hours past the fortieth 'saranno retribuite'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T06:05:29Z",
+              "effective_from": "2021-02-05",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T06:05:29Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-discontinuous-weeks"
+            }
+          }
+        },
+        {
+          "weekly_hours": "48",
+          "divisor": "207.6",
+          "pay_share": "1.2",
+          "direct_proportion": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+                "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+                "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+              },
+              "page": "75",
+              "section": "Sez. IV Tit. II art. 6, punti II e III",
+              "quote": "le ore prestate oltre la quarantesima ora e fino al normale orario individuale saranno retribuite senza le maggiorazioni previste dall’articolo 7, Sezione quarta, Titolo III per il lavoro straordinario, ai fini di tutti gli istituti contrattuali si applica il principio della proporzionalità diretta"
+            },
+            "transformation": "A discontinuous worker hired for a normal week of 48 hours (Employment.full_time_weekly_hours): the minimo is of 173 hours a month, 40 a week, so the monthly pay is times 48/40 = 1.2 and its hourly quota is over 173 x 1.2 = 207.6. The scatti and the hours of the permits follow, the overtime premiums start past the 48 hours.",
+            "note": "Two readings. Point III cites 'i commi secondo e terzo del punto II', which name the workers 'già assunti' at 10 and 9 hours a day: read closely, it says nothing of who is hired at 44 or 48 hours today, and a C3 of 48 hours with one scatto would lose 448.21 a month in October 2026. Taken: every worker of those weeks, whom point II c. 1 lets a firm hire today and whose hours past the fortieth 'saranno retribuite'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T06:05:29Z",
+              "effective_from": "2021-02-05",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T06:05:29Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-discontinuous-weeks"
+            }
+          }
+        }
+      ]
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
