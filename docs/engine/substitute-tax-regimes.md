@@ -159,11 +159,36 @@ increment paid as an event, it is taxed at its gross. The circular does not
 name the holidays taken: the engine reads them as ordinary pay, so their share
 of the increment bears the 5% too.
 
+In a month with absences only the part inside the pay the employer bears is
+taxed at 5%. The circular counts "le assenze, per la sola parte integrata dal
+datore di lavoro, che danno diritto alla conservazione del posto di lavoro
+(malattia, maternità/paternità, infortunio)". So:
+
+- unpaid days take their share of the increment away, and a month without
+  pay has none;
+- the indemnity of INPS or INAIL gives no share back, advanced or not;
+- the top-up and the waiting days the employer pays give back their share,
+  and days it pays whole (ferie, permits, holidays) never lose it;
+- the part of a 13th or 14th that INPS or INAIL already paid is left out;
+- the result is never above the taxable pay of the run.
+
+No text says which euros of a top-up hold the increment. The engine spreads
+it evenly: a top-up of a tenth of the pay of a day carries a tenth of its
+increment. The other reading puts the whole increment in the top-up, because
+the insurer pays on the wage before it. On a month of maternity of
+Metalmeccanico C3 (July 2026) the engine taxes 5.55 of the 53.17 and that
+reading all of it, 8.93 more net in the month; on two weeks of sickness of
+Turismo level 4 it taxes 104.64 of the 145.00, 5.65 less net. The decision
+keeps the increment of the whole month in `increment` and what the run taxes
+in `eligible_amount`. A worker paid by the hour is taxed at 5% on the
+increment of the hours worked alone: the one inside a top-up stays under the
+ordinary IRPEF.
+
 | Worker facts | Decision | Effect on the run |
 |---|---|---|
 | A known fact excludes the worker: public sector, 2025 income above 33,000, written waiver | `final`, the reason (e.g. `prior_income_above_ceiling`) | none |
 | Sector or 2025 income unknown | `provisional`, e.g. `prior_income_unknown` | one `rinnovo_eligibility_unknown` issue per missing fact: a `missing_fact` blocker naming `sector` or `employment_income` |
-| Every requirement met, the renewal and the table before it in the bundle | `final`, `renewal_increment_in_minimum_taxed`, amount the substitute tax; inputs `increment`, `pre_renewal_minimum`; source circ. 2/E | the increment leaves the ordinary IRPEF base and its 5% is posted as `substitute_tax` (codice tributo of the regime) |
+| Every requirement met, the renewal and the table before it in the bundle | `final`, `renewal_increment_in_minimum_taxed`, amount the substitute tax; inputs `increment`, `eligible_amount`, `pre_renewal_minimum`; source circ. 2/E | the increment leaves the ordinary IRPEF base and its 5% is posted as `substitute_tax` (codice tributo of the regime) |
 | Every requirement met, the CCNL lists no renewal or lacks the table before it | `provisional`, `renewal_increment_in_minimum_unquantified` | issue `rinnovo_minimum_increment_unquantified`: a `calculation_issue` blocker, since the ordinary IRPEF on the whole minimo may be too high |
 
 The increment leaves the reddito complessivo, but still counts in the test of
