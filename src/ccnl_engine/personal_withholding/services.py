@@ -70,7 +70,8 @@ __all__ = [
 
 _ZERO = Decimal(0)
 _KIND = "employee_withholding_item"
-_TFR_KIND = "tfr_settlement_item"
+#: Pay items of the TFR paid: the settlement and an advance on it.
+_TFR_KINDS = frozenset({"tfr_settlement_item", "tfr_advance_item"})
 
 
 @dataclass(frozen=True)
@@ -98,10 +99,10 @@ def _base(entries: tuple[LedgerEntry, ...]) -> tuple[Decimal, Decimal]:
     """Return the net pay the limits apply to and the net TFR of the run.
 
     Returns:
-        The net of the run without the TFR settled and its separate tax,
+        The net of the run without the TFR paid and its separate tax,
         and that TFR net of the tax.
     """
-    tfr = tuple(e for e in entries if e.pay_item_kind == _TFR_KIND)
+    tfr = tuple(e for e in entries if e.pay_item_kind in _TFR_KINDS)
     tfr_net = run_net(tfr)
     return run_net(entries) - tfr_net, tfr_net
 

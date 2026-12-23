@@ -66,11 +66,11 @@ from ccnl_engine.seniority.services import (
     run_seniority,
     seniority_decision,
 )
+from ccnl_engine.severance.advance.services import pay_tfr
 from ccnl_engine.severance.public.services import public_tfr_reduction
 from ccnl_engine.severance.revaluation.services import (
     tfr_revaluation_decisions,
 )
-from ccnl_engine.severance.settlement.services import settle_terminations
 from ccnl_engine.sickness.month.validators import (
     WITH_UNPAID_ABSENCE,
 )
@@ -231,12 +231,12 @@ def run_tfr_settlement(
 
     Returns:
         ``events`` with the items, entries, decisions and issues of the
-        computed settlements and of the termination charges.
+        advances, the computed settlements and the termination charges.
     """
     tfr = run.amounts.tfr
     whole = tfr.to_pension_fund and not tfr.kept_amount
     quota = _NO_QUOTA if whole else tfr.kept_amount
-    effect = settle_terminations(ctx, quota, run_to_pension_fund=whole)
+    effect = pay_tfr(ctx, quota, run_to_pension_fund=whole)
     end = termination_charges(ctx, events.items, run.amounts.apart_inps, effect.rate)
     if not effect.decisions and not end.decisions and not end.issues:
         return events

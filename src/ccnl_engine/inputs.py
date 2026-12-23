@@ -115,7 +115,11 @@ from ccnl_engine.seniority.inputs import (
     SeniorityPromotion,
     SenioritySource,
 )
-from ccnl_engine.severance.provision.models import TfrFundBalance, TfrQuotaYtd
+from ccnl_engine.severance.provision.models import (
+    TfrAdvancePaid,
+    TfrFundBalance,
+    TfrQuotaYtd,
+)
 from ccnl_engine.surtax.obligation.models import (
     SurtaxComponent,
     SurtaxObligation,
@@ -200,6 +204,7 @@ __all__ = [
     "SurtaxObligation",
     "TaxSector",
     "TerminationCause",
+    "TfrAdvancePaid",
     "TfrFundBalance",
     "TfrQuotaYtd",
     "Weekday",

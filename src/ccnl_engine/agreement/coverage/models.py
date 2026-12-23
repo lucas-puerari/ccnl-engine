@@ -37,6 +37,7 @@ from ccnl_engine.personal_withholding.fine.absence.models import (
 from ccnl_engine.personal_withholding.fine.models import FineCap
 from ccnl_engine.personal_withholding.union.models import UnionDues
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from ccnl_engine.severance.advance.models import TfrAdvanceRule
 from ccnl_engine.sickness.integration.models import SicknessRules
 from ccnl_engine.termination.notice.models import NoticeRules
 from ccnl_engine.variable_pay.commission.models import (
@@ -162,7 +163,8 @@ class CCNLWorkRules(BaseModel):
     ``paid_training`` the training outside the shift paid out of the working
     time; ``probation_exit`` the pay past the last day of an employment ended in
     probation; ``study_permits`` the hours of the paid study permits (Commercio
-    arts. 169, 174 and 95).
+    arts. 169, 174 and 95); ``tfr_advance`` the advance on the TFR a worker
+    may ask for (Lavoro domestico art. 41 c. 2).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -204,6 +206,7 @@ class CCNLWorkRules(BaseModel):
     paid_training: PaidTraining | None = None
     study_permits: StudyPermits | None = None
     probation_exit: ProbationExitPay | None = None
+    tfr_advance: TfrAdvanceRule | None = None
 
 
 class CCNLCoverage(BaseModel):

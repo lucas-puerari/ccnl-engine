@@ -107,6 +107,16 @@ One case is an open limitation, recorded on every tredicesima run:
   Cas.Sa.Colf on the hours the run states, and a competence year states the
   hours of a regular month.
 
+## Advance on the TFR
+
+The worker may ask once a year for up to 70% of the TFR accrued (art. 41 c.
+2): state it as a `TfrAdvanceEvent` on the run that pays it. A second one in
+the year, or one above 70%, is paid with a notice. Level B super convivente
+with a fund of €1,000.00 and an advance of €700.00 on 20 January 2026: at an
+end on 31 March the €300.00 left are revalued by 1.4373% and the €700.00 by
+the 0.3630% of January, €6.85 instead of €14.37. See
+[Advance during the employment](pay-components.md#advance-during-the-employment).
+
 ## Leaves of a domestic worker
 
 INPS pays the workers of domestic and family services their indemnities itself
