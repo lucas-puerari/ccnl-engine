@@ -11,7 +11,7 @@ layer explicit so you know which questions you can answer and which you cannot.
 
 ## Layer 2 : Source correctness
 
-**The modelled rules correspond to the current authoritative sources.** A bug-free implementation of an outdated table is still source-incorrect. Only CCNL rulesets carry a [readiness tier](#ruleset-readiness); tax, INPS and surtax rules report per-rule [provenance](provenance.md). The bundle has <!-- trust:readiness-production -->1<!-- /trust:readiness-production --> production CCNL rulesets and <!-- trust:rules-verified -->9037<!-- /trust:rules-verified --> verified payable rules. In simulation mode the tier is reported, not enforced; in operational mode a CCNL below production blocks payability.
+**The modelled rules correspond to the current authoritative sources.** A bug-free implementation of an outdated table is still source-incorrect. Only CCNL rulesets carry a [readiness tier](#ruleset-readiness); tax, INPS and surtax rules report per-rule [provenance](provenance.md). The bundle has <!-- trust:readiness-production -->2<!-- /trust:readiness-production --> production CCNL rulesets and <!-- trust:rules-verified -->9037<!-- /trust:rules-verified --> verified payable rules. In simulation mode the tier is reported, not enforced; in operational mode a CCNL below production blocks payability.
 
 ---
 
@@ -114,13 +114,13 @@ it drifts):
 | Readiness | CCNL rulesets |
 |---|---:|
 | `exploratory` | 113 |
-| `reviewed` | 23 |
-| `production` | 1 |
+| `reviewed` | 22 |
+| `production` | 2 |
 
 <!-- /trust:readiness-table -->
 
-The <!-- trust:readiness-reviewed -->23<!-- /trust:readiness-reviewed -->
-`reviewed` rulesets: <!-- trust:readiness-reviewed-list -->`alimentari-federalimentare`, `autoscuole-unasca`, `chimica-farmaceutica-federchimica`, `commercio-confcommercio`, `concia-unic`, `cooperative-sociali`, `dmo-federdistribuzione`, `edilizia-ance`, `edilizia-ance-impiegati`, `funzioni-centrali-aran`, `funzioni-locali-aran`, `lavoro-domestico-convivente`, `lavoro-domestico-convivente-orario-ridotto`, `lavoro-domestico-non-convivente`, `logistica-trasporto-confetra`, `logistica-trasporto-confetra-viaggiante`, `metalmeccanico-confapi`, `metalmeccanico-federmeccanica`, `pubblici-esercizi-fipe-angem`, `pubblici-esercizi-fipe-angem-ristorazione-collettiva`, `sanita-aran`, `studi-professionali-confprofessioni`, `terziario-confesercenti`<!-- /trust:readiness-reviewed-list -->.
+The <!-- trust:readiness-reviewed -->22<!-- /trust:readiness-reviewed -->
+`reviewed` rulesets: <!-- trust:readiness-reviewed-list -->`alimentari-federalimentare`, `chimica-farmaceutica-federchimica`, `commercio-confcommercio`, `concia-unic`, `cooperative-sociali`, `dmo-federdistribuzione`, `edilizia-ance`, `edilizia-ance-impiegati`, `funzioni-centrali-aran`, `funzioni-locali-aran`, `lavoro-domestico-convivente`, `lavoro-domestico-convivente-orario-ridotto`, `lavoro-domestico-non-convivente`, `logistica-trasporto-confetra`, `logistica-trasporto-confetra-viaggiante`, `metalmeccanico-confapi`, `metalmeccanico-federmeccanica`, `pubblici-esercizi-fipe-angem`, `pubblici-esercizi-fipe-angem-ristorazione-collettiva`, `sanita-aran`, `studi-professionali-confprofessioni`, `terziario-confesercenti`<!-- /trust:readiness-reviewed-list -->.
 Each [contract page](../contracts/index.md) shows its own tier.
 
 In October 2026 fifteen rulesets `reviewed` on a file-level review were
@@ -130,9 +130,9 @@ file-level review that promoted them; a ruleset returns to `reviewed` once its w
 confidence is `verified`, as the ones listed above did.
 
 `reviewed` records a file-level review, not a per-value one. Of the `reviewed`
-rulesets, <!-- trust:reviewed-with-reviewer -->23<!-- /trust:reviewed-with-reviewer -->
+rulesets, <!-- trust:reviewed-with-reviewer -->22<!-- /trust:reviewed-with-reviewer -->
 hold an entry in the review log, and
-<!-- trust:reviewed-confidence-verified -->23<!-- /trust:reviewed-confidence-verified -->
+<!-- trust:reviewed-confidence-verified -->22<!-- /trust:reviewed-confidence-verified -->
 set `verification.confidence = "verified"` (the [promotion criteria](../contributing/quality-and-review.md#promotion-criteria)).
 A per-value review is recorded only by the provenance status `verified` of a
 payable rule, and <!-- trust:rules-verified -->9037<!-- /trust:rules-verified -->

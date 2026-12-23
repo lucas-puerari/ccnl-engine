@@ -166,6 +166,13 @@ increment paid as an event, it is taxed at its gross.
 | Every requirement met, the renewal and the table before it in the bundle | `final`, `renewal_increment_in_minimum_taxed`, amount the substitute tax; inputs `increment`, `pre_renewal_minimum`; source circ. 2/E | the increment leaves the ordinary IRPEF base and its 5% is posted as `substitute_tax` (codice tributo of the regime) |
 | Every requirement met, the CCNL lists no renewal or lacks the table before it | `provisional`, `renewal_increment_in_minimum_unquantified` | issue `rinnovo_minimum_increment_unquantified`: a `calculation_issue` blocker, since the ordinary IRPEF on the whole minimo may be too high |
 
+The increment leaves the reddito complessivo, but still counts in the test of
+the trattamento integrativo (see
+[Pay under a substitute tax](tax-credits.md#pay-under-a-substitute-tax)). A
+worker who owes little or no IRPEF pays more with the 5% than without it: the
+law leaves the written waiver to the worker, and the engine applies the 5% until
+`waived_regimes` states it.
+
 Bundled renewals (October 2026): Turismo Federalberghi (5 July 2024),
 Terziario Confesercenti (22 March 2024), Metalmeccanico Federmeccanica (22
 November 2025), Metalmeccanico Confapi (24 July 2025 and 4 June 2026). A run

@@ -132,4 +132,6 @@ def renewal_settlement(ctx: RunContext) -> ExtraMonthSettlement:
         tax,
         remittance_code=REGIME_CODES.get(regime.regime_id),
     )
-    return ExtraMonthSettlement(entries=(entry,), irpef_base=-increment)
+    return ExtraMonthSettlement(
+        entries=(entry,), irpef_base=-increment, renewal_taxed=increment
+    )

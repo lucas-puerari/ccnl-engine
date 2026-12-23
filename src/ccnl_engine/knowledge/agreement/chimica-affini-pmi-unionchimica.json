@@ -108,6 +108,11 @@
           "remediation": "Give the notice rules a term for an apprentice who leaves before the end of the training (one month, art. 62); meanwhile state the notice given in the event.",
           "status": "open"
         }
+      },
+      {
+        "kind": "info",
+        "capability": "workplace_injury",
+        "text": "WORK INJURY OF THE OTHER SECTORS: art. 44 writes the injury by sector and the file holds Chimica - Concia (p. 200). Plastica e Gomma sends to art. 45 too, but the hours and the daily pay of the file are those of Chimica - Concia; Ceramica (p. 202) pays the net pay for 3, 4 or 6 months by seniority, Vetro has its own months (pp. 203-204) and Abrasivi has art. 44 bis. The request accepts none of these sectors (EmployerProfile.subsector): a run that names one is refused, and a run without a sector is of Chimica - Concia."
       }
     ]
   },
@@ -504,6 +509,30 @@
         ],
         "findings": [
           "The sick day followed the hours of the month: it goes to the daily pay of art. 24, 1/25."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-chimica-affini-pmi-unionchimica-injury-top-up",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 44, Infortunio e malattia professionale, Chimica - Concia; art. 45 B (PDF p. 200, 209, page image), on the pay of a work injury.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury",
+          "coverage.notes[13]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+            "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+          }
+        ],
+        "findings": [
+          "The file had no injury rule: the run paid the waiting days at the 60% of the law and no top-up.",
+          "Art. 44 writes the injury by sector. Chimica - Concia and Plastica e Gomma send to art. 45; Ceramica (p. 202) pays the net pay for 3, 4 or 6 months by seniority, Vetro has its own months (pp. 203-204) and Abrasivi art. 44 bis.",
+          "The apprentices have their own clause (p. 23): the net pay of a worker of the same qualification who is no apprentice. It stays open in the census."
         ]
       }
     ]
@@ -2701,7 +2730,7 @@
     "effective_until": "2028-12-31",
     "source": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "aabf3fdda4ad4bab70bab3b100d32b5291434c57df96c14933869161c2d4e5dc",
+    "source_hash": "954fd96cfbcac27fa9fc301fde109f35cca525e16c962e82c5776faa6363bcba",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -4160,6 +4189,82 @@
           }
         }
       }
-    ]
+    ],
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "after_probation": "everyone",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 92,
+                "rate": "0.6667"
+              },
+              {
+                "day_from": 183,
+                "rate": "0.5"
+              },
+              {
+                "day_from": 302,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 72,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 120,
+                "rate": "0.6667"
+              },
+              {
+                "day_from": 211,
+                "rate": "0.5"
+              },
+              {
+                "day_from": 365,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "unionchimica-ccnl-testo-completo-2010",
+              "title": "CCNL Unionchimica Confapi, testo completo 2010 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+              "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+            },
+            "page": "200, 209",
+            "section": "Art. 44, Infortunio e malattia professionale, Chimica - Concia; art. 45 B",
+            "quote": "Durante i periodi di assenza dovuti ad infortunio o malattia professionale, verrà assicurato il trattamento economico di cui al successivo art. 45, mediante integrazione dell'indennità corrisposta dagli istituti assicurativi."
+          },
+          "transformation": "Art. 45 B (p. 209), 'al lavoratore non in prova': 'all'intera retribuzione per i primi 65 giorni lavorativi, 2/3 di essa per i successivi 65 giorni lavorativi ed alla metà di essa per ulteriori 85 giorni lavorativi per anzianità fino a 6 anni', 85, 65 and 110 over 6 years. INAIL pays by calendar day, so the working days are declared as calendar days of a five-day week: 65, 130 and 215 are 91, 182 and 301, and 85, 150 and 260 are 119, 210 and 364. A national holiday in the period would add its day, which this conversion leaves out. 'Oltre 6 anni' from 72 completed months, as the sickness. The two thirds and the half are below the 75% INAIL pays from the 91st day: they give no top-up. The clause does not say who advances the INAIL indemnity: the payslip holds the top-up alone and INAIL pays the worker, declared; an advance would put the indemnity on the payslip and change who pays it, not what the worker gets.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T17:48:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T17:48:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-chimica-affini-pmi-unionchimica-injury-top-up"
+          }
+        }
+      }
+    }
   }
 }

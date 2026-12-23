@@ -210,7 +210,22 @@ def test_the_summary_lists_each_provider_comparison() -> None:
     assert "PagheOpen" in row
     assert "base_salary, gross, employee_contributions, tax, net, tfr" in row
     assert row.endswith("| — | employer_contributions, employer_cost |")
-    assert "Employer cost has no independent comparison for" in block
+
+
+def test_the_summary_names_the_production_ccnls_without_an_employer_cost() -> None:
+    """None today; Federmeccanica, whose provider computes no cost, if promoted."""
+    rows = matrix()
+    every = "Employer cost has an independent comparison for every `production` CCNL."
+    assert every in summary(rows).splitlines()
+
+    rows["metalmeccanico-federmeccanica"].readiness = "production"
+
+    lines = summary(rows).splitlines()
+    assert every not in lines
+    assert (
+        "Employer cost has no independent comparison for "
+        "`metalmeccanico-federmeccanica` among the `production` CCNLs."
+    ) in lines
 
 
 def test_an_explained_difference_has_its_own_column() -> None:

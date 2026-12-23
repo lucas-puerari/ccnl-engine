@@ -36,24 +36,25 @@ def _rules(*rates: str, inail: bool = True) -> InjuryRules:
     )
 
 
-def test_a_half_pay_band_is_netted_apart() -> None:
-    """The full pay in one part, the half in the other, zero elsewhere."""
-    parts = netted_apart(_rules("1", "0.5", "0"), _RATES)
+@pytest.mark.parametrize("rate", ["0.5", "0.6667", "0.75"])
+def test_a_reduced_pay_band_is_netted_apart(rate: str) -> None:
+    """INAIL pays up to 75%: the full pay in one part, the rest in the other."""
+    parts = netted_apart(_rules("1", rate, "0"), _RATES)
 
     assert [[b.rate for b in p.integration_bands] for p in parts] == [
         [Decimal(1), Decimal(0), Decimal(0)],
-        [Decimal(0), Decimal("0.5"), Decimal(0)],
+        [Decimal(0), Decimal(rate), Decimal(0)],
     ]
 
 
 @pytest.mark.parametrize(
     "rules",
     [
-        _rules("1", "0.6"),
+        _rules("0.8", "0.9"),
         _rules("1", "0"),
         _rules("1", "0.5", inail=False),
     ],
-    ids=["equal_to_the_inail_rate", "ended", "no_inail_indemnity"],
+    ids=["above_the_inail_rate", "ended", "no_inail_indemnity"],
 )
 def test_the_other_bands_stay_together(rules: InjuryRules) -> None:
     """One part, the rules as they are."""
