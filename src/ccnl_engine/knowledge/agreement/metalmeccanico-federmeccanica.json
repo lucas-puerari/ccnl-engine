@@ -1284,7 +1284,73 @@
           "verified_at": "2026-10-11T19:00:57Z",
           "review_id": "2026-10-11-ai"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "D2",
+          "category": "operaio",
+          "after_months": 36,
+          "condition": "of the production cycle whose growth depends on changes of the organisation or of the technology, or who worked on the assembly lines for all of those months, without a company agreement that says otherwise",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+                "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+                "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+              },
+              "page": "68",
+              "section": "Sez. Quarta, Titolo II, Art. 1, punto 1.2, lettera A) c) e d)",
+              "quote": "il passaggio al livello D2 avverrà comunque entro il termine di 36 mesi di svolgimento della prestazione"
+            },
+            "transformation": "Read on the page image. The article opens with 'Fatti salvi gli accordi aziendali in materia', for letter A) and point c) of letter B), so the run gives a notice and the level stays the caller's fact. Points a) and b) of letter A) are shorter and rest on facts the run does not know: 3 months from the hire with the diploma of a vocational school (level 4 QEQ) and no practice, 18 months for the 'figure professionali articolate su più livelli', 9 after vocational courses of level 3 QEQ. The months of 'svolgimento della prestazione' are counted by the calendar: an absence may move the day on.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T16:49:39Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T16:49:39Z",
+              "verification_status": "verified",
+              "effective_from": "2025-11-22",
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-level-passages"
+            }
+          }
+        },
+        {
+          "to": "D2",
+          "category": "impiegato",
+          "after_months": 18,
+          "condition": "without a company agreement that says otherwise",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+                "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+                "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+              },
+              "page": "68",
+              "section": "Sez. Quarta, Titolo II, Art. 1, punto 1.2, lettera B) c)",
+              "quote": "i lavoratori inquadrati nel Livello D1 dopo 18 mesi di ininterrotta permanenza passeranno al Livello D2"
+            },
+            "transformation": "Read on the page image. The article opens with 'Fatti salvi gli accordi aziendali in materia', for letter A) and point c) of letter B), so the run gives a notice and the level stays the caller's fact. The page prints D1 as 'DI'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T16:49:39Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T16:49:39Z",
+              "verification_status": "verified",
+              "effective_from": "2025-11-22",
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-level-passages"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "D2",
@@ -2277,7 +2343,41 @@
           "verified_at": "2026-10-11T19:00:57Z",
           "review_id": "2026-10-11-ai"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "C3",
+          "category": "impiegato",
+          "after_months": 24,
+          "condition": "hired with a five-year secondary diploma (level 4 QEQ), who spent all of those months in work of that diploma",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+                "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+                "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+              },
+              "page": "68",
+              "section": "Sez. Quarta, Titolo II, Art. 1, punto 1.2, lettera B) b)",
+              "quote": "Tali lavoratori passeranno in ogni caso al Livello C3 dopo 24 mesi di ininterrotta permanenza in attività inerenti al diploma conseguito"
+            },
+            "transformation": "Read on the page image. The diploma and the work it is of are facts the run does not know, so it gives a notice and the level stays the caller's fact. The company agreements the article saves do not reach this point: the opening names letter A) and point c) of letter B) alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T16:49:39Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T16:49:39Z",
+              "verification_status": "verified",
+              "effective_from": "2025-11-22",
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-level-passages"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "C3",
@@ -4408,7 +4508,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "67813d440ff3504b150f845d0196bad20935005085483603b3a9a361d42b6edf",
+    "source_hash": "d7bf25424f68b32376987510922463266cef9672b5eba5468f36ea316db4252d",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -6033,7 +6133,7 @@
               "section": "Sez. Quarta, Titolo VI, Art. 5 - Permessi Retribuiti per Malattia dei Figli",
               "quote": "A decorrere dal 1° gennaio 2026, nell'ambito dei giorni di permesso annui previsti dalla normativa vigente per le malattie di ciascun figlio di età non superiore ai 4 anni, per i primi 3 dei suddetti giorni all'anno sarà corrisposta ai genitori, anche adottivi o affidatari, un’integrazione a carico azienda fino al raggiungimento dell'80% della normale retribuzione"
             },
-            "transformation": "An AbsenceEvent of reason child_sickness deducts the pay of its hours less 80%. The three days a year of each child are the caller's: the days past them are an AbsenceEvent without the reason. An hourly_rate is still needed: the absence rule of this agreement is not sourced.",
+            "transformation": "An AbsenceEvent of reason child_sickness deducts the pay of its hours less 80%. The three days a year of each child are the caller's: the days past them are an AbsenceEvent without the reason. An hourly_rate is still needed: the absence rule of this agreement is not sourced. Three days for each child is our reading of 'i primi 3 dei suddetti giorni all'anno', the more favourable one; the other gives three days a year to each parent whatever the children: 206.88 less for a second child of a C3 with one scatto (86.20 x 80% x 3).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -6512,7 +6612,7 @@
               "section": "Sez. Quarta, Titolo I, Art. 4 A)",
               "quote": "Per i contratti con durata fino a 24 mesi, nell’ambito della durata dei contratti medesimi, i periodi di conservazione del posto e di trattamento economico previsti dall’articolo 2, Sezione Quarta - Titolo VI per i lavoratori con anzianità di servizio fino a 3 anni compiuti si applicano secondo il principio di proporzionalità diretta."
             },
-            "transformation": "The 183 days of comporto, the 274 of the comporto prolungato and the 122 of whole pay of the seniority up to three years, times the planned months of the contract, its extensions included ('nell’ambito della durata dei contratti medesimi'), over 24, the longest contract in proportion; the days past those of whole pay are paid 80% to the end of the comporto. A fraction is a whole day, in favour of the worker (the text does not say). The clause does not say what the proportion is measured on, and no note or example of the parties does. Over 24 a contract of 24 months has the whole periods, like the one of 25 outside the clause: the reading more favourable to the worker. The other reading, over the 36 months of the seniority 'fino a 3 anni compiuti', would give a contract of six months 21 days of whole pay in place of 31, and one of 24 months 82 in place of 122. The CCNL of 5 February 2021 had the clause for contracts 'fino a 36 mesi', where both are the same number. The 61 days of a hospital stay are not of a seniority and stay whole.",
+            "transformation": "The 183 days of comporto, the 274 of the comporto prolungato and the 122 of whole pay of the seniority up to three years, times the planned months of the contract, its extensions included ('nell’ambito della durata dei contratti medesimi'), over 24, the longest contract in proportion; the days past those of whole pay are paid 80% to the end of the comporto. A fraction is a whole day, in favour of the worker (the text does not say). The clause does not say what the proportion is measured on, and no note or example of the parties does. Over 24 a contract of 24 months has the whole periods, like the one of 25 outside the clause: the reading more favourable to the worker. The other reading, over the 36 months of the seniority 'fino a 3 anni compiuti', would give a contract of six months 21 days of whole pay in place of 31, and one of 24 months 82 in place of 122. The CCNL of 5 February 2021 had the clause for contracts 'fino a 36 mesi', where both are the same number. The 61 days of a hospital stay are not of a seniority and stay whole. The other reading of the hospital days scales them too: in the short comporto it moves no pay, as the days past those of whole pay are never more than the 61 in proportion; in the prolungato of a six-month contract it would leave 16 of them in place of the 38 the comporto has room for. The days a disability adds (p. 159) stay whole too: the text does not say, and none is taken off the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -8347,7 +8447,7 @@
             "section": "Sez. Quarta, Titolo VII, Art. 13",
             "quote": "le lavoratrici interessate hanno diritto ad astenersi dal lavoro per motivi connessi al percorso di protezione per un periodo retribuito massimo di sei mesi fermo restando quanto stabilito per i primi 3 mesi di astensione dal lavoro dal comma 4 del medesimo articolo."
           },
-          "transformation": "Six months, the first three those of art. 24 D.Lgs. 80/2015, 90 working days INPS pays; the other three are 90 working days on the same measure (INPS circ. 65/2016 par. 1). The CCNL calls the whole period 'retribuito' and names no share and no other payer for them: the employer pays them whole.",
+          "transformation": "Six months, the first three those of art. 24 D.Lgs. 80/2015, 90 working days INPS pays; the other three are 90 working days on the same measure (INPS circ. 65/2016 par. 1). The CCNL calls the whole period 'retribuito' and names no share and no other payer for them: the employer pays them whole. The months from the fourth to the sixth may also be read on the ordinary pay, as 'retribuito' names no base, and not on the fixed items of art. 24: the two are the same for who has no variable pay.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -8848,7 +8948,7 @@
           "section": "Sez. Quarta, Titolo I, Art. 7 (trasferta)",
           "quote": "Ai lavoratori comandati in trasferta in alta montagna o in sottosuolo gli importi di cui alla precedente tabella sono maggiorati del 10 per cento."
         },
-        "transformation": "The amounts and their conditions are those of the 2021 text and of the yearly verbali (quotas.provenance). The three clauses below are the same in the 2021 text (printed pp. 59-61, sha256 620e1859...), so they have no start date. High mountains and underground: each amount of the table, raised by 10% and rounded to the cent. Travel outside the working hours, 'la corresponsione di un importo pari all'85 per cento per le ore eccedenti il normale orario di lavoro', without the premiums of overtime, night or holidays and 'escluso dal calcolo della retribuzione spettante per tutti gli istituti contrattuali e/o di legge': out of the TFR base. Our reading: it is a compenso for the time, not the indennità di trasferta, so IRPEF and contributions are due on all of it; the other reading puts it under the exempt daily cap of art. 51 c. 5 TUIR, and three hours of a C3 with one scatto, 33.03, would then be free of both on a day with room under the cap. It is not owed to the 'personale direttivo', the role personale_direttivo of Employment.roles, as for the standby; the text does not name the levels. Hours not stated raise a notice, but not for a quadro or an A1; an A1 whose hours are stated without the role is paid them. Illness or injury away: 'il trattamento di trasferta è dovuto per un periodo massimo di giorni 10'; from the day of admission to a hospital only the costs of the overnight stay are refunded, up to 15 days: a refund, not an allowance, so those days are not days of the event. The indemnity enters no institute: tfr_base none.",
+        "transformation": "The amounts and their conditions are those of the 2021 text and of the yearly verbali (quotas.provenance). The three clauses below are the same in the 2021 text (printed pp. 59-61, sha256 620e1859...), so they have no start date. High mountains and underground: each amount of the table, raised by 10% and rounded to the cent. Travel outside the working hours, 'la corresponsione di un importo pari all'85 per cento per le ore eccedenti il normale orario di lavoro', without the premiums of overtime, night or holidays and 'escluso dal calcolo della retribuzione spettante per tutti gli istituti contrattuali e/o di legge': out of the TFR base. Our reading: it is a compenso for the time, not the indennità di trasferta, so IRPEF and contributions are due on all of it; the other reading puts it under the exempt daily cap of art. 51 c. 5 TUIR, and three hours of a C3 with one scatto, 33.03, would then be free of both on a day with room under the cap. It is not owed to the 'personale direttivo', the role personale_direttivo of Employment.roles, as for the standby; the text does not name the levels. Hours not stated raise a notice, but not for a quadro or an A1; an A1 whose hours are stated without the role is paid them. Illness or injury away: 'il trattamento di trasferta è dovuto per un periodo massimo di giorni 10'; from the day of admission to a hospital only the costs of the overnight stay are refunded, up to 15 days: a refund, not an allowance, so those days are not days of the event. The indemnity enters no institute: tfr_base none. The text does not say whether a second sickness on the same trasferta has ten days of its own: the caller counts the days, for the worker ten for each; the other reading is ten in all, 51.29 less for each day past them.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -9125,7 +9225,7 @@
           "section": "Sez. Quarta, Titolo IV, Art. 2 - Regolamentazione del lavoro a cottimo",
           "quote": "il conseguimento di un utile di cottimo non inferiore alle seguenti percentuali dei minimi di paga base"
         },
-        "transformation": "The table of p. 128 read on the page image, as pp. 129-131 and 76-77: D1 0.87%, D2 0.93%, C1 0.93%, C2 0.98%, C3 0.97%, B1 0.96%, from 1 June 2024; no share for B2 and above. Point 4: the single worker who misses the minimum 'per cause a lui non imputabili' is topped up to it, and point 3 gives the same share to the other forms of pay by output. Point 17: the settled tariffs are counted together at the end of the pay period, without the hours of interruption that do not depend on the worker; so the minimum is measured on the hours worked by piecework: the monthly minimo over 173, times the share, times the hours. Point 18: the settling tariffs are counted apart. Point 12: in the settling period the profit is at least 80% of the average of the quarter before, 85% for the time past two months. The text does not say whether the minimum of point 2 is due as well while a tariff settles; point 18 speaks of the 'integrazione prevista dal punto 4' for those tariffs too, so the higher of the two is paid. The clauses are the same in the text of 2021 (printed pp. 165-167 and 83, sha256 620e1859...), whose table has the same shares from 1 June 2024 and higher ones before. Steel, Sez. Quarta, Titolo II art. 7 point 1.A (p. 76): the crew put on indirect works during the shift has at least 85% of the average hourly profit of the current period at the place left. P. 121: for 'i lavoratori normalmente lavoranti a cottimo e per i concottimisti' the percentages of overtime, night, holiday and shift work are on the hour 'aumentata della percentuale minima contrattuale di cottimo': the role cottimista of Employment.roles, for both; the share is of the minimo, as in point 2, so the scatti are not raised by it. Points 19 and 20: a long job is counted at its end, or when the worker leaves; the advances of 'circa il 90 per cento del presumibile guadagno' are the profit the firm states for each period, which the run brings up to the minimum of its hours, and the last event takes them off; an excess of the advances is not taken back, as the text does not say how, and a notice names it. The hours of the whole job are then at the minimo of the day of the count. The average is paid whole for the hours of ferie (p. 124) and of work by the hour in a trasferta (p. 57), on that of the quarter before. An apprentice 'non potrà essere retribuito a cottimo' (p. 223).",
+        "transformation": "The table of p. 128 read on the page image, as pp. 129-131 and 76-77: D1 0.87%, D2 0.93%, C1 0.93%, C2 0.98%, C3 0.97%, B1 0.96%, from 1 June 2024; no share for B2 and above. Point 4: the single worker who misses the minimum 'per cause a lui non imputabili' is topped up to it, and point 3 gives the same share to the other forms of pay by output. Point 17: the settled tariffs are counted together at the end of the pay period, without the hours of interruption that do not depend on the worker; so the minimum is measured on the hours worked by piecework: the monthly minimo over 173, times the share, times the hours. Point 18: the settling tariffs are counted apart. Point 12: in the settling period the profit is at least 80% of the average of the quarter before, 85% for the time past two months. The text does not say whether the minimum of point 2 is due as well while a tariff settles; point 18 speaks of the 'integrazione prevista dal punto 4' for those tariffs too, so the higher of the two is paid. The clauses are the same in the text of 2021 (printed pp. 165-167 and 83, sha256 620e1859...), whose table has the same shares from 1 June 2024 and higher ones before. Steel, Sez. Quarta, Titolo II art. 7 point 1.A (p. 76): the crew put on indirect works during the shift has at least 85% of the average hourly profit of the current period at the place left. P. 121: for 'i lavoratori normalmente lavoranti a cottimo e per i concottimisti' the percentages of overtime, night, holiday and shift work are on the hour 'aumentata della percentuale minima contrattuale di cottimo': the role cottimista of Employment.roles, for both; the share is of the minimo, as in point 2, so the scatti are not raised by it. Points 19 and 20: a long job is counted at its end, or when the worker leaves; the advances of 'circa il 90 per cento del presumibile guadagno' are the profit the firm states for each period, which the run brings up to the minimum of its hours, and the last event takes them off; an excess of the advances is not taken back, as the text does not say how, and a notice names it. The hours of the whole job are then at the minimo of the day of the count. The average is paid whole for the hours of ferie (p. 124) and of work by the hour in a trasferta (p. 57), on that of the quarter before. An apprentice 'non potrà essere retribuito a cottimo' (p. 223). Point 4 leaves out who asked in time for a change of the conditions of the tariff (point 15): a fact of the firm the run does not ask, so the top-up is paid.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -10427,6 +10527,27 @@
         ],
         "findings": [
           "A piecework profit under the minimum was paid as stated, with no word on it."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-federmeccanica-level-passages",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The passages of level by the months at it (Section four, Title II art. 1 point 1.2, p. 68).",
+        "independence": "same_process",
+        "checked": [
+          "levels"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "A worker past the months of a passage was paid at the level before with no word on it."
         ]
       }
     ],

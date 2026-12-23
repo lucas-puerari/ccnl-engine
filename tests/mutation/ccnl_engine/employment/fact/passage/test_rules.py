@@ -1,0 +1,167 @@
+"""The notice of a passage of level: when it is given and what it says.
+
+Federmeccanica p. 68: an impiegato at D1 for 18 months passes to D2, an
+operaio after 36.  Run of June 2026: 18 months from 31 December 2024 end on
+30 June 2026; D2 pays 1,979.37 - 1,784.94 = 194.43 more.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, Any, cast
+
+import pytest
+
+from ccnl_engine.agreement.models import CCNL
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.decision.models import CalculationStatus, IssueCause
+from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.employment.fact.passage.rules import passage_issues
+from ccnl_engine.employment.inputs import Apprentice, Permanent
+from ccnl_engine.employment.period.inputs import EmploymentPeriod
+from ccnl_engine.inputs import SeniorityFact, SenioritySource, TerminationCause
+
+if TYPE_CHECKING:
+    from ccnl_engine.compensation.entry.models import LevelPassage
+    from ccnl_engine.period.context.services import RunContext
+
+_CCNL = load_ccnl("metalmeccanico-federmeccanica")
+_HIRED = date(2024, 12, 31)
+_IMPIEGATO = WorkerCategory.IMPIEGATO
+
+
+def _context(
+    ccnl: CCNL = _CCNL,
+    category: WorkerCategory | None = _IMPIEGATO,
+    period: EmploymentPeriod | None = None,
+    **facts: Any,  # noqa: ANN401
+) -> RunContext:
+    request = {
+        "level_started_on": None,
+        "seniority": None,
+        "contract_type": Permanent(),
+        "employment_period": period,
+        **facts,
+    }
+    return cast(
+        "RunContext",
+        SimpleNamespace(
+            request=SimpleNamespace(**request),
+            worker_category=category,
+            contract=SimpleNamespace(
+                ccnl=ccnl,
+                level=ccnl.level_by_code("D1"),
+                tctx=SimpleNamespace(competence=date(2026, 6, 1)),
+            ),
+        ),
+    )
+
+
+def test_the_notice() -> None:
+    """What the CCNL sets, from when it is counted, the amount and what to do."""
+    (issue,) = passage_issues(_context(period=EmploymentPeriod(_HIRED)))
+
+    assert (issue.code, issue.capability) == ("level_passage_reached", "base_salary")
+    assert issue.message == (
+        "the CCNL moves the impiegato category from level D1 to level D2 after "
+        "18 months; it is of the workers without a company agreement that says "
+        "otherwise. Counted from the hire, 2024-12-31, they end on 2026-06-30. "
+        "The minimo of D2 is 194.43 a month higher at full time, and the "
+        "amounts shown keep D1: state the new level when the passage is due, or "
+        "Employment.level_started_on when the worker entered the level later"
+    )
+    assert issue.status is CalculationStatus.FINAL
+    assert issue.cause is IssueCause.CONDITION
+    assert issue.blocks is False
+    assert issue.source is not None
+    assert issue.source.page == "68"
+
+
+def _ended(day: date) -> EmploymentPeriod:
+    return EmploymentPeriod(_HIRED, day, TerminationCause.RESIGNATION)
+
+
+@pytest.mark.parametrize(
+    ("context", "count"),
+    [
+        (_context(period=EmploymentPeriod(date(2025, 1, 1))), 0),
+        (_context(), 0),
+        (_context(period=_ended(date(2026, 6, 29))), 0),
+        (_context(period=_ended(date(2026, 6, 30))), 1),
+        (_context(category=WorkerCategory.OPERAIO, period=EmploymentPeriod(_HIRED)), 0),
+        (_context(category=None, period=EmploymentPeriod(_HIRED)), 1),
+        (_context(category=None, period=EmploymentPeriod(date(2020, 1, 1))), 2),
+        (
+            _context(
+                period=EmploymentPeriod(_HIRED), level_started_on=date(2025, 6, 1)
+            ),
+            0,
+        ),
+        (
+            _context(
+                period=EmploymentPeriod(_HIRED),
+                contract_type=Apprentice(20),
+            ),
+            0,
+        ),
+        (
+            _context(
+                seniority=SeniorityFact(
+                    18, date(2026, 6, 1), SenioritySource.EMPLOYER_RECORDS
+                )
+            ),
+            1,
+        ),
+    ],
+    ids=[
+        "a-day-short",
+        "start-unknown",
+        "left-before",
+        "left-on-the-day",
+        "operaio-36-months",
+        "category-unknown",
+        "category-unknown-both",
+        "at-the-level-later",
+        "apprentice",
+        "seniority-alone",
+    ],
+)
+def test_when_it_is_given(context: RunContext, count: int) -> None:
+    """From the month the months end in, for the category and the level."""
+    assert len(passage_issues(context)) == count
+
+
+def _with(passage: LevelPassage) -> CCNL:
+    levels = tuple(
+        lv.model_copy(update={"passages": (passage,)}) if lv.code == "D1" else lv
+        for lv in _CCNL.levels
+    )
+    return _CCNL.model_copy(update={"levels": levels})
+
+
+def test_a_passage_of_every_category_on_the_months_alone() -> None:
+    """Without a category or a condition the words name none; a stated start."""
+    first = _CCNL.level_by_code("D1").passages[0]
+    ccnl = _with(
+        first.model_copy(
+            update={"category": None, "condition": None, "after_months": 6}
+        )
+    )
+
+    (issue,) = passage_issues(_context(ccnl, level_started_on=date(2025, 12, 1)))
+
+    assert issue.message.startswith(
+        "the CCNL moves a worker from level D1 to level D2 after 6 months. "
+        "Counted from the start at the level, 2025-12-01, they end on 2026-06-01."
+    )
+
+
+@pytest.mark.parametrize("to", ["D1", "Z9"])
+def test_a_passage_goes_to_a_higher_level(to: str) -> None:
+    """The same level and an unknown one are refused."""
+    data = _CCNL.model_dump(mode="json")
+    data["levels"][0]["passages"][0]["to"] = to
+
+    with pytest.raises(ValueError, match="level D1 has a passage to no higher level"):
+        CCNL.model_validate(data)
