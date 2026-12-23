@@ -27,6 +27,7 @@ the week, 75% from the 91st day.
 from __future__ import annotations
 
 from datetime import date
+from decimal import Decimal
 from typing import NamedTuple
 
 import pytest
@@ -47,6 +48,7 @@ from ccnl_engine.inputs import (
     Permanent,
     SeniorityFact,
     SenioritySource,
+    WeeklyHours,
     WorkerCategory,
 )
 
@@ -89,6 +91,7 @@ def _injury(
     *,
     hired: date = _HIRED,
     subsector: str | None = None,
+    hours: str | None = None,
 ) -> _Paid:
     """Run the month the injury ends in.
 
@@ -96,6 +99,7 @@ def _injury(
         The pay of the injury of 4 March, or of 9 January when ``last`` is
         another day.
     """
+    week = None if hours is None else WeeklyHours(Decimal(hours))
     injury_on = date(2026, 3, 4) if last == date(2026, 3, 13) else date(2026, 1, 9)
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -118,6 +122,8 @@ def _injury(
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
                 roles=frozenset(),
+                weekly_hours=week,
+                full_time_weekly_hours=week,
             ),
             employer=EmployerProfile(headcount=Headcount(20), subsector=subsector),
         )
@@ -232,9 +238,13 @@ def test_tessile_moda_past_six_months(
 
 @pytest.mark.census("istituzioni-servizi-socio-assistenziali-anaste")
 def test_anaste() -> None:
-    """1,637.06 / 26 = 62.964: 3 days 188.89; 5 days 314.82 - 239.57 = 75.25."""
-    paid = _injury(_ANASTE, "5", _IMPIEGATO)
-    assert paid == ("188.89", "239.57", "75.25", "yes", ())
+    """1,637.06 / 26 = 62.964: 3 days 188.89; 5 days 314.82 - 227.59 = 87.23.
+
+    The week is of 38 hours and the divisor 164: INAIL
+    1,637.06 / 164 x 38 / 6 x 60% x 6 = 227.59.
+    """
+    paid = _injury(_ANASTE, "5", _IMPIEGATO, hours="38")
+    assert paid == ("188.89", "227.59", "87.23", "yes", ())
 
 
 @pytest.mark.census("bancari-abi")
