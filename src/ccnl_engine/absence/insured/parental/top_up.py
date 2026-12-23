@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, Annotated
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ccnl_engine.absence.insured.rules import maternity_offset
+from ccnl_engine.absence.insured.maternity_base import maternity_offset
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 

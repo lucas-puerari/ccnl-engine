@@ -12,7 +12,8 @@ March 2026 less the minimo before the first renewal signed from 1 January
 - commercio 4: 1,257.46 - 1,122.46 = 135.00, tax 6.75;
 - terziario IV: 1,781.68 - 1,646.68 = 135.00, tax 6.75;
 - confapi 5: 2,195.87 - 2,173.76 = 22.11, tax 1.11;
-- materiali Confapi 4: 2,096.25 - 1,964.21 = 132.04, tax 6.60.
+- materiali Confapi 4: 2,096.25 - 1,964.21 = 132.04, tax 6.60;
+- attività minerarie 5: 2,183.19 - 2,103.19 = 80.00, tax 4.00.
 
 Turismo (year) and Federmeccanica (June) have oracles of their own.
 """
@@ -85,6 +86,7 @@ def _decision(ccnl_id: str, level: str) -> CalculationDecision:
         ("terziario-confesercenti", "IV", "1646.68", "135.00", "6.75"),
         ("metalmeccanico-confapi", "5", "2173.77", "22.10", "1.11"),
         ("materiali-costruzione-lapidei-confapi", "4", "1964.21", "132.04", "6.60"),
+        ("attivita-minerarie-assorisorse", "5", "2103.19", "80.00", "4.00"),
     ],
 )
 def test_the_increment_and_its_tax(
