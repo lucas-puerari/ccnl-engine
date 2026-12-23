@@ -14,7 +14,6 @@ leave (:mod:`~ccnl_engine.personal_withholding.net.services`).
 
 from __future__ import annotations
 
-from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -25,11 +24,11 @@ from ccnl_engine.personal_withholding.net.services import (
     NetDeduction,
     withhold_from_net,
 )
-from ccnl_engine.personal_withholding.union.models import UnionDuesReference
 from ccnl_engine.run.types import RunKind
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
+    from datetime import date
 
     from ccnl_engine.decision.models import CalculationIssue
     from ccnl_engine.ledger.models import LedgerEntry
@@ -99,7 +98,6 @@ def union_dues_due(ctx: RunContext, items: Iterable[PayItem]) -> Decimal:
     if dues.whole_pay:
         return money(Decimal(rate.value) * ctx.monthly_gross)
     now = _table(ctx, day)
-    on = date(day.year, 1, 1) if dues.reference is UnionDuesReference.JANUARY else day
     paid = sum((i.amount for i in items if isinstance(i, BaseSalaryEarning)), _ZERO)
     extra = sum(
         (
@@ -110,7 +108,7 @@ def union_dues_due(ctx: RunContext, items: Iterable[PayItem]) -> Decimal:
         ),
         _ZERO,
     )
-    base = (paid * _table(ctx, on) / now if now else _ZERO) + extra
+    base = (paid * _table(ctx, dues.reference.on(day)) / now if now else _ZERO) + extra
     return money(Decimal(rate.value) * base)
 
 
