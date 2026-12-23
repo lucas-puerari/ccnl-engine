@@ -113,6 +113,17 @@
     },
     {
       "id": "workplace_injury",
+      "variant": "apprentice_in_probation",
+      "clause": "Apprenticeship annex art. 10, p. 227",
+      "text": 1,
+      "page": 227,
+      "quote": "infortunio e malattia dell’apprendista non in prova",
+      "requirement_ids": [
+        "workplace_injury_apprentice_in_probation"
+      ]
+    },
+    {
+      "id": "workplace_injury",
       "variant": "holiday",
       "clause": "Sez. IV Tit. III art. 9, pp. 123-124",
       "text": 1,

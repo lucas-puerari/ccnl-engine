@@ -173,6 +173,21 @@
       "remediation": "Recheck that only a work injury, and only in a dismissal, stops the notice (p. 157). The post is kept until the clinical healing (p. 156, letter b)."
     },
     {
+      "id": "workplace_injury_apprentice_in_probation",
+      "institute": "workplace_injury",
+      "variant": "apprentice_in_probation",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Apprenticeship annex art. 10, p. 227"
+      },
+      "discriminant": "Apprentice and EmploymentPeriod.probation_until",
+      "rule": "work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Art. 10 gives arts. 1 and 2 to the 'apprendista non in prova': in the probation only INAIL and the 60% of the law on the three waiting days are due (DPR 1124/1965 art. 73). The engine pays all the same: a C3 apprentice at 85%, hired on 1 September 2026 and injured from the 14th to the 30th, has a top-up of 193.31 and 216.89 for the waiting days, against 0 and 130.13: 280.07 too much. The injury rule has no condition on the probation: add one, for the apprentices of this agreement, and test it."
+    },
+    {
       "id": "workplace_injury_holiday",
       "institute": "workplace_injury",
       "variant": "holiday",
