@@ -48,7 +48,7 @@ def _expected() -> PeriodState:
         sickness_episodes=(SicknessEpisode("A", date(2026, 1, 5), date(2026, 1, 9)),),
         sickness_known_from=date(2026, 1, 1),
         tfr_quotas_known_from=2027,
-        leave=LeaveAccount(known=False),
+        leave=LeaveAccount(known=False, insurer_ferie=None),
         extra_month_windows_known_from=date(2026, 2, 1),
     )
     return PeriodState(
@@ -95,7 +95,7 @@ def test_a_state_before_schema_16_has_its_leave_unknown(schema: int) -> None:
     """Written before the leave accrued, a state carries no known leave."""
     state = _read(_stored(schema))
 
-    assert state.accrual.leave == LeaveAccount(known=False)
+    assert state.accrual.leave == LeaveAccount(known=False, insurer_ferie=None)
 
 
 @pytest.mark.parametrize("schema", [14, 15, 16])
@@ -215,3 +215,14 @@ def test_a_window_before_schema_27_does_not_know_its_insurer_ratei() -> None:
     windows = migrated["fields"]["accrual"]["fields"]["extra_month_windows"]
     assert windows == {"$tuple": [{"fields": {"matured": "6", "insurer_ratei": None}}]}
     assert accrual["extra_month_windows"] == {"$tuple": [{"fields": {"matured": "6"}}]}
+
+
+def test_a_leave_account_before_schema_27_does_not_know_its_insurer_ferie() -> None:
+    """The account of schema 26 gains an unknown part: nothing is made up."""
+    tree = json.loads(_stored(26))["state"]
+    before = tree["fields"]["accrual"]["fields"]["leave"]["fields"]
+
+    migrated: Any = STATE_MIGRATIONS[26](tree)
+    leave = migrated["fields"]["accrual"]["fields"]["leave"]["fields"]
+    assert leave == {**before, "insurer_ferie": None}
+    assert "insurer_ferie" not in before

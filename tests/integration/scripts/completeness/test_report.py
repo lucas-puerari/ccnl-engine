@@ -351,10 +351,11 @@ _COMPLETE_CCNLS = [
 
 
 def test_the_complete_ccnls() -> None:
-    """127 CCNLs have a survey; three censuses are closed."""
+    """127 CCNLs have a survey; the census of four files is closed."""
     built = report.build_report()
 
     assert [row.ccnl_id for row in built.complete] == [
+        "autoscuole-unasca",
         "pubblici-esercizi-fipe-angem",
         "turismo-federalberghi",
         "turismo-federalberghi-alberghi-minori",

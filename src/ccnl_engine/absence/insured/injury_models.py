@@ -131,8 +131,8 @@ class InjuryRules(BaseModel):
         extra_month_bands: Those days by the seniority on the injury day,
             counted over the injuries of 365 days, in place of one limit.
         extra_months_withheld: Whether the part of the INAIL indemnity for
-            the ratei of the extra months is withheld when they are paid
-            (Autoscuole art. 23 D c. 5).
+            the ratei of the extra months is withheld when they are paid, and
+            that for the ferie as they are taken (Autoscuole art. 23 D c. 5).
         provenance: Source of the clause.
     """
 

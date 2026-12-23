@@ -1,11 +1,12 @@
-"""The part of the INAIL indemnity for the ratei of the extra months.
+"""The parts of the INAIL indemnity for the extra months and the ferie.
 
 The INAIL base of a worker paid by the month holds the 13th ("Tredicesima
 mensilità") and the "Altre mensilità aggiuntive", each as a percentage or an
 amount the employer enters in the claim (INAIL, Manuale utente "Dati
 retributivi per il calcolo dell'indennità giornaliera", lavoratore a tempo
 pieno, version 2.0, p. 16 fig. 16).  They are the employer's figures, never
-derived: ``WorkInjuryEvent.inail_extra_months_pay``.
+derived: ``WorkInjuryEvent.inail_extra_months_pay``, and ``inail_ferie_pay``
+for the "Ferie (comprensive di festività e riposi compensativi)".
 """
 
 from __future__ import annotations
@@ -30,20 +31,27 @@ if TYPE_CHECKING:
 __all__ = ["with_injury_ratei"]
 
 _ZERO = Decimal(0)
-_UNKNOWN = CalculationIssue(
-    code="missing_fact",
-    message=(
-        "The CCNL withholds the part of the INAIL indemnity for the ratei of "
-        "the extra months when it pays them, and the run does not know it: the "
-        "indemnity is of the monthly pay alone and nothing will be withheld. "
-        "State WorkInjuryEvent.inail_extra_months_pay, the daily pay of the "
-        "13th and the further extra months in the INAIL base."
-    ),
-    status=CalculationStatus.PROVISIONAL,
-    fact="inail_extra_months_pay",
-    capability="workplace_injury",
-    blocks=False,
-)
+
+
+def _unknown(name: str, part: str, when: str) -> CalculationIssue:
+    """Return the notice of a part of the INAIL base not stated.
+
+    Returns:
+        The missing-fact notice of ``WorkInjuryEvent.<name>``.
+    """
+    return CalculationIssue(
+        code="missing_fact",
+        message=(
+            f"The CCNL withholds the part of the INAIL indemnity for {part} when "
+            f"they are {when}, and the run does not know it: the indemnity is of "
+            "the monthly pay alone and nothing will be withheld. State "
+            f"WorkInjuryEvent.{name}, their daily pay in the INAIL base."
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        fact=name,
+        capability="workplace_injury",
+        blocks=False,
+    )
 
 
 def _indemnity(
@@ -79,23 +87,31 @@ def with_injury_ratei(
     *,
     advanced: bool,
 ) -> None:
-    """Add the ratei in the INAIL indemnity of ``event`` to ``effect``.
+    """Add the ratei and the ferie in the INAIL indemnity to ``effect``.
 
-    The part is paid with the indemnity and recorded, to withhold with the
-    extra months.  Without a top-up the whole indemnity is the worker's
+    Each part is paid with the indemnity and recorded, to withhold with the
+    extra months or the ferie.  Without a top-up the whole indemnity is the worker's
     (Autoscuole art. 23 D c. 6): nothing is recorded.
     """
     if rules is None or not rules.extra_months_withheld or not pay.days:
         return
     if event.inail_extra_months_pay is None:
-        effect.issues.append(_UNKNOWN)
-        return
-    ratei = _indemnity(event, event.inail_extra_months_pay, span, rates, rules)
+        effect.issues.append(_unknown("inail_extra_months_pay", "the ratei", "paid"))
+    if event.inail_ferie_pay is None:
+        effect.issues.append(_unknown("inail_ferie_pay", "the ferie", "taken"))
+    ratei, ferie = (
+        _indemnity(event, daily or _ZERO, span, rates, rules)
+        for daily in (event.inail_extra_months_pay, event.inail_ferie_pay)
+    )
     if advanced:
-        units = Decimal(pay.days)
-        line = post_lines((("inail_ratei", ratei, "work_injury_item", units),), ctx)
-        effect.items.extend(line.items)
-        effect.intents.extend(line.intents)
-        effect.irpef_delta += line.irpef_delta
+        units, kind = Decimal(pay.days), "work_injury_item"
+        lines = (
+            ("inail_ratei", ratei, kind, units),
+            ("inail_ferie", ferie, kind, units),
+        )
+        posted = post_lines(lines, ctx)
+        effect.items.extend(posted.items)
+        effect.intents.extend(posted.intents)
+        effect.irpef_delta += posted.irpef_delta
     if pay.integration:
-        effect.insurer_ratei = ratei
+        effect.insurer_ratei, effect.insurer_ferie = ratei, ferie

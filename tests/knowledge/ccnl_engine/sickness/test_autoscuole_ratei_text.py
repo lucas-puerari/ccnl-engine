@@ -20,7 +20,10 @@ each extra month.  The top-up of June counts the part of the month alone:
 - C. 6: from day 91 the pay is half, 754.91, and the 30 days of September at
   66.66%, 1174.18, are above it: no top-up and nothing to withhold.
 - A work injury of 1 July: 27 days of INAIL at 60%.  With 8.39 a day of 13th
-  and 14th in its base INAIL pays 135.92 more, 67.96 for each.
+  and 14th in its base INAIL pays 135.92 more, 67.96 for each.  With 5.03 of
+  ferie it pays 81.49 more: four days taken in August, of the 7.33 accrued by
+  then (22 a year), withhold 81.49 x 4 / 7.33 = 44.45, and the end of the
+  employment the 37.04 left.
 """
 
 from __future__ import annotations
@@ -33,8 +36,9 @@ import pytest
 
 from ccnl_engine import PayrollEngine, PayrollRun
 from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.events import SicknessEpisode, WorkInjuryEvent
+from ccnl_engine.events import LeaveTakenEvent, SicknessEpisode, WorkInjuryEvent
 from ccnl_engine.extra_month.insurer.services import RATEI_UNKNOWN
+from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.sickness.base.inputs import InpsSicknessBase
 from tests.knowledge.ccnl_engine.builders_autoscuole import autoscuole_run
 
@@ -157,11 +161,12 @@ def test_an_unknown_part_is_a_notice() -> None:
     assert notice.fact == "insurer_ratei"
 
 
-def _injured(extra_months_pay: str | None) -> PeriodResult:
+def _injured(extra_months_pay: str | None, ferie: str | None = None) -> PeriodResult:
     injury = WorkInjuryEvent(
         date(2026, 7, 1),
         date(2026, 7, 31),
         None if extra_months_pay is None else Decimal(extra_months_pay),
+        None if ferie is None else Decimal(ferie),
     )
     return autoscuole_run(
         PayrollRun.regular(2026, 7), _fourteenth_paid().closing_state, injury
@@ -187,4 +192,28 @@ def test_the_ratei_of_inail_not_stated() -> None:
     assert "2026-07-regular_evt0_inail_ratei" not in _amounts(july)
     assert _kept(july)["fourteenth", 2027] == 0
     notice = next(i for i in july.issues if i.fact == "inail_extra_months_pay")
+    assert not notice.blocks
+
+
+@pytest.mark.census("autoscuole-unasca")
+def test_the_ferie_of_inail() -> None:
+    """81.49 paid in July, withheld as the ferie are taken and at the end."""
+    july = _injured("8.39", "5.03")
+    assert _amounts(july)["2026-07-regular_evt0_inail_ferie"] == Decimal("81.49")
+    taken = LeaveTakenEvent(date(2026, 8, 10), LeaveBucket.FERIE, Decimal(4))
+    august = autoscuole_run(PayrollRun.regular(2026, 8), july.closing_state, taken)
+    assert _amounts(august)["insurer_ferie_2026-08-regular"] == Decimal("44.45")
+    september = autoscuole_run(
+        PayrollRun.regular(2026, 9), august.closing_state, ended=date(2026, 9, 30)
+    )
+    assert _amounts(september)["insurer_ferie_2026-09-regular"] == Decimal("37.04")
+    assert september.closing_state.accrual.leave.insurer_ferie == 0
+
+
+@pytest.mark.census("autoscuole-unasca")
+def test_the_ferie_of_inail_not_stated() -> None:
+    """A notice that names the field, and nothing recorded."""
+    july = _injured("8.39")
+    assert july.closing_state.accrual.leave.insurer_ferie == 0
+    notice = next(i for i in july.issues if i.fact == "inail_ferie_pay")
     assert not notice.blocks

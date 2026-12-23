@@ -16,27 +16,20 @@ IRPEF bases; the TFR keeps the whole extra month (art. 2120 c. 3 c.c.).
 from __future__ import annotations
 
 import calendar
-from dataclasses import dataclass, replace
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.decision.models import (
-    CalculationDecision,
     CalculationIssue,
     CalculationStatus,
 )
 from ccnl_engine.extra_month.balance.services import calendar_extras
+from ccnl_engine.extra_month.insurer.results import WithheldRatei, withholding
 from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
 from ccnl_engine.extra_month.services import run_schedule
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.facade import AbsenceDeduction
 from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import (
-    _make_entry,
-    _require_resolution,
-    _treatment_from_resolution,
-)
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.sickness.base.normal.types import CountedIndemnity
 
@@ -45,16 +38,16 @@ if TYPE_CHECKING:
     from ccnl_engine.event.total.handlers import _EventTotals
     from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
     from ccnl_engine.extra_month.schedule.models import ExtraMonthSchedule
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.pay_item.facade import PayItem
     from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.run.models import PayrollRun
 
-__all__ = ["RATEI_UNKNOWN", "WithheldRatei", "recorded_ratei", "withheld_ratei"]
+__all__ = [
+    "RATEI_UNKNOWN",
+    "recorded_ratei",
+    "withheld_ratei",
+]
 
 _ZERO = Decimal(0)
-#: Kind whose treatment the withholding follows, as the pay of a sick day.
-_KIND = "sickness_item"
 _EXTRA = frozenset({RunKind.THIRTEENTH, RunKind.FOURTEENTH})
 #: Notice of an extra month whose insurer part is not known.
 RATEI_UNKNOWN = "insurer_ratei_unknown"
@@ -63,43 +56,15 @@ _UNKNOWN = CalculationIssue(
     message=(
         "The CCNL withholds from this extra month the part of the INPS and "
         "INAIL indemnities for its ratei, and the opening state does not know "
-        "that of the months before: nothing is withheld for them. State "
-        "ImportedRatei.insurer_ratei in OpeningBalances.extra_month_windows "
-        "(0 without a sickness or an injury in the window)."
+        "that of the months before: nothing is withheld for them. It does not "
+        "matter without a sickness or an injury in those months; else state "
+        "ImportedRatei.insurer_ratei in OpeningBalances.extra_month_windows."
     ),
     status=CalculationStatus.PROVISIONAL,
     fact="insurer_ratei",
     capability="sickness",
     blocks=False,
 )
-
-
-@dataclass(frozen=True)
-class WithheldRatei:
-    """What the run withholds, and what it takes out of the totals."""
-
-    items: tuple[PayItem, ...] = ()
-    entries: tuple[LedgerEntry, ...] = ()
-    inps: Decimal = _ZERO
-    tfr: Decimal = _ZERO
-    irpef: Decimal = _ZERO
-    decisions: tuple[CalculationDecision, ...] = ()
-    issues: tuple[CalculationIssue, ...] = ()
-
-    def added_to(self, totals: _EventTotals) -> _EventTotals:
-        """Return ``totals`` less the amounts withheld, with the decision.
-
-        Returns:
-            A copy of ``totals``.
-        """
-        return replace(
-            totals,
-            inps_base=totals.inps_base - self.inps,
-            tfr_base=totals.tfr_base - self.tfr,
-            irpef_base=totals.irpef_base - self.irpef,
-            decisions=totals.decisions + self.decisions,
-            issues=totals.issues + self.issues,
-        )
 
 
 def _withholds(ccnl: CCNL) -> bool:
@@ -219,18 +184,6 @@ def _due(ctx: RunContext, ratei: Decimal) -> tuple[Decimal | None, ...]:
     return tuple(due)
 
 
-def _decision(ctx: RunContext, amount: Decimal) -> CalculationDecision:
-    ccnl = ctx.contract.ccnl
-    return CalculationDecision(
-        capability="sickness",
-        status=CalculationStatus.FINAL,
-        reason_code="insurer_ratei_withheld",
-        rule=f"ccnl/{ccnl.meta.ccnl_id}:work_rules.sickness_rules.counted_indemnity",
-        rule_version=str(ctx.fiscal_year),
-        amount=-amount,
-    )
-
-
 def withheld_ratei(ctx: RunContext, totals: _EventTotals) -> WithheldRatei:
     """Withhold the insurer part of the extra months the run pays.
 
@@ -245,35 +198,11 @@ def withheld_ratei(ctx: RunContext, totals: _EventTotals) -> WithheldRatei:
     amount = sum((part for part in due if part is not None), _ZERO)
     if not amount:
         return WithheldRatei(issues=issues)
-    resolution = _require_resolution(ctx.resolver, _KIND, ctx.policy_context)
-    treatment = _treatment_from_resolution(resolution)
-    item_id = f"insurer_ratei_{ctx.run_id}"
-    payment = ctx.contract.tctx.payment
-    item = AbsenceDeduction(
-        item_id=item_id,
-        competence_period=ctx.cp,
-        payment_date=payment,
-        quantity=Decimal(1),
-        amount=amount,
-        absence_days=_ZERO,
-        source="ratei of the extra months already in the INPS or INAIL indemnity",
-    )
-    entry = _make_entry(
-        item_id,
-        item_id,
-        item.kind,
-        ctx.cp,
-        payment,
-        AccountKind.EMPLOYEE_DEDUCTIONS,
+    withheld = withholding(
+        ctx,
+        "insurer_ratei",
         amount,
-        policy_id=resolution.policy_id,
+        "ratei of the extra months already in the INPS or INAIL indemnity",
+        "work_rules.sickness_rules.counted_indemnity",
     )
-    return WithheldRatei(
-        items=(item,),
-        entries=(entry,),
-        inps=amount if treatment.inps else _ZERO,
-        tfr=amount if treatment.tfr else _ZERO,
-        irpef=amount if treatment.irpef else _ZERO,
-        decisions=(_decision(ctx, amount),),
-        issues=issues,
-    )
+    return replace(withheld, issues=issues)

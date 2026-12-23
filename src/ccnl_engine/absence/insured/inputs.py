@@ -268,6 +268,7 @@ class WorkInjuryEvent:
         ended_on: Last day of the inability.
         inail_extra_months_pay: Daily pay of the 13th and the further extra
             months in the INAIL base; ``None`` unknown (a notice if withheld).
+        inail_ferie_pay: Daily pay of the ferie in the INAIL base, likewise.
 
     Raises:
         InvalidInputError: When a field is not of its type or the inability
@@ -277,11 +278,12 @@ class WorkInjuryEvent:
     injury_on: date
     ended_on: date
     inail_extra_months_pay: Decimal | None = None
+    inail_ferie_pay: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
-        path = "WorkInjuryEvent.inail_extra_months_pay"
-        value = self.inail_extra_months_pay
-        require_decimal(value, path, feature=_INJURY, minimum=_ZERO, optional=True)
+        for name in ("inail_extra_months_pay", "inail_ferie_pay"):
+            path, value = f"WorkInjuryEvent.{name}", getattr(self, name)
+            require_decimal(value, path, feature=_INJURY, minimum=_ZERO, optional=True)
         for name in ("injury_on", "ended_on"):
             require_date(
                 getattr(self, name), f"WorkInjuryEvent.{name}", feature=_INJURY

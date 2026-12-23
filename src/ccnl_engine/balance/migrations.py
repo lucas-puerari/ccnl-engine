@@ -237,19 +237,21 @@ def _nothing_settled(tree: object) -> object:
     return migrated
 
 
-def _insurer_ratei_unknown(tree: object) -> object:
-    """Add the insurer ratei of schema 27 to the windows of a schema 26 state.
+def _insurer_parts_unknown(tree: object) -> object:
+    """Add the insurer ratei and ferie of schema 27 to a schema 26 state.
 
     A state of schema 26 kept no part of the INPS and INAIL indemnities for
-    the ratei: not known, so the run that pays them withholds nothing.
+    the ratei and the ferie: not known, so the run that pays them, or in which
+    the ferie are taken, withholds nothing.
 
     Returns:
-        A copy of ``tree`` whose windows hold ``None``.
+        A copy of ``tree`` whose windows and leave account hold ``None``.
     """
     migrated: Any = copy.deepcopy(tree)
     accrual = migrated["fields"]["accrual"]["fields"]
     for window in accrual["extra_month_windows"]["$tuple"]:
         window["fields"]["insurer_ratei"] = None
+    accrual["leave"]["fields"]["insurer_ferie"] = None
     return migrated
 
 
@@ -269,5 +271,5 @@ STATE_MIGRATIONS: Mapping[int, StateMigration] = MappingProxyType({
     23: _certificate_length_unknown,
     24: _no_notice_spans,
     25: _nothing_settled,
-    26: _insurer_ratei_unknown,
+    26: _insurer_parts_unknown,
 })

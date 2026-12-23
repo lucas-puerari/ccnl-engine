@@ -23,12 +23,17 @@ if TYPE_CHECKING:
     from ccnl_engine.period.results import PeriodResult
 
 
-def _month(month: int, last: date, pay: str | None) -> PeriodResult:
+def _month(
+    month: int, last: date, pay: str | None, ferie: str | None = None
+) -> PeriodResult:
     june = autoscuole_run(
         PayrollRun.regular(2026, 6), PeriodState.zero(), hired=date(2026, 6, 1)
     )
     injury = WorkInjuryEvent(
-        date(2026, 7, 1), last, None if pay is None else Decimal(pay)
+        date(2026, 7, 1),
+        last,
+        None if pay is None else Decimal(pay),
+        None if ferie is None else Decimal(ferie),
     )
     return autoscuole_run(
         PayrollRun.regular(2026, month),
@@ -74,7 +79,8 @@ def test_the_waiting_days_are_the_employers() -> None:
 
 def test_above_half_pay_the_ratei_are_the_workers() -> None:
     """October is past day 90, at half pay: INAIL is above it and keeps it all."""
-    result = _month(10, date(2026, 10, 31), "8.39")
+    result = _month(10, date(2026, 10, 31), "8.39", "5.03")
+    assert result.closing_state.accrual.leave.insurer_ferie == 0
     assert _paid(result) is not None
     assert _recorded(result) == 0
 
@@ -92,13 +98,33 @@ def test_the_part_not_stated_is_a_notice() -> None:
         False,
     )
     assert "WorkInjuryEvent.inail_extra_months_pay" in notice.message
+    assert "for the ratei when they are paid" in notice.message
+    other = next(i for i in result.issues if i.fact == "inail_ferie_pay")
+    assert "for the ferie when they are taken" in other.message
 
 
+def test_each_part_is_stated_on_its_own() -> None:
+    """The ferie alone: 27 days of 5.03 at 60% are 81.49, taxed as INAIL's."""
+    result = _month(7, date(2026, 7, 31), None, "5.03")
+    paid = {i.item_id: i.amount for i in result.pay_items}
+    assert paid["2026-07-regular_evt0_inail_ferie"] == Decimal("81.49")
+    assert _paid(result) is None
+    assert result.closing_state.accrual.leave.insurer_ferie == Decimal("81.49")
+    facts = {i.fact for i in result.issues}
+    assert "inail_extra_months_pay" in facts
+    assert "inail_ferie_pay" not in facts
+    without = _month(7, date(2026, 7, 31), None)
+    before = without.closing_state.cash.earnings.taxable
+    assert result.closing_state.cash.earnings.taxable - before == Decimal("81.49")
+
+
+@pytest.mark.parametrize("name", ["inail_extra_months_pay", "inail_ferie_pay"])
 @pytest.mark.parametrize("value", [Decimal(-1), 8])
-def test_the_pay_stated_is_an_amount(value: object) -> None:
+def test_the_pay_stated_is_an_amount(name: str, value: object) -> None:
     """Below zero or not a decimal is refused by name; zero is a statement."""
     day = date(2026, 7, 1)
     with pytest.raises(InvalidInputError) as raised:
-        WorkInjuryEvent(day, day, value)  # type: ignore[arg-type]
-    assert raised.value.field == "WorkInjuryEvent.inail_extra_months_pay"
-    assert WorkInjuryEvent(day, day, Decimal(0)).inail_extra_months_pay == 0
+        WorkInjuryEvent(day, day, **{name: value})  # type: ignore[arg-type]
+    assert raised.value.field == f"WorkInjuryEvent.{name}"
+    stated = WorkInjuryEvent(day, day, **{name: Decimal(0)})
+    assert getattr(stated, name) == 0

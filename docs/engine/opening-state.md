@@ -162,7 +162,8 @@ matured at) and `insurer_ratei`, the part of the INPS and INAIL indemnities
 that stands for them, for a CCNL that withholds it with the extra month
 (Autoscuole art. 23 D c. 5): `0` when there is none; `None`, not known,
 withholds nothing and the run that pays them has the notice
-`insurer_ratei_unknown`. The engine replaces the months its rule counts up to
+`insurer_ratei_unknown`; `OpeningBalances.insurer_ferie` states the same part
+for the ferie still to take. The engine replaces the months its rule counts up to
 `through` with them; `None` leaves the windows unknown up to the last
 month imported.
 

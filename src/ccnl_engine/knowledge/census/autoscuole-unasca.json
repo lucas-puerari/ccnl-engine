@@ -1406,11 +1406,14 @@
         "section": "Art. 23 D c. 5"
       },
       "discriminant": "ferie",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 23 D c. 5 (p. 25): 'La parte di indennità afferente i ratei di 13a e 14a mensilità, e ove trattasi di indennità INAIL anche quella afferente le ferie, sarà trattenuta dall'azienda all'atto del loro pagamento e/o fruizione.' Take the ferie in the INAIL base from the caller and withhold their part when they are taken, or paid at the end of the employment."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.insured_absence.injury.extra_months_withheld",
+      "calculation": "src/ccnl_engine/leave/insurer/services.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_autoscuole_ratei_text.py::test_the_ferie_of_inail",
+        "tests/knowledge/ccnl_engine/sickness/test_autoscuole_ratei_text.py::test_the_ferie_of_inail_not_stated"
+      ],
+      "remediation": "Recheck art. 23 D c. 5 (p. 25) on a renewal. The caller states the daily pay of the ferie in the INAIL base; each day of ferie taken withholds an equal share of the days left, the text giving no order."
     },
     {
       "id": "workplace_injury_integration",

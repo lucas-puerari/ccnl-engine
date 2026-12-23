@@ -85,7 +85,8 @@ def test_the_part_leaves_the_bases_but_that_of_the_tfr() -> None:
     items = {i.item_id: i for i in result.pay_items}
     run_id = "2026-06-fourteenth"
     item = items[f"insurer_ratei_{run_id}"]
-    assert (item.amount, item.quantity, item.kind) == (_PART, 1, "absence_deduction")
+    assert (item.amount, item.quantity) == (_PART, Decimal(1))
+    assert item.kind == "absence_deduction"
     assert item.source is not None
     assert "ratei" in item.source
     assert items[f"inps_employee_{run_id}"].amount == Decimal("17.78")
@@ -162,6 +163,7 @@ def test_an_unknown_part_stays_unknown() -> None:
         False,
     )
     assert "ImportedRatei.insurer_ratei" in notice.message
+    assert "does not matter without a sickness or an injury" in notice.message
 
 
 def test_the_end_withholds_the_part_known_and_names_the_other() -> None:
