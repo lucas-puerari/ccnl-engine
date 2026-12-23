@@ -13,7 +13,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.working_time.hourly.policies import Unstated, reject_underived
+from ccnl_engine.working_time.hourly.validators import Unstated, reject_underived
 from ccnl_engine.working_time.supplement.bands import band_for
 from ccnl_engine.working_time.supplement.policies import (
     SupplementEvent,

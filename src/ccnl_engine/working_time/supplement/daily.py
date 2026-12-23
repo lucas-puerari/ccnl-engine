@@ -25,7 +25,8 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.policies import DAILY_DIVISORS, RULE_PATH, verified_rules
 from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.working_time.hourly.policies import BASE_PATH, reject_underived
+from ccnl_engine.working_time.hourly.policies import BASE_PATH
+from ccnl_engine.working_time.hourly.validators import reject_underived
 
 if TYPE_CHECKING:
     from ccnl_engine.absence.models import DailyDivisorMethod

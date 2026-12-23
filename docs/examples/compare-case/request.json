@@ -204,8 +204,7 @@
         "fields": {
           "agreed_diaria_average": null,
           "agreed_diaria_days": null,
-          "commission_average": null,
-          "commission_fixed_part": null,
+          "commission": null,
           "comune_belfiore": "A192",
           "contributable_hours": null,
           "events": {

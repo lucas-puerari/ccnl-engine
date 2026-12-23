@@ -115,12 +115,17 @@ from ccnl_engine.seniority.inputs import (
     SeniorityPromotion,
     SenioritySource,
 )
-from ccnl_engine.severance.provision.models import TfrFundBalance, TfrQuotaYtd
+from ccnl_engine.severance.provision.models import (
+    TfrAdvancePaid,
+    TfrFundBalance,
+    TfrQuotaYtd,
+)
 from ccnl_engine.surtax.obligation.models import (
     SurtaxComponent,
     SurtaxObligation,
 )
 from ccnl_engine.tax_credit.recovery.models import RecoveryPlan
+from ccnl_engine.variable_pay.commission.inputs import CommissionFacts
 from ccnl_engine.withholding.deferral.inputs import DeferredShortfall
 from ccnl_engine.working_time.supplement.employer.inputs import (
     RateUnit,
@@ -134,6 +139,7 @@ __all__ = [
     "CalendarOverride",
     "CalendarOverrideReason",
     "CollectiveDismissal",
+    "CommissionFacts",
     "ContributableHours",
     "ContributionExemption",
     "ContributionHistory",
@@ -200,6 +206,7 @@ __all__ = [
     "SurtaxObligation",
     "TaxSector",
     "TerminationCause",
+    "TfrAdvancePaid",
     "TfrFundBalance",
     "TfrQuotaYtd",
     "Weekday",

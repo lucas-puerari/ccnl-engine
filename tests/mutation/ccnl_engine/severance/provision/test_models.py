@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 
 import pytest
 
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import TfrFundBalance, TfrQuotaYtd
+from ccnl_engine.inputs import TfrAdvancePaid, TfrFundBalance, TfrQuotaYtd
 
 
 def test_valid_balance_keeps_its_values() -> None:
@@ -74,4 +75,52 @@ def test_invalid_quotas_are_rejected(year: object, amount: object, field: str) -
     """An early year, a sub-cent or non-Decimal amount."""
     with pytest.raises(InvalidInputError) as raised:
         TfrQuotaYtd(year, amount)  # type: ignore[arg-type]
+    assert raised.value.field == field
+
+
+def test_the_advances_of_a_year_add_up_apart_from_its_quotas() -> None:
+    """An advance does not lower the quotas; a run without one adds none."""
+    quota = TfrQuotaYtd(2026, Decimal("92.83"))
+    first = TfrAdvancePaid(date(2026, 1, 20), Decimal(700))
+    second = TfrAdvancePaid(date(2026, 3, 1), Decimal(50))
+    assert quota.advances == ()
+    paid = quota.plus(Decimal("92.83"), (second,)).plus(Decimal(0), (first,))
+    assert paid.plus(Decimal(1)) == TfrQuotaYtd(
+        2026, Decimal("186.66"), (first, second)
+    )
+    assert paid.advances == (first, second)
+
+
+@pytest.mark.parametrize(
+    "advances",
+    [
+        Decimal(1),
+        None,
+        (Decimal(1),),
+        (TfrAdvancePaid(date(2025, 12, 31), Decimal(1)),),
+    ],
+)
+def test_invalid_advances_of_a_year_are_rejected(advances: object) -> None:
+    """No tuple of advances, or one of another year."""
+    with pytest.raises(InvalidInputError) as raised:
+        TfrQuotaYtd(2026, Decimal(0), advances)  # type: ignore[arg-type]
+    assert raised.value.field is not None
+    assert raised.value.field.startswith("TfrQuotaYtd.advances")
+
+
+@pytest.mark.parametrize(
+    ("day", "amount", "field"),
+    [
+        ("2026-01-20", Decimal(1), "TfrAdvancePaid.paid_on"),
+        (date(2026, 1, 20), Decimal(0), "TfrAdvancePaid.amount"),
+        (date(2026, 1, 20), Decimal("0.001"), "TfrAdvancePaid.amount"),
+        (date(2026, 1, 20), 1, "TfrAdvancePaid.amount"),
+    ],
+)
+def test_an_invalid_advance_paid_is_rejected(
+    day: object, amount: object, field: str
+) -> None:
+    """No date, or an amount not above zero in cents."""
+    with pytest.raises(InvalidInputError) as raised:
+        TfrAdvancePaid(day, amount)  # type: ignore[arg-type]
     assert raised.value.field == field

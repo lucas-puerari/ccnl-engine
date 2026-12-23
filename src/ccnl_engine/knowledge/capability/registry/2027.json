@@ -333,7 +333,7 @@
       "evidence": "derived",
       "variants": [],
       "required_facts": [],
-      "description": "Liquidazione TFR a tassazione separata (artt. 17 e 19 TUIR): fondo, quote dell'anno e aliquota media calcolati, importo e aliquota del chiamante come override"
+      "description": "Liquidazione TFR a tassazione separata (artt. 17 e 19 TUIR): fondo, quote dell'anno e aliquota media calcolati, importo e aliquota del chiamante come override; anticipazioni pagate in corso di rapporto da un datore che non è sostituto d'imposta, tolte dal fondo e dalla liquidazione dell'anno"
     },
     {
       "feature": "contract_renewal_arrears",

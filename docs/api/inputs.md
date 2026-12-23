@@ -44,6 +44,8 @@ state types.
 
 ::: ccnl_engine.inputs.Rota
 
+::: ccnl_engine.inputs.CommissionFacts
+
 ::: ccnl_engine.inputs.ContributableHours
 
 ::: ccnl_engine.inputs.PaidHolidayDays
@@ -77,6 +79,8 @@ state types.
 ::: ccnl_engine.inputs.TfrFundBalance
 
 ::: ccnl_engine.inputs.TfrQuotaYtd
+
+::: ccnl_engine.inputs.TfrAdvancePaid
 
 ::: ccnl_engine.inputs.EmployerActivity
 

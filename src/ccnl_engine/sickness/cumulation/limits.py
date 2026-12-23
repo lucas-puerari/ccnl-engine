@@ -235,12 +235,11 @@ def capped(cumulation: SicknessCumulation, worker: SicknessWorker, limit: int) -
     """Return the comporto ``limit`` under the caps of the worker's contract.
 
     Returns:
-        At most ``fixed_term_comporto_days`` for a fixed-term worker and the
-        comporto of the programme for an apprentice.
+        At most ``fixed_term_cap`` for a fixed-term worker and the comporto
+        of the programme for an apprentice.
     """
-    cap = cumulation.fixed_term_comporto_days
-    if cap is not None and worker.fixed_term:
-        limit = min(limit, cap)
+    if worker.fixed_term:
+        limit = min(limit, cumulation.fixed_term_cap(worker.contract_months) or limit)
     limits = cumulation.chain_limits
     if limits is None or not worker.apprentice:
         return limit
