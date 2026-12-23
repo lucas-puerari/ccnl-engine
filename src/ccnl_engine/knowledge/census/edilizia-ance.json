@@ -4231,11 +4231,11 @@
         "section": "Art. 17 adds 4 October Saint Francis as paid public holiday from 2026"
       },
       "discriminant": "New paid 4 October holiday from 2026; eight-hour workers / 9.6-hour discontinuous treatment",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#work_rules.sunday_holidays",
       "calculation": "",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Check bundle and engine against current text, then collect exact pytest node.",
+      "remediation": "4 October is in the list from 2026 (tests/knowledge/ccnl_engine/compensation/test_patron_saint_sunday_text.py checks the list): the pay of the day is the 8 hours the caller states in PeriodFacts.paid_holiday_days. Collect a test of the October pay with the 4.95% and the 18.5% on them.",
       "origin": "text",
       "links": {
         "limitations": [],

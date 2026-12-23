@@ -135,7 +135,7 @@ class EmployerProfile:
             blocker; an empty set states that the employer pays none.
         patron_saint_day: Local patron saint holiday as ``MM-DD``. ``None``
             means not stated; a clause that covers it then does not apply
-            to that day.
+            to that day, and one that pays it on a Sunday gives a notice.
         legacy_section_applicable: Whether the employer belongs to a legacy
             section of the CCNL carried forward from a previous agreement.
             ``None`` means unknown; a rule restricted to that section is
