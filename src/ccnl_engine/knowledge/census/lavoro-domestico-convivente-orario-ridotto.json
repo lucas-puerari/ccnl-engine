@@ -386,6 +386,24 @@
       "remediation": "Recheck the linked tests against art. 27 c. 9 when the text changes"
     },
     {
+      "id": "board_lodging_unpaid_absence",
+      "institute": "board_lodging",
+      "variant": "unpaid_absence",
+      "source": {
+        "document_id": "ccnl-lavoro-domestico-2025-10-28",
+        "section": "Art. 19 c. 6"
+      },
+      "discriminant": "unpaid_absence",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.absence_rules",
+      "calculation": "board_lodging",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_domestic_unpaid_absence_text.py::test_the_days_off_leave_the_cash_and_the_board[lavoro-domestico-convivente-orario-ridotto-BS-1-28.36-66.75-709.03]",
+        "tests/knowledge/ccnl_engine/absence/test_domestic_unpaid_absence_text.py::test_the_days_off_leave_the_cash_and_the_board[lavoro-domestico-convivente-orario-ridotto-BS-26-737.39-0.00-0.00]"
+      ],
+      "remediation": "Recheck the linked tests against art. 19 c. 6 when the text changes"
+    },
+    {
       "id": "leave_bereavement",
       "institute": "leave",
       "variant": "bereavement",
@@ -854,6 +872,24 @@
         "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_the_notice_indemnity_from_25_weekly_hours[lavoro-domestico-convivente-orario-ridotto-2025-507.64]"
       ],
       "remediation": "Recheck the linked tests against art. 40 c. 4 when the text changes"
+    },
+    {
+      "id": "termination_notice_independent_lodging",
+      "institute": "termination_notice",
+      "variant": "independent_lodging",
+      "source": {
+        "document_id": "ccnl-lavoro-domestico-2025-10-28",
+        "section": "Art. 40 c. 3"
+      },
+      "discriminant": "independent_lodging",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_domestic_protected_notice_text.py::test_a_worker_housed_apart_has_thirty_or_sixty_days[lavoro-domestico-convivente-orario-ridotto-2025-03-11-1015.29]",
+        "tests/knowledge/ccnl_engine/termination/test_domestic_protected_notice_text.py::test_a_worker_housed_apart_has_thirty_or_sixty_days[lavoro-domestico-convivente-orario-ridotto-2025-01-01-2030.58]"
+      ],
+      "remediation": "Recheck the linked tests against art. 40 c. 3 when the text changes"
     },
     {
       "id": "termination_notice_post_maternity_double",

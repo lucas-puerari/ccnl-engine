@@ -75,6 +75,7 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "other_employers_additional_ivs": "InpsBaseYtd.other_employers_additional_ivs",
     "own_income": "Dependent.own_income",
     "pension_fund": "Employment.pension_fund",
+    "planned_months": "FixedTerm.planned_months",
     "renewals": "FixedTerm.renewals",
     "residency_eligibility": "Dependent.residency_eligibility",
     "revaluations": "TfrFundBalance.revaluations",

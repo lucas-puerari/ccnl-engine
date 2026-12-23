@@ -2,14 +2,15 @@
 
 from __future__ import annotations
 
-from datetime import date
+from dataclasses import replace
+from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 import pytest
 
 from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.absence.policies import resolve_absence
+from ccnl_engine.absence.policies import in_kind_unpaid, resolve_absence
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.errors import InvalidInputError, MissingRuleError
@@ -18,6 +19,7 @@ from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.compensation.allowance.models import Allowance
 
 _COMMERCIO = load_ccnl("commercio-confcommercio")
 _DAY = date(2026, 3, 16)
@@ -47,7 +49,8 @@ def _terms(ccnl: CCNL = _COMMERCIO, **changes: object) -> HourlyTerms:
 
 
 def _absence(working_days: int | None = None) -> AbsenceEvent:
-    return AbsenceEvent(_DAY, Decimal(4), working_days=working_days)
+    last = _DAY + timedelta(days=(working_days or 1) - 1)
+    return AbsenceEvent(_DAY, Decimal(4), end_date=last, working_days=working_days)
 
 
 def test_an_hourly_rule_deducts_the_hours() -> None:
@@ -130,3 +133,66 @@ def test_a_ccnl_without_work_rules_has_no_verified_rule() -> None:
 
     with pytest.raises(MissingRuleError, match="status none"):
         resolve_absence(_absence(1), _terms(bare))
+
+
+_BOARD = next(
+    a
+    for a in load_ccnl("lavoro-domestico-convivente").levels[0].fixed_allowances
+    if a.code == "vitto_alloggio"
+)
+_HOUSE = _BOARD.model_copy(update={"code": "casa", "in_global_pay": False})
+
+
+def _housed(ccnl: CCNL, *allowances: Allowance) -> HourlyTerms:
+    """Return terms with 1040 a month and 260 for each of ``allowances``.
+
+    Returns:
+        The terms, the pay of the run at half the board and lodging.
+    """
+    values = tuple((a, Decimal(260)) for a in allowances)
+    chain = replace(_CHAIN, base=Decimal(1040), allowances=values)
+    half = tuple((a, v / 2) for a, v in values)
+    return _terms(ccnl, chain=chain, pay_chain=replace(chain, allowances=half))
+
+
+def test_a_benefit_in_kind_is_not_taken_off_the_cash() -> None:
+    """by_26, two days: 1040 x 2 / 26 = 80 of cash, not 1300 x 2 / 26 = 100."""
+    terms = _housed(_with_method(DailyDivisorMethod.BY_26), _BOARD)
+    quota = resolve_absence(_absence(2), terms)
+
+    assert quota.amount == Decimal("80.00")
+    assert quota.base.monthly == Decimal(1040)
+    assert quota.base.rate == Decimal(1040) / quota.base.divisor
+    assert dict(quota.base.components) == {"base_salary": 1040, "seniority": 0}
+
+
+@pytest.mark.parametrize(
+    ("method", "days", "allowances", "value"),
+    [
+        (DailyDivisorMethod.BY_26, 2, (_BOARD,), "10.00"),
+        (DailyDivisorMethod.BY_26, 3, (_BOARD, _HOUSE), "15.00"),
+        (DailyDivisorMethod.BY_30, 1, (_BOARD,), "4.33"),
+        (DailyDivisorMethod.BY_26, 2, (_HOUSE,), "0"),
+        (DailyDivisorMethod.BY_26, None, (_BOARD,), "0"),
+        (DailyDivisorMethod.BY_HOURLY, 2, (_BOARD,), "0"),
+    ],
+)
+def test_the_value_in_kind_of_the_days_leaves(
+    method: DailyDivisorMethod,
+    days: int | None,
+    allowances: tuple[Allowance, ...],
+    value: str,
+) -> None:
+    """The run's 130 of board: 130 x 2 / 26 = 10, 130 / 30 = 4.33.
+
+    A benefit outside the global pay, an absence of hours and a CCNL that
+    divides the month by hours take nothing off.
+    """
+    terms = _housed(_with_method(method), *allowances)
+
+    assert in_kind_unpaid(_absence(days), terms) == Decimal(value)
+
+
+def test_no_rule_takes_no_value_in_kind_off() -> None:
+    """Terms without a CCNL state no daily quota."""
+    assert in_kind_unpaid(_absence(2), HourlyTerms()) == Decimal(0)
