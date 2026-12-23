@@ -146,7 +146,9 @@ class CCNLWorkRules(BaseModel):
     a category (Pelli art. 94: the impiegati's fifth week).
     ``legacy_section_sickness_rules`` replace ``sickness_rules`` for an
     employer of the legacy section (``EmployerProfile.legacy_section_applicable``;
-    Logistica art. 77 c. 8: six months of the net pay and six at half).
+    Logistica art. 77 c. 8: six months of the net pay and six at half), as
+    ``legacy_section_absence_rules`` replace ``absence_rules`` (art. 73 c. 5:
+    a day is 1/26 of the month).
     ``commission_levels`` names the levels paid partly by commission (their
     extra months hold the commission average), ``commission_guarantee`` their
     monthly minimum (Commercio art. 217); ``intermittent_availability`` the
@@ -182,6 +184,7 @@ class CCNLWorkRules(BaseModel):
     injury_rules_by_level: Mapping[str, InjuryRules] = Field(default_factory=dict)
     apprentice_sickness_rules: SicknessRules | None = None
     legacy_section_sickness_rules: SicknessRules | None = None
+    legacy_section_absence_rules: AbsenceRules | None = None
     subsector_rules: dict[str, SubsectorRules] = Field(default_factory=dict)
     hire_cohorts: tuple[HireCohort, ...] = ()
     insured_absence: InsuredAbsenceRules | None = None
