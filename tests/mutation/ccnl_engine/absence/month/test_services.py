@@ -292,6 +292,20 @@ def test_the_clause_deducts_one_quota_for_each_day_of_absence(
     assert _deducted(_run(ccnl_id, _off(1, 30, 26))) == _D(one_worked)
 
 
+def test_a_day_partly_worked_keeps_the_quota() -> None:
+    """26 days of absence and two hours of the 27th: 1,843.66 - 70.91.
+
+    The day is worked for the rest: with it counted as absent the month paid
+    nothing.  The two hours take nothing off the one quota left.
+    """
+    late = AbsenceEvent(date(2026, 7, 31), _D(2))
+    result = _run(_COMMERCIO, _off(1, 30, 26), late)
+    assert result.unpaid_absence_deduction == _D("1772.75")
+    rated = replace(late, hourly_rate=_D(10))
+    with pytest.raises(InvalidInputError, match="more than the pay of the run"):
+        _run(_COMMERCIO, _off(1, 30, 26), rated)
+
+
 def test_the_limit_is_in_the_decision() -> None:
     """The quota decision names the pay and the days left."""
     result = _run(_LOGISTICA, _off(1, 30, 22))

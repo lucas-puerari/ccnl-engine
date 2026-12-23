@@ -18,9 +18,9 @@ from ccnl_engine.absence.month.room.models import MonthRoom
 from ccnl_engine.absence.month.room.rules import (
     UNPAID_LEAVES,
     absence_method,
+    held_days,
     quota_per_absent_day,
     suspended_days,
-    whole_days,
 )
 from ccnl_engine.absence.month.rules import (
     deduction_limit,
@@ -104,10 +104,7 @@ def month_room(
         for day in e.days
     }
     absent = {
-        day
-        for e in events
-        if isinstance(e, AbsenceEvent)
-        for day in (whole_days(e) if e.hourly_rate is None else e.days)
+        day for e in events if isinstance(e, AbsenceEvent) for day in held_days(e)
     }
     left = payable(month - held - absent, quota.method, week)
     of_month = payable(month, quota.method, week)

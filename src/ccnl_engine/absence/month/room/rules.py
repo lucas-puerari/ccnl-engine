@@ -42,6 +42,7 @@ __all__ = [
     "absence_method",
     "absent_days",
     "deduction_order",
+    "held_days",
     "quota_per_absent_day",
     "suspended_days",
     "whole_days",
@@ -110,6 +111,16 @@ def whole_days(event: AbsenceEvent) -> tuple[date, ...]:
         ``no_pay_due`` is stated.
     """
     return event.days if event.working_days is not None or event.no_pay_due else ()
+
+
+def held_days(event: AbsenceEvent) -> tuple[date, ...]:
+    """Return the days an unpaid absence leaves without anything to pay.
+
+    Returns:
+        Its whole days: a day of a few hours of absence is worked for the
+        rest.  Every day of an absence at the rate of the caller.
+    """
+    return whole_days(event) if event.hourly_rate is None else event.days
 
 
 def absent_days(

@@ -16,6 +16,7 @@ from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.absence.month.models import MonthDeduction
 from ccnl_engine.absence.month.policies import five_day_notice
+from ccnl_engine.absence.month.room.rules import held_days
 from ccnl_engine.absence.month.rules import (
     deduction_limit,
     month_in_kind,
@@ -200,9 +201,8 @@ def month_deductions(
         terms: The hourly terms of the run, with the employed span.
 
     Returns:
-        By position in ``events``, the deductions of a month without any
-        work or pay, those the pay of the month limits, and the notice on a
-        week of five days; nothing for an absence deducted at its quota.
+        By position in ``events``, the deductions of a month without any work
+        or pay, those the pay limits, and the notice on a week of five days.
     """
     absences = {i: e for i, e in enumerate(events) if isinstance(e, AbsenceEvent)}
     derived = {i: e for i, e in absences.items() if e.hourly_rate is None}
@@ -214,7 +214,7 @@ def month_deductions(
     rest = {i: event for i, event in derived.items() if i not in whole}
     if whole or not rest:
         return whole
-    absent = frozenset(day for event in absences.values() for day in event.days)
+    absent = frozenset(day for event in absences.values() for day in held_days(event))
     return _by_quota(rest, terms, month, pay, absent)
 
 
