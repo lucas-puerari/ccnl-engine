@@ -108,9 +108,10 @@ class SicknessRules(BaseModel):
             malattia sia riconosciuta per il periodo eccedente i detti tre
             giorni l'intero periodo di carenza sarà a carico del datore");
             ``None`` pays it as the other waiting days.
-        integration_needs_recognition: An illness INPS does not recognise has
-            no integration, and its first waiting day is not paid (Turismo
-            art. 228 cc. 4-5; :mod:`~ccnl_engine.sickness.day.recognition`).
+        integration_follows_indemnity: The integration is due only with the
+            INPS indemnity: an illness INPS denies has none, and its first
+            waiting day is not paid (Turismo art. 228 cc. 4-5;
+            :mod:`~ccnl_engine.sickness.day.recognition`).
         max_duration_days: Calendar days after which sick leave exceeds the
             comporto period; the days beyond it are not modelled.
         cumulation: Treatment chain, comporto window and seniority bands of
@@ -203,7 +204,7 @@ class SicknessRules(BaseModel):
     disabled_comporto_days: int | None = Field(default=None, ge=1)
     carenza_min_days: int | None = Field(default=None, ge=1)
     carenza_first_day_min_days: int | None = Field(default=None, ge=1)
-    integration_needs_recognition: bool = False
+    integration_follows_indemnity: bool = False
     max_duration_days: int = Field(default=_DEFAULT_MAX_DAYS, ge=1)
     cumulation: SicknessCumulation | None = None
     net_basis: bool = False

@@ -67,7 +67,7 @@ def denied_day(day: _Day, index: int, on: date, rules: SickPayRules) -> _Day:
     """Return the treatment of a day of an illness INPS has denied.
 
     A CCNL may owe the integration for a recognised illness only
-    (:attr:`.SicknessRules.integration_needs_recognition`).  Turismo art. 228
+    (:attr:`.SicknessRules.integration_follows_indemnity`).  Turismo art. 228
     c. 4: "L'integrazione non è dovuta se l'INPS non riconosce per qualsiasi
     motivo l'indennità a suo carico"; c. 5 leaves the first waiting day to the
     worker unless "la malattia sia riconosciuta" past the third day.  The pay of a
@@ -86,7 +86,7 @@ def denied_day(day: _Day, index: int, on: date, rules: SickPayRules) -> _Day:
         holiday the CCNL pays.
     """
     own = unrecognised(day)
-    if not rules.ccnl.integration_needs_recognition:
+    if not rules.ccnl.integration_follows_indemnity:
         return own
     if on in rules.holidays and own.worker_rate:
         return replace(own, worker_rate=day.worker_rate)

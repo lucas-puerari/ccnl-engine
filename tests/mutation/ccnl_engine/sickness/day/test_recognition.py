@@ -232,7 +232,7 @@ _CONDITIONAL = SicknessRules(
     carenza_integration_rate=_ONE,
     full_pay_integration_rate=Decimal("0.75"),
     carenza_first_day_min_days=3,
-    integration_needs_recognition=True,
+    integration_follows_indemnity=True,
 )
 _THREE_QUARTERS = Decimal("0.75")
 _WEDNESDAY = date(2026, 3, 4)
@@ -305,4 +305,4 @@ def test_a_ccnl_without_the_clause_keeps_the_employer_part() -> None:
     rules = replace(_rules(), holidays=frozenset({_WEDNESDAY}), inps_denied=True)
     day = _Day(SickDayKind.INDEMNIFIED, _HALF, _ONE)
     assert denied_day(day, 1, _WEDNESDAY, rules) == unrecognised(day)
-    assert SicknessRules.model_fields["integration_needs_recognition"].default is False
+    assert SicknessRules.model_fields["integration_follows_indemnity"].default is False
