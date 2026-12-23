@@ -155,6 +155,10 @@
         "kind": "info",
         "capability": "termination_notice",
         "text": "TERMINATION NOTICE (art. 36 of the signed text of 25 September 2025): travelling staff of qualifica 3 20 calendar days, of qualifica 2 15 calendar days, qualifica 1 and riders six working days; from any day, dismissal and resignation alike; counted for the TFR (c. 4)."
+      },
+      {
+        "kind": "info",
+        "text": "HEALTH AND BILATERAL FUNDS (arts. 51-52, pp. 64-65; Sezione quarta arts. 1-2, pp. 103-107): an employer of the artisan section (EmployerProfile.subsector artigianato) pays EBNA and SAN.ARTI. in place of the Ebilog and the Sanilog; the FSBA (0.45% + 0.15%) is not modelled. An artisan firm that does not state its sub-sector is charged the Sanilog and the Ebilog of the main sector with no notice: state EmployerProfile.subsector."
       }
     ]
   },
@@ -600,7 +604,10 @@
             "verification_status": "verified",
             "review_id": "2026-12-18-ai-logistica-sanilog-apprentices"
           }
-        }
+        },
+        "excluded_subsectors": [
+          "artigianato"
+        ]
       },
       {
         "code": "ebilog",
@@ -663,6 +670,125 @@
             "verified_at": "2026-12-19T00:10:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-18-ai-logistica-sanilog-apprentices"
+          }
+        },
+        "excluded_subsectors": [
+          "artigianato"
+        ]
+      },
+      {
+        "code": "ebna",
+        "description": "Bilateralità artigiana EBNA, quota fissa, Sezione artigiana art. 1",
+        "subsectors": [
+          "artigianato"
+        ],
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "11.65"
+              }
+            ]
+          }
+        },
+        "alternative": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "30.0"
+              }
+            ]
+          }
+        },
+        "alternative_extra_payments": 1,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "103-106",
+            "section": "Sezione quarta - Artigiana, art. 1 e accordo interconfederale 17 dicembre 2021",
+            "quote": "la quota di contribuzione mensile alla Bilateralità viene stabilita in cifra fissa pari ad euro 11,65 mensili per dodici mensilità (dovuta per intero anche per i lavoratori con contratto part-time e con contratto di apprendistato) [...] le imprese non aderenti alla Bilateralità e che non versano il relativo contributo, dovranno erogare a ciascun lavoratore un importo forfetario pari a € 30 lordi mensili per 13 mensilità"
+          },
+          "transformation": "EUR 11.65 a month on 12 months from an employer of the artisan section (EmployerProfile.subsector artigianato), in full for part-time workers and apprentices, in place of the Ebilog. An employer outside the bilateralità owes EUR 30 on 13 payments: EUR 390 a year, a twelfth (32.50) with each monthly pay, since the CCNL pays 14 months. The EUR 30 on 13 replace the EUR 25 on 14 of art. 1 point 4 (p. 103), which the 2021 agreement, 'parte integrante' from 1 January 2022, updates. Out of the TFR and in proportion to the hours of a part-timer and to the percentage of an apprentice (art. 1 point 4). The FSBA (0.45% + 0.15% of the INPS base) is not modelled. The section applies 'a tutte le imprese artigiane' (p. 103) without distinction of staff, and its arts. 3, 7 and 10 speak of drivers: it covers the travelling staff.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T01:20:00Z",
+            "verification_status": "verified",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T01:20:00Z",
+            "review_id": "2026-12-23-ai-logistica-viaggiante-section-holidays"
+          }
+        }
+      },
+      {
+        "code": "sanarti",
+        "description": "SAN.ARTI., assistenza sanitaria integrativa, Sezione artigiana art. 2",
+        "subsectors": [
+          "artigianato"
+        ],
+        "minimum_fixed_term_months": 12,
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "10.42"
+              }
+            ]
+          }
+        },
+        "solidarity_rate": "0.1",
+        "alternative": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "25.0"
+              }
+            ]
+          }
+        },
+        "alternative_extra_months": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "107",
+            "section": "Sezione quarta - Artigiana, art. 2 - SAN.ARTI",
+            "quote": "Sono pertanto iscritti al Fondo - Sanarti i dipendenti a tempo indeterminato a cui trova applicazione il presente CCNL, ivi compresi gli apprendisti nonchè i lavoratori con contratto a tempo determinato di durata almeno pari a 12 mesi [...] Il contributo pari a € 10.42 mensili per 12 mensilità [...] “elemento aggiuntivo della retribuzione” (E.A.R.) pari a 25€ lordi mensili per 14 mensilità"
+          },
+          "transformation": "EUR 10.42 a month on 12 months from an employer of the artisan section, for the permanent workers, the apprentices and the fixed terms of at least 12 months, with the 10% INPS solidarity of a health fund (L. 166/1991 art. 9-bis), in place of the Sanilog. An employer that does not enrol them owes an E.A.R. of EUR 25 on 14 months, outside the closed list of the TFR elements of art. 37 c. 2. The section applies 'a tutte le imprese artigiane' (p. 103) without distinction of staff, and its arts. 3, 7 and 10 speak of drivers: it covers the travelling staff.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T01:20:00Z",
+            "verification_status": "verified",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T01:20:00Z",
+            "review_id": "2026-12-23-ai-logistica-viaggiante-section-holidays"
           }
         }
       }
@@ -1131,7 +1257,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading).",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.15 a month at this level in 2026 and EUR 0.45 from June 2027.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1564,7 +1690,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading).",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.25 a month at this level in 2026 and EUR 0.75 from June 2027.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1994,7 +2120,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading).",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.15 a month at this level in 2026 and EUR 0.45 from June 2027.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2427,7 +2553,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading).",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.25 a month at this level in 2026 and EUR 0.75 from June 2027.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2857,7 +2983,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading).",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.25 a month at this level in 2026 and EUR 0.75 from June 2027.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3370,7 +3496,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading).",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.40 a month at this level in 2026 and EUR 1.20 from June 2027.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3883,7 +4009,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading).",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.42 a month at this level in 2026 and EUR 1.28 from June 2027.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -4396,7 +4522,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading).",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.45 a month at this level in 2026 and EUR 1.35 from June 2027.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -4909,7 +5035,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading).",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.45 a month at this level in 2026 and EUR 1.35 from June 2027.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5409,7 +5535,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading).",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.45 a month at this level in 2026 and EUR 1.35 from June 2027.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5922,7 +6048,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading).",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.50 a month at this level in 2026 and EUR 1.50 from June 2027.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -6435,7 +6561,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading).",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.60 a month at this level in 2026 and EUR 1.80 from June 2027.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -6948,7 +7074,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading).",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.75 a month at this level in 2026 and EUR 2.25 from June 2027.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -7069,7 +7195,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "1ee3ea9df8a182dcc111d742f8f02cb578ff5d3834281c582c23e83fc42c20cc",
+    "source_hash": "19529aff442956a3d63d786db86ab083a25f47100c5630a70246f6aee68e298a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8055,6 +8181,53 @@
           "verification_status": "verified",
           "verified_by": "claude-opus-5-5",
           "review_id": "2026-11-10-ai-coincident-holiday-travelling"
+        }
+      },
+      "legacy_section": {
+        "holidays": [
+          "01-01",
+          "01-06",
+          "easter_monday",
+          "04-25",
+          "05-01",
+          "06-02",
+          "08-15",
+          "11-01",
+          "12-08",
+          "12-25",
+          "12-26",
+          "patron"
+        ],
+        "divisor": "26",
+        "excluded": [
+          "EDR_2021"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "93-94",
+            "section": "Art. 71 cc. 1-4, art. 73 c. 5 and art. 74 (Sezione seconda)",
+            "quote": "Qualora una delle festività di cui ai punti b) e c), coincidesse con la domenica, ai lavoratori è dovuta, in aggiunta al normale trattamento economico mensile, una giornata di retribuzione di fatto. [...] non è dovuto alcun compenso nel caso di coincidenza della festività con il giorno di riposo compensativo. [...] La quota oraria di retribuzione è fissata nella misura di 1/168 mentre quella giornaliera è fissata nella misura di 1/26."
+          },
+          "transformation": "Employer of Sezione seconda (EmployerProfile.legacy_section_applicable true): a further 1/26 of the monthly pay for a holiday of points b) and c), the Patrono of the seat of the firm included, that falls on a Sunday, also for a worker who works on Sunday and rests on another day. Nothing for a Saturday or another holiday, which art. 71 does not name: c. 4 has the territorial associations set another day for a Patrono on another holiday (state that day in EmployerProfile.patron_saint_day). 4 October is out: points b) and c) are a closed list, without the clause of art. 60 c. 1 b) on the holidays the authority adds. The retribuzione di fatto of art. 74 names the minimo, the EDR of 4 November, the scatti, the superminimi and the substitute of the production premium. The EPA is in, since it has effect 'su tutti gli istituti contrattuali e di Legge' (p. 82); the EDR of 2021 is out, without effect on any institute (p. 83). Art. 74 names neither the function allowance of the quadri nor the elemento perequativo of art. 38: both are kept in, fixed monthly pay the text does not exclude (worker-favourable reading). The substitute holidays the unions agree by January take the place of this pay (c. 2): the engine has no such input and pays the day.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T01:20:00Z",
+            "verification_status": "verified",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T01:20:00Z",
+            "review_id": "2026-12-23-ai-logistica-viaggiante-section-holidays"
+          }
         }
       }
     },
@@ -9379,6 +9552,82 @@
           "The norma transitoria of art. 17 for the staff hired before 1 June 2000, 8 increments and not 5, was missing: added for the firms of Sezione prima.",
           "The elemento perequativo of art. 38 c. 5 was missing: added, owed only when the employer states that no territorial agreement was reached within the terms.",
           "Open in the text: the day the elemento perequativo becomes definitive ('Trascorso tale termine'), and whether its 1.5% is owed on the 14 mensilità (paid: art. 61 c. 1 point 5). An unstated section keeps the EDR of art. 60 and the 8 increments, with a missing fact."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-logistica-viaggiante-recheck-sections",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "What art. 17 (norme transitorie), art. 60, art. 61 c. 2, arts. 71, 73 c. 5 and 74 of the testo unico say and leave open, read on the pages alone, without the data or our reasoning.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.seniority_increments.in_service_cohort",
+          "levels[*].fixed_allowances[EDR_2011]",
+          "levels[*].fixed_allowances[EDR_2011_SEZIONE_SECONDA]",
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Its answers were then compared with the data and agree: 8 increments for the staff of the ex autotrasporto CCNL hired before 1 June 2000; art. 60 c. 2 a 22nd for a Saturday, a Sunday or another holiday, with the holidays the authority adds; art. 71 c. 2 the Sunday only, 1/26 by art. 73 c. 5, no rule for a holiday the authority adds; EDR of 2011 of 10 and 5 euro.",
+          "NOT THERE: art. 17 gives no amount for the increments matured at the ex magazzini generali between 30 December 1983 and 1 January 2013."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-logistica-viaggiante-recheck-equalisation",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "What art. 38 c. 5 and art. 37 c. 2 of the testo unico say and leave open on the elemento perequativo, read on the pages alone, without the data or our reasoning.",
+        "independence": "separate_model",
+        "checked": [
+          "levels[*].fixed_allowances[ELEMENTO_PEREQUATIVO]",
+          "parameters.employer_options.equalisation_element"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "OPEN: whether the 'minimo conglobato' of the 1.5% includes the EPA; the data leaves it out, the other reading pays more.",
+          "OPEN: how often it is paid (the data: monthly) and whether it counts in the 13th, the 14th and the overtime (the data: it does).",
+          "Agrees: 1.5%, absorbed by the agreements of the triennio and then definitive, in the TFR unless a second-level agreement excludes it. NOT THERE: how the absence of an agreement is known."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-logistica-viaggiante-section-holidays",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The holidays of Sezione seconda (arts. 71, 73 and 74) against art. 60, and the base of art. 38 c. 5; the artisan funds of the travelling staff (Sezione quarta, arts. 1-2, pp. 103-107) of the testo unico.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays.legacy_section",
+          "levels[*].fixed_allowances[ELEMENTO_PEREQUATIVO]",
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The further 1/22 for a holiday on a Saturday, a Sunday or another holiday (art. 60 c. 2) was paid by the firms of Sezione seconda too. Art. 71 c. 2 names the Sunday only and art. 73 c. 5 sets the day at 1/26: added as the clause of the legacy section, without 4 October.",
+          "An unstated section keeps the quota of art. 60, with a missing fact in the months where the two sections pay another amount.",
+          "The base of the elemento perequativo (art. 38 c. 5) is not defined by the text: both readings on the EPA are now in its provenance; the amounts do not change.",
+          "Not corrected here: art. 73 c. 5 sets the daily pay of Sezione seconda at 1/26, while the absences are deducted at 1/22 for both sections.",
+          "The EBNA and SAN.ARTI. of the artisan section were missing for the travelling staff: added, in place of the Ebilog and the Sanilog an artisan firm was charged. The FSBA stays open."
         ]
       }
     ],

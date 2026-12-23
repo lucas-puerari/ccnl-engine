@@ -1232,7 +1232,9 @@
       "calculation": "src/ccnl_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_coincident.py::test_coincident_days_not_weekday[logistica-trasporto-confetra-6-monthly0-sunday-2027-12-25,2027-12-26-quota0]"
+        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_coincident.py::test_coincident_days_not_weekday[logistica-trasporto-confetra-6-monthly0-sunday-2027-12-25,2027-12-26-quota0]",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_section_holidays_text.py::test_section_two_owes_nothing_for_a_saturday[april-logistica-trasporto-confetra]",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_section_holidays_text.py::test_section_two_pays_a_sunday_at_a_26th[logistica-trasporto-confetra]"
       ],
       "remediation": "Recheck the linked collected node against this clause when source changes."
     },

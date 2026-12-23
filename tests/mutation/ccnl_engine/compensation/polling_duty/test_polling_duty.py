@@ -262,7 +262,7 @@ def _rule_ctx(
 
 def test_without_a_daily_quota_there_is_no_divisor() -> None:
     """No rules, no absence rule, an hourly rule, or a worker paid by the hour."""
-    clause = SimpleNamespace(by_category={}, divisor=Decimal(25))
+    clause = SimpleNamespace(by_category={}, legacy_section=None, divisor=Decimal(25))
     daily = AbsenceRules(daily_divisor_method=DailyDivisorMethod.BY_30)
     hourly = AbsenceRules(daily_divisor_method=DailyDivisorMethod.BY_HOURLY)
 
