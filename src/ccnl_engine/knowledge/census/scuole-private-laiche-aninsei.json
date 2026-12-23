@@ -680,6 +680,23 @@
       "remediation": "Overtime rate exists but the reduced solidarity annual-hours trigger does not. Model that trigger and add a CCNL-specific excess-hours pay test."
     },
     {
+      "id": "overtime_sunday_rest_on_another_day",
+      "institute": "overtime",
+      "variant": "sunday_rest_on_another_day",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Art. 38, PDF pp. 67-68"
+      },
+      "discriminant": "OvertimeEvent.kind",
+      "rule": "work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_festive_day_text.py::test_the_overtime_of_a_sunday[scuole-private-laiche-aninsei]"
+      ],
+      "remediation": "Recheck 50%, at night 65%."
+    },
+    {
       "id": "paid_hours_meal_supervision",
       "institute": "paid_hours",
       "variant": "meal_supervision",

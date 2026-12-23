@@ -190,7 +190,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 60 | K540 | [CCNL Igiene Ambientale — Servizi Ambientali e di Igiene Urbana](igiene-ambientale-utilitalia.md) | servizi ambientali | ~65k | 2025 | ✅ | — | 140 / 41 / 0 / 0 | 🧪 | ⚙️ |
 | 61 | H077 | [CCNL Impianti e Attività Sportive Profit e No-profit](impianti-sportivi-sport.md) | impianti sportivi, palestre e attività sportive | 35533 | 2024 | ✅ | — | 50 / 5 / 0 / 0 | 🧪 | ⚙️ |
 | 62 | A021 | [CCNL Impiegati e Tecnici Agricoli — Confagricoltura/CIA/Coldiretti](impiegati-tecnici-agricoli.md) | agricoltura | ~80k | 2024 | ✅ | — | 28 / 9 / 0 / 0 | 🧪 | ⚙️ |
-| 63 | B011 | [CCNL Industria Chimica e Farmaceutica (Federchimica-Farmindustria-Assistal)](chimica-farmaceutica-federchimica.md) | chimica | ~210k | — | ✅ | — | 189 / 5 / 0 / 0 | 🔍 | 🤖 |
+| 63 | B011 | [CCNL Industria Chimica e Farmaceutica (Federchimica-Farmindustria-Assistal)](chimica-farmaceutica-federchimica.md) | chimica | ~210k | — | ✅ | — | 190 / 5 / 0 / 0 | 🔍 | 🤖 |
 | 64 | H05B | [CCNL Industria Turistica (Federturismo Confindustria)](industria-turistica-federturismo.md) | turismo — alberghi, campeggi, villaggi e strutture ricettive | ~40k | 2025 | ✅ | — | 48 / 10 / 0 / 0 | 🧪 | ⚙️ |
 | 65 | G111 | [CCNL Industrie Cineaudiovisive (ANICA)](cinema-audiovisivi-industria.md) | Cinema e audiovisivo | ~2.3k | 2025 | ✅ | — | 68 / 7 / 0 / 0 | 🧪 | ⚙️ |
 | 66 | HV17 | [CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari — ASSIV/ANIVP/UNIV (GPG)](vigilanza-privata-assiv.md) | vigilanza-privata | ~85k | 2023 | ✅ | — | 57 / 2 / 0 / 0 | 🧪 | ⚙️ |
@@ -230,7 +230,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 100 | K721 | [CCNL Servizi Postali in Appalto (FISE-ARE)](servizi-postali-appalto-fise.md) | Servizi postali in appalto e recapito | ~1k | 2023 | ✅ | — | 30 / 28 / 0 / 0 | 🧪 | ⚙️ |
 | 101 | K511 | [CCNL Servizi di Pulizia e Servizi Integrati/Multiservizi (ANIP-Confindustria)](multiservizi-anip.md) | multiservizi | ~580k | — | ⚠️ | base_salary | 142 / 16 / 0 / 0 | 🧪 | ⚙️ |
 | 102 | A181 | [CCNL Sistemazioni Idraulico-Forestali e Idraulico-Agraria (Impiegati)](sistemazioni-idraulico-forestali-impiegati.md) | sistemazioni idraulico-forestali e idraulico-agrarie — impiegati | ~430 (impiegati subset) | 2025 | ✅ | termination_notice | 30 / 4 / 0 / 0 | 🧪 | ⚙️ |
-| 103 | A181 | [CCNL Sistemazioni Idraulico-Forestali e Idraulico-Agraria (Operai OTI)](sistemazioni-idraulico-forestali-operai.md) | sistemazioni idraulico-forestali e idraulico-agrarie — operai a tempo indeterminato | ~430 (operai OTI subset) | 2025 | ✅ | — | 29 / 2 / 0 / 0 | 🧪 | ⚙️ |
+| 103 | A181 | [CCNL Sistemazioni Idraulico-Forestali e Idraulico-Agraria (Operai OTI)](sistemazioni-idraulico-forestali-operai.md) | sistemazioni idraulico-forestali e idraulico-agrarie — operai a tempo indeterminato | ~430 (operai OTI subset) | 2025 | ✅ | — | 30 / 2 / 0 / 0 | 🧪 | ⚙️ |
 | 104 | K411 | [CCNL Telecomunicazioni — Assotelecomunicazioni (Asstel)](telecomunicazioni-asstel.md) | telecomunicazioni | ~110k | 2025 | ✅ | — | 22 / 36 / 0 / 0 | 🧪 | ⚙️ |
 | 105 | H012 | [CCNL Terziario Distribuzione e Servizi — Confesercenti](terziario-confesercenti.md) | Terziario distribuzione e servizi | ~230k | 2024 | ✅ | — | 109 / 2 / 0 / 0 | 🔍 | 🤖 |
 | 106 | H011 | [CCNL Terziario, Distribuzione e Servizi (Confcommercio)](commercio-confcommercio.md) | terziario | ~800k | 2024 | ⚠️ | base_salary | 105 / 10 / 0 / 0 | 🔍 | 🤖 |

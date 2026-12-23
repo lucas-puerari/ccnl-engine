@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 189 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 190 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -83,6 +83,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-22 | claude-opus-5-6 (ai) | Fonchim enrolment fee: the fund's manual for the employers 2026 (pp. 6-8), the scheda 'I costi' in force from 1 December 2026 (p. 1) and the circular 3/2026 (p. 1), against the pension clause of the CCNL (2019 text, pp. 155-158). | corrected | The enrolment fee of Fonchim, 12 EUR of the employer and 4 of the worker, was not modelled; the fund charges it with the first contribution, the month after the joining. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday: Art. 11 - Riposo settimanale - Giorni festivi, PDF p. n/a (Word text). | corrected | Art. 11 letter c) item 8) lists the 'giorno del S. Patrono del luogo ove ha sede lo stabilimento' and pays 'una delle festività di cui alle lettere b) e c)' on a Sunday, also 'nel caso che due delle festività [...] insieme coincidano con una giornata domenicale'; art. 20, divisor 25. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 15 B 2 on the EDR, from the quote stored in the file (renewal of 19 July 2018, p. 14). Whether each is owed in a month wholly without pay. | corrected | EDR: The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The Sunday of a worker who rests on another day: art. 9 (PDF p. 49) and art. 11 (PDF p. 55) of the text of 19 July 2018, page images. | corrected | The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days of the CCNL with no exception for a rest on another day: 50%, 70% from the 45th hour of the week.<br>The ordinary hours of that Sunday had no rate out of the 3x7 cycle: 50%, art. 9 point 3. |
 
 ## Salary table
 

@@ -1484,7 +1484,7 @@
     "effective_until": null,
     "source": "https://ebta.it/documenti/CCNL_operai_agricoli_e_florovivaisti_2022-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "c743e78382d7f7e3818b5301c62bb6a55b5c08dc0968c79d4d5a918dd9e786c0",
+    "source_hash": "8d232ca795ab12ded975972a43fae1f5b1dc3594b381352f9c8343a9f60a20c3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -1598,7 +1598,8 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -1618,13 +1619,14 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-09T08:08:53Z",
+              "extraction_timestamp": "2026-12-23T15:46:19Z",
               "verification_status": "verified",
               "effective_from": "2022-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-09T08:08:53Z",
-              "review_id": "2026-11-09-floriculture-hourly-correction"
-            }
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:46:19Z",
+              "review_id": "2026-12-23-ai-operai-agricoli-florovivaisti-sunday-rest"
+            },
+            "note": "The Sunday of who rests on another day is festive: arts. 43 (PDF p. 47) and 44 (PDF p. 49) 'lavoro festivo: quello eseguito nelle domeniche e nei giorni festivi'."
           },
           "subsectors": [
             "agricoli"
@@ -1644,7 +1646,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday"
+            "night_holiday",
+            "night_sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -1664,13 +1667,14 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-09T08:08:53Z",
+              "extraction_timestamp": "2026-12-23T15:46:19Z",
               "verification_status": "verified",
               "effective_from": "2022-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-09T08:08:53Z",
-              "review_id": "2026-11-09-floriculture-hourly-correction"
-            }
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:46:19Z",
+              "review_id": "2026-12-23-ai-operai-agricoli-florovivaisti-sunday-rest"
+            },
+            "note": "The Sunday of who rests on another day is festive: arts. 43 (PDF p. 47) and 44 (PDF p. 49) 'lavoro festivo: quello eseguito nelle domeniche e nei giorni festivi'."
           },
           "subsectors": [
             "agricoli"
@@ -1784,7 +1788,8 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "subsectors": [
             "florovivaisti"
@@ -1808,13 +1813,14 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-09T08:08:53Z",
+              "extraction_timestamp": "2026-12-23T15:46:19Z",
               "verification_status": "verified",
               "effective_from": "2022-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-09T08:08:53Z",
-              "review_id": "2026-11-09-floriculture-hourly-correction"
-            }
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:46:19Z",
+              "review_id": "2026-12-23-ai-operai-agricoli-florovivaisti-sunday-rest"
+            },
+            "note": "The Sunday of who rests on another day is festive: arts. 43 (PDF p. 47) and 44 (PDF p. 49) 'lavoro festivo: quello eseguito nelle domeniche e nei giorni festivi'."
           }
         },
         {
@@ -1831,7 +1837,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday"
+            "night_holiday",
+            "night_sunday"
           ],
           "subsectors": [
             "florovivaisti"
@@ -1855,13 +1862,14 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-09T08:08:53Z",
+              "extraction_timestamp": "2026-12-23T15:46:19Z",
               "verification_status": "verified",
               "effective_from": "2022-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-09T08:08:53Z",
-              "review_id": "2026-11-09-floriculture-hourly-correction"
-            }
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:46:19Z",
+              "review_id": "2026-12-23-ai-operai-agricoli-florovivaisti-sunday-rest"
+            },
+            "note": "The Sunday of who rests on another day is festive: arts. 43 (PDF p. 47) and 44 (PDF p. 49) 'lavoro festivo: quello eseguito nelle domeniche e nei giorni festivi'."
           }
         }
       ],
@@ -3396,6 +3404,27 @@
         "findings": [
           "Not confirmed by the text, nor denied: the clause does not say whether the ratei of the extra months enter. The run counts them by art. 2121 c.c., which the model was not given.",
           "Silent on the indemnity in the TFR base: out of it, as the file has it by default."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-operai-agricoli-florovivaisti-sunday-rest",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The Sunday of a worker who rests on another day: arts. 41 (PDF p. 44), 43 (PDF pp. 47-48) and 44 (PDF p. 49), page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2023/11/CCNL-Operai-Agricoli-e-Florovivaisti-2022-2025.pdf",
+            "sha256": "49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c"
+          }
+        ],
+        "findings": [
+          "The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days of the CCNL with no exception for a rest on another day: 40% for the operai agricoli and 45% at night, 50% and 55% for the florovivaisti."
         ]
       }
     ],
