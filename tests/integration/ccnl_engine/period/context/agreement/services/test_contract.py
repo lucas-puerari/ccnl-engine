@@ -91,7 +91,9 @@ class TestFlatPayDivisor:
 
     def test_divisor_of_the_weekly_hours(self) -> None:
         """20 weekly hours: 20 x 52 / 12 = 86.67 instead of the file's 130."""
-        ccnl = flat_pay_divisor(load_ccnl(self._REDUCED), WeeklyHours(Decimal(20)))
+        ccnl = flat_pay_divisor(
+            load_ccnl(self._REDUCED), WeeklyHours(Decimal(20)), "BS"
+        )
         assert ccnl.parameters.hourly_divisor.value_at(date(2026, 3, 1)) == Decimal(
             "86.67"
         )
@@ -99,9 +101,9 @@ class TestFlatPayDivisor:
     def test_unchanged_without_weekly_hours(self) -> None:
         """Without the hours the divisor of the file stands."""
         ccnl = load_ccnl(self._REDUCED)
-        assert flat_pay_divisor(ccnl, None) is ccnl
+        assert flat_pay_divisor(ccnl, None, "BS") is ccnl
 
     def test_unchanged_outside_a_flat_pay_regime(self) -> None:
         """Commercio is not a flat-pay regime."""
         ccnl = load_ccnl("commercio-confcommercio")
-        assert flat_pay_divisor(ccnl, WeeklyHours(Decimal(20))) is ccnl
+        assert flat_pay_divisor(ccnl, WeeklyHours(Decimal(20)), "BS") is ccnl
