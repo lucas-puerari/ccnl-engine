@@ -257,7 +257,8 @@ def seniority_decision(ctx: RunContext, run: RunSeniority) -> CalculationDecisio
 
     A run without its required seniority is provisional, as the amount it
     shows may change once the fact is supplied; the decision carries no
-    amount and the issue names the fact.
+    amount and the issue names the fact.  An unstated apprenticeship leaves
+    the decision final on the service alone: a notice names it.
 
     Returns:
         A decision with one of the :data:`REASONS` and, unless the fact is
@@ -283,7 +284,7 @@ def seniority_decision(ctx: RunContext, run: RunSeniority) -> CalculationDecisio
         capability=CAPABILITY,
         status=(
             CalculationStatus.PROVISIONAL
-            if run.reason == REQUIRED_FACT_MISSING or run.apprenticeship_missing
+            if run.reason == REQUIRED_FACT_MISSING
             else CalculationStatus.FINAL
         ),
         reason_code=run.reason,

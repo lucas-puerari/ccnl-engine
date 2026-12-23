@@ -715,8 +715,10 @@ def _mid_month() -> tuple[Pay, ...]:
         months.append(Pay(_run(m), pay, pay))
     #: Residual leave: eight twelfths of 20 days of ferie (a fraction above
     #: 15 days a month, Art. 10), and the PAR of the six whole months April
-    #: to September, 52 hours.
-    leave = _metal_leave(_C3_FROM_JUNE, Decimal(20) * 8 / 12, Decimal(52))
+    #: to September, 52 hours, with 22 days of 31 in March and 20 in October
+    #: ("in misura proporzionalmente ridotta per le frazioni", Art. 5).
+    permits = Decimal(52) + Decimal(104) / 12 * (22 + 20) / 31
+    leave = _metal_leave(_C3_FROM_JUNE, Decimal(20) * 8 / 12, permits)
     october = _cents(_C3_FROM_JUNE * 17 / 26) + _cents(_C3_FROM_JUNE * 8 / 12) + leave
     #: 4 October, a festività on a Sunday (Art. 9): 1/26 on top.
     october += _cents(_C3_FROM_JUNE / 26)
