@@ -1,6 +1,6 @@
 """Federmeccanica 22 November 2025: higher duties and the dual apprentices.
 
-Minimi from 1 June 2026: D2 1,979.38, C3 2,211.43, B1 2,370.33.
+Minimi from 1 June 2026: D2 1,979.37, C3 2,211.43, B1 2,370.33.
 
 Title II art. 3 (p. 74): higher duties are paid with "la differenza" to the
 higher level.  A C3 with one scatto on the duties of a B1 from 10 to 19 June,
@@ -10,8 +10,8 @@ higher level.  A C3 with one scatto on the duties of a B1 from 10 to 19 June,
 
 First level (pp. 229-230): on the minimo of D2, 10% of the hours of training
 in the firm and the share of the table on the hours of work.  With 80 hours of
-school, 20 of training and 60 of work: at 55%, 1,979.38 x (20 x 10% + 60 x 55%)
-/ 160 = 1,979.38 x 0.21875 = 432.99; 60% 470.10; 65% 507.21; 70% 544.33.
+school, 20 of training and 60 of work: at 55%, 1,979.37 x (20 x 10% + 60 x 55%)
+/ 160 = 1,979.37 x 0.21875 = 432.99; 60% 470.10; 65% 507.21; 70% 544.33.
 
 Third level (p. 234): 85% in the first half and 90% in the second, 90% for a
 year or less.  C3 with the same hours: 2,211.43 x (2 + 51) / 160 = 732.54 and

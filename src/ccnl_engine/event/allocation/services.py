@@ -64,6 +64,7 @@ if TYPE_CHECKING:
     from ccnl_engine.leave.handlers import LeaveTerms
     from ccnl_engine.pay_item.policies import PolicyContext, PolicyResolver
     from ccnl_engine.regime.models import PreferentialTaxRegime
+    from ccnl_engine.regime.room.rules import SubstituteRoom
     from ccnl_engine.termination.notice.services import NoticeTerms
     from ccnl_engine.variable_pay.models import TravelAllowanceRules
     from ccnl_engine.variable_pay.travel.terms import TravelTerms
@@ -176,6 +177,7 @@ def _run_handlers(
             cumulative_fringe=acc.cumulative_fringe,
             cumulative_taxed=acc.cumulative_taxed,
             work_time_cap=acc.work_time_cap,
+            substitute_room=acc.room_left(base_ctx.substitute_room),
             sickness=replace(terms, history=acc.sickness, counted=acc.counted_units),
         )
         if isinstance(event, UNPAID_LEAVES):
@@ -228,6 +230,7 @@ def _process_events(
     notice: NoticeTerms | None = None,
     polling_duty: PollingDutyTerms | None = None,
     cassa_edile_share: Decimal = _ZERO,
+    substitute_room: SubstituteRoom | None = None,
 ) -> tuple[_EventTotals, tuple[PayItem, ...], tuple[LedgerEntry, ...]]:
     """Translate variable work events into accounting entries and aggregated totals.
 
@@ -242,7 +245,8 @@ def _process_events(
     its deducted units are recorded before the next event.  ``leave`` holds
     the leave rules a leave taken is decided with, ``polling_duty`` what a
     day of electoral duty is paid on.  ``cassa_edile_share``
-    is the share of a bilateral fund contribution the INPS base takes.
+    is the share of a bilateral fund contribution the INPS base takes,
+    ``substitute_room`` the most the events tax apart.
 
     Returns:
         Tuple of ``(_EventTotals, pay_items, ledger_entries)``.
@@ -281,6 +285,7 @@ def _process_events(
         notice=notice,
         polling_duty=polling_duty,
         cassa_edile_share=cassa_edile_share,
+        substitute_room=substitute_room,
     )
     _run_handlers(events, base_ctx, (tag, date_ctx), acc)
     return (
