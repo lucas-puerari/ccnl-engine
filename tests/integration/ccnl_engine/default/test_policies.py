@@ -195,6 +195,11 @@ _NOT_EXERCISED: dict[str, str] = {
         "tests/mutation/ccnl_engine/sickness/holiday/test_patron_day.py and "
         "test_rollout.py compare stated and unknown dates directly"
     ),
+    "EmployerProfile.funds_joined_on": (
+        "read only for a fund whose fee is owed when the firm joins (Fondo Est, "
+        "Autoscuole), which the cases do not run; tests/knowledge/ccnl_engine/"
+        "fund/test_first_enrolment_fees_text.py compares stated and unknown days"
+    ),
     "EmployerProfile.territorial_shares": (
         "read only on a run of an edilizia-industria province whose CCNL "
         "declares territorial_conditions, which the cases do not run; "

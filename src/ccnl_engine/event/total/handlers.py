@@ -138,7 +138,7 @@ class _EventTotals:
     what is paid for them; ``insurer_ratei`` the part of the insurer
     indemnities for the ratei of the extra months, ``insurer_ferie`` that
     for the ferie.  ``renewal_taxed`` are the renewal increments taxed at 5%
-    (L. 199/2025 art. 1 c. 7).
+    (L. 199/2025 art. 1 c. 7), ``renewal`` the decision on the minimo.
     """
 
     inps_base: Decimal
@@ -161,6 +161,7 @@ class _EventTotals:
     insurer_ratei: Decimal = _ZERO
     insurer_ferie: Decimal = _ZERO
     renewal_taxed: Decimal = _ZERO
+    renewal: CalculationDecision | None = None
 
 
 @dataclass

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
+from datetime import date
 from decimal import Decimal
 
 from ccnl_engine.agreement.types import TaxSector
@@ -133,6 +134,10 @@ class EmployerProfile:
             elemento distinto instead.  ``None`` means not known: a run on a
             CCNL with such funds posts neither and has a ``missing_fact``
             blocker; an empty set states that the employer pays none.
+        funds_joined_on: Day the firm first joined each fund that charges a fee
+            for it, by fund code (Fondo Est in Commercio: 30 EUR for each worker
+            in force that month).  A fund not named gives a non-blocking notice
+            in the month of a hiring, and no fee.
         patron_saint_day: Local patron saint holiday as ``MM-DD``. ``None``
             means not stated; a clause that covers it then does not apply
             to that day, and one that pays it on a Sunday gives a notice.
@@ -203,7 +208,8 @@ class EmployerProfile:
             not a non-blank string, ``inail_rate`` is neither a non-negative
             ``Decimal`` nor an :class:`InailCoverage` value,
             ``seasonal_rate`` is not a ``Decimal`` from 0 to 1, ``options``
-            is not a mapping of strings, or ``territorial_shares`` is not a
+            is not a mapping of strings, ``funds_joined_on`` not one of fund
+            codes to dates, or ``territorial_shares`` is not a
             mapping of element codes to ``Decimal`` shares from 0 to 1.
     """
 
@@ -219,6 +225,7 @@ class EmployerProfile:
     agricultural_zone: AgriculturalZone | None = None
     inps_sector: TaxSector | None = None
     contractual_funds: frozenset[str] | None = None
+    funds_joined_on: Mapping[str, date] = field(default_factory=FrozenDict[str, date])
     solidarity_fund_covered: bool | None = None
     extra_legem_fund_member: bool | None = None
     sickness_window_counting: bool = False

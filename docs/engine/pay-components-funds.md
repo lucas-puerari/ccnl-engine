@@ -129,6 +129,23 @@ FONTUR (Terme) has the same clause (regulation art. 4 c. 4), so its shares of
 paid by 31 January and no clause gives an instalment back: a firm that has paid
 it bears 11.00 EUR for the month, the solidarity contribution included.
 
+### Enrolment fee of a health fund (*quota una tantum*)
+
+Some funds charge the employer a fee once (`ContractualFund.enrolment_fee`).
+It is a cost of the firm, with the 10% solidarity contribution on it, and never
+touches the pay of the worker. A run charges it only for a fund the employer
+pays, also when the first month is wholly in an unpaid leave, which suspends
+the monthly shares alone. Who owes it depends on the clause:
+
+| Clause | Example | The run charges it | Not stated |
+|---|---|---|---|
+| at the enrolment, no word on an earlier one | Qu.A.S. in Commercio, 285.90 | in the month of hiring | |
+| at the first enrolment of the worker (`first_only`) | Fontur in Terme, 15.00; Fondo Est in Pubblici esercizi and FIAVET, 15.00 (8.00 part time); Qu.A.S. in Turismo, 340.00 | in the month of hiring, unless `Employment.funds_joined_before` names the fund | charged, with the non-blocking notice `fund_first_enrolment_unknown` and the amount |
+| when the firm first joins (`firm_joining`) | Fondo Est in Commercio and Autoscuole, 30.00 | in the month `EmployerProfile.funds_joined_on` gives for the fund, for each worker in force and not enrolled before | not charged, with the non-blocking notice `fund_firm_joining_unknown` and the amount, in the month of hiring |
+
+A worker in service when a fund starts (Terme, 1 January 2025) is not charged
+by any run.
+
 A month partly in a leave owes the whole contribution: the month "non può essere
 frazionato" (FAQ, on the month of leaving). The regulation leaves the employer free to go on paying at its own cost: the non-blocking notice
 `contractual_fund_suspended_in_unpaid_leave` says so, with the monthly amount

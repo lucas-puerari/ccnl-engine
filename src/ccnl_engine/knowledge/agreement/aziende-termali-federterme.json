@@ -61,7 +61,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "Sickness, art. 44: On request, permanent employees hospitalised or requiring treatment for tuberculosis, or with oncological or cardiovascular illness, AIDS or vital-organ transplants, retain the job for an additional 120 days after comporto without any pay. The conditional unpaid retention extension is not modelled; no employer pay is inferred for it. Ten months of comporto and six months of pay are approximated as 300 and 180 days respectively (30-day engine months). Six months of the calendar are 181 to 184 days: counted so, the top-up lasts one to four days more, each with the pay of its working day, 71.63 gross at level 5 (a sickness from 9 January 2026: Wednesday 8 July is day 181). Job kept by a fixed term (nota a verbale I and II, PDF p. 54): half the length of the contract, four months at most, in the calendar year; seasonal staff injured at work (art. 46, chiarimento a verbale, p. 56): four months. They are limits on the job and the text does not stop the pay there: the run pays on while the contract lasts and does not report them; the other reading stops the pay at the limit, 1,464.11 a month at level 5 (March 2026). The advance of the INPS and INAIL indemnities is subject to agreements with them (allegato, II and III, p. 55): the engine advances them. On six working days a week the sick days are counted Monday to Friday at 8 hours: the whole week is the same 40 hours, a single day is 67.58 and not 56.31 at level 5, which shows only where it is not paid in full."
+        "text": "Sickness, art. 44: On request, permanent employees hospitalised or requiring treatment for tuberculosis, or with oncological or cardiovascular illness, AIDS or vital-organ transplants, retain the job for an additional 120 days after comporto without any pay. The conditional unpaid retention extension is not modelled; no employer pay is inferred for it. The six months of the top-up are those of the calendar for one unbroken sickness: from 9 January 2026 it lasts to Wednesday 8 July, day 181. Two other readings leave out the first day, to 9 July, or count from the fourth, to 11 July: one or two working days more, 69.01 or 138.03 gross at level 5. On the days past the 180 INPS pays in a year the employer pays the whole day, 69.01 gross at level 5; the other reading pays nothing, the clause being a top-up of an indemnity that has ended. Where a relapse continues an earlier sickness the text does not say how the days add up to months: 180 days, the usual count; the other reading, a day more for each month of 31, is worth one to four days. The ten months of comporto, which the clause sums over two years, are 300 days: past them only the pay of a national holiday of an operaio can change. Job kept by a fixed term (nota a verbale I and II, PDF p. 54): half the length of the contract, four months at most, in the calendar year; seasonal staff injured at work (art. 46, chiarimento a verbale, p. 56): four months. They are limits on the job and the text does not stop the pay there: the run pays on while the contract lasts and does not report them; the other reading stops the pay at the limit, 1,464.11 a month at level 5 (March 2026). The advance of the INPS and INAIL indemnities is subject to agreements with them (allegato, II and III, p. 55): the engine advances them. On six working days a week the sick days are counted Monday to Friday at 8 hours: the whole week is the same 40 hours, a single day is 67.58 and not 56.31 at level 5, which shows only where it is not paid in full."
       },
       {
         "kind": "info",
@@ -97,7 +97,7 @@
       },
       {
         "kind": "source",
-        "text": "BILATERAL FUNDS (art. 1 declaration, PDF p. 10; art. 77, PDF pp. 67-68): the Osservatorio levy of 0.20% of paga base and contingenza (0.10% worker, 0.10% employer) and the health contribution of 10 euro employer and 2 euro worker are accrued. No EBITERME contribution beyond the 0.20% Osservatorio levy is owed: the signed text names the payments to EBITERME but fixes no separate amount; the 15 euro first-enrolment fee of art. 77 III is an enrolment event outside the ordinary payslip (maintainer decision of 2026-12-05)."
+        "text": "BILATERAL FUNDS (art. 1 declaration, PDF p. 10; art. 77, PDF pp. 67-68): the Osservatorio levy of 0.20% of paga base and contingenza (0.10% worker, 0.10% employer) and the health contribution of 10 euro employer and 2 euro worker are accrued. No EBITERME contribution beyond the 0.20% Osservatorio levy is owed: the signed text names the payments to EBITERME but fixes no separate amount (maintainer decision of 2026-12-05). The 15 euro of art. 77 III are a cost of the employer in the month of hiring, for a worker no earlier employer enrolled in the fund."
       },
       {
         "kind": "simplification",
@@ -339,7 +339,7 @@
             "section": "Art. 2(2,5), Art. 3(2,3,3.1), Art. 4(4); CCNL Art. 77(III, IV, VIII), pp. 67-68",
             "quote": "è obbligatoria l’iscrizione in relazione ai rapporti di lavoro a tempo indeterminato, compresi gli apprendisti. [...] A decorrere dal 1° gennaio 2025 il contributo annuale è pari a centoquarantaquattro euro (€ 144), di cui centoventi euro a carico del datore di lavoro, per ciascun lavoratore assunto sia a tempo pieno sia a tempo parziale, e ventiquattro euro a carico del lavoratore. [...] la quota a carico del lavoratore, che sarà trattenuta mensilmente dalla retribuzione del dipendente. [...] Di norma nei periodi di aspettativa non retribuita [...] l'Azienda non ha l'obbligo della contribuzione al Fondo Fontur, salvo che l'Azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti"
           },
-          "transformation": "Accrue the annual EUR 120/24 as EUR 10/2 per ordinary month; the regulation requires one annual advance payment and prorates first-year enrolments, neither of which is represented by this accrual. CCNL Art. 77(VIII), PDF pp. 67-68, provides a EUR 16 gross non-absorbable element for 14 payments when the employer omits fund payments; it enters remuneration under Arts. 82-83. The EUR 15 first-enrolment fee is not a recurring amount and remains a limitation. Art. 77 V (p. 67): 'I contributi saranno versati al Fondo con la periodicità e le modalità stabilite nella regolamentazione dello stesso': the CCNL hands the periodicity of the 10 and 2 EUR of comma IV to the fund regulation, whose 120 and 24 EUR a year are these shares a month (maintainer check of 2026-12-19). A health fund: the employer owes the INPS solidarity contribution of 10% on its share (L. 166/1991 art. 9-bis), as for FONTUR in Turismo. At the end of the employment the fund regulation (art. 3.2) lets the employer withhold the shares paid in advance for the months after it, 12.00 a month: 'e' facolta' dell'Azienda', so the run withholds nothing for permanent staff. A month wholly in an unpaid leave owes no share: regulation art. 4 c. 4 (p. 2), 'Di norma nei periodi di aspettativa non retribuita [...] l'Azienda non ha l'obbligo della contribuzione al Fondo Fontur, salvo che l'Azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti'. LIMIT: the year is paid by 31 January (art. 3 c. 3) and no clause gives an instalment back; a firm that paid it before the leave has borne 11.00 EUR for the month, the solidarity contribution included. The worker's 2.00 is withheld 'mensilmente dalla retribuzione' (c. 3.1) and not from a month without pay; in the other reading it stays a debt, withheld when the pay starts again. OUR READING of the leaves, which the regulation does not list: a parental leave with the INPS indemnity and a sickness past the job protection (CCNL art. 44, point 3 VII, p. 53: 'il rapporto rimane sospeso') are such periods; in the other one the employer owes 11.00 a month. The element of 16.00 (art. 77 VIII) is not paid in a month wholly without pay: it 'rientra nella retribuzione' and follows it. In the other reading a firm that never joined the fund owes 16.00 gross for that month too, as the clause has no exception.",
+          "transformation": "Accrue the annual EUR 120/24 as EUR 10/2 per ordinary month; the regulation requires one annual advance payment and prorates first-year enrolments, neither of which is represented by this accrual. CCNL Art. 77(VIII), PDF pp. 67-68, provides a EUR 16 gross non-absorbable element for 14 payments when the employer omits fund payments; it enters remuneration under Arts. 82-83. The EUR 15 of the enrolment are in enrolment_fee. Art. 77 V (p. 67): 'I contributi saranno versati al Fondo con la periodicità e le modalità stabilite nella regolamentazione dello stesso': the CCNL hands the periodicity of the 10 and 2 EUR of comma IV to the fund regulation, whose 120 and 24 EUR a year are these shares a month (maintainer check of 2026-12-19). A health fund: the employer owes the INPS solidarity contribution of 10% on its share (L. 166/1991 art. 9-bis), as for FONTUR in Turismo. At the end of the employment the fund regulation (art. 3.2) lets the employer withhold the shares paid in advance for the months after it, 12.00 a month: 'e' facolta' dell'Azienda', so the run withholds nothing for permanent staff. A month wholly in an unpaid leave owes no share: regulation art. 4 c. 4 (p. 2), 'Di norma nei periodi di aspettativa non retribuita [...] l'Azienda non ha l'obbligo della contribuzione al Fondo Fontur, salvo che l'Azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti'. LIMIT: the year is paid by 31 January (art. 3 c. 3) and no clause gives an instalment back; a firm that paid it before the leave has borne 11.00 EUR for the month, the solidarity contribution included. The worker's 2.00 is withheld 'mensilmente dalla retribuzione' (c. 3.1) and not from a month without pay; in the other reading it stays a debt, withheld when the pay starts again. OUR READING of the leaves, which the regulation does not list: a parental leave with the INPS indemnity and a sickness past the job protection (CCNL art. 44, point 3 VII, p. 53: 'il rapporto rimane sospeso') are such periods; in the other one the employer owes 11.00 a month. The element of 16.00 (art. 77 VIII) is not paid in a month wholly without pay: it 'rientra nella retribuzione' and follows it. In the other reading a firm that never joined the fund owes 16.00 gross for that month too, as the clause has no exception.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -382,7 +382,45 @@
           }
         },
         "solidarity_rate": "0.1",
-        "suspended_in_unpaid_leave": true
+        "suspended_in_unpaid_leave": true,
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "15.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aziende-termali-ccnl-2024-pdf",
+                      "title": "CCNL Aziende Termali 2024-2027",
+                      "kind": "associazione",
+                      "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                      "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+                    },
+                    "page": "67",
+                    "section": "Art. 77 III",
+                    "quote": "Dal 1° gennaio 2025 saranno iscritti le lavoratrici/i lavoratori assunti con contratto a tempo indeterminato; all’atto dell’iscrizione sarà dovuta al Fondo una quota una tantum per ciascun iscritto di euro 15 a carico dell’azienda."
+                  },
+                  "transformation": "Employer only, once for each worker, in the run of the month of hiring. The regulation of the fund (art. 2 c. 5, p. 1, sha256 e9d91808...) owes it 'all’atto della prima iscrizione': a worker an earlier employer enrolled owes none again (first_only, Employment.funds_joined_before). OUR READING: 'prima' is of the worker, since the clause goes on 'per ciascun iscritto a carico del datore di lavoro'; in the other one, a first enrolment with each firm, the fee is owed at every hiring. Full time and part time alike, apprentices included (art. 2 c. 2). The INPS solidarity contribution of 10% is owed on it, 1.50, as on every sum the employer pays to a health fund (L. 166/1991 art. 9-bis). LIMIT: a worker in service on 1 January 2025 was enrolled that day and the firm owed 15.00 then: no run charges it. The enrolment may follow the hiring by a month (art. 2 c. 4): the run of the month of hiring has the fee. The maintainer chose on 2026-12-23 to compute the first-enrolment fees.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-23T19:17:10Z",
+                    "effective_from": "2025-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-23T19:17:10Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-23-ai-termali-fontur-enrolment-fee"
+                  }
+                }
+              }
+            ]
+          },
+          "first_only": true
+        }
       }
     ],
     "seniority_increments": {
@@ -866,7 +904,50 @@
           "review_id": "2026-12-23-ai-aziende-termali-federterme-pay-items"
         }
       }
-    }
+    },
+    "renewals": [
+      {
+        "signed_on": "2024-10-08",
+        "tables_from": "2024-10-01",
+        "source": {
+          "source_document": {
+            "document_id": "aziende-termali-federterme-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro per i lavoratori dipendenti delle aziende termali - Codice CNEL K461 - 8 ottobre 2024",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "published_on": "2024-10-08",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          },
+          "page": "69",
+          "section": "Art. 82 - Minimi tabellari, colonna 10/2024",
+          "quote": "1° SA 1.736,72 240,00 375,00 112,50 65,63 65,63 65,63 65,63 2.111,72"
+        },
+        "minimum_before": {
+          "1SA": "1736.72",
+          "1SB": "1628.08",
+          "1": "1476.11",
+          "2": "1208.38",
+          "3": "1013.01",
+          "4S": "955.14",
+          "4": "926.20",
+          "5": "824.69",
+          "6": "723.72"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "aziende-termali-federterme-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro per i lavoratori dipendenti delle aziende termali - Codice CNEL K461 - 8 ottobre 2024",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "published_on": "2024-10-08",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          },
+          "page": "69",
+          "section": "Art. 82 - Minimi tabellari, prima colonna \"A regime €/mese\"",
+          "quote": "5° 824,69 114,00 178,13 53,44 31,17 31,17 31,17 31,17 1.002,82"
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -3686,7 +3767,7 @@
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "005088b49f51909252efaf90889fbe3956a8c85fa10d3b248a444a93f8821b0a",
+    "source_hash": "a656250c45128a3b77da85825d418eff356cf70037748b2c48710e4da6708517",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -3903,7 +3984,8 @@
         {
           "month_from": 7,
           "month_until": null,
-          "integration_rate": "0"
+          "integration_rate": "0",
+          "calendar_months": true
         }
       ],
       "carenza_by_event": {
@@ -3934,15 +4016,15 @@
           "section": "Art. 44, points 3 II-V and 4 I-II",
           "quote": "Cesseranno per l’Azienda gli obblighi della conservazione del posto qualora il dipendente raggiunga, in complesso, nell’arco di un biennio, anche in caso di diverse malattie, il limite massimo di 10 mesi. [...] l’azienda integrerà l’indennità corrisposta dall'INPS fino al 100% della retribuzione netta dal quarto giorno di malattia fino a sei mesi. [...] a) al 100% limitatamente ai primi due eventi di malattia; b) al 66% per il terzo evento di malattia; c) al 50% per il quarto evento di malattia [...] d) dal quinto evento di malattia in poi: 1. per il primo e secondo giorno, l’azienda non corrisponderà alcuna retribuzione e/o integrazione; 2. peril terzo giorno l'azienda corrisponderà il 50% della retribuzione netta. [...] IV. L'integrazione di cui al precedente comma I è sempre corrisposta nella misura del 100% anche per i primi tre giorni di malattia a tutte la lavoratrici e tutti i lavoratori che svolgono le c.d. ‘terapie salvavita’, nel caso di ricovero ospedaliero e per gli eventi morbosi delle lavoratrici verificatisi durante il periodo di gravidanza. [...] III. Alle lavoratrici/ai lavoratori assunti con contratto di lavoro a tempo determinato con durata pari o inferiore a quattro mesi, l’integrazione di cui al precedente comma II è corrisposta nelle misura del 100% limitatamente ai primi due eventi di malattia, mentre dal terzo evento di malattia in poi si applica unicamente quanto previsto dalla lettera d) dello stesso comma."
         },
-        "transformation": "Sum illness days in a rolling 24-month window. Convert the contractual 10-month comporto to 300 days and the six-month employer integration limit to 180 days using the engine's 30-day month convention. The episode limit is also set to 300 days. Apply net-basis INPS top-up to 100% from day four, and zero employer top-up from month seven. Count calendar-year events for carenza at 100%, 100%, 66%, 50%, then 0% on waiting days one and two and 50% on waiting day three. The requested diagnosis-qualified 120-day extension is unpaid and is not represented as a payable period. Point IV (life-saving therapy, hospital stay, pregnancy) is SicknessEpisode.short_absence_exempt: such an episode is paid in full and, on the worker-favourable reading, does not raise the event count. Art. 44 point 4 c. III: a contract of up to four months has nothing for the first two days and 50% for the third from its third event (carenza_by_event.short_term_months). The other reading of point IV counts the exempt episode as an event: after one, the second ordinary event of three days is paid 133.80 and not 202.73 at level 5 (March 2026).",
+        "transformation": "Sum illness days in a rolling 24-month window. Convert the contractual 10-month comporto to 300 days with months of 30 days. The six months of the top-up are those of the calendar from the first day of the sickness; the days of a relapse and of the sickness it continues add up to months of 30 days. The episode limit is also set to 300 days. Apply net-basis INPS top-up to 100% from day four, and zero employer top-up from month seven. Count calendar-year events for carenza at 100%, 100%, 66%, 50%, then 0% on waiting days one and two and 50% on waiting day three. The requested diagnosis-qualified 120-day extension is unpaid and is not represented as a payable period. Point IV (life-saving therapy, hospital stay, pregnancy) is SicknessEpisode.short_absence_exempt: such an episode is paid in full and, on the worker-favourable reading, does not raise the event count. Art. 44 point 4 c. III: a contract of up to four months has nothing for the first two days and 50% for the third from its third event (carenza_by_event.short_term_months). The other reading of point IV counts the exempt episode as an event: after one, the second ordinary event of three days is paid 133.80 and not 202.73 at level 5 (March 2026).",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-11T20:26:27Z",
-          "verified_at": "2026-12-11T20:26:27Z",
-          "verified_by": "claude-opus-5-5",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T16:42:42Z",
+          "verified_at": "2026-12-23T16:42:42Z",
+          "verified_by": "claude-opus-5-6",
           "verification_status": "verified",
-          "review_id": "2026-12-11-federterme-sickness"
+          "review_id": "2026-12-23-ai-aziende-termali-federterme-six-months-and-injury-holiday"
         }
       }
     },
@@ -3963,7 +4045,8 @@
           {
             "month_from": 7,
             "month_until": null,
-            "integration_rate": "0"
+            "integration_rate": "0",
+            "calendar_months": true
           }
         ],
         "carenza_by_event": {
@@ -3994,19 +4077,20 @@
             "section": "Art. 44, points 3 II-V and 4 I-II",
             "quote": "Cesseranno per l’Azienda gli obblighi della conservazione del posto qualora il dipendente raggiunga, in complesso, nell’arco di un biennio, anche in caso di diverse malattie, il limite massimo di 10 mesi. [...] l’azienda integrerà l’indennità corrisposta dall'INPS fino al 100% della retribuzione netta dal quarto giorno di malattia fino a sei mesi. [...] a) al 100% limitatamente ai primi due eventi di malattia; b) al 66% per il terzo evento di malattia; c) al 50% per il quarto evento di malattia [...] d) dal quinto evento di malattia in poi: 1. per il primo e secondo giorno, l’azienda non corrisponderà alcuna retribuzione e/o integrazione; 2. peril terzo giorno l'azienda corrisponderà il 50% della retribuzione netta. [...] IV. L'integrazione di cui al precedente comma I è sempre corrisposta nella misura del 100% anche per i primi tre giorni di malattia a tutte la lavoratrici e tutti i lavoratori che svolgono le c.d. ‘terapie salvavita’, nel caso di ricovero ospedaliero e per gli eventi morbosi delle lavoratrici verificatisi durante il periodo di gravidanza. [...] III. Alle lavoratrici/ai lavoratori assunti con contratto di lavoro a tempo determinato con durata pari o inferiore a quattro mesi, l’integrazione di cui al precedente comma II è corrisposta nelle misura del 100% limitatamente ai primi due eventi di malattia, mentre dal terzo evento di malattia in poi si applica unicamente quanto previsto dalla lettera d) dello stesso comma."
           },
-          "transformation": "Sum illness days in a rolling 24-month window. Convert the contractual 10-month comporto to 300 days and the six-month employer integration limit to 180 days using the engine's 30-day month convention. The episode limit is also set to 300 days. Apply net-basis INPS top-up to 100% from day four, and zero employer top-up from month seven. Count calendar-year events for carenza at 100%, 100%, 66%, 50%, then 0% on waiting days one and two and 50% on waiting day three. The requested diagnosis-qualified 120-day extension is unpaid and is not represented as a payable period. Point IV (life-saving therapy, hospital stay, pregnancy) is SicknessEpisode.short_absence_exempt: such an episode is paid in full and, on the worker-favourable reading, does not raise the event count. Art. 44 point 4 c. III: a contract of up to four months has nothing for the first two days and 50% for the third from its third event (carenza_by_event.short_term_months). The other reading of point IV counts the exempt episode as an event: after one, the second ordinary event of three days is paid 133.80 and not 202.73 at level 5 (March 2026).",
+          "transformation": "Sum illness days in a rolling 24-month window. Convert the contractual 10-month comporto to 300 days with months of 30 days. The six months of the top-up are those of the calendar from the first day of the sickness; the days of a relapse and of the sickness it continues add up to months of 30 days. The episode limit is also set to 300 days. Apply net-basis INPS top-up to 100% from day four, and zero employer top-up from month seven. Count calendar-year events for carenza at 100%, 100%, 66%, 50%, then 0% on waiting days one and two and 50% on waiting day three. The requested diagnosis-qualified 120-day extension is unpaid and is not represented as a payable period. Point IV (life-saving therapy, hospital stay, pregnancy) is SicknessEpisode.short_absence_exempt: such an episode is paid in full and, on the worker-favourable reading, does not raise the event count. Art. 44 point 4 c. III: a contract of up to four months has nothing for the first two days and 50% for the third from its third event (carenza_by_event.short_term_months). The other reading of point IV counts the exempt episode as an event: after one, the second ordinary event of three days is paid 133.80 and not 202.73 at level 5 (March 2026).",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-11T20:26:27Z",
-            "verified_at": "2026-12-11T20:26:27Z",
-            "verified_by": "claude-opus-5-5",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T16:42:42Z",
+            "verified_at": "2026-12-23T16:42:42Z",
+            "verified_by": "claude-opus-5-6",
             "verification_status": "verified",
-            "review_id": "2026-12-11-federterme-sickness"
+            "review_id": "2026-12-23-ai-aziende-termali-federterme-six-months-and-injury-holiday"
           }
         },
         "holiday": {
           "rate": "1",
+          "gross_basis": true,
           "excluded_days": [
             "01-01",
             "01-06",
@@ -4036,15 +4120,15 @@
               "section": "Art. 30 III",
               "quote": "Nei casi di assenza dal lavoro, dovuta a malattia od infortunio, gravidanza o puerperio, nel giorno festivo del S. Patrono l'Azienda integrerà il trattamento corrisposto dagli istituti assistenziali fino a raggiungere la retribuzione normale che l’operaio avrebbe percepito se non fosse stato assente."
             },
-            "transformation": "The day is raised to the full pay of the operaio, on a waiting day and past the sixth month too, within the comporto: the national holidays are left to the law (art. 30 I). Past the 180 days INPS pays the clause can be read two ways. (a) The employer integrates what the insurer pays: with no indemnity there is nothing to integrate, 0.00. (b) The measure is the pay the operaio \"avrebbe percepito se non fosse stato assente\": the whole day, 69.68 at level 5 with four increments in March 2026. The text does not say; (b) is taken by the general criterion of 2026-12-06 (worker-favourable reading), not by a decision on this clause.",
+            "transformation": "The day is raised to the full pay of the operaio, on a waiting day and past the sixth month too, within the comporto: the national holidays are left to the law (art. 30 I). The day is measured on the gross: art. 30 III says \"la retribuzione normale\", where art. 44 says \"retribuzione netta\" and art. 46 \"trattamento economico complessivo netto\". The other reading measures it on the net, as the rest of the sickness: 3.76 gross less on a day INPS pays at 50%, 5.02 less at 66.66%, at level 5 with four increments in March 2026. Past the 180 days INPS pays the clause can be read two ways. (a) The employer integrates what the insurer pays: with no indemnity there is nothing to integrate, 0.00. (b) The measure is the pay the operaio \"avrebbe percepito se non fosse stato assente\": the whole day, 69.68 at level 5 with four increments in March 2026. The text does not say; (b) is taken by the general criterion of 2026-12-06 (worker-favourable reading), not by a decision on this clause.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T03:35:51Z",
+              "extraction_timestamp": "2026-12-23T17:52:17Z",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T03:35:51Z",
+              "verified_at": "2026-12-23T17:52:17Z",
               "verification_status": "verified",
-              "review_id": "2026-12-23-ai-aziende-termali-federterme-legacy-and-patron-saint"
+              "review_id": "2026-12-23-ai-aziende-termali-federterme-six-months-and-injury-holiday"
             }
           }
         }
@@ -5772,6 +5856,53 @@
           }
         ],
         "net_basis": true,
+        "holiday": {
+          "rate": "1",
+          "gross_basis": true,
+          "excluded_days": [
+            "01-01",
+            "01-06",
+            "easter_monday",
+            "04-25",
+            "05-01",
+            "06-02",
+            "08-15",
+            "10-04",
+            "11-01",
+            "12-08",
+            "12-25",
+            "12-26"
+          ],
+          "includes_patron_saint": true,
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "federterme-ccnl-2024-2027",
+                "title": "CCNL Aziende termali 2024-2027",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "42",
+              "section": "Art. 30 III",
+              "quote": "Nei casi di assenza dal lavoro, dovuta a malattia od infortunio, gravidanza o puerperio, nel giorno festivo del S. Patrono l'Azienda integrerà il trattamento corrisposto dagli istituti assistenziali fino a raggiungere la retribuzione normale che l’operaio avrebbe percepito se non fosse stato assente."
+            },
+            "transformation": "The clause names \"infortunio\" and the pay \"l'operaio\" would have had: the operai alone. The day of an injury is raised, by itself, from the INAIL indemnity to the daily pay; on the waiting days it is already whole. The national holidays are left to the law (art. 30 I). The day is measured on the gross: art. 30 III says \"la retribuzione normale\", where art. 44 says \"retribuzione netta\" and art. 46 \"trattamento economico complessivo netto\". The other reading, the net of the rest of the injury, adds nothing in March 2026 to an injury of 2 March, where this one adds 3.78 gross at level 5 with four increments.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T17:52:17Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T17:52:17Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-aziende-termali-federterme-six-months-and-injury-holiday"
+            }
+          }
+        },
         "provenance": {
           "status": "verified",
           "location": {
@@ -6908,6 +7039,112 @@
           "Readings and limits of the text were missing from the notes and are written with their amounts.",
           "A second blind reading by another model, without the data, moved no value. Its other readings of arts. 24 and 37 are declared with their amounts.",
           "Fontur, regulation arts. 3 and 4: the contribution is suspended in a month wholly in an unpaid leave. It was charged to the employer, 10.00 and 1.00."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-aziende-termali-federterme-six-months-and-injury-holiday",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 44 points 3 I-II and 4 I (PDF p. 53): how the six months of the sickness top-up are counted. Art. 30 III (p. 42): the patron saint's day of the operaio, in an injury too, and on which pay it is measured.",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category",
+          "work_rules.insured_absence",
+          "coverage.notes"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "Corrected: 'dal quarto giorno di malattia fino a sei mesi' was counted as 180 days; one unbroken sickness now counts the months of the calendar, 181 to 184 days.",
+          "Added: art. 30 III names \"malattia od infortunio\"; the patron saint's day was raised to the normal pay in a sickness and a maternity leave, not in an injury.",
+          "Corrected: the patron saint's day of a sickness was measured on the net pay; art. 30 III says \"retribuzione normale\", where arts. 44 and 46 say net.",
+          "Open: the text does not say how the days of a relapse add up to months; 180 days are kept and the other reading is in the notes."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-aziende-termali-federterme-renewal-2024",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 82 (PDF p. 69) and the opening of the agreement (p. 2): the minimo before the renewal of 8 October 2024, against L. 199/2025 art. 1 c. 7 and Agenzia delle Entrate circ. 2/E of 24 February 2026, par. 1.",
+        "checked": [
+          "parameters.renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "Added: the first column of art. 82 is the minimo before the renewal, signed 'Addì 8 ottobre 2024, in Roma' (p. 2). The increase inside the minimo was not measured: in 2026 a worker with an income of 33,000 or less in 2025 paid the ordinary tax on it and not the 5%.",
+          "Every tranche of that renewal counts, the one of October 2024 too: the circular taxes at 5% what is paid in 2026 'ancorché la loro erogazione sia iniziata precedentemente'. The tranches are the only increases of the minimo. The contingenza and the EDR do not change with it, and the seniority increments and the allowances stay out."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-termali-fontur-enrolment-fee",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 77 III (p. 67) and the regulation of Fontur for the thermal sector, arts. 2 to 4: who owes the 15 euro of the enrolment, when, and whether twice.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          },
+          {
+            "url": "https://www.fontur.it/Fontur.PORTAL.WEB/Upload/docs/REGOLAMENTO_FONTUR_CCNL_TERME_2025.pdf",
+            "sha256": "e9d91808f8484356bc9126ac044eb9f55b7edade0f188c7b29a1a209e29ccb95"
+          }
+        ],
+        "findings": [
+          "The 15 euro were left out as an event outside the payslip. They are a cost of the employer and the run of the month of hiring charges them, with 1.50 of solidarity contribution; the pay of the worker does not change.",
+          "Art. 2 c. 5 of the regulation, 'all’atto della prima iscrizione': read as the first of the worker in the fund. A worker already enrolled by an earlier employer owes none; not stated, the fee is charged with a notice."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-termali-fontur-enrolment-fee-recheck",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Recheck by a separate model of the first-enrolment fee of Fontur: it read art. 77 on the page images and the regulation of the fund, and gave its own reading without being told ours.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "confirmed",
+        "rechecks": [
+          "2026-12-23-ai-termali-fontur-enrolment-fee"
+        ],
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          },
+          {
+            "url": "https://www.fontur.it/Fontur.PORTAL.WEB/Upload/docs/REGOLAMENTO_FONTUR_CCNL_TERME_2025.pdf",
+            "sha256": "e9d91808f8484356bc9126ac044eb9f55b7edade0f188c7b29a1a209e29ccb95"
+          }
+        ],
+        "findings": [
+          "MATCH: 15 euro, the employer's alone, from 1 January 2025, once for each worker at the first enrolment in the fund; part time and apprentices alike; beside the ordinary contribution, not in its place.",
+          "MATCH: a worker enrolled by an earlier employer owes none again. No text says it in so many words: the other reading, a fee at each new enrolment, is declared in the entry.",
+          "Noted: the enrolment may fall in the month after the hiring. The run of the month of hiring has the fee: declared.",
+          "Noted: a fixed term longer than three months may be enrolled at the worker's written request, with the same fee."
         ]
       }
     ]
