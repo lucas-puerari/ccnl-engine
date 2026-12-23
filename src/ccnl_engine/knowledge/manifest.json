@@ -1292,7 +1292,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavanderie-industriali-assosistema",
       "ruleset_version": "2026.2",
-      "source_hash": "13a40c1e2cb5d8a142bc5ed582949223f0296e8c42fd8a48eec9b774cb3aef18",
+      "source_hash": "825e4d238cf977e1aa85f6a18d37f75344f2721556777c66fa5ac3c744ecf019",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/lavanderie-industriali-assosistema.json.gz"
