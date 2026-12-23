@@ -124,6 +124,11 @@ in one. The kind of leave decides, not the pay:
 | a maternity leave, compulsory or anticipated | due (FAQ) |
 | another leave INPS or INAIL indemnifies | due: the fund does not list it; our reading |
 
+FONTUR (Terme) has the same clause (regulation art. 4 c. 4), so its shares of
+10.00 and 2.00 EUR stop too, with the same leaves as our reading. The year is
+paid by 31 January and no clause gives an instalment back: a firm that has paid
+it bears 11.00 EUR for the month, the solidarity contribution included.
+
 A month partly in a leave owes the whole contribution: the month "non può essere
 frazionato" (FAQ, on the month of leaving). The regulation leaves the employer free to go on paying at its own cost: the non-blocking notice
 `contractual_fund_suspended_in_unpaid_leave` says so, with the monthly amount
@@ -134,12 +139,6 @@ has a payslip at zero:
 
 - a fund not suspended is read like a month of vertical part time not worked:
   the fixed employer share is owed, the worker share is not withheld;
-- FONTUR (Terme) stays among the latter: art. 4 c. 4 of its regulation frees
-  the firm "di norma" in the unpaid leave, but the contribution of the year
-  is paid whole in advance by 31 January, the share of the worker included
-  (art. 3 c. 3 and 3.1), and a leave does not give it back. In the other
-  reading nothing is owed for the month (10.00 EUR and 1.00 of solidarity
-  less for the employer);
 - a share in percent (the bilateral bodies, Co.Ve.L.Co. "sulle retribuzioni
   corrisposte", the contractual contribution to a pension fund) and the
   elements in place of a fund are zero with the pay.

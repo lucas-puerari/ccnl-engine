@@ -4,7 +4,8 @@ Fondo Est, Regolamento delle attività art. 3: "Di norma nei periodi di
 aspettativa non retribuita [...] l'Azienda non ha l'obbligo della contribuzione
 al Fondo Est".  Eight CCNLs of the bundle enrol their workers in it; an
 employer that goes on paying bears both shares: 15.00 in Commercio (13.00 and
-2.00), 12.00 in Pubblici esercizi, which has no share of the worker.
+2.00), 12.00 in Pubblici esercizi, which has no share of the worker.  Fontur
+(Terme) has the same clause and a yearly amount.
 """
 
 from __future__ import annotations
@@ -77,9 +78,14 @@ def test_no_fund_no_notice() -> None:
     assert suspension_notice((), _DAY) == ()
 
 
+def test_fontur_is_suspended() -> None:
+    """Terme: 120.00 and 24.00 a year, 12.00 a month (regulation art. 4 c. 4)."""
+    fund = _funds("aziende-termali-federterme")["fontur_terme"]
+    assert fund.suspended_in_unpaid_leave
+    (notice,) = suspension_notice((fund,), _DAY)
+    assert "contribution to fontur_terme (12.00 EUR a month): no" in notice.message
+
+
 def test_the_other_funds_are_owed() -> None:
-    """The regulation of FONTUR frees the firm, but the year is paid in advance."""
-    assert not _funds("aziende-termali-federterme")[
-        "fontur_terme"
-    ].suspended_in_unpaid_leave
+    """A fund whose rules do not free the firm is not flagged."""
     assert not _funds("commercio-confcommercio")["ebt"].suspended_in_unpaid_leave
