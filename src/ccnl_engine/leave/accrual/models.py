@@ -72,6 +72,7 @@ class AccrualFacts:
             apprenticeship; ``None`` for any other worker.
         apprenticeship_over: Whether the worker is an apprentice whose
             training has ended (the run goes on as a permanent contract).
+        first_level: Whether the worker is a first-level apprentice.
         festivities: Abolished festivities of the month served.
         employment: Days of the employment alone, the absences left in;
             ``None`` for :attr:`service`.
@@ -95,6 +96,7 @@ class AccrualFacts:
     patron: PatronDay | None = None
     apprentice_half: bool | None = None
     apprenticeship_over: bool = False
+    first_level: bool = False
     festivities: int = 0
     employment: MonthService | None = None
     unpaid_share: Decimal = Decimal(0)
