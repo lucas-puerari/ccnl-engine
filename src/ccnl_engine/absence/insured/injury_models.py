@@ -124,6 +124,10 @@ class InjuryRules(BaseModel):
             payslip (and claims it back from INAIL).
         advanced_permanent_only: Whether it advances it to permanent
             workers only.
+        advanced_to_recovery: Whether it goes on advancing it after the last
+            band, at ``0``, which else ends the advance too (Gomma art. 39,
+            chiarimento 1: "L'azienda anticiperà ai lavoratori, anche se in
+            prova, le indennità a carico dell'Inail").
         not_fixed_term: Whether a fixed-term worker has the pay of the law
             alone (Telecomunicazioni art. 37 c. 3: "assunto con contratto a
             tempo indeterminato").
@@ -163,6 +167,7 @@ class InjuryRules(BaseModel):
     net_basis: bool = False
     advanced: bool = False
     advanced_permanent_only: bool = False
+    advanced_to_recovery: bool = False
     not_fixed_term: bool = False
     provenance: RuleProvenance
 

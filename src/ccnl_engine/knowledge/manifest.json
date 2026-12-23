@@ -847,7 +847,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/energia-petrolio-confindustria",
       "ruleset_version": "2026.2",
-      "source_hash": "ef385ee86e5cfee8eb9c24f7a1fe55b8be39090b882d15eec0d9ec80c6bb083e",
+      "source_hash": "a7e7b33a7372c7d390a17137d510f986ef3e750324dfa60f9e23d0306f97c4aa",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/energia-petrolio-confindustria.json.gz"
@@ -918,7 +918,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/farmacie-municipalizzate-assofarm",
       "ruleset_version": "2026.2",
-      "source_hash": "8038350ef44858fc14b73d230fa6fc74a2c9c6def179aa0e0854df06efccdeeb",
+      "source_hash": "650ed97a4e6576e15e52964f8af7b0ec4d0eb31860075e46d0026bfa433497e8",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/farmacie-municipalizzate-assofarm.json.gz"
@@ -1105,7 +1105,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/gomma-plastica-federazione-gomma-plastica",
       "ruleset_version": "2026.2",
-      "source_hash": "f5bc41ee223a57ccbcd45295eada705cd9ae8e370cb4fae53b1b1d58e13fe70e",
+      "source_hash": "22ea5da029e1e4e19fa6fd3f8885c0f45f28a65208efc65eaf9c69c9b1d1e607",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/gomma-plastica-federazione-gomma-plastica.json.gz"

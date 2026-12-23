@@ -29,6 +29,12 @@ from ccnl_engine.absence.insured.inputs import (
     PaternityLeaveEvent,
     WorkInjuryEvent,
 )
+from ccnl_engine.absence.insured.payer.rules import (
+    advance_line,
+    advanced_amount,
+    employer_advances,
+    payer_inputs,
+)
 from ccnl_engine.absence.insured.posting.services import post_lines
 from ccnl_engine.absence.insured.probation.rules import probation_issues
 from ccnl_engine.absence.insured.ratei.handlers import with_injury_ratei
@@ -47,7 +53,6 @@ from ccnl_engine.event.handlers import (
     EventEffect,
     _EventHandlerCtx,
 )
-from ccnl_engine.pay_item.services import _ZERO
 from ccnl_engine.sickness.holiday.rules import (
     covered_target_holidays,
 )
@@ -146,12 +151,12 @@ def _decision(
             "last_day": span[1].isoformat(),
             "deduction": pay.deduction,
             "indemnity": pay.indemnity,
-            "indemnity_advanced": "yes" if advanced else "no",
+            **payer_inputs(pay, advanced=advanced),
             "integration": pay.integration,
             "carenza": pay.carenza,
         },
         source=terms.injury_source if capability == INJURY else terms.source,
-        amount=(pay.indemnity if advanced else _ZERO) + pay.integration + pay.carenza,
+        amount=advanced_amount(pay, advanced=advanced) + pay.integration + pay.carenza,
     )
 
 
@@ -269,21 +274,12 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
         ),
     )
     pay, rules = with_hourly_injury(pay, rules, terms, event.injury_on, span)
-    advanced = (
-        rules is not None
-        and rules.advanced
-        and (terms.permanent or not rules.advanced_permanent_only)
-    )
+    advanced = employer_advances(rules, terms)
     effect = post_lines(
         (
             ("abs", -pay.deduction, _INTEGRATION, pay.units),
             ("crnz", pay.carenza, _INTEGRATION, pay.carenza_units),
-            (
-                "inail",
-                pay.indemnity if advanced else _ZERO,
-                "work_injury_item",
-                Decimal(pay.days),
-            ),
+            advance_line(rules, event.injury_on, span[1], pay, advanced=advanced),
             ("intg", pay.integration, _INTEGRATION, Decimal(pay.days)),
         ),
         ctx,
