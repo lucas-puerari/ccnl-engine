@@ -46,6 +46,7 @@ from ccnl_engine.event.facade import (
 )
 from ccnl_engine.pay_item.services import _ZERO
 from ccnl_engine.sickness.models import SicknessHistory
+from ccnl_engine.working_time.tfr.rules import TfrShare, tfr_notices
 
 if TYPE_CHECKING:
     from datetime import date
@@ -180,6 +181,7 @@ class _EventAccumulator:
     paid_sick_gap: Decimal = _ZERO
     sick_days: set[date] = field(default_factory=set)
     limitations: set[str] = field(default_factory=set)
+    work_tfr: TfrShare = field(default_factory=TfrShare)
 
     def add(self, event: WorkEvent, result: EventEffect) -> None:
         """Add the effect of one event handler to the running totals."""
@@ -192,6 +194,7 @@ class _EventAccumulator:
             self.executed.add(feature)
         self.inps += result.inps_delta
         self.tfr += result.tfr_delta
+        self.work_tfr += result.work_tfr
         self.irpef += result.irpef_delta
         self.separate_irpef += result.separate_irpef_delta
         self.apart_inps += result.apart_inps_delta
@@ -234,7 +237,7 @@ class _EventAccumulator:
             separate_irpef_base=self.separate_irpef,
             apart_inps_base=self.apart_inps,
             decisions=tuple(self.decisions),
-            issues=tuple(self.issues),
+            issues=(*self.issues, *tfr_notices(self.work_tfr)),
             executed_features=frozenset(self.executed),
             sickness_episodes=(
                 self.sickness.episodes if self.sickness_changed else None
