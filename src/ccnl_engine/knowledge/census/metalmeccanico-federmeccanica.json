@@ -414,6 +414,27 @@
       "remediation": "Recheck the hours of permits of a week of 44 or 48 hours: 114.4 and 124.8 a year."
     },
     {
+      "id": "leave_permits_of_a_month_in_part",
+      "institute": "leave",
+      "variant": "permits_of_a_month_in_part",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. III art. 5, p. 113"
+      },
+      "discriminant": "employment_period and AbsenceEvent.suspends_accrual",
+      "rule": "work_rules.leave_rules.permits[*].month_credit",
+      "calculation": "leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_permits_by_days_text.py::test_a_leave_out_of_the_seniority_takes_its_days_off",
+        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_permits_by_days_text.py::test_the_end_pays_the_hours_of_the_days_served",
+        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_permits_by_days_text.py::test_the_month_served_in_part[ended-15-june]",
+        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_permits_by_days_text.py::test_the_month_served_in_part[hired-16-june]",
+        "tests/knowledge/ccnl_engine/leave/test_federmeccanica_permits_by_days_text.py::test_the_month_served_in_part[hired-18-june]"
+      ],
+      "remediation": "Recheck the calendar days served over those of the month, on 104 hours a year or 124 in steel. No month rule in the text: the count on the working days is the other reading."
+    },
+    {
       "id": "leave_seniority_permits",
       "institute": "leave",
       "variant": "seniority_permits",
@@ -994,6 +1015,25 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "Art. 1 E (p. 154): 'permessi retribuiti' of 50 to 76 hours a year for each RLS: a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own."
+    },
+    {
+      "id": "seniority_apprenticeship_credit",
+      "institute": "seniority",
+      "variant": "apprenticeship_credit",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Apprenticeship annex art. 13, p. 227"
+      },
+      "discriminant": "SeniorityFact.apprenticeship_months",
+      "rule": "parameters.seniority_increments.apprenticeship_credit_share",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_federmeccanica_apprentice_scatti_text.py::test_an_unstated_apprenticeship_is_noticed",
+        "tests/knowledge/ccnl_engine/seniority/test_federmeccanica_apprentice_scatti_text.py::test_the_first_scatto_after_an_apprenticeship[none]",
+        "tests/knowledge/ccnl_engine/seniority/test_federmeccanica_apprentice_scatti_text.py::test_the_first_scatto_after_an_apprenticeship[one-month]"
+      ],
+      "remediation": "Recheck 65% of the apprenticeship in the months of the scatti of a worker kept in service. For the other institutes it counts whole."
     },
     {
       "id": "seniority_scatti",

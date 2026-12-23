@@ -117,6 +117,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | The increase in the high mountains and underground, the pay of the travel time and the limit in an illness away (Section four, Title I art. 7, pp. 56-57). | corrected | Hours of travel outside the working hours were paid nothing, with no word on it.<br>The 10% increase and the ten days of illness away were not applied. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The piecework (Section four, Title IV art. 2, pp. 128-131) the premiums of a pieceworker (p. 121), the indirect works of the steel crews and the pay of an absent member (Title II arts. 7 and 9, pp. 76-77). | corrected | A piecework profit under the minimum was paid as stated, with no word on it. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The passages of level by the months at it (Section four, Title II art. 1 point 1.2, p. 68). | corrected | A worker past the months of a passage was paid at the level before with no word on it. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The permits of a month served in part (Section four, Title III art. 5, pp. 113-114, with arts. 11, 14 and 16 of Title VI, pp. 182-184) and the apprenticeship in the scatti (annex, art. 13, p. 227), on the page images. | corrected | A month served in part accrued no permits: 48.01 lost for a C3 hired on 18 June 2026.<br>The 65% of the apprenticeship was in no field, so the first scatto of a worker kept after 36 months came 23 months late: 681.72 for a C3. |
 
 ## Salary table
 

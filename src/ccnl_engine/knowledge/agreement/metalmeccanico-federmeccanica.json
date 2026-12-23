@@ -455,7 +455,8 @@
           "verified_by": "claude-opus-5-5",
           "verified_at": "2026-10-11T19:00:57Z",
           "review_id": "2026-10-11-ai"
-        }
+        },
+        "note": "The professional apprentice kept in service has 65% of the apprenticeship in the months of the scatti (annex, art. 13, p. 227): apprenticeship_credit_share, on SeniorityFact.apprenticeship_months. The credited months are not rounded, as the text is silent: 36 months give 23.4. The date of 1 October 2017 is read as the one from which scatti are counted so, whatever the start of the apprenticeship; the other reading credits only the months after it. The same 65% holds for the third level (p. 235); an apprenticeship of the first level counts for 50% 'per tutti gli istituti contrattuali' (p. 231), which the caller states in the months of service. For every other institute (ferie, notice, sickness) the whole apprenticeship counts and the run reads SeniorityFact.months alone."
       },
       "apprentice_amount": {
         "periods": [
@@ -464,32 +465,35 @@
             "valid_until": null,
             "value": "0.00",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "fiom-ccnl-federmeccanica-2021-02-05",
-                  "title": "CCNL Federmeccanica-Assistal 5 febbraio 2021 (FIOM-CGIL)",
+                  "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+                  "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
                   "kind": "associazione",
-                  "url": "https://www.fiom-cgil.it/images/CCNL/INDUSTRIA/2021_02_05-CCNL-federmeccanica.pdf",
-                  "sha256": "ff182dd8aeb42b15b236c48775030a12720b9affabba460d38e426ec7be5c151"
+                  "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+                  "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
                 },
-                "page": "272",
-                "section": "Disciplina dell'apprendistato professionalizzante, Art. 13 - Recesso o attribuzione della qualificazione",
-                "quote": "Ai fini della maturazione degli aumenti periodici di anzianità, a decorrere dal 1° ottobre 2017, il periodo di apprendistato sarà computato nella misura del 65%."
+                "page": "227",
+                "section": "Disciplina dell’apprendistato professionalizzante, Art. 13 - Recesso o attribuzione della qualificazione",
+                "quote": "Al lavoratore che venga mantenuto in servizio, il periodo di apprendistato verrà computato nell’anzianità di servizio, oltre che ai fini degli istituti previsti dalla legge, ai fini di tutti gli istituti introdotti e disciplinati dal contratto collettivo nazionale di lavoro. Ai fini della maturazione degli aumenti periodici di anzianità, a decorrere dal 1° ottobre 2017, il periodo di apprendistato sarà computato nella misura del 65%."
               },
-              "transformation": "No increment accrues during the apprenticeship: the apprenticeship counts for the aumenti periodici only for the worker kept in service, for 65% of its length.",
-              "note": "The zero amount is read from the clause, not printed; the credit after the apprenticeship is a caller fact (Employment.seniority).",
+              "transformation": "Read on the page image. No scatto accrues during the apprenticeship: it counts for the scatti only for the worker kept in service, for 65% of its length. The zero is read from the clause, not printed.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-02T12:38:57Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T18:08:58Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T18:08:58Z",
+                "verification_status": "verified",
                 "effective_from": "2021-06-01",
-                "verification_status": "unverified"
+                "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-permits-by-days"
               }
             }
           }
         ]
-      }
+      },
+      "apprenticeship_credit_share": "0.65"
     },
     "accrual_rule": {
       "min_days": 15,
@@ -4508,7 +4512,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "d7bf25424f68b32376987510922463266cef9672b5eba5468f36ea316db4252d",
+    "source_hash": "8a16c46e0fe7ee11cb331592212602f66c07c77fb24bb024ef07097f595bf00b",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -6240,33 +6244,32 @@
             }
           ],
           "includes_ex_festivita": true,
-          "month_credit": null,
+          "month_credit": "calendar_days",
           "provenance": {
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-metalmeccanici-federmeccanica-2021-fiom",
-                "title": "CCNL 5 febbraio 2021 per l'industria metalmeccanica privata e della installazione di impianti (testo FIOM-CGIL)",
+                "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+                "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
                 "kind": "associazione",
-                "url": "https://www.fiom-cgil.it/images/CCNL/INDUSTRIA/2021_02_05-CCNL-federmeccanica.pdf",
-                "published_on": "2021-02-05",
-                "sha256": "ff182dd8aeb42b15b236c48775030a12720b9affabba460d38e426ec7be5c151"
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+                "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
               },
-              "page": "154",
+              "page": "113-114",
               "section": "Sez. Quarta, Titolo III, Art. 5 - Permessi annui retribuiti",
               "quote": "sono riconosciuti ai lavoratori, in ragione di anno di servizio ed in misura proporzionalmente ridotta per le frazioni di esso, 13 permessi annui retribuiti di 8 ore (pari a complessive 104 ore, di cui 72 ore precedentemente riconosciute a titolo di riduzione d’orario e 32 ore in sostituzione delle festività abolite)."
             },
+            "transformation": "Read on the page image. One pool of 104 hours (72 of reduction and 32 of former holidays), 124 in the steel sector ('in ragione di anno di servizio o frazione di esso'). The text makes the hours proportional to the fraction of the year and names no month rule, unlike the ferie (p. 124: more than 15 days). A month served in part accrues the calendar days served over those of the month: hired on 18 June 2026, 13 days of 30, 3.76 hours and 48.01 for a C3. The other count, on the working days, gives 9 of 22, 3.55 hours and 45.32: 2.69 less. The fraction is one of service, so the days out of the seniority leave it too: the unpaid leaves of arts. 11 and 14 (pp. 182, 184: 'per nessun istituto') and those the caller states as suspending; the permits of art. 16 (p. 184) 'non interrompono l’anzianità di servizio' and stay in. first_level_hours: the apprentice of the first level has 40 hours, whole (first-level annex, art. 7, p. 231: 'All’apprendista sono riconosciute 4 settimane di ferie (30 giorni lavorativi fino a 16 anni compiuti) e 40 ore a titolo di PAR').",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-10-19T08:50:55Z",
-              "effective_from": "2021-06-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-19T08:50:55Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T18:08:58Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T18:08:58Z",
               "verification_status": "verified",
-              "review_id": "2026-10-19-ai-leave"
-            },
-            "note": "One PAR pool of 104 hours (72 of reduction and 32 of ex festività). The text reduces the hours 'proporzionalmente' for fractions of a year without a month rule: a partial month accrues nothing and the balance is marked inexact. first_level_hours: the apprentice of the first level has 40 hours, whole (definitive text of 22 November 2025, first-level annex, art. 7, p. 231: 'All’apprendista sono riconosciute 4 settimane di ferie (30 giorni lavorativi fino a 16 anni compiuti) e 40 ore a titolo di PAR')."
+              "effective_from": "2021-06-01",
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-permits-by-days"
+            }
           },
           "extra_hours": [
             {
@@ -10548,6 +10551,29 @@
         ],
         "findings": [
           "A worker past the months of a passage was paid at the level before with no word on it."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-federmeccanica-permits-by-days",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The permits of a month served in part (Section four, Title III art. 5, pp. 113-114, with arts. 11, 14 and 16 of Title VI, pp. 182-184) and the apprenticeship in the scatti (annex, art. 13, p. 227), on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.permits",
+          "parameters.seniority_increments"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "A month served in part accrued no permits: 48.01 lost for a C3 hired on 18 June 2026.",
+          "The 65% of the apprenticeship was in no field, so the first scatto of a worker kept after 36 months came 23 months late: 681.72 for a C3."
         ]
       }
     ],

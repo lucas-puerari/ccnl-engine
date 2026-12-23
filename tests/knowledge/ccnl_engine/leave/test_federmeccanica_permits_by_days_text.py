@@ -34,7 +34,15 @@ def _yearly(*events: AbsenceEvent, **dates: date) -> Decimal:
     Returns:
         Twelve times the hours accrued.
     """
-    balances = run(6, *events, **dates).closing_state.accrual.leave.balances  # type: ignore[arg-type]
+    result = run(
+        6,
+        *events,
+        subsector="general",
+        qualifying_shifts=False,
+        hired=dates.get("hired", date(2024, 1, 1)),
+        ended=dates.get("ended"),
+    )
+    balances = result.closing_state.accrual.leave.balances
     (permits,) = (b for b in balances if b.bucket is LeaveBucket.ROL)
     assert permits.exact
     return permits.accrued_twelfths.quantize(Decimal("0.01"))
@@ -60,6 +68,7 @@ def test_a_leave_out_of_the_seniority_takes_its_days_off() -> None:
     leave = AbsenceEvent(
         date(2026, 6, 1),
         Decimal(72),
+        hourly_rate=Decimal("12.78"),
         end_date=date(2026, 6, 12),
         suspends_accrual=True,
     )

@@ -1021,6 +1021,28 @@
       "requirement_ids": [
         "workplace_injury_waiting_days"
       ]
+    },
+    {
+      "id": "leave",
+      "variant": "permits_of_a_month_in_part",
+      "clause": "Sez. IV Tit. III art. 5, p. 113",
+      "text": 1,
+      "page": 113,
+      "quote": "in misura proporzionalmente ridotta per le frazioni di esso",
+      "requirement_ids": [
+        "leave_permits_of_a_month_in_part"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "apprenticeship_credit",
+      "clause": "Apprenticeship annex art. 13, p. 227",
+      "text": 1,
+      "page": 227,
+      "quote": "sarà computato nella misura del 65%",
+      "requirement_ids": [
+        "seniority_apprenticeship_credit"
+      ]
     }
   ],
   "exclusions": [],
