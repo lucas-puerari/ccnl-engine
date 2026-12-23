@@ -24,7 +24,8 @@ one. Packets live in
 The inputs also state the facts a payable case needs beyond the payslip:
 `family_composition` (`none`), `employment_sector`, `contractual_funds`,
 `provincial_pay_element`, `tfr_fund` (fund, revaluations and advances at
-31 December of the year before), the seniority, and optional `inail_rate`
+31 December of the year before), the seniority, the `contributable_hours` of
+a domestic worker (the paid hours of the month INPS is due on), and optional `inail_rate`
 (a non-negative decimal string in per mille from the employer's INAIL position,
 or `"not_applicable"` only when no premium is owed), and `opening`
 (`zero_balances_at_january`: the tax year opens with imported balances that
@@ -120,10 +121,8 @@ A provider records only the totals it computes. Totals it does not compute
 stay `pending`, cover nothing and are listed in `provider.pending`; their
 `value` remains the engine's. PagheOpen computes no INAIL premium per
 payslip and has no mètaSalute, so `employer_contributions` and
-`employer_cost` stay pending in this packet. The termination packet, which
-has no INAIL on either side, explains both by components: 15.80 of the cost
-(mètaSalute and MetApprendo) is not computed by the provider and rests on our
-sources alone.
+`employer_cost` stay pending and remain in
+`scripts/provenance/readiness/baseline.json`.
 `inputs.inail_rate = "9.5"` per mille is still **illustrative** (see
 `assumptions`): obtain a real employer position before closing those two.
 

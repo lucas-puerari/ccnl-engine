@@ -116,7 +116,8 @@ def _check_event_date(
     if not date_ctx.contains(event.event_date):
         msg = (
             f"event {idx} ({type(event).__name__}) event_date {event.event_date} "
-            f"is outside period [{date_ctx.period_start}, {date_ctx.period_end}]"
+            f"is outside period [{date_ctx.period_start}, {date_ctx.period_end}]: "
+            "calculate the run of its month again with it"
         )
         raise InvalidInputError(msg)
     if isinstance(event, AbsenceEvent) and (

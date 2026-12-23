@@ -88,6 +88,17 @@ class MonthPay:
         chain = self.chain
         return chain.base + chain.seniority + chain.absence_total
 
+    @property
+    def outside_tfr(self) -> Decimal:
+        """Share of :attr:`monthly` the TFR base never had (Termali: the EDR)."""
+        never = (
+            v
+            for a, v in self.chain.allowances
+            if a.absence_relevant and not (a.in_kind or a.tfr_relevant)
+        )
+        out = sum(never, _ZERO)
+        return out / self.monthly if out else _ZERO
+
     def deducted(self, first: date, last: date) -> tuple[Decimal, Decimal]:
         """Return the payable units of ``first``-``last`` and their pay.
 
@@ -143,6 +154,8 @@ class InsuredPay:
         integration: Employer top-up of the insurer share.
         carenza: Employer pay of the waiting period (injury only).
         carenza_units: Payable units of the waiting period.
+        topped_up: Days of the insurer in the bands with a top-up (injury
+            only).
     """
 
     units: Decimal
@@ -152,6 +165,7 @@ class InsuredPay:
     integration: Decimal = _ZERO
     carenza: Decimal = _ZERO
     carenza_units: Decimal = _ZERO
+    topped_up: frozenset[date] = frozenset()
 
 
 def _days(first: date, last: date) -> int:

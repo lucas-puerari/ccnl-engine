@@ -17,6 +17,7 @@ from typing import Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.employment.rota.inputs import Rota  # noqa: TC001
+from ccnl_engine.leave.bank.models import OvertimeBank  # noqa: TC001
 from ccnl_engine.leave.deadline.models import PermitDeadline  # noqa: TC001
 from ccnl_engine.leave.flexibility.models import FlexibilityPermits  # noqa: TC001
 from ccnl_engine.leave.permit.models import PermitRules  # noqa: TC001
@@ -194,13 +195,8 @@ class LeaveRules(BaseModel):
     of a year not taken by its deadline.  ``rota_annual_days`` replace
     ``default_annual_days`` for the rota of a guard (``Employment.rota``).
     ``flexibility`` sets the permits a flexible week earns.
-    ``banked_overtime`` is the permit bucket the banked overtime hours
-    (``OvertimeEvent.banked``) accrue to in the year they are worked, used
-    and paid at the deadline as its permits (Unionmeccanica-Confapi art. 29:
-    "I riposi accantonati dovranno essere fruiti [...] alle condizioni già
-    previste per l'utilizzo dei permessi annui retribuiti di cui all'art. 22.
-    Al termine del periodo, le eventuali ore ancora accantonate sono liquidate
-    con la retribuzione in atto"); ``None`` keeps them out of the account.
+    ``banked_overtime`` is the account of the banked overtime hours
+    (``OvertimeEvent.banked``); ``None`` keeps them out of the leave.
 
     ``provenance`` links this rule to its CCNL article.
     """
@@ -217,7 +213,7 @@ class LeaveRules(BaseModel):
     permit_deadline: PermitDeadline | None = None
     rota_annual_days: tuple[RotaLeave, ...] = ()
     flexibility: FlexibilityPermits | None = None
-    banked_overtime: LeaveBucket | None = None
+    banked_overtime: OvertimeBank | None = None
 
     @model_validator(mode="after")
     def _distinct_buckets(self) -> Self:
@@ -235,8 +231,9 @@ class LeaveRules(BaseModel):
         if deadline is not None and not set(deadline.buckets) <= set(buckets):
             msg = f"permit_deadline names buckets without permits: {deadline.buckets}"
             raise ValueError(msg)
-        if self.banked_overtime is not None and self.banked_overtime not in buckets:
-            msg = f"banked_overtime has no permits: {self.banked_overtime}"
+        bank = self.banked_overtime
+        if bank is not None and bank.year_end is None and bank.bucket not in buckets:
+            msg = f"banked_overtime has no permits: {bank.bucket}"
             raise ValueError(msg)
         if self.rota_annual_days and self.entitlement_tiers:
             msg = "rota_annual_days exclude seniority entitlement_tiers"
@@ -245,10 +242,11 @@ class LeaveRules(BaseModel):
 
     @property
     def buckets(self) -> frozenset[LeaveBucket]:
-        """Buckets the CCNL accrues: ferie with an accrual, and the permits."""
+        """Buckets the CCNL accrues: ferie, permits, flexibility, overtime bank."""
         ferie = {LeaveBucket.FERIE} if self.ferie_accrual is not None else set()
         flex = {LeaveBucket.FLESSIBILITA} if self.flexibility is not None else set()
-        return frozenset(ferie | flex | {p.bucket for p in self.permits})
+        bank = set() if self.banked_overtime is None else {self.banked_overtime.bucket}
+        return frozenset(ferie | flex | bank | {p.bucket for p in self.permits})
 
     def annual_days(
         self,
@@ -291,8 +289,14 @@ class LeaveRules(BaseModel):
         """Return whether the indemnity for what is left of ``bucket`` is in the TFR.
 
         Returns:
-            The rule of :attr:`termination` for the ferie when the CCNL states
-            one, else ``policy``, the treatment of the pay item.
+            The rule of :attr:`termination` for the ferie, of
+            :attr:`banked_overtime` for its bucket, when the CCNL states one,
+            else ``policy``, the treatment of the pay item.
         """
-        rule = None if self.termination is None else self.termination.ferie_in_tfr
-        return policy if rule is None or bucket is not LeaveBucket.FERIE else rule
+        rule = None
+        if bucket is LeaveBucket.FERIE and self.termination is not None:
+            rule = self.termination.ferie_in_tfr
+        bank = self.banked_overtime
+        if bank is not None and bucket is bank.bucket:
+            rule = bank.in_tfr
+        return policy if rule is None else rule

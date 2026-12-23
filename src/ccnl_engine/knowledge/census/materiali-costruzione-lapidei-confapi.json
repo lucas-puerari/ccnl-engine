@@ -667,6 +667,23 @@
       "remediation": "Handle ordinarily no authorized overtime on smart-work days unless second-level agreement provides otherwise."
     },
     {
+      "id": "overtime_sunday_rest_on_another_day",
+      "institute": "overtime",
+      "variant": "sunday_rest_on_another_day",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 19, PDF pp. 81-82; art. 21, PDF p. 86"
+      },
+      "discriminant": "OvertimeEvent.kind",
+      "rule": "work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_sunday[materiali-costruzione-lapidei-confapi]"
+      ],
+      "remediation": "Recheck: a working day for art. 21, so 30%, at night 50%."
+    },
+    {
       "id": "overtime_threshold_absence_credit",
       "institute": "overtime",
       "variant": "threshold_absence_credit",
@@ -1307,6 +1324,24 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Pay holiday premium on shift of weekly rest without 24-hour notice."
+    },
+    {
+      "id": "sunday_work_ordinary_hours_with_rest",
+      "institute": "sunday_work",
+      "variant": "ordinary_hours_with_rest",
+      "source": {
+        "document_id": "ccnl-materiali-2025-09-09",
+        "section": "Art. 19, PDF p. 82; art. 21, PDF p. 86"
+      },
+      "discriminant": "HolidayWorkEvent.kind",
+      "rule": "work_rules.time_supplements.supplement_bands",
+      "calculation": "holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_ordinary_hours_of_a_sunday[materiali-costruzione-lapidei-confapi]",
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_day_of_the_rest_is_a_festive_day"
+      ],
+      "remediation": "Recheck the 12%, the premium alone, and the 50% of the day of the rest, paid with its hours."
     },
     {
       "id": "termination_notice_apprenticeship_end",

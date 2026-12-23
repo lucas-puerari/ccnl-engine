@@ -1,10 +1,24 @@
-"""Annual day counters and the optional reference-wage employer supplement."""
+"""Annual day counters and the optional reference-wage employer supplement.
+
+INPS pays the days of at most 180 days of sickness in a calendar year, the
+unpaid ones included (circ. 120/2004, annex 2: "giornate comprensive di
+carenza, domeniche e festività").  A sickness that goes on into the next year
+has up to 180 days more, with one waiting period and one rate (circ. 9/1983,
+circ. 145/1993 point 6):
+
+- at once when the days of the first year had not run out;
+- else when the job goes on "con oneri retributivi, sia pure limitati, a
+  carico dell'azienda" (circ. 144/1988) on that 1 January;
+- in the first of the years after its start only: later work must have been
+  resumed.
+"""
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from decimal import Decimal
+from enum import StrEnum
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -14,14 +28,31 @@ if TYPE_CHECKING:
 _ZERO = Decimal(0)
 
 
+class JobState(StrEnum):
+    """What the job bears on 1 January, INPS having run out of days before it.
+
+    Attributes:
+        PAID: The employer pays a part of the day.
+        UNPAID: The job goes on within the comporto, with no pay for the day.
+        SUSPENDED: The comporto has ended.
+    """
+
+    PAID = "paid"
+    UNPAID = "unpaid"
+    SUSPENDED = "suspended"
+
+
 @dataclass
 class InpsDays:
-    """Days paid per calendar year, counted as days are walked.
+    """Sick days per calendar year, counted as days are walked.
 
-    ``used`` counts the INPS days, ``short_term`` the days of a yearly
+    ``used`` counts the sick days, ``short_term`` the days of a yearly
     fixed-term limit (D.L. 463/1983 art. 5 c. 3, the agricultural lists).
-    The days INPS would pay an illness it has not recognised are counted
-    apart, per episode, in ``denied`` (:meth:`apart`).
+    The days of an illness INPS has not recognised are counted apart, per
+    episode, in ``denied`` (:meth:`apart`): annex 2 counts those lost to a late
+    or missing certificate, which the episode does not tell from a refusal of
+    the illness.  ``exhausted`` holds the years whose days ran out before 31
+    December, ``restarts`` what the job bore on the 1 January after each.
     """
 
     used: dict[int, int] = field(default_factory=dict)
@@ -29,30 +60,60 @@ class InpsDays:
     employer_share: dict[int, int] = field(default_factory=dict)
     denied: dict[str, dict[int, int]] = field(default_factory=dict)
     paid: dict[int, int] = field(default_factory=dict)
+    exhausted: set[int] = field(default_factory=set)
+    restarts: dict[int, JobState] = field(default_factory=dict)
 
     def take(self, day: date, limit: int) -> bool:
-        """Count ``day`` as paid when the year has room left.
+        """Count sick ``day`` when the year has room left.
 
         Returns:
-            Whether INPS pays ``day``.
+            Whether ``day`` is within the days of its year.
         """
         return take(self.used, day, limit - self.paid.get(day.year, 0))
+
+    def pays(
+        self, day: date, since: date, limit: int, job: JobState | None
+    ) -> tuple[bool, JobState | None]:
+        """Count ``day`` of a sickness and tell whether INPS pays it.
+
+        Args:
+            day: The sick day, paid or not.
+            since: First day of the sickness without a break.
+            limit: The maximum of a calendar year.
+            job: What the job bears on ``day``, given on 1 January only.
+
+        Returns:
+            Whether the day is within the INPS days, and what the job bore on
+            1 January when that decides it.
+        """
+        within = self.take(day, limit)
+        if not within:
+            self.exhausted.add(day.year)
+        if job is not None and day.year - 1 in self.exhausted:
+            self.restarts[day.year] = job
+        years = day.year - since.year
+        if not within or years != 1:
+            return within and years == 0, None
+        state = self.restarts.get(day.year)
+        return state is not JobState.SUSPENDED, state
 
     def apart(self, episode_id: str) -> InpsDays:
         """Return the counter of an episode INPS has not recognised.
 
-        Its days are those INPS would pay, within the room the paid days of
-        the year leave; they use none of that room for later episodes.
+        Its days are counted within the room the other sick days of the year
+        leave; they use none of that room for later episodes.
 
         Returns:
             A counter of the days of ``episode_id`` alone, read against the
-            INPS days of ``self``, sharing its other counters.
+            days of ``self``, sharing its other counters.
         """
         return InpsDays(
             self.denied.setdefault(episode_id, {}),
             self.short_term,
             self.employer_share,
             paid=self.used,
+            exhausted=self.exhausted,
+            restarts=self.restarts,
         )
 
 

@@ -242,6 +242,11 @@
       {
         "kind": "source",
         "text": "INPS pays the recalled impiegati directly (art. 182): its service page on the indemnity (updated 31 January 2025) says so; no clause of the CCNL and no article read of L. 653/1940 or L. 190/1985 does."
+      },
+      {
+        "kind": "info",
+        "capability": "contractual_funds",
+        "text": "ELEMENT OF AN OMITTED FUND (arts. 24, 106, 107 and 108): the elemento distinto the employer owes in place of a contribution 'rientra nella retribuzione di fatto, di cui all'art. 212'. It is an element of the monthly pay for the 14 months: the notice, the leave left, the twelfths, the holidays on a Sunday, the hour of overtime and the pay of a sickness hold it; the maggiorazioni on the normale retribuzione (art. 210) leave it out. It follows the part time as the pay does."
       }
     ]
   },
@@ -750,6 +755,7 @@
         },
         "alternative_extra_months": true,
         "alternative_tfr": true,
+        "alternative_in_pay": true,
         "provenance": {
           "status": "derived",
           "location": {
@@ -830,6 +836,7 @@
         },
         "alternative_extra_months": true,
         "alternative_tfr": true,
+        "suspended_in_unpaid_leave": true,
         "provenance": {
           "status": "derived",
           "location": {
@@ -843,7 +850,7 @@
             "page": "17",
             "quote": "A decorrere dal 1°aprile 2025 il contributo obbligatorio a favore del Fondo è incrementato di euro 3,00 mensile, a carico del datore di lavoro. [...] l'azienda che ometta il versamento delle suddette quote è tenuta ad erogare al lavoratore un elemento distinto della retribuzione non assorbibile di importo pari ad euro 16,00 lordi, da corrispondere per 14 mensilità e che rientra nella retribuzione di fatto, di cui all'art. 208."
           },
-          "transformation": "Also: CCNL Terziario Distribuzione e Servizi (Confcommercio), Testo Unico 30 luglio 2019, p. 102: per il personale assunto a tempo pieno, 10 euro mensili per ciascun iscritto, con decorrenza dal 1° settembre 2005; ... A decorrere dal 1° giugno 2011 il contributo obbligatorio a favore del Fondo è incrementato di euro 1,00 mensile, a carico del lavoratore. A decorrere dal 1° gennaio 2012 il contributo obbligatorio a favore del Fondo è incrementato di euro 1,00 mensile, a carico del lavoratore. Art. 57 of the 2026 text (PDF p. 75): 'gli apprendisti rispondono ai requisiti di iscrivibilità al Fondo di Assistenza Sanitaria Integrativa di categoria (EST)': the professionalising apprenticeship is a contract a tempo indeterminato (art. 41 D.Lgs. 81/2015), so an apprentice counts as permanent for art. 106 (apprentices_permanent). The operatori di vendita (OV1, OV2) are enrolled too: art. 106 leaves out the quadri alone, and the protocollo aggiuntivo of the operatori di vendita (2026 text, PDF p. 491) applies to them 'Tutti gli articoli compresi nel presente CCNL escluso quanto espressamente previsto dal presente protocollo aggiuntivo', which has no health fund of its own. The 10 euro start on 1 January 2014, when the quota of the part-time workers (7 euro) was made equal to that of the full-time ones.",
+          "transformation": "Also: CCNL Terziario Distribuzione e Servizi (Confcommercio), Testo Unico 30 luglio 2019, p. 102: per il personale assunto a tempo pieno, 10 euro mensili per ciascun iscritto, con decorrenza dal 1° settembre 2005; ... A decorrere dal 1° giugno 2011 il contributo obbligatorio a favore del Fondo è incrementato di euro 1,00 mensile, a carico del lavoratore. A decorrere dal 1° gennaio 2012 il contributo obbligatorio a favore del Fondo è incrementato di euro 1,00 mensile, a carico del lavoratore. Art. 57 of the 2026 text (PDF p. 75): 'gli apprendisti rispondono ai requisiti di iscrivibilità al Fondo di Assistenza Sanitaria Integrativa di categoria (EST)': the professionalising apprenticeship is a contract a tempo indeterminato (art. 41 D.Lgs. 81/2015), so an apprentice counts as permanent for art. 106 (apprentices_permanent). The operatori di vendita (OV1, OV2) are enrolled too: art. 106 leaves out the quadri alone, and the protocollo aggiuntivo of the operatori di vendita (2026 text, PDF p. 491) applies to them 'Tutti gli articoli compresi nel presente CCNL escluso quanto espressamente previsto dal presente protocollo aggiuntivo', which has no health fund of its own. The 10 euro start on 1 January 2014, when the quota of the part-time workers (7 euro) was made equal to that of the full-time ones. suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share and the share of the worker with it (FAQ of the fund: 'va sospeso sia il contributo ordinario che quello a carico dipendente'); an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them.",
           "note": "Employer share 13 EUR from 1 April 2025 (10 + 3), worker share 2 EUR; the observed payslip p17 (January 2026) prints 'contributo fondo EST' 2.00 and 'c/ditta' 13.00. The element is dated 'dal mese successivo alla data di sottoscrizione' of an earlier CCNL whose signature date was not identified: its valid_from is floored to the Testo Unico of 30 July 2019, before every period the bundle computes. The one-off 30 EUR of a first enrolment is not modelled.",
           "extraction": {
             "review_id": "2026-12-17-ai-commercio-confcommercio-apprentice-est",
@@ -852,7 +859,8 @@
             "extraction_timestamp": "2026-12-17T00:00:00",
             "verification_status": "verified"
           }
-        }
+        },
+        "alternative_in_pay": true
       },
       {
         "code": "sanimpresa",
@@ -902,6 +910,7 @@
         },
         "alternative_extra_months": true,
         "alternative_tfr": true,
+        "alternative_in_pay": true,
         "provenance": {
           "status": "derived",
           "location": {
@@ -984,6 +993,7 @@
         },
         "alternative_extra_months": true,
         "alternative_tfr": true,
+        "alternative_in_pay": true,
         "provenance": {
           "status": "derived",
           "location": {
@@ -4410,7 +4420,7 @@
           "section": "Accordo integrativo 28/03/2024, table 'Paga base dal 1/4/2024', section 'Operatori di vendita', row I categoria (scanned page read on the image)",
           "quote": "I categoria 1125,64 530,04 1655,68"
         },
-        "transformation": "The operatori di vendita of I and II categoria are paid by their own rows of the tables of the accordo integrativo of 28 March 2024, on a career ladder of their own (ladder operatori_vendita): base_salary is the paga base column, CONTINGENZA_EDR the 'Contingenza + EDR' one, 'Altri el.' is empty. Their commissions are BonusEvent of kind 'commission', topped up to the art. 217 minimum (work_rules.commission_guarantee, CommissionFacts.fixed_part); the travel reimbursements of the protocollo aggiuntivo are not modelled.",
+        "transformation": "The operatori di vendita of I and II categoria are paid by their own rows of the tables of the accordo integrativo of 28 March 2024, on a career ladder of their own (ladder operatori_vendita): base_salary is the paga base column, CONTINGENZA_EDR the 'Contingenza + EDR' one, 'Altri el.' is empty. Their commissions are BonusEvent of kind 'commission', topped up to the minimum of art. 221 (work_rules.commission_guarantee, CommissionFacts.fixed_part); the travel reimbursements of the protocollo aggiuntivo are not modelled.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4684,7 +4694,7 @@
           "section": "Accordo integrativo 28/03/2024, table 'Paga base dal 1/4/2024', section 'Operatori di vendita', row II categoria (scanned page read on the image)",
           "quote": "II categoria 943,44 526,11 1469,55"
         },
-        "transformation": "The operatori di vendita of I and II categoria are paid by their own rows of the tables of the accordo integrativo of 28 March 2024, on a career ladder of their own (ladder operatori_vendita): base_salary is the paga base column, CONTINGENZA_EDR the 'Contingenza + EDR' one, 'Altri el.' is empty. Their commissions are BonusEvent of kind 'commission', topped up to the art. 217 minimum (work_rules.commission_guarantee, CommissionFacts.fixed_part); the travel reimbursements of the protocollo aggiuntivo are not modelled.",
+        "transformation": "The operatori di vendita of I and II categoria are paid by their own rows of the tables of the accordo integrativo of 28 March 2024, on a career ladder of their own (ladder operatori_vendita): base_salary is the paga base column, CONTINGENZA_EDR the 'Contingenza + EDR' one, 'Altri el.' is empty. Their commissions are BonusEvent of kind 'commission', topped up to the minimum of art. 221 (work_rules.commission_guarantee, CommissionFacts.fixed_part); the travel reimbursements of the protocollo aggiuntivo are not modelled.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -5007,6 +5017,136 @@
           "review_id": "2026-12-23-ai-commercio-whole-text"
         }
       }
+    },
+    {
+      "type": "under_classification",
+      "name": "revisione_legale_24_mesi",
+      "destination_levels": [
+        "2"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 1
+        }
+      ],
+      "training_months": 24,
+      "suspension_extension_over_days": 30,
+      "qualified_sickness": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "confcommercio-ccnl-terziario-2026",
+            "title": "CCNL terziario, distribuzione e servizi, testo 2026 (Confcommercio)",
+            "kind": "associazione",
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          },
+          "page": "461-463",
+          "section": "Allegato apprendistato - Revisione legale (Protocollo 26 aprile 2012), arts. 2 and 5",
+          "quote": "I lavoratori assunti con contratto biennale saranno inquadrati al livello 3° durante tutto il periodo di apprendistato."
+        },
+        "transformation": "The apprentice of the revisione legale with a master's degree, or a three-year degree and a master course of at least six months: 24 months at the third level, then the second. Selected by Apprentice.track. qualified_sickness: art. 5 (PDF p. 463): 'In caso di malattia, sarà riconosciuto all'apprendista il medesimo trattamento economico previsto per i lavoratori qualificati, con integrazione aziendale dell'indennità di malattia INPS': the rules of art. 191 in place of the 60% of the first three days of art. 55. Art. 50 (PDF p. 72): each involuntary suspension of more than 30 consecutive days moves the end of the training by its whole length; the clause moves 'il termine di scadenza' only, so the month of the halfway step does not move (general criterion of 2026-12-06).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T19:00:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T19:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-commercio-audit-consulting-apprentices"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "revisione_legale_36_mesi",
+      "destination_levels": [
+        "2"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 18,
+          "levels_below": 2
+        },
+        {
+          "months_from": 18,
+          "months_until": null,
+          "levels_below": 1
+        }
+      ],
+      "training_months": 36,
+      "suspension_extension_over_days": 30,
+      "qualified_sickness": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "confcommercio-ccnl-terziario-2026",
+            "title": "CCNL terziario, distribuzione e servizi, testo 2026 (Confcommercio)",
+            "kind": "associazione",
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          },
+          "page": "461-463",
+          "section": "Allegato apprendistato - Revisione legale (Protocollo 26 aprile 2012), arts. 2 and 5",
+          "quote": "I lavoratori assunti con contratto triennale saranno inquadrati al livello 4° durante i primi 18 mesi e al livello 3° durante i successivi 18 mesi."
+        },
+        "transformation": "The apprentice of the revisione legale with a three-year degree: 36 months, the fourth level for 18 and the third for 18, then the second. The levels of the general track; apart from it for the sickness pay. Selected by Apprentice.track. qualified_sickness: art. 5 (PDF p. 463): 'In caso di malattia, sarà riconosciuto all'apprendista il medesimo trattamento economico previsto per i lavoratori qualificati, con integrazione aziendale dell'indennità di malattia INPS': the rules of art. 191 in place of the 60% of the first three days of art. 55. Art. 50 (PDF p. 72): each involuntary suspension of more than 30 consecutive days moves the end of the training by its whole length; the clause moves 'il termine di scadenza' only, so the month of the halfway step does not move (general criterion of 2026-12-06).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T19:00:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T19:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-commercio-audit-consulting-apprentices"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "consulenza_24_mesi",
+      "destination_levels": [
+        "2"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 1
+        }
+      ],
+      "training_months": 24,
+      "suspension_extension_over_days": 30,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "confcommercio-ccnl-terziario-2026",
+            "title": "CCNL terziario, distribuzione e servizi, testo 2026 (Confcommercio)",
+            "kind": "associazione",
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          },
+          "page": "469-471",
+          "section": "Allegato apprendistato - Consulenza specialistica (Protocollo ASSEPRIM), arts. 2 and 5",
+          "quote": "I lavoratori assunti con contratto biennale saranno inquadrati durante tutto il periodo di apprendistato al livello 3°."
+        },
+        "transformation": "The consultant in Risk Management & Performance Improvement, Data Management & IT Process Integration or Corporate Finance with a master's degree: 24 months at the third level, then the second. Selected by Apprentice.track; with a three-year degree the levels and the months are those of the general track. Art. 50 (PDF p. 72): each involuntary suspension of more than 30 consecutive days moves the end of the training by its whole length; the clause moves 'il termine di scadenza' only, so the month of the halfway step does not move (general criterion of 2026-12-06).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T19:00:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T19:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-commercio-audit-consulting-apprentices"
+        }
+      }
     }
   ],
   "ruleset": {
@@ -5016,7 +5156,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "1af1944993da99b77d1eaac21beade195ae320d949128537ae739e8acd8c7ea2",
+    "source_hash": "30d788a678d501ac662452160a30b806f8350f1f3da1bb52d8df0f3d75f98c8c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8196,7 +8336,8 @@
             "extraction_timestamp": "2026-12-17T00:00:00",
             "verification_status": "verified",
             "review_id": "2026-12-17-ai-commercio-confcommercio-sales-operators-sickness"
-          }
+          },
+          "note": "READINGS, protocol art. 12 (PDF pp. 498-499): points 1, 3 and 4 are declared where the text is silent, point 2 is read from its words; amounts at OV1, 1,717.04 a month, 66.04 a working day, 33.02 at half pay, the INPS indemnity included. (1) The months of several illnesses are not converted into days by the text: taken, 5 = 152, 8 = 243, 12 = 365, a twelfth of 365 days each. With months of 30 days (150, 240, 360) two days fewer are paid in full, 66.04 less, and three fewer at half, 99.06 less. (2) The months of full pay add up over several illnesses, as the comporto does. This one is read from the text: 'Cesseranno per l’azienda gli obblighi di cui alla precedente tabella, qualora il lavoratore raggiunga, in complesso, durante 12 mesi consecutivi, i limiti massimi previsti alla lettera a) [...] anche in caso di diverse malattie'. The duties of the table are all its columns, the full and the half pay with the keeping of the post, 'i limiti massimi' of lettera a) alone are the limits of the row, and 'in complesso' adds the illnesses up. The reading not taken gives each illness its own five months: after 150 days of sickness in the twelve months, an illness from 2 to 11 March 2026 is at full pay to its end, seven working days, 231.14 more. (3) The text does not say whether a relapse uses the months of the first illness: taken, it does. Read as a new illness the days add up instead: one sick day on 10 December 2025 and a relapse from 1 February 2026 have 151 more days of full pay and not 150, 33.02 more. (4) It does not say whether the day the sixth year is completed is 'oltre 6 anni': taken, it is, the worker-favourable side (general criterion of 2026-12-06). On the other reading an illness that starts that day has row a): three months at half and not at full pay, 2,575.56 less, and nothing for the last four, 3,434.08 less. The CCNL may go to production with a reading declared here (maintainer decision of 2026-12-23, which does not choose the reading)."
         }
       },
       "OV2": {
@@ -8291,7 +8432,8 @@
             "extraction_timestamp": "2026-12-17T00:00:00",
             "verification_status": "verified",
             "review_id": "2026-12-17-ai-commercio-confcommercio-sales-operators-sickness"
-          }
+          },
+          "note": "READINGS, protocol art. 12 (PDF pp. 498-499): points 1, 3 and 4 are declared where the text is silent, point 2 is read from its words; amounts of an OV1 as the measure, 1,717.04 a month, 66.04 a working day, 33.02 at half pay, the INPS indemnity included. (1) The months of several illnesses are not converted into days by the text: taken, 5 = 152, 8 = 243, 12 = 365, a twelfth of 365 days each. With months of 30 days (150, 240, 360) two days fewer are paid in full, 66.04 less, and three fewer at half, 99.06 less. (2) The months of full pay add up over several illnesses, as the comporto does. This one is read from the text: 'Cesseranno per l’azienda gli obblighi di cui alla precedente tabella, qualora il lavoratore raggiunga, in complesso, durante 12 mesi consecutivi, i limiti massimi previsti alla lettera a) [...] anche in caso di diverse malattie'. The duties of the table are all its columns, the full and the half pay with the keeping of the post, 'i limiti massimi' of lettera a) alone are the limits of the row, and 'in complesso' adds the illnesses up. The reading not taken gives each illness its own five months: after 150 days of sickness in the twelve months, an illness from 2 to 11 March 2026 is at full pay to its end, seven working days, 231.14 more. (3) The text does not say whether a relapse uses the months of the first illness: taken, it does. Read as a new illness the days add up instead: one sick day on 10 December 2025 and a relapse from 1 February 2026 have 151 more days of full pay and not 150, 33.02 more. (4) It does not say whether the day the sixth year is completed is 'oltre 6 anni': taken, it is, the worker-favourable side (general criterion of 2026-12-06). On the other reading an illness that starts that day has row a): three months at half and not at full pay, 2,575.56 less, and nothing for the last four, 3,434.08 less. The CCNL may go to production with a reading declared here (maintainer decision of 2026-12-23, which does not choose the reading)."
         }
       }
     },
@@ -8779,7 +8921,8 @@
               "verified_at": "2026-12-19T09:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-19-ai-commercio-confcommercio-scommesse-cohort"
-            }
+            },
+            "note": "DECLARED READINGS, art. 9 (PDF p. 515), where the text is silent; both are the worker-favourable side (general criterion of 2026-12-06). (1) 'fino ad un massimo di mesi 10' does not say whether the months are of each illness or of all together: taken, of each. The other reading adds them up: after an illness of one month, the tenth month of the next is not paid, 1,781.68 less at level 4 in 2026. (2) It does not say whether the days back at work before a relapse use the months: taken, they do not. The other reading counts them: ill from 1 to 10 January 2026 and again from 1 February, the pay ends on 31 October and not on 21 November, 18 working days, 1,816.68 x 18 / 26 = 1,257.70 less at level 4. The CCNL may go to production with a reading declared here (maintainer decision of 2026-12-23, which does not choose the reading)."
           },
           "comporto_bands": [
             {
@@ -8882,7 +9025,8 @@
               "verified_at": "2026-12-19T09:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-19-ai-commercio-confcommercio-trieste-gorizia"
-            }
+            },
+            "note": "DECLARED READINGS, Allegato 4 (PDF p. 289), where the text is silent. (1) '100% della retribuzione' does not say gross or net: taken, the gross pay, the worker-favourable side (general criterion of 2026-12-06). The other reading tops up to the net, as art. 191 does: for a worker of level 4 with ten increments, ill for the whole of March 2026 after the twentieth day, 1,988.28 of pay and 1,325.39 of INPS, the employer pays 519.60 and not 662.89, 143.29 less. (2) Point 3 does not say how the days from the 181st to the 270th add up over several illnesses: taken, they are the days of one illness, the worker-favourable side, so a later illness of the same year starts again at 100%. The other reading counts the days of the calendar year: past the 180th the day is paid at 50%, 34.26 and not 68.53 a working day at level 4. The CCNL may go to production with a reading declared here (maintainer decision of 2026-12-23, which does not choose the reading)."
           },
           "day_bands": [
             {
@@ -9004,7 +9148,8 @@
               "verified_at": "2026-12-19T09:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-19-ai-commercio-confcommercio-trieste-gorizia"
-            }
+            },
+            "note": "DECLARED READING, Allegato 4 (PDF p. 289), where the text is silent. '100% della retribuzione' does not say gross or net: taken, the gross pay, the worker-favourable side (general criterion of 2026-12-06). The other reading tops up to the net, as art. 191 does: for a worker of level 4 with ten increments, ill for the whole of March 2026 after the twentieth day, 1,988.28 of pay and 1,325.39 of INPS, the employer pays 519.60 and not 662.89, 143.29 less. The CCNL may go to production with a reading declared here (maintainer decision of 2026-12-23, which does not choose the reading)."
           },
           "comporto_calendar_year": true,
           "comporto_bands": [
@@ -11409,6 +11554,105 @@
         "findings": [
           "Every overtime and premium stayed out of the TFR base, with a notice that the clause was not read.",
           "Overtime is out. Of the premiums on ordinary hours the list names the 'lavoro festivo' alone, so the holiday band (art. 158) is out by its own value; night work (art. 154), Sunday work (art. 156) and the weekly rest day (art. 159) are not in the list, and art. 2120 c. 2 c.c. puts them in when regular."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-commercio-confcommercio-fondo-est-unpaid-leave",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Regulation of Fondo Est, arts. 3, 4.1 and 4.2, on the contribution in a month without pay.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds fondo_est"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondoest.it/public/uploads/2026-11-26/Regolamento-delle-attivit%C3%A0-2027.pdf",
+            "sha256": "813e3b864457858332fa60489b58e3e67d85f7fd5937eca2ce322d7871033e6a"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/2023-06-21/Circ-3-23-Modifiche-Regolamento-Attivit%C3%A0.pdf",
+            "sha256": "84653f4cc7f0b2ee97f6c4b1fd4f4f600793af808bca9ca85cd6efda9b9c28fb"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/files/circolare%202.16%20mod.%20Regolamento%20+%20all..pdf",
+            "sha256": "58d46b88bb99079e1d0bfd7b5c28beda31a75f6845e7040cd77aebe6bd0b5d96"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/files/CIRCOLARE_2_2010%20-%20Versamento%20volontario.pdf",
+            "sha256": "d309e2e86a79c14dce16c49a25df3e3f1e27fce74316fc8879368b822d0858fa"
+          }
+        ],
+        "findings": [
+          "A month of 2026 wholly in an unpaid leave charged the employer 13.0 EUR and the 10% of solidarity, and the worker 2.0 EUR. Nothing is due: the regulation suspends the contribution."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-commercio-audit-consulting-apprentices",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Annexed apprenticeship protocols of the revisione legale (PDF pp. 461-463) and of the consulenza specialistica (PDF pp. 469-471), read on the text of the PDF.",
+        "independence": "same_process",
+        "checked": [
+          "apprenticeship"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "The two-year apprentice, at the third level throughout, had no track: on the general one the run paid the fourth level for the first 18 months.",
+          "The apprentice of the revisione legale had the sickness pay of the apprentices, not the one of the qualified workers of art. 5."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-commercio-omitted-fund",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The elemento distinto of a fund the employer omits, in the retribuzione di fatto.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Corrected: the element of an omitted fund was a line of the month and of the extra months only; arts. 24 and 106 to 108 put it in the retribuzione di fatto, so it now reaches the notice, the leave left, the twelfths, the quotas of a day and of an hour and the sickness."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-commercio-declared-readings",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The points the text leaves open in three sickness clauses: protocol 2 art. 9 (PDF p. 515), Allegato 4 (PDF p. 289) and protocol 1 art. 12 (PDF pp. 498-499).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.hire_cohorts",
+          "work_rules.sickness_rules_by_level"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Declared in the notes of the provenance: the reading taken and the other one, with its amount, for the betting agencies, for Trieste and Gorizia and for the operatori di vendita. No value changes.",
+          "Confirmed on the text: for the operatori di vendita the months of full pay add up over several illnesses, because the duties of the whole table cease when the worker reaches 'in complesso' the 'limiti massimi previsti alla lettera a)', 'anche in caso di diverse malattie' (PDF pp. 498-499). This answers the point the review of 22 December left open."
         ]
       }
     ],
