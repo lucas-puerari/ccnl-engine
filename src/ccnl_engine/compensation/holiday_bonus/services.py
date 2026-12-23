@@ -184,16 +184,13 @@ def _due(ctx: RunContext, clause: HolidayBonus) -> tuple[ExtraMonthAccrual, ...]
     return _yearly(ctx, clause) + _closing(ctx, clause)
 
 
-def bonus_needs_roles(ctx: RunContext) -> bool:
-    """Whether the run pays the bonus or not by the roles, which are not stated.
+def bonus_needs_roles(ctx: RunContext, clause: HolidayBonus) -> bool:
+    """Whether a run with no roles stated pays ``clause`` or not by them.
 
     Returns:
         ``True`` only in a run that would pay it: in the other months the
         roles move no amount.
     """
-    clause = ctx.contract.ccnl.parameters.holiday_bonus
-    if clause is None or ctx.request.roles is not None:
-        return False
     hired = hire_date(ctx.request.employment_period, ctx.request.seniority)
     return clause.needs_roles(hired, ctx.worker_category) and any(
         a.accrued for a in _due(ctx, clause)
