@@ -1228,10 +1228,12 @@
       },
       "discriminant": "obligatory_net_full",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.insured_absence.maternity",
-      "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node for maternity_obligatory_net_full; recheck source values."
+      "calculation": "maternity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_whole_leave_maternity_text.py::test_a_late_birth_is_topped_up_to_its_end[legno-arredamento-federlegno]"
+      ],
+      "remediation": "100% for the whole compulsory leave, a late birth included."
     },
     {
       "id": "meal_allowance_existing_company_terms",

@@ -725,6 +725,27 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-autoscuole-unasca-month-without-pay",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 14 on the indennità di cassa (p. 17), from the quote stored in the file. Whether each is owed in a month wholly without pay.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances IND_CASSA"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "IND_CASSA: In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3)."
+        ]
+      },
+      {
         "id": "2026-12-23-ai-autoscuole-ratei",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -1858,7 +1879,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2206,7 +2227,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2554,7 +2575,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2902,7 +2923,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3250,7 +3271,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3598,7 +3619,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3756,7 +3777,7 @@
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "465e3e36628dae82142799dc769a18d6d90bc9df3ba081ea4d978eb209aa829b",
+    "source_hash": "87d9d6ab3469cb7ce8b7277eae8b6fcf263bca1788e2154c5bcd54d82c4595d2",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },

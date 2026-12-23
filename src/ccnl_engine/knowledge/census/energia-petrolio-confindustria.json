@@ -343,9 +343,11 @@
       "discriminant": "mandatory parental maternity/paternity absence",
       "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect test proving 100% total of normal actual gross pay on mandatory absence."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_whole_leave_maternity_text.py::test_a_late_birth_is_topped_up_to_its_end[energia-petrolio-confindustria]"
+      ],
+      "remediation": "100% for the whole compulsory leave, a late birth included."
     },
     {
       "id": "night_work_non_shift_occasional",

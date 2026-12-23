@@ -654,10 +654,12 @@
       },
       "discriminant": "compulsory_100_percent",
       "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.insured_absence.maternity",
-      "calculation": "src/ccnl_engine: maternity",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes maternity_compulsory_100_percent at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.insured_absence.maternity; collect a variant-specific test and confirm text values."
+      "calculation": "maternity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_whole_leave_maternity_text.py::test_a_late_birth_is_topped_up_to_its_end[cooperative-sociali]"
+      ],
+      "remediation": "100% for the whole compulsory leave, a late birth included."
     },
     {
       "id": "maternity_violence_leave_statutory",
