@@ -524,7 +524,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/concia-unic",
       "ruleset_version": "2026.1",
-      "source_hash": "5d58e7e48a46e7dab5a9bf2f365419d7853275ebe15aa3f051f79b8a42b0a722",
+      "source_hash": "b3d618fdfde2018d4b429bad466864224108bbd898f6640c375653274d425596",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/concia-unic.json.gz"
@@ -2108,7 +2108,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-pmi-uniontessile",
       "ruleset_version": "2026.2",
-      "source_hash": "2d389fbc6c3f5e3739bf7a86ff7c8bdc6af7b63e9a6a77b7baf096b74ba0567a",
+      "source_hash": "5ed90de1cdb02ea0e63ebc1aeb6000affb096a16c092f0125d28bf96e2a5138c",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tessile-pmi-uniontessile.json.gz"

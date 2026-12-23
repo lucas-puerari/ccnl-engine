@@ -488,7 +488,8 @@
           }
         ],
         "findings": [
-          "The sick day followed the hours of the month, which no clause gives it: it goes to 1/26, declared."
+          "The sick day followed the hours of the month, which no clause gives it: it goes to 1/26, declared.",
+          "Art. 63 and art. 14 operai are silent on the quota of a sick, injured, maternity or paternity day, so the reading is ours. The other one is the working hours of the month: at level 4 in 2026 the maternity leave of 10-31 March leaves 1,790.06 instead of 1,783.17, the injury of 4-13 March 1,451.24 instead of 1,500.86, and ten days of paternity at level 1 withhold 708.18 instead of 599.23."
         ]
       }
     ]
@@ -8276,7 +8277,7 @@
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "2d389fbc6c3f5e3739bf7a86ff7c8bdc6af7b63e9a6a77b7baf096b74ba0567a"
+    "source_hash": "5ed90de1cdb02ea0e63ebc1aeb6000affb096a16c092f0125d28bf96e2a5138c"
   },
   "work_rules": {
     "sunday_holidays": {

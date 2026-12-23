@@ -7,7 +7,7 @@
     "effective_until": null,
     "published_at": "2026-09-11",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/concia/240307_CONCIA_RINNOVO%20CCNL%202023-2026.pdf",
-    "source_hash": "5d58e7e48a46e7dab5a9bf2f365419d7853275ebe15aa3f051f79b8a42b0a722",
+    "source_hash": "b3d618fdfde2018d4b429bad466864224108bbd898f6640c375653274d425596",
     "verification_status": "verified",
     "source_type": "contracting_party"
   },
@@ -4869,7 +4869,8 @@
           }
         ],
         "findings": [
-          "The sick day followed the hours of the month, which no clause gives it: it goes to 1/26, declared."
+          "The sick day followed the hours of the month, which no clause gives it: it goes to 1/26, declared.",
+          "Art. 60 is silent on the quota of a sick, injured, maternity or paternity day, so the reading is ours. The other one is the working hours of the month: at level D1 in 2026 the maternity leave of 10-31 March leaves 1,989.08 instead of 1,981.42, and the injury of 4-13 March 1,612.58 instead of 1,667.72."
         ]
       }
     ],
