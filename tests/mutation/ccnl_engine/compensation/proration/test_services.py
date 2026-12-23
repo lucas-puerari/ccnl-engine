@@ -12,7 +12,7 @@ import pytest
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.proration.services import (
+from ccnl_engine.compensation.proration.results import (
     FULL_MONTH,
     HOURS_UNKNOWN,
     MONTH_NOT_WORKED,
@@ -20,8 +20,8 @@ from ccnl_engine.compensation.proration.services import (
     POSTED_BY_ANOTHER_RUN,
     PRORATED,
     RULE_MISSING,
-    run_proration,
 )
+from ccnl_engine.compensation.proration.services import run_proration
 from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.fact.inputs import (
@@ -375,3 +375,32 @@ def test_an_extra_month_run_is_not_idle() -> None:
     request = _request(date(2026, 1, 1), month=12, pattern=_JANUARY_TO_JUNE)
     proration = run_proration(request, load_ccnl(_FEDERMECCANICA), RunKind.THIRTEENTH)
     assert proration == FULL_MONTH
+
+
+def test_an_exit_in_probation_names_the_day_paid_to() -> None:
+    """Autoscuole art. 5 c. 5: an end on 10 June is paid to the 15th."""
+    request = cast(
+        "PeriodCalculationRequest",
+        SimpleNamespace(
+            employment_period=EmploymentPeriod(
+                date(2026, 5, 4), date(2026, 6, 10), probation_until=date(2026, 8, 3)
+            ),
+            period_id=SimpleNamespace(year=2026, month=6),
+            opening_state=SimpleNamespace(accrual=SimpleNamespace(competence_runs=())),
+            work_pattern=None,
+        ),
+    )
+    ccnl = load_ccnl("autoscuole-unasca")
+
+    proration = run_proration(request, ccnl, RunKind.REGULAR)
+
+    assert proration.span == (date(2026, 6, 1), date(2026, 6, 10))
+    assert proration.paid_until == date(2026, 6, 15)
+    assert proration.inputs()["paid_until"] == "2026-06-15"
+    assert proration.inputs()["employed_until"] == "2026-06-10"
+    assert proration.inputs()["payable_days"] == "11"
+    assert [name.rpartition(".")[2] for name, _ in proration.rules] == [
+        "absence_rules",
+        "probation_exit",
+    ]
+    assert proration.issue() is None

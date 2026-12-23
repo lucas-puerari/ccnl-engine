@@ -8,8 +8,8 @@
 | **Tax sector** | `terziario` |
 | **Last renewal** | 2026-11-18 |
 | **Workers (est.)** | — |
-| **Ruleset version** | `2026.7` |
-| **Readiness** | 🧪 Exploratory |
+| **Ruleset version** | `2026.8` |
+| **Readiness** | 🔍 Reviewed |
 
 [← Contracts index](index.md)
 
@@ -42,9 +42,9 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 28 verified / 49 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
-| **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
+| **Rule provenance** | 68 verified / 9 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
+| **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
 ## Freshness
 
@@ -72,6 +72,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 12, 13, 21, 22, 24, 26 and 48 of the CCNL of 28 February 2023 on the page images (pp. 16, 21-22, 28, 30, 58). | corrected | The file held no leave: no ferie or abolished holidays accrued, and the leave left at the end was not paid.<br>The maternity leave had the INPS indemnity alone, without the 100% of the net pay of art. 24 c. 2.<br>The parental leave had the INPS indemnity alone, without the 40% of the monthly pay of the first 30 days of art. 24 c. 6.<br>Art. 48 grants three months at the last pay, the leave INPS already pays by law: the clause adds nothing of the employer. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 7, 8, 14, 20, 23 B, 26, 30, 33, 35, 36, 39 and 42 of the CCNL of 28 February 2023 on the page images (pp. 12-14, 17, 20-21, 24, 30, 34-37, 39, 46-47); Nota informativa of the fund Priamo of 29 October 2026, PDF p. 18. | corrected | The 1% every employer owes Priamo for every worker was missing, with the 1.50% more of a member.<br>The cash allowance, the union dues and the part-time supplements (18% and 15%) were missing: a part-time worker's extra hours stopped the run.<br>The divisor of the days without pay (22, 26 on a six-day week) was right but not verified, so an unpaid absence stopped the run: read again on the page image. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 23 A and D of the CCNL of 28 February 2023 on the page images (pp. 23-25). | corrected | The top-up counted the INPS indemnity at its own amount. Art. 23 D c. 3 raises the part of the monthly pay by the worker's contributions, and c. 5 withholds the part of the 13th and 14th at its amount: a month of sickness at level 4 paid 413.45 of top-up and owes 333.73.<br>The days of tuberculosis, which c. 8 leaves out of the counts, were counted. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The tables of the rectification of 14 March 2023 (page image 1) and arts. 5, 6, 13, 15-19, 22, 43 and 46 of the CCNL of 28 February 2023 on the page images (pp. 7, 11-12, 15-20, 22, 50, 57-58) against every table, allowance, increment and band of the file. | corrected | The eighteen minimi of 2021 and 2022 match the table and its totals to the cent, as do the contingenza, the EDR, the function allowance and the increments of seniority.<br>The overtime a worker banks (art. 16 cc. 8-15) and the pay to the half or the end of the month of an exit in probation (art. 5 c. 5) were not computed.<br>A promotion repriced the increments of seniority already matured; art. 17 c. 5 keeps their amount.<br>The record of 16 December 2026 on the notice lacked what it checked and its independence: both added. |
 
 ## Salary table
 
@@ -296,7 +297,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     Seniority: 5 scatti biennali (cadence_months=24, maximum_count=5). Amounts from Art. 17 CCNL: Q=23.76, 5°=18.59, 4°=16.01, 3°=14.98, 2°=14.46, 1°=12.39 EUR.
     
-    Contingenza values from Art. 13 CCNL, Art. 4 (frozen since 1993 interconfederale): Q=452.81, 5°=445.84, 4°=442.41, 3°=439.83, 2°=439.83, 1°=437.56 EUR.
+    Contingenza: art. 13 c. 4 (p. 17), Q 452.81, 5° 445.84, 4° 442.41, 3° and 2° 439.83, 1° 437.56.
     
     EDR: 10.33 EUR/month, uniform all levels. Elemento Distinto della Retribuzione from 1992 interconfederale CGIL/CISL/UIL/Confindustria (ITL 20,000 converted). The Art. 12 element (EDR_4_NOVEMBRE) is another one, paid only to the workers in service on 3 July 2013 and so out of the table — verbale derived totals match paga base + contingenza + 10.33 + (Q: 25.82) exactly.
     

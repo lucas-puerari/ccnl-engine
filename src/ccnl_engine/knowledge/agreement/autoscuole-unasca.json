@@ -83,7 +83,7 @@
       },
       {
         "kind": "info",
-        "text": "Contingenza values from Art. 13 CCNL, Art. 4 (frozen since 1993 interconfederale): Q=452.81, 5°=445.84, 4°=442.41, 3°=439.83, 2°=439.83, 1°=437.56 EUR."
+        "text": "Contingenza: art. 13 c. 4 (p. 17), Q 452.81, 5° 445.84, 4° 442.41, 3° and 2° 439.83, 1° 437.56."
       },
       {
         "kind": "info",
@@ -117,8 +117,8 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "confidence": "verified",
+    "readiness": "reviewed",
     "verified_cases": 0,
     "reviews": [
       {
@@ -267,7 +267,11 @@
         "findings": [
           "Art. 32 (p. 34): quadri 4 months, every other worker 2, halved on the resignation of an impiegato, from the 1st or the 16th; the renewal does not replace it.",
           "Corrected: level 1 named only impiegato; its profiles are fattorino, addetto alle pulizie and usciere, and the apprenticeship clause names operai of levels 5 to 1, so level 1 names no category."
-        ]
+        ],
+        "checked": [
+          "work_rules.notice"
+        ],
+        "independence": "same_process"
       },
       {
         "id": "2026-12-22-ai-autoscuole-unasca-seniority-threshold",
@@ -463,8 +467,44 @@
           "The top-up counted the INPS indemnity at its own amount. Art. 23 D c. 3 raises the part of the monthly pay by the worker's contributions, and c. 5 withholds the part of the 13th and 14th at its amount: a month of sickness at level 4 paid 413.45 of top-up and owes 333.73.",
           "The days of tuberculosis, which c. 8 leaves out of the counts, were counted."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-autoscuole-tables",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The tables of the rectification of 14 March 2023 (page image 1) and arts. 5, 6, 13, 15-19, 22, 43 and 46 of the CCNL of 28 February 2023 on the page images (pp. 7, 11-12, 15-20, 22, 50, 57-58) against every table, allowance, increment and band of the file.",
+        "independence": "same_process",
+        "checked": [
+          "levels",
+          "parameters.additional_months",
+          "parameters.seniority_increments",
+          "parameters.health_funds",
+          "work_rules.time_supplements",
+          "work_rules.leave_rules.banked_overtime",
+          "work_rules.probation_exit"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          },
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+            "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
+          }
+        ],
+        "findings": [
+          "The eighteen minimi of 2021 and 2022 match the table and its totals to the cent, as do the contingenza, the EDR, the function allowance and the increments of seniority.",
+          "The overtime a worker banks (art. 16 cc. 8-15) and the pay to the half or the end of the month of an exit in probation (art. 5 c. 5) were not computed.",
+          "A promotion repriced the increments of seniority already matured; art. 17 c. 5 keeps their amount.",
+          "The record of 16 December 2026 on the notice lacked what it checked and its independence: both added."
+        ]
       }
-    ]
+    ],
+    "owner": "maintainer",
+    "review_due": "2027-01-31"
   },
   "parameters": {
     "hourly_divisor": {
@@ -483,21 +523,31 @@
           "valid_until": null,
           "value": "14",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-ocr.pdf",
-                "title": "Art. 19",
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
                 "kind": "associazione",
                 "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
-                "sha256": "3746d2c789887a7469d158b56b3f6f1a7b4ad8ac652d142d729cffd503998ff2"
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
               },
               "page": "20",
-              "section": "Art. 19",
+              "section": "Art. 18 c. 1; art. 19 c. 1",
               "quote": "L'azienda corrisponderà una quattordicesima mensilità pari alla retribuzione globale mensile percepita dal lavoratore, determinata in base alle voci previste dall'art. 13."
             },
-            "transformation": "14 monthly pays: twelve and the additional months the article sets.",
-            "note": "Scanned PDF: the quote is read from the OCR of the page."
+            "transformation": "Fourteen monthly payments: twelve, the 13th of art. 18 and the 14th of art. 19.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T02:14:34Z",
+              "review_id": "2026-12-23-ai-autoscuole-tables",
+              "effective_from": "2021-01-01"
+            }
           }
         }
       ]
@@ -507,20 +557,29 @@
       "maximum_count": 5,
       "apprentice_level_amount": true,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "autoscuole-unasca-ccnl-2023-pdf",
-            "title": "CCNL Autoscuole UNASCA/CONFARCA 28/02/2023",
+            "document_id": "ccnl-autoscuole-2023",
+            "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
             "kind": "associazione",
-            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf"
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "published_on": "2023-02-28",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
           },
-          "section": "Art. 17 — Aumenti periodici di anzianità"
+          "page": "19, 50",
+          "section": "Art. 17 cc. 1-2; art. 43 c. 5 h",
+          "quote": "sarà corrisposto al compimento di ogni biennio di anzianità e fino ad un massimo di 5, un aumento in cifra fissa [...] Quadri 23,76 5° 18,59 4° 16,01 3° 14,98 2° 14,46 1° 12,39"
         },
+        "transformation": "Five increments, one every 24 months, at the amount of the level.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-12T00:00:00",
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T02:14:34Z",
           "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T02:14:34Z",
+          "review_id": "2026-12-23-ai-autoscuole-tables",
           "effective_from": "2021-01-01"
         }
       },
@@ -578,6 +637,38 @@
               "value": "12.39"
             }
           ]
+        }
+      },
+      "on_promotion": {
+        "at_next_increment": false,
+        "kept_fixed": true,
+        "up_to_maximum": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-autoscuole-2023",
+              "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+              "published_on": "2023-02-28",
+              "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+            },
+            "page": "19",
+            "section": "Art. 17 cc. 5-6",
+            "quote": "In caso di passaggio di livello, il lavoratore manterrà l'importo degli scatti di anzianità maturati nel livello di provenienza. Tale importo, ai fini della individuazione del numero di scatti, o frazioni di numero di scatti, che a quel momento si considererà maturato dal lavoratore, sarà diviso per il valore dello scatto corrispondente al nuovo livello."
+          },
+          "transformation": "The increments matured keep the amount of the level of origin, the later ones take that of the new level (SeniorityFact.promotion). The amount kept counts as a number of new increments, with fractions: the later ones add up to five times the new amount, the last one in part. After a move to a lower level the amount kept above that maximum stays.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T02:14:34Z",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T02:14:34Z",
+            "review_id": "2026-12-23-ai-autoscuole-tables",
+            "effective_from": "2023-02-28"
+          }
         }
       }
     },
@@ -656,13 +747,14 @@
         "alternative_extra_months": true,
         "alternative_tfr": true,
         "provenance": {
-          "status": "derived",
+          "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "ccnl-autoscuole-2023-02-28",
-              "title": "CCNL Autoscuole, Scuole nautiche e Studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+              "document_id": "ccnl-autoscuole-2023",
+              "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
               "kind": "associazione",
               "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+              "published_on": "2023-02-28",
               "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
             },
             "page": "57-58",
@@ -672,9 +764,13 @@
           "transformation": "15 EUR a month from the employer and 2 from the worker, for the permanent workers, from 1 January 2018; the worker share leaves the IRPEF base and the employer share owes the 10% INPS solidarity contribution, as for any health fund (TUIR art. 51 c. 2 lett. a; L. 166/1991 art. 9-bis). A firm that does not pay owes the element of 16 EUR on 14 months, in the retribuzione globale di fatto and so in the TFR base. Read by OCR of the signed scan and checked on the image.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-01T15:25:25Z",
-            "verification_status": "unverified"
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T02:14:34Z",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T02:14:34Z",
+            "review_id": "2026-12-23-ai-autoscuole-tables",
+            "effective_from": "2023-02-28"
           }
         }
       },
@@ -710,7 +806,7 @@
           }
         },
         "provenance": {
-          "status": "derived",
+          "status": "verified",
           "location": {
             "source_document": {
               "document_id": "ccnl-autoscuole-2023",
@@ -728,12 +824,12 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T01:36:03Z",
+            "extraction_timestamp": "2026-12-23T02:14:34Z",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T01:36:03Z",
-            "review_id": "2026-12-23-ai-autoscuole-pay-elements",
-            "effective_from": "2012-01-01"
+            "verified_at": "2026-12-23T02:14:34Z",
+            "review_id": "2026-12-23-ai-autoscuole-tables",
+            "effective_from": "2023-02-28"
           }
         },
         "excludes_probation": true
@@ -1029,20 +1125,29 @@
             "valid_until": "2021-09-01",
             "value": "1488.32",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "autoscuole-unasca-verbale-rettifica-2023-pdf",
-                  "title": "Verbale di Accordo Rettifica tabelle — CCNL Autoscuole 14/03/2023",
+                  "document_id": "autoscuole-rettifica-2023-03-14",
+                  "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf"
+                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+                  "published_on": "2023-03-14",
+                  "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
                 },
-                "section": "Tabella retributiva — minimo tabellare ante 01/09/2021"
+                "page": "1",
+                "section": "Punto 2, seconda tabella, colonna 'Minimo tabellare'",
+                "quote": "200 Quadri 1.488,32 44,44 44,44 [...] 452,81 10,33 1.995,90 2.040,34"
               },
+              "transformation": "The minimo before the increments of 2021 and 2022.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-12T00:00:00",
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T02:14:34Z",
                 "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T02:14:34Z",
+                "review_id": "2026-12-23-ai-autoscuole-tables",
                 "effective_from": "2021-01-01"
               }
             }
@@ -1052,21 +1157,30 @@
             "valid_until": "2022-02-01",
             "value": "1532.76",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "autoscuole-unasca-verbale-rettifica-2023-pdf",
-                  "title": "Verbale di Accordo Rettifica tabelle — CCNL Autoscuole 14/03/2023",
+                  "document_id": "autoscuole-rettifica-2023-03-14",
+                  "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf"
+                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+                  "published_on": "2023-03-14",
+                  "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
                 },
-                "section": "Tabella retributiva — minimo tabellare dal 01/09/2021"
+                "page": "1",
+                "section": "Punto 2, seconda tabella",
+                "quote": "200 Quadri 1.488,32 44,44 44,44 [...] 452,81 10,33 1.995,90 2.040,34"
               },
+              "transformation": "1.488,32 + 44,44 = 1.532,76 from 1 September 2021; with the contingenza and the EDR 1.995,90, the total the table prints.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-12T00:00:00",
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T02:14:34Z",
                 "verification_status": "verified",
-                "effective_from": "2021-01-01"
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T02:14:34Z",
+                "review_id": "2026-12-23-ai-autoscuole-tables",
+                "effective_from": "2021-09-01"
               }
             }
           },
@@ -1075,21 +1189,30 @@
             "valid_until": "2026-11-01",
             "value": "1577.20",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "autoscuole-unasca-verbale-rettifica-2023-pdf",
-                  "title": "Verbale di Accordo Rettifica tabelle — CCNL Autoscuole 14/03/2023",
+                  "document_id": "autoscuole-rettifica-2023-03-14",
+                  "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf"
+                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+                  "published_on": "2023-03-14",
+                  "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
                 },
-                "section": "Tabella retributiva — minimo tabellare a regime dal 01/02/2022"
+                "page": "1",
+                "section": "Punto 2, seconda tabella",
+                "quote": "200 Quadri 1.488,32 44,44 44,44 [...] 452,81 10,33 1.995,90 2.040,34"
               },
+              "transformation": "1.532,76 + 44,44 = 1.577,20 from 1 February 2022; with the contingenza and the EDR 2.040,34, the total the table prints.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-12T00:00:00",
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T02:14:34Z",
                 "verification_status": "verified",
-                "effective_from": "2021-01-01"
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T02:14:34Z",
+                "review_id": "2026-12-23-ai-autoscuole-tables",
+                "effective_from": "2022-02-01"
               }
             }
           },
@@ -1141,20 +1264,29 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autoscuole-unasca-ccnl-2023-pdf",
-                "title": "CCNL Autoscuole UNASCA/CONFARCA 28/02/2023",
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
                 "kind": "associazione",
-                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf"
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
               },
-              "section": "Art. 13 — Retribuzione, Art. 4 contingenza"
+              "page": "17",
+              "section": "Art. 13 c. 4",
+              "quote": "Gli importi mensili dell'ex indennità di contingenza sono i seguenti: [...] Quadri 452,81"
             },
+            "transformation": "The former contingenza of the level.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T02:14:34Z",
               "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T02:14:34Z",
+              "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2021-01-01"
             }
           }
@@ -1172,20 +1304,29 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autoscuole-unasca-verbale-rettifica-2023-pdf",
-                "title": "Verbale di Accordo Rettifica tabelle — CCNL Autoscuole 14/03/2023",
+                "document_id": "autoscuole-rettifica-2023-03-14",
+                "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
                 "kind": "associazione",
-                "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf"
+                "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+                "published_on": "2023-03-14",
+                "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
               },
-              "section": "Tabella retributiva — EDR"
+              "page": "1",
+              "section": "Punto 2, seconda tabella, colonna 'EDR'",
+              "quote": "200 Quadri 1.488,32 44,44 44,44 [...] 452,81 10,33 1.995,90 2.040,34"
             },
+            "transformation": "10.33 a month for every level, in the totals the table prints.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T02:14:34Z",
               "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T02:14:34Z",
+              "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2021-01-01"
             }
           }
@@ -1203,20 +1344,29 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autoscuole-unasca-ccnl-2023-pdf",
-                "title": "CCNL Autoscuole UNASCA/CONFARCA 28/02/2023",
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
                 "kind": "associazione",
-                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf"
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
               },
-              "section": "Art. 6 — Classificazione del personale (Quadri)"
+              "page": "12",
+              "section": "Art. 6, Quadri, c. 1",
+              "quote": "Ai dipendenti classificati come quadri spetta un'indennità di funzione pari a euro 25,82 mensili lorde per quattordici mensilità."
             },
+            "transformation": "25.82 a month on fourteen payments.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T02:14:34Z",
               "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T02:14:34Z",
+              "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2021-01-01"
             }
           }
@@ -1325,20 +1475,29 @@
       ],
       "category": "quadro",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "autoscuole-unasca-ccnl-2023-pdf",
-            "title": "CCNL Autoscuole UNASCA/CONFARCA 28/02/2023",
+            "document_id": "autoscuole-rettifica-2023-03-14",
+            "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
             "kind": "associazione",
-            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf"
+            "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+            "published_on": "2023-03-14",
+            "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
           },
-          "section": "Art. 6 — Classificazione del personale; Art. 52 — Tabella retributiva"
+          "page": "1",
+          "section": "Punto 2, colonne 'Parametro' e 'Livello'",
+          "quote": "200 Quadri 1.488,32 44,44 44,44 [...] 452,81 10,33 1.995,90 2.040,34"
         },
+        "transformation": "The level and its parameter; the work of the level is in art. 6 of the CCNL, rewritten by the renewal of 18 November 2026.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-12T00:00:00",
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T02:14:34Z",
           "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T02:14:34Z",
+          "review_id": "2026-12-23-ai-autoscuole-tables",
           "effective_from": "2021-01-01"
         }
       }
@@ -1354,20 +1513,29 @@
             "valid_until": "2021-09-01",
             "value": "1158.53",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "autoscuole-unasca-verbale-rettifica-2023-pdf",
-                  "title": "Verbale di Accordo Rettifica tabelle — CCNL Autoscuole 14/03/2023",
+                  "document_id": "autoscuole-rettifica-2023-03-14",
+                  "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf"
+                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+                  "published_on": "2023-03-14",
+                  "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
                 },
-                "section": "Tabella retributiva — minimo tabellare 5° livello"
+                "page": "1",
+                "section": "Punto 2, seconda tabella, colonna 'Minimo tabellare'",
+                "quote": "156 5° 1.158,53 34,67 34,67 [...] 445,84 10,33 1.649,37 1.684,04"
               },
+              "transformation": "The minimo before the increments of 2021 and 2022.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-12T00:00:00",
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T02:14:34Z",
                 "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T02:14:34Z",
+                "review_id": "2026-12-23-ai-autoscuole-tables",
                 "effective_from": "2021-01-01"
               }
             }
@@ -1377,21 +1545,30 @@
             "valid_until": "2022-02-01",
             "value": "1193.20",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "autoscuole-unasca-verbale-rettifica-2023-pdf",
-                  "title": "Verbale di Accordo Rettifica tabelle — CCNL Autoscuole 14/03/2023",
+                  "document_id": "autoscuole-rettifica-2023-03-14",
+                  "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf"
+                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+                  "published_on": "2023-03-14",
+                  "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
                 },
-                "section": "Tabella retributiva — minimo tabellare 5° livello dal 01/09/2021"
+                "page": "1",
+                "section": "Punto 2, seconda tabella",
+                "quote": "156 5° 1.158,53 34,67 34,67 [...] 445,84 10,33 1.649,37 1.684,04"
               },
+              "transformation": "1.158,53 + 34,67 = 1.193,20 from 1 September 2021; with the contingenza and the EDR 1.649,37, the total the table prints.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-12T00:00:00",
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T02:14:34Z",
                 "verification_status": "verified",
-                "effective_from": "2021-01-01"
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T02:14:34Z",
+                "review_id": "2026-12-23-ai-autoscuole-tables",
+                "effective_from": "2021-09-01"
               }
             }
           },
@@ -1400,21 +1577,30 @@
             "valid_until": "2026-11-01",
             "value": "1227.87",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "autoscuole-unasca-verbale-rettifica-2023-pdf",
-                  "title": "Verbale di Accordo Rettifica tabelle — CCNL Autoscuole 14/03/2023",
+                  "document_id": "autoscuole-rettifica-2023-03-14",
+                  "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf"
+                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+                  "published_on": "2023-03-14",
+                  "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
                 },
-                "section": "Tabella retributiva — minimo tabellare 5° livello a regime 01/02/2022"
+                "page": "1",
+                "section": "Punto 2, seconda tabella",
+                "quote": "156 5° 1.158,53 34,67 34,67 [...] 445,84 10,33 1.649,37 1.684,04"
               },
+              "transformation": "1.193,20 + 34,67 = 1.227,87 from 1 February 2022; with the contingenza and the EDR 1.684,04, the total the table prints. The first table prints 32,67 for the 5°: its own sum (69,34) and the second table give 34,67.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-12T00:00:00",
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T02:14:34Z",
                 "verification_status": "verified",
-                "effective_from": "2021-01-01"
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T02:14:34Z",
+                "review_id": "2026-12-23-ai-autoscuole-tables",
+                "effective_from": "2022-02-01"
               }
             }
           },
@@ -1466,20 +1652,29 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autoscuole-unasca-ccnl-2023-pdf",
-                "title": "CCNL Autoscuole UNASCA/CONFARCA 28/02/2023",
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
                 "kind": "associazione",
-                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf"
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
               },
-              "section": "Art. 13 — Retribuzione, Art. 4 contingenza"
+              "page": "17",
+              "section": "Art. 13 c. 4",
+              "quote": "Gli importi mensili dell'ex indennità di contingenza sono i seguenti: [...] 5° 445,84"
             },
+            "transformation": "The former contingenza of the level.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T02:14:34Z",
               "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T02:14:34Z",
+              "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2021-01-01"
             }
           }
@@ -1497,20 +1692,29 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autoscuole-unasca-verbale-rettifica-2023-pdf",
-                "title": "Verbale di Accordo Rettifica tabelle — CCNL Autoscuole 14/03/2023",
+                "document_id": "autoscuole-rettifica-2023-03-14",
+                "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
                 "kind": "associazione",
-                "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf"
+                "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+                "published_on": "2023-03-14",
+                "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
               },
-              "section": "Tabella retributiva — EDR"
+              "page": "1",
+              "section": "Punto 2, seconda tabella, colonna 'EDR'",
+              "quote": "156 5° 1.158,53 34,67 34,67 [...] 445,84 10,33 1.649,37 1.684,04"
             },
+            "transformation": "10.33 a month for every level, in the totals the table prints.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T02:14:34Z",
               "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T02:14:34Z",
+              "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2021-01-01"
             }
           }
@@ -1619,20 +1823,29 @@
       ],
       "category": "impiegato",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "autoscuole-unasca-ccnl-2023-pdf",
-            "title": "CCNL Autoscuole UNASCA/CONFARCA 28/02/2023",
+            "document_id": "autoscuole-rettifica-2023-03-14",
+            "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
             "kind": "associazione",
-            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf"
+            "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+            "published_on": "2023-03-14",
+            "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
           },
-          "section": "Art. 6 — Classificazione del personale; Art. 52 — Tabella retributiva"
+          "page": "1",
+          "section": "Punto 2, colonne 'Parametro' e 'Livello'",
+          "quote": "156 5° 1.158,53 34,67 34,67 [...] 445,84 10,33 1.649,37 1.684,04"
         },
+        "transformation": "The level and its parameter; the work of the level is in art. 6 of the CCNL, rewritten by the renewal of 18 November 2026.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-12T00:00:00",
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T02:14:34Z",
           "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T02:14:34Z",
+          "review_id": "2026-12-23-ai-autoscuole-tables",
           "effective_from": "2021-01-01"
         }
       }
@@ -1648,20 +1861,29 @@
             "valid_until": "2021-09-01",
             "value": "997.07",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "autoscuole-unasca-verbale-rettifica-2023-pdf",
-                  "title": "Verbale di Accordo Rettifica tabelle — CCNL Autoscuole 14/03/2023",
+                  "document_id": "autoscuole-rettifica-2023-03-14",
+                  "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf"
+                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+                  "published_on": "2023-03-14",
+                  "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
                 },
-                "section": "Tabella retributiva — minimo tabellare 4° livello"
+                "page": "1",
+                "section": "Punto 2, seconda tabella, colonna 'Minimo tabellare'",
+                "quote": "135 4° 997,07 30 30 [...] 442,41 10,33 1.479,81 1.509,81"
               },
+              "transformation": "The minimo before the increments of 2021 and 2022.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-12T00:00:00",
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T02:14:34Z",
                 "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T02:14:34Z",
+                "review_id": "2026-12-23-ai-autoscuole-tables",
                 "effective_from": "2021-01-01"
               }
             }
@@ -1671,21 +1893,30 @@
             "valid_until": "2022-02-01",
             "value": "1027.07",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "autoscuole-unasca-verbale-rettifica-2023-pdf",
-                  "title": "Verbale di Accordo Rettifica tabelle — CCNL Autoscuole 14/03/2023",
+                  "document_id": "autoscuole-rettifica-2023-03-14",
+                  "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf"
+                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+                  "published_on": "2023-03-14",
+                  "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
                 },
-                "section": "Tabella retributiva — minimo tabellare 4° livello dal 01/09/2021"
+                "page": "1",
+                "section": "Punto 2, seconda tabella",
+                "quote": "135 4° 997,07 30 30 [...] 442,41 10,33 1.479,81 1.509,81"
               },
+              "transformation": "997,07 + 30 = 1.027,07 from 1 September 2021; with the contingenza and the EDR 1.479,81, the total the table prints.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-12T00:00:00",
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T02:14:34Z",
                 "verification_status": "verified",
-                "effective_from": "2021-01-01"
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T02:14:34Z",
+                "review_id": "2026-12-23-ai-autoscuole-tables",
+                "effective_from": "2021-09-01"
               }
             }
           },
@@ -1694,21 +1925,30 @@
             "valid_until": "2026-11-01",
             "value": "1057.07",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "autoscuole-unasca-verbale-rettifica-2023-pdf",
-                  "title": "Verbale di Accordo Rettifica tabelle — CCNL Autoscuole 14/03/2023",
+                  "document_id": "autoscuole-rettifica-2023-03-14",
+                  "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf"
+                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+                  "published_on": "2023-03-14",
+                  "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
                 },
-                "section": "Tabella retributiva — minimo tabellare 4° livello a regime 01/02/2022"
+                "page": "1",
+                "section": "Punto 2, seconda tabella",
+                "quote": "135 4° 997,07 30 30 [...] 442,41 10,33 1.479,81 1.509,81"
               },
+              "transformation": "1.027,07 + 30 = 1.057,07 from 1 February 2022; with the contingenza and the EDR 1.509,81, the total the table prints.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-12T00:00:00",
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T02:14:34Z",
                 "verification_status": "verified",
-                "effective_from": "2021-01-01"
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T02:14:34Z",
+                "review_id": "2026-12-23-ai-autoscuole-tables",
+                "effective_from": "2022-02-01"
               }
             }
           },
@@ -1760,20 +2000,29 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autoscuole-unasca-ccnl-2023-pdf",
-                "title": "CCNL Autoscuole UNASCA/CONFARCA 28/02/2023",
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
                 "kind": "associazione",
-                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf"
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
               },
-              "section": "Art. 13 — Retribuzione, Art. 4 contingenza"
+              "page": "17",
+              "section": "Art. 13 c. 4",
+              "quote": "Gli importi mensili dell'ex indennità di contingenza sono i seguenti: [...] 4° 442,41"
             },
+            "transformation": "The former contingenza of the level.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T02:14:34Z",
               "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T02:14:34Z",
+              "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2021-01-01"
             }
           }
@@ -1791,20 +2040,29 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autoscuole-unasca-verbale-rettifica-2023-pdf",
-                "title": "Verbale di Accordo Rettifica tabelle — CCNL Autoscuole 14/03/2023",
+                "document_id": "autoscuole-rettifica-2023-03-14",
+                "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
                 "kind": "associazione",
-                "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf"
+                "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+                "published_on": "2023-03-14",
+                "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
               },
-              "section": "Tabella retributiva — EDR"
+              "page": "1",
+              "section": "Punto 2, seconda tabella, colonna 'EDR'",
+              "quote": "135 4° 997,07 30 30 [...] 442,41 10,33 1.479,81 1.509,81"
             },
+            "transformation": "10.33 a month for every level, in the totals the table prints.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T02:14:34Z",
               "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T02:14:34Z",
+              "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2021-01-01"
             }
           }
@@ -1913,20 +2171,29 @@
       ],
       "category": "impiegato",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "autoscuole-unasca-ccnl-2023-pdf",
-            "title": "CCNL Autoscuole UNASCA/CONFARCA 28/02/2023",
+            "document_id": "autoscuole-rettifica-2023-03-14",
+            "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
             "kind": "associazione",
-            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf"
+            "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+            "published_on": "2023-03-14",
+            "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
           },
-          "section": "Art. 6 — Classificazione del personale; Art. 52 — Tabella retributiva"
+          "page": "1",
+          "section": "Punto 2, colonne 'Parametro' e 'Livello'",
+          "quote": "135 4° 997,07 30 30 [...] 442,41 10,33 1.479,81 1.509,81"
         },
+        "transformation": "The level and its parameter; the work of the level is in art. 6 of the CCNL, rewritten by the renewal of 18 November 2026.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-12T00:00:00",
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T02:14:34Z",
           "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T02:14:34Z",
+          "review_id": "2026-12-23-ai-autoscuole-tables",
           "effective_from": "2021-01-01"
         }
       }
@@ -1942,20 +2209,29 @@
             "valid_until": "2021-09-01",
             "value": "931.48",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "autoscuole-unasca-verbale-rettifica-2023-pdf",
-                  "title": "Verbale di Accordo Rettifica tabelle — CCNL Autoscuole 14/03/2023",
+                  "document_id": "autoscuole-rettifica-2023-03-14",
+                  "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf"
+                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+                  "published_on": "2023-03-14",
+                  "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
                 },
-                "section": "Tabella retributiva — minimo tabellare 3° livello"
+                "page": "1",
+                "section": "Punto 2, seconda tabella, colonna 'Minimo tabellare'",
+                "quote": "125 3° 931,48 27,78 27,78 [...] 439,83 10,33 1.409,42 1.437,20"
               },
+              "transformation": "The minimo before the increments of 2021 and 2022.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-12T00:00:00",
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T02:14:34Z",
                 "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T02:14:34Z",
+                "review_id": "2026-12-23-ai-autoscuole-tables",
                 "effective_from": "2021-01-01"
               }
             }
@@ -1965,21 +2241,30 @@
             "valid_until": "2022-02-01",
             "value": "959.26",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "autoscuole-unasca-verbale-rettifica-2023-pdf",
-                  "title": "Verbale di Accordo Rettifica tabelle — CCNL Autoscuole 14/03/2023",
+                  "document_id": "autoscuole-rettifica-2023-03-14",
+                  "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf"
+                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+                  "published_on": "2023-03-14",
+                  "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
                 },
-                "section": "Tabella retributiva — minimo tabellare 3° livello dal 01/09/2021"
+                "page": "1",
+                "section": "Punto 2, seconda tabella",
+                "quote": "125 3° 931,48 27,78 27,78 [...] 439,83 10,33 1.409,42 1.437,20"
               },
+              "transformation": "931,48 + 27,78 = 959,26 from 1 September 2021; with the contingenza and the EDR 1.409,42, the total the table prints.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-12T00:00:00",
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T02:14:34Z",
                 "verification_status": "verified",
-                "effective_from": "2021-01-01"
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T02:14:34Z",
+                "review_id": "2026-12-23-ai-autoscuole-tables",
+                "effective_from": "2021-09-01"
               }
             }
           },
@@ -1988,21 +2273,30 @@
             "valid_until": "2026-11-01",
             "value": "987.04",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "autoscuole-unasca-verbale-rettifica-2023-pdf",
-                  "title": "Verbale di Accordo Rettifica tabelle — CCNL Autoscuole 14/03/2023",
+                  "document_id": "autoscuole-rettifica-2023-03-14",
+                  "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf"
+                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+                  "published_on": "2023-03-14",
+                  "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
                 },
-                "section": "Tabella retributiva — minimo tabellare 3° livello a regime 01/02/2022"
+                "page": "1",
+                "section": "Punto 2, seconda tabella",
+                "quote": "125 3° 931,48 27,78 27,78 [...] 439,83 10,33 1.409,42 1.437,20"
               },
+              "transformation": "959,26 + 27,78 = 987,04 from 1 February 2022; with the contingenza and the EDR 1.437,20, the total the table prints.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-12T00:00:00",
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T02:14:34Z",
                 "verification_status": "verified",
-                "effective_from": "2021-01-01"
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T02:14:34Z",
+                "review_id": "2026-12-23-ai-autoscuole-tables",
+                "effective_from": "2022-02-01"
               }
             }
           },
@@ -2054,20 +2348,29 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autoscuole-unasca-ccnl-2023-pdf",
-                "title": "CCNL Autoscuole UNASCA/CONFARCA 28/02/2023",
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
                 "kind": "associazione",
-                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf"
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
               },
-              "section": "Art. 13 — Retribuzione, Art. 4 contingenza"
+              "page": "17",
+              "section": "Art. 13 c. 4",
+              "quote": "Gli importi mensili dell'ex indennità di contingenza sono i seguenti: [...] 3° 439,83"
             },
+            "transformation": "The former contingenza of the level.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T02:14:34Z",
               "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T02:14:34Z",
+              "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2021-01-01"
             }
           }
@@ -2085,20 +2388,29 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autoscuole-unasca-verbale-rettifica-2023-pdf",
-                "title": "Verbale di Accordo Rettifica tabelle — CCNL Autoscuole 14/03/2023",
+                "document_id": "autoscuole-rettifica-2023-03-14",
+                "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
                 "kind": "associazione",
-                "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf"
+                "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+                "published_on": "2023-03-14",
+                "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
               },
-              "section": "Tabella retributiva — EDR"
+              "page": "1",
+              "section": "Punto 2, seconda tabella, colonna 'EDR'",
+              "quote": "125 3° 931,48 27,78 27,78 [...] 439,83 10,33 1.409,42 1.437,20"
             },
+            "transformation": "10.33 a month for every level, in the totals the table prints.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T02:14:34Z",
               "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T02:14:34Z",
+              "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2021-01-01"
             }
           }
@@ -2207,20 +2519,29 @@
       ],
       "category": "impiegato",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "autoscuole-unasca-ccnl-2023-pdf",
-            "title": "CCNL Autoscuole UNASCA/CONFARCA 28/02/2023",
+            "document_id": "autoscuole-rettifica-2023-03-14",
+            "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
             "kind": "associazione",
-            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf"
+            "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+            "published_on": "2023-03-14",
+            "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
           },
-          "section": "Art. 6 — Classificazione del personale; Art. 52 — Tabella retributiva"
+          "page": "1",
+          "section": "Punto 2, colonne 'Parametro' e 'Livello'",
+          "quote": "125 3° 931,48 27,78 27,78 [...] 439,83 10,33 1.409,42 1.437,20"
         },
+        "transformation": "The level and its parameter; the work of the level is in art. 6 of the CCNL, rewritten by the renewal of 18 November 2026.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-12T00:00:00",
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T02:14:34Z",
           "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T02:14:34Z",
+          "review_id": "2026-12-23-ai-autoscuole-tables",
           "effective_from": "2021-01-01"
         }
       }
@@ -2236,20 +2557,29 @@
             "valid_until": "2021-09-01",
             "value": "885.53",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "autoscuole-unasca-verbale-rettifica-2023-pdf",
-                  "title": "Verbale di Accordo Rettifica tabelle — CCNL Autoscuole 14/03/2023",
+                  "document_id": "autoscuole-rettifica-2023-03-14",
+                  "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf"
+                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+                  "published_on": "2023-03-14",
+                  "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
                 },
-                "section": "Tabella retributiva — minimo tabellare 2° livello"
+                "page": "1",
+                "section": "Punto 2, seconda tabella, colonna 'Minimo tabellare'",
+                "quote": "119 2° 885,53 26,44 26,44 [...] 439,83 10,33 1.362,13 1.388,57"
               },
+              "transformation": "The minimo before the increments of 2021 and 2022.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-12T00:00:00",
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T02:14:34Z",
                 "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T02:14:34Z",
+                "review_id": "2026-12-23-ai-autoscuole-tables",
                 "effective_from": "2021-01-01"
               }
             }
@@ -2259,21 +2589,30 @@
             "valid_until": "2022-02-01",
             "value": "911.97",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "autoscuole-unasca-verbale-rettifica-2023-pdf",
-                  "title": "Verbale di Accordo Rettifica tabelle — CCNL Autoscuole 14/03/2023",
+                  "document_id": "autoscuole-rettifica-2023-03-14",
+                  "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf"
+                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+                  "published_on": "2023-03-14",
+                  "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
                 },
-                "section": "Tabella retributiva — minimo tabellare 2° livello dal 01/09/2021"
+                "page": "1",
+                "section": "Punto 2, seconda tabella",
+                "quote": "119 2° 885,53 26,44 26,44 [...] 439,83 10,33 1.362,13 1.388,57"
               },
+              "transformation": "885,53 + 26,44 = 911,97 from 1 September 2021; with the contingenza and the EDR 1.362,13, the total the table prints.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-12T00:00:00",
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T02:14:34Z",
                 "verification_status": "verified",
-                "effective_from": "2021-01-01"
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T02:14:34Z",
+                "review_id": "2026-12-23-ai-autoscuole-tables",
+                "effective_from": "2021-09-01"
               }
             }
           },
@@ -2282,21 +2621,30 @@
             "valid_until": "2026-11-01",
             "value": "938.41",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "autoscuole-unasca-verbale-rettifica-2023-pdf",
-                  "title": "Verbale di Accordo Rettifica tabelle — CCNL Autoscuole 14/03/2023",
+                  "document_id": "autoscuole-rettifica-2023-03-14",
+                  "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf"
+                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+                  "published_on": "2023-03-14",
+                  "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
                 },
-                "section": "Tabella retributiva — minimo tabellare 2° livello a regime 01/02/2022"
+                "page": "1",
+                "section": "Punto 2, seconda tabella",
+                "quote": "119 2° 885,53 26,44 26,44 [...] 439,83 10,33 1.362,13 1.388,57"
               },
+              "transformation": "911,97 + 26,44 = 938,41 from 1 February 2022; with the contingenza and the EDR 1.388,57, the total the table prints.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-12T00:00:00",
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T02:14:34Z",
                 "verification_status": "verified",
-                "effective_from": "2021-01-01"
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T02:14:34Z",
+                "review_id": "2026-12-23-ai-autoscuole-tables",
+                "effective_from": "2022-02-01"
               }
             }
           },
@@ -2348,20 +2696,29 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autoscuole-unasca-ccnl-2023-pdf",
-                "title": "CCNL Autoscuole UNASCA/CONFARCA 28/02/2023",
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
                 "kind": "associazione",
-                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf"
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
               },
-              "section": "Art. 13 — Retribuzione, Art. 4 contingenza"
+              "page": "17",
+              "section": "Art. 13 c. 4",
+              "quote": "Gli importi mensili dell'ex indennità di contingenza sono i seguenti: [...] 2° 439,83"
             },
+            "transformation": "The former contingenza of the level.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T02:14:34Z",
               "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T02:14:34Z",
+              "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2021-01-01"
             }
           }
@@ -2379,20 +2736,29 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autoscuole-unasca-verbale-rettifica-2023-pdf",
-                "title": "Verbale di Accordo Rettifica tabelle — CCNL Autoscuole 14/03/2023",
+                "document_id": "autoscuole-rettifica-2023-03-14",
+                "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
                 "kind": "associazione",
-                "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf"
+                "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+                "published_on": "2023-03-14",
+                "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
               },
-              "section": "Tabella retributiva — EDR"
+              "page": "1",
+              "section": "Punto 2, seconda tabella, colonna 'EDR'",
+              "quote": "119 2° 885,53 26,44 26,44 [...] 439,83 10,33 1.362,13 1.388,57"
             },
+            "transformation": "10.33 a month for every level, in the totals the table prints.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T02:14:34Z",
               "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T02:14:34Z",
+              "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2021-01-01"
             }
           }
@@ -2501,20 +2867,29 @@
       ],
       "category": "impiegato",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "autoscuole-unasca-ccnl-2023-pdf",
-            "title": "CCNL Autoscuole UNASCA/CONFARCA 28/02/2023",
+            "document_id": "autoscuole-rettifica-2023-03-14",
+            "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
             "kind": "associazione",
-            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf"
+            "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+            "published_on": "2023-03-14",
+            "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
           },
-          "section": "Art. 6 — Classificazione del personale; Art. 52 — Tabella retributiva"
+          "page": "1",
+          "section": "Punto 2, colonne 'Parametro' e 'Livello'",
+          "quote": "119 2° 885,53 26,44 26,44 [...] 439,83 10,33 1.362,13 1.388,57"
         },
+        "transformation": "The level and its parameter; the work of the level is in art. 6 of the CCNL, rewritten by the renewal of 18 November 2026.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-12T00:00:00",
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T02:14:34Z",
           "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T02:14:34Z",
+          "review_id": "2026-12-23-ai-autoscuole-tables",
           "effective_from": "2021-01-01"
         }
       }
@@ -2530,20 +2905,29 @@
             "valid_until": "2021-09-01",
             "value": "744.17",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "autoscuole-unasca-verbale-rettifica-2023-pdf",
-                  "title": "Verbale di Accordo Rettifica tabelle — CCNL Autoscuole 14/03/2023",
+                  "document_id": "autoscuole-rettifica-2023-03-14",
+                  "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf"
+                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+                  "published_on": "2023-03-14",
+                  "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
                 },
-                "section": "Tabella retributiva — minimo tabellare 1° livello"
+                "page": "1",
+                "section": "Punto 2, seconda tabella, colonna 'Minimo tabellare'",
+                "quote": "100 1° 744,17 22,22 22,22 [...] 437,56 10,33 1.214,28 1.236,50"
               },
+              "transformation": "The minimo before the increments of 2021 and 2022.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-12T00:00:00",
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T02:14:34Z",
                 "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T02:14:34Z",
+                "review_id": "2026-12-23-ai-autoscuole-tables",
                 "effective_from": "2021-01-01"
               }
             }
@@ -2553,21 +2937,30 @@
             "valid_until": "2022-02-01",
             "value": "766.39",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "autoscuole-unasca-verbale-rettifica-2023-pdf",
-                  "title": "Verbale di Accordo Rettifica tabelle — CCNL Autoscuole 14/03/2023",
+                  "document_id": "autoscuole-rettifica-2023-03-14",
+                  "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf"
+                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+                  "published_on": "2023-03-14",
+                  "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
                 },
-                "section": "Tabella retributiva — minimo tabellare 1° livello dal 01/09/2021"
+                "page": "1",
+                "section": "Punto 2, seconda tabella",
+                "quote": "100 1° 744,17 22,22 22,22 [...] 437,56 10,33 1.214,28 1.236,50"
               },
+              "transformation": "744,17 + 22,22 = 766,39 from 1 September 2021; with the contingenza and the EDR 1.214,28, the total the table prints.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-12T00:00:00",
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T02:14:34Z",
                 "verification_status": "verified",
-                "effective_from": "2021-01-01"
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T02:14:34Z",
+                "review_id": "2026-12-23-ai-autoscuole-tables",
+                "effective_from": "2021-09-01"
               }
             }
           },
@@ -2576,21 +2969,30 @@
             "valid_until": "2026-11-01",
             "value": "788.61",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "autoscuole-unasca-verbale-rettifica-2023-pdf",
-                  "title": "Verbale di Accordo Rettifica tabelle — CCNL Autoscuole 14/03/2023",
+                  "document_id": "autoscuole-rettifica-2023-03-14",
+                  "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
                   "kind": "associazione",
-                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf"
+                  "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+                  "published_on": "2023-03-14",
+                  "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
                 },
-                "section": "Tabella retributiva — minimo tabellare 1° livello a regime 01/02/2022"
+                "page": "1",
+                "section": "Punto 2, seconda tabella",
+                "quote": "100 1° 744,17 22,22 22,22 [...] 437,56 10,33 1.214,28 1.236,50"
               },
+              "transformation": "766,39 + 22,22 = 788,61 from 1 February 2022; with the contingenza and the EDR 1.236,50, the total the table prints.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-12T00:00:00",
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T02:14:34Z",
                 "verification_status": "verified",
-                "effective_from": "2021-01-01"
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T02:14:34Z",
+                "review_id": "2026-12-23-ai-autoscuole-tables",
+                "effective_from": "2022-02-01"
               }
             }
           },
@@ -2642,20 +3044,29 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autoscuole-unasca-ccnl-2023-pdf",
-                "title": "CCNL Autoscuole UNASCA/CONFARCA 28/02/2023",
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
                 "kind": "associazione",
-                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf"
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
               },
-              "section": "Art. 13 — Retribuzione, Art. 4 contingenza"
+              "page": "17",
+              "section": "Art. 13 c. 4",
+              "quote": "Gli importi mensili dell'ex indennità di contingenza sono i seguenti: [...] 1° 437,56"
             },
+            "transformation": "The former contingenza of the level.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T02:14:34Z",
               "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T02:14:34Z",
+              "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2021-01-01"
             }
           }
@@ -2673,20 +3084,29 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autoscuole-unasca-verbale-rettifica-2023-pdf",
-                "title": "Verbale di Accordo Rettifica tabelle — CCNL Autoscuole 14/03/2023",
+                "document_id": "autoscuole-rettifica-2023-03-14",
+                "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
                 "kind": "associazione",
-                "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf"
+                "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+                "published_on": "2023-03-14",
+                "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
               },
-              "section": "Tabella retributiva — EDR"
+              "page": "1",
+              "section": "Punto 2, seconda tabella, colonna 'EDR'",
+              "quote": "100 1° 744,17 22,22 22,22 [...] 437,56 10,33 1.214,28 1.236,50"
             },
+            "transformation": "10.33 a month for every level, in the totals the table prints.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T02:14:34Z",
               "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T02:14:34Z",
+              "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2021-01-01"
             }
           }
@@ -2795,20 +3215,29 @@
       ],
       "category": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "autoscuole-unasca-ccnl-2023-pdf",
-            "title": "CCNL Autoscuole UNASCA/CONFARCA 28/02/2023",
+            "document_id": "autoscuole-rettifica-2023-03-14",
+            "title": "Verbale di accordo di rettifica delle tabelle, 14 marzo 2023 (UNASCA, scansione firmata)",
             "kind": "associazione",
-            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf"
+            "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+            "published_on": "2023-03-14",
+            "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
           },
-          "section": "Art. 6 — Classificazione del personale; Art. 52 — Tabella retributiva"
+          "page": "1",
+          "section": "Punto 2, colonne 'Parametro' e 'Livello'",
+          "quote": "100 1° 744,17 22,22 22,22 [...] 437,56 10,33 1.214,28 1.236,50"
         },
+        "transformation": "The level and its parameter; the work of the level is in art. 6 of the CCNL, rewritten by the renewal of 18 November 2026.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-12T00:00:00",
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T02:14:34Z",
           "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T02:14:34Z",
+          "review_id": "2026-12-23-ai-autoscuole-tables",
           "effective_from": "2021-01-01"
         }
       }
@@ -2923,12 +3352,12 @@
   ],
   "ruleset": {
     "id": "ccnl/autoscuole-unasca",
-    "version": "2026.7",
+    "version": "2026.8",
     "effective_from": "2022-02-01",
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "69c6f23797f04dab5423a3bc31ef0b41e657647f359d65287ae28c2ff9336c53",
+    "source_hash": "6b44aca037549f03c066059587d2c430b8ca05f0cccd90a5f5dfd902b62a114d",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
@@ -3174,13 +3603,14 @@
           },
           "hours_paid_apart": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-autoscuole-2023",
-                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA)",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
                 "kind": "associazione",
                 "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
                 "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
               },
               "page": "17",
@@ -3188,7 +3618,16 @@
               "quote": "lavoro notturno: maggiorazione del 20%"
             },
             "transformation": "Night work from 22 to 6 within the normal hours: 20% of the retribuzione globale.",
-            "note": "Scanned PDF: the quote is read from the OCR of the page."
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T02:14:34Z",
+              "review_id": "2026-12-23-ai-autoscuole-tables",
+              "effective_from": "2023-02-28"
+            }
           }
         },
         {
@@ -3207,13 +3646,14 @@
           "hours_paid_apart": false,
           "role": "istruttore_guida",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-autoscuole-2023",
-                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA)",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
                 "kind": "associazione",
                 "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
                 "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
               },
               "page": "18",
@@ -3221,7 +3661,16 @@
               "quote": "Al lavoro notturno svolto dall'istruttore di guida si applica la maggiorazione del 10%."
             },
             "transformation": "The driving instructor's night work is paid 10%: role istruttore_guida.",
-            "note": "Scanned PDF: the quote is read from the OCR of the page."
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T02:14:34Z",
+              "review_id": "2026-12-23-ai-autoscuole-tables",
+              "effective_from": "2023-02-28"
+            }
           }
         },
         {
@@ -3239,7 +3688,7 @@
           },
           "hours_paid_apart": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-autoscuole-2023",
@@ -3257,11 +3706,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T01:36:03Z",
+              "extraction_timestamp": "2026-12-23T02:14:34Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T01:36:03Z",
-              "review_id": "2026-12-23-ai-autoscuole-pay-elements",
+              "verified_at": "2026-12-23T02:14:34Z",
+              "review_id": "2026-12-23-ai-autoscuole-tables",
               "effective_from": "2023-02-28"
             }
           }
@@ -3354,21 +3803,31 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-autoscuole-2023",
-                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA)",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
                 "kind": "associazione",
                 "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
                 "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
               },
               "page": "18",
               "section": "Art. 16 c. 6",
-              "quote": "La maggiorazione dovuta sulle prime quattro ore settimanali di lavoro straordinario feriale diurno è pari a:"
+              "quote": "La maggiorazione dovuta sulle prime quattro ore settimanali di lavoro straordinario feriale diurno è pari a: 1ª ora 15% 2ª ora 15% 3ª ora 25% 4ª ora 30%"
             },
             "transformation": "The first two weekly overtime hours (the 40th and 41st of the 39-hour week of art. 9) at 15%.",
-            "note": "Scanned PDF: the quote is read from the OCR of the page."
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T02:14:34Z",
+              "review_id": "2026-12-23-ai-autoscuole-tables",
+              "effective_from": "2023-02-28"
+            }
           }
         },
         {
@@ -3388,21 +3847,31 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-autoscuole-2023",
-                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA)",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
                 "kind": "associazione",
                 "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
                 "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
               },
               "page": "18",
               "section": "Art. 16 c. 6",
-              "quote": "La maggiorazione dovuta sulle prime quattro ore settimanali di lavoro straordinario feriale diurno è pari a:"
+              "quote": "La maggiorazione dovuta sulle prime quattro ore settimanali di lavoro straordinario feriale diurno è pari a: 1ª ora 15% 2ª ora 15% 3ª ora 25% 4ª ora 30%"
             },
             "transformation": "The third weekly overtime hour, past the 41st hour of the week: 25%.",
-            "note": "Scanned PDF: the quote is read from the OCR of the page."
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T02:14:34Z",
+              "review_id": "2026-12-23-ai-autoscuole-tables",
+              "effective_from": "2023-02-28"
+            }
           },
           "hour_threshold_per_week": "41"
         },
@@ -3423,13 +3892,14 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-autoscuole-2023",
-                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA)",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
                 "kind": "associazione",
                 "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
                 "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
               },
               "page": "18",
@@ -3437,7 +3907,16 @@
               "quote": "lavoro straordinario feriale diurno: maggiorazione 30%"
             },
             "transformation": "The fourth hour (30%) and every further one ('lavoro straordinario feriale diurno: maggiorazione 30%'), past the 42nd hour of the week.",
-            "note": "Scanned PDF: the quote is read from the OCR of the page."
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T02:14:34Z",
+              "review_id": "2026-12-23-ai-autoscuole-tables",
+              "effective_from": "2023-02-28"
+            }
           },
           "hour_threshold_per_week": "42"
         },
@@ -3502,13 +3981,14 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-autoscuole-2023",
-                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA)",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
                 "kind": "associazione",
                 "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
                 "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
               },
               "page": "18",
@@ -3516,7 +3996,16 @@
               "quote": "lavoro straordinario feriale notturno: maggiorazione 55%"
             },
             "transformation": "Night overtime, 22 to 6: 55%.",
-            "note": "Scanned PDF: the quote is read from the OCR of the page."
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T02:14:34Z",
+              "review_id": "2026-12-23-ai-autoscuole-tables",
+              "effective_from": "2023-02-28"
+            }
           }
         },
         {
@@ -3536,13 +4025,14 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-autoscuole-2023",
-                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA)",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
                 "kind": "associazione",
                 "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
                 "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
               },
               "page": "18",
@@ -3550,7 +4040,16 @@
               "quote": "AI lavoro straordinario feriale notturno svolto dallo stesso lavoratore si applica la maggiorazione del 40%."
             },
             "transformation": "The driving instructor's night overtime: 40% in place of 55%.",
-            "note": "Scanned PDF: the quote is read from the OCR of the page."
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T02:14:34Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T02:14:34Z",
+              "review_id": "2026-12-23-ai-autoscuole-tables",
+              "effective_from": "2023-02-28"
+            }
           },
           "role": "istruttore_guida"
         },
@@ -3779,7 +4278,35 @@
       ],
       "hourly_base_excluded": [
         "IND_CASSA"
-      ]
+      ],
+      "overtime_bank_share": "1",
+      "overtime_bank_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-autoscuole-2023",
+            "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "published_on": "2023-02-28",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          },
+          "page": "18-19",
+          "section": "Art. 16 cc. 8 e 11-15",
+          "quote": "14. Le ore non godute come permessi compensativi dovranno essere retribuite alla fine di ogni anno. 15. Le maggiorazioni per le prestazioni di lavoro straordinario verranno comunque pagate con la retribuzione del mese di effettuazione della prestazione lavorativa."
+        },
+        "transformation": "The worker who banks the hours is paid the whole premium with the month of the work. The hours become permits, kept with those of the abolished holidays (leave_rules.banked_overtime): the ones left at the end of the year are paid at the hourly quota in January. The limits (20 hours a month to recover in six months, c. 8; from 231 to 300 hours a year, c. 11) are of the agreement on the hours, stated by the caller with OvertimeEvent.banked.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T02:14:34Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T02:14:34Z",
+          "review_id": "2026-12-23-ai-autoscuole-tables",
+          "effective_from": "2023-02-28"
+        }
+      }
     },
     "capability_basis": {
       "travel_allowance": {
@@ -3814,13 +4341,14 @@
       "shift_work": {
         "kind": "none_in_ccnl",
         "provenance": {
-          "status": "derived",
+          "status": "verified",
           "location": {
             "source_document": {
               "document_id": "ccnl-autoscuole-2023",
-              "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA)",
+              "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
               "kind": "associazione",
               "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+              "published_on": "2023-02-28",
               "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
             },
             "page": "17",
@@ -3828,7 +4356,16 @@
             "quote": "E' considerato compreso in turni avvicendati quello eseguito a turni regolari ed alternativi."
           },
           "transformation": "The CCNL defines the shifts and sets no premium for them: a night shift hour is a night hour of art. 15 (20%, 10% for the instructor).",
-          "note": "Scanned PDF: the quote is read from the OCR of the page."
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T02:14:34Z",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T02:14:34Z",
+            "review_id": "2026-12-23-ai-autoscuole-tables",
+            "effective_from": "2023-02-28"
+          }
         }
       }
     },
@@ -4372,7 +4909,7 @@
         "ferie_divisor": "22",
         "permits_hourly": true,
         "provenance": {
-          "status": "derived",
+          "status": "verified",
           "location": {
             "source_document": {
               "document_id": "ccnl-autoscuole-2023",
@@ -4390,11 +4927,11 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T01:43:33Z",
+            "extraction_timestamp": "2026-12-23T02:14:34Z",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T01:43:33Z",
-            "review_id": "2026-12-23-ai-autoscuole-leave",
+            "verified_at": "2026-12-23T02:14:34Z",
+            "review_id": "2026-12-23-ai-autoscuole-tables",
             "effective_from": "2023-02-28"
           }
         }
@@ -4434,7 +4971,8 @@
             "effective_from": "2023-02-28"
           }
         }
-      }
+      },
+      "banked_overtime": "ex_festivita"
     },
     "study_permits": {
       "exam_preparation": {
@@ -4511,6 +5049,36 @@
       "allowances": [
         "CONTINGENZA"
       ]
+    },
+    "probation_exit": {
+      "longest_months": 6,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-autoscuole-2023",
+            "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "published_on": "2023-02-28",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          },
+          "page": "11",
+          "section": "Art. 5 cc. 1 e 5",
+          "quote": "Qualora la risoluzione avvenga durante il periodo di prova al lavoratore sarà corrisposta la retribuzione fino alla metà o alla fine del mese in corso, a seconda che la risoluzione avvenga entro la prima o la seconda quindicina del mese stesso."
+        },
+        "transformation": "An employment that ends by the 15th is paid to the 15th, after it to the end of the month, whichever party ends it. The longest probation is six months, for the quadri.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T02:14:34Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T02:14:34Z",
+          "review_id": "2026-12-23-ai-autoscuole-tables",
+          "effective_from": "2023-02-28"
+        }
+      }
     }
   }
 }

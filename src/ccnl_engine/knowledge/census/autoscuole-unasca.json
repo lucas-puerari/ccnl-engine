@@ -459,11 +459,13 @@
         "section": "Art. 16"
       },
       "discriminant": "compensatory_bank",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue eligible 20h/month for recovery in six months, settle unconsumed hours yearly and pay premiums in month worked. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.time_supplements.overtime_bank_share; src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.leave_rules.banked_overtime",
+      "calculation": "src/ccnl_engine/leave/accrual/banked.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_exit_text.py::test_banked_hours_pay_the_premium_then_the_hours_left"
+      ],
+      "remediation": "Recheck art. 16 cc. 8-15 on a renewal."
     },
     {
       "id": "overtime_holiday_night",
@@ -696,11 +698,16 @@
         "section": "Art. 5 c. 5"
       },
       "discriminant": "termination_pay",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Settle salary through mid-month or month end according to whether probation ends in first or second half; no substitute notice. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.probation_exit",
+      "calculation": "src/ccnl_engine/compensation/probation_exit/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_exit_text.py::test_an_exit_in_probation[first-half]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_exit_text.py::test_an_exit_in_probation[second-half]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_exit_text.py::test_an_exit_in_probation[february]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_exit_text.py::test_an_exit_in_probation[after-it]"
+      ],
+      "remediation": "Recheck art. 5 on a renewal."
     },
     {
       "id": "seniority_apprentice",
@@ -718,6 +725,25 @@
         "tests/mutation/ccnl_engine/seniority/test_autoscuole_apprentice.py::test_the_apprentice_takes_the_scatto_of_his_level[38-14.98]"
       ],
       "remediation": "Recheck the cited collected test against the signed clause on renewal."
+    },
+    {
+      "id": "seniority_level_change",
+      "institute": "seniority",
+      "variant": "level_change",
+      "source": {
+        "document_id": "autoscuole-unasca-ccnl-2023",
+        "section": "Art. 17 cc. 5-6"
+      },
+      "discriminant": "level_change",
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#parameters.seniority_increments.on_promotion",
+      "calculation": "src/ccnl_engine/seniority/repricing/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_exit_text.py::test_a_promotion_keeps_the_increments[three]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_exit_text.py::test_a_promotion_keeps_the_increments[five]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_exit_text.py::test_a_promotion_keeps_the_increments[five-and-the-rest]"
+      ],
+      "remediation": "Recheck art. 17 c. 5 on a renewal."
     },
     {
       "id": "seniority_levels",
@@ -1003,7 +1029,7 @@
       "calculation": "not computed",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Provide €200 annual welfare credit from 2022 to eligible employees in force Jan 1 after probation (fixed-term ≥3 months); expire by Dec 31. Implement calculation and collect a focused pytest node."
+      "remediation": "Art. 51 (p. 60): 200 euro of welfare a year, from 1 January 2022, to the worker in service on 1 January after the probation, permanent or with a fixed term and three months of service in the year; to use by 31 December. The engine takes a WelfareEvent with the amount and exempts it, but does not say who is owed the 200 euro: it needs a yearly entitlement in the parameters and a notice on the January run. Other CCNLs have the same clause, so one shared mechanism."
     },
     {
       "id": "worker_category_apprentice_levels",
