@@ -3954,7 +3954,8 @@
               "verified_at": "2026-12-11T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-11-ai-autorimesse-quadri"
-            }
+            },
+            "transformation": "In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 51.00 or 67.00 by level."
           }
         }
       ],
@@ -4346,7 +4347,8 @@
               "verified_at": "2026-12-11T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-11-ai-autorimesse-quadri"
-            }
+            },
+            "transformation": "In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 51.00 or 67.00 by level."
           }
         }
       ],
@@ -4377,7 +4379,7 @@
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mobilita/ic35-verbale-accordo-09122025.pdf",
     "verification_status": "unverified",
-    "source_hash": "ccde2c73c67a1db5a8a8adbb201795eb52f20142406fd10c24919e64aad91aab",
+    "source_hash": "65c2b088bf6f6decdcc9b9d18e6ad116f5a1cb2dd9c14f8d2f8dc8d7389acdc5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5843,6 +5845,27 @@
         "findings": [
           "The hourly base left out contingenza, E.D.R. and E.A.R.: the retribuzione individuale of art. 40 holds them.",
           "The four bands cited a secondary site: art. 21 confirms 25%, 50%, 65% and 75%."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-autorimesse-ic35-month-without-pay",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The indennità di funzione (p. 25), 'utile ai soli fini del computo' of the TFR, the 13th and the 14th. Whether each is owed in a month wholly without pay.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances IND_FUNZIONE"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Contratto_Aniasa_a_stampa_2025-2027.pdf",
+            "sha256": "af0c6b2555f502ab52fcedb82b5d138093ef49499cac97ac19ec241e696f686d"
+          }
+        ],
+        "findings": [
+          "IND_FUNZIONE: In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 51.00 or 67.00 by level."
         ]
       }
     ]
