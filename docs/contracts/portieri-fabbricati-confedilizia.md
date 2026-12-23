@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-10-30 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -76,6 +76,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-16 | claude-opus-5-5 (ai) | The notice of arts. 132 to 139 of the renewal of 30 October 2025. | corrected | Arts. 132 to 139: the notice was not encoded; the start on the 1st or 16th is an option of the clause, so the notice runs from the next day. |
 | 2026-12-22 | claude-opus-5-6 (ai) | The daily hour threshold of the overtime bands: which hours of the day it counts. | corrected | Arts. 53 c. 2 and 72 c. 2 (pp. 44 and 52, read on the page): 15% 'fino alla nona ora giornaliera', 20% 'dalla decima ora giornaliera'. The count is of the hours worked in the day, not of the overtime ones: the band says it (daily_count) and stays unresolved. |
 | 2026-12-22 | claude-opus-5-6 (ai) | The hours worked in the day that place the daily overtime tier. | corrected | Arts. 53 c. 2 and 72 c. 2 (pp. 44 and 52, read again on the page): 'fino alla nona ora giornaliera' and 'dalla decima ora giornaliera'. The 20% starts after 9 hours worked in the day, stated by the caller; no input gives the hours worked on an ordinary day exactly. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Table A-bis on the substitute amounts of the lodging (p. 5), from the quotes stored in the file. Whether each is owed in a month wholly without pay. | corrected | RISCALDAMENTO_SOSTITUTIVA: It stays in a month wholly without pay (owed_without_pay): a porter on unpaid leave may still live in the unheated lodging. The clause on the lodging in an unpaid leave has not been read (the document is a scan); if the lodging is not kept, that month pays none of the 33.96.<br>ALLOGGIO_PROVA: In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 123.31. The document is a scan: its clause on unpaid leave was not looked for.<br>ALLOGGIO_SOSTITUTO_VANO: In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 11.50 a room. The energy the employer states for the same substitute (Employment.service_lodging.energy_substitute) follows the rooms. The document is a scan: its clause on unpaid leave was not looked for. |
 
 ## Salary table
 

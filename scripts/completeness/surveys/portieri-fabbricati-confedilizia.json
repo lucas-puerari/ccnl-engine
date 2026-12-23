@@ -215,6 +215,17 @@
     },
     {
       "id": "board_lodging",
+      "variant": "heat_in_unpaid_leave",
+      "clause": "Tabella A, indennità sostitutive",
+      "text": 0,
+      "page": 3,
+      "quote": "- riscaldamento (per il periodo di accensione previsto localmente dalla normativa nazionale) 33,96",
+      "requirement_ids": [
+        "board_lodging_heat_in_unpaid_leave"
+      ]
+    },
+    {
+      "id": "board_lodging",
       "variant": "substitute_housing_heat",
       "clause": "Tabella A, indennità sostitutive",
       "text": 0,

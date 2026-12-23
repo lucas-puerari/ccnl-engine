@@ -729,6 +729,27 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-autoscuole-unasca-month-without-pay",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 14 on the indennità di cassa (p. 17), from the quote stored in the file. Whether each is owed in a month wholly without pay.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances IND_CASSA"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "IND_CASSA: In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3)."
+        ]
+      },
+      {
         "id": "2026-12-23-ai-autoscuole-ratei",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -2101,7 +2122,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 112.39 in place of 89.23.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 112.39 in place of 89.23. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2449,7 +2470,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 92.29 in place of 69.48.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 92.29 in place of 69.48. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2797,7 +2818,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 82.49 in place of 59.85.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 82.49 in place of 59.85. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3145,7 +3166,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 78.34 in place of 55.83.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 78.34 in place of 55.83. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3493,7 +3514,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 75.60 in place of 53.09.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 75.60 in place of 53.09. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3841,7 +3862,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 67.01 in place of 44.62.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 67.01 in place of 44.62. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3999,7 +4020,7 @@
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "b3d45ba45c7c02a9b3a1ddb26b9babdb5f31d6e13dea9c3d9c36fdb19033f16b",
+    "source_hash": "0abeac3cd5da3a718c76ac3b8459a7fa1c135d0d57ac0951a943d78fbcb94679",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },

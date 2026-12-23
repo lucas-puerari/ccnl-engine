@@ -2765,9 +2765,11 @@
       "discriminant": "full_net_global_topup",
       "rule": "src/ccnl_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.insured_absence.maternity is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/maternity_full_net_global_topup asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_whole_leave_maternity_text.py::test_a_late_birth_is_topped_up_to_its_end[igiene-ambientale-utilitalia]"
+      ],
+      "remediation": "100% for the whole compulsory leave, a late birth included."
     },
     {
       "id": "maternity_mandatory_leave_integration",
@@ -2780,9 +2782,11 @@
       "discriminant": "mandatory_leave_integration",
       "rule": "src/ccnl_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.insured_absence.maternity is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/maternity_mandatory_leave_integration asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_whole_leave_maternity_text.py::test_a_late_birth_is_topped_up_to_its_end[igiene-ambientale-utilitalia]"
+      ],
+      "remediation": "100% for the whole compulsory leave, a late birth included."
     },
     {
       "id": "meal_voucher_asso_one_euro_actual_day",
