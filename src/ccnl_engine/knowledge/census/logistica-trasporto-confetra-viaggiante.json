@@ -1875,9 +1875,9 @@
       "discriminant": "flat_trip (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Linee guida per forfettizzazione, A (p. 116): 'in modo che il suo importo sia invariabile per ogni giornata trascorsa in trasferta'. The national text gives a method and leaves the values to the agreements: it owes no amount by itself. Without an agreement the hours and the trasferta are paid as worked (art. 11 c. 8 a); under one, the caller states its amounts"
+      "remediation": "Linee guida per forfettizzazione, A (pp. 116-117): under an agreement that pays by the trip, a day away is never paid less than the flat trasferta, 'che costituisce, il valore giornaliero minimo irriducibile'. Open: that floor, because no input states the agreed pay of the trips and the flat trasferta. Without an agreement the hours and the trasferta are paid as worked (art. 11 c. 8 a)"
     },
     {
       "id": "travel_allowance_foreign",

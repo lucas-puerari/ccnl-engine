@@ -27,6 +27,7 @@ from ccnl_engine import (
     Headcount,
     PayrollEngine,
     PayrollRun,
+    PeriodFacts,
     PeriodInput,
 )
 from ccnl_engine.inputs import (
@@ -85,15 +86,17 @@ def test_the_diaria_of_a_transfer(
             employer=EmployerProfile(
                 headcount=Headcount(20), legacy_section_applicable=legacy
             ),
-            events=(
-                TravelAllowanceEvent(
-                    date(2026, 6, 10),
-                    days=1,
-                    outside_municipality=True,
-                    meals_lodging="none",
-                    relocation=True,
-                    dependants=1,
-                    dependent_children=children,
+            facts=PeriodFacts(
+                events=(
+                    TravelAllowanceEvent(
+                        date(2026, 6, 10),
+                        days=1,
+                        outside_municipality=True,
+                        meals_lodging="none",
+                        relocation=True,
+                        dependants=1,
+                        dependent_children=children,
+                    ),
                 ),
             ),
         )
