@@ -44,7 +44,7 @@ class CommissionLevels(BaseModel):
 class CommissionGuarantee(BaseModel):
     """The monthly minimum of the staff paid by commission.
 
-    Commercio art. 217: the fixed part and the commissions must give "una
+    Commercio art. 221: the fixed part and the commissions must give "una
     media mensile [...] superiore almeno del 5% [...] alla paga base
     nazionale conglobata"; the minimum is paid "mensilmente [...] tutte le
     volte che tale minimo, tra stipendio e provvigione, non sia raggiunto".
