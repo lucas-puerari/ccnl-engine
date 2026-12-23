@@ -16,7 +16,7 @@ engine limitation ``mid_month_level_change``).
 from __future__ import annotations
 
 import calendar
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING, NoReturn
@@ -112,9 +112,8 @@ def blended_segments(
     """Return the chain of a month paid by stretches, one chain per share.
 
     Each component sums the one of every stretch times its share, rounded
-    to the cent apart, as the lines of a payslip; a component of the same
-    amount on every stretch keeps that amount whole (:func:`_shared`).  The
-    limitations are those of the last stretch.
+    to the cent apart; one of the same amount on every stretch keeps it
+    whole (:func:`_shared`).  The limitations are those of the last stretch.
 
     Returns:
         The chain of the month.
@@ -125,14 +124,13 @@ def blended_segments(
         for allowance, value in chain.allowances:
             codes[allowance.code] = allowance
             values.setdefault(allowance.code, []).append((value, share))
-    last = parts[-1][0]
     whole = len(parts)
-    return MonthlyPayChain(
+    return replace(
+        parts[-1][0],
         base=_shared([(c.base, s) for c, s in parts], whole),
         seniority=_shared([(c.seniority, s) for c, s in parts], whole),
         allowances=tuple((codes[k], _shared(values[k], whole)) for k in codes),
-        limitations=last.limitations,
-        seniority_excluded_from=last.seniority_excluded_from,
+        seniority_by_category=any(c.seniority_by_category for c, _ in parts),
     )
 
 
@@ -143,7 +141,7 @@ def _shared(pieces: list[tuple[Decimal, Decimal]], whole: int) -> Decimal:
     apart it could lose a cent (31.00 at 7/22, 8/22, 7/22 is 30.99).
 
     Returns:
-        The amount, each piece rounded to the cent apart.
+        The amount, each piece rounded to the cent.
     """
     amounts = {value for value, _ in pieces}
     if len(pieces) == whole and len(amounts) == 1:
@@ -291,10 +289,12 @@ def blended(
         )
         for code in {**old, **new}
     )
-    return MonthlyPayChain(
+    return replace(
+        after,
         base=_shared([(before.base, rest), (after.base, share)], 2),
         seniority=_shared([(before.seniority, rest), (after.seniority, share)], 2),
         allowances=allowances,
-        limitations=after.limitations,
-        seniority_excluded_from=after.seniority_excluded_from,
+        seniority_by_category=(
+            before.seniority_by_category or after.seniority_by_category
+        ),
     )

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING, Protocol
 
@@ -36,7 +36,8 @@ class MonthlyPayChain:
     An allowance flagged ``in_kind`` is the value of a benefit provided in
     kind: it stays out of the cash gross (:attr:`allowances_total`) and
     counts in :attr:`in_kind_total`, until :meth:`for_extra_month` pays it
-    in cash.
+    in cash.  ``seniority_by_category`` marks a seniority left out because it
+    depends on a category the run does not know.
     """
 
     base: Decimal
@@ -44,6 +45,7 @@ class MonthlyPayChain:
     allowances: tuple[tuple[Allowance, Decimal], ...]
     limitations: tuple[str, ...] = ()
     seniority_excluded_from: frozenset[int] = frozenset()
+    seniority_by_category: bool = False
 
     def scaled(self, factor: Decimal) -> MonthlyPayChain:
         """Scale all components by ``factor``.
@@ -51,12 +53,11 @@ class MonthlyPayChain:
         Returns:
             A new chain with every component multiplied by ``factor``.
         """
-        return MonthlyPayChain(
+        return replace(
+            self,
             base=money(self.base * factor),
             seniority=money(self.seniority * factor),
             allowances=tuple((a, money(v * factor)) for a, v in self.allowances),
-            limitations=self.limitations,
-            seniority_excluded_from=self.seniority_excluded_from,
         )
 
     def prorated(self, units: Decimal, divisor: Decimal) -> MonthlyPayChain:
@@ -68,14 +69,13 @@ class MonthlyPayChain:
         Returns:
             A new chain with every component worth ``units / divisor`` of it.
         """
-        return MonthlyPayChain(
+        return replace(
+            self,
             base=money(self.base * units / divisor),
             seniority=money(self.seniority * units / divisor),
             allowances=tuple(
                 (a, money(v * units / divisor)) for a, v in self.allowances
             ),
-            limitations=self.limitations,
-            seniority_excluded_from=self.seniority_excluded_from,
         )
 
     def scaled_for_apprenticeship(
@@ -94,7 +94,8 @@ class MonthlyPayChain:
         Returns:
             A new chain with selectively scaled components.
         """
-        return MonthlyPayChain(
+        return replace(
+            self,
             base=money(self.base * percentage),
             seniority=money(self.seniority * percentage)
             if seniority_scaled
@@ -102,8 +103,6 @@ class MonthlyPayChain:
             allowances=tuple(
                 apprentice_share(a, v, percentage) for a, v in self.allowances
             ),
-            limitations=self.limitations,
-            seniority_excluded_from=self.seniority_excluded_from,
         )
 
     def scaled_for_part_time(self, factor: Decimal) -> MonthlyPayChain:
@@ -118,15 +117,14 @@ class MonthlyPayChain:
         Returns:
             A new chain with selectively scaled components.
         """
-        return MonthlyPayChain(
+        return replace(
+            self,
             base=money(self.base * factor),
             seniority=money(self.seniority * factor),
             allowances=tuple(
                 (a, money(v * factor) if a.part_time_proportionable else v)
                 for a, v in self.allowances
             ),
-            limitations=self.limitations,
-            seniority_excluded_from=self.seniority_excluded_from,
         )
 
     def for_extra_month(self, months_threshold: int) -> MonthlyPayChain:
@@ -158,12 +156,10 @@ class MonthlyPayChain:
             and not (a.in_kind and a.lodging)
         )
         excluded = months_threshold in self.seniority_excluded_from
-        return MonthlyPayChain(
-            base=self.base,
+        return replace(
+            self,
             seniority=_ZERO if excluded else self.seniority,
             allowances=eligible,
-            limitations=self.limitations,
-            seniority_excluded_from=self.seniority_excluded_from,
         )
 
     def for_hire_date(self, hired_on: date | None) -> MonthlyPayChain:
@@ -207,12 +203,9 @@ class MonthlyPayChain:
         kept = tuple((a, v) for a, v in self.allowances if keep(a))
         if len(kept) == len(self.allowances):
             return self
-        return MonthlyPayChain(
-            base=self.base,
-            seniority=self.seniority,
+        return replace(
+            self,
             allowances=kept,
-            limitations=self.limitations,
-            seniority_excluded_from=self.seniority_excluded_from,
         )
 
     @property
