@@ -4988,7 +4988,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "0a040487f209c518627a37752d510c22c756f0ae68d0e487b10adb5b12c48dc0",
+    "source_hash": "e8e9816cb42e9ad352fa4418155b2eb5f2d65066de43d4bf417845fd2c19d614",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -5241,7 +5241,7 @@
               "quote": "(1) Il lavoro straordinario diurno è compensato con la retribuzione ragguagliata ad ore maggiorata del trenta per cento. (2) Il lavoro straordinario notturno è compensato con la retribuzione ragguagliata ad ore maggiorata del sessanta per cento. [...] (4) La maggiorazione per il lavoro straordinario notturno non è cumulabile con la maggiorazione per il lavoro ordinario notturno e la maggiore assorbe la minore. [...] [Art. 220] (1) Al personale che presta la propria opera nelle festività di cui all'articolo 127 è dovuta, oltre alla normale retribuzione, quella per le ore di servizio effettivamente prestate, con la maggiorazione del venti per cento per lavoro festivo."
             },
             "transformation": "The 30% of art. 219 plus the 20% of art. 220 for the overtime of a festività of art. 127: 50%, by the general criterion (worker-favourable reading): c. 4 keeps from adding up only the two premiums for the night. The open-air businesses have the same words (arts. 270 and 271).",
-            "note": "The other reading, the overtime premium alone (30%): ten hours of a level 4 on 15 August 2026 are 128.16 in place of 147.88. On 4 November the 20% is not due (art. 128 c. 2, p. 123): the caller states that overtime as weekday or night overtime. Read on the page images.",
+            "note": "The other reading, the overtime premium alone (30%): ten hours of a level 4 on 15 August 2026 are 128.16 in place of 147.88. On 4 November the 20% is not due (art. 128 c. 2, p. 123): the caller states that overtime as weekday or night overtime. The same on an ordinary Sunday: art. 220 names the holidays of art. 127 only, and art. 126 (p. 122) pays 10% for ordinary work alone. Read on the page images.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5287,7 +5287,7 @@
               "quote": "(1) Il lavoro straordinario diurno è compensato con la retribuzione ragguagliata ad ore maggiorata del trenta per cento. (2) Il lavoro straordinario notturno è compensato con la retribuzione ragguagliata ad ore maggiorata del sessanta per cento. [...] (4) La maggiorazione per il lavoro straordinario notturno non è cumulabile con la maggiorazione per il lavoro ordinario notturno e la maggiore assorbe la minore. [...] [Art. 220] (1) Al personale che presta la propria opera nelle festività di cui all'articolo 127 è dovuta, oltre alla normale retribuzione, quella per le ore di servizio effettivamente prestate, con la maggiorazione del venti per cento per lavoro festivo."
             },
             "transformation": "The 60% of art. 219 plus the 20% of art. 220 for the overtime of a festività of art. 127: 80%, by the general criterion (worker-favourable reading): c. 4 keeps from adding up only the two premiums for the night. The open-air businesses have the same words (arts. 270 and 271).",
-            "note": "The other reading, the overtime premium alone (60%): ten hours of a level 4 on 15 August 2026 are 157.74 in place of 177.46. On 4 November the 20% is not due (art. 128 c. 2, p. 123): the caller states that overtime as weekday or night overtime. Read on the page images.",
+            "note": "The other reading, the overtime premium alone (60%): ten hours of a level 4 on 15 August 2026 are 157.74 in place of 177.46. On 4 November the 20% is not due (art. 128 c. 2, p. 123): the caller states that overtime as weekday or night overtime. The same on an ordinary Sunday: art. 220 names the holidays of art. 127 only, and art. 126 (p. 122) pays 10% for ordinary work alone. Read on the page images.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
