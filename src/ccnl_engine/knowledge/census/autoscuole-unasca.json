@@ -234,11 +234,13 @@
         "section": "Art. 30"
       },
       "discriminant": "withdrawn_license_reassignment",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "When instructor is reassigned after licence withdrawal pay the replacement job level; test no-work unpaid and reassigned scenarios. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine/compensation/change/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_a_licence_withdrawn"
+      ],
+      "remediation": "Art. 30 c. 1: the caller states the level of the other work, or the unpaid days. The TFR of c. 2, on the pay of the level held before, is the one accrued on it."
     },
     {
       "id": "bilateral_funds_employer_contribution",
@@ -284,11 +286,11 @@
         "section": "Art. 36"
       },
       "discriminant": "company_territorial",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
+      "rule": "ccnl/autoscuole-unasca:bonus_pdr",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Accept actual company/territorial performance agreement parameters and variable results; calculate only when applicable and exclude from TFR. Implement calculation and collect a focused pytest node."
+      "remediation": "Art. 36 (p. 37): 'Gli importi di tali erogazioni sono variabili e non predeterminabili': the national text only lets a company or territorial agreement create the premium and sets no amount. One agreed there is a BonusEvent the caller states"
     },
     {
       "id": "cash_allowance_cashier",
@@ -299,11 +301,15 @@
         "section": "Art. 14"
       },
       "discriminant": "cashier",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 5% monthly tabular minimum to responsible cash handlers unless written waiver; exclude from TFR/13th/14th; test both statuses. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#levels[*].fixed_allowances[IND_CASSA]",
+      "calculation": "src/ccnl_engine/compensation/allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_cash_allowance[before]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_cash_allowance[renewal]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_cash_allowance_enters_nothing_else"
+      ],
+      "remediation": "Recheck art. 14 on a renewal: the amounts follow the minimi. A worker exempted in writing from the shortfalls has no role cassiere."
     },
     {
       "id": "fourteenth_month_all",
@@ -368,11 +374,13 @@
         "section": "Artt. 7-8"
       },
       "discriminant": "promotion",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Upgrade level after 3 months for Q/5 or 2 months for other levels (subject to replacement exception); test effective day and payroll. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine/compensation/change/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_level_after_the_promotion"
+      ],
+      "remediation": "Art. 7 c. 3 and art. 8 c. 2: after two months, three for the quadri and level 5, or a year of mixed duties, the new level is the one the caller states from that day."
     },
     {
       "id": "higher_duties_temporary",
@@ -383,11 +391,13 @@
         "section": "Art. 7"
       },
       "discriminant": "temporary",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay difference between levels in tabular minimum and contingency for higher duties or substitutions; test qualifying intervals. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine/compensation/change/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_nine_days_of_higher_duties"
+      ],
+      "remediation": "Recheck art. 7 c. 2 (the difference between the minimi and the contingenza of the two levels) on a renewal."
     },
     {
       "id": "maternity_leave_obligatory",
@@ -501,11 +511,14 @@
         "section": "Art. 42 c. 25"
       },
       "discriminant": "part_time_elastic",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 15% on hours moved beyond agreed schedule under elastic/flexible clause and preserve contractual accruals. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.time_supplements.overtime_bands[OT_ELASTICA_AUMENTO]",
+      "calculation": "src/ccnl_engine/working_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_extra_hours_of_a_part_time[added]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_extra_hours_of_a_part_time[moved]"
+      ],
+      "remediation": "Recheck art. 42 c. 25 on a renewal."
     },
     {
       "id": "overtime_part_time_supplemental",
@@ -516,11 +529,13 @@
         "section": "Art. 42 c. 17"
       },
       "discriminant": "part_time_supplemental",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay hourly base plus inclusive 18% from second weekly supplemental hour up to 30% annual agreed hours; test first-hour distinction. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.time_supplements.overtime_bands[OT_SUPPLEMENTARE_PT]",
+      "calculation": "src/ccnl_engine/working_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_extra_hours_of_a_part_time[supplementary]"
+      ],
+      "remediation": "Recheck art. 42 c. 17: 18% on every hour, no first hour apart."
     },
     {
       "id": "overtime_saturday_five_day",
@@ -565,11 +580,11 @@
         "section": "Art. 20 c. 3"
       },
       "discriminant": "bereavement",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
+      "rule": "ccnl/autoscuole-unasca:paid_leave",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Pay 3 workdays annually, or 4 if travel outside home province; test eligibility and limits. Implement calculation and collect a focused pytest node."
+      "remediation": "Art. 20 c. 3 (p. 20): 'retribuirli per il minimo di 3 giorni lavorativi all'anno ovvero 4 giorni' with a journey out of the province: a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "paid_leave_disability",
@@ -580,11 +595,13 @@
         "section": "Art. 26 cc. 2-3"
       },
       "discriminant": "disability",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Account for paid two hours per day up to age three or three paid days per month afterward; test beneficiary. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules",
+      "calculation": "src/ccnl_engine/absence/insured/permit",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_permits_for_a_disabled_relative"
+      ],
+      "remediation": "Art. 26 c. 3 repeats art. 33 L. 104/1992: INPS pays the days and the employer advances them."
     },
     {
       "id": "paid_leave_marriage",
@@ -595,11 +612,11 @@
         "section": "Art. 20 c. 4"
       },
       "discriminant": "marriage",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
+      "rule": "ccnl/autoscuole-unasca:paid_leave",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Pay 15 calendar days for marriage/civil union, outside annual vacation balance; test. Implement calculation and collect a focused pytest node."
+      "remediation": "Art. 20 c. 4 (p. 21): 'un permesso di giorni 15 di calendario, con decorrenza della retribuzione', out of the ferie: a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "paid_leave_student",
@@ -631,7 +648,7 @@
       "calculation": "not computed",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay 8 annual meeting hours for workers in units up to 15 staff; test headcount. Implement calculation and collect a focused pytest node."
+      "remediation": "Art. 39 c. 1 (p. 39): in a unit of up to fifteen employees each has eight hours a year paid for meetings held outside the working hours, so an extra pay at the hourly quota (71.05 at level 4 in 2026). The run needs an event of paid hours without a premium: OvertimeEvent with multiplier 1 gives the amount and an issue on the multiplier."
     },
     {
       "id": "parental_leave_first_thirty_days",
@@ -659,11 +676,16 @@
         "section": "Art. 35"
       },
       "discriminant": "priamo",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement universal 1% contractual PRIAMO employer quota and conditional PREVILOG rates after employee election, with correct contribution base. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#parameters.employer_funds[PRIAMO]",
+      "calculation": "src/ccnl_engine/fund/universal/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_priamo_owes_one_percent_for_every_worker[4]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_priamo_owes_one_percent_for_every_worker[Q]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_a_member_of_priamo_adds_the_enrolled_rate",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_no_priamo_on_the_fourteenth"
+      ],
+      "remediation": "Recheck art. 35 and the Nota informativa of the fund, which lists 1% and 1.5% for this CCNL and not the 1% for every worker."
     },
     {
       "id": "probation_termination_pay",
@@ -884,11 +906,13 @@
         "section": "Art. 33 c. 8"
       },
       "discriminant": "annual_basis",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute statutory TFR from enumerated minimum, scatti, supplements, contingency, 13th, 14th, quadro function and fixed continuous pay; test inclusion/exclusion. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine/severance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_tfr_base_of_a_quadro"
+      ],
+      "remediation": "Recheck art. 33 c. 8 on a renewal."
     },
     {
       "id": "thirteenth_month_all",
@@ -936,11 +960,14 @@
         "section": "Art. 39"
       },
       "discriminant": "voluntary",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Withhold only on written delegation, minimum 1% of tabular minimum plus contingency; remit and revoke at specified month. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.union_dues",
+      "calculation": "src/ccnl_engine/personal_withholding/union/services.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_union_dues[before]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_elements_text.py::test_the_union_dues[renewal]"
+      ],
+      "remediation": "Recheck art. 39. A higher amount written in the delegation is not modelled."
     },
     {
       "id": "violence_leave_three_months",
@@ -1008,11 +1035,11 @@
         "section": "Art. 6"
       },
       "discriminant": "instructor_2017_cohort",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
+      "rule": "ccnl/autoscuole-unasca:worker_category",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Assign post-2017 professional instructor-teacher hires to level 4 for first 18 months before higher profile level; test threshold. Implement calculation and collect a focused pytest node."
+      "remediation": "Art. 6 (p. 12): the teacher-instructor for professional drivers hired from 1 January 2017 is 'inquadrat[o] per i primi 18 mesi al 4° livello'. A rule on the level, which the caller states, with no amount of its own: level 4 and the level after it are paid by base_salary. The renewal of 18 November 2026 drops the clause"
     },
     {
       "id": "workplace_injury_integration",
@@ -1042,11 +1069,11 @@
         "section": "Art. 23 B c. 7"
       },
       "discriminant": "outside_office_uninsured",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
+      "rule": "ccnl/autoscuole-unasca:workplace_injury",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Provide employer-financed insurance for outside-office impiegati not INAIL insured: death 5 annual global salaries, permanent disability 6. Implement calculation and collect a focused pytest node."
+      "remediation": "Art. 23 B c. 7 (p. 24): an insurance the employer takes out for the impiegati who work outside and are not insured with INAIL, five annual pays for death and six for a permanent disability. The insurer pays it on the event: no run posts it, and the clause sets no premium"
     }
   ]
 }

@@ -34,6 +34,11 @@ from ccnl_engine.fund.contractual.policies import (
     short_fixed_term,
     worked_days,
 )
+from ccnl_engine.fund.universal.rules import (
+    universal_amount,
+    universal_fund,
+    universal_rules,
+)
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.run.models import RunKind
 
@@ -131,8 +136,16 @@ def contractual_run(ctx: RunContext) -> ContractualRun:
     """
     spec = ctx.contract.ccnl.parameters.contractual_fund_contribution
     extra = ctx.run_kind in _EXTRA_KINDS
-    if spec is None or not (_pays_month(ctx) or (extra and spec.extra_months)):
+    if spec is None:
+        return _universal(ctx, extra=extra)
+    if not (_pays_month(ctx) or (extra and spec.extra_months)):
         return _NONE
+    return _by_category(spec, ctx, extra=extra)
+
+
+def _by_category(
+    spec: ContractualFundContribution, ctx: RunContext, *, extra: bool
+) -> ContractualRun:
     category = ctx.worker_category
     if spec.categories is not None and category is None:
         return ContractualRun(issue=_CATEGORY_UNKNOWN)
@@ -143,6 +156,14 @@ def contractual_run(ctx: RunContext) -> ContractualRun:
     if spec.categories and category not in spec.categories:
         return ContractualRun(issue=_UNCOVERED)
     return _by_month(spec, ctx, extra=extra)
+
+
+def _universal(ctx: RunContext, *, extra: bool) -> ContractualRun:
+    fund = universal_fund(ctx.contract.ccnl)
+    if fund is None or not (_pays_month(ctx) or (extra and fund.extra_months)):
+        return _NONE
+    amount = universal_amount(ctx, fund)
+    return _NONE if amount is None else ContractualRun(amount, fund.universal_rate)
 
 
 def _by_month(
@@ -266,8 +287,10 @@ def contractual_rules(ctx: RunContext, prefix: str) -> tuple[Rule, ...]:
     spec = ctx.contract.ccnl.parameters.contractual_fund_contribution
     run = contractual_run(ctx)
     series = run.series
-    if spec is None or series is None:
+    if series is None:
         return ()
+    if spec is None:
+        return universal_rules(ctx, prefix)
     rule = f"{prefix}:contractual_fund_contribution"
     day = ctx.contract.tctx.competence
     read = ((run.key, series), ("not_enrolled", run.not_enrolled))

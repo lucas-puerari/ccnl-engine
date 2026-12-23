@@ -410,6 +410,37 @@
           "The parental leave had the INPS indemnity alone, without the 40% of the monthly pay of the first 30 days of art. 24 c. 6.",
           "Art. 48 grants three months at the last pay, the leave INPS already pays by law: the clause adds nothing of the employer."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-autoscuole-elements",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 7, 8, 14, 20, 23 B, 26, 30, 33, 35, 36, 39 and 42 of the CCNL of 28 February 2023 on the page images (pp. 12-14, 17, 20-21, 24, 30, 34-37, 39, 46-47); Nota informativa of the fund Priamo of 29 October 2026, PDF p. 18.",
+        "independence": "same_process",
+        "checked": [
+          "levels.fixed_allowances",
+          "parameters.employer_funds",
+          "work_rules.union_dues",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          },
+          {
+            "url": "https://www.fondopriamo.it/cms/resource/1422/fondo-priamo-139-nota-informativa-integrale-cda-29102026(1).pdf",
+            "sha256": "97d9ae1b88f2d9265ef743fe05c3fd76bd97cc838f40fadb33eee26d1a94f182"
+          }
+        ],
+        "findings": [
+          "The 1% every employer owes Priamo for every worker was missing, with the 1.50% more of a member.",
+          "The cash allowance, the union dues and the part-time supplements (18% and 15%) were missing: a part-time worker's extra hours stopped the run.",
+          "The divisor of the days without pay (22, 26 on a six-day week) was right but not verified, so an unpaid absence stopped the run: read again on the page image."
+        ]
       }
     ]
   },
@@ -847,6 +878,121 @@
           }
         }
       }
+    ],
+    "employer_funds": [
+      {
+        "code": "PRIAMO",
+        "description": "Priamo - Fondo pensione complementare per i lavoratori addetti ai servizi di trasporto pubblico e dei settori affini",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-02-28",
+              "valid_until": null,
+              "value": "0.0150"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2023-02-28",
+              "valid_until": null,
+              "value": "0.0100"
+            }
+          ]
+        },
+        "universal_rate": {
+          "periods": [
+            {
+              "valid_from": "2023-02-28",
+              "valid_until": null,
+              "value": "0.0100"
+            }
+          ]
+        },
+        "contribution_base": "contractual_minimum",
+        "extra_months": false,
+        "minimum_allowances": [
+          "CONTINGENZA",
+          "IND_FUNZIONE_Q"
+        ],
+        "minimum_seniority": true,
+        "minimum_individual": true,
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "5.16"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "5.16"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "priamo-nota-informativa-2026-10",
+                "title": "Fondo Priamo, Nota informativa integrale, 29 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.fondopriamo.it/cms/resource/1422/fondo-priamo-139-nota-informativa-integrale-cda-29102026(1).pdf",
+                "published_on": "2026-10-29",
+                "sha256": "97d9ae1b88f2d9265ef743fe05c3fd76bd97cc838f40fadb33eee26d1a94f182"
+              },
+              "page": "9",
+              "section": "Scheda 'I costi', Spese di adesione",
+              "quote": "€ 5,16 a carico dell’aderente da versare in unica soluzione all’atto dell’adesione e 5,16 € a carico dell’azienda. Non sono previste spese per le adesioni contrattuali."
+            },
+            "transformation": "Employer 5.16 and worker 5.16, once, in the month the worker joins the fund (PensionFundEnrolment.enrolled_on).",
+            "note": "Art. 35 of the CCNL names no fee. A worker already a member of the fund owes none. valid_from is the first day of the bundled tax year.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-22T20:27:24Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-22T20:27:24Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-22-ai-logistica-trasporto-confetra-priamo-enrolment-fee"
+            }
+          }
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-autoscuole-2023",
+              "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+              "published_on": "2023-02-28",
+              "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+            },
+            "page": "36",
+            "section": "Art. 35 - Previdenza complementare",
+            "quote": "Nel confermare l'accordo del 25 gennaio 2017, con il quale le parti hanno convenuto di aderire al fondo PRIAMO, si istituisce la quota contrattuale in favore di tutti i lavoratori del settore pari all'1%, che per i dipendenti iscritti incrementa la quota già fissata all'1,50%. Resta comunque salva la possibilità per il lavoratore di versare un contributo superiore."
+          },
+          "transformation": "1% of the employer for every worker (universal_rate); 1.50% more for a member who pays at least 1%, so 2.50% in all. The base is 'la retribuzione di cui all'art. 16', the elements of art. 13. The Nota informativa of the fund (29 October 2026, PDF p. 18) lists them for this CCNL: 'retribuzione mensile composta da minimo tabellare, ex indennità di contingenza, scatti di anzianità, superminimi, indennità di funzione per i quadri', at 1% and 1,5%. The EDRs, not listed, stay out. No contribution on the 13th and the 14th, which are not part of the 'retribuzione mensile'. The other reading, 14 payments, would add 1% of two months. The Nota does not name the 1% for every worker. Days without pay do not lower the base, an open point.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T01:51:07Z",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T01:51:07Z",
+            "review_id": "2026-12-23-ai-autoscuole-elements",
+            "effective_from": "2023-02-28"
+          }
+        }
+      }
     ]
   },
   "levels": [
@@ -1093,6 +1239,66 @@
               "effective_from": "2013-08-01"
             }
           }
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Indennità di cassa (art. 14): 5% del minimo tabellare mensile",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": "2021-09-01",
+                "value": "74.42"
+              },
+              {
+                "valid_from": "2021-09-01",
+                "valid_until": "2022-02-01",
+                "value": "76.64"
+              },
+              {
+                "valid_from": "2022-02-01",
+                "valid_until": "2026-11-01",
+                "value": "78.86"
+              },
+              {
+                "valid_from": "2026-11-01",
+                "valid_until": null,
+                "value": "89.23"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "17",
+              "section": "Art. 14 - Indennità di cassa",
+              "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
+            },
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:51:07Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:51:07Z",
+              "review_id": "2026-12-23-ai-autoscuole-elements",
+              "effective_from": "2021-01-01"
+            }
+          }
         }
       ],
       "category": "quadro",
@@ -1325,6 +1531,66 @@
               "verified_at": "2026-12-23T01:28:51Z",
               "review_id": "2026-12-23-ai-autoscuole-2023-clauses",
               "effective_from": "2013-08-01"
+            }
+          }
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Indennità di cassa (art. 14): 5% del minimo tabellare mensile",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": "2021-09-01",
+                "value": "57.93"
+              },
+              {
+                "valid_from": "2021-09-01",
+                "valid_until": "2022-02-01",
+                "value": "59.66"
+              },
+              {
+                "valid_from": "2022-02-01",
+                "valid_until": "2026-11-01",
+                "value": "61.39"
+              },
+              {
+                "valid_from": "2026-11-01",
+                "valid_until": null,
+                "value": "69.48"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "17",
+              "section": "Art. 14 - Indennità di cassa",
+              "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
+            },
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:51:07Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:51:07Z",
+              "review_id": "2026-12-23-ai-autoscuole-elements",
+              "effective_from": "2021-01-01"
             }
           }
         }
@@ -1561,6 +1827,66 @@
               "effective_from": "2013-08-01"
             }
           }
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Indennità di cassa (art. 14): 5% del minimo tabellare mensile",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": "2021-09-01",
+                "value": "49.85"
+              },
+              {
+                "valid_from": "2021-09-01",
+                "valid_until": "2022-02-01",
+                "value": "51.35"
+              },
+              {
+                "valid_from": "2022-02-01",
+                "valid_until": "2026-11-01",
+                "value": "52.85"
+              },
+              {
+                "valid_from": "2026-11-01",
+                "valid_until": null,
+                "value": "59.85"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "17",
+              "section": "Art. 14 - Indennità di cassa",
+              "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
+            },
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:51:07Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:51:07Z",
+              "review_id": "2026-12-23-ai-autoscuole-elements",
+              "effective_from": "2021-01-01"
+            }
+          }
         }
       ],
       "category": "impiegato",
@@ -1793,6 +2119,66 @@
               "verified_at": "2026-12-23T01:28:51Z",
               "review_id": "2026-12-23-ai-autoscuole-2023-clauses",
               "effective_from": "2013-08-01"
+            }
+          }
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Indennità di cassa (art. 14): 5% del minimo tabellare mensile",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": "2021-09-01",
+                "value": "46.57"
+              },
+              {
+                "valid_from": "2021-09-01",
+                "valid_until": "2022-02-01",
+                "value": "47.96"
+              },
+              {
+                "valid_from": "2022-02-01",
+                "valid_until": "2026-11-01",
+                "value": "49.35"
+              },
+              {
+                "valid_from": "2026-11-01",
+                "valid_until": null,
+                "value": "55.83"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "17",
+              "section": "Art. 14 - Indennità di cassa",
+              "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
+            },
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:51:07Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:51:07Z",
+              "review_id": "2026-12-23-ai-autoscuole-elements",
+              "effective_from": "2021-01-01"
             }
           }
         }
@@ -2029,6 +2415,66 @@
               "effective_from": "2013-08-01"
             }
           }
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Indennità di cassa (art. 14): 5% del minimo tabellare mensile",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": "2021-09-01",
+                "value": "44.28"
+              },
+              {
+                "valid_from": "2021-09-01",
+                "valid_until": "2022-02-01",
+                "value": "45.60"
+              },
+              {
+                "valid_from": "2022-02-01",
+                "valid_until": "2026-11-01",
+                "value": "46.92"
+              },
+              {
+                "valid_from": "2026-11-01",
+                "valid_until": null,
+                "value": "53.09"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "17",
+              "section": "Art. 14 - Indennità di cassa",
+              "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
+            },
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:51:07Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:51:07Z",
+              "review_id": "2026-12-23-ai-autoscuole-elements",
+              "effective_from": "2021-01-01"
+            }
+          }
         }
       ],
       "category": "impiegato",
@@ -2263,6 +2709,66 @@
               "effective_from": "2013-08-01"
             }
           }
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Indennità di cassa (art. 14): 5% del minimo tabellare mensile",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": "2021-09-01",
+                "value": "37.21"
+              },
+              {
+                "valid_from": "2021-09-01",
+                "valid_until": "2022-02-01",
+                "value": "38.32"
+              },
+              {
+                "valid_from": "2022-02-01",
+                "valid_until": "2026-11-01",
+                "value": "39.43"
+              },
+              {
+                "valid_from": "2026-11-01",
+                "valid_until": null,
+                "value": "44.62"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "17",
+              "section": "Art. 14 - Indennità di cassa",
+              "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
+            },
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:51:07Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:51:07Z",
+              "review_id": "2026-12-23-ai-autoscuole-elements",
+              "effective_from": "2021-01-01"
+            }
+          }
         }
       ],
       "category": null,
@@ -2395,12 +2901,12 @@
   ],
   "ruleset": {
     "id": "ccnl/autoscuole-unasca",
-    "version": "2026.5",
+    "version": "2026.6",
     "effective_from": "2022-02-01",
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "672344514e217fc0c558194ac63ac2e6941657bc132c94fb709e844ffd818cd3",
+    "source_hash": "ee7481e04fe819151f4dd2394d2d8cc8113746b3eee511bb5e780a07934a8def",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
@@ -3081,7 +3587,142 @@
               "effective_from": "2023-02-28"
             }
           }
+        },
+        {
+          "code": "OT_SUPPLEMENTARE_PT",
+          "description": "Lavoro supplementare a tempo parziale",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-02-28",
+                "valid_until": null,
+                "value": "0.18"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "46",
+              "section": "Art. 42 c. 17",
+              "quote": "Il numero massimo di ore di lavoro supplementare, effettuabili in ragione d'anno è pari al 30% della prestazione concordata e saranno retribuite con la quota oraria della retribuzione globale mensile e la maggiorazione comprensiva degli istituti legali e contrattuali determinata nella misura del 18%"
+            },
+            "transformation": "18% on every hour up to the full-time hours, the share of the other institutes included. The hours beyond 30% of the agreed ones are not allowed: the engine does not count them.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:51:07Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:51:07Z",
+              "review_id": "2026-12-23-ai-autoscuole-elements",
+              "effective_from": "2023-02-28"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_AUMENTO",
+          "description": "Part time: ore aggiunte per clausola elastica, maggiorazione del 15%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-02-28",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "47",
+              "section": "Art. 42 c. 25",
+              "quote": "Per le sole ore prestate a seguito dell'esercizio della variazione o della modifica disposte dall'azienda [...] compete al lavoratore la corresponsione della quota oraria della retribuzione globale mensile maggiorata del 15%, comprensivo dell'incidenza degli istituti contrattuali e legali."
+            },
+            "transformation": "15% on the hours added to the agreed ones.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:51:07Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:51:07Z",
+              "review_id": "2026-12-23-ai-autoscuole-elements",
+              "effective_from": "2023-02-28"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_COLLOCAZIONE",
+          "description": "Part time: ore spostate per clausola flessibile, maggiorazione del 15%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-02-28",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "47",
+              "section": "Art. 42 c. 25",
+              "quote": "Per le sole ore prestate a seguito dell'esercizio della variazione o della modifica disposte dall'azienda [...] compete al lavoratore la corresponsione della quota oraria della retribuzione globale mensile maggiorata del 15%, comprensivo dell'incidenza degli istituti contrattuali e legali."
+            },
+            "transformation": "15% on the hours moved out of the agreed schedule.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:51:07Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:51:07Z",
+              "review_id": "2026-12-23-ai-autoscuole-elements",
+              "effective_from": "2023-02-28"
+            }
+          }
         }
+      ],
+      "hourly_base_excluded": [
+        "IND_CASSA"
       ]
     },
     "capability_basis": {
@@ -3195,61 +3836,91 @@
           "days": 6,
           "method": "by_26",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-autoscuole-2023",
-                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA)",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
                 "kind": "associazione",
                 "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
                 "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
               },
               "page": "16",
               "section": "Art. 13 c. 3",
               "quote": "La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 22, per i lavoratori il cui orario normale è ripartito su 5 giorni, o per 26, in caso di lavoratori il cui orario normale di lavoro è ripartito su 6 giorni."
             },
-            "transformation": "A six-day full-time week divides the monthly pay by 26.",
-            "note": "Scanned PDF: the quote is read from the OCR of the page."
+            "transformation": "A six-day week divides the monthly pay by 26.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:51:07Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:51:07Z",
+              "review_id": "2026-12-23-ai-autoscuole-elements",
+              "effective_from": "2023-02-28"
+            }
           }
         },
         {
           "days": 5,
           "method": "by_22",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-autoscuole-2023",
-                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA)",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
                 "kind": "associazione",
                 "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
                 "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
               },
               "page": "16",
               "section": "Art. 13 c. 3",
               "quote": "La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 22, per i lavoratori il cui orario normale è ripartito su 5 giorni, o per 26, in caso di lavoratori il cui orario normale di lavoro è ripartito su 6 giorni."
             },
-            "transformation": "A five-day week divides by 22, the default.",
-            "note": "Scanned PDF: the quote is read from the OCR of the page."
+            "transformation": "A five-day week divides the monthly pay by 22.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:51:07Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:51:07Z",
+              "review_id": "2026-12-23-ai-autoscuole-elements",
+              "effective_from": "2023-02-28"
+            }
           }
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "ccnl-autoscuole-2023",
-            "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA)",
+            "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
             "kind": "associazione",
             "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "published_on": "2023-02-28",
             "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
           },
           "page": "16",
           "section": "Art. 13 c. 3",
           "quote": "La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 22, per i lavoratori il cui orario normale è ripartito su 5 giorni, o per 26, in caso di lavoratori il cui orario normale di lavoro è ripartito su 6 giorni."
         },
-        "transformation": "The daily pay is the monthly pay over 22 on a five-day week, over 26 on a six-day week (Employment.full_time_week_days).",
-        "note": "Scanned PDF: the quote is read from the OCR of the page."
+        "transformation": "A day without pay takes off the monthly pay over 22 on a five-day week, over 26 on a six-day week (Employment.full_time_week_days).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T01:51:07Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T01:51:07Z",
+          "review_id": "2026-12-23-ai-autoscuole-elements",
+          "effective_from": "2023-02-28"
+        }
       }
     },
     "notice": {
@@ -3742,6 +4413,48 @@
           }
         }
       }
+    },
+    "union_dues": {
+      "rate": {
+        "periods": [
+          {
+            "valid_from": "2023-02-28",
+            "valid_until": null,
+            "value": "0.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-autoscuole-2023",
+                  "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                  "kind": "associazione",
+                  "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                  "published_on": "2023-02-28",
+                  "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+                },
+                "page": "39",
+                "section": "Contributi sindacali, cc. 1, 2 e 4",
+                "quote": "La delega datata e sottoscritta dal lavoratore dovrà indicare il mese di decorrenza e l'importo della trattenuta che non potrà essere inferiore all'1% del minimo tabellare più la ex idennità di contingenza. [...] I contributi trattenuti verranno versati mensilmente dalle aziende all'organizzazione indicata dal lavoratore"
+              },
+              "transformation": "1% of the minimo and of the contingenza, the least the CCNL sets, on the monthly payslips from the month of the delegation (Employment.union_dues_from). A higher amount written in the delegation is not modelled.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T01:51:07Z",
+                "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T01:51:07Z",
+                "review_id": "2026-12-23-ai-autoscuole-elements",
+                "effective_from": "2023-02-28"
+              }
+            }
+          }
+        ]
+      },
+      "payments": 12,
+      "allowances": [
+        "CONTINGENZA"
+      ]
     }
   }
 }
