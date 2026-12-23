@@ -359,8 +359,10 @@ def make_minimal_ccnl(*, app_type: str = "percentage") -> CCNL:
 # ---------------------------------------------------------------------------
 
 #: Employer of 50 employees, the headcount the fixtures assume; the fixtures
-#: leave the INAIL premium out of the employer cost.
+#: leave the INAIL premium out of the employer cost.  24 June is a working day
+#: from 2025 to 2027, so the patron saint pays no Sunday quota.
 EMPLOYER_50 = EmployerProfile(
+    patron_saint_day="06-24",
     provincial_pay_element=False,
     headcount=Headcount(50),
     inail_rate=InailCoverage.NOT_APPLICABLE,

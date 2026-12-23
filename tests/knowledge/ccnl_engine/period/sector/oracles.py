@@ -1569,9 +1569,10 @@ def _imp_june() -> tuple[Pay, ...]:
 #: impiegato above, read on the same Assimpredil ANCE table 2/2026.
 #: Art. 61 (CCNL 19 April 2010, p. 75): a festività on a Sunday pays the
 #: monthly pay over 25; art. 43 (p. 66): 1/25 for 4 November with
-#: November: two in November 2026.
+#: November: two in November 2026.  4 October, in the list of art. 61 from
+#: 2026, falls on a Sunday: 1,982.05 / 25 = 79.28 in October.
 EDILIZIA_IMPIEGATI_YEAR = sector_year(
-    with_sunday_holidays(_imp_year(), 11, 2, 25),
+    with_sunday_holidays(with_sunday_holidays(_imp_year(), 10, 1, 25), 11, 2, 25),
     _INDUSTRIA,
     _FULL_YEAR,
     terminated=False,

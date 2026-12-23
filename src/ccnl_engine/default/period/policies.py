@@ -37,6 +37,9 @@ PERIOD_DEFAULTS: Mapping[str, FieldDefault] = {
         "the indemnity the worker owes has a missing_fact "
         "withheld_from_worker blocker",
     ),
+    "NoticeIndemnityEvent.ended_by_employer": absence_is_fact(
+        "the worker did not work the days left of the notice of a resignation"
+    ),
     "NoticeIndemnityEvent.maternity_leave_ended_on": absence_is_fact(
         "no maternity leave ended shortly before the dismissal"
     ),
