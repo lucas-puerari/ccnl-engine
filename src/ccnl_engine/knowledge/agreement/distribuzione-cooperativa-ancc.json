@@ -675,6 +675,28 @@
           "The carenza was paid at 50% (a note of a web summary, '50% gg 1-3, 75% gg 4-21'): art. 164 c. 5 keeps the normal pay for the first three days.",
           "The 100% to 180 days in the calendar year is confirmed."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-month-of-leave",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The month served in part of the ferie and of the permits: Art. 181 c. 1, PDF p. 195, and the clause of the permits, PDF p. 153 (page images).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.permits.ex_festivita.month_credit",
+          "work_rules.leave_rules.permits.rol.month_credit"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2018/12/CCNL_Cooperazione_2011.pdf",
+            "sha256": "8ecf93f628ae223f3fc7b3b0d39d89e58bf85fa8f067a698ccf93189a09329f0"
+          }
+        ],
+        "findings": [
+          "Art. 181 c. 1 counts as a whole month a fraction of more than 15 days 'a tutti gli effetti contrattuali': the file left it open or asked for a month served whole."
+        ]
       }
     ]
   },
@@ -3546,7 +3568,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
     "verification_status": "unverified",
-    "source_hash": "fe555eeb42637b6a492d5afcade17b65d81f09db7f8582f24736fd67889a5df2",
+    "source_hash": "49a49ecd88f8ca16646f3274a8ee898bddaab87e85d85fb944391ed22ab8c0ee",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4222,7 +4244,7 @@
               "hours": "32"
             }
           ],
-          "month_credit": "whole_month",
+          "month_credit": "more_than_half",
           "week_absorption": [
             {
               "weekly_hours": "38",
@@ -4253,7 +4275,8 @@
               "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-14-ai-permits"
-            }
+            },
+            "transformation": "A fraction of month of more than 15 days counts as a whole month (more_than_half): Art. 181 c. 1 (PDF p. 195): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi computandosi come mese intero le frazioni di mese superiori a 15 giorni.' The clause of the permits (art. 115 c. 5, PDF p. 153) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the clause of the permits is for a year cut short by the 'inizio o cessazione del rapporto di lavoro' ('mese intero di anzianità di servizio'). The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken."
           }
         },
         {
@@ -4269,7 +4292,7 @@
               ]
             }
           ],
-          "month_credit": "whole_month",
+          "month_credit": "more_than_half",
           "week_absorption": [
             {
               "weekly_hours": "38",
@@ -4346,7 +4369,8 @@
               "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-14-ai-permits"
-            }
+            },
+            "transformation": "A fraction of month of more than 15 days counts as a whole month (more_than_half): Art. 181 c. 1 (PDF p. 195): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi computandosi come mese intero le frazioni di mese superiori a 15 giorni.' The clause of the permits (art. 115 c. 5, PDF p. 153) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the clause of the permits is for a year cut short by the 'inizio o cessazione del rapporto di lavoro' ('mese intero di anzianità di servizio'). The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken."
           },
           "extra_hours": [
             {

@@ -6,15 +6,153 @@
       "sha256": "37152685c30627ee755fa5593faee689db76fa42a70b87f30661e9561f40f4ec",
       "version": "Renewal agreement, 22 November 2025",
       "signed_on": "2025-11-22"
+    },
+    {
+      "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+      "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d",
+      "version": "CCNL 22 November 2025, definitive text of 29 July 2026",
+      "signed_on": "2026-07-29"
     }
   ],
   "institutes": [
+    {
+      "id": "apprenticeship",
+      "variant": "notice_at_training_end",
+      "clause": "Apprenticeship annex art. 13, p. 227",
+      "text": 1,
+      "page": 227,
+      "quote": "di 15 giorni decorrente dal termine del contratto medesimo",
+      "requirement_ids": [
+        "apprenticeship_notice_at_training_end"
+      ]
+    },
+    {
+      "id": "disciplinary_fine",
+      "variant": "three_hours_of_minimum",
+      "clause": "Sez. IV Tit. VII art. 8, p. 188",
+      "text": 1,
+      "page": 188,
+      "quote": "multa non superiore a tre ore di retribuzione oraria calcolata sul minimo tabellare",
+      "requirement_ids": [
+        "disciplinary_fine_three_hours_of_minimum"
+      ]
+    },
     {
       "id": "overtime",
       "variant": "exempt_quota",
       "clause": "Art. 7, signed renewal, p. 35: 8% exempt-quota overtime supplement",
       "requirement_ids": [
         "overtime_exempt_quota"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "holiday",
+      "clause": "Sez. IV Tit. III art. 9, pp. 123-124",
+      "text": 1,
+      "page": 124,
+      "quote": "ricorrano nel periodo di assenza dovuta a malattia, gravidanza e puerperio, o ad infortunio compensati con retribuzione ridotta",
+      "requirement_ids": [
+        "sickness_holiday"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "hospital_stay",
+      "clause": "Sez. IV Tit. VI art. 2, p. 160",
+      "text": 1,
+      "page": 160,
+      "quote": "I periodi di ricovero ospedaliero di durata superiore a 10 giorni continuativi sono retribuiti con l’intera retribuzione globale",
+      "requirement_ids": [
+        "sickness_hospital_stay"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "net_integration",
+      "clause": "Sez. IV Tit. VI art. 2, p. 160",
+      "text": 1,
+      "page": 160,
+      "quote": "fino al raggiungimento del normale trattamento economico complessivo netto che avrebbe percepito se avesse lavorato",
+      "requirement_ids": [
+        "sickness_net_integration"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "probation",
+      "clause": "Sez. IV Tit. VI art. 2, p. 160",
+      "text": 1,
+      "page": 160,
+      "quote": "il lavoratore non in prova avrà diritto",
+      "requirement_ids": [
+        "sickness_probation"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "repeated_short_absences",
+      "clause": "Sez. IV Tit. VI art. 2, p. 160",
+      "text": 1,
+      "page": 160,
+      "quote": "quarta assenza: 66% della intera retribuzione globale",
+      "requirement_ids": [
+        "sickness_repeated_short_absences"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "suspended_by_injury",
+      "clause": "Sez. IV Tit. VI art. 1, p. 157",
+      "text": 1,
+      "page": 157,
+      "quote": "infortunio sul lavoro sospende il decorso del preavviso nel caso di licenziamento",
+      "requirement_ids": [
+        "termination_notice_suspended_by_injury"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "apprentice_in_probation",
+      "clause": "Apprenticeship annex art. 10, p. 227",
+      "text": 1,
+      "page": 227,
+      "quote": "infortunio e malattia dell’apprendista non in prova",
+      "requirement_ids": [
+        "workplace_injury_apprentice_in_probation"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "holiday",
+      "clause": "Sez. IV Tit. III art. 9, pp. 123-124",
+      "text": 1,
+      "page": 124,
+      "quote": "integrerà tale trattamento fino a raggiungere per la giornata festiva l’intera retribuzione globale",
+      "requirement_ids": [
+        "workplace_injury_holiday"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "net_top_up",
+      "clause": "Sez. IV Tit. VI art. 1, p. 156",
+      "text": 1,
+      "page": 156,
+      "quote": "una integrazione di quanto egli percepisce",
+      "requirement_ids": [
+        "workplace_injury_net_top_up"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "waiting_days",
+      "clause": "Sez. IV Tit. VI art. 1, p. 156",
+      "text": 1,
+      "page": 156,
+      "quote": "intera retribuzione per la prima giornata nella quale abbandona il lavoro",
+      "requirement_ids": [
+        "workplace_injury_waiting_days"
       ]
     }
   ],

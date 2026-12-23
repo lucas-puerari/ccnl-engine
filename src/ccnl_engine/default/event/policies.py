@@ -9,7 +9,11 @@ from ccnl_engine.default.event.fine.policies import FINE_DEFAULTS
 from ccnl_engine.default.event.fund import FUND_DEFAULTS
 from ccnl_engine.default.event.hardship import HARDSHIP_DEFAULTS
 from ccnl_engine.default.event.leave.policies import LEAVE_DEFAULTS
-from ccnl_engine.default.event.overtime import OVERTIME_DEFAULTS
+from ccnl_engine.default.event.overtime import (
+    FROM_CCNL,
+    OCCASIONAL,
+    OVERTIME_DEFAULTS,
+)
 from ccnl_engine.default.event.parental import PARENTAL_DEFAULTS
 from ccnl_engine.default.event.sickness import SICKNESS_DEFAULTS
 from ccnl_engine.default.event.travel import TRAVEL_DEFAULTS
@@ -24,10 +28,6 @@ __all__ = ["EVENT_DEFAULTS"]
 
 _SERVICE = "chooses the band of a CCNL whose bands differ by the service"
 
-_FROM_CCNL = (
-    "the value the CCNL sets, derived from its sourced rule; where the CCNL "
-    "sets none the engine applies, the event is rejected"
-)
 #: The turns of a supplement event, read only by a band paid per turn.
 _TURNS = "no turns: a band paid per turn (scuola Tabella E1.8) rejects the event"
 _SUPPLEMENT_HOURS = (
@@ -39,24 +39,13 @@ _SUPPLEMENT_HOURS = (
 EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
     **OVERTIME_DEFAULTS,
     "AbsenceEvent.end_date": absence_is_fact("a one-day absence"),
-    "AbsenceEvent.hourly_rate": absence_is_fact(_FROM_CCNL),
+    "AbsenceEvent.hourly_rate": absence_is_fact(FROM_CCNL),
     "AbsenceEvent.reason": absence_is_fact("an unpaid absence"),
     "AbsenceEvent.working_days": absence_is_fact(
         "an absence of hours; a CCNL that deducts whole days then needs the "
         "caller's hourly_rate"
     ),
-    "OvertimeEvent.hourly_rate": absence_is_fact(_FROM_CCNL),
-    "OvertimeEvent.non_occasional": absence_is_fact("occasional overtime"),
-    "OvertimeEvent.banked": absence_is_fact(
-        "no election to bank overtime: pay the ordinary overtime hour and "
-        "its full premium; a rest election must be stated by the caller"
-    ),
-    "OvertimeEvent.weekly_hours_before": absence_is_fact(
-        "unknown preceding hours of the week: threshold-only overtime bands "
-        "cannot be selected without this timesheet fact or a caller multiplier; "
-        "the event is rejected when no unthresholded band applies"
-    ),
-    "NightShiftEvent.supplement_amount": absence_is_fact(_FROM_CCNL),
+    "NightShiftEvent.supplement_amount": absence_is_fact(FROM_CCNL),
     "NightShiftEvent.hours": absence_is_fact(_SUPPLEMENT_HOURS),
     "NightShiftEvent.before_22": absence_is_fact(
         "night hours from 22:00; hours before it are a fact of the timesheet "
@@ -64,11 +53,14 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
     ),
     "NightShiftEvent.shifts": absence_is_fact(_TURNS),
     "NightShiftEvent.service": absence_is_fact(_SERVICE),
-    "HolidayWorkEvent.supplement_amount": absence_is_fact(_FROM_CCNL),
+    "NightShiftEvent.regular": absence_is_fact(OCCASIONAL),
+    "HolidayWorkEvent.supplement_amount": absence_is_fact(FROM_CCNL),
     "HolidayWorkEvent.service": absence_is_fact(_SERVICE),
+    "HolidayWorkEvent.regular": absence_is_fact(OCCASIONAL),
     "HolidayWorkEvent.hours": absence_is_fact(_SUPPLEMENT_HOURS),
     "HolidayWorkEvent.shifts": absence_is_fact(_TURNS),
     "ShiftWorkEvent.shifts": absence_is_fact(_TURNS),
+    "ShiftWorkEvent.regular": absence_is_fact("regular work, as a rota makes it"),
     "HolidayWorkEvent.kind": absence_is_fact(
         "work on a public holiday; a Sunday, rest day or compensatory rest is "
         "a fact of the timesheet the event records"
@@ -81,7 +73,7 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
         "excluding shift workers requires it when deriving its supplement; "
         "other bands do not, regardless of the turn of these particular hours",
     ),
-    "ShiftWorkEvent.supplement_amount": absence_is_fact(_FROM_CCNL),
+    "ShiftWorkEvent.supplement_amount": absence_is_fact(FROM_CCNL),
     "ShiftWorkEvent.hours": absence_is_fact(_SUPPLEMENT_HOURS),
     "ShiftWorkEvent.service": absence_is_fact(
         "read only without supplement_amount, on a CCNL whose shift bands "

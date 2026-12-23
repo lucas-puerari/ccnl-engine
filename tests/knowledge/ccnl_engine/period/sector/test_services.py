@@ -607,7 +607,9 @@ def _period(s: Scenario) -> EmploymentPeriod:
     """
     ended = s.ends_on or (_JUNE_END if s.terminated else None)
     if ended is None:
-        return EmploymentPeriod(s.starts_on)
+        # A sick worker past the probation: some CCNLs pay the sickness after it.
+        probation = s.starts_on if s.sickness else None
+        return EmploymentPeriod(s.starts_on, probation_until=probation)
     return EmploymentPeriod(s.starts_on, ended, TerminationCause.RESIGNATION, False)
 
 

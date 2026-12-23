@@ -1132,7 +1132,8 @@
       "variant": "hotel_tfr_accrual",
       "clause": "Art. 196",
       "requirement_ids": [
-        "severance_hotel_tfr_accrual"
+        "severance_hotel_tfr_accrual",
+        "severance_overtime_and_premiums_in_base"
       ],
       "text": 0,
       "page": 163,
