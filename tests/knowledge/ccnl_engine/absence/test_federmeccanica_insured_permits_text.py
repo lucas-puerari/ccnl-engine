@@ -24,6 +24,7 @@ from ccnl_engine.events import (
     InpsSicknessBase,
     InsuredPermitKind,
     LeaveHours,
+    SicknessEpisode,
 )
 from tests.knowledge.ccnl_engine.federmeccanica_cases import (
     IMPIEGATO,
@@ -34,6 +35,7 @@ from tests.knowledge.ccnl_engine.federmeccanica_cases import (
 
 if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
+    from ccnl_engine.events import WorkEvent
 
 pytestmark = pytest.mark.census("metalmeccanico-federmeccanica")
 
@@ -80,6 +82,30 @@ def test_the_marriage_leave_of_an_operaio_costs_the_employer_less() -> None:
     assert paid(leave, "_abs") == Decimal("666.63")
     assert _net(plain) == Decimal("1818.65")
     assert abs(_net(leave) - _net(plain)) <= Decimal("0.03")
+
+
+@pytest.mark.parametrize(
+    ("event", "less"),
+    [
+        (_WEDDING, "2.94"),
+        (SicknessEpisode("s", date(2026, 9, 7), date(2026, 9, 20)), "1.95"),
+        (SicknessEpisode("s", date(2026, 9, 1), date(2026, 9, 30)), "5.51"),
+    ],
+    ids=["marriage", "sick_fourteen_days", "sick_all_month"],
+)
+def test_the_tax_at_5_percent_is_not_made_up(event: WorkEvent, less: str) -> None:
+    """The employer keeps the net of the contributions, not that of the 5%.
+
+    Of the increase of 53.17 the marriage leave leaves 53.17 x (2,241.07 -
+    666.63) / 2,241.07 = 37.35 at 5%: the other 15.82 is taxed by brackets.
+    The provenance of the marriage leave declares the three amounts.
+    """
+    income = Decimal(28000)
+    worked = run(9, category=OPERAIO, roles=_NONE, income=income)
+    away = run(9, event, category=OPERAIO, roles=_NONE, income=income)
+
+    assert worked.period_net == Decimal("1833.43")
+    assert worked.period_net - away.period_net == Decimal(less)
 
 
 def test_the_marriage_leave_of_an_impiegato_is_the_employer_s() -> None:

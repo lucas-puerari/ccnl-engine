@@ -4511,7 +4511,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "cae8adb0f5ae94817d534d7306f62c97aec1daecbc6f50ae0c9de3ba8caafee3",
+    "source_hash": "8f4b7133277361a7ebaa06c27f9fafd2ba004503e8974a1714af03c81725a82e",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -8511,7 +8511,7 @@
             "section": "Sez. Quarta, Titolo VI, Art. 3 - Congedo matrimoniale",
             "quote": "Durante il periodo di congedo matrimoniale le aziende riconosceranno una integrazione di quanto il lavoratore percepisce in forza di disposizioni legislative e/o di altre norme fino al raggiungimento del normale trattamento economico complessivo netto che il lavoratore avrebbe percepito se avesse lavorato."
           },
-          "transformation": "Fifteen consecutive days, not in the probation, counted as service: the month is paid whole. For an operaio INPS owes seven days of it, free of contributions, and the employer pays what keeps the net pay of a month worked; an impiegato is paid whole by the employer.",
+          "transformation": "Fifteen consecutive days, not in the probation, counted as service: the month is paid whole. For an operaio INPS owes seven days of it, free of contributions, and the employer pays what keeps the net pay of a month worked; an impiegato is paid whole by the employer. The net pay is measured on the contributions alone. The 5% of L. 199/2025 on the renewal increase holds only for the part of the pay the employer bears, so a worker entitled to it nets less: 2.94 for a C3 operaio with one scatto in September 2026 (1,830.49 against 1,833.43). Other reading: the employer makes up this tax too, 2.94 more. The top-up of a sickness has the same net basis and the same question: 1.95 for the 14 days from 7 to 20 September 2026, same worker, 5.51 for the whole month.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
