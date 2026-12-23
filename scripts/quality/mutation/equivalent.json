@@ -11,6 +11,10 @@
     "ccnl_engine.extra_month.liquidation.services.x_settlement_issues__mutmut_27": "get(...) without a default returns None for a missing key: the `not settled` guard treats None and () alike, and settled is read nowhere else on that path.",
     "ccnl_engine.extra_month.settlement.services.x_settle_extra_months__mutmut_86": "sum() without the Decimal start: the function has returned early when due is empty, and int 0 plus a Decimal is the same Decimal.",
     "ccnl_engine.extra_month.settlement.services.x_settle_extra_months__mutmut_92": "sum() without the Decimal start: the function has returned early when due is empty, and int 0 plus a Decimal is the same Decimal.",
+    "ccnl_engine.fund.health.rules.x__hourly_base__mutmut_8": "sum() without the start Decimal(0) starts from the int 0: 0 + x is x for every Decimal, and an empty sum gives 0, which added to the Decimal pay leaves it as it is, so the base is the same number.",
+    "ccnl_engine.fund.health.rules.x_fund_rate_base__mutmut_23": "sum() without the start Decimal(0) starts from the int 0: 0 + x is x for every Decimal, and an empty sum gives 0, which added to the Decimal pay leaves it as it is, so the base is the same number.",
+    "ccnl_engine.fund.health.rules.x_fund_rate_base__mutmut_38": "sum() without the start Decimal(0) starts from the int 0: 0 + x is x for every Decimal, and an empty sum gives 0, which added to the Decimal pay leaves it as it is, so the base is the same number.",
+    "ccnl_engine.fund.health.rules.x_fund_rate_base__mutmut_9": "sum() without the start Decimal(0) starts from the int 0: 0 + x is x for every Decimal, and an empty sum gives 0, which added to the Decimal pay leaves it as it is, so the base is the same number.",
     "ccnl_engine.tax_credit.trattamento_integrativo.rules.x__period_amount__mutmut_27": "money(tratt_due / remaining) with remaining == 1 is money(tratt_due): skipping the branch for one slot left changes no amount."
   }
 }

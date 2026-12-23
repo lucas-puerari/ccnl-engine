@@ -128,11 +128,14 @@ def test_the_shares_of_bolzano() -> None:
 @pytest.mark.census("commercio-confcommercio")
 @pytest.mark.parametrize(
     ("code", "expected"),
-    [(_LAZIO, ("21.38", "1.78")), (_NATIONAL, ("23.78", "1.98"))],
+    [(_LAZIO, ("21.38", "1.78")), (_NATIONAL, ("24.01", "2.00"))],
     ids=["lazio", "gross-pay"],
 )
 def test_the_base_of_lazio(code: str, expected: tuple[str, str]) -> None:
-    """The superminimo is in the gross pay and not in the base of Lazio."""
+    """The superminimo is in the gross pay and not in the base of Lazio.
+
+    1,981.68 and the 19.00 owed for Sanimpresa, not paid: 2,000.68 x 1.2%.
+    """
     superminimo = IndividualElement(
         "superminimo", Decimal(200), absorbable=True, as_of=date(2026, 1, 1)
     )
