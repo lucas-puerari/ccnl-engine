@@ -30,11 +30,13 @@ from ccnl_engine.pay_item.models import (
     TaxCreditItem,
     TaxRefundItem,
     TfrAccrualItem,
+    TfrAdvanceItem,
     TfrSettlementItem,
     TravelAllowanceItem,
     WelfareItem,
     WorkInjuryItem,
 )
+from ccnl_engine.pay_item.presence.models import PresenceWorkEarning
 from ccnl_engine.pay_item.selection.policies import (
     CompetencePeriod,
     ContributionTreatment,
@@ -70,6 +72,7 @@ __all__ = [
     "PayItem",
     "PayItemPolicy",
     "PolicyDecision",
+    "PresenceWorkEarning",
     "ProductivityBonusEarning",
     "PublicTfrReduction",
     "RaccordoElementEarning",
@@ -81,6 +84,7 @@ __all__ = [
     "TaxRefundItem",
     "TaxTreatment",
     "TfrAccrualItem",
+    "TfrAdvanceItem",
     "TfrSettlementItem",
     "TfrTreatment",
     "TravelAllowanceItem",

@@ -60,12 +60,14 @@ from ccnl_engine.event.facade import (
     ParentalLeaveEvent,
     PaternityLeaveEvent,
     PollingDutyEvent,
+    PresenceWorkEvent,
     ShiftWorkEvent,
     SickLeaveEvent,
     SicknessEpisode,
     StandbyEvent,
     StudyPermitEvent,
     TerminationTFREvent,
+    TfrAdvanceEvent,
     TrainingHoursEvent,
     TravelAllowanceEvent,
     WelfareEvent,
@@ -85,6 +87,7 @@ from ccnl_engine.sickness.handlers import (
 from ccnl_engine.termination.handlers import (
     _handle_bilateral_fund,
     _handle_termination_tfr,
+    _handle_tfr_advance,
 )
 from ccnl_engine.termination.notice.handlers import _handle_notice_indemnity
 from ccnl_engine.variable_pay.arrears.handlers import _handle_arrears
@@ -95,6 +98,7 @@ from ccnl_engine.variable_pay.benefit.handlers import (
 from ccnl_engine.variable_pay.travel.handlers import _handle_travel_allowance
 from ccnl_engine.working_time.availability.handlers import _handle_availability
 from ccnl_engine.working_time.handlers import _handle_standard
+from ccnl_engine.working_time.presence.handlers import _handle_presence_work
 from ccnl_engine.working_time.standby.handlers import _handle_standby
 from ccnl_engine.working_time.training.handlers import _handle_training_hours
 
@@ -109,6 +113,7 @@ _HANDLER_REGISTRY: dict[type, _EventHandlerFn] = {
     ShiftWorkEvent: _handle_standard,
     StandbyEvent: _handle_standby,
     IntermittentAvailabilityEvent: _handle_availability,
+    PresenceWorkEvent: _handle_presence_work,
     AbsenceEvent: _handle_standard,
     SickLeaveEvent: _handle_standard,
     BonusEvent: _handle_standard,
@@ -118,6 +123,7 @@ _HANDLER_REGISTRY: dict[type, _EventHandlerFn] = {
     ArrearsEvent: _handle_arrears,
     BilateralFundEvent: _handle_bilateral_fund,
     TerminationTFREvent: _handle_termination_tfr,
+    TfrAdvanceEvent: _handle_tfr_advance,
     SicknessEpisode: _handle_sickness_episode,
     LeaveTakenEvent: _handle_leave_taken,
     FlexibilityWeekEvent: _handle_flexibility_week,

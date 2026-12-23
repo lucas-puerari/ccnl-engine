@@ -209,7 +209,15 @@ _NOT_EXERCISED: dict[str, str] = {
     "FixedTerm.peak_period": (
         "an unknown cause takes the new-hire ramp and marks the leave balance "
         "inexact, without an issue to compare; "
-        "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py shows it"
+        "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py shows it; "
+        "the notice on who pays an INPS indemnity does not block; "
+        "tests/knowledge/ccnl_engine/sickness/test_turismo_inps_indemnity_text.py "
+        "shows it"
+    ),
+    "SicknessEpisode.has_dependants": (
+        "the notice of a hospital stay does not block, so no fact is required; "
+        "tests/knowledge/ccnl_engine/sickness/test_turismo_inps_indemnity_text.py "
+        "shows it"
     ),
     "FixedTerm.term_ends_on": (
         "read only on the early end of a fixed-term contract of a CCNL that "
@@ -227,13 +235,7 @@ _NOT_EXERCISED: dict[str, str] = {
         "tests/mutation/ccnl_engine/compensation/fixed_term/test_additional_element.py "
         "shows it"
     ),
-    "PeriodFacts.commission_average": (
-        "an extra month of a commission level raises MissingRequiredFactError "
-        "without it: no result to compare; "
-        "tests/knowledge/ccnl_engine/compensation/test_sales_commissions.py "
-        "shows it"
-    ),
-    "PeriodFacts.commission_fixed_part": (
+    "CommissionFacts.fixed_part": (
         "a month with commissions of Commercio raises MissingRequiredFactError "
         "without it: no result to compare; "
         "tests/mutation/ccnl_engine/variable_pay/commission/test_guarantee.py "
@@ -297,6 +299,12 @@ _NOT_EXERCISED: dict[str, str] = {
         "sourced basis for the residual leave (Commercio), not the Concia D2 "
         "of the cases; tests/mutation/ccnl_engine/leave/settlement shows "
         "its missing_fact"
+    ),
+    "EmploymentPeriod.recover_excess_ferie": (
+        "read only by the run that closes an employment with ferie taken "
+        "beyond the accrual, under a CCNL that lets the employer withhold "
+        "them (Autoscuole); tests/knowledge/ccnl_engine/leave/"
+        "test_autoscuole_excess_text.py shows its missing_fact"
     ),
 }
 

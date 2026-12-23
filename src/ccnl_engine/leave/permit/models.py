@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.leave.permit.absorption import WeekAbsorption
 from ccnl_engine.leave.permit.ramp import NewHireRamp, RampStep, check_steps
+from ccnl_engine.leave.permit.seniority.rules import SeniorityHours
 from ccnl_engine.leave.permit.supplements import PermitExtraHours, PermitRaise
 from ccnl_engine.leave.types import LeaveBucket, MonthCredit
 from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
@@ -19,6 +20,7 @@ __all__ = [
     "PermitHours",
     "PermitRaise",
     "PermitRules",
+    "SeniorityHours",
     "WeekAbsorption",
 ]
 
@@ -84,6 +86,8 @@ class PermitRules(BaseModel):
         week_absorption: Hours a shorter full-time week absorbs, by week.
         extra_hours: Dated, sector- or worker-shift-specific hours added to
             the base entitlement, never replacing it.
+        seniority_hours: Hours added from a length of service, by tier (the
+            highest reached applies).
         raises: Figures the base entitlement is raised to for the holders of
             a role (Turismo art. 114 c. 5: 116 hours).
         patron_day: Whether the yearly hours accrue whole on the patron
@@ -91,6 +95,15 @@ class PermitRules(BaseModel):
             (Logistica art. 60 c. 7: "matureranno al momento della
             festività"), instead of a twelfth a month; the hours of any
             other employer accrue nothing.
+        abolished_festivities: Whether a quarter of the yearly hours accrues
+            on the day of each of the four festivities L. 54/1977 abolished
+            (Terme art. 32), instead of a twelfth a month.
+        absences_by_day: Whether an absence without pay takes off its share
+            of the working days of the month, the month rule holding for the
+            hires and the exits alone (Terme art. 18 4) III: "I riposi di cui
+            sopra non matureranno per i periodi di assenza [...] senza
+            diritto a retribuzione"); ``False`` applies the month rule to
+            the absences too.
         excluded_roles: Roles (``Employment.roles``) whose holders accrue
             none of the hours (Chimica art. 13 A: the reductions go to the
             "lavoratori giornalieri e turnisti non a ciclo continuo").
@@ -109,8 +122,11 @@ class PermitRules(BaseModel):
     day_hours: Decimal | None = Field(default=None, gt=_ZERO)
     week_absorption: tuple[WeekAbsorption, ...] = ()
     extra_hours: tuple[PermitExtraHours, ...] = ()
+    seniority_hours: tuple[SeniorityHours, ...] = ()
     raises: tuple[PermitRaise, ...] = ()
     patron_day: bool = False
+    abolished_festivities: bool = False
+    absences_by_day: bool = False
     excluded_roles: tuple[str, ...] = ()
     provenance: RuleProvenance | None = None
 

@@ -170,7 +170,7 @@
       },
       {
         "kind": "simplification",
-        "text": "ANNUAL MINIMI: the minimi of the CCNL are updated every year from 1 January by the Commissione nazionale (Art. 38, ISTAT variation of the consumer prices); the bundle holds the table of 2026. From 1 January 2027 the amounts are those of 2026 until the 2027 table is published and added, so a 2027 run is not payable.",
+        "text": "ANNUAL MINIMI: the minimi of the CCNL are updated every year from 1 January by the Commissione nazionale (Art. 38, ISTAT variation of the consumer prices); the bundle holds the table of 2026. From 1 January 2027 the amounts are those of 2026 until the 2027 table is published and added, so a 2027 run is not payable. The hourly values of work_rules.presence_work (Tabella C, art. 11 c. 2) are those of the 2026 table too.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -179,7 +179,7 @@
             "trigger": "run",
             "effective_from": "2027-01-01"
           },
-          "remediation": "Add the minimi of 2027 set by the Commissione nazionale with their source, then remove this note.",
+          "remediation": "Add the minimi of 2027 set by the Commissione nazionale with their source, and the 2027 hourly values of Tabella C in work_rules.presence_work, then remove this note.",
           "status": "awaiting_publication",
           "awaited": {
             "publication": "The minimi of 2027 set by the Commissione nazionale per l'aggiornamento retributivo (art. 38, convened by the Ministero del Lavoro by 20 December 2026) on the ISTAT change of the consumer prices at 30 November 2026, in force from 1 January 2027",
@@ -218,7 +218,7 @@
       },
       {
         "kind": "info",
-        "text": "NIGHT CARE AND RELIEF (Arts. 10, 11, 14 c. 9; Tabelle D, E, G): levels BS_NOTTE, CS_NOTTE and DS_NOTTE (night assistance, 20-8), PRESENZA_NOTTE (night presence, 21-8) and CS_RIPOSI, DS_RIPOSI (cover of the rests of the full-time carers, paid by the hour). The night levels have monthly values: state the conventional weekly hours, 48 and 30 (eight and five a day on six days); the 20% of night work does not apply to them (Art. 14 c. 6). The work asked for in a night of presence (Art. 11 c. 2, Tabella C) is not computed."
+        "text": "NIGHT CARE AND RELIEF (Arts. 10, 11, 14 c. 9; Tabelle D, E, G): levels BS_NOTTE, CS_NOTTE and DS_NOTTE (night assistance, 20-8), PRESENZA_NOTTE (night presence, 21-8) and CS_RIPOSI, DS_RIPOSI (cover of the rests of the full-time carers, paid by the hour). The night levels have monthly values: state the conventional weekly hours, 48 and 30 (eight and five a day on six days); the 20% of night work does not apply to them (Art. 14 c. 6)."
       },
       {
         "kind": "info",
@@ -231,6 +231,14 @@
       {
         "kind": "info",
         "text": "TAXES OF THE TFR: the household is not a withholding agent (D.P.R. 600/1973 art. 23), so the settlement is paid without the separate tax and without the 17% on the revaluations, which the worker settles with the tax return (D.Lgs. 47/2000 art. 11 c. 4). The tfr_revaluation decision gives the 17% on the revaluation of the year as worker_substitute_tax, for information; the 17% on the revaluations of the earlier years and the separate tax are not computed."
+      },
+      {
+        "kind": "info",
+        "text": "TFR (Art. 41): a TfrAdvanceEvent pays an advance of c. 2, takes it off the settlement of the year, revalues it up to its payment (a month counts from its 15th day), and reports one above 70% of the TFR accrued or a second one in the year."
+      },
+      {
+        "kind": "info",
+        "text": "WORK IN A PRESENCE (Art. 11 c. 2): a PresenceWorkEvent on level PRESENZA_NOTTE pays the hours of other work at Tabella C, by the level of that work, plus 20% between 22 and 6, or 60% on a Sunday or a holiday; an OvertimeEvent on that level is rejected. The hours of contribution of such work (Art. 11 c. 3) are stated with the others in contributable_hours. Not computed: the unpaid rest of the next day after Sunday work (Art. 13 c. 4), which changes no amount of the run."
       }
     ]
   },
@@ -2460,7 +2468,7 @@
                 "section": "Art. 11 cc. 1 and 3; Tabella E (livello unico, valori mensili): 811.09",
                 "quote": "Al personale assunto esclusivamente per garantire la presenza notturna, sarà corrisposta la retribuzione prevista dalla tabella E allegata al presente contratto, qualora la durata della presenza stessa sia interamente ricompresa tra le ore 21.00 e le ore 8.00"
               },
-              "transformation": "A monthly value whatever the nights' hours within the span. The conventional hours are five a day (c. 3), 30 a week on six days: state 30 as weekly hours, more are rejected. Open reading: art. 11 c. 3 sets them for the contributions of art. 54 alone; here they are also the ceiling of the weekly hours and the hours of the hourly pay. The other work asked for in the night is paid apart by Tabella C (c. 2) and is not computed.",
+              "transformation": "A monthly value whatever the nights' hours within the span. The conventional hours are five a day (c. 3), 30 a week on six days: state 30 as weekly hours, more are rejected. Open reading: art. 11 c. 3 sets them for the contributions of art. 54 alone; here they are also the ceiling of the weekly hours and the hours of the hourly pay. The other work asked for in the night is paid apart by Tabella C (c. 2): work_rules.presence_work.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -2494,7 +2502,7 @@
           "section": "Art. 11 cc. 1 and 3; Tabella E (livello unico, valori mensili): 811.09",
           "quote": "Al personale assunto esclusivamente per garantire la presenza notturna, sarà corrisposta la retribuzione prevista dalla tabella E allegata al presente contratto, qualora la durata della presenza stessa sia interamente ricompresa tra le ore 21.00 e le ore 8.00"
         },
-        "transformation": "A monthly value whatever the nights' hours within the span. The conventional hours are five a day (c. 3), 30 a week on six days: state 30 as weekly hours, more are rejected. Open reading: art. 11 c. 3 sets them for the contributions of art. 54 alone; here they are also the ceiling of the weekly hours and the hours of the hourly pay. The other work asked for in the night is paid apart by Tabella C (c. 2) and is not computed.",
+        "transformation": "A monthly value whatever the nights' hours within the span. The conventional hours are five a day (c. 3), 30 a week on six days: state 30 as weekly hours, more are rejected. Open reading: art. 11 c. 3 sets them for the contributions of art. 54 alone; here they are also the ceiling of the weekly hours and the hours of the hourly pay. The other work asked for in the night is paid apart by Tabella C (c. 2): work_rules.presence_work.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -2938,7 +2946,7 @@
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "131ccb2bdda46e423de0f800980d8cf3344383e249e2907ae6da720174729ba1",
+    "source_hash": "f2366395bdf1e387d5e8bb0a2e0914c104094301c3934c13ad08344aa42412fb",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },
@@ -4023,6 +4031,145 @@
         "max_days": 15
       }
     },
+    "tfr_advance": {
+      "max_share": "0.70",
+      "once_a_year": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-lavoro-domestico-2025-10-28",
+            "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+            "kind": "associazione",
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "published_on": "2025-10-28",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          },
+          "page": "47",
+          "section": "Art. 41 c. 2 - Trattamento di fine rapporto (T.F.R.)",
+          "quote": "2. I datori di lavoro anticiperanno, a richiesta del lavoratore e per non più di una volta all'anno, il T.F.R. nella misura massima del 70% di quanto maturato."
+        },
+        "transformation": "70% = 0.70 of the TFR accrued; one request a year. The clause bounds what the worker may demand: an advance the employer agrees to pay beyond it is paid with a notice, and only one above the TFR accrued is refused. 'Quanto maturato' is the fund at 31 December of the year before plus the quotas of the year, the run's own included, less the advances of the year, without the revaluation, which accrues at 31 December or at the end (art. 2120 cc. 4-5 c.c.); the year is the calendar year. Open reading: the text does not say how the revaluation of the year treats an advance. Under the general criterion of the maintainer for an ambiguous clause, the reading favourable to the worker, not a decision on this clause, an advance is revalued up to its payment and not after, at the rate of an employment ended that day (a month counts from its 15th day, art. 2120 c. 5 c.c., so 700 EUR paid on 10 January get none and from the 15th 2.54 EUR): art. 41 c. 1 has the 1,5% 'mensilmente riproporzionato' and art. 2120 c. 9 c.c. takes the advance off 'a tutti gli effetti', which it can only do from the day it is paid. On level BS convivente, a fund of 1000 EUR, 700 paid in January 2026 and the end on 31 March: 6.85 EUR. The other readings: 4.31, the advance off the fund from 1 January; 5.65, the same with the advance taken first from the quota of January.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T05:18:50Z",
+          "effective_from": "2025-11-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T05:18:50Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-domestic-tfr-advance"
+        }
+      }
+    },
+    "presence_work": {
+      "presence_levels": [
+        "PRESENZA_NOTTE"
+      ],
+      "hourly_rates": {
+        "A": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "6.51"
+            }
+          ]
+        },
+        "AS": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "6.76"
+            }
+          ]
+        },
+        "B": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "7.01"
+            }
+          ]
+        },
+        "BS": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "7.45"
+            }
+          ]
+        },
+        "C": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "7.86"
+            }
+          ]
+        },
+        "CS": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "8.30"
+            }
+          ]
+        },
+        "D": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "9.57"
+            }
+          ]
+        },
+        "DS": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "9.97"
+            }
+          ]
+        }
+      },
+      "night_rate": "0.20",
+      "rest_day_or_holiday_rate": "0.60",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-lavoro-domestico-2025-10-28",
+            "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+            "kind": "associazione",
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "published_on": "2025-10-28",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          },
+          "page": "22, 23, 26, 28, 59",
+          "section": "Art. 11 c. 2; Tabella C; premiums of Arts. 14 c. 6, 13 c. 4 and 16 c. 3",
+          "quote": "Qualora venissero richieste al lavoratore prestazioni diverse dalla presenza, queste non saranno considerate lavoro straordinario, bensì retribuite aggiuntivamente sulla base delle retribuzioni previste per i lavoratori non conviventi, come da tabella C allegata al presente contratto, con le eventuali maggiorazioni contrattuali e limitatamente al tempo effettivamente impiegato."
+        },
+        "transformation": "The hourly values of Tabella C at the level of the work done, without the seniority increments of the worker, which the table does not hold. 20% (art. 14 c. 6) on the hours between 22 and 6; 60% on those of a Sunday rest (art. 13 c. 4) or of a holiday (art. 16 c. 3), in place of the 20%: no clause adds the two up. Open reading: art. 11 c. 2 does not name 'le eventuali maggiorazioni contrattuali', and art. 14 c. 6 opens with 'Salvo quanto previsto per i rapporti di cui ai precedenti artt. 10 e 11'. The reading favourable to the worker is taken and the 20% is paid: a presence is at night by definition, so without it those words would keep little content. Two hours at level BS between 22 and 6 are 17.88 EUR, 14.90 without the premium; on a Sunday or a holiday 23.84. The pay is in the TFR base: art. 41 c. 1 (p. 47) takes 'l'ammontare delle retribuzioni percepite nell'anno'.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T09:58:47Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T09:58:47Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-domestic-presence-work"
+        }
+      }
+    },
     "supplement_tfr": {
       "overtime": "included",
       "premiums": "included",
@@ -4041,14 +4188,14 @@
           "section": "Art. 41 c. 1 - Trattamento di fine rapporto (T.F.R.)",
           "quote": "il lavoratore ha diritto a un trattamento di fine rapporto (T.F.R.) determinato, a norma della legge 29 maggio 1982, n. 297, sull'ammontare delle retribuzioni percepite nell'anno, comprensive del valore convenzionale di vitto e alloggio: il totale è diviso per 13,5"
         },
-        "transformation": "The clause takes the whole pay received in the year and leaves nothing out, so overtime and premiums are in the base whether regular or not. Open reading: 'a norma della legge 29 maggio 1982, n. 297' could bring in the 'a titolo non occasionale' of art. 2120 c. 2 c.c., which would keep the occasional ones out; art. 2120 c. 2 gives way to a different provision of the CCNL, and the reading favourable to the worker is taken.",
+        "transformation": "The clause takes the whole pay received in the year and leaves nothing out, so overtime and premiums are in the base whether regular or not. Open reading: 'a norma della legge 29 maggio 1982, n. 297' could bring in the 'a titolo non occasionale' of art. 2120 c. 2 c.c., which would keep the occasional ones out; art. 2120 c. 2 gives way to a different provision of the CCNL, and the reading favourable to the worker is taken. A month at level BS with ten hours of Sunday overtime (119.20 EUR) accrues 104.48 EUR of TFR, 95.65 under the other reading.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T08:26:01Z",
+          "extraction_timestamp": "2026-12-23T11:36:27Z",
           "effective_from": "2025-11-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T08:26:01Z",
+          "verified_at": "2026-12-23T11:36:27Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-domestic-supplement-tfr"
         }
@@ -4574,6 +4721,51 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-domestic-tfr-advance",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The advance on the TFR of art. 41 c. 2, against the signed CCNL of 28 October 2025 (PDF p. 47) and art. 2120 c.c. on Normattiva.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          }
+        ],
+        "findings": [
+          "Open: the text does not say how the revaluation of the year treats an advance; the general criterion favourable to the worker gives it the months before its payment."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.tfr_advance",
+          "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-domestic-presence-work",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The work asked for in a night of presence: arts. 11 c. 2, 13 c. 4, 14 c. 6 and 16 c. 3 and Tabella C of the signed CCNL of 28 October 2025 (PDF pp. 22, 23, 26, 28 and 59).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          }
+        ],
+        "findings": [
+          "The work was not computed: an OvertimeEvent on level PRESENZA_NOTTE paid it at the pay of the presence with the premiums of overtime, outside the TFR, against art. 11 c. 2.",
+          "Open: the text does not name the premiums due; the reading favourable to the worker pays the 20% of the hours between 22 and 6 (17.88 EUR for two hours at level BS, 14.90 without it)."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.presence_work",
+          "coverage.notes"
+        ]
+      },
+      {
         "id": "2026-12-23-ai-domestic-supplement-tfr",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -4591,7 +4783,8 @@
         ],
         "independence": "same_process",
         "checked": [
-          "work_rules.supplement_tfr"
+          "work_rules.supplement_tfr",
+          "coverage.notes"
         ]
       }
     ],

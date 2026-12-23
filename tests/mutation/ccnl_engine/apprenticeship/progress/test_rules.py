@@ -10,6 +10,7 @@ import pytest
 from ccnl_engine.apprenticeship.progress.rules import in_second_half, request_half
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.apprentice.inputs import Apprentice, ApprenticeshipProgramme
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.inputs import Permanent
 
 if TYPE_CHECKING:
@@ -78,3 +79,17 @@ def test_a_professionalising_apprentice_has_a_half() -> None:
     request = SimpleNamespace(contract_type=contract, level_code="4", category=None)
 
     assert request_half(_COMMERCIO, cast("PeriodCalculationRequest", request)) is True
+
+
+@pytest.mark.parametrize("category", [WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO])
+@pytest.mark.parametrize(("months", "expected"), [(5, False), (6, True)])
+def test_the_category_picks_the_track(
+    category: WorkerCategory, months: int, *, expected: bool
+) -> None:
+    """Consorzi agricoli level 6 has a track for each category, 12 months long."""
+    ccnl = load_ccnl("cooperative-consorzi-agricoli")
+    contract = Apprentice(months_elapsed=months)
+    request = SimpleNamespace(contract_type=contract, level_code="6", category=category)
+
+    assert in_second_half(ccnl, "6", contract, category) is expected
+    assert request_half(ccnl, cast("PeriodCalculationRequest", request)) is expected

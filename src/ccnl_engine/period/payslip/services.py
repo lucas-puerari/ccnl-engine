@@ -19,6 +19,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.calendar.payment.models import PaymentId
 from ccnl_engine.errors import InvalidInputError, OutOfScopeError
 from ccnl_engine.ledger.models import AccountKind
+from ccnl_engine.pay_item.facade import LeaveSettlementItem
 from ccnl_engine.pay_item.services import _sum_ledger
 from ccnl_engine.reconciliation.types import RunFacts
 from ccnl_engine.run.models import run_identifier
@@ -26,12 +27,14 @@ from ccnl_engine.run.models import run_identifier
 if TYPE_CHECKING:
     from ccnl_engine.extra_month.models import ExtraMonthAccrual
     from ccnl_engine.ledger.models import LedgerEntry
+    from ccnl_engine.pay_item.facade import PayItem
     from ccnl_engine.period.requests import PeriodCalculationRequest
     from ccnl_engine.period.results import PeriodResult
     from ccnl_engine.sector.models import YearRules
 
 __all__ = [
     "check_absences_within_pay",
+    "check_excess_leave_within_pay",
     "check_net_covered",
     "resolve_payment",
     "run_facts",
@@ -99,9 +102,49 @@ def check_absences_within_pay(
         )
     msg = (
         f"unpaid absences deduct {deducted}, more than the pay of the "
-        f"run ({period_pay}): check the absence hours and hourly rate"
+        f"run ({period_pay}): check the absence hours and hourly rate; a month "
+        "without any work or pay needs no rate, state AbsenceEvent.no_pay_due "
+        "and leave hourly_rate out"
     )
     raise InvalidInputError(msg, feature=_FEATURE)
+
+
+def check_excess_leave_within_pay(
+    items: tuple[PayItem, ...], period_pay: Decimal
+) -> None:
+    """Reject ferie taken in excess withheld for more than the pay of the run.
+
+    Args:
+        items: Pay items of the run.
+        period_pay: Pay of the run subject to INPS, the withholding taken off.
+
+    Raises:
+        OutOfScopeError: When the pay left is negative: collecting the rest
+            from the worker, or from the TFR, is not modelled.
+    """
+    withheld = sum(
+        (
+            -i.amount
+            for i in items
+            if isinstance(i, LeaveSettlementItem) and i.amount < _ZERO
+        ),
+        _ZERO,
+    )
+    if not withheld or period_pay >= _ZERO:
+        return
+    msg = (
+        f"the ferie taken in excess withheld ({withheld}) are more than the pay "
+        f"of the run by {-period_pay}: collecting the rest is not modelled"
+    )
+    raise OutOfScopeError(
+        msg,
+        reason="negative_net",
+        feature="net_pay",
+        remediation=(
+            "agree with the worker how the uncovered amount is settled, or state "
+            "EmploymentPeriod.recover_excess_ferie False to waive it"
+        ),
+    )
 
 
 def check_net_covered(result: PeriodResult) -> None:

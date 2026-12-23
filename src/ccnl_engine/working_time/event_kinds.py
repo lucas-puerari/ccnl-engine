@@ -18,18 +18,27 @@ class OvertimeKind(StrEnum):
             nor a holiday, where the CCNL pays it apart (Commercio art. 149:
             "le ore straordinarie di lavoro prestato nei giorni festivi o la
             domenica", 30%); without a band, as ``WEEKDAY``.  Night, rest-day
-            and holiday overtime keep their own kinds.
+            and holiday overtime keep their own kinds.  The rest falls on
+            another day: the festive overtime 'con riposo compensativo'
+            (Federmeccanica art. 7 row f, 35%).  A Sunday without that rest
+            is ``HOLIDAY`` or ``REST_DAY`` (row e, 55%).
         NIGHT_HOLIDAY: Night overtime on a public holiday (festivo notturno).
         NIGHT_SUNDAY: Night overtime on a Sunday that is not a holiday, where
             the CCNL pays it apart (Energia art. 28: "Notturno domenicale
-            1,75"); without a band, as ``NIGHT``.
+            1,75"); without a band, as ``NIGHT``.  The rest falls on another
+            day (Federmeccanica row m); without it, ``NIGHT_HOLIDAY`` (row l).
         SUPPLEMENTARY: Part-time hours beyond the agreed ones within the full
             week (D.Lgs. 81/2015 art. 6 c. 2), at the supplementare band.
         ELASTIC_PLACEMENT: Part-time hours moved to another time under an
             elastic clause (D.Lgs. 81/2015 art. 6 c. 4): already in the pay,
             they take the premium of their band only.
+        ELASTIC_PLACEMENT_SHORT_NOTICE: The same hours moved on a notice
+            shorter than the CCNL's, where it pays them apart (Terme art. 20
+            V: 3% in place of 1.5% under four days).
         ELASTIC_INCREASE: Part-time hours added under an elastic clause,
             paid with the premium of their band.
+        ELASTIC_INCREASE_SHORT_NOTICE: The same hours added on a notice
+            shorter than the CCNL's (Terme art. 20 VIII: 30%, not 25%).
         MULTIWEEK: Hours above the normal week of a multi-week schedule
             (orario plurisettimanale), Monday to Friday: already in the pay
             of the normal week, they take the premium of their band only.
@@ -41,6 +50,9 @@ class OvertimeKind(StrEnum):
             orario d'obbligo (scuola, Tabella E1.6), paid at their band.
         EXTRA_TEACHING: Additional teaching hours of a teacher.
         EXTRA_NON_TEACHING: Additional non-teaching hours of a teacher.
+        UNION_MEETING: Paid hours of a union meeting outside the working hours
+            (Autoscuole art. 39 c. 1): no work, so no overtime to count; the
+            caller states those the clause owes.
     """
 
     WEEKDAY = "weekday"
@@ -53,7 +65,9 @@ class OvertimeKind(StrEnum):
     SUNDAY = "sunday"
     SUPPLEMENTARY = "supplementare"
     ELASTIC_PLACEMENT = "elastica_collocazione"
+    ELASTIC_PLACEMENT_SHORT_NOTICE = "elastica_collocazione_breve_preavviso"
     ELASTIC_INCREASE = "elastica_aumento"
+    ELASTIC_INCREASE_SHORT_NOTICE = "elastica_aumento_breve_preavviso"
     MULTIWEEK = "plurisettimanale"
     MULTIWEEK_SATURDAY = "plurisettimanale_sabato"
     MULTIWEEK_SUDDEN = "plurisettimanale_improvviso"
@@ -61,11 +75,13 @@ class OvertimeKind(StrEnum):
     RECOVERY_COURSE = "corso_recupero"
     EXTRA_TEACHING = "insegnamento_aggiuntivo"
     EXTRA_NON_TEACHING = "non_insegnamento_aggiuntivo"
+    UNION_MEETING = "assemblea"
 
 
 #: Hours already in the pay, which take the premium of their band only.
 PREMIUM_ONLY = frozenset({
     OvertimeKind.ELASTIC_PLACEMENT,
+    OvertimeKind.ELASTIC_PLACEMENT_SHORT_NOTICE,
     OvertimeKind.MULTIWEEK,
     OvertimeKind.MULTIWEEK_SATURDAY,
     OvertimeKind.MULTIWEEK_SUDDEN,
@@ -93,7 +109,8 @@ class HolidayWorkKind(StrEnum):
             (Federmeccanica art. 7 row h, shift column); hours before 22:00
             are ``NIGHT_HOLIDAY``.
         NIGHT_HOLIDAY_SHIFT_COMPENSATORY_REST: The same shift hours with a
-            compensatory rest day (row i, shift column).
+            compensatory rest day (row i, shift column); a Sunday night with
+            the rest on another day is this one, not a night shift event.
         SATURDAY_SIXTH_DAY: Ordinary hours worked on Saturday or the sixth
             day of the week (Alimentari art. 31).
         NIGHT_SUNDAY: Ordinary hours worked on a Sunday at night, where the

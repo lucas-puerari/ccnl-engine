@@ -26,9 +26,6 @@ from ccnl_engine.compensation.renewal_minimum.services import (
     renewal_minimum,
     renewal_settlement,
 )
-from ccnl_engine.compensation.rest_extension.ratei.services import (
-    ratei_only_exclusion,
-)
 from ccnl_engine.compensation.second_level.rules import second_level_decisions
 from ccnl_engine.compensation.sunday_holiday.services import sunday_holiday
 from ccnl_engine.compensation.una_tantum.decisions import una_tantum_decisions
@@ -66,11 +63,11 @@ from ccnl_engine.seniority.services import (
     run_seniority,
     seniority_decision,
 )
+from ccnl_engine.severance.advance.services import pay_tfr
 from ccnl_engine.severance.public.services import public_tfr_reduction
 from ccnl_engine.severance.revaluation.services import (
     tfr_revaluation_decisions,
 )
-from ccnl_engine.severance.settlement.services import settle_terminations
 from ccnl_engine.sickness.month.validators import (
     WITH_UNPAID_ABSENCE,
 )
@@ -146,8 +143,6 @@ def run_events(ctx: RunContext) -> RunEvents:
         with_sickness=any(i.code == WITH_UNPAID_ABSENCE for i in events.totals.issues),
     )
     paid = (*legacy_holiday_payment(ctx), monetised_permit_payment(ctx))
-    leave = run_leave(ctx)
-    extension = ratei_only_exclusion(ctx, settlement.items + leave.items)
     parts = (  # noqa: RUF005
         settlement,
         erc,
@@ -155,8 +150,7 @@ def run_events(ctx: RunContext) -> RunEvents:
         hourly,
         renewal_settlement(ctx),
         run_funds(ctx).settlement,
-        leave,
-        extension,
+        run_leave(ctx),
         sunday_holiday(ctx),
         loyalty_award(ctx),
         holiday_bonus(ctx),
@@ -231,12 +225,12 @@ def run_tfr_settlement(
 
     Returns:
         ``events`` with the items, entries, decisions and issues of the
-        computed settlements and of the termination charges.
+        advances, the computed settlements and the termination charges.
     """
     tfr = run.amounts.tfr
     whole = tfr.to_pension_fund and not tfr.kept_amount
     quota = _NO_QUOTA if whole else tfr.kept_amount
-    effect = settle_terminations(ctx, quota, run_to_pension_fund=whole)
+    effect = pay_tfr(ctx, quota, run_to_pension_fund=whole)
     end = termination_charges(ctx, events.items, run.amounts.apart_inps, effect.rate)
     if not effect.decisions and not end.decisions and not end.issues:
         return events

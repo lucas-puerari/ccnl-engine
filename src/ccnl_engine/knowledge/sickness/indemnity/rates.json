@@ -28,17 +28,17 @@
       "section": "Lavoratori dipendenti: quanto spetta",
       "quote": "In linea generale, l'indennità è corrisposta ai lavoratori dipendenti nella misura del: 50% della retribuzione media giornaliera, dal quarto al ventesimo giorno; 66,66% dal ventunesimo al centottantesimo giorno."
     },
-    "note": "Primary administrative source (INPS). No statute states the percentages: L. 138/1943 art. 6 c. 4 leaves the measure of the indemnity to collective agreements, and the INAM deliberation of 10 April 1963 the INPS page cites is not published online. Not modelled, from the same INPS page (re-read on 2026-10-14, same sha256): the indemnity 'ai 2/5 durante tutto il periodo di degenza ospedaliera [...] per i ricoverati senza familiari a carico' and 'ai 2/3 della misura normalmente prevista [...] per i disoccupati e sospesi dal lavoro'. A run that pays an INPS share of a sick day without the INPS daily base of the episode has the missing_fact issue sickness_inps_base_unknown and is not payable."
+    "note": "Primary administrative source (INPS). No statute states the percentages: L. 138/1943 art. 6 c. 4 leaves the measure of the indemnity to collective agreements, and the INAM deliberation of 10 April 1963 the INPS page cites is not published online. Not modelled, from the same INPS page (re-read on 2026-10-14, same sha256): the indemnity 'ai 2/3 della misura normalmente prevista [...] per i disoccupati e sospesi dal lavoro'. A run that pays an INPS share of a sick day without the INPS daily base of the episode has the missing_fact issue sickness_inps_base_unknown and is not payable."
   },
   "ruleset": {
     "id": "inps/sick-pay-rates",
-    "version": "1.2",
+    "version": "1.3",
     "effective_from": "1980-01-01",
     "effective_until": null,
-    "published_at": "2026-10-04",
+    "published_at": "2026-12-23",
     "source": "D.L. 30 dicembre 1979 n. 663, artt. 1-2 (conv. L. 29 febbraio 1980 n. 33) for the waiting period and the indemnity; rates, 180-day annual maximum and cover as summarised by Assolombarda, Lavoro a tempo indeterminato - Tutele previdenziali (secondary, read 2026-10-04); not checked against an INPS circular",
     "verification_status": "unverified",
-    "source_hash": "4a95fe9e30d73589b86636a209052750ff0a1c84248a10260ed260d851950861",
+    "source_hash": "916358ef0e085d7a983447d00e3b6027f6090fe94a72d864562d87869581f507",
     "source_type": "contracting_party"
   },
   "annual_max_days": 180,
@@ -77,7 +77,7 @@
         "esercizi-cinematografici-anec"
       ],
       "covered": true,
-      "source": "INPS circ. 132/2021 par. 1 (copy https://www.informazionefiscale.it/IMG/pdf/circolare_numero_132_del_10-09-2021.pdf, sha256 50c9b803...): the subordinate workers insured with the Fondo pensioni lavoratori dello spettacolo have the sickness cover, operai and impiegati alike, except the self-employed musicians, the permanent staff of the Fondazioni lirico-sinfoniche and the staff of public bodies."
+      "source": "INPS circ. 132/2021 par. 1 (https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20132%20del%2010-09-2021.pdf, sha256 2815baa3...): the subordinate workers insured with the Fondo pensioni lavoratori dello spettacolo have the sickness cover, operai and impiegati alike, except the self-employed musicians, the permanent staff of the Fondazioni lirico-sinfoniche and the staff of public bodies."
     },
     {
       "contract_types": [
@@ -285,16 +285,16 @@
         "location": {
           "source_document": {
             "document_id": "inps-circolare-132-2021",
-            "title": "INPS Circolare n. 132 del 10 settembre 2021 (copy)",
+            "title": "INPS, circolare n. 132 del 10 settembre 2021",
             "kind": "inps_circolare",
-            "url": "https://www.informazionefiscale.it/IMG/pdf/circolare_numero_132_del_10-09-2021.pdf",
-            "sha256": "50c9b80338d888f118f59ac2219d192cb4c5200439e3bf335d4740d30010fe51"
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20132%20del%2010-09-2021.pdf",
+            "sha256": "2815baa37d737536314958914d7d4b7af4502578ece9d65b631c994a2411599a"
           },
           "section": "par. 2.2-2.3, Decorrenza e misura della prestazione",
           "quote": "al 60% della retribuzione media globale giornaliera fino al 20° giorno di durata della malattia"
         },
         "transformation": "From the fourth day ('L'indennità di malattia spetta dal quarto giorno successivo a quello di inizio dell'evento'), 60% up to the 20th day and 80% from the 21st to the 180th ('all'80% della retribuzione media globale giornaliera dal 21° giorno in poi fino al limite di 180 giorni').",
-        "note": "Copy of the INPS circular on a third-party site. The requirement of 40 daily contributions from 1 January of the year before (art. 66 D.L. 73/2021, par. 2.1) is min_daily_contributions, read with SicknessEpisode.daily_contributions. Not modelled: the 40% of the days not worked of a worker on predetermined days; the base of the last 40 contributed days is regimes[spettacolo].daily_base."
+        "note": "The requirement of 40 daily contributions from 1 January of the year before (art. 66 D.L. 73/2021, par. 2.1) is min_daily_contributions, read with SicknessEpisode.daily_contributions. Not modelled: the 40% of the days not worked of a worker on predetermined days; the base of the last 40 contributed days is regimes[spettacolo].daily_base."
       },
       "min_daily_contributions": 40,
       "daily_base": {
@@ -305,16 +305,16 @@
           "location": {
             "source_document": {
               "document_id": "inps-circolare-132-2021",
-              "title": "INPS Circolare n. 132 del 10 settembre 2021 (copy)",
+              "title": "INPS, circolare n. 132 del 10 settembre 2021",
               "kind": "inps_circolare",
-              "url": "https://www.informazionefiscale.it/IMG/pdf/circolare_numero_132_del_10-09-2021.pdf",
-              "sha256": "50c9b80338d888f118f59ac2219d192cb4c5200439e3bf335d4740d30010fe51"
+              "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20132%20del%2010-09-2021.pdf",
+              "sha256": "2815baa37d737536314958914d7d4b7af4502578ece9d65b631c994a2411599a"
             },
             "section": "par. 2.4, Determinazione della retribuzione media globale giornaliera (RMGG)",
             "quote": "la suddetta misura si determina sulla base della retribuzione media percepita nelle ultime 40 prestazioni giornaliere nel settore spettacolo, soggette a contributo; sono compresi il rateo della tredicesima mensilità e altri eventuali premi o emolumenti vari, ugualmente soggetti a contribuzione"
           },
           "transformation": "The base is the pay of the last 40 daily contributions over their number (kind last_contributions); for a fixed-term worker (rapporti di durata limitata, art. 2 c. 1 lett. a D.Lgs. 182/1997) it is capped by the daily ceiling of art. 6 c. 15 D.L. 536/1987, raised to 100 EUR for the events from 26 May 2021 ('Tale massimale [...] è stato elevato da euro 67,14 a euro 100, ai sensi del comma 3 del predetto articolo 66'). The cap of the self-employed is outside the engine, which pays employees.",
-          "note": "Same copy of the INPS circular as the regime rates (same sha256)."
+          "note": "Same document as the regime rates."
         }
       }
     },
@@ -391,5 +391,42 @@
       "transformation": "short_work_days = 30 (c. 3). C. 1 caps the paid days of an episode at the days of work of the 12 months before it (SicknessEpisode.prior_worked_days); c. 5 lets the employer advance the INPS share only for 'un numero di giornate superiore a quelle effettuate dal lavoratore a tempo determinato alle proprie dipendenze', INPS paying the others directly.",
       "note": "Text in force read on Normattiva on 2026-10-12. Interpretation: the days with this employer of c. 5 are counted as the calendar days of the employment in the 12 months before the episode, from the hire date; 'giornate effettuate' could be read as days actually worked, which would leave fewer INPS days advanced by the employer. The c. 1 days are the caller's count."
     }
+  },
+  "hospital": {
+    "share": "0.4",
+    "provenance": {
+      "status": "derived",
+      "location": {
+        "source_document": {
+          "document_id": "inps-circ-132-2021",
+          "title": "INPS, circolare n. 132 del 10 settembre 2021",
+          "kind": "inps_circolare",
+          "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20132%20del%2010-09-2021.pdf",
+          "published_on": "2021-09-10",
+          "sha256": "2815baa37d737536314958914d7d4b7af4502578ece9d65b631c994a2411599a"
+        },
+        "section": "Punto 2.3, Misura della prestazione",
+        "quote": "Come per la generalità dei lavoratori, durante il ricovero in luogo di cura, ai lavoratori non aventi familiari a carico, l'indennità di malattia viene ridotta a 2/5 delle misure normali. La giornata di dimissione dal luogo di cura deve essere indennizzata in misura intera. Si ricorda che le prestazioni in regime di day hospital sono equiparabili a giornate di ricovero"
+      },
+      "transformation": "share = 2/5 = 0.4 of the band of the day, on each day of a stated stay (SicknessEpisode.hospital_stays) but the day of the discharge, for a worker stated without dependants (SicknessEpisode.has_dependants False). Not stated: the whole indemnity and a sickness_dependants_unknown notice.",
+      "note": "Read on 2026-12-23. The INPS page on the indemnity says the same: 'ai 2/5 durante tutto il periodo di degenza ospedaliera, escluso il giorno delle dimissioni per il quale viene applicata la misura intera [...] per i ricoverati senza familiari a carico'. No source read says who counts as a dependant: the caller states it. A stay of one day whose episode ends or goes on at home is its own discharge and is paid whole; a day hospital, which INPS treats as a day of a stay, is therefore not reduced here."
+    }
+  },
+  "seasonal": {
+    "status": "derived",
+    "location": {
+      "source_document": {
+        "document_id": "dl-663-1979-art1",
+        "title": "D.L. 30 dicembre 1979 n. 663, art. 1 (convertito dalla L. 33/1980), Normattiva, testo vigente",
+        "kind": "legge",
+        "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:1979-12-30;663~art1",
+        "published_on": "1979-12-31",
+        "sha256": "f615902f64292ac6fe7b471018458b592228ba9d74e2cee1049ccf883666aba0"
+      },
+      "section": "Art. 1 c. 6",
+      "quote": "L'Istituto nazionale della previdenza sociale provvede direttamente al pagamento agli aventi diritto delle prestazioni di malattia e maternità per i lavoratori agricoli, esclusi i dirigenti e gli impiegati; per i lavoratori assunti a tempo determinato per i lavori stagionali; per gli addetti ai servizi domestici e familiari; per i lavoratori disoccupati o sospesi dal lavoro che non usufruiscono del trattamento di Cassa integrazione guadagni. Si applicano comunque le modalità disciplinate dai primi cinque commi del presente articolo, nei casi in cui esse siano previste dai contratti collettivi nazionali di lavoro di categoria."
+    },
+    "transformation": "A fixed-term contract stated as seasonal (FixedTerm.naspi_exclusion seasonal) or for a peak of the year (peak_period) is paid by INPS, the employer advancing nothing, where the CCNL clause has been read and leaves it so (seasonal_advanced false); where it has not been read the employer advances and the run has the inps_seasonal_payer_unknown notice.",
+    "note": "INPS circ. 136 of 25 July 2003, point 1 (https://servizi2.inps.it/servizi/CircMessStd/, read on 2026-12-23) names the seasonal workers of c. 6: 'lavoratori assunti per lo svolgimento di una delle attività comprese tra quelle elencate nella tabella annessa al D.P.R. 7.10.1963, n. 1525' and 'lavoratori del settore terziario e servizi e turismo assunti per l'intensificazione dell'attività lavorativa in determinati periodi dell'anno'."
   }
 }

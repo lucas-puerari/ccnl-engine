@@ -5,12 +5,19 @@ straordinario è ammesso nei limiti di 250 ore annuali, di cui 150 con il
 consenso del lavoratore"; art. 78 (p. 70): "La variazione in aumento della
 prestazione è comunque consentita per una quantità annua di ore non superiore
 al 30% della normale prestazione a tempo parziale".
+Terme art. 20: the supplementary hours "nel limite di 60 ore annuali" (XI) and
+the elastic ones "una quantità annua di ore non superiore a 60" (VIII).
 
 The hours are paid as worked: a limit passed is a final notice the result
 carries, not a change of amount.  The hours of the year before the event are
 facts of the timesheet (``OvertimeEvent.annual_overtime_hours_before``; for
-elastic hours ``yearly_overtime_hours_before``, of the event's kind, and
-``agreed_annual_hours``); without them no limit is checked.
+elastic and supplementary hours ``yearly_overtime_hours_before``, of the
+event's kind, and ``agreed_annual_hours`` for a share); without them no limit
+is checked.
+
+Autoscuole art. 42 c. 17: the supplementary hours "in ragione d'anno" are at
+most "il 30% della prestazione concordata"; c. 23: "Nel rapporto di lavoro a
+tempo parziale di tipo verticale o misto" the elastic hours stay within 20%.
 """
 
 from __future__ import annotations
@@ -34,6 +41,13 @@ class AnnualLimits(BaseModel):
             the employer may require the rest.
         elastic_share: Share of the normal annual part-time hours an elastic
             clause may add in a year.
+        elastic_hours: Hours an elastic clause may add in a year, for a
+            limit that does not depend on the agreed hours.
+        supplementary_hours: Supplementary part-time hours of a year.
+        elastic_patterned_only: Whether that share limits only a vertical or
+            mixed part time (``Employment.work_pattern``).
+        supplementary_share: Share of the agreed annual hours the
+            supplementary hours of a year stay within.
         provenance: Source of the clauses.
     """
 
@@ -42,6 +56,10 @@ class AnnualLimits(BaseModel):
     overtime_hours: Decimal | None = Field(default=None, gt=0)
     consent_hours: Decimal | None = Field(default=None, gt=0)
     elastic_share: Decimal | None = Field(default=None, gt=0, le=1)
+    elastic_hours: Decimal | None = Field(default=None, gt=0)
+    supplementary_hours: Decimal | None = Field(default=None, gt=0)
+    elastic_patterned_only: bool = False
+    supplementary_share: Decimal | None = Field(default=None, gt=0, le=1)
     provenance: RuleProvenance
 
     @model_validator(mode="after")

@@ -22,6 +22,8 @@ from ccnl_engine.extra_month.days import absence_days
 from ccnl_engine.leave.inputs import LeaveTakenEvent
 from ccnl_engine.leave.study.inputs import StudyPermitEvent
 from ccnl_engine.leave.study.validators import study_permit_errors
+from ccnl_engine.severance.advance.inputs import TfrAdvanceEvent
+from ccnl_engine.severance.advance.validators import tfr_advance_errors
 from ccnl_engine.termination.inputs import TerminationTFREvent
 from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
 from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
@@ -31,6 +33,7 @@ from ccnl_engine.working_time.inputs import (
     OvertimeEvent,
     ShiftWorkEvent,
 )
+from ccnl_engine.working_time.presence.inputs import PresenceWorkEvent
 from ccnl_engine.working_time.standby.inputs import StandbyEvent
 
 if TYPE_CHECKING:
@@ -60,6 +63,7 @@ WORK_DAY_EVENTS = (
     LeaveTakenEvent,
     NightShiftEvent,
     OvertimeEvent,
+    PresenceWorkEvent,
     ShiftWorkEvent,
     StandbyEvent,
     StudyPermitEvent,
@@ -195,6 +199,7 @@ def settled_errors(
     """
     paid = (
         (TerminationTFREvent, state.tfr_settled_by, "settled the TFR"),
+        (TfrAdvanceEvent, state.tfr_settled_by, "settled the TFR"),
         (NoticeIndemnityEvent, state.notice_paid_by, "paid the notice indemnity"),
     )
     stated = tuple(events)
@@ -285,6 +290,7 @@ def event_errors(
         *paternity_errors(events),
         *shared_day_errors(events),
         *live_in_errors(events),
+        *tfr_advance_errors(events, employment),
         *polling_duty_errors(events, employment),
         *study_permit_errors(events),
     )

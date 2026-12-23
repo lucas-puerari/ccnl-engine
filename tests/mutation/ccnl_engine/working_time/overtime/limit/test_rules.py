@@ -32,6 +32,7 @@ from ccnl_engine.working_time.overtime.limit.rules import (
     CONSENT_NEEDED,
     ELASTIC_LIMIT_PASSED,
     OVERTIME_LIMIT_PASSED,
+    SUPPLEMENTARY_LIMIT_PASSED,
     limit_notices,
 )
 
@@ -180,3 +181,119 @@ def test_a_run_past_the_limit_pays_the_hours_with_a_final_notice() -> None:
     assert "255 hours in the year" in notice.message
     assert within.period_gross == past.period_gross
     assert not any(i.code == OVERTIME_LIMIT_PASSED for i in within.issues)
+
+
+_YEARLY = AnnualLimits(
+    elastic_hours=Decimal(60),
+    supplementary_hours=Decimal(40),
+    provenance=_ance().provenance,
+)
+
+
+def _part_time(before: str | None, kind: OvertimeKind) -> OvertimeEvent:
+    hours = None if before is None else Decimal(before)
+    return OvertimeEvent(
+        _DAY, hours=Decimal(10), kind=kind, yearly_overtime_hours_before=hours
+    )
+
+
+@pytest.mark.parametrize(
+    ("kind", "last", "code", "word"),
+    [
+        (OvertimeKind.SUPPLEMENTARY, 30, SUPPLEMENTARY_LIMIT_PASSED, "supplementary"),
+        (OvertimeKind.ELASTIC_INCREASE, 50, ELASTIC_LIMIT_PASSED, "elastic"),
+        (
+            OvertimeKind.ELASTIC_INCREASE_SHORT_NOTICE,
+            50,
+            ELASTIC_LIMIT_PASSED,
+            "elastic",
+        ),
+    ],
+)
+def test_a_limit_in_hours_is_passed_by_the_hour_after_it(
+    kind: OvertimeKind, last: int, code: str, word: str
+) -> None:
+    """No notice up to the limit, one past it, none without the hours before."""
+    assert _codes(_part_time(str(last), kind), _YEARLY) == []
+    assert _codes(_part_time(None, kind), _YEARLY) == []
+    (notice,) = limit_notices(_part_time(str(last + 1), kind), _YEARLY)
+    assert (notice.code, notice.blocks) == (code, False)
+    assert notice.message == (
+        f"{word} hours on 2026-03-10: {last + 11} in the year, past the CCNL "
+        f"limit of {last + 10}; paid as worked"
+    )
+
+
+@pytest.mark.parametrize(
+    "kind",
+    [OvertimeKind.ELASTIC_PLACEMENT, OvertimeKind.ELASTIC_PLACEMENT_SHORT_NOTICE],
+)
+def test_the_hours_moved_have_no_limit(kind: OvertimeKind) -> None:
+    """The clause limits the hours added, not those moved."""
+    assert _codes(_part_time("1000", kind), _YEARLY) == []
+
+
+def test_no_limit_on_the_supplementary_hours_without_a_clause() -> None:
+    """Edilizia limits the elastic hours, not the supplementary ones."""
+    assert _codes(_part_time("1000", OvertimeKind.SUPPLEMENTARY), _ance()) == []
+
+
+def _autoscuole() -> AnnualLimits:
+    rules = load_ccnl("autoscuole-unasca").work_rules
+    assert rules is not None
+    assert rules.time_supplements is not None
+    limits = rules.time_supplements.annual_limits
+    assert limits is not None
+    return limits
+
+
+def _supplementary(
+    before: Decimal | None, annual: Decimal | None = Decimal(1000)
+) -> OvertimeEvent:
+    return OvertimeEvent(
+        _DAY,
+        hours=Decimal(10),
+        kind=OvertimeKind.SUPPLEMENTARY,
+        yearly_overtime_hours_before=before,
+        agreed_annual_hours=annual,
+    )
+
+
+@pytest.mark.parametrize(
+    ("event", "codes"),
+    [
+        (_supplementary(Decimal(290)), []),
+        (_supplementary(Decimal(291)), [SUPPLEMENTARY_LIMIT_PASSED]),
+        (_supplementary(None), []),
+        (_supplementary(Decimal(900), None), []),
+    ],
+    ids=["within", "past", "count-unknown", "agreed-unknown"],
+)
+def test_supplementary_hours_past_30_percent(
+    event: OvertimeEvent, codes: list[str]
+) -> None:
+    """Autoscuole art. 42 c. 17: 300 of 1000 agreed hours."""
+    assert _codes(event, _autoscuole()) == codes
+
+
+def test_the_messages_of_the_yearly_shares() -> None:
+    """Each names the hours, the limit and the share."""
+    (extra,) = limit_notices(_supplementary(Decimal(291)), _autoscuole())
+    (elastic,) = limit_notices(_elastic(Decimal(303)), _ance())
+    assert extra.message == (
+        "supplementary hours on 2026-03-10: 301 in the year, past 300.00 (0.30 of "
+        "the agreed annual hours); paid as worked"
+    )
+    assert elastic.message == (
+        "elastic hours on 2026-03-10: 313 in the year, past 312.00 (0.30 of the "
+        "agreed annual hours); paid as worked"
+    )
+
+
+def test_the_elastic_share_of_a_vertical_part_time() -> None:
+    """Autoscuole art. 42 c. 23 limits a vertical or mixed part time alone."""
+    event = _elastic(Decimal(199), Decimal(1000))
+    limits = _autoscuole()
+    (notice,) = limit_notices(event, limits, patterned=True)
+    assert notice.code == ELASTIC_LIMIT_PASSED
+    assert limit_notices(event, limits) == ()

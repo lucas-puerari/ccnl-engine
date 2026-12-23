@@ -90,7 +90,7 @@ as the allowance `vitto_alloggio`, flagged `in_kind`:
 | Ratei at termination | Included in the tredicesima ratei | art. 39 c. 2 |
 | Notice indemnity and ferie left | Included in the monthly pay they are measured on | arts. 17 c. 6 and 40 c. 4, chiarimento a verbale 5, art. 2121 c. 3 c.c. |
 | Overtime and premiums (night, Sunday, holiday) | Paid on the global pay, board and lodging included, and in the TFR base whether regular or not: ten hours of Sunday overtime of level B super, €85.69, take the TFR of the month from €92.83 to €99.18 | art. 41 c. 1 |
-| Unpaid absence | A day off is 1/26 of the cash pay, €40.52 for level B super; 1/26 of the value in kind, €7.68, leaves the TFR base. Hours stated without `working_days` leave it | art. 19 c. 6, chiarimento a verbale 1 |
+| Unpaid absence | A day off is 1/26 of the cash pay, €40.52 for level B super; 1/26 of the value in kind, €7.68, leaves the TFR base. Hours stated without `working_days` leave it. A month without pay takes off the whole value, an almost empty one the same share as the cash | art. 19 c. 6, chiarimento a verbale 1 |
 | Reduced hours | Not reduced | art. 14 c. 2 |
 
 Two values are paid in cash on the days the request states:
@@ -107,6 +107,16 @@ One case is an open limitation, recorded on every tredicesima run:
   tredicesima carries contributable hours; the engine charges INPS and
   Cas.Sa.Colf on the hours the run states, and a competence year states the
   hours of a regular month.
+
+## Advance on the TFR
+
+The worker may ask once a year for up to 70% of the TFR accrued (art. 41 c.
+2): state it as a `TfrAdvanceEvent` on the run that pays it. A second one in
+the year, or one above 70%, is paid with a notice. Level B super convivente
+with a fund of €1,000.00 and an advance of €700.00 on 20 January 2026: at an
+end on 31 March the €300.00 left are revalued by 1.4373% and the €700.00 by
+the 0.3630% of January, €6.85 instead of €14.37. See
+[Advance during the employment](pay-components.md#advance-during-the-employment).
 
 ## Leaves of a domestic worker
 
@@ -172,8 +182,23 @@ night work leaves these workers out (art. 14 c. 6). A non convivente on night
 assistance is owed breakfast, dinner and a place for the night, which count in
 the tredicesima and in the TFR as the board and lodging of a convivente do.
 
-The other work asked for during a night of presence (art. 11 c. 2) is paid by
-Tabella C and is not computed.
+The other work asked for during a night of presence is not overtime (art. 11 c.
+2): an `OvertimeEvent` on `PRESENZA_NOTTE` is rejected. State a
+`PresenceWorkEvent` for the hours of each day, with those between 22 and 6 and
+the level of the work done. It is paid on top of Tabella E, inside the TFR (art. 41 c. 1: "sull'ammontare
+delle retribuzioni percepite nell'anno"):
+
+| Two hours of level B super | Pay |
+|---|---|
+| Outside 22 to 6 | 2 × €7.45 of Tabella C = €14.90 |
+| Between 22 and 6 | plus 20% (art. 14 c. 6) = €17.88 |
+| On a Sunday or a holiday (`rest_day_or_holiday`) | plus 60% alone (arts. 13 c. 4 and 16 c. 3) = €23.84 |
+
+The text does not name the premiums of this work. The engine pays the 20%, the
+reading favourable to the worker, and the notice `presence_work_night_premium`
+gives both amounts. Add the hours to `contributable_hours`: the five a day of a
+presence do not hold them (art. 11 c. 3). The unpaid rest due on the day after a
+Sunday worked changes no amount and is left out.
 
 ## Holidays of the hourly worker
 

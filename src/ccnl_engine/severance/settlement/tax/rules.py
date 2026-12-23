@@ -14,6 +14,7 @@ from ccnl_engine.employment.fact.inputs import PublicEndOfService
 from ccnl_engine.employment.inputs import FixedTerm
 from ccnl_engine.irpef.rules import _exact_marginal_tax
 from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.severance.advance.rules import advances_of_year
 from ccnl_engine.termination.inputs import TerminationTFREvent
 from ccnl_engine.types import present
 
@@ -27,6 +28,7 @@ if TYPE_CHECKING:
 
 from ccnl_engine.severance.settlement.gap.models import (
     _ADVANCES,
+    _ADVANCES_OF_YEAR,
     _ADVANCES_OVERWITHHELD,
     _ADVANCES_UNKNOWN,
     _BEFORE_2001,
@@ -77,10 +79,13 @@ def _tax_gap(
     """Return why the tax is not computed, ``None`` when it is.
 
     Returns:
-        The gap of unknown revaluations, of a year without rules, of
-        unknown or paid advances; a caller rate
-        needs only the revaluations.
+        The gap of advances of the termination year, of unknown
+        revaluations, of a year without rules, of unknown or paid advances;
+        a caller rate needs only the revaluations and no advance of the
+        year.
     """
+    if advances_of_year(ctx):
+        return _ADVANCES_OF_YEAR
     if fund.amount and fund.revaluations is None:
         return _REVALUATIONS_UNKNOWN
     if event.separate_tax_rate is not None:

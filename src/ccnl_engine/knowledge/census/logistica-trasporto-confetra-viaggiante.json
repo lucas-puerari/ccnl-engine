@@ -1409,6 +1409,24 @@
       "remediation": "Implement rule, eligibility and amount for seniority_subcontract_continuity in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
     },
     {
+      "id": "severance_overtime_and_premiums_in_base",
+      "institute": "severance",
+      "variant": "overtime_and_premiums_in_base",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 37 c. 2"
+      },
+      "discriminant": "OvertimeEvent.non_occasional; .regular of NightShiftEvent, HolidayWorkEvent and ShiftWorkEvent",
+      "rule": "ccnl/logistica-trasporto-confetra-viaggiante:work_rules.supplement_tfr",
+      "calculation": "severance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[drivers-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[drivers-overtime]"
+      ],
+      "remediation": "Recheck that the closed list ('tassativamente') names neither overtime nor premiums; the 0.93 of art. 16 is in it with the travel allowance."
+    },
+    {
       "id": "sickness_apprentice",
       "institute": "sickness",
       "variant": "apprentice",

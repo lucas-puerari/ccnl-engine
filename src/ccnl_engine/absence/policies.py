@@ -42,11 +42,8 @@ from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
 from ccnl_engine.working_time.hourly.components import in_kind
-from ccnl_engine.working_time.hourly.policies import (
-    BASE_PATH,
-    Unstated,
-    reject_underived,
-)
+from ccnl_engine.working_time.hourly.policies import BASE_PATH
+from ccnl_engine.working_time.hourly.validators import Unstated, reject_underived
 
 if TYPE_CHECKING:
     from datetime import date
@@ -62,6 +59,7 @@ __all__ = [
     "AbsenceQuota",
     "absence_decision",
     "in_kind_unpaid",
+    "paid_share_of",
     "resolve_absence",
     "unpaid_part",
     "verified_rules",
@@ -72,6 +70,10 @@ ABSENCE_QUOTA_APPLIED = "ccnl_absence_quota_applied"
 #: Path of the absence rule in a CCNL file.
 RULE_PATH = "work_rules.absence_rules"
 _FEATURE = "absence"
+_WHOLE_MONTH = (
+    "For a month without any work or pay state no_pay_due=True and every calendar "
+    "day of the employed month, also a Saturday not worked on the 1st."
+)
 _FIELD = "AbsenceEvent.hourly_rate"
 #: Days of one monthly pay of each daily method.
 DAILY_DIVISORS = {
@@ -177,15 +179,20 @@ def in_kind_unpaid(event: AbsenceEvent, terms: HourlyTerms) -> Decimal:
 
     Returns:
         The working days at the daily quota of the benefits in kind of the
-        global pay, rounded; 0 without them, without whole days or when the
-        CCNL divides the month otherwise.
+        global pay, rounded, at most their monthly value; 0 without them,
+        without whole days or when the CCNL divides the month otherwise.
+        The part of the month (``HourlyTerms.deduction``) when the month
+        settles the deduction: its whole value for a month without pay.
     """
+    found = terms.deduction
+    if found is not None and found.amount is not None:
+        return found.in_kind
     rules = _rules(terms)
     divisor = None if rules is None else DAILY_DIVISORS.get(rules.daily_divisor_method)
     if divisor is None or event.working_days is None:
         return Decimal(0)
     value = sum(in_kind(terms.pay_chain).values(), Decimal(0))
-    return money(value * event.working_days / divisor)
+    return money(value * min(event.working_days / divisor, Decimal(1)))
 
 
 def resolve_absence(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceQuota:
@@ -201,10 +208,10 @@ def resolve_absence(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceQuota:
     day = event.event_date
     rules = verified_rules(terms, day)
     if isinstance(rules, str):
-        reject_underived(_FIELD, _FEATURE, day, rules)
+        reject_underived(_FIELD, _FEATURE, day, rules, _WHOLE_MONTH)
     units = _units(event, terms, rules)
     if isinstance(units, str | Unstated):
-        reject_underived(_FIELD, _FEATURE, day, units)
+        reject_underived(_FIELD, _FEATURE, day, units, _WHOLE_MONTH)
     count, days = units
     base = terms.base(day, _FIELD, _FEATURE).without(in_kind(terms.chain))
     if days is None:
@@ -255,6 +262,18 @@ def absence_decision(
     )
 
 
+def paid_share_of(event: AbsenceEvent, terms: HourlyTerms) -> Decimal:
+    """Return the share of the pay of ``event`` the CCNL makes the employer pay.
+
+    Returns:
+        The share of its reason (``AbsenceRules.paid_reasons``), zero for an
+        absence the CCNL does not pay.
+    """
+    rules = _rules(terms)
+    paid = () if rules is None else rules.paid_reasons
+    return paid_share(paid, event.reason, event.event_date)
+
+
 def unpaid_part(event: AbsenceEvent, terms: HourlyTerms, rate: Decimal) -> AbsenceEvent:
     """Return ``event`` deducting ``rate`` less the share the CCNL pays.
 
@@ -263,7 +282,4 @@ def unpaid_part(event: AbsenceEvent, terms: HourlyTerms, rate: Decimal) -> Absen
         share of its reason (``AbsenceRules.paid_reasons``), ``rate`` itself
         for an absence the CCNL does not pay.
     """
-    rules = _rules(terms)
-    paid = () if rules is None else rules.paid_reasons
-    share = paid_share(paid, event.reason, event.event_date)
-    return replace(event, hourly_rate=rate * (1 - share))
+    return replace(event, hourly_rate=rate * (1 - paid_share_of(event, terms)))

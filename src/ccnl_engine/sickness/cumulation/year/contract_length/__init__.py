@@ -1,1 +1,1 @@
-"""The ``vertical`` domain (package marker, no code)."""
+"""The ``contract_length`` domain (package marker, no code)."""

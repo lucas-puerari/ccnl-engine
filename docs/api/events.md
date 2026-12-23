@@ -100,9 +100,13 @@ disability, or certified life-saving therapy related to either condition.
 
 ::: ccnl_engine.events.IntermittentAvailabilityEvent
 
+::: ccnl_engine.events.PresenceWorkEvent
+
 ::: ccnl_engine.events.StandbyKind
 
 ::: ccnl_engine.events.TerminationTFREvent
+
+::: ccnl_engine.events.TfrAdvanceEvent
 
 ::: ccnl_engine.events.TravelAllowanceEvent
 

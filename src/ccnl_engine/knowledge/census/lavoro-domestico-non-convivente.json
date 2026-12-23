@@ -285,11 +285,15 @@
         "section": "Art. 11 c. 2"
       },
       "discriminant": "night_presence_extra",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json",
-      "calculation": "base_salary (not computed)",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 11 c. 2: the other work asked for in a night of presence is paid by Tabella C at the level of that work, with the increments of the contract, on top of Tabella E. No event states hours at the rate of another level: add one (hours and level), then test it"
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.presence_work",
+      "calculation": "presence_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_presence_work_text.py::test_the_work_in_a_presence_is_paid_by_the_table[lavoro-domestico-non-convivente-night]",
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_presence_work_text.py::test_the_work_in_a_presence_is_paid_by_the_table[lavoro-domestico-non-convivente-evening]",
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_presence_work_text.py::test_the_work_in_a_presence_is_paid_by_the_table[lavoro-domestico-non-convivente-holiday]"
+      ],
+      "remediation": "Recheck the linked tests against art. 11 c. 2 and Tabella C when the text or the table changes"
     },
     {
       "id": "base_salary_relief_carer",
@@ -978,11 +982,15 @@
         "section": "Art. 41 c. 2"
       },
       "discriminant": "advance",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json",
-      "calculation": "termination_tfr (not computed)",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 41 c. 2: on request, once a year, at most 70% of the TFR accrued. An advance paid in the year must reduce the year-end fund and the settlement, and the run holds only the advances the caller states at the year end (TfrFundBalance.advances): add an event with its amount, carry the advances paid in the state, take them off the settlement and check the 70%"
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.tfr_advance",
+      "calculation": "termination_tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_domestic_tfr_advance_text.py::test_the_worker_may_ask_for_seventy_per_cent[lavoro-domestico-non-convivente-766.96]",
+        "tests/knowledge/ccnl_engine/termination/test_domestic_tfr_advance_text.py::test_a_second_advance_of_the_year_has_a_notice[lavoro-domestico-non-convivente]",
+        "tests/knowledge/ccnl_engine/termination/test_domestic_tfr_advance_text.py::test_the_end_of_the_same_year_pays_the_rest[lavoro-domestico-non-convivente]"
+      ],
+      "remediation": "Recheck the linked tests against art. 41 c. 2 when the text changes"
     },
     {
       "id": "termination_tfr_annual",

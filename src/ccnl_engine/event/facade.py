@@ -43,6 +43,7 @@ from ccnl_engine.leave.study.inputs import StudyPermitEvent
 from ccnl_engine.leave.study.models import StudyPermitKind
 from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.personal_withholding.fine.inputs import DisciplinaryFineEvent
+from ccnl_engine.severance.advance.inputs import TfrAdvanceEvent
 from ccnl_engine.sickness.models import SicknessEpisode
 from ccnl_engine.termination.inputs import TerminationTFREvent
 from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
@@ -66,6 +67,7 @@ from ccnl_engine.working_time.inputs import (
     ShiftKind,
     ShiftWorkEvent,
 )
+from ccnl_engine.working_time.presence.inputs import PresenceWorkEvent
 from ccnl_engine.working_time.standby.inputs import StandbyEvent, StandbyKind
 from ccnl_engine.working_time.training.inputs import TrainingHoursEvent
 
@@ -104,6 +106,7 @@ __all__ = [
     "ParentalLeaveTaken",
     "PaternityLeaveEvent",
     "PollingDutyEvent",
+    "PresenceWorkEvent",
     "ShiftKind",
     "ShiftWorkEvent",
     "SickLeaveEvent",
@@ -113,6 +116,7 @@ __all__ = [
     "StudyPermitEvent",
     "StudyPermitKind",
     "TerminationTFREvent",
+    "TfrAdvanceEvent",
     "TrainingHoursEvent",
     "TravelAllowanceEvent",
     "WelfareEvent",

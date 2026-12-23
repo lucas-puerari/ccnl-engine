@@ -39,6 +39,7 @@ class SicknessWorker:
             (``Apprentice.programme_months``); ``None`` when not stated.
         work_pattern: Days and months of a vertical or mixed part time;
             ``None`` for a horizontal part time or a full time.
+        weekly_hours: Contracted weekly hours, ``None`` when not stated.
     """
 
     seniority: SeniorityFact | None = None
@@ -53,6 +54,7 @@ class SicknessWorker:
     disabled: bool | None = None
     contract_months: int | None = None
     work_pattern: WorkPattern | None = None
+    weekly_hours: Decimal | None = None
 
 
 @dataclass(frozen=True)
@@ -92,6 +94,7 @@ def worker_of(ctx: RunContext) -> SicknessWorker:
     request = ctx.request
     period = request.employment_period
     contract = request.contract_type
+    hours = request.weekly_hours
     return SicknessWorker(
         seniority=request.seniority,
         hired_on=None if period is None else period.started_on,
@@ -107,4 +110,5 @@ def worker_of(ctx: RunContext) -> SicknessWorker:
             contract, "planned_months", getattr(contract, "programme_months", None)
         ),
         work_pattern=request.work_pattern,
+        weekly_hours=None if hours is None else hours.value,
     )
