@@ -460,7 +460,7 @@
     {
       "code": "E",
       "order": 2,
-      "category": "operaio",
+      "category": null,
       "description": "Livello E — base",
       "provenance": {
         "status": "assumed",
@@ -812,7 +812,7 @@
       "code": "E2",
       "order": 3,
       "description": "Livello E, posizione organizzativa 2",
-      "category": "operaio",
+      "category": null,
       "base_salary": {
         "periods": [
           {
@@ -1345,7 +1345,7 @@
     {
       "code": "D",
       "order": 5,
-      "category": "operaio",
+      "category": null,
       "description": "Livello D — base",
       "provenance": {
         "status": "assumed",
@@ -1697,7 +1697,7 @@
       "code": "D2",
       "order": 6,
       "description": "Livello D, posizione organizzativa 2",
-      "category": "operaio",
+      "category": null,
       "base_salary": {
         "periods": [
           {
@@ -19547,6 +19547,10 @@
         "kind": "missing",
         "text": "TERMINATION NOTICE (art. 73, derived from the 2023 coordinated text): levels A to F of the first-working tables by gruppo (operaio, qualifica speciale as role qualifica_speciale, impiegato and quadro). Missing: the notice of the TR_, SO_ and LD_ tables, and whether the 2026 renewal amends art. 73 (maintainer decision of 2026-12-17: derived until the signed text).",
         "capability": "termination_notice"
+      },
+      {
+        "kind": "info",
+        "text": "CATEGORIES (art. 11, PDF p. 40): the positions E and E2, D and D2 hold more than one qualifica (E impiegati and operai; E2, D and D2 the qualifica speciale too), so Employment.category states the worker's; F, E3 and D3 are operai only. A qualifica speciale states Employment.roles 'qualifica_speciale'. Without the category the general INPS rate applies, the INPS share of a sickness is left out and an issue asks for it."
       }
     ]
   },
@@ -19981,6 +19985,31 @@
           "Corrected: 'fino a 3 anni compiuti', 'oltre 3 anni e fino a 6 anni compiuti' and 'oltre 6 anni': 37 and 73 to 36 and 72 months.",
           "The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N."
         ]
+      },
+      {
+        "id": "2026-12-22-ai-vetro-meccanizzato-assovetro-mixed-levels",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 11 of the coordinated text of the 2023 renewal (PDF pp. 40, 44-57), the table of the categories and their declaratorie, read on the page image.",
+        "independence": "same_process",
+        "checked": [
+          "levels.E.category",
+          "levels.E2.category",
+          "levels.D.category",
+          "levels.D2.category"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+            "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
+          }
+        ],
+        "findings": [
+          "Art. 11, table: E is 'I-O', E2, D and D2 'I-QS-O'; the file reserved the four positions to operai, so an impiegato was refused.",
+          "Checked and kept: F, E3 and D3 ('O'), C2, B and B2 ('I'), A and A2 ('Q'); the levels of the tables B, C and D."
+        ]
       }
     ]
   },
@@ -19993,7 +20022,7 @@
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "a290f9e592a8e9d56e64137b34f6fc11ff2ea00d091cbe87ebc21d4ce0fe7d53"
+    "source_hash": "448c610f1fc464986f1f5e3dcaf6bd0eb66323ac4c66d9cfe26358f79185a8ac"
   },
   "work_rules": {
     "parental_hourly": {
