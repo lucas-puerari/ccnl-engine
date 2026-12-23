@@ -89,7 +89,7 @@ as the allowance `vitto_alloggio`, flagged `in_kind`:
 | Tredicesima | Paid in cash: 1,193.84 + 199.80 = €1,393.64 for a full year | art. 39 c. 1, chiarimento a verbale 5 |
 | Ratei at termination | Included in the tredicesima ratei | art. 39 c. 2 |
 | Notice indemnity and ferie left | Included in the monthly pay they are measured on | arts. 17 c. 6 and 40 c. 4, chiarimento a verbale 5, art. 2121 c. 3 c.c. |
-| Unpaid absence | A day off is 1/26 of the cash pay, €40.52 for level B super; 1/26 of the value in kind, €7.68, leaves the TFR base. Hours stated without `working_days` leave it | art. 19 c. 6, chiarimento a verbale 1 |
+| Unpaid absence | A day off is 1/26 of the cash pay, €40.52 for level B super; 1/26 of the value in kind, €7.68, leaves the TFR base. Hours stated without `working_days` leave it. A month without pay takes off the whole value, an almost empty one the same share as the cash | art. 19 c. 6, chiarimento a verbale 1 |
 | Reduced hours | Not reduced | art. 14 c. 2 |
 
 Two values are paid in cash on the days the request states:
@@ -106,6 +106,16 @@ One case is an open limitation, recorded on every tredicesima run:
   tredicesima carries contributable hours; the engine charges INPS and
   Cas.Sa.Colf on the hours the run states, and a competence year states the
   hours of a regular month.
+
+## Advance on the TFR
+
+The worker may ask once a year for up to 70% of the TFR accrued (art. 41 c.
+2): state it as a `TfrAdvanceEvent` on the run that pays it. A second one in
+the year, or one above 70%, is paid with a notice. Level B super convivente
+with a fund of €1,000.00 and an advance of €700.00 on 20 January 2026: at an
+end on 31 March the €300.00 left are revalued by 1.4373% and the €700.00 by
+the 0.3630% of January, €6.85 instead of €14.37. See
+[Advance during the employment](pay-components.md#advance-during-the-employment).
 
 ## Leaves of a domestic worker
 

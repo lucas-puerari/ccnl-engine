@@ -189,7 +189,8 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
         "employment_period.probation_until",
         _REPORTED,
         "no probation: a fund that leaves it out is charged from the hire, a "
-        "sickness treatment paid after it is paid (sickness_probation_unknown)",
+        "sickness treatment paid after it is paid (sickness_probation_unknown, "
+        "asked within the six months of D.Lgs. 104/2022 art. 7)",
     ),
     "SeniorityFact.career_months": requires_fact(
         "base_salary",

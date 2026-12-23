@@ -11,7 +11,8 @@ Level 4 in March 2026, 1,652.69 a month in both files.  A day is 1,652.69 / 26 =
 - After 90 days, the five days of 2-6 March: 317.83 deducted and paid by the
   employer.
 - After 89.5 days, 2 and 3 March: half a day of INPS, 32.14, and a day and a half
-  of the employer, 95.35.
+  of the employer: the day INPS shares is priced alone, 63.57 x 0.5 = 31.785, and
+  added to the whole one, 63.57 + 31.785 = 95.355, 95.36.
 """
 
 from __future__ import annotations
@@ -56,7 +57,7 @@ def test_the_ninetieth_day_is_split(ccnl: str) -> None:
     """INPS pays to the ninetieth day, the employer from there."""
     assert _paid(ccnl, 2, "89.5") == {
         "maternity_item": [Decimal("32.14")],
-        "absence_integration_item": [Decimal("95.35")],
+        "absence_integration_item": [Decimal("95.36")],
         "absence_deduction": [Decimal("127.13")],
     }
 

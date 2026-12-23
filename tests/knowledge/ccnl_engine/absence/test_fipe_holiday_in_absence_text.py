@@ -12,12 +12,12 @@ retribuzione giornaliera".
 Level 4: a day is 1,652.69 / 26 = 63.565 to May and 1,692.69 / 26 = 65.1035 in
 November.
 
-- Sick from Friday 3 to Monday 6 April 2026, Easter Monday: INPS pays 80% of its
-  base, 0.8 x (63.565 + 1,652.69 x 2 / 300) = 59.67, the employer 3.90, 63.57 in
-  all.  Before, the employer added nothing.
-- Sick from 1 to 4 November: 61.11 and 3.99, 65.10.
+- Sick from Friday 3 to Monday 6 April 2026, Easter Monday: INPS pays an
+  operaio nothing on a national holiday, so the employer pays the whole 63.57.
+- Sick from 1 to 4 November, no longer a national holiday: INPS pays 80% of its
+  base, 0.8 x (65.1035 + 1,692.69 x 2 / 300) = 61.11, the employer 3.99, 65.10.
 - The same two sicknesses denied by INPS: the employer owes the whole day, 63.57
-  and 65.10, and INPS nothing.  Before, 63.57 x 20% = 12.71 and 13.02.
+  and 65.10, and INPS nothing.
 - Hurt on 31 October, absent to 4 November: 65.10 in all.
 - Suspended from 1 to 3 November: Ognissanti, a Sunday, owes nothing; 4 November
   on the rest day of a suspension stays paid, art. 133 having no such comma.
@@ -48,7 +48,7 @@ _OPERAIO = {"category": WorkerCategory.OPERAIO}
 @pytest.mark.parametrize(
     ("first", "last", "month_pay", "inps", "employer"),
     [
-        (date(2026, 4, 3), date(2026, 4, 6), "1652.69", "59.67", "3.90"),
+        (date(2026, 4, 3), date(2026, 4, 6), "1652.69", "0", "63.57"),
         (date(2026, 11, 1), date(2026, 11, 4), "1692.69", "61.11", "3.99"),
     ],
     ids=["easter-monday", "fourth-of-november"],
@@ -67,7 +67,10 @@ def test_a_holiday_in_a_sickness_is_a_whole_day(
         for i in result.pay_items
         if "_evt0_" in i.item_id
     }
-    assert (paid["inps"], paid["intg"]) == (Decimal(inps), Decimal(employer))
+    assert (paid.get("inps", Decimal(0)), paid["intg"]) == (
+        Decimal(inps),
+        Decimal(employer),
+    )
 
 
 @_CCNLS

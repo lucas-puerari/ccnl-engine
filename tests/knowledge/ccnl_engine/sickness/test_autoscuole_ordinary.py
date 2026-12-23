@@ -22,6 +22,18 @@ With 300 of overtime in May the base is 1809.81 and 301.635 over 30, 70.3815:
 INPS pays 1067.40, of which one seventh for the ratei, 152.49.  The part of the
 month is 763.256 (c. 4 leaves that of the overtime to the worker), 842.97 over
 0.905433: 1303.92 - 842.97 - 152.49 = 308.46.
+
+Art. 41 c. 14 (p. 44): the comporto of a fixed-term worker is "un terzo della
+durata del contratto a termine con un minimo di 60 giorni" and the pay of the
+company "cessa alla scadenza del periodo di comporto": 60 days for a contract of
+six months, 70 for seven, 120 for twelve, 30 of them at half.
+
+Level 4, one illness from 10 April to 30 June 2026: 8 June is day 60.  INPS pays
+the 30 days of June at 66.66%, 1174.17.  For six months of contract the company
+tops up the six working days to the 8th: 68.6277 x 6 = 411.77, less the INPS of
+eight days, 313.11: six sevenths, 268.38 / 0.905433 = 296.41, and one seventh,
+44.73.  Paid: 70.63, and nothing from the 9th.  For a year of contract the whole
+June is owed: 1509.81 - 1006.44 / 0.905433 - 167.74 = 230.51.
 """
 
 from datetime import date, timedelta
@@ -39,14 +51,18 @@ from ccnl_engine import (
     PeriodInput,
 )
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.errors import MissingRequiredFactError
 from ccnl_engine.inputs import (
     EmploymentPeriod,
+    FixedTerm,
     NoPensionFund,
     Permanent,
     WorkerCategory,
 )
+from ccnl_engine.period.results import PeriodResult
 from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
 from ccnl_engine.sickness.base.inputs import InpsSicknessBase
+from ccnl_engine.sickness.cumulation.handlers import FIXED_TERM
 from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment, SicknessWorker
 from ccnl_engine.sickness.models import SicknessEpisode
 
@@ -156,3 +172,90 @@ def test_the_days_of_tuberculosis_stay_out_of_the_counts() -> None:
     )
     after = CumulativeTreatment(sick, sick.cumulation, illness, (tuberculosis,), worker)
     assert after.day(1, illness.started_on).rate == 1
+
+
+#: The rates of the days of one illness from 1 January 2026, 0 past the comporto.
+def _term_rates(months: int, days: tuple[int, ...]) -> list[Decimal]:
+    rules = load_ccnl("autoscuole-unasca").work_rules
+    assert rules is not None
+    assert rules.sickness_rules is not None
+    sick = rules.sickness_rules
+    assert sick.cumulation is not None
+    first = date(2026, 1, 1)
+    episode = SicknessEpisode("one", first, first + timedelta(days=days[-1] - 1))
+    worker = SicknessWorker(
+        seniority=SeniorityFact(12, first, SenioritySource.PAYSLIP),
+        fixed_term=True,
+        contract_months=months,
+    )
+    treatment = CumulativeTreatment(sick, sick.cumulation, episode, (), worker)
+    found = [treatment.day(i, first + timedelta(days=i - 1)) for i in days]
+    return [Decimal(0) if d.beyond_comporto else d.rate for d in found]
+
+
+@pytest.mark.census("autoscuole-unasca")
+@pytest.mark.parametrize(
+    ("months", "days", "rates"),
+    [
+        (3, (60, 61), ("1", "0")),
+        (7, (70, 71), ("1", "0")),
+        (12, (90, 91, 120, 121), ("1", "0.5", "0.5", "0")),
+    ],
+    ids=["the-minimum", "seven-months", "a-year"],
+)
+def test_the_pay_of_a_fixed_term_ends_with_its_comporto(
+    months: int, days: tuple[int, ...], rates: tuple[str, ...]
+) -> None:
+    """A third of the contract, at least 60 days."""
+    assert _term_rates(months, days) == [Decimal(r) for r in rates]
+
+
+_TWELVE_DAYS = SicknessEpisode("S1", date(2026, 6, 1), date(2026, 6, 12))
+
+
+def _fixed_term_june(
+    months: int | None, illness: SicknessEpisode = _TWELVE_DAYS
+) -> PeriodResult:
+    hired = date(2026, 1, 7)
+    return PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 6),
+            payment_date=date(2026, 6, 27),
+            employment=Employment(
+                ccnl_id="autoscuole-unasca",
+                level_code="4",
+                category=WorkerCategory.IMPIEGATO,
+                contract_type=FixedTerm(renewals=0, planned_months=months),
+                employment_period=EmploymentPeriod(hired, None),
+                seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=NoPensionFund(),
+                roles=frozenset(),
+            ),
+            employer=EmployerProfile(headcount=Headcount(10)),
+            facts=PeriodFacts(events=(illness,)),
+        )
+    )
+
+
+@pytest.mark.census("autoscuole-unasca")
+def test_a_fixed_term_needs_its_planned_length() -> None:
+    """Without it a sickness is refused; with it nothing is left unmodelled."""
+    with pytest.raises(MissingRequiredFactError, match="planned_months"):
+        _fixed_term_june(None)
+    codes = {i.code for i in _fixed_term_june(9).issues}
+    assert FIXED_TERM not in codes
+
+
+@pytest.mark.census("autoscuole-unasca")
+@pytest.mark.parametrize(("months", "top_up"), [(6, "70.63"), (12, "230.51")], ids=str)
+def test_the_top_up_stops_at_day_sixty(months: int, top_up: str) -> None:
+    """INPS goes on; the company pays the days up to the comporto alone."""
+    illness = SicknessEpisode(
+        "S1",
+        date(2026, 4, 10),
+        date(2026, 6, 30),
+        inps_base=InpsSicknessBase(Decimal("1509.81"), Decimal(0)),
+    )
+    items = _fixed_term_june(months, illness).pay_items
+    paid = {i.item_id.split("_")[-1]: i.amount for i in items}
+    assert paid["intg"] == Decimal(top_up)

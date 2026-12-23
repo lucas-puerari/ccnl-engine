@@ -6,7 +6,7 @@ worker's seniority, counted over the injuries of 365 days
 (``InjuryRules.extra_month_bands``, CCNL lavoro domestico arts. 29 and 39).
 With a seniority not stated the days of the longest band end the accrual: the
 run reports the missing seniority of its increments, and no day is cut on a
-guess.
+guess.  :func:`late_injury_days` gives the days.
 """
 
 from __future__ import annotations

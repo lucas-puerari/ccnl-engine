@@ -58,6 +58,7 @@ class CCNLOvertimeBands:
         unstated_role_kinds: Work kinds a band of a role pays apart, when the
             worker's roles are not stated: an event of them is blocked.
         annual_limits: Yearly limits of the overtime and elastic hours.
+        patterned: Whether the worker has a vertical or mixed part time.
         day: The work of the run, which places each overtime event among
             the hours of its day; empty for an event taken alone.
     """
@@ -74,6 +75,7 @@ class CCNLOvertimeBands:
     multiweek_excess: MultiweekExcess | None = None
     unstated_role_kinds: frozenset[str] = frozenset()
     annual_limits: AnnualLimits | None = None
+    patterned: bool = False
     day: DayEvents = field(default_factory=DayEvents)
 
     @classmethod
@@ -145,6 +147,7 @@ class CCNLOvertimeBands:
         ).placing(
             ctx.request.events, ctx.request.weekly_rest_day, _week_left(ctx.request)
         )
+        bands = replace(bands, patterned=ctx.request.work_pattern is not None)
         rules = ctx.contract.ccnl.work_rules
         supplements = None if rules is None else rules.time_supplements
         if supplements is None:

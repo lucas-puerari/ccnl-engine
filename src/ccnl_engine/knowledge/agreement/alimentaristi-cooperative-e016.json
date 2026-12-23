@@ -3923,7 +3923,7 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=E016",
     "verification_status": "unverified",
-    "source_hash": "0144c5413db151e8bf2cb2eeb458b8c1742d6121641cee287e0d677b2840f09d",
+    "source_hash": "970aa4404e6c7f7cd2669ed630ce6e39f914748e363f3e34167dde824c7222bd",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -4564,7 +4564,7 @@
           "effective_from": "2019-01-01",
           "verification_status": "unverified"
         },
-        "transformation": "The V.P. of 1st and 2nd category are levels 2 and 3 (art. 21) with the role viaggiatore_piazzista; the tredicesima holds the monthly average of the commissions (PeriodFacts.commission_average); the 14th has its own base (art. 5)."
+        "transformation": "The V.P. of 1st and 2nd category are levels 2 and 3 (art. 21) with the role viaggiatore_piazzista; the tredicesima holds the monthly average of the commissions (CommissionFacts.twelve_month_average); the 14th has its own base (art. 5)."
       }
     },
     "notice": {

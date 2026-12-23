@@ -39,6 +39,7 @@ if TYPE_CHECKING:
     from ccnl_engine.ledger.models import LedgerEntry
     from ccnl_engine.personal_withholding.models import WithheldToDate
     from ccnl_engine.run.models import PayrollRunId
+    from ccnl_engine.severance.provision.models import TfrAdvancePaid
     from ccnl_engine.tax_credit.recovery.models import RecoveryPlan
     from ccnl_engine.tax_credit.somma_esente.services import (
         SommaEsenteOutcome,
@@ -100,6 +101,7 @@ class RunOutcome:
         windows: Extra-month windows after the run, ``None`` to keep them.
         notice_spans: Ferie and work injury spans after the run, ``None`` to
             keep the state's.
+        tfr_advances: Advances on the TFR the run paid.
     """
 
     tax_year: int
@@ -125,6 +127,7 @@ class RunOutcome:
     uncomputed: tuple[PayrollRunId, ...] = ()
     windows: tuple[ExtraMonthWindow, ...] | None = None
     notice_spans: tuple[tuple[Span, ...], tuple[Span, ...]] | None = None
+    tfr_advances: tuple[TfrAdvancePaid, ...] = ()
 
 
 def closing_state(opening: PeriodState, outcome: RunOutcome) -> PeriodState:
@@ -189,6 +192,7 @@ def _advance(opening: PeriodState, outcome: RunOutcome) -> PeriodState:
         outcome.events.sickness_episodes,
         outcome.additional_ivs,
         tfr_quota=held_tfr(outcome.entries),
+        tfr_advances=outcome.tfr_advances,
         leave=outcome.events.leave,
         entry_absences=outcome.entry_absences,
         windows=outcome.windows,
