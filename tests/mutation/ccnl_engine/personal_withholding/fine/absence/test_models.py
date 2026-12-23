@@ -16,7 +16,7 @@ from ccnl_engine.personal_withholding.fine.absence.models import (
     AbsenceFineCap,
 )
 from ccnl_engine.personal_withholding.fine.absence.rules import absence_cap
-from ccnl_engine.personal_withholding.fine.rules import ccnl_cap, past_the_bands
+from ccnl_engine.personal_withholding.fine.rules import ccnl_cap
 from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
 _SHARE = Decimal("0.05")
@@ -64,10 +64,9 @@ def test_the_days_are_those_of_a_year(days: int) -> None:
 
 
 def test_the_clause_needs_a_level() -> None:
-    """Six days pass the bands of a level; without one there is no cap to pass."""
+    """Without a level no cap of the CCNL is known."""
     ccnl = load_ccnl("turismo-federalberghi")
     fine = DisciplinaryFineEvent(date(2026, 3, 10), Decimal(5), True, 6)
 
-    assert past_the_bands(fine, HourlyTerms(ccnl=ccnl, level_code="4"))
-    assert not past_the_bands(fine, HourlyTerms(ccnl=ccnl))
+    assert ccnl_cap(fine, HourlyTerms(ccnl=ccnl, level_code="4")) is not None
     assert ccnl_cap(fine, HourlyTerms(ccnl=ccnl)) is None

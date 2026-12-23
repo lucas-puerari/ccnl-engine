@@ -145,6 +145,25 @@ def test_commercio_counts_the_superminimo_in_the_hour_only() -> None:
     assert terms.hour_only
 
 
+@pytest.mark.parametrize(
+    ("method", "monthly", "state"),
+    [
+        (HourlyBaseMethod.MINIMO_TABELLARE, "1500.00", "not_included"),
+        (HourlyBaseMethod.MINIMO_E_CONTINGENZA, "1500.00", "not_included"),
+        (HourlyBaseMethod.MINIMO_E_ANZIANITA, "1718.00", "included"),
+    ],
+)
+def test_a_band_on_the_paga_base_leaves_the_superminimo_out(
+    method: HourlyBaseMethod, monthly: str, state: str
+) -> None:
+    """The clause that names the paga base alone counts nothing else."""
+    terms = _terms(chain=_with_superminimo())
+
+    base = terms.base(_DAY, "HolidayWorkEvent.hours", "holiday_work", method)
+
+    assert (base.monthly, base.individual) == (Decimal(monthly), state)
+
+
 def _floriculture_terms(**changes: object) -> HourlyTerms:
     ccnl, missing = with_subsector(
         load_ccnl("operai-agricoli-florovivaisti"),
