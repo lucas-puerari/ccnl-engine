@@ -201,6 +201,17 @@
     },
     {
       "id": "welfare",
+      "variant": "equalising_element_discontinuous_weeks",
+      "clause": "Sez. IV Tit. II art. 6 c. III, p. 75; Tit. IV art. 13, p. 138",
+      "text": 1,
+      "page": 75,
+      "quote": "ai fini di tutti gli istituti contrattuali si applica il principio della proporzionalità diretta",
+      "requirement_ids": [
+        "welfare_equalising_element_discontinuous_weeks"
+      ]
+    },
+    {
+      "id": "welfare",
       "variant": "equalising_element_part_time",
       "clause": "Sez. IV Tit. IV art. 13, p. 138",
       "text": 1,

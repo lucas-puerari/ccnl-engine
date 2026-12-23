@@ -30,6 +30,7 @@ from ccnl_engine.absence.insured.inputs import (
     WorkInjuryEvent,
 )
 from ccnl_engine.absence.insured.posting.services import post_lines
+from ccnl_engine.absence.insured.probation.rules import probation_issues
 from ccnl_engine.absence.insured.ratei.handlers import with_injury_ratei
 from ccnl_engine.absence.insured.rules import InsuredPay, maternity_pay
 from ccnl_engine.calendar.holiday.loaders import load_national_holidays
@@ -288,12 +289,11 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
         ctx,
     )
     effect.decisions = [
-        _decision(
-            INJURY, terms, span, pay, modelled=rules is not None, advanced=advanced
-        )
+        _decision(INJURY, terms, span, pay, modelled=bool(rules), advanced=advanced)
     ]
     effect.issues = [] if rules is not None else [_not_modelled(INJURY)]
     effect.issues.extend(section_issues(rules, terms, span))
+    effect.issues.extend(probation_issues(rules, terms, event.injury_on))
     with_injury_ratei(effect, event, span, terms, rules, pay, ctx, advanced=advanced)
     days = span_days(span[0], span[1], event.injury_on, 0)
     post_absence(effect, terms.absence, "injury", days, None, ctx)
