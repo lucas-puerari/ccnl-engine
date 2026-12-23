@@ -154,7 +154,8 @@ def worker_debt_effect(
             "notice_owed_by_worker",
             "a resignation without just cause and notice: the worker owes "
             f"{amount} for {unworked} unworked days (art. 2118 c.c.); state "
-            "NoticeIndemnityEvent.withheld_from_worker",
+            "NoticeIndemnityEvent.withheld_from_worker, or ended_by_employer when "
+            "the employer ended the notice early by its own choice",
             fact="withheld_from_worker",
         )
     inputs |= {

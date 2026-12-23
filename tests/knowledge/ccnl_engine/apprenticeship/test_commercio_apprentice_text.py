@@ -41,17 +41,20 @@ _HIRED = date(2025, 1, 1)
 
 @pytest.mark.census("commercio-confcommercio")
 def test_the_tracks_of_arts_54_and_65() -> None:
-    """Levels below the destination from each month, by track."""
+    """Length and levels below the destination from each month, by track."""
     tracks = {
-        t.name: [(p.months_from, p.levels_below) for p in t.periods]
+        t.name: (
+            t.training_months,
+            [(p.months_from, p.levels_below) for p in t.periods],
+        )
         for t in _CCNL.apprenticeship
         if isinstance(t, ApprenticeshipUnderClassification)
         and t.name in {"livelli_2_5", "livello_6"}
     }
 
     assert tracks == {
-        "livelli_2_5": [(0, 2), (18, 1), (36, 0)],
-        "livello_6": [(0, 1), (24, 0)],
+        "livelli_2_5": (36, [(0, 2), (18, 1)]),
+        "livello_6": (24, [(0, 1), (12, 0)]),
     }
 
 

@@ -44,7 +44,7 @@ def test_a_fund_is_told_to_its_levels_and_provinces(
             ccnl=SimpleNamespace(parameters=SimpleNamespace(health_funds=(fund,))),
             level=SimpleNamespace(code="Q"),
         ),
-        request=SimpleNamespace(work_province="IT-MI"),
+        request=SimpleNamespace(work_province="IT-MI", funds_joined_before=None),
         proration=SimpleNamespace(idle=Decimal(0)),
     )
 

@@ -21,7 +21,11 @@ if TYPE_CHECKING:
 
 _ZERO = Decimal(0)
 
-__all__ = ["AbsenceEvent", "SickLeaveEvent"]
+__all__ = ["DISCIPLINARY_SUSPENSION", "AbsenceEvent", "SickLeaveEvent"]
+
+
+#: Reason of an absence that is a disciplinary suspension.
+DISCIPLINARY_SUSPENSION = "disciplinary_suspension"
 
 
 @dataclass(frozen=True)
@@ -75,7 +79,9 @@ class AbsenceEvent:
         reason: Why the worker is absent, when the CCNL pays absences of
             that reason in part (``AbsenceRules.paid_reasons``, e.g.
             ``child_sickness``): the deduction is the pay less that share.
-            ``None`` for an unpaid absence.
+            :data:`DISCIPLINARY_SUSPENSION` for a suspension as a sanction: a
+            CCNL may owe no holiday pay in it.  ``None`` for an unpaid absence
+            of a reason not stated.
     """
 
     event_date: date

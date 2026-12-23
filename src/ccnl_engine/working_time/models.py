@@ -22,6 +22,7 @@ from ccnl_engine.working_time.supplement.models import (
     IndividualElementsRule,
     SupplementBand,
 )
+from ccnl_engine.working_time.tfr.models import SupplementTfr
 from ccnl_engine.working_time.week.divisor import WeekDivisor, overlapping
 
 
@@ -53,7 +54,9 @@ class WorkKind(StrEnum):
     SUNDAY = "sunday"
     SUPPLEMENTARE = "supplementare"
     ELASTICA_COLLOCAZIONE = "elastica_collocazione"
+    ELASTICA_COLLOCAZIONE_BREVE_PREAVVISO = "elastica_collocazione_breve_preavviso"
     ELASTICA_AUMENTO = "elastica_aumento"
+    ELASTICA_AUMENTO_BREVE_PREAVVISO = "elastica_aumento_breve_preavviso"
     PLURISETTIMANALE = "plurisettimanale"
     PLURISETTIMANALE_SABATO = "plurisettimanale_sabato"
     PLURISETTIMANALE_IMPROVVISO = "plurisettimanale_improvviso"
@@ -69,30 +72,27 @@ class OvertimeBand(BaseModel):
     ``kind`` controls how ``rate`` is interpreted:
 
     * ``percentage``: supplement = rate * full-time hourly base * hours.
-    * ``indennita_per_hour``: supplement = rate * hours (fixed EUR/hour).
-    * ``indennita_per_shift``: supplement = rate * shift count (fixed EUR/shift).
+    * ``indennita_per_hour``, ``indennita_per_shift``: fixed EUR each.
 
     ``applies_to_kinds``: its work kinds; ``hour_threshold_per_day`` / ``_week``
     / ``_year`` (overtime of the year) keep it to the hours beyond;
     ``daily_count`` says which hours of the day (:class:`DailyCount`) count.
     ``required_context_kinds``: applied only when ALL have declared hours.
-    ``levels``, when non-empty, restricts the band to those level codes.
-    ``subsectors`` and ``categories`` restrict it alike (Alimentari art. 31).
-    ``premium_base`` selects the monthly elements for the percentage premium
-    when they differ from those used to pay the ordinary hour; ``hour_base``
-    those of the hour itself in place of the CCNL method (Cooperative
+    ``levels``, ``subsectors`` and ``categories`` restrict it when non-empty.
+    ``premium_base``: the monthly elements of the percentage premium, when not
+    those of the ordinary hour; ``hour_base``: those of the hour itself (Cooperative
     agricole art. 48: the impiegati on minimo, integrativo and seniority).
     ``shift_workers`` keeps an overtime band to the turnisti
     (``OvertimeEvent.in_periodic_shift``) when ``True``, to the others when
     ``False`` (Federmeccanica art. 7: a column for each); ``None``, to all;
-    ``after_night_shift`` to that following a night shift of so many hours;
+    ``after_night_shift`` to that after a night shift of so many hours;
     ``role``, to an ``Employment.roles`` code, replacing the general band;
-    ``occasional`` to occasional overtime (``OvertimeEvent.non_occasional``
-    false) when ``True``, to the other when ``False``, to all when ``None``.
+    ``occasional`` alike (``OvertimeEvent.non_occasional`` is its contrary).
     ``hour_paid`` false pays the premium alone (Commercio art. 149, quadri).
     ``premium_on_actual_pay``: the individual elements count in the premium of
     an ``hour_only`` CCNL too (Commercio art. 96 and FIMAA art. 8).
     ``exception``: a case the clause leaves out and no event states (notice).
+    ``tfr``: its pay in the TFR base, in place of ``SupplementTfrRule``.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -119,6 +119,7 @@ class OvertimeBand(BaseModel):
     hour_paid: bool = True
     premium_on_actual_pay: bool = False
     exception: str | None = None
+    tfr: SupplementTfr | None = None
     provenance: RuleProvenance | None = None
 
 
@@ -183,9 +184,8 @@ class TimeSupplements(BaseModel):
     ``supplementary_excess`` the rate of the part-time supplementary hours
     past a share of the agreed annual hours (:class:`SupplementaryExcess`);
     ``multiweek_excess`` the points added to the multi-week premiums past a
-    threshold of hours (:class:`MultiweekExcess`); ``annual_limits`` the
-    yearly limits of the overtime and elastic hours (:class:`AnnualLimits`);
-    ``elastic_allowance`` the allowance agreed in place of clause premiums.
+    threshold of hours (:class:`MultiweekExcess`); ``annual_limits`` those of
+    the year (:class:`AnnualLimits`); ``elastic_allowance`` what replaces them.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)

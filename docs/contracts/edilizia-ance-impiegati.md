@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-02-21 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2027-03-01 |
 
 ## Review history
@@ -99,6 +99,7 @@ fessionalizzante è quello di un livello inferiore a quello della categoria per 
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 66 of the text of 2010 (PDF p. 78): the seniority of the three points. | corrected | Corrected: 'fino a due anni compiuti', 'da oltre due anni e fino a sei anni compiuti' and 'superiore a sei anni compiuti': 25 and 73 to 24 and 72 months.<br>The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Arts. 71, 72, 76 and 77 and the apprenticeship annex of the coordinated text of the CCNL of 21 February 2025 (PDF pp. 53-56, 66, 84): the notice of the impiegati. | corrected | The notice was not encoded because the 2010 categories had no level; art. 77 of the 2025 text gives the parameter table that maps each category to levels 1 to 7.<br>The resignation terms are a second table and not half of the first: 2a categoria over five years owes one month against two of a dismissal, and one month and a half for a dismissal answers one month for a resignation. |
 | 2026-12-22 | claude-opus-5-6 (ai) | The apprenticeship annex of the coordinated text of the CCNL of 21 February 2025 (PDF p. 84, page image): the withdrawal at the end of the training. | corrected | The annex sends the length to art. 71 by the level of the apprentice and starts it from the end of the training: an act given before it no longer starts the notice early. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday: Art. 61 - Festività - Riposo settimanale; Art. 43 - Orario di lavoro - Permessi individuali, PDF p. 44, 51. | corrected | Art. 61 point 3) lists '4 ottobre – San Francesco (dall’anno 2026)' and the 'ricorrenza del Santo Patrono'; a coincidence with a Sunday pays the monthly pay over 25.<br>Art. 43 (PDF p. 44): 4 November, 1/25 with the November pay, unchanged. |
 
 ## Salary table
 

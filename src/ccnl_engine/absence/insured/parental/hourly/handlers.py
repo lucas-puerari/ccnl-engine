@@ -103,6 +103,7 @@ def _handle_hourly_parental(
     issues: list[CalculationIssue] = [
         *([] if stated else [_not_modelled(PARENTAL)]),
         *base.issues,
+        *terms.payer(PARENTAL),
     ]
     if isinstance(deduction, CalculationIssue):
         issues.append(deduction)
@@ -115,7 +116,12 @@ def _handle_hourly_parental(
     effect = post_lines(
         (
             ("abs", -deduction, _DEDUCTION, hours),
-            ("inps", indemnity, "maternity_item", days.leave_days(*span)),
+            (
+                "inps",
+                terms.advance(indemnity),
+                "maternity_item",
+                days.leave_days(*span),
+            ),
             ("intg", integration, "absence_integration_item", topped_up),
         ),
         ctx,
@@ -127,7 +133,7 @@ def _handle_hourly_parental(
         span,
         pay,
         modelled=stated and not missing_counter,
-        advanced=True,
+        advanced=terms.inps_advanced,
     )
     if any(i.code == HOURS_UNDERIVED for i in issues):
         incomplete = CalculationStatus.INCOMPLETE

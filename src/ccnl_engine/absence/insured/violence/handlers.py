@@ -130,7 +130,7 @@ def _handle_gender_violence_leave(
         daily = run_daily_base(terms.pay, rates.daily_divisor)
     whole = tuple(s.day for s in shares if not s.hourly)
     units, deduction = deducted_days(terms.pay, whole)
-    issues: list[CalculationIssue] = list(base.issues)
+    issues: list[CalculationIssue] = [*base.issues, *terms.payer(FEATURE)]
     hours = tuple(item for item in event.hours if span[0] <= item.day <= span[1])
     hourly = hours_pay(hours, span, ctx.hourly, FEATURE, VIOLENCE_HOURS_UNDERIVED)
     hour_units = sum((item.hours for item in hours), _ZERO)
@@ -147,7 +147,7 @@ def _handle_gender_violence_leave(
         (
             ("abs", -deduction, _INTEGRATION, units),
             ("habs", -hourly, _INTEGRATION, hour_units),
-            ("inps", indemnity, "maternity_item", inps_days),
+            ("inps", terms.advance(indemnity), "maternity_item", inps_days),
             ("own", own, _INTEGRATION, sum((s.employer for s in shares), _ZERO)),
             ("diaria", diaria, _INTEGRATION, sum((s.leave for s in shares), _ZERO)),
         ),
@@ -158,7 +158,7 @@ def _handle_gender_violence_leave(
     )
     effect.decisions = [
         _decision(
-            FEATURE, terms, span, pay, modelled=True, advanced=not terms.inps_direct
+            FEATURE, terms, span, pay, modelled=True, advanced=terms.inps_advanced
         )
     ]
     effect.issues = issues

@@ -20,7 +20,8 @@ Metalmeccanico C3 operaio, 2158.26 EUR a month to May 2026 and 2211.43 from
 June, daily quota by 26, seniority under three years.  INPS (D.L. 663/1979
 art. 2, as recorded in the bundle): no indemnity on days 1-3, 50% on days
 4-20, 66.66% on days 21-180 of the episode.  Amounts are rounded half up to
-the cent; the worker gets the CCNL rate, INPS pays its share of it.
+the cent; the worker gets the CCNL rate, INPS pays its share of it, which bears
+no contribution (9.49%) and counts grossed up.
 """
 
 from __future__ import annotations
@@ -98,8 +99,9 @@ def test_days_past_the_122nd_are_paid_at_80_percent() -> None:
     - deducted: 2158.26 * 5 / 26 = 415.05, and 2158.26 - 415.05 = 1743.21;
     - INPS 66.66% (days 117-147): 415.05 * 0.6666 = 276.67 and
       1743.21 * 0.6666 = 1162.02, together 1438.69;
-    - employer: 415.05 - 276.67 = 138.38, and 1743.21 * 0.80 = 1394.57,
-      1394.57 - 1162.02 = 232.55, together 370.93.
+    - employer, up to the net pay, INPS counting for itself / 0.9051: 415.05 -
+      305.68 = 109.37, and 1743.21 * 0.80 = 1394.57 - 1283.86 = 110.71,
+      together 220.08.
     """
     episode = PeriodFacts(
         events=(SicknessEpisode("A", date(2026, 1, 5), date(2026, 5, 31)),)
@@ -124,7 +126,7 @@ def test_days_past_the_122nd_are_paid_at_80_percent() -> None:
     assert _by_kind(may) == {
         "absence_deduction": Decimal("2158.26"),
         "sickness_inps_item": Decimal("1438.69"),
-        "sickness_item": Decimal("370.93"),
+        "sickness_item": Decimal("220.08"),
     }
     (inputs,) = _decisions(may)
     assert inputs["chain_days"] == Decimal(147)

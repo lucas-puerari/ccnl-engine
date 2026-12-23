@@ -1068,11 +1068,13 @@
         "section": "p. 53"
       },
       "discriminant": "local_patron_saint",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.sunday_holidays",
       "calculation": "src/ccnl_engine: sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement local patron holiday (Rome June 29)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_patron_saint_sunday_text.py::test_a_patron_saint_day_on_a_sunday_pays_a_day_more[ceramica-industria-confindustria]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes; the patron saint day is EmployerProfile.patron_saint_day, and a run without it gives a notice."
     },
     {
       "id": "sunday_holiday_operai_shift_rest_changed_short_notice",
@@ -1115,9 +1117,11 @@
       "discriminant": "sunday_falling_holiday",
       "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.sunday_holidays",
       "calculation": "src/ccnl_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has work_rules.sunday_holidays; verify exact text values and behavior, then collect a variant-specific pytest node from a fresh origin/main archive."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_patron_saint_sunday_text.py::test_a_patron_saint_day_on_a_sunday_pays_a_day_more[ceramica-industria-confindustria]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes; the patron saint day is EmployerProfile.patron_saint_day, and a run without it gives a notice."
     },
     {
       "id": "termination_notice_apprentice_end_15_days",

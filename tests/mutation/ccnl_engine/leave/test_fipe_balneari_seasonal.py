@@ -26,7 +26,8 @@ from ccnl_engine.employment.fixed_term.inputs import FixedTerm, NaspiExclusion
 from ccnl_engine.employment.inputs import Permanent
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.inputs import EmploymentPeriod
-from ccnl_engine.leave.accrual.rules import AccrualFacts, MonthService, accrue_month
+from ccnl_engine.leave.accrual.models import AccrualFacts, MonthService
+from ccnl_engine.leave.accrual.rules import accrue_month
 from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
 from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.period.requests import PeriodCalculationRequest

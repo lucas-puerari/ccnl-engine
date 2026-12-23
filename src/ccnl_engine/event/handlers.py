@@ -14,6 +14,7 @@ from ccnl_engine.regime.eligibility.rules import RegimeFacts
 from ccnl_engine.sickness.term.rules import SicknessTerms
 from ccnl_engine.working_time.hourly.policies import HourlyTerms
 from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
+from ccnl_engine.working_time.tfr.rules import TfrShare
 
 if TYPE_CHECKING:
     from datetime import date
@@ -160,6 +161,7 @@ class EventEffect:
         paid_sick_gap: Deduction of the sick days the CCNL pays less what is
             paid for them (``EpisodePay.paid_gap``).
         limitations: Ids of the engine limitations whose path it took.
+        work_tfr: Place in the TFR base of the overtime or premium it pays.
     """
 
     items: list[PayItem] = field(default_factory=list)
@@ -183,6 +185,7 @@ class EventEffect:
     sick_days: frozenset[date] = frozenset()
     paid_sick_gap: Decimal = _ZERO
     limitations: tuple[str, ...] = ()
+    work_tfr: TfrShare = field(default_factory=TfrShare)
 
 
 def _treatment_deltas(

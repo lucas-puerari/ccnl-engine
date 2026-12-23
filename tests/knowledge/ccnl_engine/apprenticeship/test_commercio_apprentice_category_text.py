@@ -32,6 +32,7 @@ def test_the_tabella_b_tracks_of_art_69() -> None:
     tracks = {
         t.name: (
             t.destination_levels,
+            t.training_months,
             [(p.months_from, p.levels_below) for p in t.periods],
         )
         for t in _CCNL.apprenticeship
@@ -40,8 +41,8 @@ def test_the_tabella_b_tracks_of_art_69() -> None:
     }
 
     assert tracks == {
-        "tabella_b_48_mesi": (("2", "3"), [(0, 2), (24, 1), (48, 0)]),
-        "tabella_b_42_mesi": (("4",), [(0, 2), (21, 1), (42, 0)]),
+        "tabella_b_48_mesi": (("2", "3"), 48, [(0, 2), (24, 1)]),
+        "tabella_b_42_mesi": (("4",), 42, [(0, 2), (21, 1)]),
     }
 
 

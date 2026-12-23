@@ -5,7 +5,13 @@ from __future__ import annotations
 from decimal import Decimal
 
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import require_date, require_decimal, require_int
+from ccnl_engine.validators import (
+    require_bool,
+    require_date,
+    require_decimal,
+    require_int,
+    require_str,
+)
 
 __all__ = ["check_supplement"]
 
@@ -23,6 +29,8 @@ def check_supplement(
     event: str,
     feature: str,
     shifts: object = None,
+    service: object = None,
+    regular: object = None,
 ) -> None:
     """Reject a supplement event without a date, or with no amount, hours or turns.
 
@@ -54,6 +62,10 @@ def check_supplement(
         maximum=_SHIFTS_IN_A_MONTH,
         optional=True,
     )
+    path = f"{event}.service"
+    require_str(service, path, feature=feature, non_blank=True, optional=True)
+    if regular is not None:
+        require_bool(regular, f"{event}.regular", feature=feature)
     if amount is None and hours is None and shifts is None:
         msg = (
             f"{event} needs supplement_amount, or the hours or turns the engine "

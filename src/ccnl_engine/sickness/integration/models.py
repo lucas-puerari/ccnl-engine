@@ -16,12 +16,8 @@ from ccnl_engine.sickness.comporto.models import (
     check_windows,
 )
 from ccnl_engine.sickness.holiday.models import SicknessHoliday
-from ccnl_engine.sickness.integration.band.models import (
-    SicknessDayBand,
-)
-from ccnl_engine.sickness.integration.condition.models import (
-    CarenzaByEvent,
-)
+from ccnl_engine.sickness.integration.band.models import SicknessDayBand
+from ccnl_engine.sickness.integration.condition.models import CarenzaByEvent
 from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
 from ccnl_engine.sickness.integration.hourly import HourlyEmployerIntegration
 from ccnl_engine.sickness.integration.share import FixedTermDailyShare
@@ -64,10 +60,8 @@ class SicknessRules(BaseModel):
         day_bands: Day-gated integration bands, for CCNLs that set the rate
             by the day of the episode; a day in a band takes its rate
             before any tier.
-        serious_day_bands: Override rates of the additional days of a
-            documented serious illness; other days keep the ordinary rates.
-        excluded_treatment_days: Leave stated qualifying treatment days out
-            of the comporto, not out of the pay calculation.
+        serious_day_bands: Rates of the added days of a serious illness.
+        excluded_treatment_days: Stated treatment days are out of the comporto.
         comporto_calendar_year: Whether ``max_duration_days`` counts the
             sick days of every episode of the calendar year of the day
             (Commercio Art. 186: 180 days "in un anno solare") instead of
@@ -99,8 +93,7 @@ class SicknessRules(BaseModel):
         full_from_first_day_over: An illness longer than this many days pays
             every day in full, overriding the short-illness bands and carenza.
         full_from_first_day_until: Last day the retroactive full pay covers.
-        disabled_comporto_days: Comporto for a certified disabled worker, for
-            both the single illness and its rolling window.
+        disabled_comporto_days: Comporto of a certified disabled worker.
         carenza_min_days: The carenza is paid only when the sickness lasts
             more than this many calendar days (Pubblici esercizi FIPE
             Art. 190: "qualora la durata della malattia superi i cinque
@@ -112,9 +105,13 @@ class SicknessRules(BaseModel):
             malattia sia riconosciuta per il periodo eccedente i detti tre
             giorni l'intero periodo di carenza sarà a carico del datore");
             ``None`` pays it as the other waiting days.
-        max_duration_days: Number of calendar days after which sick leave
-            exceeds the comporto period.  Days beyond this limit are not
-            modelled by the engine.
+        integration_follows_indemnity: No integration of an indemnity INPS
+            denies, first waiting day included, nor of the part INPS does not
+            pay in hospital (Turismo art. 228 cc. 4-5).
+        seasonal_advanced: Whether the employer advances the INPS indemnity to
+            a seasonal worker too (:mod:`..seasonal.rules`); ``None``: not read.
+        max_duration_days: Calendar days after which sick leave exceeds the
+            comporto period; the days beyond it are not modelled.
         cumulation: Treatment chain, comporto window and seniority bands of
             a CCNL that counts the sickness of several episodes.
         net_basis: The rates are of the net daily pay (Commercio Art. 187):
@@ -204,6 +201,8 @@ class SicknessRules(BaseModel):
     disabled_comporto_days: int | None = Field(default=None, ge=1)
     carenza_min_days: int | None = Field(default=None, ge=1)
     carenza_first_day_min_days: int | None = Field(default=None, ge=1)
+    integration_follows_indemnity: bool = False
+    seasonal_advanced: bool | None = None
     max_duration_days: int = Field(default=_DEFAULT_MAX_DAYS, ge=1)
     cumulation: SicknessCumulation | None = None
     net_basis: bool = False

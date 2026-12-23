@@ -12,7 +12,11 @@
   "All'atto dell'iscrizione è dovuta al fondo una quota costitutiva una
   tantum. A decorrere dal 1° luglio 2014, tale quota è pari a euro 15,00
   per ciascun lavoratore iscritto, a carico del datore di lavoro", on top of
-  the 10 EUR of the month (c. 6); the worker pays 2.
+  the 10 EUR of the month (c. 6); the worker pays 2.  Art. 144 c. 3 (p. 48):
+  Qu.A.S., "La quota costitutiva una tantum a carico del datore di lavoro, da
+  corrispondere all'atto della prima iscrizione del Quadro, è fissata in euro
+  302,00, elevati a euro 340,00 a decorrere dal 1° gennaio 2009", on top of
+  380 / 12 = 31.67.
 """
 
 from __future__ import annotations
@@ -45,7 +49,12 @@ _TURISMO = "turismo-federalberghi"
 
 
 def _employer_share(
-    ccnl_id: str, level: str, hired: date, fund: str, hours: int | None = None
+    ccnl_id: str,
+    level: str,
+    hired: date,
+    fund: str,
+    hours: int | None = None,
+    joined: frozenset[str] | None = None,
 ) -> dict[str, Decimal]:
     weekly = None if hours is None else WeeklyHours(Decimal(hours))
     result = PayrollEngine.bundled().calculate_period(
@@ -59,6 +68,7 @@ def _employer_share(
                 employment_period=EmploymentPeriod(hired, None),
                 seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=NoPensionFund(),
+                funds_joined_before=joined,
                 weekly_hours=weekly,
                 full_time_weekly_hours=WeeklyHours(Decimal(40)),
             ),
@@ -100,6 +110,25 @@ def test_the_quas_fee_of_art_153() -> None:
     shares = _employer_share(_FIPE, "Qa", date(2026, 6, 1), "quas")
 
     assert shares["er"] == Decimal("371.67")
+
+
+@pytest.mark.parametrize("ccnl", [_TURISMO, f"{_TURISMO}-alberghi-minori"])
+@pytest.mark.parametrize(
+    ("hired", "employer"),
+    [(date(2026, 6, 1), Decimal("371.67")), (date(2026, 5, 4), Decimal("31.67"))],
+    ids=["hired-in-june", "hired-before"],
+)
+def test_the_quas_fee_of_art_144(ccnl: str, hired: date, employer: Decimal) -> None:
+    """340 EUR on top of the twelfth of 380, in the month of hiring only."""
+    assert _employer_share(ccnl, "A", hired, "quas")["er"] == employer
+
+
+@pytest.mark.parametrize("ccnl", [_TURISMO, f"{_TURISMO}-alberghi-minori"])
+def test_the_quas_fee_is_of_the_first_enrolment(ccnl: str) -> None:
+    """A quadro already in owes 31.67: "All'atto della prima iscrizione"."""
+    joined = frozenset({"quas"})
+    shares = _employer_share(ccnl, "A", date(2026, 6, 1), "quas", joined=joined)
+    assert shares["er"] == Decimal("31.67")
 
 
 @pytest.mark.census("commercio-confcommercio")

@@ -26,12 +26,12 @@ amounts are `Decimal` values in EUR, validated on construction.
 
 | Event | Fields | Treatment |
 |---|---|---|
-| `OvertimeEvent` | `hours`, `hourly_rate` (default `None`: the CCNL hourly base), `multiplier` (default `None`: from the CCNL band), `kind` (`OvertimeKind`, default `WEEKDAY`) | Pay `hours × hourly_rate × multiplier`; subject to INPS, IRPEF and TFR |
-| `NightShiftEvent` | `supplement_amount` or `hours` | Night-work supplement; INPS and IRPEF |
-| `HolidayWorkEvent` | `supplement_amount` or `hours`, `kind` (`HolidayWorkKind`, default `HOLIDAY`) | Public holiday, Sunday or weekly rest-day supplement; INPS and IRPEF, no TFR |
-| `ShiftWorkEvent` | `supplement_amount` or `hours` and `kind` (`ShiftKind`) | Shift allowance; INPS and IRPEF, no TFR |
-| `AbsenceEvent` | `hours`, `hourly_rate` (default `None`: the CCNL quota), `working_days`, `end_date`, `suspends_accrual`, `no_pay_due` | Unpaid absence deducted from pay; reduces the INPS and TFR base |
-| `SicknessEpisode` | `episode_id`, `started_on`, `ended_on`, `relapse_of`, `prior_worked_days` (fixed-term), `hospital_stays`, `serious_illness` | Sickness episode; the engine derives the deduction, INPS indemnity, CCNL integration and carenza pay of the days in the run's month; see [Sickness](#sickness) |
+| `OvertimeEvent` | `hours`, `hourly_rate` (default `None`: the CCNL hourly base), `multiplier` (default `None`: from the CCNL band), `kind` (`OvertimeKind`, default `WEEKDAY`) | Pay `hours × hourly_rate × multiplier`; INPS and IRPEF, TFR as [below](#overtime-and-premiums-in-the-tfr-base) |
+| `NightShiftEvent` | `supplement_amount` or `hours` | Night-work supplement; INPS and IRPEF, TFR as below |
+| `HolidayWorkEvent` | `supplement_amount` or `hours`, `kind` (`HolidayWorkKind`, default `HOLIDAY`) | Public holiday, Sunday or weekly rest-day supplement; INPS and IRPEF, TFR as below |
+| `ShiftWorkEvent` | `supplement_amount` or `hours` and `kind` (`ShiftKind`) | Shift allowance; INPS and IRPEF, TFR as below |
+| `AbsenceEvent` | `hours`, `hourly_rate` (default `None`: the CCNL quota), `working_days`, `end_date`, `suspends_accrual`, `reason`, `no_pay_due` | Unpaid absence deducted from pay; reduces the INPS and TFR base |
+| `SicknessEpisode` | `episode_id`, `started_on`, `ended_on`, `relapse_of`, `prior_worked_days` (fixed-term), `hospital_stays`, `has_dependants`, `serious_illness` | Sickness episode; the engine derives the deduction, INPS indemnity, CCNL integration and carenza pay of the days in the run's month; see [Sickness](#sickness) |
 | `MaternityLeaveEvent` | `started_on`, `ended_on`, `maternity_base_pay` | Compulsory maternity leave; the engine derives the deduction, the INPS indemnity it advances and the CCNL top-up of the days in the run's month; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
 | `PaternityLeaveEvent` | `days`, `paternity_base_pay` | Compulsory paternity leave (10 days, 20 for a multiple birth); the engine derives the deduction and the INPS indemnity it advances for the days in the run's month; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
 | `ParentalLeaveEvent` | `started_on`, `ended_on`, `child_born_on`, `taken` (`ParentalLeaveTaken`), `protection_ended_on`, `single_parent`, `parental_base_pay` | Parental leave of an employee for a child born to the couple; the engine derives the deduction and the INPS indemnity at 30% or 80% of each day; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
@@ -216,6 +216,32 @@ decision listing only the fields the caller stated. The
 `separate_tax_rate` of arrears comes from the caller; the TFR settlement is
 computed by the engine, its payout and rate are optional overrides.
 
+### Overtime and premiums in the TFR base
+
+Art. 2120 c. 2 c.c. puts in the TFR base every sum paid "a titolo non
+occasionale", unless the CCNL says otherwise. The engine reads, in order:
+
+1. the `tfr` of the band that pays the event, when the CCNL names it;
+2. `work_rules.supplement_tfr`: one value for `overtime` (beyond the normal
+   hours) and one for `premiums` (night, shift, Sunday and holiday work, and
+   the part-time and multi-week hours within the normal week).
+
+| Value | Effect |
+|---|---|
+| `included` | In the base |
+| `excluded` | Out of the base |
+| `if_regular` | The CCNL is silent: in when the work is regular |
+
+The event says whether its work is regular: `NightShiftEvent.regular`,
+`HolidayWorkEvent.regular`, `ShiftWorkEvent.regular` and
+`OvertimeEvent.non_occasional`. A shift is regular unless `regular=False`; the
+others, when not stated, stay out and the run has the notice
+`supplement_regularity_unstated` with the amount left out.
+
+A CCNL without the rule has not been read on this point: its supplements stay
+out of the base, with the notice `supplement_tfr_not_read`. Neither notice
+blocks the payslip.
+
 ### Sickness
 
 A `SicknessEpisode` is one illness: a stable `episode_id`, the first and
@@ -235,6 +261,21 @@ it continues for a relapse. The index sets:
 | 4-20 | 50% | the higher of the CCNL tier rate and the INPS rate |
 | 21-180 | 66.66% | the same |
 | past the comporto | its band, within its 180 days a year | the INPS share alone, deducted like the other sick days, no CCNL top-up, `provisional` issue: the comporto ends the CCNL treatment and the protection of the job, not the INPS indemnity (art. 2110 c.c.) |
+
+In a hospital stay (`SicknessEpisode.hospital_stays`) INPS pays a worker without
+dependants two fifths of the band until the day before the discharge (INPS circ.
+132/2021 point 2.3). `has_dependants=False` states it; not stated, the band is
+paid whole with a `sickness_dependants_unknown` notice. The CCNL makes up the
+reduction, unless its integration follows the indemnity
+(`integration_follows_indemnity`, Turismo art. 228 c. 4).
+
+INPS pays the sickness and the maternity, paternity, parental and gender-violence
+leave of a seasonal worker itself, unless the CCNL has the employer advance them
+(D.L. 663/1979 art. 1 c. 6). A contract is seasonal when `FixedTerm` states
+`naspi_exclusion` `SEASONAL` or `peak_period`. Where the clause of the CCNL was
+read (`seasonal_advanced`, today the two Turismo files) the payslip leaves the
+indemnity out and keeps the integration; elsewhere the employer advances it with
+an `inps_seasonal_payer_unknown` notice.
 
 A fixed-term contract pays sickness for no more days than those of work in
 the 12 months before the episode, every employer counted
@@ -398,6 +439,8 @@ only when it could change a day the run pays:
 | `sickness_fixed_term_prior_work_unknown` | a fixed-term episode without its days of work before it | `SicknessEpisode.prior_worked_days` |
 | `sickness_seniority_band_changes` | the band changes within the days paid | not modelled |
 | `sickness_hospital_stays_unknown` | a reduced day of a CCNL that pays long hospital stays in full (Federmeccanica: over 10 consecutive days, up to 61 days) | `SicknessEpisode.hospital_stays` |
+| `sickness_dependants_unknown` (a notice, it does not block) | INPS pays a day of a hospital stay | `SicknessEpisode.has_dependants` |
+| `inps_seasonal_payer_unknown` (a notice, it does not block) | a seasonal contract of a CCNL whose clause was not read, or a contract not stated of a CCNL that leaves the payment to INPS | `FixedTerm.peak_period`, or not modelled |
 | `sickness_hospital_stay_not_modelled` | a reduced day of a CCNL whose hospital rule is not in the bundle | not modelled |
 | `sickness_serious_illness_unknown` | a reduced day of a CCNL that treats a particularly serious illness apart (Logistica art. 63: 18 months in full, outside the comporto; Concia art. 60 B: comporto 2, 3, 4 months longer) | `SicknessEpisode.serious_illness` |
 | `sickness_fixed_term_proportion` | a fixed-term contract (periods scaled to its length) | not modelled |

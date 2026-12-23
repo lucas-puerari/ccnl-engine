@@ -36,7 +36,8 @@ class TfrFundBalance:
     """TFR the worker has accrued with the employer at 31 December of a year.
 
     The fund at 31 December of ``year``, after the revaluation of that date
-    and net of the substitute tax charged to it, less the advances paid:
+    and net of the substitute tax charged to it (none by an employer that is
+    not a withholding agent, a household), less the advances paid:
     the TFR the next year revalues (art. 2120 c. 4 c.c.: the quota accrued
     in the year is excluded).  It includes the part paid to the Fondo
     Tesoreria INPS, whose share the Fondo pays out under art. 2120 c.c.

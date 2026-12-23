@@ -41,11 +41,14 @@
         "section": "Art. 125"
       },
       "discriminant": "termination_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.leave_rules.ferie_accrual",
-      "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Campo presente nel bundle e percorso di calcolo generico; manca test pytest raccolto che eserciti esattamente questo CCNL e questa variante (valore, selettore e risultato)."
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.leave_rules.ferie_accrual.month_credit",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_month_fraction_general_clause_text.py::test_the_month_counts_from_the_day_the_clause_names[agenti-immobiliari-fiaip]",
+        "tests/knowledge/ccnl_engine/leave/test_month_fraction_general_clause_text.py::test_an_unpaid_absence_takes_its_own_days_only[agenti-immobiliari-fiaip]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "base_salary_apprentice_level_v",

@@ -661,6 +661,28 @@
         "findings": [
           "Confirmed: art. 94 names the ratei of the 13th and the 14th, art. 92 gives the debt of the worker the same amount, art. 95 keeps the indemnity out of the TFR."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-month-of-leave",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The month served in part of the ferie and of the permits: Art. 79, PDF p. 44, and the clause of the permits, PDF 36 (page images).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.ferie_accrual.month_credit",
+          "work_rules.leave_rules.permits.rol.month_credit"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Ortofrutticolo-Agrumario-2025-FLAI.pdf",
+            "sha256": "0264d1857a1f61cf0ff2e4028e78cb6e7d5c74ca133b765acef993dd2edfa38e"
+          }
+        ],
+        "findings": [
+          "Art. 79 counts as a whole month a fraction of 15 days or more 'a tutti gli effetti contrattuali': the file left it open or asked for a month served whole."
+        ]
       }
     ]
   },
@@ -3041,7 +3063,7 @@
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Ortofrutticolo-Agrumario-2025-FLAI.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "cfb50358699fe66bb3b9842dae5aa7410e70766e08a41737e738240e86031c42",
+    "source_hash": "41bc7b1e3a5b9317f957de7662ce072c106eff9db609168b0d4c9949269b9aca",
     "source_type": "contracting_party"
   },
   "work_rules": {
@@ -3573,7 +3595,7 @@
         }
       },
       "ferie_accrual": {
-        "month_credit": null,
+        "month_credit": "half_or_more",
         "provenance": {
           "status": "verified",
           "location": {
@@ -3598,7 +3620,8 @@
             "verified_at": "2026-11-14T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-11-14-ai-leave"
-          }
+          },
+          "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 79 (PDF p. 44): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the ferie counts the months 'di effettivo servizio prestato' and gives no rule of its own for a month served in part."
         }
       },
       "permits": [
@@ -3609,7 +3632,7 @@
               "hours": "66"
             }
           ],
-          "month_credit": "whole_month",
+          "month_credit": "half_or_more",
           "provenance": {
             "status": "verified",
             "location": {
@@ -3634,7 +3657,8 @@
               "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-14-ai-leave"
-            }
+            },
+            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 79 (PDF p. 44): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 56, PDF 36) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken."
           }
         }
       ],
