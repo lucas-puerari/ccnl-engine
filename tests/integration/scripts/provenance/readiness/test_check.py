@@ -116,21 +116,10 @@ def test_the_baseline_only_shrinks() -> None:
 def test_the_bundle_meets_its_baseline() -> None:
     """Every production CCNL of the bundle covers its outputs or lists them.
 
-    Autoscuole has no payslip of a provider for the pay and the INPS totals:
-    a hand oracle covers them, and the baseline lists the gap.
+    None is production until it is complete, so the baseline lists none.
     """
     assert readiness_errors() == []
-    assert load_baseline() == _baseline(
-        provider={
-            "autoscuole-unasca": frozenset({
-                "base_salary",
-                "employee_contributions",
-                "employer_contributions",
-                "employer_cost",
-                "gross",
-            })
-        }
-    )
+    assert load_baseline() == {"any": {}, "provider output": {}}
 
 
 def test_the_command_fails_on_a_production_ccnl_that_falls_short(

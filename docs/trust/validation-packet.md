@@ -99,6 +99,13 @@ uv run python -m tests.knowledge.ccnl_engine.period.validation_packet.runner \
     --reason "why the values move"
 ```
 
+A scenario may have a second packet when one run cannot prove every total.
+`autoscuole-unasca_ordinary_month` compares the tax, the net and the TFR on
+equal pay, which was typed into the program, so its pay and its INPS stay
+`pending`. `autoscuole-unasca_ordinary_month_own_table` runs the same worker
+on the pay table and the INPS row of the program, with nothing typed: it
+explains the base salary, the gross, the INPS totals, the TFR and the employer cost.
+
 When a provider output arrives, the packet takes its `artifact` (kind,
 `sha256`), `provenance`, `versions.provider`, the values of the provider and
 a `result` per output; only then does it cover anything.

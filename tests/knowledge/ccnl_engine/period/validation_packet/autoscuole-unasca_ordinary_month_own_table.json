@@ -1,0 +1,176 @@
+{
+  "_description": "autoscuole-unasca level 4, 2026: Ordinary month, full time, compared with an independent payroll program on its own pay table and its own INPS row: no amount of the pay and no rate was entered by us. The tax, the net and the TFR on equal pay are in autoscuole-unasca_ordinary_month.",
+  "artifact": {
+    "id": "pagheopen-02.80.34/autoscuole-unasca/4-2026-03-own-table",
+    "kind": "provider_output",
+    "sha256": "803d77c6ae590f3eb0ba041e1c986a3a61e863b870d90f9c6730ae2899845ae8"
+  },
+  "provenance": {
+    "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on contract detail 418 (Autoscuola, scuola nautica e di studio consulenza automobilistica e nautica, CNEL IC91), level 4, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
+    "obtained_on": "2026-12-23",
+    "independence": "Independent software with its own pay, INPS and tax tables, not derived from ccnl-engine. The pay, 1618.31, is the 'Minimo contrattuale' of its detail 418, valid from 1 March 2023; the INPS is its own row 'Terziario con più di 15 dipendenti' (worker 9.41%, employer 29.41%, dated 2019), chosen by content and not changed. No amount was entered by hand. Its pay is not equal to the engine's, and the verbale of 14 March 2023 explains it at every level: it is the 'minimo tabellare a regime' of point 2 plus the monthly instalment of arrears of point 5, due from March to December 2023 alone: Q 2040.34 + 160.74 = 2201.08, 5 1684.04 + 125.38 = 1809.42, 4 1509.81 + 108.50 = 1618.31, 3 1437.20 + 100.46 = 1537.66, 2 1388.57 + 95.64 = 1484.21, 1 1236.50 + 80.37 = 1316.87. The program has kept the instalment in the pay after its end. Its hours are its own too (173 a month, 26 days): the pay is monthly, so they move no total.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
+  },
+  "inputs": {
+    "scenario": "ordinary_month",
+    "ccnl_id": "autoscuole-unasca",
+    "level_code": "4",
+    "year": 2026,
+    "month": 3,
+    "headcount": 20,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "hired_on": "2025-01-01",
+    "weekly_hours": 39,
+    "full_time_weekly_hours": 39,
+    "regione": "IT-25",
+    "comune_belfiore": "A005",
+    "prior_year_employment_income": "30000.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "seniority_months": 14,
+    "seniority_as_of": "2026-03-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": [
+      "fondo_est",
+      "ente_bilaterale"
+    ],
+    "provincial_pay_element": false,
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "2000.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january"
+  },
+  "outputs": [
+    {
+      "output": "base_salary",
+      "value": "1057.07",
+      "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 1618.31, one element 'Minimo contrattuale'. The 561.24 more are 108.50 + 442.41 + 10.33. The 108.50 is the instalment of arrears that ended in December 2023 (verbale of 14 March 2023, p. 2, point 5: 'in numero 10 rate mensili a partire dalla mensilità di marzo 2023', row 135,00). The 442.41 and 10.33 are the contingenza and the EDR, which the 'minimo tabellare a regime' of point 2 includes (p. 1: 997,07 + 60 + 442,41 + 10,33 = 1.509,81); the provider has the two amounts apart in its older detail 130."
+    },
+    {
+      "output": "gross",
+      "value": "1509.81",
+      "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 1618.31, one daily line 62.24269 x 26, none of it entered by us. The 108.50 more is the instalment of arrears that ended in December 2023 (verbale of 14 March 2023, p. 2, point 5, row 135,00), which its table keeps in the pay. Without it the two are equal."
+    },
+    {
+      "output": "employee_contributions",
+      "value": "147.42",
+      "perimeter": "INPS contributions withheld from the worker in the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 152.25 = 1618 x 9.41%, engine 147.42 = 1511 x 9.75667%. On the base: 107 x 9.41% = 10.07 less, for the 108.50 of the gross and the INPS minimum of the month, 1511.38, that the engine applies to 1509.81. On the rate: 1511 x 0.34667% = 5.24 more, from rates later than the 2019 row of the provider, which has the FIS at 0.65% and no CIGS. INPS circ. 117/2022, allegato 1, pp. 1-2 (terziario): 'FIS - oltre 5 dipendenti 0,80 % (di cui 0,27 % a carico del dipendente)' and 'CIGS 0,90% (di cui 0,30 % a carico del dipendente)'."
+    },
+    {
+      "output": "employer_contributions",
+      "value": "458.02",
+      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 475.85 = 1618 x 29.41%, engine 458.02. On the base: 107 x 29.41% = 31.47 less. On the rate: 1511 x 0.70333% = 10.63 more, the same later rates (INPS circ. 117/2022, allegato 1, pp. 1-2). The engine adds 3.00, the 10% INPS solidarity contribution on 14.99 of the pension fund and 15.00 of Fondo Est, which the provider does not compute. 0.01 is rounding. Neither side has INAIL."
+    },
+    {
+      "output": "tax",
+      "value": "81.24",
+      "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "Not compared here: on the 108.50 more, the provider presumes an income above 20,000 a year and gives the ulteriore detrazione in place of the somma esente. The tax on equal pay is in autoscuole-unasca_ordinary_month."
+    },
+    {
+      "output": "net",
+      "value": "1344.45",
+      "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "Not compared here, as the tax. The net on equal pay is in autoscuole-unasca_ordinary_month."
+    },
+    {
+      "output": "tfr",
+      "value": "104.28",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 111.79 = 1618.31 / 13.5 - 0.5% x 1618.31. The 7.51 more is the 108.50 of the gross (108.50 / 13.5 - 0.5% x 108.50 = 7.49) and 0.02 of rounding and of the 0.5%, which the engine takes on the INPS base."
+    },
+    {
+      "output": "employer_cost",
+      "value": "2104.10",
+      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider total by components 2205.95 = gross 1618.31 + INPS 475.85 + TFR 111.79, no funds. Engine 2104.10 = 1509.81 + 458.02 + 104.28 + funds 31.99 (14.99 to the pension fund, 15.00 to Fondo Est, 2.00 to the Ente bilaterale). The 101.85 is 108.50 of gross + 17.83 of INPS + 7.51 of TFR - 31.99 of funds."
+    }
+  ],
+  "review": {
+    "reviewer": "claude-opus-5-6",
+    "date": "2026-12-23",
+    "owner": "maintainer",
+    "review_by": "2027-06-23"
+  },
+  "versions": {
+    "engine": "0.6.0",
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34, tables of 2026-10-15"
+  },
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "gross": "1618.31",
+      "employee_contributions": "152.25",
+      "employer_contributions": "475.85",
+      "tfr": "111.79",
+      "base_salary": "1618.31"
+    },
+    "pending": [
+      "tax",
+      "net"
+    ],
+    "progressivi": {
+      "opening": "zero_balances_at_january",
+      "jan_feb": "January and February computed in PagheOpen with the same inputs",
+      "march": "compared run"
+    },
+    "excluded_items": [
+      "no INAIL, pension fund, Fondo Est or Ente bilaterale in the provider payslip"
+    ],
+    "perimeter": {
+      "gross": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "employee_contributions": "INPS contributions withheld from the worker in the run",
+      "employer_contributions": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tfr": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "base_salary": "Paga base (minimo tabellare) of the month, before any other element"
+    },
+    "tolerances": {
+      "gross": "0.01",
+      "employee_contributions": "0.01",
+      "employer_contributions": "0.01",
+      "tfr": "0.01",
+      "base_salary": "0.01"
+    },
+    "date": "2026-12-23",
+    "reason": "Same synthetic worker computed by an independent payroll program on its own pay table and INPS row",
+    "closure_evidence": "The pay differs by the instalment of arrears of 2023 at all six levels (verbale of 14 March 2023, p. 2, point 5); INPS by that base and by the FIS and CIGS rates later than the 2019 row of the provider; the cost by the two and by the funds",
+    "artifact_sha256": "803d77c6ae590f3eb0ba041e1c986a3a61e863b870d90f9c6730ae2899845ae8",
+    "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
+  }
+}

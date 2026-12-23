@@ -1,12 +1,4 @@
 {
   "any": {},
-  "provider output": {
-    "autoscuole-unasca": [
-      "base_salary",
-      "employee_contributions",
-      "employer_contributions",
-      "employer_cost",
-      "gross"
-    ]
-  }
+  "provider output": {}
 }
