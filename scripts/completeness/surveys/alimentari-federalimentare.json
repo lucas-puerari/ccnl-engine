@@ -715,6 +715,17 @@
     },
     {
       "id": "equalisation_element",
+      "variant": "no_second_level_2026",
+      "clause": "Art. 51 bis",
+      "requirement_ids": [
+        "equalisation_element_no_second_level_2026"
+      ],
+      "text": 0,
+      "page": 119,
+      "quote": "fino al 31/12/2026"
+    },
+    {
+      "id": "equalisation_element",
       "variant": "no_second_level_2027",
       "clause": "Art. 51 bis",
       "requirement_ids": [
