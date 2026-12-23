@@ -69,6 +69,7 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "reason": "AbsenceEvent.reason",
     "unused_deductions": "ArrearsEvent.unused_deductions",
     "hired_on_unemployment_benefit": "Apprentice.hired_on_unemployment_benefit",
+    "valuation_passed": "Apprentice.valuation_passed",
     "hourly_pay_elements": "PeriodFacts.hourly_pay_elements",
     "naspi_case": "EmploymentPeriod.naspi_case",
     "full_time_weekly_hours": "Employment.full_time_weekly_hours",

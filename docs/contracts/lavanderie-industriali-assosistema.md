@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-05-19 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2028-10-01 |
 
 ## Review history
@@ -69,6 +69,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 114 and 124 notice, CCNL Lavanderie industriali 28 March 2023 (CNEL testo unico), PDF pp. 135, 141; 2026 renewal OCR checked. | confirmed | Operai and impiegati tables by area, modulo and service; operai from any day, impiegati from the 16th or the 1st; B1 operaio one month, B1 impiegato 1, 1.5 or 2 months. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Artt. 45, 84, 112 and 122 of the CCNL of 28 March 2023 (CNEL text, PDF pp. 63, 115-116, 132-133, 139), unchanged by the renewal of 19 May 2026: sick pay and comporto. | corrected | The bundle paid every worker in full for 180 days: the operai carenza is 50% (art. 112), the days past 180 are paid at 50%, at 100% for a serious oncological illness.<br>Impiegati: four months of each illness in full, then half (art. 122).<br>Comporto 455 days for a serious oncological illness added. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Previmoda: arts. 71, 102, 104 and Protocollo n. 3 of the 2023 text (PDF pp. 105, 125-127, 277), arts. 102 and 104 of the renewal of 19 May 2026 (pp. 10-11, OCR), with the enrolment fee of the fund's nota informativa in force from 1 July 2026 (p. 8). | corrected | The fund was not modelled: employer 2.24% insurance included, worker 2.00%, and the one-off fee of 2.58 EUR of the worker. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 45 of the text of 28 March 2023 (PDF pp. 63-64) with the conversion table (p. 88), and of the renewal of 19 May 2026 (pp. 6-7), read on the images of the pages; art. 54 (p. 79) read on the text layer. | corrected | The apprentice for A2 passed to A2 after 12 months. The renewal of 2026 sets 20, and 12 only for who is found fit; the note said that the renewal left the rules of 2023 unchanged. |
 
 ## Salary table
 
@@ -111,7 +112,10 @@ Latest effective values per level (monthly gross, EUR).
 Destination levels: `A3`, `B1`, `B2`, `B3`, `C1`, `C2`
 
 **professionalizzante_24** (type: `under_classification`)  
-Destination levels: `A2`, `C3`, `D2`
+Destination levels: `C3`, `D2`
+
+**professionalizzante_A2** (type: `under_classification`)  
+Destination levels: `A2`
 
 ## Known simplifications
 
@@ -308,7 +312,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     INPS: uses 2026-industria.json (industria sector, Assosistema Confindustria). Bilateral funds FASIIL (health) and PREVIMODA (pension) are supplementary to INPS, not substituting. Employer INPS rate unaffected.
     
-    APPRENTICESHIP: under_classification professionalizzante only. Two tracks per previdenza-professionisti.it (Assosistema D0L1, 2023 rules assumed unchanged in 2026 renewal): 36-month track (destinations A3..C2, periods: 0-12 at 2 levels below, 12-24 at 1 level below, 24+ at destination); 24-month track (destinations A2, C3, D2, periods: 0-12 at 1 level below, 12+ at destination). A1 excluded (no destination below it). Alta formazione and qualifica/diploma apprenticeship not modelled.
+    APPRENTICESHIP (art. 45 of the text of 28 March 2023, PDF pp. 63-64; renewal of 19 May 2026, PDF pp. 6-7): to A3, B1, B2, B3, C1 and C2 12 months two levels below, 12 one below, 12 at the destination; to C3 and D2 12 months one below, 12 at the destination. To A2 the renewal of 2026 sets, from 1 January 2026, 20 months at A1 and 4 at A2, and the passage at 12 months for who is found fit: stated in Apprentice.valuation_passed; unstated, the 20 months are paid and a notice gives the two amounts from the 13th month. The 20 months are of 'effettivo lavoro': the caller leaves the months of absence out of months_elapsed. Not dated: before 2026 the table gave A2 no first period and the clause put the apprentice at A2 from the start of the second, so from the hire; a run of 2025 pays A1 (251.97 less a month from October 2025). The renewal does not say what becomes of who was already at A2. Alta formazione and qualifica/diploma apprenticeship not modelled.
     
     DERIVED TRANCHE: Dec 2026 amounts derived from B1+20 using level coefficients (A1=0.7936, A2=0.9126, A3=0.9762, B1=1.0000, B2=1.0794, B3=1.2540, C1=1.2778, C2=1.5396, C3=D2=1.9762). Coefficients verified as identical across all 4 historical tranches of the 2023-2025 agreement, confirming a stable parametric scale. Not independently confirmed from a published Dec 2026 official table (that table has not been released as of 2026-09-09).
     

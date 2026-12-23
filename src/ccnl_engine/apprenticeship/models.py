@@ -186,6 +186,12 @@ class ApprenticeshipUnderClassification(BaseModel):
     the midpoint of an odd programme by halves as the second half, the
     better paid (Chimica "due periodi di uguale durata": maintainer decision
     of 2026-12-07, worker-favourable reading); else the first.
+
+    ``valuation_months`` is the month of the first period from which a
+    positive valuation brings the second one (Lavanderie industriali art.
+    45, renewal of 19 May 2026: "l'idoneità a passare al modulo superiore al
+    termine di 12 mesi", a first period of 20): the apprentice states it in
+    ``Apprentice.valuation_passed``.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -205,6 +211,7 @@ class ApprenticeshipUnderClassification(BaseModel):
     minimum_by_group: dict[str, TimeSeries] = Field(default_factory=dict)
     level_groups: dict[str, str] = Field(default_factory=dict)
     midpoint_month_second: bool = False
+    valuation_months: int | None = Field(default=None, ge=1)
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
@@ -224,7 +231,16 @@ class ApprenticeshipUnderClassification(BaseModel):
                 raise ValueError(msg)
             return self
         _validate_period_sequence(self.periods)
+        _validate_valuation(self)
         return self
+
+
+def _validate_valuation(track: ApprenticeshipUnderClassification) -> None:
+    until = track.periods[0].months_until
+    month = track.valuation_months
+    if month is not None and (until is None or month >= until):
+        msg = "valuation_months must fall in the first of two or more periods"
+        raise ValueError(msg)
 
 
 def _validate_groups(track: ApprenticeshipUnderClassification) -> None:
