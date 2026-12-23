@@ -51,6 +51,7 @@ function scenario() {
     t: (key, values = {}) => `${key}${values.id ? `:${values.id}` : ""}${values.detail ? `:${values.detail}` : ""}`,
     esc: text => String(text),
     fmt: number => String(number),
+    fmtNumber: number => String(number),
     _lists: { ccnls: [], regioni: [] },
     // The fields of the review: the part-time share decides whether the
     // engine accepts the case.

@@ -28,8 +28,13 @@ class OvertimeKind(StrEnum):
         ELASTIC_PLACEMENT: Part-time hours moved to another time under an
             elastic clause (D.Lgs. 81/2015 art. 6 c. 4): already in the pay,
             they take the premium of their band only.
+        ELASTIC_PLACEMENT_SHORT_NOTICE: The same hours moved on a notice
+            shorter than the CCNL's, where it pays them apart (Terme art. 20
+            V: 3% in place of 1.5% under four days).
         ELASTIC_INCREASE: Part-time hours added under an elastic clause,
             paid with the premium of their band.
+        ELASTIC_INCREASE_SHORT_NOTICE: The same hours added on a notice
+            shorter than the CCNL's (Terme art. 20 VIII: 30%, not 25%).
         MULTIWEEK: Hours above the normal week of a multi-week schedule
             (orario plurisettimanale), Monday to Friday: already in the pay
             of the normal week, they take the premium of their band only.
@@ -53,7 +58,9 @@ class OvertimeKind(StrEnum):
     SUNDAY = "sunday"
     SUPPLEMENTARY = "supplementare"
     ELASTIC_PLACEMENT = "elastica_collocazione"
+    ELASTIC_PLACEMENT_SHORT_NOTICE = "elastica_collocazione_breve_preavviso"
     ELASTIC_INCREASE = "elastica_aumento"
+    ELASTIC_INCREASE_SHORT_NOTICE = "elastica_aumento_breve_preavviso"
     MULTIWEEK = "plurisettimanale"
     MULTIWEEK_SATURDAY = "plurisettimanale_sabato"
     MULTIWEEK_SUDDEN = "plurisettimanale_improvviso"
@@ -66,6 +73,7 @@ class OvertimeKind(StrEnum):
 #: Hours already in the pay, which take the premium of their band only.
 PREMIUM_ONLY = frozenset({
     OvertimeKind.ELASTIC_PLACEMENT,
+    OvertimeKind.ELASTIC_PLACEMENT_SHORT_NOTICE,
     OvertimeKind.MULTIWEEK,
     OvertimeKind.MULTIWEEK_SATURDAY,
     OvertimeKind.MULTIWEEK_SUDDEN,
