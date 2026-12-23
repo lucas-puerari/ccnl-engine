@@ -1339,9 +1339,11 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_apprentice_text.py::test_the_sickness_of_art_55"
+        "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_apprentice_text.py::test_the_sickness_of_art_55",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_audit_consulting_apprentices_text.py::test_the_sickness_of_the_audit_apprentice[audit]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_audit_consulting_apprentices_text.py::test_the_sickness_of_the_audit_apprentice[general]"
       ],
-      "remediation": "Recheck the linked test against art. 55 when the text changes"
+      "remediation": "Recheck the linked test against art. 55 when the text changes. The annexes on the revisione legale and the consulenza specialistica (PDF pp. 461-463, 469-471) have tracks of their own."
     },
     {
       "id": "sickness_operatori_vendita",
@@ -2192,6 +2194,13 @@
         "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_apprentice_category_text.py::test_the_first_level_pay_of_art_70",
         "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_apprentice_category_text.py::test_the_tabella_b_tracks_of_art_69",
         "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_apprentice_text.py::test_the_tracks_of_arts_54_and_65",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_audit_consulting_apprentices_text.py::test_the_levels_of_the_two_protocols[audit-2-years-0]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_audit_consulting_apprentices_text.py::test_the_levels_of_the_two_protocols[audit-2-years-23]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_audit_consulting_apprentices_text.py::test_the_levels_of_the_two_protocols[audit-2-years-end]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_audit_consulting_apprentices_text.py::test_the_levels_of_the_two_protocols[audit-3-years-17]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_audit_consulting_apprentices_text.py::test_the_levels_of_the_two_protocols[audit-3-years-18]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_audit_consulting_apprentices_text.py::test_the_levels_of_the_two_protocols[consulting-2-years-0]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_audit_consulting_apprentices_text.py::test_the_levels_of_the_two_protocols[consulting-2-years-end]",
         "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_training_end_text.py::test_a_long_illness_moves_the_end_of_the_training[20-and-20]",
         "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_training_end_text.py::test_a_long_illness_moves_the_end_of_the_training[30-days]",
         "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_training_end_text.py::test_a_long_illness_moves_the_end_of_the_training[60-days]",
@@ -2200,7 +2209,7 @@
         "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_training_end_text.py::test_the_halfway_step_does_not_move",
         "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_training_end_text.py::test_the_notice_at_the_end_of_the_training"
       ],
-      "remediation": "Recheck the linked tests against arts. 54, 65, 69 and 70 when the text changes; arts. 48-50, 52 and 63-64 set who may be hired as an apprentice and do not change the payslip. Art. 50: a suspension over 30 days moves the end of the training, and the notice at that end is of 30 days"
+      "remediation": "Recheck the linked tests against arts. 54, 65, 69 and 70 when the text changes; arts. 48-50, 52 and 63-64 set who may be hired as an apprentice and do not change the payslip. Art. 50: a suspension over 30 days moves the end of the training, and the notice at that end is of 30 days. The annexes on the revisione legale and the consulenza specialistica (PDF pp. 461-463, 469-471) have tracks of their own."
     },
     {
       "id": "worker_category_distribuzione_farmaco",

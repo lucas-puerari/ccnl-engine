@@ -252,7 +252,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autoscuole-unasca",
       "ruleset_version": "2026.13",
-      "source_hash": "eecff65756296081c33733babc3216e1d2554475aaafaca125cfded7a51defb0",
+      "source_hash": "a8e6dd5b8b549363d4bc13e80bb5e26f436bcb3fe1e3cac1c0dcc61465f5f7c0",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/autoscuole-unasca.json.gz"
@@ -490,7 +490,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/commercio-confcommercio",
       "ruleset_version": "2026.2",
-      "source_hash": "937082d424fcbf9d9cac5603a0c8a948813853bf9c67f1c0374fdd15d7621935",
+      "source_hash": "7ac41e54ec1cca89d9614bf495848859fcd2d27dffe3d4e9c90e229deac2d878",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/commercio-confcommercio.json.gz"
@@ -2961,7 +2961,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "1f98419a1af34f254035eb0539d77918b271abc20f02b932b1052cc4cb78d316",
+      "source_hash": "92d109a1f019d9042eacf72874e43487037bbe20f7d7979cd3e36d13db24ff91",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/commercio-confcommercio.json.gz",
