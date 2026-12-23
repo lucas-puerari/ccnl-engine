@@ -1271,10 +1271,9 @@
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "Art. 23 A cc. 7-8 (p. 23), B cc. 5-6 (p. 24) and D c. 1 (p. 25), on the page images: the days of a month when illnesses add up, and the first day of an injury.",
+        "scope": "Art. 23 A cc. 7-8 (p. 23) and D c. 1 (p. 25), on the page images: the days of a month when illnesses add up.",
         "independence": "same_process",
         "checked": [
-          "work_rules.insured_absence.injury",
           "work_rules.sickness_rules"
         ],
         "outcome": "corrected",
@@ -1285,7 +1284,27 @@
           }
         ],
         "findings": [
-          "With another illness in the window the file counted 30 days a month. The clause gives no conversion: corrected to 365/12 a month (91/243 and 152/365), the reading that favours the worker over a week and in the job protection. In a single case the top-up can be lower; declared in the note.",
+          "With another illness in the window the file counted 30 days a month. The clause gives no conversion: corrected to 365/12 a month (91/243 and 152/365), which favours the worker against 30 days a month, over a week and in the job protection. In a single case the top-up can be lower; declared in the note, with the count by the calendar from the current illness, which can give one day more or two fewer."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-autoscuole-injury-first-day",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 23 B cc. 5-6 (p. 24) and D c. 1 (p. 25), on the page images: the first day of the months of a work injury.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
           "The first day of the count of an injury is not written. The day after the injury is kept; the other reading is declared with its amount."
         ]
       },
@@ -1298,7 +1317,8 @@
         "independence": "separate_model",
         "rechecks": [
           "2026-12-23-ai-autoscuole-calendar-months",
-          "2026-12-23-ai-autoscuole-tuberculosis-months"
+          "2026-12-23-ai-autoscuole-tuberculosis-months",
+          "2026-12-23-ai-autoscuole-injury-first-day"
         ],
         "checked": [
           "work_rules.insured_absence.injury",
@@ -1316,6 +1336,32 @@
           "MATCH: the illnesses of the window add up for the job protection and, through D c. 1, for the pay; tuberculosis is out of the sum (A c. 8); an injury is out of it (B c. 6) and counted alone.",
           "Flagged: the text gives no conversion of days into months when illnesses add up. The file counted 30 days a month and now counts 365/12, with the other reading declared.",
           "Flagged: the first day of the count of an injury is not written. The file starts the day after it and declares the other reading with its amount."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-autoscuole-added-months-recheck",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Art. 23 A cc. 7-8 (p. 23) and D c. 1 (p. 25), read by a separate model: the days of a month when illnesses add up. It had the page images and three ways of counting to compare (30 days, 365/12, the calendar from the current illness), and was not told which one the file takes.",
+        "independence": "separate_model",
+        "rechecks": [
+          "2026-12-23-ai-autoscuole-added-months"
+        ],
+        "checked": [
+          "work_rules.sickness_rules"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "MATCH: the arithmetic of 91/243 and 152/365 is right. The text neither chooses nor excludes any conversion of months into days. The reader would use 365/12 for a payslip, as a declared criterion, the same for the pay and for the job protection.",
+          "Flagged: 365/12 is allowed ('consentita'), not imposed by the text nor by the preference for the worker. The calendar from the current illness can give one day more (92 and 153 from 1 July 2026) and can also give fewer. The file now declares that reading and its amount.",
+          "Flagged: the higher of the two counts would always favour the worker, but it would be a further choice that no clause writes. Not taken."
         ]
       }
     ],
@@ -4221,7 +4267,7 @@
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "f59f059cc562e387666a6f334db2c273a707c61e9b954d49436a5f8fb1463f2d",
+    "source_hash": "91f245e31e616bd2ed1b490feec55bd812302d74583c0e879e584288b816fc04",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
@@ -4327,7 +4373,7 @@
           "section": "Art. 23 A cc. 7-8 and D, Disposizioni economiche comuni, cc. 1-6",
           "quote": "1) corresponsione dell'intera retribuzione globale mensile per 3 mesi e della metà di essa per altri 5 mesi, se aventi anzianità di servizio non superiore a 5 anni; 2) corresponsione dell'intera retribuzione globale mensile per 5 mesi e della metà di essa per altri 7, se aventi anzianità di servizio superiore a 5 anni. 2. Il trattamento sopra stabilito non si cumula con le indennità dovute dall'INPS e dall'INAIL ma le integra per differenza, nell'ambito dei singoli periodi di retribuzione mensile, nel rispetto dei criteri avanti dettati. [...] 3 [...] si prende in considerazione unicamente la parte di indennità afferente la normale retribuzione globale mensile aumentata figurativamente dall'incidenza contributiva a carico del dipendente. [...] 5. La parte di indennità afferente i ratei di 13a e 14a mensilità [...] sarà trattenuta dall'azienda all'atto del loro pagamento e/o fruizione."
         },
-        "transformation": "Full pay for three months and half for five up to five years of seniority, five and seven above, over 24 and 30 months. The months are of the calendar, from the first day of the illness: arts. 23 A c. 7 and D c. 1 say 'mesi' and no paragraph makes them of 30 days. When another illness has a day in the window of A c. 8 the clause does not say how days and months are added: the engine then counts 365/12 days a month, 91/243 and 152/365. The other reading, months of 30 days (90/240 and 150/360), ends the whole pay a day or two sooner. At level 4, in September 2026, one day more of whole pay is 31.58 more of top-up on a working day and 37.05 less on a Saturday or a Sunday (293.84 to 256.79): the whole-pay days are compared apart, working days of pay against calendar days of INPS. An illness of tuberculosis, which c. 8 leaves out of the sum, does not change the count. The other reading, 30 days in every case, has 63.15 less of top-up in September 2026 at level 4 for an illness from 1 July, and 31.58 more in May for one from 1 February. The second band starts at 60 completed months. The employer tops the INPS indemnity up: the part of the monthly pay counts for its amount over one less the worker's INPS rate (c. 3, 'aumentata figurativamente dall'incidenza contributiva'; added as a percentage of the indemnity instead, a whole June 2026 at level 4 has 7.54 more of top-up), the part of overtime stays with the worker (c. 4), the part of the ratei of the 13th and 14th is recorded and withheld by the run that pays those months, or by the last one of the employment (c. 5). A segment whose indemnity is above the pay of the CCNL has neither top-up nor withholding (c. 6). The unpaid leave after the job protection (A c. 9) is an AbsenceEvent the caller states. In the month in which the whole pay becomes half pay the difference of c. 2 is found apart for the days of each: what the insurer pays above the half is not set against the top-up of the days at whole pay. 'Nell'ambito dei singoli periodi di retribuzione mensile' does not settle it: general criterion, with the two measures of c. 1. The other reading compares the month as a whole and gives no top-up in it: 0.00 against 115.36 in April 2026 at level 4, sick from 9 January. In the days without a top-up the parts for the ratei stay with the worker: c. 6 gives 'l'intera indennità' and excludes 'ritenute'. The other reading limits c. 6 to the part of the monthly pay and withholds them too: 167.74 for 30 days at half pay at level 4.",
+        "transformation": "Full pay for three months and half for five up to five years of seniority, five and seven above, over 24 and 30 months. The months are of the calendar, from the first day of the illness: arts. 23 A c. 7 and D c. 1 say 'mesi' and no paragraph makes them of 30 days. When another illness has a day in the window of A c. 8 the clause does not say how days and months are added: the engine then counts 365/12 days a month, 91/243 and 152/365. The other reading, months of 30 days (90/240 and 150/360), ends the whole pay a day or two sooner. At level 4, in September 2026, one day more of whole pay is 31.58 more of top-up on a working day and 37.05 less on a Saturday or a Sunday (293.84 to 256.79): the whole-pay days are compared apart, working days of pay against calendar days of INPS. A third reading takes the days that the same months have by the calendar from the first day of the current illness: from 1 July 2026 they are 92 and 153, one day more than 365/12 (again 31.58 more or 37.05 less in September at level 4), from 1 February 89 and 150, two fewer. The text neither chooses nor excludes any of the three: 365/12 is a stated criterion, not imposed by the words or by the general criterion. An illness of tuberculosis, which c. 8 leaves out of the sum, does not change the count. The other reading, 30 days in every case, has 63.15 less of top-up in September 2026 at level 4 for an illness from 1 July, and 31.58 more in May for one from 1 February. The second band starts at 60 completed months. The employer tops the INPS indemnity up: the part of the monthly pay counts for its amount over one less the worker's INPS rate (c. 3, 'aumentata figurativamente dall'incidenza contributiva'; added as a percentage of the indemnity instead, a whole June 2026 at level 4 has 7.54 more of top-up), the part of overtime stays with the worker (c. 4), the part of the ratei of the 13th and 14th is recorded and withheld by the run that pays those months, or by the last one of the employment (c. 5). A segment whose indemnity is above the pay of the CCNL has neither top-up nor withholding (c. 6). The unpaid leave after the job protection (A c. 9) is an AbsenceEvent the caller states. In the month in which the whole pay becomes half pay the difference of c. 2 is found apart for the days of each: what the insurer pays above the half is not set against the top-up of the days at whole pay. 'Nell'ambito dei singoli periodi di retribuzione mensile' does not settle it: general criterion, with the two measures of c. 1. The other reading compares the month as a whole and gives no top-up in it: 0.00 against 115.36 in April 2026 at level 4, sick from 9 January. In the days without a top-up the parts for the ratei stay with the worker: c. 6 gives 'l'intera indennità' and excludes 'ritenute'. The other reading limits c. 6 to the part of the monthly pay and withholds them too: 167.74 for 30 days at half pay at level 4.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
