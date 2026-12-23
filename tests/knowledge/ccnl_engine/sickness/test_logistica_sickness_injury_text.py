@@ -43,6 +43,13 @@ gets half, below the 75% of INAIL: no top-up; over five years, 2019.65 /
 168 * 40 / 6 * 31 * 75% = 1863.37 and 156.28.  Travelling, level C3, in March:
 INAIL on 2021.61, 1492.14, not advanced on the payslip; top-up 529.47 (413.79
 under c. 14).
+
+Art. 57 c. 13 (p. 73): for an apprentice "è confermata la normativa di cui agli
+articoli 63 e 77".  Tabella A pays C3 95% of the minimum in the second year,
+1873.03, and the EPA whole, 1923.03.  April: 1923.03 / 24 + 1923.03 / 6 / 25
+= 92.946450, INPS 1486.99; the part of the minimum, 1248.56, over 1 - 6.14%
+(5.84% of the apprentice and 0.30% of the CIGS) = 1330.23; top-up 592.80.
+June, up to five years: half the pay is below INPS, 1548.95.
 """
 
 from __future__ import annotations
@@ -64,6 +71,7 @@ from ccnl_engine import (
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.events import InpsSicknessBase, SicknessEpisode, WorkInjuryEvent
 from ccnl_engine.inputs import (
+    Apprentice,
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -86,6 +94,7 @@ def _paid(
     month: int,
     hired: date,
     event: SicknessEpisode | WorkInjuryEvent,
+    contract: Permanent | Apprentice | None = None,
 ) -> _Paid:
     """Run ``month`` of 2026.
 
@@ -105,7 +114,7 @@ def _paid(
                     if isinstance(event, SicknessEpisode)
                     else None
                 ),
-                contract_type=Permanent(),
+                contract_type=contract or Permanent(),
                 employment_period=EmploymentPeriod(hired, None),
                 seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=NoPensionFund(),
@@ -175,6 +184,17 @@ def test_the_travelling_serious_disease() -> None:
     paid = _paid(_TRAVEL, "C3", 6, _JUNIOR, _ill("2000", serious=True))
 
     assert paid == _amounts("1610.95", "525.20")
+
+
+@pytest.mark.census("logistica-trasporto-confetra-viaggiante")
+def test_the_travelling_apprentice_has_the_sickness_of_the_others() -> None:
+    """Art. 57 c. 13: April in full on the pay of the apprentice, June halved."""
+    pay, second = _ill("1923.03"), Apprentice(months_elapsed=15)
+
+    april = _paid(_TRAVEL, "C3", 4, _JUNIOR, pay, second)
+    assert april == _amounts("1486.99", "592.80")
+    june = _paid(_TRAVEL, "C3", 6, _JUNIOR, pay, second)
+    assert june == _amounts("1548.95", "0")
 
 
 @pytest.mark.census("logistica-trasporto-confetra")

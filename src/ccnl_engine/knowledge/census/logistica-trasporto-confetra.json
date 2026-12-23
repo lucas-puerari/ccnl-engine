@@ -965,7 +965,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/union_meeting_small_employer per Art. 41 (text 0 p. 58), including eligibility, formula and a collected variant-specific test."
+      "remediation": "Art. 41 part II c. 1 (p. 58), up to fifteen employees: 'otto ore annue retribuite per assemblee da tenersi fuori dell’orario di lavoro'. Hours paid on top of the month, at the hourly pay. Open: no event states them"
     },
     {
       "id": "paid_leave_union_officers",
