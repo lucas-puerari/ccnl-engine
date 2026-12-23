@@ -178,7 +178,7 @@ def _compute_amounts(
     if not inp.withholding_agent:
         untaxed, no_tax = untaxed_amounts(inp, breakdown, employee_rate, tfr, pension)
         return replace(untaxed, assistance=assistance), breakdown, no_tax, None
-    pdr = pdr_split(inp, employee_rate)
+    pdr = pdr_split(inp, breakdown.employee, employee_rate)
     taxable = taxable_income(inp, breakdown.employee, employee_rate, pdr, pension)
     irpef = withhold_irpef(inp, taxable)
     tax_comp = irpef.tax.computation
