@@ -63,6 +63,7 @@ def run(
     company_premium: bool | None = None,
     subsector: str | None = None,
     qualifying_shifts: bool | None = None,
+    seniority: SeniorityFact | None = None,
 ) -> PeriodResult:
     """Calculate a run of a firm of 60 employees, of 2026 unless ``year`` says.
 
@@ -94,7 +95,8 @@ def run(
                     just_cause=False if ended else None,
                     probation_until=probation_until,
                 ),
-                seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+                seniority=seniority
+                or SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=fund or NoPensionFund(),
                 tfr_treasury_fund=False,
                 weekly_hours=WeeklyHours(Decimal(week[0])) if week else None,

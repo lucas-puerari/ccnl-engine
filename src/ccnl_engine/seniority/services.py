@@ -176,7 +176,8 @@ class RunSeniority:
                     "state its completed duration, or zero when there was no "
                     "preceding apprenticeship"
                 ),
-                status=CalculationStatus.INCOMPLETE,
+                status=CalculationStatus.PROVISIONAL,
+                blocks=False,
                 source=self.source,
                 fact="apprenticeship_months",
             )
