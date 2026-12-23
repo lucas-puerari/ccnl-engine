@@ -448,6 +448,27 @@
           "The renewal adds one month to a resignation after a certified training paid by the company, for the operai of levels 3 to 5 only and for all the intermedi, impiegati and quadri.",
           "Levels 2 to 3 bis were closed to the impiegati and levels 4 and 5 to the operai: art. 50 of the text of 2013 (p. 75, page image) puts 'impiegati, operai' at 2 and 3 and 'impiegati, intermedi, operai' at 4 and 5. The level no longer fixes the category there; the caller states it."
         ]
+      },
+      {
+        "id": "2026-12-22-ai-tessile-pmi-uniontessile-notice-five-years",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 12 impiegati and art. 8 intermedi (PDF pp. 17 and 20, page images): the row of exactly five years of service.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf",
+            "sha256": "da80d84ce2fa95d35415eff5b7c612dd8f0382a15999c47621edd9c5f04c3b5e"
+          }
+        ],
+        "findings": [
+          "The impiegati and quadri with exactly five years took the row 'fino a 5 anni' on either cause, while 'da 5 a 10 anni' names the day too. A dismissal on that day now takes the longer notice; a resignation keeps the shorter. The intermedi and the fixed terms, which only resign, do not change."
+        ]
       }
     ]
   },
@@ -8234,7 +8255,7 @@
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "4d0716162b8e76bb90eb1abb0263c8004cc1038fc168c2392b4ffd927ab78fdc"
+    "source_hash": "3b6985a3a94228467fa632410d85454ff016046512d6b17f80bf3e84994811bb"
   },
   "work_rules": {
     "sunday_holidays": {
@@ -9303,7 +9324,19 @@
             "7"
           ],
           "causes": [
-            "dismissal",
+            "dismissal"
+          ],
+          "up_to_months": 59,
+          "months": 2,
+          "starts": "first_or_sixteenth",
+          "completed_months": true
+        },
+        {
+          "levels": [
+            "8",
+            "7"
+          ],
+          "causes": [
             "resignation"
           ],
           "up_to_months": 60,
@@ -9340,7 +9373,19 @@
             "6"
           ],
           "causes": [
-            "dismissal",
+            "dismissal"
+          ],
+          "up_to_months": 59,
+          "months": 1,
+          "days": 15,
+          "starts": "first_or_sixteenth",
+          "completed_months": true
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "causes": [
             "resignation"
           ],
           "up_to_months": 60,
@@ -9376,7 +9421,22 @@
             "5"
           ],
           "causes": [
-            "dismissal",
+            "dismissal"
+          ],
+          "up_to_months": 59,
+          "months": 1,
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "first_or_sixteenth",
+          "completed_months": true
+        },
+        {
+          "levels": [
+            "5"
+          ],
+          "causes": [
             "resignation"
           ],
           "up_to_months": 60,
@@ -9426,7 +9486,26 @@
             "2bis"
           ],
           "causes": [
-            "dismissal",
+            "dismissal"
+          ],
+          "up_to_months": 59,
+          "months": 1,
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "first_or_sixteenth",
+          "completed_months": true
+        },
+        {
+          "levels": [
+            "4",
+            "4s",
+            "3",
+            "3bis",
+            "2",
+            "2bis"
+          ],
+          "causes": [
             "resignation"
           ],
           "up_to_months": 60,
@@ -9802,7 +9881,7 @@
           "section": "Art. 16 (operai), art. 8 (intermedi) e art. 12 (impiegati e quadri) - Preavviso",
           "quote": "2 Settimana lavorative per gli operai di 3°, 3° bis, 4° e 5° livello. 1 Settimana lavorativa per gli altri operai. [...] 1 mese per anzianità di servizio fino a 5 anni. 1 mese e mezzo per anzianità di servizio da oltre 5 fino a 10 anni. 2 mesi per anzianità di servizio superiore a 10 anni. [...] livelli 8°-7° 2 mesi 3 mesi 4 mesi; livelli 6°-5° 1 mese e mezzo 2 mesi 3 mesi; livelli 4°-3°-2° 1 mese 1 mese e mezzo 2 mesi"
         },
-        "transformation": "Read on the page images, either party. Operai (p. 16) 14 calendar days at 3, 3 bis, 4 and 5, 7 at the others, any service: a working week is read as a week of the calendar, as for Assopellettieri; no start is set: the day after the act. Intermedi (p. 17, role intermedio, at the levels where a sector holds them in art. 50 of the text of 2013: 4, 4s and 5, PDF pp. 75-83, and 6 in calzature and penne, pp. 77 and 80) 1, 1 1/2, 2 months and impiegati and quadri (p. 20) by level, up to 5 years, over 5 and up to 10, over 10, from the next 1st or 16th; a half month is 15 days. The bis levels are not levels of their own (art. 50 of 2013, PDF p. 75): the impiegati of 2 bis and 3 bis follow 2 and 3; the 4s of pelli, occhiali, giocattoli and penne follows the 4, whose operai have the two weeks. A resignation after a certified training paid by the company in the 36 months before it adds one month (training_extensions, from the renewal of 18 February 2025). The sick worker cannot be 'in preavviso di licenziamento' (p. 9): sickness suspends the notice of a dismissal. The notice 'anche se sostituito dalla corrispondente indennità, sarà computato nella anzianità agli effetti della indennità di anzianità', which arts. 16 and 17 of 2013 (PDF p. 119) follow with the TFR of L. 297/1982: read as the indemnity in the TFR base, as for Tessile SMI.",
+        "transformation": "Read on the page images, either party. Operai (p. 16) 14 calendar days at 3, 3 bis, 4 and 5, 7 at the others, any service: a working week is read as a week of the calendar, as for Assopellettieri; no start is set: the day after the act. Intermedi (p. 17, role intermedio, at the levels where a sector holds them in art. 50 of the text of 2013: 4, 4s and 5, PDF pp. 75-83, and 6 in calzature and penne, pp. 77 and 80) 1, 1 1/2, 2 months and impiegati and quadri (p. 20) by level, up to 5 years, over 5 and up to 10, over 10, from the next 1st or 16th; a half month is 15 days. The bis levels are not levels of their own (art. 50 of 2013, PDF p. 75): the impiegati of 2 bis and 3 bis follow 2 and 3; the 4s of pelli, occhiali, giocattoli and penne follows the 4, whose operai have the two weeks. A resignation after a certified training paid by the company in the 36 months before it adds one month (training_extensions, from the renewal of 18 February 2025). The sick worker cannot be 'in preavviso di licenziamento' (p. 9): sickness suspends the notice of a dismissal. The notice 'anche se sostituito dalla corrispondente indennità, sarà computato nella anzianità agli effetti della indennità di anzianità', which arts. 16 and 17 of 2013 (PDF p. 119) follow with the TFR of L. 297/1982: read as the indemnity in the TFR base, as for Tessile SMI. The impiegati of exactly five years are in both 'fino a 5 anni' and 'da 5 a 10 anni' (p. 20): the longer notice for a dismissal, whose first bands end at 59 completed months, and the shorter for a resignation, each the reading that favours the worker (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)); the opposite one keeps the day of the fifth year in the first row for both. The intermedi have 'da oltre 5 anni' (p. 17): the day of the fifth year is in their first row.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",

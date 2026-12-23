@@ -1308,14 +1308,13 @@ def _commercio_june() -> tuple[Pay, ...]:
     #: residual leave as for Terziario (Art. 158-159 of the Testo Unico): 13
     #: days of ferie at the monthly pay over 26 and 16 hours of ex
     #: festività at the monthly pay over 168, no ROL in the first two years.
-    leave = _cents(Decimal(13) * _commercio(6) / 26) + _cents(
-        Decimal(16) * _commercio(6) / 168
-    )
+    ferie = _cents(Decimal(13) * _commercio(6) / 26)
+    permits = _cents(Decimal(16) * _commercio(6) / 168)
     june = (
         _commercio(6) + _twelfths(_COMMERCIO_UNTIL_OCTOBER, 6) + _COMMERCIO_FOURTEENTH
     )
-    #: The leave indemnity is out of the TFR base (art. 253 of the 2026 text).
-    return (*pays, Pay(_run(6), june + leave, june))
+    #: Art. 253 of the 2026 text leaves the ferie, not the permits, out of the TFR.
+    return (*pays, Pay(_run(6), june + ferie + permits, june + permits))
 
 
 COMMERCIO_YEAR = sector_year(

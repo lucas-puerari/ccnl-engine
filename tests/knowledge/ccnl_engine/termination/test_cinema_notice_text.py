@@ -6,9 +6,10 @@ Read on the page images (PDF pp. 49-50):
   di adozione della settimana corta, il sabato [...] non lavorati saranno
   considerati giorni lavorativi", "la giornata lavorativa equivale ad 1/6
   dell'orario settimanale";
-- impiegati from the middle or the end of the month, up to 5 years, 5 to 10,
-  over 10: 6 to 7S 2, 4, 5 months; 5-5S 1 and a half, 2 and a half, 4; 1 to
-  4S 1, 2, 3; half on a resignation;
+- impiegati from the middle or the end of the month, "fino a 5 anni", "da 5 a
+  10", "oltre i 10": 6 to 7S 2, 4, 5 months; 5-5S 1 and a half, 2 and a half,
+  4; 1 to 4S 1, 2, 3; half on a resignation.  The day of the fifth year is in
+  two rows: the longer notice of a dismissal, the shorter of a resignation;
 - "ai soli fonici è riconosciuto un preavviso pari a quello fissato per il 6°
   livello".
 
@@ -51,7 +52,11 @@ type _Row = tuple[tuple[int, int] | None, ...]
 
 
 def _row(level: str, cause: TerminationCause, roles: frozenset[str]) -> _Row:
-    return tuple(length(_ID, level, m, _IM, cause, roles=roles) for m in (60, 120, 121))
+    # The last month of service each column covers.
+    first = 59 if cause is _D else 60
+    return tuple(
+        length(_ID, level, m, _IM, cause, roles=roles) for m in (first, 120, 121)
+    )
 
 
 @_BOTH
@@ -155,3 +160,34 @@ def test_the_worker_who_resigns(
     owed = decision(terminate(leaver, _ACT, _R), "notice_withheld_from_worker")
 
     assert owed.amount == Decimal(amount)
+
+
+@pytest.mark.parametrize(
+    ("level", "roles", "dismissal", "resignation"),
+    [
+        ("3", frozenset(), ("1", "2", "2"), ("0.5", "0.5", "1")),
+        ("6", frozenset(), ("2", "4", "4"), ("1", "1", "2")),
+        ("5", _FONICO, ("2", "4", "4"), ("1", "1", "2")),
+    ],
+    ids=["third", "sixth", "fonico"],
+)
+def test_the_day_of_the_fifth_year(
+    level: str,
+    roles: frozenset[str],
+    dismissal: tuple[str, ...],
+    resignation: tuple[str, ...],
+) -> None:
+    """Hired on 10 March 2021: acts of 9, 10 and 11 March 2026, in months."""
+    leaver = Leaver(_ID, level, date(2021, 3, 10), _IM, roles=roles)
+    acts = [date(2026, 3, d) for d in (9, 10, 11)]
+    due = [decision(terminate(leaver, a), "notice_indemnity_due") for a in acts]
+    owed = [
+        decision(terminate(leaver, a, _R), "notice_withheld_from_worker") for a in acts
+    ]
+
+    assert [d.inputs["indemnity_months"] for d in due] == [
+        Decimal(m) for m in dismissal
+    ]
+    assert [d.inputs["indemnity_months"] for d in owed] == [
+        Decimal(m) for m in resignation
+    ]

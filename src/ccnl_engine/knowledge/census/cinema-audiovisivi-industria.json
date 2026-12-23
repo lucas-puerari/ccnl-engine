@@ -908,7 +908,8 @@
         "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_fonici_take_the_sixth_level[5S]",
         "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_fonici_take_the_sixth_level[6]",
         "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_indemnity_of_a_dismissal[fonico]",
-        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_worker_who_resigns[fonico]"
+        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_worker_who_resigns[fonico]",
+        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_day_of_the_fifth_year[fonico]"
       ],
       "remediation": "Testo unificato, art. 2; recheck at the next renewal."
     },
@@ -926,7 +927,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_months_of_the_impiegati[first-to-fourth-super]",
-        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_indemnity_of_a_dismissal[third]"
+        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_indemnity_of_a_dismissal[third]",
+        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_day_of_the_fifth_year[third]"
       ],
       "remediation": "Testo unificato, art. 2; recheck at the next renewal."
     },
@@ -964,7 +966,8 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_months_of_the_impiegati[sixth-to-seventh-super]",
         "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_indemnity_of_a_dismissal[sixth]",
-        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_fonici_take_the_sixth_level[6]"
+        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_fonici_take_the_sixth_level[6]",
+        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_day_of_the_fifth_year[sixth]"
       ],
       "remediation": "Testo unificato, art. 2; recheck at the next renewal."
     },

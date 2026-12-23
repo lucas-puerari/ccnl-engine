@@ -82,8 +82,8 @@ def test_fasda_charges_a_twelfth_of_the_year(
 @pytest.mark.parametrize(
     ("contract", "ends", "hours", "charged"),
     [
-        (FixedTerm(renewals=0), date(2026, 12, 31), None, False),
-        (FixedTerm(renewals=0), date(2027, 1, 1), None, True),
+        (FixedTerm(renewals=0), date(2026, 12, 30), None, False),
+        (FixedTerm(renewals=0), date(2026, 12, 31), None, True),
         (FixedTerm(renewals=0), None, None, True),
         (Permanent(), None, 18, False),
         (Permanent(), None, 19, True),

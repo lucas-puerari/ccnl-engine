@@ -9,7 +9,10 @@ April 2025: 13.00; the worker 1 EUR from June 2011 and 1 more from January
 a carico del lavoratore (part time e full time)").  The employer that omits
 it pays "un elemento distinto della retribuzione non assorbibile di importo
 pari ad euro 16,00 lordi, da corrispondere per 14 mensilità e che rientra
-nella retribuzione di fatto".  The solidarity contribution of 10% on the
+nella retribuzione di fatto".  Protocollo aggiuntivo 1 (PDF p. 491) applies
+to the operatori di vendita "Tutti gli articoli compresi nel presente CCNL
+escluso quanto espressamente previsto", and has no health fund of its own:
+they are enrolled as well.  The solidarity contribution of 10% on the
 employer quota is due to INPS (art. 9-bis L. 166/1991).
 """
 
@@ -82,9 +85,10 @@ def _fondo_est(result: PeriodResult) -> dict[str, Decimal]:
 
 
 @pytest.mark.census("commercio-confcommercio")
-def test_the_quota_of_a_permanent_worker() -> None:
+@pytest.mark.parametrize("level_code", ["4", "OV1", "OV2"])
+def test_the_quota_of_a_permanent_worker(level_code: str) -> None:
     """13 EUR of the employer, 10% solidarity on it, 2 EUR of the worker."""
-    assert _fondo_est(_run()) == {
+    assert _fondo_est(_run(level_code=level_code)) == {
         "fondo_est_er": Decimal("13.00"),
         "fondo_est_emp": Decimal("2.00"),
         "fondo_est_solidarity": Decimal("1.30"),
