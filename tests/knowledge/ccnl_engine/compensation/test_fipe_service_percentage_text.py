@@ -41,6 +41,11 @@ CCNL of 8 February 2018 (PDF pages).  Level 4 in June 2026: 1,692.69 a month
   retribuzione di cui all'articolo179": on a season of four months 8% of the
   table pay, 1,692.69 x 8% = 135.42, on top of the percentage.
 - Art. 182 c. 1 (p. 126): scatti "a tutto il personale": two of 33.05.
+  Art. 179 c. 1 has the "eventuali scatti di anzianità" in the pay of the
+  treatments, 1,692.69 + 66.10 = 1,758.79: ten overtime hours 1,758.79 / 172
+  x 10 x 30% = 30.68, a holiday of eight hours x 20% = 16.36, the
+  tredicesima 1,758.79 and the quattordicesima x 70% = 1,231.15 (art. 184
+  c. 1 leaves them out "salvo quanto previsto dagli articoli 167 e seguenti").
 - Art. 124 (p. 99): six night hours, 9.84122 x 6 x 25% = 14.76; art. 270
   c. 2: in the night venues the percentages "sono comprensive della
   maggiorazione per il lavoro notturno".
@@ -317,3 +322,37 @@ def test_the_seasonal_supplement_is_measured_on_the_table() -> None:
 
     assert _of(result, _BASE) == [_RECEIVED]
     assert supplement == [Decimal("135.42")]
+
+
+@pytest.mark.census("pubblici-esercizi-fipe-angem")
+@pytest.mark.parametrize(
+    ("run", "expected"),
+    [
+        (PayrollRun.thirteenth(2026, 12), "1758.79"),
+        (PayrollRun.fourteenth(2026, 7), "1231.15"),
+    ],
+    ids=["thirteenth", "fourteenth"],
+)
+def test_the_scatti_are_in_the_extra_months(run: PayrollRun, expected: str) -> None:
+    """Arts. 178, 179 c. 1 and 184 c. 1: two scatti in both months."""
+    result = _pay(None, run=run, period=EmploymentPeriod(date(2015, 6, 1)))
+
+    assert result.period_gross == Decimal(expected)
+
+
+@pytest.mark.census("pubblici-esercizi-fipe-angem")
+@pytest.mark.parametrize(
+    ("event", "expected"),
+    [
+        (OvertimeEvent(_DAY, Decimal(10), kind=OvertimeKind.WEEKDAY), "30.68"),
+        (HolidayWorkEvent(date(2026, 6, 2), hours=Decimal(8)), "16.36"),
+    ],
+    ids=["overtime", "holiday"],
+)
+def test_the_scatti_are_in_the_hour_of_the_premiums(
+    event: WorkEvent, expected: str
+) -> None:
+    """Arts. 126 c. 5, 132 c. 3 and 179 c. 1."""
+    result = _pay(_RECEIVED, event, period=EmploymentPeriod(date(2015, 6, 1)))
+
+    assert _events(result) == [Decimal(expected)]
