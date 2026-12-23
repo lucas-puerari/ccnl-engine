@@ -479,6 +479,17 @@
     },
     {
       "id": "sickness",
+      "variant": "fixed_term_proportion",
+      "clause": "Sez. IV Tit. I art. 4 A), p. 47",
+      "text": 1,
+      "page": 47,
+      "quote": "si applicano secondo il principio di proporzionalità diretta",
+      "requirement_ids": [
+        "fixed_term_absence_proportion"
+      ]
+    },
+    {
+      "id": "sickness",
       "variant": "holiday",
       "clause": "Sez. IV Tit. III art. 9, pp. 123-124",
       "text": 1,

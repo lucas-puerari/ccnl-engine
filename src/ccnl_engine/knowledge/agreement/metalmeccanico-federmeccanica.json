@@ -792,10 +792,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T15:35:03Z",
+            "extraction_timestamp": "2026-12-23T15:52:23Z",
             "effective_from": "2026-01-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T15:35:03Z",
+            "verified_at": "2026-12-23T15:52:23Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-yearly-quotas"
           }
@@ -874,10 +874,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T15:35:03Z",
+            "extraction_timestamp": "2026-12-23T15:52:23Z",
             "effective_from": "2026-01-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T15:35:03Z",
+            "verified_at": "2026-12-23T15:52:23Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-yearly-quotas"
           }
@@ -944,11 +944,11 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T15:42:24Z",
+          "extraction_timestamp": "2026-12-23T16:13:01Z",
           "verification_status": "verified",
           "effective_from": "2009-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T15:42:24Z",
+          "verified_at": "2026-12-23T16:13:01Z",
           "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-yearly-element"
         }
       }
@@ -1249,11 +1249,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T15:42:24Z",
+              "extraction_timestamp": "2026-12-23T16:13:01Z",
               "verification_status": "verified",
               "effective_from": "2025-11-22",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T15:42:24Z",
+              "verified_at": "2026-12-23T16:13:01Z",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling"
             }
           }
@@ -1580,11 +1580,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T15:42:24Z",
+              "extraction_timestamp": "2026-12-23T16:13:01Z",
               "verification_status": "verified",
               "effective_from": "2025-11-22",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T15:42:24Z",
+              "verified_at": "2026-12-23T16:13:01Z",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling"
             }
           }
@@ -1911,11 +1911,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T15:42:24Z",
+              "extraction_timestamp": "2026-12-23T16:13:01Z",
               "verification_status": "verified",
               "effective_from": "2025-11-22",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T15:42:24Z",
+              "verified_at": "2026-12-23T16:13:01Z",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling"
             }
           }
@@ -2242,11 +2242,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T15:42:24Z",
+              "extraction_timestamp": "2026-12-23T16:13:01Z",
               "verification_status": "verified",
               "effective_from": "2025-11-22",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T15:42:24Z",
+              "verified_at": "2026-12-23T16:13:01Z",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling"
             }
           }
@@ -2573,11 +2573,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T15:42:24Z",
+              "extraction_timestamp": "2026-12-23T16:13:01Z",
               "verification_status": "verified",
               "effective_from": "2025-11-22",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T15:42:24Z",
+              "verified_at": "2026-12-23T16:13:01Z",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling"
             }
           }
@@ -2904,11 +2904,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T15:42:24Z",
+              "extraction_timestamp": "2026-12-23T16:13:01Z",
               "verification_status": "verified",
               "effective_from": "2025-11-22",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T15:42:24Z",
+              "verified_at": "2026-12-23T16:13:01Z",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling"
             }
           }
@@ -3235,11 +3235,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T15:42:24Z",
+              "extraction_timestamp": "2026-12-23T16:13:01Z",
               "verification_status": "verified",
               "effective_from": "2025-11-22",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T15:42:24Z",
+              "verified_at": "2026-12-23T16:13:01Z",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling"
             }
           }
@@ -3566,11 +3566,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T15:42:24Z",
+              "extraction_timestamp": "2026-12-23T16:13:01Z",
               "verification_status": "verified",
               "effective_from": "2025-11-22",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T15:42:24Z",
+              "verified_at": "2026-12-23T16:13:01Z",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling"
             }
           }
@@ -3897,11 +3897,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T15:42:24Z",
+              "extraction_timestamp": "2026-12-23T16:13:01Z",
               "verification_status": "verified",
               "effective_from": "2025-11-22",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T15:42:24Z",
+              "verified_at": "2026-12-23T16:13:01Z",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling"
             }
           }
@@ -4088,11 +4088,11 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T15:35:04Z",
+          "extraction_timestamp": "2026-12-23T15:52:24Z",
           "verification_status": "verified",
           "effective_from": "2025-11-22",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T15:35:04Z",
+          "verified_at": "2026-12-23T15:52:24Z",
           "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-dual-apprentices"
         }
       }
@@ -4156,11 +4156,11 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T15:35:04Z",
+          "extraction_timestamp": "2026-12-23T15:52:24Z",
           "verification_status": "verified",
           "effective_from": "2025-11-22",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T15:35:04Z",
+          "verified_at": "2026-12-23T15:52:24Z",
           "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-dual-apprentices"
         }
       }
@@ -4211,11 +4211,11 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T15:35:04Z",
+          "extraction_timestamp": "2026-12-23T15:52:24Z",
           "verification_status": "verified",
           "effective_from": "2025-11-22",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T15:35:04Z",
+          "verified_at": "2026-12-23T15:52:24Z",
           "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-dual-apprentices"
         }
       }
@@ -4271,11 +4271,11 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T15:35:04Z",
+          "extraction_timestamp": "2026-12-23T15:52:24Z",
           "verification_status": "verified",
           "effective_from": "2025-11-22",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T15:35:04Z",
+          "verified_at": "2026-12-23T15:52:24Z",
           "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-dual-apprentices"
         }
       }
@@ -4326,11 +4326,11 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T15:35:04Z",
+          "extraction_timestamp": "2026-12-23T15:52:24Z",
           "verification_status": "verified",
           "effective_from": "2025-11-22",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T15:35:04Z",
+          "verified_at": "2026-12-23T15:52:24Z",
           "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-dual-apprentices"
         }
       }
@@ -4391,11 +4391,11 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T15:35:04Z",
+          "extraction_timestamp": "2026-12-23T15:52:24Z",
           "verification_status": "verified",
           "effective_from": "2021-06-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T15:35:04Z",
+          "verified_at": "2026-12-23T15:52:24Z",
           "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-dual-apprentices"
         }
       }
@@ -4408,7 +4408,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "e58a80641d526db6229499c4faa705067c2ccc3c05017b97e0341419728e37dc",
+    "source_hash": "26000f0270060866808abf21f9e7eadc1aaeb18df0eda452066a287119ec8fc3",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -5973,11 +5973,11 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T15:35:04Z",
+          "extraction_timestamp": "2026-12-23T15:52:24Z",
           "verification_status": "verified",
           "effective_from": "2025-11-22",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T15:35:04Z",
+          "verified_at": "2026-12-23T15:52:24Z",
           "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-disability-violence-bank"
         }
       }
@@ -6037,11 +6037,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T15:35:04Z",
+              "extraction_timestamp": "2026-12-23T15:52:24Z",
               "verification_status": "verified",
               "effective_from": "2026-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T15:35:04Z",
+              "verified_at": "2026-12-23T15:52:24Z",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-child-sickness"
             }
           }
@@ -6495,6 +6495,36 @@
           "long_illness_days": 91,
           "single_return_days": 61
         },
+        "fixed_term_proportion": {
+          "months_until": 24,
+          "whole_months": 24,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+                "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+                "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+              },
+              "page": "47",
+              "section": "Sez. Quarta, Titolo I, Art. 4 A)",
+              "quote": "Per i contratti con durata fino a 24 mesi, nell’ambito della durata dei contratti medesimi, i periodi di conservazione del posto e di trattamento economico previsti dall’articolo 2, Sezione Quarta - Titolo VI per i lavoratori con anzianità di servizio fino a 3 anni compiuti si applicano secondo il principio di proporzionalità diretta."
+            },
+            "transformation": "The 183 days of comporto, the 274 of the comporto prolungato and the 122 of whole pay of the seniority up to three years, times the planned months of the contract, its extensions included ('nell’ambito della durata dei contratti medesimi'), over 24, the longest contract in proportion; the days past those of whole pay are paid 80% to the end of the comporto. A fraction is a whole day, in favour of the worker (the text does not say). The clause does not say what the proportion is measured on, and no note or example of the parties does. Over 24 a contract of 24 months has the whole periods, like the one of 25 outside the clause: the reading more favourable to the worker. The other reading, over the 36 months of the seniority 'fino a 3 anni compiuti', would give a contract of six months 21 days of whole pay in place of 31, and one of 24 months 82 in place of 122. The CCNL of 5 February 2021 had the clause for contracts 'fino a 36 mesi', where both are the same number. The 61 days of a hospital stay are not of a seniority and stay whole.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T11:07:16Z",
+              "verification_status": "verified",
+              "effective_from": "2025-11-22",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T11:07:16Z",
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-fixed-term-sickness"
+            }
+          }
+        },
         "disability": {
           "valid_from": "2026-01-01",
           "bands": [
@@ -6539,7 +6569,7 @@
           "model": "claude-opus-5-6"
         },
         "transformation": "Bands from 0, 36 and 72 completed months of recognised seniority (the exact third and sixth anniversary days fall in the higher band), read on the first day of the episode. Treatment chain: the sick days of consecutive episodes, restarted when at least 61 calendar days separate the return to work (the day after the last sick day) from the next episode. Comporto: sick days within the three years that end on the day assessed (FIOM leaflet: sickness on 10 March 2022 counts from 11 March 2019). Short absence: an episode of at most 5 calendar days, counted in the calendar year of its first day; an absence the CCNL exempts is neither reduced nor counted. 66% and 50% stored as 0.66 and 0.50. Net basis: the integration reaches the 'trattamento economico complessivo netto', so the INPS indemnity, which bears no worker contribution, is set against it grossed up by the worker's INPS rate; the 80%, 66% and 50% shares and the days of a hospital stay are measured the same way. An impiegato has no INPS indemnity: nothing changes. Probation: the treatment is of the 'lavoratore non in prova'; within it only the INPS indemnity is paid. Source: the definitive text of the contract of 22 November 2025, a signed scan; the CCNL of 5 February 2021 has the same words (PDF pp. 200-203), so the rule also holds before the renewal.",
-        "note": "The ipotesi di accordo of 22 November 2025 (FIOM scan, Sez. Quarta Titolo VI Art. 2, sha256 b0be0185c1186a4dd9b56483172fdfd3e160ad92a8c0d3a068b097dc816cdee8) keeps the paragraphs quoted ('omissis') and adds, from 1 January 2026, 30/45/60 more days of comporto for a certified disability; Sez. Quarta Titolo I Art. 4 lowers from 36 to 24 months the fixed-term contracts whose periods are scaled. Not modelled, with a blocker: fixed-term scaling. PDF printed pages 196-199 are file pages 200-203. Hospital stays (cumulation.hospital_stay): 'I periodi di ricovero ospedaliero di durata superiore a 10 giorni continuativi sono retribuiti con l'intera retribuzione globale in aggiunta al trattamento economico di cui sopra fino ad un massimo di 61 giorni di calendario' (Sez. Quarta Titolo VI art. 2, p. 198): the reduced days of such a stay are paid in full, at most 61 days, counted from the first day of the stay, days in full pay included (the text does not say whether the 61 days count only the reduced days; this reading pays fewer days in full). The disability days (cumulation.disability, p. 159): 'ulteriori 30 giorni di conservazione del posto per i lavoratori con anzianità di servizio fino a 3 anni; ulteriori 45 giorni [...] superiore a 3 anni e fino a 6 anni; ulteriori 60 giorni [...] superiore a 6 anni [...] Per tali periodi sarà riconosciuta un’integrazione a carico azienda fino al raggiungimento dell’80% della normale retribuzione', from 1 January 2026, past the comporto breve or prolungato, for the role certified_disability. That these days 'può essere utile per la maturazione del comporto prolungato' is not modelled."
+        "note": "The ipotesi di accordo of 22 November 2025 (FIOM scan, Sez. Quarta Titolo VI Art. 2, sha256 b0be0185c1186a4dd9b56483172fdfd3e160ad92a8c0d3a068b097dc816cdee8) keeps the paragraphs quoted ('omissis') and adds, from 1 January 2026, 30/45/60 more days of comporto for a certified disability; Sez. Quarta Titolo I Art. 4 lowers from 36 to 24 months the fixed-term contracts whose periods are scaled (cumulation.fixed_term_proportion). PDF printed pages 196-199 are file pages 200-203. Hospital stays (cumulation.hospital_stay): 'I periodi di ricovero ospedaliero di durata superiore a 10 giorni continuativi sono retribuiti con l'intera retribuzione globale in aggiunta al trattamento economico di cui sopra fino ad un massimo di 61 giorni di calendario' (Sez. Quarta Titolo VI art. 2, p. 198): the reduced days of such a stay are paid in full, at most 61 days, counted from the first day of the stay, days in full pay included (the text does not say whether the 61 days count only the reduced days; this reading pays fewer days in full). The disability days (cumulation.disability, p. 159): 'ulteriori 30 giorni di conservazione del posto per i lavoratori con anzianità di servizio fino a 3 anni; ulteriori 45 giorni [...] superiore a 3 anni e fino a 6 anni; ulteriori 60 giorni [...] superiore a 6 anni [...] Per tali periodi sarà riconosciuta un’integrazione a carico azienda fino al raggiungimento dell’80% della normale retribuzione', from 1 January 2026, past the comporto breve or prolungato, for the role certified_disability. That these days 'può essere utile per la maturazione del comporto prolungato' is not modelled."
       },
       "holiday": {
         "rate": "1",
@@ -7871,11 +7901,11 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T15:42:24Z",
+          "extraction_timestamp": "2026-12-23T16:13:01Z",
           "verification_status": "verified",
           "effective_from": "2021-06-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T15:42:24Z",
+          "verified_at": "2026-12-23T16:13:01Z",
           "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-standby-calls"
         }
       },
@@ -8321,11 +8351,11 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T15:35:04Z",
+            "extraction_timestamp": "2026-12-23T15:52:24Z",
             "verification_status": "verified",
             "effective_from": "2025-11-22",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T15:35:04Z",
+            "verified_at": "2026-12-23T15:52:24Z",
             "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-disability-violence-bank"
           }
         }
@@ -8349,11 +8379,11 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T15:35:04Z",
+            "extraction_timestamp": "2026-12-23T15:52:24Z",
             "verification_status": "verified",
             "effective_from": "2025-11-22",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T15:35:04Z",
+            "verified_at": "2026-12-23T15:52:24Z",
             "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-military-recall"
           },
           "note": "Who advances the indemnity rests on the INPS service page alone."
@@ -8379,9 +8409,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T15:45:59Z",
+            "extraction_timestamp": "2026-12-23T16:18:19Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T15:45:59Z",
+            "verified_at": "2026-12-23T16:18:19Z",
             "verification_status": "verified",
             "effective_from": "2025-11-22",
             "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-insured-permits"
@@ -8408,9 +8438,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T15:45:59Z",
+            "extraction_timestamp": "2026-12-23T16:18:19Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T15:45:59Z",
+            "verified_at": "2026-12-23T16:18:19Z",
             "verification_status": "verified",
             "effective_from": "2025-11-22",
             "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-insured-permits"
@@ -8822,9 +8852,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T15:47:14Z",
+          "extraction_timestamp": "2026-12-23T16:20:58Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T15:47:14Z",
+          "verified_at": "2026-12-23T16:20:58Z",
           "verification_status": "verified",
           "effective_from": "2025-11-22",
           "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-travel"
@@ -8956,11 +8986,11 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-23T15:42:24Z",
+                "extraction_timestamp": "2026-12-23T16:13:01Z",
                 "verification_status": "verified",
                 "effective_from": "2025-11-22",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T15:42:24Z",
+                "verified_at": "2026-12-23T16:13:01Z",
                 "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-union-dues"
               }
             }
@@ -9956,6 +9986,27 @@
         ],
         "findings": [
           "No kind of overtime said that a holiday of the week gives the rest, so it could be paid only at rows e) and l), 55% and 75%, in place of 35% and 55%."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-federmeccanica-fixed-term-sickness",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The sickness of a fixed-term contract up to 24 months: Section four, Title I, art. 4 A) (p. 47) with Title VI, art. 2 (pp. 158-160).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules.cumulation.fixed_term_proportion"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "The run gave every fixed-term contract the 122 days of whole pay and the 183 of comporto of a permanent one, with a blocker, in place of the days in proportion to its length."
         ]
       },
       {

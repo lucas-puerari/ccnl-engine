@@ -21,6 +21,7 @@ from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
+    FixedTerm,
     NoPensionFund,
     PensionFundEnrolment,
     Permanent,
@@ -50,6 +51,7 @@ def run(
     ended: date | None = None,
     ended_by: TerminationCause = TerminationCause.DISMISSAL,
     apprentice: Apprentice | None = None,
+    fixed_term: FixedTerm | None = None,
     earlier: tuple[SicknessEpisode, ...] = (),
     week: tuple[int, int] | None = None,
     thirteenth: bool = False,
@@ -81,7 +83,7 @@ def run(
             employment=Employment(
                 ccnl_id="metalmeccanico-federmeccanica",
                 level_code=level,
-                contract_type=apprentice or Permanent(),
+                contract_type=apprentice or fixed_term or Permanent(),
                 category=category,
                 roles=roles,
                 qualifying_shifts=qualifying_shifts,

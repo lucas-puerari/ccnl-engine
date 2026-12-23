@@ -2063,7 +2063,7 @@
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/News/news/9409/calzaturieri-industria-e-minimi-retributivi",
     "verification_status": "unverified",
-    "source_hash": "03788ade949de94cea7295d3eab16c4fc762ff5b121e773d5d9222d7077ac18f",
+    "source_hash": "e4db38b3dadf93f4aa0473be9658223b270058dafccb3bbc0d4d3921bdf371c3",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2852,25 +2852,33 @@
       ]
     },
     "absence_rules": {
-      "daily_divisor_method": "by_26",
+      "daily_divisor_method": "by_month_hours",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "calzaturiero-assocalzaturifici",
-            "title": "CCNL per i lavoratori addetti all'industria delle calzature",
-            "kind": "tabella_retributiva",
-            "url": "https://ilccnl.it/contratto/ccnl/calzature---industria"
+            "document_id": "ccnl-2024.pdf",
+            "title": "Art. 83",
+            "kind": "associazione",
+            "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+            "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
           },
-          "section": "Divisore giornaliero 26 (settore industria manifatturiera)"
+          "page": "96",
+          "section": "Art. 44 - Determinazione della retribuzione oraria",
+          "quote": "Per procedere alle detrazioni si opererà secondo la seguente formula: retribuzione mensile / ore lavorative del mese. Per ore lavorative del mese si intendono quelle che si sarebbero prestate secondo l’intero orario contrattuale aziendalmente in atto come se non ci fossero assenze di alcun genere (malattia, ferie, festività, ecc.)."
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2024-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T14:16:32Z",
+          "effective_from": "2024-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T14:16:32Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-calzaturiero-assocalzaturifici-month-hours"
+        },
+        "transformation": "An unworked hour is the monthly pay over the working hours of the month: by_month_hours. The clause counts the hours of the whole schedule 'come se non ci fossero assenze di alcun genere (malattia, ferie, festività, ecc.)', weekday holidays included. A day is one of the Mondays to Fridays of the month: July 2026 has 23, February 20. Art. 78 of the parte operai (PDF p. 122) refers to it, for a period shorter than a month too. The week of 39 hours has the same share of a day: the hours of the day and of the month go down together. It replaces a daily divisor of 26 no clause stated."
       }
     },
     "leave_rules": {
@@ -2903,6 +2911,7 @@
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
+      "daily_divisor_method": "by_26",
       "tiers": [
         {
           "month_from": 7,
@@ -2926,7 +2935,7 @@
           "section": "Art. 58 B - Conservazione del posto e chiarimento a verbale",
           "quote": "Al lavoratore ammalato sarà conservato il posto con decorrenza dell'anzianità a tutti gli effetti contrattuali per 13 mesi. L'obbligo di conservazione del posto per l'azienda cesserà comunque ove nell'arco di 30 mesi si raggiungano i limiti predetti anche con più malattie con esclusione, per entrambi i limiti, dei periodi di ricovero ospedaliero. [...] Il periodo di conservazione del posto di 13 mesi è pari a 394 giorni di calendario"
         },
-        "transformation": "Comporto (art. 58 B, renewal of 17 July 2024, PDF pp. 16-17, OCR of the scan): 394 days of one illness or of several within the 909 days before the day, hospital stays (day hospital included) left out of both limits; comporto_windows holds both, since every illness shorter than 909 days lies in the window. max_duration_days is 909, not 394: the count of one illness would include the hospital stays the clause leaves out, so it is set to the window length and never binds before the window. Pay (art. 58 refers to artt. 85, 97 and 107; text of the 2013 CCNL, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1299, sha256 34a2a31497f4cde98736db61fc632b3a62d886934a52fd95edcbfa602734d7a9): impiegati and quadri, art. 108 p. 158: 'l'intera retribuzione normale di fatto per i primi 6 mesi di assenza ed alla metà di essa, per il periodo eccedente il 6° mese sino al termine della conservazione del posto di lavoro'; operai, art. 86 p. 143: 'un'indennità pari al 50% della retribuzione normale di fatto per il periodo di malattia eccedente il 6° mese compiuto e fino a termine della conservazione del posto di lavoro'. Stored as 100% to day 180 and a tier of 50% from the seventh month (day 181, months of 30 days) to the end of the comporto. The earlier value (max_duration_days 270, 'stima conservativa' of a commercial page) cut the integration at day 270 and left days 271-394 without pay.",
+        "transformation": "Comporto (art. 58 B, renewal of 17 July 2024, PDF pp. 16-17, OCR of the scan): 394 days of one illness or of several within the 909 days before the day, hospital stays (day hospital included) left out of both limits; comporto_windows holds both, since every illness shorter than 909 days lies in the window. max_duration_days is 909, not 394: the count of one illness would include the hospital stays the clause leaves out, so it is set to the window length and never binds before the window. Pay (art. 58 refers to artt. 85, 97 and 107; text of the 2013 CCNL, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1299, sha256 34a2a31497f4cde98736db61fc632b3a62d886934a52fd95edcbfa602734d7a9): impiegati and quadri, art. 108 p. 158: 'l'intera retribuzione normale di fatto per i primi 6 mesi di assenza ed alla metà di essa, per il periodo eccedente il 6° mese sino al termine della conservazione del posto di lavoro'; operai, art. 86 p. 143: 'un'indennità pari al 50% della retribuzione normale di fatto per il periodo di malattia eccedente il 6° mese compiuto e fino a termine della conservazione del posto di lavoro'. Stored as 100% to day 180 and a tier of 50% from the seventh month (day 181, months of 30 days) to the end of the comporto. The earlier value (max_duration_days 270, 'stima conservativa' of a commercial page) cut the integration at day 270 and left days 271-394 without pay. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level 3, sick 2-6 February 2026, would have 1,694.52 instead of 1,730.84. In a month partly employed the day is one of its working days, as its pay is.",
         "note": "Not modelled: the operai rates of art. 86 for short illnesses ('dal 1° al 3° giorno il 50%', 'dal 4° al 16° giorno il 90%', 100% from day 17, and 'Per malattie di durata superiore ai 16 giorni, il 100% [...] a decorrere dal primo giorno di malattia') are not expressible as day bands; the flat 100% is exact for illnesses over 16 days and pays more on shorter ones. The comporto 'aumentati di 60 giorni per il lavoratore con disabilità certificata ai sensi della L. n. 68/1999' (p. 16; the chiarimento says '455 giorni', 394 + 60 = 454) and the unpaid aspettativa of up to eight months are not modelled. The pay counts the days of each illness and the relapses it continues.",
         "extraction": {
           "method": "ai",
@@ -3050,6 +3059,7 @@
       "operaio": {
         "carenza_integration_rate": "0.5",
         "full_pay_integration_rate": "1",
+        "daily_divisor_method": "by_26",
         "max_duration_days": 394,
         "disabled_comporto_days": 455,
         "full_from_first_day_over": 16,
@@ -3091,7 +3101,7 @@
             "section": "Art. 86; 2024 renewal art. 58 B, PDF pp. 16-17",
             "quote": "dal 1° al 3° giorno\n² il 50% della retribuzione normale di fatto;\ndal 4° al 16° giorno\n² il 90% della retribuzione normale di fatto;\ndal 17° al 180° giorno\n² il 100% della retribuzione netta di fatto.\nCon il trattamento di cui sopra relativo al 100% si intende assicurare il percepimento\ndella retribuzione che il lavoratore avrebbe conseguito nel caso in cui fosse stato\npresente al lavoro.\nPer malattie di durata superiore ai 16 giorni, il 100% della retribuzione normale di\nfatto netta verrà corrisposto a decorrere dal primo giorno di malattia.\nAll'operaio ammalato ove venisse a cessare il trattamento economico a carico\ndell'I.N.P.S. l'azienda riconoscerà un'indennità pari al 50% della retribuzione normale\ndi fatto per il periodo di malattia eccedente il 6° mese compiuto e fino a termine della\nconservazione del posto di lavoro."
           },
-          "transformation": "Days 1-3 pay 50%, days 4-16 pay 90%, days 17-180 reach full net pay. An illness over 16 days reaches full net pay retroactively from day one. After month six, the employer pays 50% when INPS ceases payment. The 2024 renewal (https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194333, sha256 b9fd63ceec2324fdcf4b96702f89ab5ce1b31df489027e81b81caca4c4132866, PDF p. 17) says: 'Il periodo di conservazione del posto di 13 mesi è pari a 394 giorni di calendario, incrementato di ulteriori due mesi, pari a 455 giorni di calendario per i lavoratori con disabilità certificata ex l. 68/99.' PDF p. 16 also increases the term by 60 days, although 394 + 60 = 454. Follow the expressly printed 455-day total.",
+          "transformation": "Days 1-3 pay 50%, days 4-16 pay 90%, days 17-180 reach full net pay. An illness over 16 days reaches full net pay retroactively from day one. After month six, the employer pays 50% when INPS ceases payment. The 2024 renewal (https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194333, sha256 b9fd63ceec2324fdcf4b96702f89ab5ce1b31df489027e81b81caca4c4132866, PDF p. 17) says: 'Il periodo di conservazione del posto di 13 mesi è pari a 394 giorni di calendario, incrementato di ulteriori due mesi, pari a 455 giorni di calendario per i lavoratori con disabilità certificata ex l. 68/99.' PDF p. 16 also increases the term by 60 days, although 394 + 60 = 454. Follow the expressly printed 455-day total. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level 3, sick 2-6 February 2026, would have 1,694.52 instead of 1,730.84. In a month partly employed the day is one of its working days, as its pay is.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6",
@@ -3377,6 +3387,32 @@
         ],
         "findings": [
           "The fund was not modelled: employer 2.00% plus 0.24% of insurance, worker 1.50%, and the one-off fee of 5 EUR each."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-calzaturiero-assocalzaturifici-month-hours",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 44 and 78 of the CCNL of 17 July 2024 (PDF pp. 96 and 122, page image of p. 96), on the deduction of an unpaid absence; Arts. 55, 85, 97 and 107 (PDF pp. 100, 125, 133 and 140, page images), on the daily quota of a sick or injured day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category.operaio"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+            "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+          }
+        ],
+        "findings": [
+          "The file held 1/26 without a source and no clause of the CCNL states it: an unpaid absence was refused.",
+          "Art. 44 divides the monthly pay by the working hours of the month, weekday holidays included.",
+          "The sickness and injury clauses state no daily quota: the sick day keeps 1/26, declared, so the amounts of sickness and injury stay as they were.",
+          "Art. 55 tops the INAIL indemnity up to the whole net pay from the first day: the file has no injury rule yet."
         ]
       }
     ]
