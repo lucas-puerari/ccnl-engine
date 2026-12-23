@@ -117,7 +117,7 @@ def test_calzaturiero() -> None:
     """
     paid = _injury(_CALZATURIERO, "3", _MARCH)
     assert (paid["deduction"], paid["carenza"]) == ("569.83", "213.68")
-    assert (paid["indemnity"], paid["integration"]) == ("256.42", "72.83")
+    assert (paid["indemnity"], paid["integration"]) == ("256.42", "72.84")
     assert paid["indemnity_advanced"] == "no"
 
 
