@@ -3452,7 +3452,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "6bc7ef12424498137cdf1412e1f2797b1a12e67df85b21df9c9b6985004a5916",
+    "source_hash": "8b234fca5c4eff63f1e5c6da3c96c2000145b1033300d781d89a0439f6690cb1",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -7033,33 +7033,34 @@
     "insured_absence": {
       "maternity": {
         "integration_rate": "1",
-        "integration_days": 150,
+        "integration_whole_leave": true,
         "net_basis": false,
         "provenance": {
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "ccnl-federmeccanica-2021-fiom",
-              "title": "CCNL Federmeccanica-Assistal 5 febbraio 2021, edizione verificata conforme al testo originale dalle organizzazioni firmatarie (FIOM-CGIL)",
+              "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+              "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
               "kind": "associazione",
-              "url": "https://www.fiom-cgil.it/images/CCNL/INDUSTRIA/2021_02_05-CCNL-federmeccanica.pdf",
-              "sha256": "ff182dd8aeb42b15b236c48775030a12720b9affabba460d38e426ec7be5c151"
+              "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+              "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
             },
-            "page": "204",
+            "page": "162",
             "section": "Sez. Quarta, Titolo VI, Art. 4 – Trattamento in caso di gravidanza e puerperio",
-            "quote": "In caso di gravidanza e puerperio si applicano le norme di legge. In tal caso, alla lavoratrice assente nei 5 mesi di congedo di maternità sarà corrisposta, ad integrazione di quanto previsto dalla legge, l’intera retribuzione globale."
+            "quote": "In caso di gravidanza e puerperio si applicano le norme di legge. In tal caso, alla lavoratrice assente nei 5 mesi di congedo di maternità sarà corrisposta, ad integrazione di quanto previsto dalla legge, l’intera retribuzione globale. In caso di estensione, a norma di legge, oltre detti termini, del periodo di assenza obbligatoria, si applicherà il trattamento più favorevole tra quello previsto dal presente Contratto e quello stabilito dalla legge ovvero in sede aziendale."
           },
-          "transformation": "Employer integrates statutory maternity benefits to full global remuneration for the five months of maternity leave; the clause does not specify gross/net or a count of calendar days. integration_days 150: the compulsory leave of art. 16 D.Lgs. 151/2001 (five months) the clause refers to; net_basis false: the clause measures the retribuzione without saying netta",
+          "transformation": "integration_whole_leave: the top-up lasts as long as the leave. A leave extended by law has \"il trattamento più favorevole\" of the contract and the law, and the whole pay is above the 80% of the law: general criterion. The reading not taken: the whole pay for five months, then the indemnity of the law. The leave of the law is two months before the expected date of birth and three after the birth, with the days in between when the birth is late and the days not taken before an early one (D.Lgs. 151/2001 art. 16 c. 1); art. 22 c. 1 counts in it the extension after the birth of arts. 7 c. 6 and 12 c. 2. net_basis false: the clause measures the retribuzione without saying netta.",
           "extraction": {
             "method": "ai",
-            "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-08T03:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T13:43:42Z",
             "effective_from": null,
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-08T03:00:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T13:43:42Z",
             "verification_status": "verified",
-            "review_id": "2026-11-08-gpt-metalmeccanico-federmeccanica-insured-absence"
-          }
+            "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-maternity-length"
+          },
+          "note": "The text of 5 February 2021 (PDF p. 204) has the same words. The event does not say why a leave is longer: days of early interdiction (D.Lgs. 151/2001 art. 17) that the event includes are topped up too, which is a reading and not in the words of the clause."
         },
         "holiday": {
           "rate": "1",
@@ -8589,6 +8590,28 @@
         ],
         "findings": [
           "The run gave the apprentice injured in the probation the top-up, the whole waiting days and the advance of the INAIL indemnity, which art. 10 keeps for who is past it."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-federmeccanica-maternity-length",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "How long the maternity top-up lasts: Sez. Quarta, Titolo VI, Art. 4 – Trattamento in caso di gravidanza e puerperio, PDF p. 162 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "The file counted 150 days of leave, which the clause does not say: A leave extended by law has \"il trattamento più favorevole\" of the contract and the law, and the whole pay is above the 80% of the law: general criterion. The reading not taken: the whole pay for five months, then the indemnity of the law.",
+          "The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone."
         ]
       }
     ],
