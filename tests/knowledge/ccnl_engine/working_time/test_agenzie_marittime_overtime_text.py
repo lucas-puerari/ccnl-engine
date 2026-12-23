@@ -1,8 +1,8 @@
-"""Agenzie marittime: overtime on a working day, a holiday and a Sunday.
+"""Agenzie marittime: overtime on a working day, a holiday and the rest day.
 
 CCNL 2021-2023, art. 19 (p. 24): "straordinario feriale" 25% by day and 50% at
-night, "straordinario festivo" 65% and 75%; festivo is the holiday, the Sunday and
-the rest day of who rests on another day.
+night, "straordinario festivo" 65% and 75%; festivo is the holiday and the rest
+day, not the Sunday of who rests on another day.
 
 Level 4: 2,177.70 / 168 = 12.9625 an hour: ten hours x 1.25 = 162.03, x 1.50 =
 194.44, x 1.65 = 213.88, x 1.75 = 226.84.
@@ -28,8 +28,6 @@ pytestmark = pytest.mark.census("agenzie-marittime-i481")
         (OvertimeKind.NIGHT, "194.44"),
         (OvertimeKind.HOLIDAY, "213.88"),
         (OvertimeKind.NIGHT_HOLIDAY, "226.84"),
-        (OvertimeKind.SUNDAY, "213.88"),
-        (OvertimeKind.NIGHT_SUNDAY, "226.84"),
         (OvertimeKind.REST_DAY, "213.88"),
     ],
     ids=[
@@ -37,8 +35,6 @@ pytestmark = pytest.mark.census("agenzie-marittime-i481")
         "night",
         "holiday",
         "holiday-at-night",
-        "sunday",
-        "sunday-at-night",
         "rest-day",
     ],
 )

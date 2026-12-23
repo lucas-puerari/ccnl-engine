@@ -455,8 +455,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_agenzie_marittime_overtime_text.py::test_the_overtime_of_each_kind_of_day[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_agenzie_marittime_overtime_text.py::test_the_overtime_of_each_kind_of_day[sunday]"
+        "tests/knowledge/ccnl_engine/working_time/test_agenzie_marittime_overtime_text.py::test_the_overtime_of_each_kind_of_day[holiday]"
       ],
       "remediation": "Recheck art. 19 when the text changes."
     },
@@ -473,8 +472,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_agenzie_marittime_overtime_text.py::test_the_overtime_of_each_kind_of_day[holiday-at-night]",
-        "tests/knowledge/ccnl_engine/working_time/test_agenzie_marittime_overtime_text.py::test_the_overtime_of_each_kind_of_day[sunday-at-night]"
+        "tests/knowledge/ccnl_engine/working_time/test_agenzie_marittime_overtime_text.py::test_the_overtime_of_each_kind_of_day[holiday-at-night]"
       ],
       "remediation": "Recheck art. 19 when the text changes."
     },

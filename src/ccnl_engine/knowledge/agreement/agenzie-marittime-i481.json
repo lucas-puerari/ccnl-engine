@@ -416,7 +416,7 @@
         "checked": [
           "work_rules.time_supplements.overtime_bands"
         ],
-        "outcome": "corrected",
+        "outcome": "confirmed",
         "sources": [
           {
             "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
@@ -424,7 +424,6 @@
           }
         ],
         "findings": [
-          "The overtime of a Sunday was paid as that of a working day, 25% and 50% at night: art. 19 makes it festivo, 65% and 75%.",
           "The four bands cited a secondary site: art. 19 confirms 25%, 50%, 65% and 75%. The renewal of 2024 does not name the article."
         ]
       }
@@ -1616,7 +1615,7 @@
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
     "verification_status": "unverified",
-    "source_hash": "f279995044a241adb6c31ec4c9f735a69ef6564f496d99003e0be8ee117c6af8",
+    "source_hash": "a0b7d1a11f5ae88cb50b6292f8ccbc85fcce99391a686acc4597c5f8a8079c22",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -1714,7 +1713,7 @@
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Straordinario festivo diurno: festività, domenica, giorno di riposo",
+          "description": "Straordinario festivo diurno: festività e giorno di riposo settimanale",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -1728,7 +1727,6 @@
           },
           "applies_to_kinds": [
             "holiday",
-            "sunday",
             "rest_day"
           ],
           "provenance": {
@@ -1746,7 +1744,7 @@
               "quote": "È considerato lavoro straordinario festivo quello eseguito la domenica, salvo il caso dei lavoratori per i quali il riposo cade in altro giorno; per questi è lavoro straordinario festivo quello eventualmente compiuto nel giorno di riposo compensativo. È altresì considerato lavoro straordinario festivo quello eseguito oltre l’orario di lavoro normale, nei giorni festivi di cui all’art. 17. [...] LAVORO STRAORDINARIO FESTIVO diurno: maggiorazione 65%;"
             },
             "transformation": "Supplement of art. 19 over the retribuzione globale of art. 20. The renewal of 13 September 2024 does not name the article.",
-            "note": "A Sunday is the weekly rest day here: for who rests on another day the overtime of the Sunday is stated as weekday work, and that of the rest day as rest_day.",
+            "note": "Work on a holiday, and on the weekly rest day, usually the Sunday (rest_day). The Sunday of who rests on another day (sunday) is a working day by the text and takes the weekday band.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1761,7 +1759,7 @@
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
-          "description": "Straordinario notturno festivo: festività e domenica",
+          "description": "Straordinario notturno festivo",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -1774,8 +1772,7 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday",
-            "night_sunday"
+            "night_holiday"
           ],
           "provenance": {
             "status": "verified",
@@ -1792,7 +1789,7 @@
               "quote": "È considerato lavoro straordinario festivo quello eseguito la domenica, salvo il caso dei lavoratori per i quali il riposo cade in altro giorno; per questi è lavoro straordinario festivo quello eventualmente compiuto nel giorno di riposo compensativo. È altresì considerato lavoro straordinario festivo quello eseguito oltre l’orario di lavoro normale, nei giorni festivi di cui all’art. 17. [...] LAVORO STRAORDINARIO FESTIVO [...] notturno: maggiorazione 75%"
             },
             "transformation": "Supplement of art. 19 over the retribuzione globale of art. 20. The renewal of 13 September 2024 does not name the article.",
-            "note": "A Sunday is the weekly rest day here: for who rests on another day the overtime of the Sunday is stated as weekday work, and that of the rest day as rest_day.",
+            "note": "Night work on a holiday, and on the weekly rest day, usually the Sunday. The Sunday of who rests on another day (night_sunday) is a working day by the text and takes the night band.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",

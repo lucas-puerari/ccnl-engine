@@ -1,9 +1,10 @@
 """Autorimesse e autonoleggio: overtime, and the pay it is measured on.
 
 Text of 2025-2027.  Art. 21 (PDF p. 47): 25% by day, 50% at night, 65% festivo and
-75% festivo at night "sulla retribuzione individuale"; festivo is the holiday, the
-Sunday and the rest day.  Art. 40 (PDF p. 87): that pay holds contingenza, E.D.R.
-and E.A.R. with the minimo and the seniority, over 173.
+75% festivo at night "sulla retribuzione individuale"; festivo is the holiday
+and the rest day, not the Sunday of who rests on another day.
+Art. 40 (PDF p. 87): that pay holds contingenza, E.D.R. and E.A.R. with the minimo
+and the seniority, over 173.
 
 Level B2: 1,770.48 + 522.46 + 10.33 + 3.52 = 2,306.79; / 173 = 13.334046 an hour:
 ten hours x 1.25 = 166.68, x 1.50 = 200.01, x 1.65 = 220.01, x 1.75 = 233.35.
@@ -35,8 +36,6 @@ pytestmark = pytest.mark.census("autorimesse-ic35")
         (OvertimeKind.NIGHT, "200.01"),
         (OvertimeKind.HOLIDAY, "220.01"),
         (OvertimeKind.NIGHT_HOLIDAY, "233.35"),
-        (OvertimeKind.SUNDAY, "220.01"),
-        (OvertimeKind.NIGHT_SUNDAY, "233.35"),
         (OvertimeKind.REST_DAY, "220.01"),
     ],
     ids=[
@@ -44,8 +43,6 @@ pytestmark = pytest.mark.census("autorimesse-ic35")
         "night",
         "holiday",
         "holiday-at-night",
-        "sunday",
-        "sunday-at-night",
         "rest-day",
     ],
 )

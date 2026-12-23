@@ -82,7 +82,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/agenzie-marittime-i481",
       "ruleset_version": "2026.2",
-      "source_hash": "f279995044a241adb6c31ec4c9f735a69ef6564f496d99003e0be8ee117c6af8",
+      "source_hash": "a0b7d1a11f5ae88cb50b6292f8ccbc85fcce99391a686acc4597c5f8a8079c22",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/agenzie-marittime-i481.json.gz"
@@ -235,7 +235,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autorimesse-ic35",
       "ruleset_version": "2026.2",
-      "source_hash": "d548b3e09556ba322a96df54ad194082884e190ef7c29ca05526053b2ce8286a",
+      "source_hash": "ccde2c73c67a1db5a8a8adbb201795eb52f20142406fd10c24919e64aad91aab",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/autorimesse-ic35.json.gz"
@@ -2481,7 +2481,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "623d765f2f03bff37dea58adca5e636b110a030da8abd88fef9bb6c49ba9cec2",
+      "source_hash": "dfe8782ee828d6bf8ccc61fe002db1870cb78747ebf222c565b7e194927d4817",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/agenzie-marittime-i481.json.gz",

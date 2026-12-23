@@ -4377,7 +4377,7 @@
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mobilita/ic35-verbale-accordo-09122025.pdf",
     "verification_status": "unverified",
-    "source_hash": "d548b3e09556ba322a96df54ad194082884e190ef7c29ca05526053b2ce8286a",
+    "source_hash": "ccde2c73c67a1db5a8a8adbb201795eb52f20142406fd10c24919e64aad91aab",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4475,7 +4475,7 @@
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Straordinario festivo diurno: festività, domenica, giorno di riposo",
+          "description": "Straordinario festivo diurno: festività e giorno di riposo settimanale",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -4489,7 +4489,6 @@
           },
           "applies_to_kinds": [
             "holiday",
-            "sunday",
             "rest_day"
           ],
           "provenance": {
@@ -4507,7 +4506,7 @@
               "quote": "E' considerato lavoro festivo quello eseguito nei giorni festivi di cui all'articolo 25 nonché quello eseguito la domenica, salvo il caso dei lavoratori per i quali, ai sensi di legge, il riposo compensativo cade in altro giorno; nel qual caso è lavoro festivo quello eventualmente compiuto nel giorno di riposo compensativo. [...] 3) lavoro straordinario festivo 65%;"
             },
             "transformation": "Supplement of art. 21 over the retribuzione individuale. The stesura of 15 December 2022 has the same words (PDF p. 47).",
-            "note": "A Sunday is the weekly rest day here: for who rests on another day the overtime of the Sunday is stated as weekday work, and that of the rest day as rest_day.",
+            "note": "Work on a holiday, and on the weekly rest day, usually the Sunday (rest_day). The Sunday of who rests on another day (sunday) is a working day by the text and takes the weekday band.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -4522,7 +4521,7 @@
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
-          "description": "Straordinario notturno festivo: festività e domenica",
+          "description": "Straordinario notturno festivo",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -4535,8 +4534,7 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday",
-            "night_sunday"
+            "night_holiday"
           ],
           "provenance": {
             "status": "verified",
@@ -4553,7 +4551,7 @@
               "quote": "E' considerato lavoro festivo quello eseguito nei giorni festivi di cui all'articolo 25 nonché quello eseguito la domenica, salvo il caso dei lavoratori per i quali, ai sensi di legge, il riposo compensativo cade in altro giorno; nel qual caso è lavoro festivo quello eventualmente compiuto nel giorno di riposo compensativo. [...] 4) lavoro straordinario notturno festivo 75%; [...] Le suddette percentuali non sono cumulabili, intendendosi che la maggiore assorbe la minore."
             },
             "transformation": "Supplement of art. 21 over the retribuzione individuale. The stesura of 15 December 2022 has the same words (PDF p. 47).",
-            "note": "A Sunday is the weekly rest day here: for who rests on another day the overtime of the Sunday is stated as weekday work, and that of the rest day as rest_day.",
+            "note": "Night work on a holiday, and on the weekly rest day, usually the Sunday. The Sunday of who rests on another day (night_sunday) is a working day by the text and takes the night band.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5844,7 +5842,6 @@
         ],
         "findings": [
           "The hourly base left out contingenza, E.D.R. and E.A.R.: the retribuzione individuale of art. 40 holds them.",
-          "The overtime of a Sunday was paid as that of a working day, 25% and 50% at night: art. 21 makes it festivo, 65% and 75%.",
           "The four bands cited a secondary site: art. 21 confirms 25%, 50%, 65% and 75%."
         ]
       }
