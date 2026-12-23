@@ -4,7 +4,9 @@
 permanenza passeranno al Livello D2" (impiegati, B c); for an operaio "il
 passaggio al livello D2 avverrà comunque entro il termine di 36 mesi" (A c);
 an impiegato hired at C2 with the diploma passes "in ogni caso al Livello C3
-dopo 24 mesi" (B b).
+dopo 24 mesi" (B b).  For one kept in service after an apprenticeship "il
+periodo di apprendistato sarà considerato utile in misura pari a 12 mesi" (annex,
+art. 13, p. 227): the words of the notice say it.
 
 Minimi from 1 June 2026: D1 1,784.94, D2 1,979.37, C2 2,064.88, C3 2,211.43.
 1,979.37 - 1,784.94 = 194.43 and 2,211.43 - 2,064.88 = 146.55 a month.
@@ -56,7 +58,12 @@ def _notices(result: PeriodResult) -> list[str]:
             "C2",
             IMPIEGATO,
             date(2024, 9, 30),
-            ("from level C2 to level C3 after 24 months", "diploma", "146.55"),
+            (
+                "from level C2 to level C3 after 24 months",
+                "diploma",
+                "the training counts for 12 of them",
+                "146.55",
+            ),
             id="impiegato-C2",
         ),
     ],

@@ -478,7 +478,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_level_passage_text.py::test_the_passages[impiegato-D1]",
         "tests/knowledge/ccnl_engine/compensation/test_federmeccanica_level_passage_text.py::test_the_passages[operaio-D1]"
       ],
-      "remediation": "Recheck the three notices (18, 36 and 24 months) and their amounts, 194.43 and 146.55 a month from June 2026. The caller states the level. The shorter passages of an operaio at D1 rest on facts the run does not know and have no notice of their own: 3 months from the hire with the diploma of a vocational school (point a), 18 months for the jobs over more levels and 9 after vocational courses (point b)."
+      "remediation": "Recheck the three notices (18, 36 and 24 months) and their amounts, 194.43 and 146.55 a month from June 2026. The caller states the level. The shorter passages of an operaio at D1 rest on facts the run does not know and have no notice of their own: 3 months from the hire with the diploma of a vocational school (point a), 18 months for the jobs over more levels and 9 after vocational courses (point b). For a worker with the diploma kept in service after an apprenticeship the C3 notice says that the training counts for 12 of the 24 months (p. 227), but it comes at 24 months."
     },
     {
       "id": "marriage_leave",
