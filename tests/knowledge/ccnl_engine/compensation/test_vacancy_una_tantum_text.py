@@ -320,8 +320,8 @@ def test_autostrade_enters_the_inps_base_and_not_the_tfr() -> None:
     """Level C: 700.00 more of gross and of INPS base, the TFR base still.
 
     The part of 2025 is taxed at 23%, the rate on 24,000, the half of the
-    income of the two years before: 350 x 23% = 80.50.  The part of 2026 is
-    taxed with the run, neither at 5%.
+    income of the two years before: (350 - 33.21 of INPS) x 23% = 72.86.  The
+    part of 2026 is taxed with the run, neither at 5%.
     """
     without = _run(_AUTOSTRADE, "C", 7, None)
     paid = _run(_AUTOSTRADE, "C", 7, _NONE_LOST)
@@ -337,14 +337,14 @@ def test_autostrade_enters_the_inps_base_and_not_the_tfr() -> None:
         if d.capability == "contract_renewal_arrears"
     }
     assert taxes == {
-        "separate_taxation": Decimal("80.50"),
+        "separate_taxation": Decimal("72.86"),
         "ordinary_taxation": Decimal("350.00"),
     }
 
 
 @pytest.mark.census("pulizia-artigianato-confartigianato")
 def test_pulizia_is_taxed_apart_and_asks_for_the_months_lost() -> None:
-    """52 x 23% = 11.96 in February; unstated months block the net."""
+    """(52 - 5.13 of INPS) x 23% = 10.78 in February; unstated months block the net."""
     without = _run(_PULIZIA, "5", 2, None)
     paid = _run(_PULIZIA, "5", 2, _NONE_LOST)
 
@@ -353,7 +353,7 @@ def test_pulizia_is_taxed_apart_and_asks_for_the_months_lost() -> None:
         (d.reason_code, d.amount)
         for d in paid.decisions
         if d.capability == "contract_renewal_arrears"
-    ] == [("separate_taxation", Decimal("11.96"))]
+    ] == [("separate_taxation", Decimal("10.78"))]
     asked = {b.detail for b in without.blockers if b.code == "missing_fact"}
     assert "una_tantum_reduced_months" in asked
     assert "una_tantum_reduced_months" not in {b.detail for b in paid.blockers}
