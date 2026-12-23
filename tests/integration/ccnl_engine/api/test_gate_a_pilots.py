@@ -123,6 +123,7 @@ def _not_production(ccnl_id: str) -> frozenset[Blocker]:
 #: is not complete in the completeness report is ``reviewed``, not
 #: production, so operational mode does not pay it.
 _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
+    "autoscuole-unasca": frozenset(),
     "aziende-termali-federterme": frozenset(),
     "chimica-farmaceutica-federchimica": _not_production(
         "chimica-farmaceutica-federchimica"
@@ -155,6 +156,7 @@ _SURTAX_PRIOR_THRESHOLD: Final[frozenset[Blocker]] = frozenset({
 #: Pilots whose middle level stays under Milan's exemption threshold: the
 #: comunale is a provisional zero.
 _UNDER_MILAN_THRESHOLD: Final = frozenset({
+    "autoscuole-unasca",
     "aziende-termali-federterme",
     "turismo-federalberghi",
     "pubblici-esercizi-fipe-angem",

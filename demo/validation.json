@@ -31,20 +31,38 @@
             "employer_contributions",
             "employer_cost"
           ]
+        },
+        {
+          "scenario": "ordinary_month",
+          "level": "4",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [],
+          "explained": [
+            "base_salary",
+            "gross",
+            "employee_contributions",
+            "employer_contributions",
+            "tfr",
+            "employer_cost"
+          ],
+          "not_compared": [
+            "tax",
+            "net"
+          ]
         }
       ],
       "covered": [
-        "tax",
-        "net",
-        "tfr"
-      ],
-      "uncovered": [
         "base_salary",
         "gross",
         "employee_contributions",
         "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
         "employer_cost"
-      ]
+      ],
+      "uncovered": []
     },
     "aziende-termali-federterme": {
       "scenarios": [

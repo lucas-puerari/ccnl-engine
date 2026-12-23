@@ -4437,7 +4437,7 @@
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "93a8581e06c94b12d9a6ffa4a32818d2a4c3b09dd1b55349f4c139b10c0b6248",
+    "source_hash": "b065ba62990dbee9b2c6027dd00d4d5c1bc21baf4ede40d9a7602d45d8a9d892",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -8000,6 +8000,37 @@
           "MATCH: art. 30 III names sickness, injury, pregnancy and puerperium, and the operaio alone.",
           "The reader holds the gross for the stronger reading of 'retribuzione normale', since arts. 44 and 46 say net, and adds that the text does not settle it. The net reading is declared with its amounts.",
           "Not certain in the text, declared: how a relapse adds up to months, and the pay of the days past the 180 of INPS."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-termali-fontur-enrolment-fee-recheck",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Recheck by a separate model of the first-enrolment fee of Fontur: it read art. 77 on the page images and the regulation of the fund, and gave its own reading without being told ours.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "confirmed",
+        "rechecks": [
+          "2026-12-23-ai-termali-fontur-enrolment-fee"
+        ],
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          },
+          {
+            "url": "https://www.fontur.it/Fontur.PORTAL.WEB/Upload/docs/REGOLAMENTO_FONTUR_CCNL_TERME_2025.pdf",
+            "sha256": "e9d91808f8484356bc9126ac044eb9f55b7edade0f188c7b29a1a209e29ccb95"
+          }
+        ],
+        "findings": [
+          "MATCH: 15 euro, the employer's alone, from 1 January 2025, once for each worker at the first enrolment in the fund; part time and apprentices alike; beside the ordinary contribution, not in its place.",
+          "MATCH: a worker enrolled by an earlier employer owes none again. No text says it in so many words: the other reading, a fee at each new enrolment, is declared in the entry.",
+          "Noted: the enrolment may fall in the month after the hiring. The run of the month of hiring has the fee: declared.",
+          "Noted: a fixed term longer than three months may be enrolled at the worker's written request, with the same fee."
         ]
       }
     ],
