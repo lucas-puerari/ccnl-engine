@@ -63,7 +63,7 @@ def _run(
                 employment_period=EmploymentPeriod(hired),
                 service_lodging=lodging,
             ),
-            employer=EmployerProfile(headcount=Headcount(1)),
+            employer=EmployerProfile(headcount=Headcount(1), patron_saint_day="06-24"),
             facts=PeriodFacts(events=events),
         )
     )
@@ -362,7 +362,7 @@ def test_other_allowances_of_the_level_are_kept() -> None:
                 service_lodging=_STATED,
                 individual_elements=(element,),
             ),
-            employer=EmployerProfile(headcount=Headcount(1)),
+            employer=EmployerProfile(headcount=Headcount(1), patron_saint_day="06-24"),
         )
     )
     assert Decimal(50) in _cash(result).values()

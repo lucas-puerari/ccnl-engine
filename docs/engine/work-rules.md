@@ -185,6 +185,12 @@ settle it (`null`, chimica and metalmeccanici) makes the run `provisional`
 with issue `supplement_hours_not_posted`: those hours are ordinary pay the
 engine does not post.
 
+A night or shift event dated on a Sunday is paid as an ordinary night. Where
+the CCNL counts the Sundays among the festive days and prints a row of their
+own for those hours (`sunday_apart` on the band), the run adds the
+provisional issue `sunday_night_paid_as_ordinary_night`, which names the
+kinds of `HolidayWorkEvent` to send instead.
+
 The 8 pilot CCNLs carry the data; each lists in its coverage note "HOURLY
 RATE AND SUPPLEMENTS" what is derived and what stays the caller's:
 

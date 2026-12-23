@@ -106,6 +106,11 @@
       {
         "kind": "info",
         "text": "COMPORTO OF SEVERAL ILLNESSES (Conservazione del posto, PDF p. 82, https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf, sha256 25f8b7efbb81b8eb2dc36c8bbb0157a7125fbcaa0e30c9da0f19e453dcbe9db3): 'Al lavoratore non in prova è garantita la conservazione del posto di lavoro per un periodo massimo di 180 giorni continuativi e/o frazionati in un anno solare. Ai fini del calcolo per la determinazione del periodo di comporto, per anno solare, si intende un periodo di 365 giorni partendo a ritroso dell'ultimo evento morboso [...] Sono esclusi dal computo del periodo di comporto i day hospital, i giorni di ricovero ospedaliero' Modelled as sickness_rules.comporto_windows: 180 days within the 365 days before the day; hospital stays left out; day hospital days are stays the caller states."
+      },
+      {
+        "kind": "info",
+        "capability": "sunday_holiday",
+        "text": "HOLIDAYS ON A SUNDAY (testo definitivo of 26 March 2026, art. 45, PDF pp. 29-30, sha256 1546200b784416c11ca28857e3205e38150c808eac9888203be72ff7064db5f3): the article lists among the 'giorni festivi e retribuiti' the '4 ottobre' and the 'Santo Patrono del luogo in cui si svolge la prestazione lavorativa', and neither it nor art. 23 of the 2023 text gives a further pay for a holiday on a Sunday. The engine pays the quota of L. 260/1949 art. 5 for 25 April, 1 May and 2 June only: on a Sunday it pays none for 4 October, for the patron saint or for the other days of the list."
       }
     ]
   },
@@ -347,6 +352,31 @@
         "findings": [
           "Not confirmed by the text, nor denied: the clause does not say whether the ratei of the extra months enter. The run counts them by art. 2121 c.c., which the model was not given.",
           "Open, with the two readings the file records: 'il periodo di preavviso sarà computato agli effetti del T.F.R.' names the period and not the indemnity."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-sunday-holidays-limit",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether the CCNL pays a holiday on a Sunday: art. 45 of the text of 26 March 2026, PDF pp. 29-30 (page images), and art. 23 of the 2023 text, PDF pp. 57-58 (OCR).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays.holidays"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239762",
+            "sha256": "1546200b784416c11ca28857e3205e38150c808eac9888203be72ff7064db5f3"
+          },
+          {
+            "url": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
+            "sha256": "25f8b7efbb81b8eb2dc36c8bbb0157a7125fbcaa0e30c9da0f19e453dcbe9db3"
+          }
+        ],
+        "findings": [
+          "Art. 45 lists 4 October and the patron saint among the paid holidays; no clause gives a further quota for a holiday on a Sunday. The three days of L. 260/1949 art. 5 stay, and the notes now say that the engine pays nothing for the others."
         ]
       }
     ]
@@ -1474,7 +1504,7 @@
     "effective_until": null,
     "source": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
     "verification_status": "unverified",
-    "source_hash": "51a0bf2f0d459f2648fccfcfc8fa5217d8f81bef5df97dbe4fcffa38175be286",
+    "source_hash": "f738deb25e37771933fd9ceb5eb0926516e4b414e55563ab4fde8ba24719dbe1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
