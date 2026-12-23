@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 from decimal import Decimal
 
+from ccnl_engine.absence.policies import in_kind_unpaid
 from ccnl_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
@@ -143,7 +144,7 @@ def _handle_standard(
     decisions: list[CalculationDecision] = []
     issues: list[CalculationIssue] = []
     limitations: tuple[str, ...] = ()
-    apart = _ZERO
+    apart = in_kind = _ZERO
     if not isinstance(event, (SickLeaveEvent, BonusEvent)):
         resolved = resolve_worked_event(event, ctx.overtime_bands, ctx.hourly)
         event = resolved.event
@@ -151,6 +152,8 @@ def _handle_standard(
         issues.extend(resolved.issues)
         limitations = resolved.limitations
         apart = resolved.apart
+        if isinstance(event, AbsenceEvent):
+            in_kind = in_kind_unpaid(event, ctx.hourly)
     gross = _standard_event_gross(event)
     item, kind = _standard_event_item(
         event, gross, ctx.evt_id, ctx.cp, ctx.payment_date
@@ -191,7 +194,7 @@ def _handle_standard(
         items=[item, *special.items, *hours.items],
         intents=[*intents, *special.intents, *hours.intents],
         inps_delta=di + hours.inps_delta,
-        tfr_delta=dt + hours.tfr_delta,
+        tfr_delta=dt + hours.tfr_delta - in_kind,
         irpef_delta=dirpef + hours.irpef_delta,
         separate_irpef_delta=dirpef if _premium(event) else _ZERO,
         substitute_delta=substitute_delta,
