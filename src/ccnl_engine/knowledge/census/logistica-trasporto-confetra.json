@@ -298,9 +298,9 @@
       "discriminant": "local_results",
       "rule": "ccnl/logistica-trasporto-confetra:bonus_pdr",
       "calculation": "bonus_pdr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement bonus_pdr/local_results per Art. 38 (text 0 p. 56), including eligibility, formula and a collected variant-specific test."
+      "remediation": "Art. 38 c. 4 (p. 56): 'Gli importi di tali erogazioni sono variabili e non predeterminabili'. The national text only lets a company or territorial agreement create the premium and sets no amount. One agreed there is a BonusEvent the caller states; whether it enters the TFR is the row termination_tfr_included_elements"
     },
     {
       "id": "cash_handling_cassiere_and_others",

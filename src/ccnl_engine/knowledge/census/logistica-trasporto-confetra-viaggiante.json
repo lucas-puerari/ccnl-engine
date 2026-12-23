@@ -331,9 +331,9 @@
       "discriminant": "platform_rider_hourly (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for base_salary_platform_rider_hourly in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Protocollo of 2 November 2020, point 2 (p. 133): 'il compenso minimo orario parametrato ai minimi tabellari'. It is of the self-employed riders (art. 47-bis D.Lgs. 81/2015: 'lavoratori autonomi che svolgono attività di consegna di beni per conto altrui'), who have no employment contract and no payslip of this CCNL. The riders employed at letters I and L are paid by base_salary_rider_cohorts"
     },
     {
       "id": "base_salary_probation",
@@ -386,9 +386,9 @@
       "discriminant": "rider_minimum_hours (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for base_salary_rider_minimum_hours in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Art. 11 sexies c. 4 (p. 37): 'non potrà essere inferiore alle 2 ore complessive'. A limit on the hours the employer assigns in a day, with no amount: the hours assigned are the caller's Employment.weekly_hours"
     },
     {
       "id": "base_salary_sanarti_nonregistration",
@@ -484,9 +484,9 @@
       "discriminant": "employer_required (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for board_lodging_employer_required in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Art. 28 (p. 47): 'la concessione dell'alloggio sarà gratuita'. Said of the staff the firm asks to stay at its disposal: nothing is charged and nothing is paid. The taxable value of a lodging given in kind is a FringeEvent the caller states"
     },
     {
       "id": "bonus_pdr_company",
@@ -499,9 +499,9 @@
       "discriminant": "company (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for bonus_pdr_company in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Art. 38 c. 4 (p. 56): 'Gli importi di tali erogazioni sono variabili e non predeterminabili'. The national text only lets a company or territorial agreement create the premium and sets no amount. One agreed there is a BonusEvent the caller states"
     },
     {
       "id": "bonus_pdr_cooperative_leave_swap",
@@ -696,9 +696,9 @@
       "discriminant": "platform_rider (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for night_work_platform_rider in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Protocollo of 2 November 2020, point 2 (p. 133): 'le indennità integrative del compenso mensile, giornaliero od orario per il lavoro svolto di notte'. It is of the self-employed riders (art. 47-bis D.Lgs. 81/2015: 'lavoratori autonomi che svolgono attività di consegna di beni per conto altrui'), who have no employment contract and no payslip of this CCNL"
     },
     {
       "id": "night_work_travel_night_allowance",
@@ -745,9 +745,9 @@
       "discriminant": "emergency_driver (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for on_call_emergency_driver in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Art. 67 c. 1 (p. 91): 'il compenso specifico spettante al lavoratore in reperibilità'. It is found 'a livello aziendale': the clause only lets a company agreement set the pay, so it owes no amount by itself"
     },
     {
       "id": "overtime_availability_half",
@@ -775,9 +775,9 @@
       "discriminant": "collective_flat (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for overtime_collective_flat in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Art. 11 c. 8 b) (p. 32): 'I valori di forfettizzazione saranno determinati a livello aziendale'. The national text gives a method and leaves the values to the agreements: it owes no amount by itself. Without an agreement the hours and the trasferta are paid as worked (art. 11 c. 8 a); under one, the caller states its amounts"
     },
     {
       "id": "overtime_cooperative_quarter",
@@ -805,9 +805,9 @@
       "discriminant": "flat_bands (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for overtime_flat_bands in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Linee guida per forfettizzazione, C (p. 117): 'viene attribuito un compenso per un numero predeterminato di ore di straordinario'. The national text gives a method and leaves the values to the agreements: it owes no amount by itself. Without an agreement the hours and the trasferta are paid as worked (art. 11 c. 8 a); under one, the caller states its amounts"
     },
     {
       "id": "overtime_flat_hours",
@@ -820,9 +820,9 @@
       "discriminant": "flat_hours (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for overtime_flat_hours in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Linee guida per forfettizzazione, B (p. 117): 'la durata delle prestazioni mensili è determinata tra le parti'. The national text gives a method and leaves the values to the agreements: it owes no amount by itself. Without an agreement the hours and the trasferta are paid as worked (art. 11 c. 8 a); under one, the caller states its amounts"
     },
     {
       "id": "overtime_flat_trip",
@@ -835,9 +835,9 @@
       "discriminant": "flat_trip (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for overtime_flat_trip in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Linee guida per forfettizzazione, A (p. 116): 'stabiliscono il numero delle ore di lavoro straordinario che, durante il mese si rendono necessarie'. The national text gives a method and leaves the values to the agreements: it owes no amount by itself. Without an agreement the hours and the trasferta are paid as worked (art. 11 c. 8 a); under one, the caller states its amounts"
     },
     {
       "id": "overtime_night_holiday",
@@ -921,9 +921,9 @@
       "discriminant": "bereavement (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for paid_leave_bereavement in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Art. 20 c. 4 (p. 42): 'Tali permessi saranno fruiti nella misura minima di 3 giorni lavorativi all'anno', four with a journey out of the province. It is a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "paid_leave_birth_marriage",
@@ -966,9 +966,9 @@
       "discriminant": "donated (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for paid_leave_donated in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Art. 24 bis c. 1 (p. 46): 'Su base volontaria ed a titolo gratuito, il dipendente può cedere, in tutto o in parte, ad altro dipendente'. Days pass from one balance to another, with no amount: the donor states the leave left after the gift, and the days taken by the other worker are a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "paid_leave_drivers_annual",
@@ -998,9 +998,9 @@
       "discriminant": "family_illness (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for paid_leave_family_illness in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Art. 20 c. 5 (p. 42): 'tale permesso sarà nella misura minima di 5 giorni lavorativi all'anno'. It is a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "paid_leave_gender_violence",
@@ -1120,9 +1120,9 @@
       "discriminant": "union_over_15 (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for paid_leave_union_over_15 in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Art. 41 part I c. 1 (p. 57): 'permessi retribuiti fino a 24 giornate annue'. Union time paid as normal hours, which the run pays as worked hours: no amount or rate of its own. The aspettativa of c. 5 is unpaid, an AbsenceEvent"
     },
     {
       "id": "paid_leave_union_under_15",
@@ -1150,9 +1150,9 @@
       "discriminant": "artisan_exception (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for part_time_artisan_exception in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Artisan section, art. 11 (p. 111): 'un (1) solo lavoratore/lavoratrice con contratto di lavoro part-time di durata settimanale non inferiore a 14 (quattordici) ore'. A limit on the contract the parties sign, with no amount: the hours agreed are the caller's Employment.weekly_hours"
     },
     {
       "id": "part_time_elastic_15",
@@ -1183,9 +1183,9 @@
       "discriminant": "rider_minimum (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for part_time_rider_minimum in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Art. 56 c. 4 (p. 70): 'non potrà essere inferiore a 10 ore settimanali'. A limit on the contract the parties sign, with no amount: the hours agreed are the caller's Employment.weekly_hours"
     },
     {
       "id": "part_time_supplement_18",
@@ -1264,9 +1264,9 @@
       "discriminant": "mission (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for reimbursement_mission in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Art. 62 c. 1 (p. 86): 'il rimborso delle normali spese di vitto e alloggio nei seguenti limiti massimi'. It is a refund of a cost the worker bore, not pay: no run posts it. It leaves out the staff of c. 3, whose trasferta is in travel_allowance_domestic and travel_allowance_foreign"
     },
     {
       "id": "reimbursement_own_vehicle",
@@ -1279,9 +1279,9 @@
       "discriminant": "own_vehicle (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for reimbursement_own_vehicle in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Art. 28 (p. 47): 'una indennità mensile o, in alternativa, il rimborso chilometrico da concordarsi fra le parti'. The parties agree the amount, the national text sets none: the caller states an allowance agreed as an IndividualElement; the refund by the kilometre is not pay"
     },
     {
       "id": "reimbursement_transfer_expenses",
@@ -1294,9 +1294,9 @@
       "discriminant": "transfer_expenses (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for reimbursement_transfer_expenses in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Art. 33 c. 3 (p. 52): 'il rimborso delle spese di viaggio e di trasporto per sé, per le persone di famiglia e per gli effetti familiari'. It is a refund of a cost the worker bore, not pay: no run posts it. The diaria of c. 4 is the row relocation_family_lump"
     },
     {
       "id": "relocation_family_lump",
@@ -1434,9 +1434,9 @@
       "discriminant": "cooperative_comporto (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for sickness_cooperative_comporto in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Cooperative section, art. 63 A c. 11 (p. 100): 'diritto alla conservazione del posto per 365 giorni di calendario nell'arco di 30 mesi consecutivi'. A term on the dismissal, with no amount: the pay of the sickness is of cc. 14-15, in sickness_cooperative_events"
     },
     {
       "id": "sickness_cooperative_events",
@@ -1754,9 +1754,9 @@
       "discriminant": "pre_1982 (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for termination_tfr_pre_1982 in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Art. 37, norme transitorie (p. 55): the seniority indemnity up to 31 May 1982, '27% della retribuzione mensile per ogni anno di anzianità, per lavoratori aventi anzianità fino a 5 anni'. L. 297/1982 art. 5 c. 1 computes it on that day and cumulates it with the TFR, revalued with it: it is part of the TFR fund at 31 December the caller states (Employment.tfr_fund), and no run computes it again"
     },
     {
       "id": "thirteenth_month_all",
@@ -1803,9 +1803,9 @@
       "discriminant": "cooperative_regulation (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for travel_allowance_cooperative_regulation in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Cooperative section, art. 62 (p. 98): 'le parti stabiliscono di demandare la disciplina ai regolamenti interni'. It sets no amount: a cooperative whose regulation covers the matter states its own amounts, the others pay art. 62 c. 3"
     },
     {
       "id": "travel_allowance_domestic",
@@ -1838,9 +1838,9 @@
       "discriminant": "flat_hours (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for travel_allowance_flat_hours in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Linee guida per forfettizzazione, B (p. 117): 'desunti in ragione dei valori giornalieri convenuti tra le parti'. The national text gives a method and leaves the values to the agreements: it owes no amount by itself. Without an agreement the hours and the trasferta are paid as worked (art. 11 c. 8 a); under one, the caller states its amounts"
     },
     {
       "id": "travel_allowance_flat_trip",
@@ -1853,9 +1853,9 @@
       "discriminant": "flat_trip (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for travel_allowance_flat_trip in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Linee guida per forfettizzazione, A (p. 116): 'in modo che il suo importo sia invariabile per ogni giornata trascorsa in trasferta'. The national text gives a method and leaves the values to the agreements: it owes no amount by itself. Without an agreement the hours and the trasferta are paid as worked (art. 11 c. 8 a); under one, the caller states its amounts"
     },
     {
       "id": "travel_allowance_foreign",
@@ -2023,9 +2023,9 @@
       "discriminant": "apprentice_drivers (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for worker_category_apprentice_drivers in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Art. 57 c. 6 (p. 72): 'per il personale viaggiante classificato ai parametri retributivi dalla lettera A alla lettera L'. It says who may be an apprentice, with no amount: the caller states the level, and the pay is of tabelle A and B (base_salary_apprentice_gh_rider and base_salary_apprentice_q3_q2)"
     },
     {
       "id": "worker_category_driver_classes",
@@ -2098,9 +2098,9 @@
       "discriminant": "driver_time (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for working_hours_driver_time in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Art. 11 cc. 1-2: c. 1 says which periods are working time, c. 2 (p. 31) leaves out breaks, rests and the waits for the traffic bans: 'il lavoratore mobile ha diritto alla sola indennità di trasferta'. A definition with no amount: the caller states the hours that are working time and the length of the trasferta"
     },
     {
       "id": "working_hours_driver_weekly",
@@ -2113,9 +2113,9 @@
       "discriminant": "driver_weekly (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for working_hours_driver_weekly in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Art. 11 c. 1 (p. 30): 'L'orario di lavoro ordinario settimanale dei conducenti è di 39 ore'. It bounds the hours and sets no amount: the caller states the hours past the limit as overtime, paid by art. 13"
     },
     {
       "id": "working_hours_gh_discontinuous",
@@ -2143,9 +2143,9 @@
       "discriminant": "rider (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for working_hours_rider in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "remediation": "Art. 11 sexies c. 3 (p. 37): 'L'orario ordinario di lavoro pari a 39 ore settimanali è distribuibile sino ad un massimo di 6 giorni'. It bounds the hours and sets no amount: the caller states the hours past the limit as overtime, paid by art. 13"
     },
     {
       "id": "workplace_injury_cooperative_steps",

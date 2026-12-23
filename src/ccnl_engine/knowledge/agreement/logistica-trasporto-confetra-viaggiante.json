@@ -8577,7 +8577,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "0c71768de65a0f923cd10b4f4e9af2013facad4b5b6d6f1748aae51f8774027b",
+    "source_hash": "5448ee0ec5941158f5289b240a49c4496706f577621232efe5e32829a10e348f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9467,7 +9467,7 @@
             "section": "Parte speciale, Sezione seconda, Art. 71 c. 5 (eligibility on p. 92)",
             "quote": "Qualora le festività indicate nelle lettere b) e c), ricorrano nel periodo di assenza dovuta a malattia o ad infortunio, compensato con retribuzione, ridotta ai sensi del successivo art.77 (trattamento malattia - infortunio), l'azienda integrerà tale trattamento fino a raggiungere per la giornata festiva l'intera retribuzione di fatto."
           },
-          "transformation": "For an employer covered by the legacy section, a listed weekday holiday in paid reduced sickness reaches 100% of actual daily remuneration; include the stated patron day and exclude the later 4 October holiday. Unknown eligibility withholds the target and blocks sickness. The injury treatment and conditional holiday target are modelled separately.",
+          "transformation": "For an employer covered by the legacy section, a listed weekday holiday in paid reduced sickness reaches 100% of actual daily remuneration; include the stated patron day and exclude the later 4 October holiday. Unknown eligibility withholds the target and blocks sickness. The injury treatment and conditional holiday target are modelled separately. Leaving out 4 October is in line with the law: L. 260/1949 art. 5, which L. 90/1954 art. 2 extends to sickness and injury, owes the whole holiday to workers paid 'in relazione alle ore di lavoro da essi compiute', and this section pays by the month (art. 73 c. 1, p. 94: 'La retribuzione sarà corrisposta con cadenza mensile').",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -9744,7 +9744,7 @@
               "section": "Parte speciale, Sezione seconda, Art. 71 c. 5 (eligibility on p. 92)",
               "quote": "Qualora le festività indicate nelle lettere b) e c), ricorrano nel periodo di assenza dovuta a malattia o ad infortunio, compensato con retribuzione, ridotta ai sensi del successivo art.77 (trattamento malattia - infortunio), l'azienda integrerà tale trattamento fino a raggiungere per la giornata festiva l'intera retribuzione di fatto."
             },
-            "transformation": "For legacy-section employers, top up a listed weekday holiday during reduced paid injury to full actual daily pay, after ordinary injury pay and INAIL. Include a stated patron day; exclude 4 October, which the agreement does not list. Unknown eligibility blocks the target.",
+            "transformation": "For legacy-section employers, top up a listed weekday holiday during reduced paid injury to full actual daily pay, after ordinary injury pay and INAIL. Include a stated patron day; exclude 4 October, which the agreement does not list. Unknown eligibility blocks the target. Leaving out 4 October is in line with the law: L. 260/1949 art. 5, which L. 90/1954 art. 2 extends to sickness and injury, owes the whole holiday to workers paid 'in relazione alle ore di lavoro da essi compiute', and this section pays by the month (art. 73 c. 1, p. 94: 'La retribuzione sarà corrisposta con cadenza mensile').",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -9834,7 +9834,7 @@
               "section": "Parte speciale, Sezione seconda, Art. 71 c. 5 (eligibility on p. 92)",
               "quote": "Qualora le festività indicate nelle lettere b) e c), ricorrano nel periodo di assenza dovuta a malattia o ad infortunio, compensato con retribuzione, ridotta ai sensi del successivo art.77 (trattamento malattia - infortunio), l'azienda integrerà tale trattamento fino a raggiungere per la giornata festiva l'intera retribuzione di fatto."
             },
-            "transformation": "For legacy-section employers, top up a listed weekday holiday during reduced paid injury to full actual daily pay, after ordinary injury pay and INAIL. Include a stated patron day; exclude 4 October, which the agreement does not list. Unknown eligibility blocks the target.",
+            "transformation": "For legacy-section employers, top up a listed weekday holiday during reduced paid injury to full actual daily pay, after ordinary injury pay and INAIL. Include a stated patron day; exclude 4 October, which the agreement does not list. Unknown eligibility blocks the target. Leaving out 4 October is in line with the law: L. 260/1949 art. 5, which L. 90/1954 art. 2 extends to sickness and injury, owes the whole holiday to workers paid 'in relazione alle ore di lavoro da essi compiute', and this section pays by the month (art. 73 c. 1, p. 94: 'La retribuzione sarà corrisposta con cadenza mensile').",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -11199,6 +11199,31 @@
           "The section prints its own levels for the travelling staff (art. 71 c. 6, p. 94: C3 to G1) and art. 73 c. 5 has no exception for them.",
           "An employer that does not state its section is now asked for it when the run divides the month by days.",
           "The ferie left at the termination stay at 1/22: the reason now rests on art. 24 cc. 1 and 1 bis and art. 24 bis a), which count the days without or with the Saturday. No amount changes."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-logistica-viaggiante-holiday-law",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "4 October in the sickness and the injury of the travelling staff of Sezione seconda: art. 71 (p. 93) and art. 73 c. 1 (p. 94) against L. 90/1954 art. 2.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules.holiday.provenance",
+          "work_rules.insured_absence.injury.holiday.provenance",
+          "work_rules.insured_absence.legacy_section_injury.holiday.provenance"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "L. 260/1949 art. 5, extended to sickness and injury by L. 90/1954 art. 2, owes the whole holiday to workers paid by the hours they work. Both sections pay by the month (art. 61 cc. 1 and 4, art. 73 c. 1): leaving out 4 October stands. No amount changes.",
+          "Only Sezione seconda leaves out 4 October: art. 60 c. 1 b) takes into Sezione prima any holiday the authority adds.",
+          "Not covered: the cooperative section (art. 9 c. 3, p. 98) speaks of 'cooperative che utilizzano il sistema della retribuzione mensilizzata', so one may pay by the hour. The law would then owe the whole holiday in sickness and injury, and the engine does not model that pay."
         ]
       }
     ],
