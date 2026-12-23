@@ -140,18 +140,18 @@ def holidays_by_the_hour(ctx: RunContext) -> bool:
     hours of the holiday treatment the run states
     (``PeriodFacts.paid_holiday_days``; Edilizia art. 17: "è dovuto anche nel
     caso in cui tali festività coincidano con il sabato o la domenica"):
-    no further quota is due on top.
+    no further quota is due on top.  A worker paid by the service percentage
+    is paid a day for each of them (Pubblici esercizi art. 132 cc. 2-3).
 
     Returns:
         Whether the run is paid by the hour and the CCNL sets the hours of a
-        holiday (``hourly_pay.holiday_hours``).
+        holiday (``hourly_pay.holiday_hours``), or by the service percentage.
     """
+    basis = ctx.proration.hourly
+    if basis is None or not basis.by_hours:
+        return basis is not None
     spec = ctx.contract.ccnl.parameters.hourly_pay
-    return (
-        ctx.proration.hourly is not None
-        and spec is not None
-        and spec.holiday_hours is not None
-    )
+    return spec is not None and spec.holiday_hours is not None
 
 
 def overtime_worked_hours(events: Iterable[object]) -> Decimal:

@@ -71,6 +71,12 @@ class PeriodFacts:
             serious illness in the family or for a marriage; not the days
             inside another absence.  ``None`` is unknown: a regular run with
             an average pays none, with a notice; zero states none.
+        service_percentage_pay: Gross percentage of service received in the
+            month by a worker the CCNL pays by it (Pubblici esercizi arts.
+            166-179, role ``percentualista``), overtime and holidays
+            included, before any day paid on the table; it takes the place
+            of the paga base.  ``None`` is unknown: the run then has a
+            ``missing_fact`` blocker.  Zero is a month without percentage.
         hourly_pay_elements: Sum of additional hourly remuneration elements
             applicable to contractual hourly pay, excluding monthly elements
             already in monthly pay: the permits paid at their deadline, and
@@ -130,6 +136,7 @@ class PeriodFacts:
     commission_fixed_part: Decimal | None = None
     agreed_diaria_average: Decimal | None = None
     agreed_diaria_days: Decimal | None = None
+    service_percentage_pay: Decimal | None = None
     presence_days: int | None = None
     site_presence_days: int | None = None
     events: tuple[WorkEvent, ...] = ()
@@ -178,6 +185,7 @@ class PeriodFacts:
             "commission_fixed_part",
             "agreed_diaria_average",
             "agreed_diaria_days",
+            "service_percentage_pay",
         ):
             require_decimal(
                 getattr(self, name),

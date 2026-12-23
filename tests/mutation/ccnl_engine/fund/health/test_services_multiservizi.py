@@ -29,6 +29,7 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
     WeeklyHours,
+    WorkerCategory,
 )
 
 _HIRED = date(2026, 1, 1)
@@ -42,6 +43,7 @@ def _onbsi(hours: int) -> dict[str, Decimal]:
             employment=Employment(
                 ccnl_id="multiservizi-anip",
                 level_code="3",
+                category=WorkerCategory.OPERAIO,
                 contract_type=Permanent(),
                 employment_period=EmploymentPeriod(_HIRED, None),
                 seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),

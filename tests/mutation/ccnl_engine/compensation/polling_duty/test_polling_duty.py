@@ -36,6 +36,7 @@ from ccnl_engine.compensation.polling_duty.handlers import (
 )
 from ccnl_engine.compensation.polling_duty.rules import _divisor
 from ccnl_engine.compensation.polling_duty.validators import polling_duty_errors
+from ccnl_engine.compensation.proration.hourly import HourlyBasis
 from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
 from ccnl_engine.employment.fact.inputs import WeeklyHours
 from ccnl_engine.errors import InvalidInputError, MissingRuleError
@@ -275,7 +276,9 @@ def test_without_a_daily_quota_there_is_no_divisor() -> None:
     assert _divisor(_rule_ctx(rules(None, clause))) == 25  # type: ignore[arg-type]
     # The absence rule comes first.
     assert _divisor(_rule_ctx(rules(daily, clause))) == 30  # type: ignore[arg-type]
-    paid_by_hour = _rule_ctx(rules(daily, clause), hourly=object())
+    paid_by_hour = _rule_ctx(
+        rules(daily, clause), hourly=HourlyBasis(None, Decimal(173))
+    )
     assert _divisor(paid_by_hour) is None  # type: ignore[arg-type]
 
 
