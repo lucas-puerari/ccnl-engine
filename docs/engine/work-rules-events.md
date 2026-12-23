@@ -377,7 +377,8 @@ unpaid absences of the run together, those without `hourly_rate`:
   hotels). The pay is then the only limit. Commercio, July 2026, 27 Mondays to
   Saturdays, 1,843.66 a month: 17 days of absence deduct 17/26, 1,205.47, and
   26 days the whole month, the day worked not paid. The other reading pays it
-  one quota, 70.91.
+  one quota, 70.91. That month is not wholly in a leave: the employer still
+  owes Fondo Est.
 - **`working_days` are the days the divisor counts.** With 26 they are the
   Mondays to Saturdays, a holiday on a weekday included: a whole week is six
   days also for a worker on five. A week stated as five days is deducted as
