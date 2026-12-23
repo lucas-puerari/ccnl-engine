@@ -3,8 +3,8 @@
 Federmeccanica C3, employed through 2026 and dismissed on 31 December, TFR
 kept by the employer.  The December ordinary run and the thirteenth are both
 paid on the 28th; in run order the thirteenth comes last and adds its quota.
-The settlement on the ordinary run would pay 2,059.50 instead of the
-2,212.25 accrued (review M21), so the plan refuses it there.
+The settlement on the ordinary run would pay 2,065.38 instead of the
+2,218.13 accrued (review M21), so the plan refuses it there.
 """
 
 from __future__ import annotations
@@ -68,10 +68,10 @@ def _settlements(plan: CompetenceYearPlan) -> list[Decimal]:
 
 
 def test_the_settlement_on_the_last_payment_takes_every_quota() -> None:
-    """On the thirteenth it pays the whole year, 2,212.25."""
+    """On the thirteenth it pays the whole year, 2,218.13."""
     plan = _plan().with_events(_THIRTEENTH, TerminationTFREvent(_END))
 
-    assert _settlements(plan) == [Decimal("2212.25")]
+    assert _settlements(plan) == [Decimal("2218.13")]
 
 
 def test_a_computed_settlement_before_the_thirteenth_is_refused() -> None:
@@ -89,7 +89,7 @@ def test_a_thirteenth_paid_earlier_leaves_the_ordinary_run_last() -> None:
     plan = replace(_plan(), payment_dates={_THIRTEENTH: date(2026, 12, 15)})
 
     assert _settlements(plan.with_events(12, TerminationTFREvent(_END))) == [
-        Decimal("2212.25")
+        Decimal("2218.13")
     ]
 
 

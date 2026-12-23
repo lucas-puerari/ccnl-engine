@@ -4,20 +4,24 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.sickness.cumulation.hospital_issues import HOSPITAL_STAY_UNKNOWN
 from ccnl_engine.sickness.day.rules import SickDayKind
+from ccnl_engine.sickness.issue.probation.rules import Probation, probation_at
 
 if TYPE_CHECKING:
+    from ccnl_engine.sickness.cumulation.worker import SicknessWorker
     from ccnl_engine.sickness.day.rules import SickDaySegment
     from ccnl_engine.sickness.models import SicknessEpisode
     from ccnl_engine.sickness.term.rules import SicknessTerms
 
-__all__ = ["PROBATION_UNKNOWN", "condition_issues"]
+__all__ = ["PROBATION_EXTENSION", "PROBATION_UNKNOWN", "condition_issues"]
 
 CAPABILITY = "sickness"
 #: The CCNL pays after the probation and its end is not stated.
 PROBATION_UNKNOWN = "sickness_probation_unknown"
+#: The probation is over unless an absence the run does not know extended it.
+PROBATION_EXTENSION = "sickness_probation_extension_unknown"
 #: Days on which the CCNL pays nothing, whatever the facts.
 _NO_CCNL_PAY = frozenset({SickDayKind.BEYOND_COMPORTO, SickDayKind.FIXED_TERM_LIMIT})
 
@@ -32,7 +36,7 @@ def condition_issues(
         pay of a day within the comporto: the hospital stays of a CCNL that
         pays them apart, unless the probation covers the episode; the end of
         the probation of a CCNL that pays after it, when the CCNL pays the
-        episode something.
+        episode something and the probation can still last.
     """
     rules = terms.rules
     open_days = [s for s in segments if s.kind not in _NO_CCNL_PAY]
@@ -63,15 +67,45 @@ def condition_issues(
         and rules.worker.probation_until is None
         and (paid or stays_unknown)
     ):
-        issues.append(
-            CalculationIssue(
-                PROBATION_UNKNOWN,
-                f"{name}: the CCNL pays its treatment after the periodo di "
-                "prova; state its end (EmploymentPeriod.probation_until), the "
-                "treatment is paid meanwhile",
-                CalculationStatus.PROVISIONAL,
-                fact="probation_until",
-                capability=CAPABILITY,
-            )
-        )
+        issues.extend(_probation(episode, terms, rules.worker, name))
     return tuple(issues)
+
+
+def _probation(
+    episode: SicknessEpisode, terms: SicknessTerms, worker: SicknessWorker, name: str
+) -> tuple[CalculationIssue, ...]:
+    """Return the issue of an unstated end of the probation, if it matters.
+
+    Returns:
+        The missing fact while the longest probation of the law lasts; a
+        notice while an absence the run does not know can have extended it;
+        nothing later.
+    """
+    found = probation_at(worker, episode.started_on, terms.history.episodes)
+    if found is Probation.OVER:
+        return ()
+    if found is Probation.IF_EXTENDED:
+        return (
+            CalculationIssue(
+                PROBATION_EXTENSION,
+                f"{name}: the CCNL pays its treatment after the periodo di prova, "
+                "which ends within six months of the hire unless an absence "
+                "extends it (D.Lgs. 104/2022 art. 7 c. 3); the treatment is paid; "
+                "state EmploymentPeriod.probation_until if it was extended",
+                CalculationStatus.FINAL,
+                capability=CAPABILITY,
+                cause=IssueCause.CONDITION,
+                blocks=False,
+            ),
+        )
+    return (
+        CalculationIssue(
+            PROBATION_UNKNOWN,
+            f"{name}: the CCNL pays its treatment after the periodo di "
+            "prova; state its end (EmploymentPeriod.probation_until), the "
+            "treatment is paid meanwhile",
+            CalculationStatus.PROVISIONAL,
+            fact="probation_until",
+            capability=CAPABILITY,
+        ),
+    )
