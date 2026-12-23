@@ -33,12 +33,11 @@ from ccnl_engine.pay_item.services import (
     _treatment_from_resolution,
 )
 from ccnl_engine.termination.notice.debt.rules import worker_debt_effect
+from ccnl_engine.termination.notice.early_end.rules import owed_period
 from ccnl_engine.termination.notice.fixed_term.handlers import handle_fixed_term_end
-from ccnl_engine.termination.notice.inputs import employer_owes
 from ccnl_engine.termination.notice.protection.rules import nil_reason
 from ccnl_engine.termination.notice.selection import (
     NOTICE,
-    _employer_period,
     _issue,
     _unstated,
     _week_issues,
@@ -228,9 +227,9 @@ def _handle_notice_indemnity(
     nil = nil_reason(event, terms, cause)
     if nil is not None:
         return EventEffect(decisions=[_decision(terms, nil, _ZERO, inputs)])
-    if not employer_owes(cause, just_cause):
+    found = owed_period(event, terms, (cause, just_cause), ended)
+    if found is None:
         return _resignation(event, terms, inputs, ended, cause)
-    found = _employer_period(event, terms, cause, ended)
     if isinstance(found, EventEffect):
         return found
     period, months = found
