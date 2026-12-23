@@ -26,6 +26,7 @@ from ccnl_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
 )
+from ccnl_engine.employment.fact.category.rules import CATEGORY_FACT
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.seniority.credit import credited_increment_months
 from ccnl_engine.seniority.rules import (
@@ -50,6 +51,7 @@ __all__ = [
     "NOT_APPLICABLE_BY_CONTRACT",
     "REASONS",
     "REQUIRED_FACT_MISSING",
+    "SENIORITY_CATEGORY_UNKNOWN",
     "ZERO_CONFIRMED",
     "RunSeniority",
     "run_seniority",
@@ -62,6 +64,8 @@ FACT = "seniority"
 ZERO_CONFIRMED = "zero_confirmed"
 INCREMENTS_APPLIED = "increments_applied"
 REQUIRED_FACT_MISSING = "required_fact_missing"
+#: Issue of increments the CCNL sets by a category the run does not know.
+SENIORITY_CATEGORY_UNKNOWN = "seniority_category_unknown"
 #: Every reason a seniority decision can carry.
 REASONS = frozenset({
     NOT_APPLICABLE_BY_CONTRACT,
@@ -109,6 +113,8 @@ class RunSeniority:
         source: Location of the seniority rules of the CCNL.
         apprenticeship_missing: Whether a credited past apprenticeship has
             an unknown duration: the increments count the service alone.
+        category_missing: Whether the increments differ by a category the
+            run does not know: they are left out.
     """
 
     fact: SeniorityFact | None
@@ -118,6 +124,7 @@ class RunSeniority:
     amount: Decimal
     source: SourceLocation | None
     apprenticeship_missing: bool = False
+    category_missing: bool = False
 
     @property
     def required(self) -> bool:
@@ -132,7 +139,7 @@ class RunSeniority:
     @property
     def reason(self) -> str:
         """Reason code of the seniority decision."""
-        if self.missing:
+        if self.missing or self.category_missing:
             return REQUIRED_FACT_MISSING
         if not self.increments:
             return NOT_APPLICABLE_BY_CONTRACT
@@ -143,9 +150,24 @@ class RunSeniority:
 
         Returns:
             An incomplete issue naming ``seniority``, or
+            ``category`` when the increments differ by it, or
             ``apprenticeship_months`` when only the credited apprenticeship
             is unknown, or ``None``.
         """
+        if self.category_missing:
+            return CalculationIssue(
+                code=SENIORITY_CATEGORY_UNKNOWN,
+                capability=CAPABILITY,
+                message=(
+                    "the CCNL sets the seniority increments of the level by the "
+                    "category of the worker, which neither the level nor the "
+                    "request gives: the amounts shown leave them out; state "
+                    "Employment.category"
+                ),
+                status=CalculationStatus.INCOMPLETE,
+                source=self.source,
+                fact=CATEGORY_FACT,
+            )
         if self.apprenticeship_missing and not self.missing:
             return CalculationIssue(
                 code="apprenticeship_duration_unknown",
@@ -210,6 +232,7 @@ def run_seniority(ctx: RunContext) -> RunSeniority:
         ),
         amount=ctx.chain.seniority,
         source=None if rules.provenance is None else rules.provenance.location,
+        category_missing=ctx.regular_chain.seniority_by_category,
         apprenticeship_missing=(
             months is not None
             and rules.apprenticeship_credit_share is not None
@@ -260,7 +283,7 @@ def seniority_decision(ctx: RunContext, run: RunSeniority) -> CalculationDecisio
         capability=CAPABILITY,
         status=(
             CalculationStatus.PROVISIONAL
-            if run.missing or run.apprenticeship_missing
+            if run.missing or run.apprenticeship_missing or run.category_missing
             else CalculationStatus.FINAL
         ),
         reason_code=run.reason,
@@ -272,5 +295,5 @@ def seniority_decision(ctx: RunContext, run: RunSeniority) -> CalculationDecisio
         ),
         inputs=inputs,
         source=run.source,
-        amount=None if run.missing else run.amount,
+        amount=None if run.reason == REQUIRED_FACT_MISSING else run.amount,
     )

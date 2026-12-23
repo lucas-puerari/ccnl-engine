@@ -130,6 +130,10 @@
         "kind": "missing",
         "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: art. 27 overlaps the 5th impiegati level in the 6th/5th and 5th/4th paragraphs; the JSON instead uses I1–I6/I6Q, and the contradictory level mapping cannot be established. Its cited 2023 text predates the 2025 renewal.",
         "capability": "termination_notice"
+      },
+      {
+        "kind": "source",
+        "text": "CATEGORIES: art. 35 (PDF pp. 67-69) 'Gli impiegati forestali si classificano in sei livelli' and each declaratoria opens with 'Appartengono a questo livello gli impiegati': levels I1 to I6 hold impiegati only. Art. 36 puts the quadri 'nell’ambito del predetto livello degli impiegati', the 6th: they are level I6Q, with the function allowance. Art. 37 (PDF p. 71) prints one column of premiums for all of them."
       }
     ]
   },
@@ -393,6 +397,29 @@
           "The bundle paid the whole pay for 180 days to every impiegato: the CCNL pays 3, 5 or 6 months in full and as many at half pay by seniority, over the sickness of the last 12 months.",
           "The comporto of 12 months in 24 is confirmed."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-idraulico-forestali-impiegati-categories",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 35, 36 and 37 of the CCNL 2021-2024 (PDF pp. 67-71; pp. 69 and 71 read on the page image): the category of each level and the premiums.",
+        "independence": "same_process",
+        "checked": [
+          "levels",
+          "work_rules.time_supplements"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+            "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
+          }
+        ],
+        "findings": [
+          "No level named its category, so a run that did not state it left out the night, Sunday and holiday premiums and assumed the INPS rates.",
+          "The three supplement bands were for the impiegati only: a quadro of level I6Q was refused on that work. Art. 37 does not set the quadri apart."
+        ]
       }
     ]
   },
@@ -519,7 +546,8 @@
           "verification_status": "verified",
           "effective_from": "2026-01-01"
         }
-      }
+      },
+      "category": "impiegato"
     },
     {
       "code": "I2",
@@ -643,7 +671,8 @@
           "verification_status": "verified",
           "effective_from": "2026-01-01"
         }
-      }
+      },
+      "category": "impiegato"
     },
     {
       "code": "I3",
@@ -767,7 +796,8 @@
           "verification_status": "verified",
           "effective_from": "2026-01-01"
         }
-      }
+      },
+      "category": "impiegato"
     },
     {
       "code": "I4",
@@ -892,7 +922,8 @@
           "verification_status": "verified",
           "effective_from": "2026-01-01"
         }
-      }
+      },
+      "category": "impiegato"
     },
     {
       "code": "I5",
@@ -1016,7 +1047,8 @@
           "verification_status": "verified",
           "effective_from": "2026-01-01"
         }
-      }
+      },
+      "category": "impiegato"
     },
     {
       "code": "I6",
@@ -1140,7 +1172,8 @@
           "verification_status": "verified",
           "effective_from": "2026-01-01"
         }
-      }
+      },
+      "category": "impiegato"
     },
     {
       "code": "I6Q",
@@ -1309,7 +1342,8 @@
           "verification_status": "verified",
           "effective_from": "2026-01-01"
         }
-      }
+      },
+      "category": "quadro"
     }
   ],
   "parameters": {
@@ -1569,7 +1603,7 @@
     "source": "https://www.lavoro-economia.it/?c=9",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "7f1ea528895ce62465d02a98a17b77710598094d3bf2a84b6b396e0d162dd548",
+    "source_hash": "a6093ae57ffcea4eeb81ec52d5b60cb0a2aa0282d798ae0d58187e48d5f3ebb1",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -1725,10 +1759,7 @@
               "verification_status": "verified",
               "review_id": "2026-12-04-ai-sistemazioni-idraulico-forestali-impiegati-time-supplements"
             }
-          },
-          "categories": [
-            "impiegato"
-          ]
+          }
         },
         {
           "code": "U_HOLIDAY_1",
@@ -1769,10 +1800,7 @@
               "verification_status": "verified",
               "review_id": "2026-12-04-ai-sistemazioni-idraulico-forestali-impiegati-time-supplements"
             }
-          },
-          "categories": [
-            "impiegato"
-          ]
+          }
         },
         {
           "code": "U_SUNDAY_2",
@@ -1813,10 +1841,7 @@
               "verification_status": "verified",
               "review_id": "2026-12-04-ai-sistemazioni-idraulico-forestali-impiegati-time-supplements"
             }
-          },
-          "categories": [
-            "impiegato"
-          ]
+          }
         }
       ],
       "hourly_base_provenance": {

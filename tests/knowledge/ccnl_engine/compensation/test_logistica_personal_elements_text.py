@@ -77,6 +77,7 @@ def _run(
             payment_date=date(2026, 12, 16) if thirteenth else date(2026, 6, 26),
             employment=Employment(
                 ccnl_id=_LOGISTICA,
+                roles=frozenset(),
                 level_code="3",
                 contract_type=Permanent(),
                 employment_period=EmploymentPeriod(hired, None),

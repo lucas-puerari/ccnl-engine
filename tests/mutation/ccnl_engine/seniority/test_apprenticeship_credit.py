@@ -92,6 +92,7 @@ def test_unknown_duration_blocks_and_apprentices_do_not_get_credit() -> None:
             request=request,
             worker_category=None,
             chain=SimpleNamespace(seniority=Decimal(0)),
+            regular_chain=SimpleNamespace(seniority_by_category=False),
         ),
     )
     run = run_seniority(ctx)

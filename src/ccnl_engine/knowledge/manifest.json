@@ -524,7 +524,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/concia-unic",
       "ruleset_version": "2026.1",
-      "source_hash": "9206acaec7a372561982bf011f1df79559bdbfc4e76d52a2c8fc5ee52d11b111",
+      "source_hash": "23a2bafac0be7b1ff3d45316d3ea7ee24ec9c5803ae3c32f4dfe013444ddbe67",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/concia-unic.json.gz"
@@ -1394,7 +1394,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra-viaggiante",
       "ruleset_version": "2026.2",
-      "source_hash": "19529aff442956a3d63d786db86ab083a25f47100c5630a70246f6aee68e298a",
+      "source_hash": "ca4c7e691b90225b71f1b124b043f4c8592ec468c4b6805ffd23e7b209c1042f",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra-viaggiante.json.gz"
@@ -1411,7 +1411,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra",
       "ruleset_version": "2026.2",
-      "source_hash": "d4fb4648b8acab1b77c78a40c5a30fcc43987689642ded0db44bfdacf1cf0469",
+      "source_hash": "33b92fb3855256d2313eb1578067ecdb9e9834611ea0cea1e42a1abde7cb4661",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra.json.gz"
@@ -1989,7 +1989,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/sistemazioni-idraulico-forestali-impiegati",
       "ruleset_version": "2026.1",
-      "source_hash": "7f1ea528895ce62465d02a98a17b77710598094d3bf2a84b6b396e0d162dd548",
+      "source_hash": "a6093ae57ffcea4eeb81ec52d5b60cb0a2aa0282d798ae0d58187e48d5f3ebb1",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/sistemazioni-idraulico-forestali-impiegati.json.gz"
@@ -4021,7 +4021,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "2ffa5e66f5d45762f01ed7649c9db042a1211589ceb42d9d3b7a12f9e7f553ff",
+      "source_hash": "50f47d9320821a2888df1ac6d120754c88ee7c94bae22d0ee0653cb52c963e08",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/logistica-trasporto-confetra-viaggiante.json.gz",
@@ -4041,7 +4041,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "630b9321d92d3ca76d36bad2102a59fbcbfa3aff52d4925062aa090a6c032851",
+      "source_hash": "72a2469a7e29d0ea102b759a0ac9f1e2fbb2053f95687a6b3ffc46e4ba462e6f",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/logistica-trasporto-confetra.json.gz",
