@@ -2415,7 +2415,7 @@
     "effective_until": null,
     "source": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "2be10d27e10bd82d8b7ae11e8b19b4a7a245529a0b0edfe43a5e8e3005ac8129",
+    "source_hash": "87c67dd389c0334ddf77fd293c2a2437ac20f677f9f0f9d8909167d3a7bc2bc2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2601,7 +2601,7 @@
         }
       ],
       "hourly_base_provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "https-cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
