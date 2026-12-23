@@ -22,6 +22,11 @@ An apprentice towards level 5 is paid as a level 6 for nine months (art. 13):
 825.28 - 723.72 = 101.56, tax 5.08; then halfway to level 5, 882.87 less the
 half of 723.72 and 824.69: 108.67, tax 5.43.  The run takes the increase of
 level 5 in proportion to the minimo paid, 101.60 and 108.69: the same tax.
+
+The 5% can cost more than it saves.  Level 5, 16 hours of 40, 12,000 in 2025:
+the deduction already covers the IRPEF, so nothing is saved.  The increase is
+115.78 x 0.4 = 46.31, tax 2.32; the somma esente, 7.1% of the taxable income
+less the increase, falls from 37.39 to 34.10: 5.61 less than with the waiver.
 """
 
 from __future__ import annotations
@@ -52,6 +57,7 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
     SubstituteTaxRegime,
+    WeeklyHours,
     WorkerCategory,
 )
 
@@ -75,6 +81,7 @@ def _run(
     prior: PriorYearTaxFacts,
     month: int = 3,
     contract: Permanent | Apprentice | None = None,
+    hours: int = 40,
 ) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -91,6 +98,8 @@ def _run(
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
                 sector=EmploymentSector.PRIVATE,
+                weekly_hours=WeeklyHours(Decimal(hours)),
+                full_time_weekly_hours=WeeklyHours(Decimal(40)),
             ),
             employer=EmployerProfile(headcount=Headcount(20)),
             prior_year=prior,
@@ -176,3 +185,18 @@ def test_an_apprentice_pays_on_the_increase_of_the_pay_received(
 
     assert _tax(result).amount == Decimal(tax)
     assert result.period_net - waived.period_net == Decimal(more)
+
+
+def test_a_short_part_time_loses_by_the_five_per_cent() -> None:
+    """Without IRPEF to save, the 5% and the lower somma esente cost 5.61."""
+    low = Decimal(12000)
+    waiver = frozenset({SubstituteTaxRegime.RINNOVO})
+    result = _run("5", PriorYearTaxFacts(employment_income=low), hours=16)
+    waived = _run(
+        "5",
+        PriorYearTaxFacts(employment_income=low, waived_regimes=waiver),
+        hours=16,
+    )
+
+    assert _tax(result).amount == Decimal("2.32")
+    assert result.period_net - waived.period_net == Decimal("-5.61")
