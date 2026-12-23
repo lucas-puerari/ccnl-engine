@@ -2103,7 +2103,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "ca821c72aafe3dffc5361df31a1cd551035711ed592e540859c6dcc449616733",
+    "source_hash": "31b55321ecd445439da074f4c2fbe07d72c29229beda4ecf820796d40d41e95a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2734,6 +2734,7 @@
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
+      "daily_divisor_method": "by_26",
       "full_from_first_day_over": 5,
       "full_from_first_day_until": 3,
       "carenza_by_event": {
@@ -2777,7 +2778,7 @@
           "section": "Art. 62 B and D (malattia), operai",
           "quote": "dal 1° al 3° giorno di malattia: 100% della retribuzione normale per tutti gli eventi di malattia con prognosi superiore a 5 giorni. Per gli eventi con prognosi breve (inferiore o uguale a 5 giorni): - 100% della retribuzione normale per il primo evento nell'anno (1° gennaio - 31 dicembre); - 66% della retribuzione normale per il secondo ed il terzo evento nell'anno; - 50% della retribuzione normale dal quarto evento nell'anno. Non saranno considerate tra gli eventi di malattia breve (e quindi saranno retribuite al 100%) le seguenti patologie: - malattie oncologiche e/o degenerative che richiedono terapie salvavita debitamente certificate; - sindromi invalidanti attinenti al ciclo mestruale [...] Dal 4° giorno di malattia: - operai: 100% della retribuzione netta normale fino al 180° giorno di malattia. In aggiunta, al lavoratore ammalato l'azienda riconoscerà una indennità pari al 50% della retribuzione normale per i periodi di malattia eccedenti il 6° mese compiuto e fino al termine del periodo di conservazione del posto. [...] Il periodo di conservazione del posto di 13 mesi è pari a 394 giorni di calendario. Il periodo di conservazione del posto di 15 mesi è pari a 456 giorni di calendario."
         },
-        "transformation": "Carenza: 100% for an illness of more than 5 days (full_from_first_day_over 5, up to day 3), else by the rank of the event in the calendar year, 100%, 66%, 66%, then 50% (carenza_by_event). Operai: the net pay to day 180 (net_basis), 50% from day 181 to the comporto (day_bands). Comporto 394 days in 909 (comporto_windows), 456 for a worker with a disability certified under L. 68/1999 (disabled_comporto_days).",
+        "transformation": "Carenza: 100% for an illness of more than 5 days (full_from_first_day_over 5, up to day 3), else by the rank of the event in the calendar year, 100%, 66%, 66%, then 50% (carenza_by_event). Operai: the net pay to day 180 (net_basis), 50% from day 181 to the comporto (day_bands). Comporto 394 days in 909 (comporto_windows), 456 for a worker with a disability certified under L. 68/1999 (disabled_comporto_days). No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level 3, sick 2-6 February 2026, would have 1,851.16 instead of 1,853.41. In a month partly employed the day is one of its working days, as its pay is.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -2999,6 +3000,7 @@
       "impiegato": {
         "carenza_integration_rate": "1",
         "full_pay_integration_rate": "1",
+        "daily_divisor_method": "by_26",
         "full_from_first_day_over": 5,
         "full_from_first_day_until": 3,
         "carenza_by_event": {
@@ -3041,7 +3043,7 @@
             "section": "Art. 62 B and D (malattia), intermedi e impiegati",
             "quote": "dal 1° al 3° giorno di malattia: 100% della retribuzione normale per tutti gli eventi di malattia con prognosi superiore a 5 giorni. Per gli eventi con prognosi breve (inferiore o uguale a 5 giorni): - 100% della retribuzione normale per il primo evento nell'anno (1° gennaio - 31 dicembre); - 66% della retribuzione normale per il secondo ed il terzo evento nell'anno; - 50% della retribuzione normale dal quarto evento nell'anno. Non saranno considerate tra gli eventi di malattia breve (e quindi saranno retribuite al 100%) le seguenti patologie: - malattie oncologiche e/o degenerative che richiedono terapie salvavita debitamente certificate; - sindromi invalidanti attinenti al ciclo mestruale [...] Dal 4° giorno di malattia: [...] - Intermedi e impiegati: corresponsione dell'intera retribuzione per i primi 4 mesi di ogni malattia e corresponsione di metà retribuzione per i successivi mesi fino al termine del periodo di conservazione del posto."
           },
-          "transformation": "Impiegati and quadri (the text names 'operaio, intermedio o impiegato'; a quadro takes the impiegati rules, the closest category): the whole pay for 122 days of each illness (four months at 365/12, rounded half up), half from day 123 to the comporto; carenza and comporto as the operai.",
+          "transformation": "Impiegati and quadri (the text names 'operaio, intermedio o impiegato'; a quadro takes the impiegati rules, the closest category): the whole pay for 122 days of each illness (four months at 365/12, rounded half up), half from day 123 to the comporto; carenza and comporto as the operai. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level 3, sick 2-6 February 2026, would have 1,851.16 instead of 1,853.41. In a month partly employed the day is one of its working days, as its pay is.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -3058,6 +3060,7 @@
       "quadro": {
         "carenza_integration_rate": "1",
         "full_pay_integration_rate": "1",
+        "daily_divisor_method": "by_26",
         "full_from_first_day_over": 5,
         "full_from_first_day_until": 3,
         "carenza_by_event": {
@@ -3100,7 +3103,7 @@
             "section": "Art. 62 B and D (malattia), intermedi e impiegati",
             "quote": "dal 1° al 3° giorno di malattia: 100% della retribuzione normale per tutti gli eventi di malattia con prognosi superiore a 5 giorni. Per gli eventi con prognosi breve (inferiore o uguale a 5 giorni): - 100% della retribuzione normale per il primo evento nell'anno (1° gennaio - 31 dicembre); - 66% della retribuzione normale per il secondo ed il terzo evento nell'anno; - 50% della retribuzione normale dal quarto evento nell'anno. Non saranno considerate tra gli eventi di malattia breve (e quindi saranno retribuite al 100%) le seguenti patologie: - malattie oncologiche e/o degenerative che richiedono terapie salvavita debitamente certificate; - sindromi invalidanti attinenti al ciclo mestruale [...] Dal 4° giorno di malattia: [...] - Intermedi e impiegati: corresponsione dell'intera retribuzione per i primi 4 mesi di ogni malattia e corresponsione di metà retribuzione per i successivi mesi fino al termine del periodo di conservazione del posto."
           },
-          "transformation": "Impiegati and quadri (the text names 'operaio, intermedio o impiegato'; a quadro takes the impiegati rules, the closest category): the whole pay for 122 days of each illness (four months at 365/12, rounded half up), half from day 123 to the comporto; carenza and comporto as the operai.",
+          "transformation": "Impiegati and quadri (the text names 'operaio, intermedio o impiegato'; a quadro takes the impiegati rules, the closest category): the whole pay for 122 days of each illness (four months at 365/12, rounded half up), half from day 123 to the comporto; carenza and comporto as the operai. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level 3, sick 2-6 February 2026, would have 1,851.16 instead of 1,853.41. In a month partly employed the day is one of its working days, as its pay is.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -3963,10 +3966,13 @@
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "Arts. 45 and 81 of the CCNL of 2022 (PDF pp. 67 and 90, page image of p. 67) and p. 27 of the renewal of 11 November 2024 (page image), on the deduction of an unpaid absence.",
+        "scope": "Arts. 45 and 81 of the CCNL of 2022 (PDF pp. 67 and 90, page image of p. 67) and p. 27 of the renewal of 11 November 2024 (page image), on the deduction of an unpaid absence; Arts. 61 and 101 (PDF pp. 77 and 102, page images) and art. 94 (PDF p. 98, text of the deposited PDF), on the daily quota of a sick or injured day.",
         "independence": "same_process",
         "checked": [
-          "work_rules.absence_rules"
+          "work_rules.absence_rules",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category.impiegato",
+          "work_rules.sickness_rules_by_category.quadro"
         ],
         "outcome": "corrected",
         "sources": [
@@ -3981,7 +3987,9 @@
         ],
         "findings": [
           "The file held 1/26 without a source and no clause of the CCNL states it: an unpaid absence was refused.",
-          "Art. 45 divides the monthly pay by the working hours of the month, weekday holidays included."
+          "Art. 45 divides the monthly pay by the working hours of the month, weekday holidays included.",
+          "The sickness and injury clauses state no daily quota: the sick day keeps 1/26, declared, so the amounts of sickness and injury stay as they were.",
+          "Art. 61 tops the INAIL indemnity up to the whole net pay from the first day, whatever the quota."
         ]
       }
     ]

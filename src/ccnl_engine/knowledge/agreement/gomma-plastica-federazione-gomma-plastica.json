@@ -422,10 +422,13 @@
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "Arts. 18, 20 and 50 c. 2 of the CCNL (CNEL 138012, p. 46, and the stesura of 12 April 2021, pp. 30 and 31, page images), with the articles the renewals of 2023 and of 2026-2028 amend, on the deduction of an unpaid absence.",
+        "scope": "Arts. 18, 20 and 50 c. 2 of the CCNL (CNEL 138012, p. 46, and the stesura of 12 April 2021, pp. 30 and 31, page images), with the articles the renewals of 2023 and of 2026-2028 amend, on the deduction of an unpaid absence; Arts. 38 and 39 (pp. 64-66 of CNEL 138012, page images), on the daily quota of a sick or injured day.",
         "independence": "same_process",
         "checked": [
-          "work_rules.absence_rules"
+          "work_rules.absence_rules",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category.impiegato",
+          "work_rules.sickness_rules_by_category.quadro"
         ],
         "outcome": "corrected",
         "sources": [
@@ -448,7 +451,9 @@
         ],
         "findings": [
           "The file held 1/26 from an aggregator and no clause of the CCNL states it: an unpaid absence was refused.",
-          "Art. 20 cc. 8-9 divides the monthly pay by the working hours of the month, weekday holidays included."
+          "Art. 20 cc. 8-9 divides the monthly pay by the working hours of the month, weekday holidays included.",
+          "The sickness and injury clauses state no daily quota: the sick day keeps 1/26, declared, so the amounts of sickness and injury stay as they were.",
+          "Art. 38 c. 4 gives the injury at work the treatment of art. 39, the net pay with the insurer's indemnity: the file has no injury rule yet."
         ]
       }
     ]
@@ -3481,7 +3486,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "921891d46a1370d98ff69818740bb91318d59448449e94c49161ba53b9b70658",
+    "source_hash": "1224fd68e6a16ce279a32006e60fa23291173e53ab739540f3db88d837cbbab1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5115,6 +5120,7 @@
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
+      "daily_divisor_method": "by_26",
       "provenance": {
         "status": "verified",
         "location": {
@@ -5129,7 +5135,7 @@
           "section": "Art. 39 cc. 8-10 e chiarimento a verbale n. 2 (Gruppo 3, operai)",
           "quote": "anticipazione, alle normali scadenze dei periodi di paga, delle indennità a carico dei competenti istituti [...] corresponsione di un’integrazione della predetta indennità sino a raggiungere complessivamente l’importo netto dell’intera retribuzione [...] nei primi 3, 4 o 5 mesi, rispettivamente nella ipotesi di cui ai punti a), b) e c) del comma 8 [...] qualora la corresponsione delle indennità a carico degli istituti di cui sopra venisse a cessare esclusivamente per il superamento dei limiti temporali previsti dalle rispettive regolamentazioni, corresponsione della metà della retribuzione di cui sopra [...] Il trattamento economico di cui al precedente comma ricomincia ex novo in caso di malattia intervenuta dopo un periodo di 4 mesi senza alcuna assenza per malattia. [...] I periodi di conservazione del posto di cui al 8° comma, nel caso di più assenze, si intendono riferiti ad un arco temporale di 36 mesi."
         },
-        "transformation": "Operai (Gruppo 3): the employer tops the INPS indemnity up to the net pay for 3, 4 or 5 months (91, 122, 152 days) by seniority up to 3, 6 or over 6 years; then only INPS until it stops at the 180th day; then half the pay until the comporto of 6, 9 or 12 months (183, 274, 365 days) over 36 months. The count starts anew after 4 months (122 days) without sickness.",
+        "transformation": "Operai (Gruppo 3): the employer tops the INPS indemnity up to the net pay for 3, 4 or 5 months (91, 122, 152 days) by seniority up to 3, 6 or over 6 years; then only INPS until it stops at the 180th day; then half the pay until the comporto of 6, 9 or 12 months (183, 274, 365 days) over 36 months. The count starts anew after 4 months (122 days) without sickness. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level F, sick 2-6 February 2026, would have 2,024.39 instead of 2,026.85. In a month partly employed the day is one of its working days, as its pay is.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -5255,6 +5261,7 @@
       "impiegato": {
         "carenza_integration_rate": "1",
         "full_pay_integration_rate": "1",
+        "daily_divisor_method": "by_26",
         "provenance": {
           "status": "verified",
           "location": {
@@ -5269,7 +5276,7 @@
             "section": "Art. 39 c. 9 (Gruppi 1 e 2)",
             "quote": "Appartenenti ai Gruppi 1) e 2) di cui all’art. 4: – corresponsione della retribuzione calcolata come sopra secondo le seguenti misure: a) intera nei primi 3, 4 o 5 mesi, rispettivamente nell’ipotesi di cui ai punti a), b) e c) del comma 8; b) due terzi nei successivi 3, 5 e 7 mesi, sempreché non risultino superati i limiti temporali delle prestazioni economiche di malattia dell’istituto assicuratore; c) metà quando non risulti applicabile, sempre nei limiti di conservazione del posto sopra indicati, quanto previsto dai precedenti punti a) e b)."
           },
-          "transformation": "Impiegati and intermedi (Gruppi 1 and 2): full pay for 3, 4 or 5 months, two thirds for the next 3, 5 or 7 months, then half, within the comporto of 6, 9 or 12 months over 36 months; the count starts anew after 4 months without sickness. The proviso on the INPS time limits is not modelled: the industry impiegati have no INPS sickness indemnity.",
+          "transformation": "Impiegati and intermedi (Gruppi 1 and 2): full pay for 3, 4 or 5 months, two thirds for the next 3, 5 or 7 months, then half, within the comporto of 6, 9 or 12 months over 36 months; the count starts anew after 4 months without sickness. The proviso on the INPS time limits is not modelled: the industry impiegati have no INPS sickness indemnity. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level F, sick 2-6 February 2026, would have 2,024.39 instead of 2,026.85. In a month partly employed the day is one of its working days, as its pay is.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -5329,6 +5336,7 @@
       "quadro": {
         "carenza_integration_rate": "1",
         "full_pay_integration_rate": "1",
+        "daily_divisor_method": "by_26",
         "provenance": {
           "status": "verified",
           "location": {
@@ -5343,7 +5351,7 @@
             "section": "Art. 39 c. 9 (Gruppi 1 e 2)",
             "quote": "Appartenenti ai Gruppi 1) e 2) di cui all’art. 4: – corresponsione della retribuzione calcolata come sopra secondo le seguenti misure: a) intera nei primi 3, 4 o 5 mesi, rispettivamente nell’ipotesi di cui ai punti a), b) e c) del comma 8; b) due terzi nei successivi 3, 5 e 7 mesi, sempreché non risultino superati i limiti temporali delle prestazioni economiche di malattia dell’istituto assicuratore; c) metà quando non risulti applicabile, sempre nei limiti di conservazione del posto sopra indicati, quanto previsto dai precedenti punti a) e b)."
           },
-          "transformation": "Impiegati and intermedi (Gruppi 1 and 2): full pay for 3, 4 or 5 months, two thirds for the next 3, 5 or 7 months, then half, within the comporto of 6, 9 or 12 months over 36 months; the count starts anew after 4 months without sickness. The proviso on the INPS time limits is not modelled: the industry impiegati have no INPS sickness indemnity.",
+          "transformation": "Impiegati and intermedi (Gruppi 1 and 2): full pay for 3, 4 or 5 months, two thirds for the next 3, 5 or 7 months, then half, within the comporto of 6, 9 or 12 months over 36 months; the count starts anew after 4 months without sickness. The proviso on the INPS time limits is not modelled: the industry impiegati have no INPS sickness indemnity. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level F, sick 2-6 February 2026, would have 2,024.39 instead of 2,026.85. In a month partly employed the day is one of its working days, as its pay is.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
