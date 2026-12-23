@@ -125,6 +125,9 @@ class SicknessCumulation(BaseModel):
             può sommarsi all'indennità INPS e pertanto opererà esclusivamente
             per i periodi [...] non coperti dall'intervento economico
             dell'INPS"); ``False`` tops the INPS share up to the rate.
+        extra_months_within_comporto: Whether the extra months accrue only
+            for the sick days within the comporto (Lavoro domestico art. 39
+            c. 3: "nei limiti del periodo di conservazione del posto").
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -160,6 +163,7 @@ class SicknessCumulation(BaseModel):
     therapy_unpaid: bool = False
     exhausted_restart_stay_days: int | None = Field(default=None, ge=1)
     reduced_uncovered_only: bool = False
+    extra_months_within_comporto: bool = False
 
     @property
     def scales_term(self) -> bool:
