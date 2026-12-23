@@ -11,9 +11,14 @@ from datetime import date
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.probation_exit.rules import paid_until, probation_unknown
+from ccnl_engine.compensation.probation_exit.rules import (
+    owed_clause,
+    paid_until,
+    probation_unknown,
+)
 from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
+from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.employment.period.inputs import EmploymentPeriod, TerminationCause
 
 _WORK = load_ccnl("autoscuole-unasca").work_rules
 assert _WORK is not None
@@ -76,3 +81,89 @@ def test_no_notice_when_nothing_is_missing() -> None:
     assert probation_unknown(_CLAUSE, EmploymentPeriod(_HIRED), early) is None
     assert probation_unknown(_CLAUSE, None, early) is None
     assert probation_unknown(None, EmploymentPeriod(_HIRED, early), early) is None
+
+
+_LOGISTICA = load_ccnl("logistica-trasporto-confetra").work_rules
+assert _LOGISTICA is not None
+_NARROW = _LOGISTICA.probation_exit
+assert _NARROW is not None
+_OFFICE, _MANUAL = WorkerCategory.IMPIEGATO, WorkerCategory.OPERAIO
+_FIRED, _LEFT = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
+_APRIL = date(2026, 4, 12)
+
+
+@pytest.mark.parametrize(
+    ("ended", "cause", "level", "category", "owed"),
+    [
+        (date(2026, 2, 12), _FIRED, "3S", _OFFICE, True),
+        (date(2026, 2, 11), _FIRED, "3S", _OFFICE, False),
+        (date(2026, 2, 12), _LEFT, "3S", _OFFICE, False),
+        (date(2026, 2, 12), None, "3S", _OFFICE, True),
+        (date(2026, 2, 12), _FIRED, "3S", _MANUAL, False),
+        (date(2026, 2, 12), _FIRED, "3S", None, True),
+        (date(2026, 3, 11), _FIRED, "1", _OFFICE, False),
+        (date(2026, 3, 12), _FIRED, "1", _OFFICE, True),
+        (date(2026, 3, 11), _FIRED, "Q", WorkerCategory.QUADRO, False),
+        (date(2026, 3, 12), _FIRED, "Q", WorkerCategory.QUADRO, True),
+    ],
+)
+def test_the_exits_the_clause_pays(
+    ended: date,
+    cause: TerminationCause | None,
+    level: str,
+    category: WorkerCategory | None,
+    owed: bool,
+) -> None:
+    """Logistica: an impiegato dismissed past the first month, or the second."""
+    period = EmploymentPeriod(_HIRED, ended, cause, probation_until=_APRIL)
+    found = owed_clause(_NARROW, period, ended, level, category)
+    assert found is (_NARROW if owed else None)
+
+
+def test_a_clause_without_limits_pays_every_exit() -> None:
+    """Autoscuole: the first day too, a resignation, whatever the category."""
+    left = EmploymentPeriod(_HIRED, _HIRED, _LEFT)
+    assert owed_clause(_CLAUSE, left, _HIRED, "4", _MANUAL) is _CLAUSE
+    assert owed_clause(None, left, _HIRED, "4", _MANUAL) is None
+    assert owed_clause(_CLAUSE, None, _HIRED, "4", _MANUAL) is None
+    assert owed_clause(_CLAUSE, left, date(2026, 1, 31), "4", _MANUAL) is None
+
+
+@pytest.mark.parametrize(
+    ("until", "category", "cause", "fact", "says"),
+    [
+        (None, None, None, "probation_until", "if the worker was on probation"),
+        (_APRIL, None, None, "category", "; state Employment.category"),
+        (_APRIL, _OFFICE, None, "ended_by", "; state EmploymentPeriod.ended_by"),
+    ],
+)
+def test_a_missing_fact_pays_the_days_with_a_notice(
+    until: date | None,
+    category: WorkerCategory | None,
+    cause: TerminationCause | None,
+    fact: str,
+    says: str,
+) -> None:
+    """One fact at a time, and no pay past the last day."""
+    ended = date(2026, 3, 10)
+    period = EmploymentPeriod(_HIRED, ended, cause, probation_until=until)
+    issue = probation_unknown(_NARROW, period, ended, category)
+    assert issue is not None
+    assert issue.fact == fact
+    assert issue.message.endswith(says)
+    assert paid_until(_NARROW, period, ended, category) is None
+
+
+def test_every_fact_stated_pays_without_a_notice() -> None:
+    """To the 15th; past the probation neither pay nor notice."""
+    ended = date(2026, 3, 10)
+    period = EmploymentPeriod(_HIRED, ended, _FIRED, probation_until=_APRIL)
+    assert paid_until(_NARROW, period, ended, _OFFICE) == date(2026, 3, 15)
+    assert probation_unknown(_NARROW, period, ended, _OFFICE) is None
+
+    late = date(2026, 4, 13)
+    after = EmploymentPeriod(_HIRED, late, _FIRED, probation_until=_APRIL)
+    assert paid_until(_NARROW, after, late, _OFFICE) is None
+    assert probation_unknown(_NARROW, after, late, None) is None
+    last = EmploymentPeriod(_HIRED, _APRIL, _FIRED, probation_until=_APRIL)
+    assert probation_unknown(_NARROW, last, _APRIL, None) is not None
