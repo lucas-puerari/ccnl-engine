@@ -11,7 +11,7 @@ layer explicit so you know which questions you can answer and which you cannot.
 
 ## Layer 2 : Source correctness
 
-**The modelled rules correspond to the current authoritative sources.** A bug-free implementation of an outdated table is still source-incorrect. Only CCNL rulesets carry a [readiness tier](#ruleset-readiness); tax, INPS and surtax rules report per-rule [provenance](provenance.md). The bundle has <!-- trust:readiness-production -->0<!-- /trust:readiness-production --> production CCNL rulesets and <!-- trust:rules-verified -->8699<!-- /trust:rules-verified --> verified payable rules. In simulation mode the tier is reported, not enforced; in operational mode a CCNL below production blocks payability.
+**The modelled rules correspond to the current authoritative sources.** A bug-free implementation of an outdated table is still source-incorrect. Only CCNL rulesets carry a [readiness tier](#ruleset-readiness); tax, INPS and surtax rules report per-rule [provenance](provenance.md). The bundle has <!-- trust:readiness-production -->0<!-- /trust:readiness-production --> production CCNL rulesets and <!-- trust:rules-verified -->8713<!-- /trust:rules-verified --> verified payable rules. In simulation mode the tier is reported, not enforced; in operational mode a CCNL below production blocks payability.
 
 ---
 
@@ -132,7 +132,7 @@ hold an entry in the review log, and
 <!-- trust:reviewed-confidence-verified -->24<!-- /trust:reviewed-confidence-verified -->
 set `verification.confidence = "verified"` (the [promotion criteria](../contributing/quality-and-review.md#promotion-criteria)).
 A per-value review is recorded only by the provenance status `verified` of a
-payable rule, and <!-- trust:rules-verified -->8699<!-- /trust:rules-verified -->
+payable rule, and <!-- trust:rules-verified -->8713<!-- /trust:rules-verified -->
 payable rules of the bundle have it (see
 [Provenance](provenance.md#provenance-status)).
 
@@ -313,6 +313,10 @@ scope on the CCNLs once production:
 
 - `sickness_cumulation_window`: covers five of the six CCNLs that were production before 24 October 2026
   and closes with the comporto window of each CCNL sourced in its file.
+
+For every CCNL, a day hospital of a worker without dependants is paid at the whole
+INPS indemnity, not at the two fifths of a day of a stay (INPS circ. 132/2021
+point 2.3): a stay of a single day is read as its own discharge.
 
 The INPS share is computed on the INPS daily base the episode states
 (`SicknessEpisode.inps_base`, see

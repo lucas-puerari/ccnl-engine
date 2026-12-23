@@ -206,7 +206,7 @@ def cumulation_issues(
     if hospital is not None:
         issues.append(hospital)
     cumulation = None if terms.rules is None else terms.rules.ccnl.cumulation
-    if terms.fixed_term and not (cumulation is not None and cumulation.term_bands):
+    if terms.fixed_term and not (cumulation is not None and cumulation.scales_term):
         issues.append(
             CalculationIssue(
                 code=FIXED_TERM,

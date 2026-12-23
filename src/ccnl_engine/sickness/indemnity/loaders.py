@@ -80,6 +80,8 @@ def sick_pay_rates_from(raw: dict[str, Any], filename: str) -> InpsSickPayRates:
                 for regime in raw.get("regimes", ())
             ),
             fixed_term=_fixed_term(raw.get("fixed_term")),
+            hospital=raw.get("hospital"),
+            seasonal=raw.get("seasonal"),
         )
     except KeyError as exc:
         msg = f"{filename}: required field {exc.args[0]!r} is missing"
