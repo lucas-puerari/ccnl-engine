@@ -101,6 +101,7 @@ def _run(
                 inail_rate=InailCoverage.NOT_APPLICABLE,
                 provincial_pay_element=False,
                 headcount=Headcount(50),
+                patron_saint_day="06-24",
             ),
             period_id=PeriodId(year=2026, month=month),
             payment_date=date(2026, month, 27),

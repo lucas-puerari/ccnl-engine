@@ -379,6 +379,27 @@
           "Art. 50 now prints two tables, by levels until 30 June 2026 and by areas from 1 July 2026; the table of confluence of the same text settles the mapping the earlier reading could not.",
           "Only the old level 5 changes (1 1/2, 2, 2 1/2 months before, 2, 3, 4 after); every other column keeps its terms."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-patron-saint-holiday",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The holidays paid on a Sunday: Art. 28 - Giorni festivi, PDF p. 78-79.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+            "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+          }
+        ],
+        "findings": [
+          "Art. 28 of the coordinated text lists San Francesco (4 ottobre) under letter B) and the Santo Patrono under C); point 4 pays 'una delle suddette festività' on a Sunday a 26th."
+        ]
       }
     ]
   },
@@ -2190,7 +2211,7 @@
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
     "verification_status": "unverified",
-    "source_hash": "a92388734bbac3c476a0c939cef014bf6c09eba24c7e83970af4c9693e7a9354",
+    "source_hash": "0102e495b4c0fde99b60022409e7bb81046fe2bc851e682feedd15a740f0bfc1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2892,32 +2913,43 @@
         "12-08",
         "12-25",
         "12-26",
-        "11-04"
+        "11-04",
+        "patron"
+      ],
+      "added_from": [
+        {
+          "valid_from": "2026-01-01",
+          "holidays": [
+            "10-04"
+          ]
+        }
       ],
       "divisor": "26",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "telecomunicazioni-asstel-ccnl-testo",
-            "title": "CCNL TLC 12 novembre 2020 (Asstel, Slc-Cgil, Fistel-Cisl, Uilcom-Uil)",
+            "document_id": "ccnl-tlc-2026-coordinato-fistel",
+            "title": "CCNL TLC, testo coordinato, stesura finale 29 ottobre 2026 (Fistel CISL)",
             "kind": "associazione",
-            "url": "https://www.asstel.it/wp-content/uploads/2023/05/CCNL-TLC-Slc-Cgil-Fistel-Cisl-Uilcom-Uil-12-novembre-2020-nuovo.pdf",
-            "published_on": "2020-11-12",
-            "sha256": "67ac2f50eea25ec50d43e02f0f65aa89f6c850a7bcf5ca7dd78e98a1dfd785d4"
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+            "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
           },
-          "page": "58",
+          "page": "78-79",
           "section": "Art. 28 - Giorni festivi",
-          "quote": "4. Qualora una delle suddette festività cada di domenica ai lavoratori è dovuto, in aggiunta alla normale retribuzione mensile, l'importo di una quota giornaliera della retribuzione di fatto, pari a 1/26 della retribuzione mensile fissa ovvero ragguagliata ad 1/6 dell'orario settimanale normale per i lavoratori non retribuiti in misura fissa. [...] 7. Per quanto riguarda la festività del 4 novembre, la cui celebrazione ha luogo nella prima domenica di novembre, le aziende provvederanno a corrispondere il trattamento economico previsto per le festività che coincidono con la domenica."
+          "quote": "B) le festività di cui appresso: [...] 6) San Francesco (4 ottobre); [...] C) Il giorno del Santo Patrono del luogo in cui è situata la sede di lavoro di riferimento del dipendente o un'altra festività da concordarsi all'inizio di ogni anno tra le Organizzazioni locali competenti in sostituzione di quella del Santo Patrono, fatto salvo il punto 4) della lettera B). [...] 4. Qualora una delle suddette festività cada di domenica ai lavoratori è dovuto, in aggiunta alla normale retribuzione mensile, l'importo di una quota giornaliera della retribuzione di fatto, pari a 1/26 della retribuzione mensile fissa ovvero ragguagliata ad 1/6 dell'orario settimanale normale per i lavoratori non retribuiti in misura fissa. [...] 7. Per quanto riguarda la festività del 4 novembre, la cui celebrazione ha luogo nella prima domenica di novembre, le aziende provvederanno a corrispondere il trattamento economico previsto per le festività che coincidono con la domenica."
         },
-        "transformation": "The festività of points A) and B) of art. 28 (but SS. Pietro e Paolo, the Rome Patrono) on a Sunday, and 4 November on the first Sunday of November: the monthly pay of the chain over 26 (the workers paid a fixed monthly pay).",
-        "note": "The Patrono (point C) and SS. Pietro e Paolo in Rome) is not in the national calendar and is not paid. 4 October, a holiday from 2026 (L. 151/2025), is not in the 2020 list: its Sunday stays open.",
+        "transformation": "The festività of points A), B) and C) of art. 28 on a Sunday, and 4 November on the first Sunday of November: the monthly pay of the chain over 26 (the workers paid a fixed monthly pay). 4 October is point B) 6) of the coordinated text, paid from 2026 (L. 151/2025); the 2020 text (PDF p. 58, sha256 67ac2f50...) has the same clause without it. The patron saint day of the place of work, or the day agreed in its place, 29 June in Rome, is EmployerProfile.patron_saint_day: on a Sunday it pays the same quota.",
+        "note": "Nothing is due when the festività falls on the compensatory rest day of who works on Sundays: not told apart. A patron saint of 4 October on a Sunday is two festività of the list and pays two quotas (general criterion, the worker-favourable reading; one quota, for the single day, is the other reading).",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-04T12:00:00Z",
-          "effective_from": "2020-11-12",
-          "verification_status": "unverified"
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T04:54:00Z",
+          "effective_from": "2025-11-11",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T04:54:00Z",
+          "review_id": "2026-12-23-ai-patron-saint-holiday"
         }
       }
     },

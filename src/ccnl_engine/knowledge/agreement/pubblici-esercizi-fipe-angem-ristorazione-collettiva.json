@@ -2787,7 +2787,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "2c0fd53d7581d5df68d76d47b91f412b17909ff1a6c0dbc4759c4b5174368de5",
+    "source_hash": "a8a84a5a2868a8024fc1133af46da0b35c265ffc11537aa95a6c28da6d9b0e92",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3600,12 +3600,13 @@
         "12-08",
         "12-25",
         "12-26",
-        "11-04"
+        "11-04",
+        "patron"
       ],
       "divisor": "26",
       "on_rest_day": true,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "fipe-ccnl-2018-02-08",
@@ -3619,14 +3620,17 @@
           "section": "Art. 131 c.1, c.4 - Festività; Art. 133 c.4 - IV novembre; Art. 159 - Retribuzione giornaliera",
           "quote": "(4) A tutto il personale assente nelle giornate di festività, per riposo settimanale, per malattia, infortunio, dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. [Art. 133] (4) Al lavoratore assente nella stessa giornata per riposo settimanale dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. [Art. 159] La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per ventisei."
         },
-        "transformation": "The national and weekday holidays of art. 131 c.1 (but the Patrono della Città) and 4 November (art. 133) falling on the worker's weekly rest day (Employment.weekly_rest_day): one day of the monthly pay of the chain over 26 (art. 159). The statutory holidays on a Sunday stay paid by L. 260/1949 art. 5 when the rest day is another day.",
-        "note": "OCR (tesseract) of the 2018 signed scan; the 2024 renewal of 5 June 2024 amends arts. 114, 135, 161, 183-184 and 199-202, not arts. 131-133. 4 October, a holiday from 2026 (L. 151/2025), is not in the list: its rest day stays open. The Patrono is not in the national calendar and is not paid. A rotating rest day is not modelled. The staff paid on the percentuale di servizio take the day on the art. 179 pay (art. 132 c.2), not modelled. The absence for sickness or injury on a holiday (same comma) is left to the sickness treatment.",
+        "transformation": "The national and weekday holidays of art. 131 c.1 and 4 November (art. 133) falling on the worker's weekly rest day (Employment.weekly_rest_day): one day of the monthly pay of the chain over 26 (art. 159). The statutory holidays on a Sunday stay paid by L. 260/1949 art. 5 when the rest day is another day. The Patrono della Città is EmployerProfile.patron_saint_day: on the rest day it pays the same day.",
+        "note": "OCR (tesseract) of the 2018 signed scan; the 2024 renewal of 5 June 2024 amends arts. 114, 135, 161, 183-184 and 199-202, not arts. 131-133. 4 October, a holiday from 2026 (L. 151/2025), is not in the list: its rest day stays open. A rotating rest day is not modelled. The staff paid on the percentuale di servizio take the day on the art. 179 pay (art. 132 c.2), not modelled. The absence for sickness or injury on a holiday (same comma) is left to the sickness treatment.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-04T15:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T04:54:00Z",
           "effective_from": "2018-01-01",
-          "verification_status": "unverified"
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T04:54:00Z",
+          "review_id": "2026-12-23-ai-patron-saint-holiday"
         }
       }
     },
@@ -4219,6 +4223,27 @@
         ],
         "findings": [
           "The provenance said the indemnity has no ratei of the extra months, while the run pays them (14 payments over 12). The amount is right and stays; the text now says why."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-patron-saint-holiday",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The holidays paid on a Sunday or on the weekly rest day: Art. 131 c.1, c.4 - Festività; Art. 133 c.4 - IV novembre; Art. 159 - Retribuzione giornaliera, PDF p. 100-101, 116.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Art. 131 c. 1 and c. 4 (page image, PDF p. 102) and art. 159 (PDF p. 116): the list of the festività holds the 'Patrono della Città', and 'a tutto il personale assente nelle giornate di festività, per riposo settimanale' a day of pay is owed: the weekly rest day, whatever day it is, over 26."
         ]
       }
     ],

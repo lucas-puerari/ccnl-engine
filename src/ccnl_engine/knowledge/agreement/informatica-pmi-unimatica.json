@@ -249,6 +249,27 @@
           "work_rules.time_supplements",
           "work_rules.travel_allowance"
         ]
+      },
+      {
+        "id": "2026-12-23-ai-patron-saint-holiday",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The holidays paid on a Sunday: Art. 67 - Riposo settimanale e giorni festivi, PDF p. 110-111.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+            "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+          }
+        ],
+        "findings": [
+          "Art. 67 letter b) lists the 'giorno del Patrono della località dove ha sede lo stabilimento' and pays a 26th for 'una o più festività di cui alle lettere a) e b)' on a Sunday, unless the day is moved."
+        ]
       }
     ]
   },
@@ -1666,7 +1687,7 @@
     "effective_until": null,
     "source": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/",
     "verification_status": "unverified",
-    "source_hash": "2a6a227160979b2e26eb2a169fac03d6edec353039f2c5bffaf10714a7931861",
+    "source_hash": "8372fff47be76bb00cef68aa3359dfa01c330c1a45c0cc34b164684dcc290d7d",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2240,11 +2261,12 @@
         "12-08",
         "12-25",
         "12-26",
-        "11-04"
+        "11-04",
+        "patron"
       ],
       "divisor": "26",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "informatica-pmi-unimatica-ccnl-testo",
@@ -2258,14 +2280,17 @@
           "section": "Art. 67 - Riposo settimanale e giorni festivi",
           "quote": "In caso di coincidenza di una o più festività di cui alle lettere a) e b) del presente articolo tra di loro, o con la domenica, o con il giorno destinato al riposo compensativo, qualora non si proceda a spostamento, verrà corrisposto al lavoratore, in aggiunta alla retribuzione mensile, l'importo di un 1/26 dell'intera retribuzione stessa. [...] Per quanto riguarda la festività nazionale del 4 novembre, la cui celebrazione è spostata alla domenica successiva, il lavoratore beneficerà del trattamento previsto per le festività che coincidono con la domenica."
         },
-        "transformation": "The festività of letters a) and b) of art. 67 on a Sunday, and 4 November on the first Sunday of November: the monthly pay of the chain over 26.",
-        "note": "Two festività on the same weekday (Easter Monday on 25 April) and a festività on the rest day of a worker resting on another day are not told apart. The Patrono is not in the national calendar and is not paid. 4 October, a holiday from 2026 (L. 151/2025), is not in the list: its Sunday stays open.",
+        "transformation": "The festività of letters a) and b) of art. 67 on a Sunday, and 4 November on the first Sunday of November: the monthly pay of the chain over 26. The patron saint day of the plant (letter b), 29 June in Rome, is EmployerProfile.patron_saint_day: on a Sunday it pays the same quota.",
+        "note": "Two festività on the same weekday (Easter Monday on 25 April) and a festività on the rest day of a worker resting on another day are not told apart. 4 October, a holiday from 2026 (L. 151/2025), is not in the list: its Sunday stays open. A patron saint on another paid festività is moved to a day agreed locally: that day is the one to state.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-04T12:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T04:54:00Z",
           "effective_from": "2021-03-09",
-          "verification_status": "unverified"
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T04:54:00Z",
+          "review_id": "2026-12-23-ai-patron-saint-holiday"
         }
       }
     },

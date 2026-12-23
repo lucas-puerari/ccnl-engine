@@ -656,11 +656,13 @@
         "section": "Art. 61 FESTIVITÀ - RIPOSO SETTIMANALE"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; 4 October becomes a paid office holiday from 2026.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model office_st_francis_holiday (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_patron_saint_sunday_text.py::test_the_fourth_of_october_on_a_sunday_pays_a_day_more[edilizia-ance-impiegati]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "office_transfer_all",
