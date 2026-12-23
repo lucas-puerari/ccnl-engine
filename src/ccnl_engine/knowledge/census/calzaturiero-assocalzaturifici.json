@@ -251,6 +251,25 @@
       "remediation": "Encode Art. 22 B part_time_pro_rata in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
     },
     {
+      "id": "base_salary_unpaid_absence",
+      "institute": "base_salary",
+      "variant": "unpaid_absence",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 44; Art. 78"
+      },
+      "discriminant": "unpaid_absence",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.absence_rules",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_calzaturiero[a day of July]",
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_calzaturiero[all July but a day]",
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_calzaturiero[a week of February]"
+      ],
+      "remediation": "Recheck art. 44 at the next renewal."
+    },
+    {
       "id": "board_lodging_impiegati_no_housing",
       "institute": "board_lodging",
       "variant": "impiegati_no_housing",

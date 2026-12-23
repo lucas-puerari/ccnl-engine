@@ -2103,7 +2103,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "aa41788bef619f9103f4f104876e6fe8d103f4ea31d8f4eb9e17dd50ea1fae8c",
+    "source_hash": "ca821c72aafe3dffc5361df31a1cd551035711ed592e540859c6dcc449616733",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2675,25 +2675,33 @@
       ]
     },
     "absence_rules": {
-      "daily_divisor_method": "by_26",
+      "daily_divisor_method": "by_month_hours",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-tessile-smi-industria",
-            "title": "CCNL Tessile-Abbigliamento-Moda Industria (SMI)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.sistemamodaitalia.com/"
+            "document_id": "ccnl-2022-decoded.pdf",
+            "title": "CCNL Tessile-Abbigliamento-Moda industria (SMI), testo coordinato 2022 (CNEL 187819)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
           },
-          "section": "Art. orario di lavoro"
+          "page": "67",
+          "section": "Art. 45 - Determinazione della retribuzione oraria",
+          "quote": "Per procedere alle detrazioni si opererà secondo la seguente formula: retribuzione mensile / ore lavorative del mese. Per ore lavorative del mese si intendono quelle che si sarebbero prestate secondo l’intero orario contrattuale come se non ci fossero assenze di alcun genere (malattia, ferie, festività, ecc.)."
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T17:00:00Z",
+          "effective_from": "2022-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T17:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-tessile-smi-month-hours"
+        },
+        "transformation": "An unworked hour is the monthly pay over the working hours of the month: by_month_hours. The clause counts the hours of the whole schedule 'come se non ci fossero assenze di alcun genere (malattia, ferie, festività, ecc.)', weekday holidays included. A day is one of the Mondays to Fridays of the month: July 2026 has 23, February 20. Art. 81 lett. b) repeats it for the operai (PDF p. 90), for a period shorter than a month too; the renewal of 11 November 2024 (p. 27) writes that clause for every worker. It replaces a daily divisor of 26 no clause stated."
       }
     },
     "leave_rules": {
@@ -3948,6 +3956,32 @@
         ],
         "findings": [
           "The fund was not modelled: employer 2.24% and 2.54% from July 2026, insurance included, worker 1.50% of the ERN, and the one-off fee of 5 EUR each."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-tessile-smi-month-hours",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 45 and 81 of the CCNL of 2022 (PDF pp. 67 and 90, page image of p. 67) and p. 27 of the renewal of 11 November 2024 (page image), on the deduction of an unpaid absence.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "The file held 1/26 without a source and no clause of the CCNL states it: an unpaid absence was refused.",
+          "Art. 45 divides the monthly pay by the working hours of the month, weekday holidays included."
         ]
       }
     ]

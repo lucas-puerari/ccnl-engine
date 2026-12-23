@@ -212,10 +212,10 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_gomma_plastica_month_hours_text.py::test_the_month_is_divided_by_its_working_hours[a day of July]",
-        "tests/knowledge/ccnl_engine/absence/test_gomma_plastica_month_hours_text.py::test_the_month_is_divided_by_its_working_hours[all July but a day]",
-        "tests/knowledge/ccnl_engine/absence/test_gomma_plastica_month_hours_text.py::test_the_month_is_divided_by_its_working_hours[a week of February]",
-        "tests/knowledge/ccnl_engine/absence/test_gomma_plastica_month_hours_text.py::test_the_month_is_divided_by_its_working_hours[2 June]"
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_gomma_plastica[a day of July]",
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_gomma_plastica[all July but a day]",
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_gomma_plastica[a week of February]",
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_gomma_plastica[the week of 2 June]"
       ],
       "remediation": "Recheck art. 20 at the next renewal."
     },
