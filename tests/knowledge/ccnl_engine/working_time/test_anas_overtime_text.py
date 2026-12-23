@@ -4,6 +4,8 @@ CCNL 2025-2027, PDF p. 167: "a. diurno feriale 30%; b. notturno feriale 50%;
 c. diurno festivo 65%; d. notturno festivo 85%", on the hour of art. 99 c. 2,
 "maggiorata di 1/12 di tredicesima".  Art. 38 c. 3: overtime is that of who has
 no indennità di funzione, which art. 105 c. 2 pays to every quadro, A and A1.
+Art. 36 c. 2, p. 68: with the rest on another day "la domenica viene ad essere
+considerata giorno lavorativo".
 
 Level B1, March 2026: (2,074.84 + 527.76) x 13/12 / 156 = 18.0736 an hour,
 72.2944 for four hours.
@@ -28,14 +30,21 @@ from ccnl_engine.period.services import (
     calculate_period,
 )
 from ccnl_engine.run.types import PeriodId
-from ccnl_engine.working_time.inputs import OvertimeEvent, OvertimeKind
+from ccnl_engine.working_time.inputs import (
+    HolidayWorkEvent,
+    HolidayWorkKind,
+    OvertimeEvent,
+    OvertimeKind,
+)
 
 pytestmark = pytest.mark.census("anas")
 _K = OvertimeKind
 _DAY = date(2026, 3, 12)
 
 
-def _paid(kind: OvertimeKind, level: str) -> Decimal:
+def _paid(
+    kind: OvertimeKind, level: str, event: HolidayWorkEvent | None = None
+) -> Decimal:
     result = calculate_period(
         PeriodCalculationRequest(
             employer=EmployerProfile(headcount=Headcount(20)),
@@ -48,7 +57,7 @@ def _paid(kind: OvertimeKind, level: str) -> Decimal:
             else WorkerCategory.QUADRO,
             opening_state=PeriodState.zero(),
             employment_period=EmploymentPeriod(date(2025, 1, 1), None),
-            events=(OvertimeEvent(_DAY, Decimal(4), kind=kind),),
+            events=(event or OvertimeEvent(_DAY, Decimal(4), kind=kind),),
         ),
         repo=bundled_repository(),
         resolver=bundled_policies(),
@@ -85,3 +94,11 @@ def _paid(kind: OvertimeKind, level: str) -> Decimal:
 def test_overtime_by_kind_of_day(kind: OvertimeKind, level: str, pay: str) -> None:
     """Four hours; a Sunday with the rest on another day is a working day."""
     assert _paid(kind, level) == Decimal(pay)
+
+
+def test_the_ordinary_sunday_is_a_working_day() -> None:
+    """Art. 36 c. 2: with the rest on another day the Sunday has no premium."""
+    sunday = HolidayWorkEvent(
+        date(2026, 3, 8), hours=Decimal(8), kind=HolidayWorkKind.SUNDAY
+    )
+    assert _paid(_K.WEEKDAY, "B1", sunday) == Decimal(0)

@@ -1267,11 +1267,13 @@
         "section": "Art. 36 c. 2"
       },
       "discriminant": "sunday_substituted_rest",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#work_rules.time_supplements.supplement_bands[5]",
+      "rule": "src/ccnl_engine/knowledge/agreement/anas.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle adds a 65% Sunday premium where Art. 36 calls Sunday ordinary with substitute rest; correct the conflict. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_anas_overtime_text.py::test_the_ordinary_sunday_is_a_working_day"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "sunday_holiday_worked_65_85_percent",
