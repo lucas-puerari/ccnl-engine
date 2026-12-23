@@ -119,7 +119,9 @@ for the hours beyond the threshold (a multiplier equal to a higher tier raises
 no difference issue). A tier paid although its clause leaves out a case no
 event states (metalmeccanico: 50% past two Saturday hours, repair and
 maintenance excepted) carries the notice `overtime_tier_exception_not_checked`,
-which does not block the run. A CCNL whose bands for the kind all start beyond a
+which does not block the run. Hours paid nothing only to a worker not on shifts
+(Energia: the weekday overtime of the quadri) carry the notice
+`overtime_shift_status_unknown` until `in_periodic_shift` is stated. A CCNL whose bands for the kind all start beyond a
 threshold, or are not in force on the event date gives no multiplier. A
 kind with no percentage band but a band in EUR per hour (`indennita_per_hour`:
 the PA tables of fixed hourly amounts, e.g. the scuola ATA Tabella E1.7) is

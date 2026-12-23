@@ -202,3 +202,46 @@ def test_an_event_past_the_first_hour_asks_nothing() -> None:
     one, two = _extra(date(2026, 7, 1)), _extra(date(2026, 7, 2))
     bands = _PART_TIME.placing((one, two), Weekday.SUNDAY)
     assert _notices(two, bands) == ()
+
+
+_QUADRI = CCNLOvertimeBands.of(load_ccnl("energia-petrolio-confindustria"), 2026, "1-3")
+_WEEKDAY = OvertimeEvent(date(2026, 3, 12), Decimal(4), Decimal(10))
+
+
+def test_hours_paid_nothing_off_shifts_ask_for_the_shift_status() -> None:
+    """Energia arts. 28 and 55: nothing to a quadro not on shifts."""
+    (band,) = (b for b in _QUADRI.bands if b.code == "OT_DIURNO_QUADRI")
+    assert band.provenance is not None
+    assert _notices(_WEEKDAY, _QUADRI) == (
+        CalculationIssue(
+            "overtime_shift_status_unknown",
+            "overtime on 2026-03-12 paid nothing: OT_DIURNO_QUADRI holds for a "
+            "worker not on shifts; state OvertimeEvent.in_periodic_shift",
+            CalculationStatus.PROVISIONAL,
+            source=band.provenance.location,
+            fact="in_periodic_shift",
+            capability="overtime",
+            blocks=False,
+        ),
+    )
+    bare = tuple(b.model_copy(update={"provenance": None}) for b in _QUADRI.bands)
+    (notice,) = _notices(_WEEKDAY, replace(_QUADRI, bands=bare))
+    assert notice.source is None
+
+
+def test_a_stated_status_or_a_paid_hour_asks_nothing() -> None:
+    """The status, a multiplier, a paid band, a band for every worker."""
+    assert _notices(replace(_WEEKDAY, in_periodic_shift=False), _QUADRI) == ()
+    assert _notices(replace(_WEEKDAY, in_periodic_shift=True), _QUADRI) == ()
+    assert _notices(replace(_WEEKDAY, multiplier=Decimal(0)), _QUADRI) == ()
+    paid = tuple(
+        b.model_copy(update={"hour_paid": True}) if b.code == "OT_DIURNO_QUADRI" else b
+        for b in _QUADRI.bands
+    )
+    assert _notices(_WEEKDAY, replace(_QUADRI, bands=paid)) == ()
+    everyone = tuple(
+        b.model_copy(update={"shift_workers": None})
+        for b in _QUADRI.bands
+        if b.code == "OT_DIURNO_QUADRI"
+    )
+    assert _notices(_WEEKDAY, replace(_QUADRI, bands=everyone)) == ()

@@ -476,11 +476,19 @@
         "section": "Art. 55"
       },
       "discriminant": "quadro, express employer request, holiday/night/Saturday",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add express-request eligibility: ordinary quadri overtime excluded, holiday/night/Saturday owed; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_energia_quadri_overtime_text.py::test_four_overtime_hours_of_a_quadro[weekday]",
+        "tests/knowledge/ccnl_engine/working_time/test_energia_quadri_overtime_text.py::test_four_overtime_hours_of_a_quadro[saturday]",
+        "tests/knowledge/ccnl_engine/working_time/test_energia_quadri_overtime_text.py::test_four_overtime_hours_of_a_quadro[sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_energia_quadri_overtime_text.py::test_four_overtime_hours_of_a_quadro[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_energia_quadri_overtime_text.py::test_four_overtime_hours_of_a_quadro[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_energia_quadri_overtime_text.py::test_a_quadro_on_shifts_keeps_the_weekday_overtime",
+        "tests/knowledge/ccnl_engine/working_time/test_energia_quadri_overtime_text.py::test_level_two_keeps_the_weekday_overtime"
+      ],
+      "remediation": "Arts. 28 and 55. The express request of the company is taken from the event."
     },
     {
       "id": "overtime_seven_time_bands",

@@ -10,6 +10,10 @@ for the shift.
 
 Autoscuole art. 42 pays the supplementary premium from the second hour of the
 week: a week that starts in the month before may have had its first hour there.
+
+Energia art. 28 absorbs the weekday overtime of the quadri in their yearly pay
+and art. 55 says so of the "quadri non turnisti": hours paid nothing as those
+of a worker not on shifts ask for the turnista status when no one stated it.
 """
 
 from __future__ import annotations
@@ -37,6 +41,7 @@ if TYPE_CHECKING:
 TIER_EXCEPTION = "overtime_tier_exception_not_checked"
 NIGHT_SHIFT_UNKNOWN = "overtime_night_shift_unknown"
 WEEK_UNKNOWN = "overtime_supplementary_week_unknown"
+SHIFT_STATUS_UNKNOWN = "overtime_shift_status_unknown"
 
 
 def exception_notices(
@@ -46,10 +51,15 @@ def exception_notices(
 
     Returns:
         One final, non-blocking issue for each slice of ``rate`` at a band
-        with an ``exception``, :func:`_night_shift_notice` and
-        :func:`_week_notice`; none for a caller multiplier.
+        with an ``exception``, :func:`_night_shift_notice`,
+        :func:`_week_notice` and :func:`_shift_status_notice`; none for a
+        caller multiplier.
     """
-    notices = _night_shift_notice(event, rate, bands) + _week_notice(event, rate, bands)
+    notices = (
+        _night_shift_notice(event, rate, bands)
+        + _week_notice(event, rate, bands)
+        + _shift_status_notice(event, rate)
+    )
     return notices + tuple(
         CalculationIssue(
             TIER_EXCEPTION,
@@ -147,4 +157,36 @@ def _night_shift_notice(
         if band.after_night_shift is not None
         and kind in band.applies_to_kinds
         and (supplement := _rate_on(band, event)) is not None
+    )
+
+
+def _shift_status_notice(
+    event: OvertimeEvent, rate: OvertimeRate
+) -> tuple[CalculationIssue, ...]:
+    """Return the notice of hours paid nothing to a worker taken as not on shifts.
+
+    Returns:
+        A provisional, non-blocking issue when the band pays nothing, holds for
+        workers not on shifts only and the event leaves the status out.
+    """
+    band = rate.derived_band
+    if (
+        band is None
+        or event.in_periodic_shift is not None
+        or band.shift_workers is not False
+        or rate.multiplier != 0
+    ):
+        return ()
+    return (
+        CalculationIssue(
+            SHIFT_STATUS_UNKNOWN,
+            f"overtime on {event.event_date.isoformat()} paid nothing: "
+            f"{band.code} holds for a worker not on shifts; state "
+            "OvertimeEvent.in_periodic_shift",
+            CalculationStatus.PROVISIONAL,
+            source=None if band.provenance is None else band.provenance.location,
+            fact="in_periodic_shift",
+            capability="overtime",
+            blocks=False,
+        ),
     )
