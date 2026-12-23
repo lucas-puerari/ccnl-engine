@@ -148,6 +148,7 @@ def test_the_allowances_of_art_34(
         (_REDUCED, OvertimeKind.NIGHT_SUNDAY, "23.07"),
         (_REDUCED, OvertimeKind.NIGHT_HOLIDAY, "23.07"),
         (_REDUCED, OvertimeKind.REST_DAY, "20.19"),
+        (_HOURLY, OvertimeKind.SUPPLEMENTARY, "17.14"),
         (_HOURLY, OvertimeKind.WEEKDAY, "18.63"),
         (_HOURLY, OvertimeKind.NIGHT, "22.35"),
         (_HOURLY, OvertimeKind.HOLIDAY, "23.84"),
@@ -165,7 +166,9 @@ def test_two_hours_beyond_the_week(
     the 12 hours of rest that are not Sunday x 1.40 (art. 13 c. 2):
     2 x 5.35551 x 1.40 = 15.00.  By night on a holiday or a Sunday the clause
     does not choose between 50% and 60%: 60% is the reading taken (at 50% the
-    three amounts would be 16.07, 21.63 and 22.35).
+    three amounts would be 16.07, 21.63 and 22.35).  The CCNL has no clause on
+    the hours of a part-timer up to 40 a week: 15% by D.Lgs. 81/2015 art. 6
+    c. 2, 2 x 7.45 x 1.15 = 17.14 (14.90 on the plain hour).
     """
     event = OvertimeEvent(_DAY, Decimal(2), kind=kind)
 

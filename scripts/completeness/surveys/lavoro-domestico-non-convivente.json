@@ -452,6 +452,17 @@
       ]
     },
     {
+      "id": "overtime",
+      "variant": "supplementary",
+      "clause": "Art. 14 c. 1 lett. b",
+      "text": 0,
+      "page": 24,
+      "quote": "La durata normale dell’orario di lavoro è quella concordata fra",
+      "requirement_ids": [
+        "overtime_supplementary"
+      ]
+    },
+    {
       "id": "paid_suspension",
       "variant": "employer",
       "clause": "Art. 18 c. 1",
