@@ -5,7 +5,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.working_time.hourly.policies import Unstated
+from ccnl_engine.working_time.hourly.validators import Unstated
 from ccnl_engine.working_time.supplement.models import SupplementWork
 
 if TYPE_CHECKING:

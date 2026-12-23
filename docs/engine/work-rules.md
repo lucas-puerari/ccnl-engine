@@ -30,7 +30,7 @@ amounts are `Decimal` values in EUR, validated on construction.
 | `NightShiftEvent` | `supplement_amount` or `hours` | Night-work supplement; INPS and IRPEF, TFR as below |
 | `HolidayWorkEvent` | `supplement_amount` or `hours`, `kind` (`HolidayWorkKind`, default `HOLIDAY`) | Public holiday, Sunday or weekly rest-day supplement; INPS and IRPEF, TFR as below |
 | `ShiftWorkEvent` | `supplement_amount` or `hours` and `kind` (`ShiftKind`) | Shift allowance; INPS and IRPEF, TFR as below |
-| `AbsenceEvent` | `hours`, `hourly_rate` (default `None`: the CCNL quota), `working_days`, `end_date`, `suspends_accrual`, `reason` | Unpaid absence deducted from pay; reduces the INPS and TFR base |
+| `AbsenceEvent` | `hours`, `hourly_rate` (default `None`: the CCNL quota), `working_days`, `end_date`, `suspends_accrual`, `reason`, `no_pay_due` | Unpaid absence deducted from pay; reduces the INPS and TFR base |
 | `SicknessEpisode` | `episode_id`, `started_on`, `ended_on`, `relapse_of`, `prior_worked_days` (fixed-term), `hospital_stays`, `has_dependants`, `serious_illness` | Sickness episode; the engine derives the deduction, INPS indemnity, CCNL integration and carenza pay of the days in the run's month; see [Sickness](#sickness) |
 | `MaternityLeaveEvent` | `started_on`, `ended_on`, `maternity_base_pay` | Compulsory maternity leave; the engine derives the deduction, the INPS indemnity it advances and the CCNL top-up of the days in the run's month; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
 | `PaternityLeaveEvent` | `days`, `paternity_base_pay` | Compulsory paternity leave (10 days, 20 for a multiple birth); the engine derives the deduction and the INPS indemnity it advances for the days in the run's month; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
@@ -150,7 +150,8 @@ the value from the CCNL, only from a rule whose source is verified:
 | Hourly base | monthly pay elements of `hourly_base_method` / `parameters.hourly_divisor` in force on the event date | `work_rules.time_supplements.hourly_base_method`, read only when `hourly_base_provenance` is `verified` |
 | Overtime hourly rate | the hourly base | decision `ccnl_hourly_rate_derived` |
 | Night, holiday, Sunday, rest-day, shift supplement | `rate × hours × hourly base` (the band's own `base` when it names one) | the `supplement_bands` band of the event's work, level and role; decision `ccnl_supplement_applied` |
-| Absence | `hours × hourly base` (`by_hourly`), `working_days × monthly / 26` (`by_26`; also 22 and 30) | `work_rules.absence_rules`, only when `verified`; decision `ccnl_absence_quota_applied` |
+| Absence | `hours × hourly base` (`by_hourly`), `working_days × monthly / 26` (`by_26`; also 22 and 30); within the [pay of the month](work-rules-events.md#unpaid-absences-and-the-pay-of-the-month) | `work_rules.absence_rules`, only when `verified`; decision `ccnl_absence_quota_applied` |
+| Absence of a whole month without pay | the pay of the month | `AbsenceEvent.no_pay_due`; decision `whole_month_without_pay` |
 
 `hourly_base_method` names the elements of the worker's full-time monthly
 pay (the CCNL divisor is a full-time divisor; an apprentice's chain is

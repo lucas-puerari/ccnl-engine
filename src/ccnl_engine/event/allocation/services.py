@@ -7,6 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.parental.hourly.cumulation import check_cumulation
+from ccnl_engine.absence.month.services import month_deductions
 from ccnl_engine.balance.cash.account.models import RegimeCapAccount
 from ccnl_engine.employment.context.models import EffectiveDateContext
 from ccnl_engine.errors import InvalidInputError
@@ -71,6 +72,21 @@ _NO_FACTS = RegimeFacts()
 _MAX_MONTHLY_HOURS = Decimal(240)
 
 
+#: Suspensions with their own deduction and pay, in the days of the month.
+_PAID_SUSPENSIONS = (
+    MaternityLeaveEvent,
+    PaternityLeaveEvent,
+    GenderViolenceLeaveEvent,
+    MilitaryRecallEvent,
+    ParentalLeaveEvent,
+    DisabilityPermitEvent,
+    NursingRestEvent,
+    HourlyParentalLeaveEvent,
+    ExtraordinaryLeaveEvent,
+    WorkInjuryEvent,
+)
+
+
 def _check_event_date(
     event: WorkEvent, date_ctx: EffectiveDateContext, idx: int
 ) -> None:
@@ -81,21 +97,7 @@ def _check_event_date(
     """
     if isinstance(event, ArrearsEvent | NoticeIndemnityEvent):
         return
-    if isinstance(
-        event,
-        (
-            MaternityLeaveEvent,
-            PaternityLeaveEvent,
-            GenderViolenceLeaveEvent,
-            MilitaryRecallEvent,
-            ParentalLeaveEvent,
-            DisabilityPermitEvent,
-            NursingRestEvent,
-            HourlyParentalLeaveEvent,
-            ExtraordinaryLeaveEvent,
-            WorkInjuryEvent,
-        ),
-    ):
+    if isinstance(event, _PAID_SUSPENSIONS):
         if event.within(date_ctx.period_start, date_ctx.period_end) is None:
             msg = (
                 f"event {idx} ({type(event).__name__}) does not touch period "
@@ -183,13 +185,19 @@ def _run_handlers(
     """
     tag, date_ctx = run
     terms = base_ctx.sickness
-    check_absences_off_sick_days(events)
     for i, event in _processing_order(events):
         _check_event_date(event, date_ctx, i)
+    check_absences_off_sick_days(events)
+    hourly = base_ctx.hourly
+    # Beside a suspension paid by its own rules, each absence keeps its quota.
+    mixed = any(isinstance(e, (*_PAID_SUSPENSIONS, SicknessEpisode)) for e in events)
+    deductions = {} if mixed else month_deductions(events, hourly)
+    for i, event in _processing_order(events):
         handler = _handler_of(event)
         ctx = replace(
             base_ctx,
             evt_id=f"{tag}_evt{i}",
+            hourly=replace(hourly, deduction=deductions.get(i)),
             cumulative_fringe=acc.cumulative_fringe,
             cumulative_taxed=acc.cumulative_taxed,
             work_time_cap=acc.work_time_cap,
