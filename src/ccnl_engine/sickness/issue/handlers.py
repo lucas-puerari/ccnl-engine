@@ -23,7 +23,7 @@ from ccnl_engine.sickness.day.rules import SickDayKind
 from ccnl_engine.sickness.history import relapse_chain
 from ccnl_engine.sickness.issue import daily_share as share
 from ccnl_engine.sickness.issue.condition import condition_issues
-from ccnl_engine.sickness.issue.restart import restart_issues
+from ccnl_engine.sickness.issue.restart.rules import restart_issues
 from ccnl_engine.sickness.issue.rules import fixed_term_fact, payer_issues
 
 if TYPE_CHECKING:

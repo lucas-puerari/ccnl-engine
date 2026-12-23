@@ -12,7 +12,7 @@ import pytest
 from ccnl_engine.decision.models import CalculationStatus, IssueCause
 from ccnl_engine.period.services import bundled_repository
 from ccnl_engine.sickness.day.annual import JobState
-from ccnl_engine.sickness.issue.restart import restart_issues
+from ccnl_engine.sickness.issue.restart.rules import restart_issues
 from ccnl_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:

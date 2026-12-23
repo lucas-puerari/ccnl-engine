@@ -310,6 +310,8 @@ source_paths = [
     # illnesses over their window and the issues of that count.
     "src/ccnl_engine/sickness/base/rules.py",
     "src/ccnl_engine/sickness/day/rules.py",
+    "src/ccnl_engine/sickness/day/annual.py",
+    "src/ccnl_engine/sickness/day/fixed_term/rules.py",
     "src/ccnl_engine/sickness/agricultural/rules.py",
     "src/ccnl_engine/working_time/tourism/rules.py",
     "src/ccnl_engine/sickness/cumulation/rules.py",

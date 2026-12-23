@@ -32,7 +32,7 @@ from ccnl_engine.compensation.proration.rules import payable_days
 from ccnl_engine.sickness.agricultural import rules as agricultural
 from ccnl_engine.sickness.day.annual import InpsDays, JobState, daily_share
 from ccnl_engine.sickness.day.condition import day_conditions
-from ccnl_engine.sickness.day.fixed_term import (
+from ccnl_engine.sickness.day.fixed_term.rules import (
     FixedTermLimit,
     fixed_term_limit,
     paid_by_inps,
