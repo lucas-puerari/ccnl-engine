@@ -16,7 +16,7 @@ November.
   base, 0.8 x (63.565 + 1,652.69 x 2 / 300) = 59.67, the employer 3.90, 63.57 in
   all.  Before, the employer added nothing.
 - Sick from 1 to 4 November: 61.11 and 3.99, 65.10.
-- Hurt on 31 October, absent to 4 November (main file): 65.10 in all.
+- Hurt on 31 October, absent to 4 November: 65.10 in all.
 - Suspended from 1 to 3 November: Ognissanti, a Sunday, owes nothing; 4 November
   on the rest day of a suspension stays paid, art. 133 having no such comma.
 """
@@ -68,11 +68,11 @@ def test_a_holiday_in_a_sickness_is_a_whole_day(
     assert (paid["inps"], paid["intg"]) == (Decimal(inps), Decimal(employer))
 
 
-@pytest.mark.census("pubblici-esercizi-fipe-angem")
-def test_the_fourth_of_november_in_a_work_injury_is_a_whole_day() -> None:
+@_CCNLS
+def test_the_fourth_of_november_in_a_work_injury_is_a_whole_day(ccnl: str) -> None:
     """The INAIL indemnity of the day is brought to one twenty-sixth."""
     injury = WorkInjuryEvent(date(2026, 10, 31), date(2026, 11, 4))
-    result = run(11, events=(injury,), employment=_OPERAIO)
+    result = run(11, ccnl=ccnl, events=(injury,), employment=_OPERAIO)
     due = ("_inail", "_intg")
     paid = [i.amount for i in result.pay_items if i.item_id.endswith(due)]
     assert sum(paid) == Decimal("65.10")
@@ -84,12 +84,9 @@ def test_the_list_of_the_clause_covers_no_other_holiday(ccnl: str) -> None:
     work = load_ccnl(ccnl).work_rules
     assert work is not None
     assert work.sickness_rules is not None
-    rules = [work.sickness_rules.holiday]
-    if ccnl == MAIN:
-        assert work.insured_absence is not None
-        assert work.insured_absence.injury is not None
-        rules.append(work.insured_absence.injury.holiday)
-    for rule in rules:
+    assert work.insured_absence is not None
+    assert work.insured_absence.injury is not None
+    for rule in (work.sickness_rules.holiday, work.insured_absence.injury.holiday):
         assert rule is not None
         assert rule.excluded_days == ("10-04",)
         assert rule.includes_patron_saint

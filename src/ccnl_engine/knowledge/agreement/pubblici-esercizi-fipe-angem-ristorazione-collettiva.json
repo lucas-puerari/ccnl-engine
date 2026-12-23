@@ -2822,7 +2822,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "42ebde609042b309ef81816dafb6983458753d4d4c1c86125076f7de24adcf51",
+    "source_hash": "401a40885bbe10afd1b4e0453a24581bdc6194430445db2514a8995d94df2b25",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3953,6 +3953,76 @@
       }
     },
     "insured_absence": {
+      "injury": {
+        "carenza_rate": "0.60",
+        "advanced": true,
+        "advanced_permanent_only": true,
+        "integration_rate": "1",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ristorazione-2018-confcommerciomilano",
+              "title": "CCNL 8 febbraio 2018, testo sottoscritto (Confcommercio Milano)",
+              "kind": "associazione",
+              "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+              "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+            },
+            "page": "132–133 (PDF 134–135)",
+            "section": "Articolo 191, commi 3–5; Articolo 193, comma 1",
+            "quote": "il datore di lavoro è tenuto a corrispondere ai lavoratori soggetti all’obbligo assicurativo contro gli infortuni sul lavoro l’intera retribuzione per la giornata in cui avviene l’infortunio ed una in [...] (4) Fatto salvo quanto previsto al comma precedente, in caso di infortunio il datore di lavoro corrisponderà una integrazione dell'indennità corrisposta dall'INAIL fino a raggiungere il cento per cento della retribuzione, sin dal giorno di cui si verifica l'infortunio."
+          },
+          "transformation": "Art. 191 c. 3 (page image, PDF p. 134): the whole pay for the day of the injury and 60% of the normal daily pay for the three days after it (carenza). Cc. 4-5 (p. 135): the INAIL indemnity is topped up to 100% of the pay whenever INAIL pays it. Art. 193 c. 1: the employer advances the INAIL indemnity to the workers with an open-ended contract; c. 5 makes it subject to the authorisation of INAIL.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T09:08:23Z",
+            "effective_from": "2018-02-08",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T09:08:23Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-absences-fines-notice"
+          },
+          "note": "C. 4 sets the top-up 'fatto salvo quanto previsto al comma precedente': the three days of carenza stay at 60%, as c. 3 owes. The reading not taken: the top-up 'sin dal giorno di cui si verifica l'infortunio' brings them to 100% too, 78.12 EUR more for a level 4 hurt on 7 September 2026; c. 5 ties the top-up to the indemnity INAIL pays, and INAIL pays none for those days. The special part of collective catering (arts. 222-235) and the renewal of 5 June 2024 have no rule on the injury; arts. 251 and 267 say the same of the beach establishments and the day hotels."
+        },
+        "holiday": {
+          "rate": "1",
+          "gross_basis": true,
+          "excluded_days": [
+            "10-04"
+          ],
+          "includes_patron_saint": true,
+          "includes_fourth_november": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fipe-ccnl-2018-02-08",
+                "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                "published_on": "2018-02-08",
+                "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+              },
+              "page": "102-104",
+              "section": "Art. 131 cc. 1 and 4 - Festività; Art. 133 c. 5 - IV novembre",
+              "quote": "[Art. 131] (1) Le festività per le quali viene stabilito il trattamento economico di cui al presente articolo sono le seguenti: [...] Patrono della Città [...] (4) A tutto il personale assente nelle giornate di festività, per riposo settimanale, per malattia, infortunio, dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. [Art. 133, IV novembre] (5) Al lavoratore assente nella suddetta giornata per malattia, infortunio, gravidanza o puerperio [...] dovrà essere corrisposta [...] la integrazione delle indennità corrisposte dagli Istituti medesimi fino a raggiungere il cento per cento della retribuzione giornaliera."
+            },
+            "transformation": "On a weekday holiday of the list of art. 131 c. 1 falling in a work injury, the day reaches a whole day of contractual pay, gross ('una giornata di retribuzione contrattuale'), the insurer's share of the day netted.",
+            "note": "The list of c. 1 is closed ('sono le seguenti'): it names the 'Patrono della Città' (includes_patron_saint) and not 4 October, a holiday from 2026 by L. 151/2025 (excluded_days). Whether the day adds to the indemnity of the insurer or takes it in is not said: read as reaching a whole day, not two, since c. 4 owes 'una giornata'. 4 November has left the national calendar (L. 54/1977) and art. 133 c. 5 keeps the hundred per cent for it (includes_fourth_november). The renewal of 2024 leaves arts. 131-133 as they are. The staff paid by the percentuale di servizio (art. 132 c. 2) is not modelled. L. 90/1954 arts. 2 and 3 keep the pay of every holiday of L. 260/1949 art. 2, 4 October now among them, in a sickness or an injury of the private workers paid by the hours they work: the staff under this rule is paid by the month (arts. 159-160 draw the day and the hour from the monthly pay), and the extra and surroga staff, the only one paid by the hour, is hired for at most three days (art. 104 c. 1) at a rate that takes in every institute (art. 164 c. 3).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T09:08:23Z",
+              "effective_from": "2018-02-08",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T09:08:23Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-absences-fines-notice"
+            }
+          }
+        }
+      },
       "gender_violence": {
         "employer_days": 90,
         "employer_rate": "1",
@@ -4522,7 +4592,7 @@
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "Arts. 114 c. 12, 131 cc. 1, 4 and 6, 133 cc. 4-5, 144 c. 1 c), 145 c. 2, 190 c. 3, 209 c. 4 and 210 c. 3 of the CCNL of 8 February 2018, the leave for gender violence and art. 199 c. 10 of the renewal of 5 June 2024, on the page images. Arts. 89 c. 1, 96 c. 1 and 97 c. 1 on the fixed term ended early.",
+        "scope": "Arts. 114 c. 12, 131 cc. 1, 4 and 6, 133 cc. 4-5, 144 c. 1 c), 145 c. 2, 190 c. 3, 209 c. 4 and 210 c. 3 of the CCNL of 8 February 2018, the leave for gender violence and art. 199 c. 10 of the renewal of 5 June 2024, on the page images. Arts. 89 c. 1, 96 c. 1 and 97 c. 1 on the fixed term ended early. Arts. 191 and 193 on the work injury.",
         "independence": "same_process",
         "checked": [
           "work_rules.fine_caps",
@@ -4534,7 +4604,8 @@
           "work_rules.insured_absence.gender_violence",
           "work_rules.insured_absence",
           "parameters.employer_options.seasonal_business",
-          "work_rules.notice.fixed_term_end"
+          "work_rules.notice.fixed_term_end",
+          "work_rules.insured_absence.injury"
         ],
         "outcome": "corrected",
         "sources": [
@@ -4553,7 +4624,8 @@
           "The renewal of 2024 adds 90 paid days to the leave for gender violence, on the page image of p. 3; its art. 199 c. 10 (p. 21) has INPS pay the maternity of a seasonal worker directly.",
           "The reading not taken on the fine of an absence of four or five days (the three hours of art. 144) is in the note of absence_fine_cap.",
           "A fixed term ended early paid nothing: arts. 96-97 are in the general part and cover collective catering too. The INPS base of the indemnity is the maintainer decision of 2026-12-23, the reading not taken in the provenance.",
-          "The readings not taken are stated with their amount: a holiday in a disciplinary suspension (65.10 EUR), 4 October in a sickness or an injury (nobody under the rule is paid by the hour)."
+          "The readings not taken are stated with their amount: a holiday in a disciplinary suspension (65.10 EUR), 4 October in a sickness or an injury (nobody under the rule is paid by the hour).",
+          "A work injury had the statutory treatment alone: arts. 191 and 193 are in the general part, and the special part of collective catering (arts. 222-235) has no rule of its own. The top-up to 100% of the days INAIL pays was missing."
         ]
       }
     ],

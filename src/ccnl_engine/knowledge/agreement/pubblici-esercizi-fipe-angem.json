@@ -7391,7 +7391,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "334281a3533b38f7dcd8caaabbdfc51ad056b8a1457f1799251b107739cc367f",
+    "source_hash": "cb1df6a44b5a24d2323deea04e612a64d9f37375e989e9bf81d0c6e596ef5542",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8793,17 +8793,18 @@
             "section": "Articolo 191, commi 3–5; Articolo 193, comma 1",
             "quote": "il datore di lavoro è tenuto a corrispondere ai lavoratori soggetti all’obbligo assicurativo contro gli infortuni sul lavoro l’intera retribuzione per la giornata in cui avviene l’infortunio ed una in [...] (4) Fatto salvo quanto previsto al comma precedente, in caso di infortunio il datore di lavoro corrisponderà una integrazione dell'indennità corrisposta dall'INAIL fino a raggiungere il cento per cento della retribuzione, sin dal giorno di cui si verifica l'infortunio."
           },
-          "transformation": "Day of injury: full pay; following three days (carenza): 60% of normal daily pay. Art. 191(4–5) requires top-up of INAIL indemnity to 100% of pay when INAIL pays; Art. 193(1,5) provides INAIL advance to permanent employees, subject to INAIL authorization. See report for exact quotations and category distinctions. Art. 191 c. 3-4 and art. 193 (2018 text, PDF pp. 134-135, read on the page images): carenza at 60%, top-up of the INAIL indemnity to 100%, INAIL advanced to permanent workers.",
+          "transformation": "Art. 191 c. 3 (page image, PDF p. 134): the whole pay for the day of the injury and 60% of the normal daily pay for the three days after it (carenza). Cc. 4-5 (p. 135): the INAIL indemnity is topped up to 100% of the pay whenever INAIL pays it. Art. 193 c. 1: the employer advances the INAIL indemnity to the workers with an open-ended contract; c. 5 makes it subject to the authorisation of INAIL.",
           "extraction": {
             "method": "ai",
-            "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-08T04:00:00Z",
-            "effective_from": null,
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-08T04:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T09:08:23Z",
+            "effective_from": "2018-02-08",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T09:08:23Z",
             "verification_status": "verified",
-            "review_id": "2026-11-08-gpt-pubblici-esercizi-fipe-angem-insured-absence"
-          }
+            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-absences-fines-notice"
+          },
+          "note": "C. 4 sets the top-up 'fatto salvo quanto previsto al comma precedente': the three days of carenza stay at 60%, as c. 3 owes. The reading not taken: the top-up 'sin dal giorno di cui si verifica l'infortunio' brings them to 100% too, 78.12 EUR more for a level 4 hurt on 7 September 2026; c. 5 ties the top-up to the indemnity INAIL pays, and INAIL pays none for those days. The special part of collective catering (arts. 222-235) and the renewal of 5 June 2024 have no rule on the injury; arts. 251 and 267 say the same of the beach establishments and the day hotels."
         },
         "holiday": {
           "rate": "1",
@@ -8833,10 +8834,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T07:50:22Z",
+              "extraction_timestamp": "2026-12-23T09:08:23Z",
               "effective_from": "2018-02-08",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T07:50:22Z",
+              "verified_at": "2026-12-23T09:08:23Z",
+              "verification_status": "verified",
               "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-absences-fines-notice"
             }
           }
@@ -10506,7 +10508,7 @@
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "Arts. 114 c. 12, 131 cc. 1, 4 and 6, 133 cc. 4-5, 144 c. 1 c), 145 c. 2, 190 c. 3, 209 c. 4 and 210 c. 3, 83 c. 2, 250 and 266 of the CCNL of 8 February 2018, the leave for gender violence and art. 199 c. 10 of the renewal of 5 June 2024, on the page images. Arts. 96-97, 241-242 and 255-256 for the INPS base of their indemnity.",
+        "scope": "Arts. 114 c. 12, 131 cc. 1, 4 and 6, 133 cc. 4-5, 144 c. 1 c), 145 c. 2, 190 c. 3, 209 c. 4 and 210 c. 3, 83 c. 2, 250 and 266 of the CCNL of 8 February 2018, the leave for gender violence and art. 199 c. 10 of the renewal of 5 June 2024, on the page images. Arts. 96-97, 241-242 and 255-256 for the INPS base of their indemnity. Arts. 191 and 193 on the work injury.",
         "independence": "same_process",
         "checked": [
           "work_rules.fine_caps",
@@ -10542,7 +10544,8 @@
           "The reading not taken on the fine of an absence of four or five days (the three hours of art. 144) is in the note of absence_fine_cap.",
           "The allowance of art. 83 c. 2 was left to the caller as an individual element: the run now pays its monthly quota.",
           "The INPS base of the indemnity of arts. 96-97, 241-242 and 255-256 is decided (contributions due, maintainer decision of 2026-12-23) and the reading not taken is in the provenance; no amount changes.",
-          "The readings not taken are stated with their amount: a holiday in a disciplinary suspension (65.10 EUR), 4 October in a sickness or an injury (nobody under the rule is paid by the hour)."
+          "The readings not taken are stated with their amount: a holiday in a disciplinary suspension (65.10 EUR), 4 October in a sickness or an injury (nobody under the rule is paid by the hour).",
+          "Art. 191 cc. 3-5 read again on the page images: no value changes, and the reading not taken on the three days of carenza (78.12 EUR more) is in the note."
         ]
       }
     ],

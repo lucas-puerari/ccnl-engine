@@ -1751,11 +1751,13 @@
         "section": "Articolo 191 comma 4"
       },
       "discriminant": "full_topup",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:workplace_injury",
+      "rule": "work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Articolo 191 comma 4 (\"fino a raggiungere il cento per cento della retribuzione\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.sickness_rules.full_pay_integration_rate (sickness at 0.8, not injury top-up to 1.0); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fipe_injury_text.py::test_an_injury_of_ten_payable_days[pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+      ],
+      "remediation": "Recheck the linked test against arts. 191 and 193 (2018 text, pp. 134-135) when the text changes"
     },
     {
       "id": "workplace_injury_waiting_period",
@@ -1766,11 +1768,13 @@
         "section": "Articolo 191 comma 3"
       },
       "discriminant": "waiting_period",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.absence_rules.daily_divisor_method; src/ccnl_engine/absence/insured/injury_pay.py; src/ccnl_engine/knowledge/absence/insured/rates.json#carenza_days,carenza_rate",
+      "rule": "work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected pytest node for this exact CCNL and clause. The shared injury table holds 3 days at 60%; add a contract-specific test of Art. 191, including the pay base. Bundle: src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.absence_rules.daily_divisor_method."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fipe_injury_text.py::test_an_injury_of_ten_payable_days[pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+      ],
+      "remediation": "Recheck the linked test against arts. 191 and 193 (2018 text, pp. 134-135) when the text changes"
     }
   ]
 }

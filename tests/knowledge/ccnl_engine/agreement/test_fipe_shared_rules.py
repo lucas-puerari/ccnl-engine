@@ -29,6 +29,7 @@ _SHARED = (
     "absence_fine_cap",
     "leave_rules.permit_deadline",
     "insured_absence.gender_violence",
+    "insured_absence.injury",
     "insured_absence.seasonal_advanced",
     "notice.early_end_indemnity",
     "notice.start_deferred_on_dismissal",
