@@ -10,7 +10,8 @@ Wednesday 10 June and back on Monday 22.  The month has 22 days of pay, and each
 element of it (minimo 1057.07, contingenza 442.41, EDR 10.33) is rounded apart:
 seven working days from 11 to 19 June are 336.34 + 140.77 + 3.29 = 480.40; the
 two of the waiting period (11 and 12) are 96.10 + 40.22 + 0.94 = 137.26, of
-which 60% is 82.36.
+which 60% is 82.36.  C. 5 withholds parts of an indemnity set against the pay of
+the CCNL: with none of it, nothing is kept for the 13th, the 14th or the ferie.
 """
 
 from __future__ import annotations
@@ -105,3 +106,13 @@ def test_an_unstated_probation_is_asked_for() -> None:
     june = _june(None)
     assert _lines(june)["crnz"] == Decimal("137.26")
     assert "injury_probation_unknown" in _codes(june)
+
+
+@pytest.mark.census("autoscuole-unasca")
+def test_nothing_is_withheld_later_for_an_injury_in_the_probation() -> None:
+    """The parts of the 13th, 14th and ferie are asked for past the trial alone."""
+    parts = {"inail_extra_months_pay", "inail_ferie_pay"}
+    within, past = (_june(date(2026, 6, day)) for day in (30, 9))
+
+    assert parts.isdisjoint(i.fact for i in within.issues)
+    assert parts <= {i.fact for i in past.issues}

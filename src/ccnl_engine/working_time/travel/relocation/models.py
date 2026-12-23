@@ -1,4 +1,4 @@
-"""The diaria of a transfer: its days, by the family, or its share of the pay."""
+"""What a transfer is paid: days of diaria, a share of the pay or months of it."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-__all__ = ["RelocationDays", "RelocationShare"]
+__all__ = ["RelocationDays", "RelocationMonths", "RelocationShare"]
 
 
 class RelocationShare(BaseModel):
@@ -53,3 +53,27 @@ class RelocationDays(BaseModel):
     alone: int = Field(ge=1)
     family: int = Field(ge=1)
     per_child: int = Field(default=0, ge=0)
+
+
+class RelocationMonths(BaseModel):
+    """Months of pay a transfer pays, by the family and the lodging.
+
+    Terme Federterme art. 41 III: "una indennità pari ad una mensilità di
+    retribuzione se avente familiari a carico e mezza mensilità se non avente
+    carichi di famiglia"; IV: "Nel caso che l'Azienda metta a disposizione del
+    lavoratore un alloggio nella nuova sede di lavoro tali indennità sono
+    ridotte alla metà".
+
+    Attributes:
+        alone: Months of a worker without dependants.
+        family: Months of a worker with dependants.
+        lodged_share: Share paid when the employer gives a lodging at the new
+            place (``TravelAllowanceEvent.meals_lodging`` other than
+            ``"none"``).
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    alone: Decimal = Field(gt=0)
+    family: Decimal = Field(gt=0)
+    lodged_share: Decimal = Field(gt=0, le=1)

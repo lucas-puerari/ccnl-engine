@@ -420,6 +420,27 @@
           "No level named its category, so a run that did not state it left out the night, Sunday and holiday premiums and assumed the INPS rates.",
           "The three supplement bands were for the impiegati only: a quadro of level I6Q was refused on that work. Art. 37 does not set the quadri apart."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-fourth-of-october",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "4 October in the list of the holidays, coordinated text of the renewal of 4 December 2025, PDF p. 39.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Idraulico-Forestale-2025-2028.pdf",
+            "sha256": "2d18f9e215d4d51cfee66aa514c1c83a7d60e1d7c48b1b1f1a9764f00658e1e6"
+          }
+        ],
+        "findings": [
+          "4 October searched on 23 December 2026: the coordinated text of the renewal of 4 December 2025 (PDF p. 39, sha256 2d18f9e2...) has a closed list of holidays without it."
+        ]
       }
     ]
   },
@@ -1603,7 +1624,7 @@
     "source": "https://www.lavoro-economia.it/?c=9",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "a6093ae57ffcea4eeb81ec52d5b60cb0a2aa0282d798ae0d58187e48d5f3ebb1",
+    "source_hash": "b28d7bb5ec1cda6367d5823c4ad9314f2af1b3bb3091422682cf13353ec565f2",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -2052,7 +2073,8 @@
           "extraction_timestamp": "2026-11-14T00:00:00Z",
           "effective_from": "2025-12-04",
           "verification_status": "unverified"
-        }
+        },
+        "note": "4 October searched on 23 December 2026: the coordinated text of the renewal of 4 December 2025 (PDF p. 39, sha256 2d18f9e2...) has a closed list of holidays without it."
       }
     },
     "capability_basis": {

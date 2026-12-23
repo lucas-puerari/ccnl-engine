@@ -417,6 +417,27 @@
         "findings": [
           "The bundle had no contractual pension fund. Art. 55 sets AGRIFONDO at 1.2% from each side on the TFR base, and no employer share for another fund."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-fourth-of-october",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "4 October in the list of the holidays, print of July 2025, PDF p. 29.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Allevatori_2023_2026.pdf",
+            "sha256": "9735471887e7c754e169f7e1e4b9d2888d0dd4d099ca8f805569b5a20ca3d705"
+          }
+        ],
+        "findings": [
+          "4 October searched on 23 December 2026: the print of July 2025 (PDF p. 29, sha256 97354718...) has a closed list of holidays without it."
+        ]
       }
     ]
   },
@@ -2434,7 +2455,7 @@
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
     "verification_status": "unverified",
-    "source_hash": "8b3ef82e392d087aebea428fab721ce373e3c97239648b429a296e999864924d",
+    "source_hash": "b6513ffb15e817dceccfd7b622362416edcd920a61a2bc967f1fa2c8fca8b3b6",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3001,7 +3022,8 @@
           "extraction_timestamp": "2026-11-14T00:00:00Z",
           "effective_from": "2023-11-14",
           "verification_status": "unverified"
-        }
+        },
+        "note": "4 October searched on 23 December 2026: the print of July 2025 (PDF p. 29, sha256 97354718...) has a closed list of holidays without it."
       }
     },
     "parental_hourly": {

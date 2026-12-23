@@ -19,7 +19,9 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   run uses its own monthly pay and has a `missing_fact` blocker on
   `maternity_base_pay`. The base of an operaia (art. 23 c. 5) and of a month not
   worked in full is not computed yet: the run uses its own monthly pay
-  under the open engine limitation `maternity_daily_base`;
+  under the open engine limitation `maternity_daily_base`. A leave passed in
+  two events, around the birth or for an extension, states in the later one
+  `first_day_of_leave`: the CCNL top-up is counted from there;
 - compulsory paternity leave (D.Lgs. 151/2001 artt. 27-bis and 29): the
   father's days, ten or twenty for a multiple birth, are deducted one by
   one and the INPS indemnity, 100% of the same daily base of art. 23, is
@@ -123,7 +125,14 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   waiting-period rate (60% by law), from the fourth day the INAIL
   indemnity, 60% of the daily base to the ninetieth day and 75% after it
   (`work_injury_item` when the CCNL makes the employer advance it), and the
-  CCNL top-up.
+  CCNL top-up. Where the CCNL withholds the part of the indemnity for the 13th
+  and 14th when it pays them (`extra_months_withheld`), the caller states their
+  daily pay in the INAIL base (`WorkInjuryEvent.inail_extra_months_pay`) and
+  that of the ferie (`inail_ferie_pay`): the run pays those parts and records
+  them. The first is withheld with the extra months, the second as the ferie
+  are taken, each day an equal share of the days left, and at the end of the
+  employment (`LeaveAccount.insurer_ferie`). The engine never derives them:
+  without them the run has a `missing_fact` notice and withholds nothing.
 
 A top-up on the net pay grosses the insurer share up by the worker's INPS
 rate. A month whose employed days are all indemnified (after the injury

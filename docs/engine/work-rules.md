@@ -32,7 +32,7 @@ amounts are `Decimal` values in EUR, validated on construction.
 | `ShiftWorkEvent` | `supplement_amount` or `hours` and `kind` (`ShiftKind`) | Shift allowance; INPS and IRPEF, TFR as below |
 | `AbsenceEvent` | `hours`, `hourly_rate` (default `None`: the CCNL quota), `working_days`, `end_date`, `suspends_accrual`, `reason`, `no_pay_due` | Unpaid absence deducted from pay; reduces the INPS and TFR base |
 | `SicknessEpisode` | `episode_id`, `started_on`, `ended_on`, `relapse_of`, `prior_worked_days` (fixed-term), `hospital_stays`, `has_dependants`, `serious_illness` | Sickness episode; the engine derives the deduction, INPS indemnity, CCNL integration and carenza pay of the days in the run's month; see [Sickness](#sickness) |
-| `MaternityLeaveEvent` | `started_on`, `ended_on`, `maternity_base_pay` | Compulsory maternity leave; the engine derives the deduction, the INPS indemnity it advances and the CCNL top-up of the days in the run's month; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
+| `MaternityLeaveEvent` | `started_on`, `ended_on`, `maternity_base_pay`, `first_day_of_leave` | Compulsory maternity leave; the engine derives the deduction, the INPS indemnity it advances and the CCNL top-up of the days in the run's month; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
 | `PaternityLeaveEvent` | `days`, `paternity_base_pay` | Compulsory paternity leave (10 days, 20 for a multiple birth); the engine derives the deduction and the INPS indemnity it advances for the days in the run's month; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
 | `ParentalLeaveEvent` | `started_on`, `ended_on`, `child_born_on`, `taken` (`ParentalLeaveTaken`), `protection_ended_on`, `single_parent`, `parental_base_pay` | Parental leave of an employee for a child born to the couple; the engine derives the deduction and the INPS indemnity at 30% or 80% of each day; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
 | `DisabilityPermitEvent` | `days`, `hours` (`LeaveHours`: `day`, `hours`) | Days and hours of permit to assist a person with a serious disability (L. 104/1992 art. 33 c. 3); the engine deducts them and pays them back in full as the INPS indemnity it advances; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
@@ -40,7 +40,7 @@ amounts are `Decimal` values in EUR, validated on construction.
 | `MealIndennityEvent` | `event_date`, `days` | Days of the month a domestic worker on 6 or more hours with continuous presence is owed a meal the employer does not give (CCNL lavoro domestico art. 14 c. 8): the engine pays its valore convenzionale, `CCNLParameters.meal_indennity_daily` (Tabella F 2026: 2.33), times the days |
 | `NursingRestEvent` | `hours` (`LeaveHours`: `day`, `hours`), `child_born_on` | Hours of daily rest in the first year of a child (D.Lgs. 151/2001 artt. 39-41); the engine deducts them at the CCNL hourly base and pays them back in full as the INPS indemnity it advances; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
 | `ExtraordinaryLeaveEvent` | `started_on`, `ended_on`, `last_fixed_pay` | Extraordinary leave to assist a person with a serious disability (D.Lgs. 151/2001 art. 42 c. 5); the engine deducts the days and pays the INPS indemnity it advances, up to the yearly maximum; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
-| `WorkInjuryEvent` | `injury_on`, `ended_on` | Temporary inability after a work injury; the engine derives the deduction, the waiting period, the INAIL indemnity (advanced or not) and the CCNL top-up; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
+| `WorkInjuryEvent` | `injury_on`, `ended_on`, `inail_extra_months_pay`, `inail_ferie_pay` | Temporary inability after a work injury; the engine derives the deduction, the waiting period, the INAIL indemnity (advanced or not) and the CCNL top-up; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
 | `SickLeaveEvent` | `amount`, `sick_days`, `waiting_period_days` | Sick pay the caller computed: an override of the engine, never payable; INPS and IRPEF, no TFR |
 | `FringeEvent` | `amount` | Fringe benefit (art. 51 c. 3 TUIR); exempt while the year total stays within the threshold, then the whole year total is taxable; see [Fringe benefits](work-rules-events.md#fringe-benefits) |
 | `WelfareEvent` | `amount` | Welfare benefit; exempt from INPS and IRPEF, no TFR |
@@ -165,11 +165,13 @@ allowance paid in cash). The individual elements of the worker
 (`Employment.individual_elements`: superminimi, merito, assegni ad
 personam) enter the base as `time_supplements.individual_elements` says:
 in the hour and its maggiorazioni (`included`: chimica art. 15 punto 1,
-Federmeccanica art. 3, Confapi art. 38, Studi artt. 95 and 135), in neither
-(`excluded`: Turismo art. 148, FIPE art. 157), or in the hour only
+Federmeccanica art. 3, Confapi art. 38, Studi artt. 95 and 135, Turismo
+artt. 148 and 151), in neither (`excluded`: FIPE art. 157), or in the hour only
 (`hour_only`: Commercio and Terziario art. 149, the hour at the
 retribuzione di fatto, the maggiorazione on the normale retribuzione; the
-decision reports the restated `multiplier_on_hour`). Every derived decision
+decision reports the restated `multiplier_on_hour`). A band whose own `base` is
+the paga base, with the contingenza at most, never counts them (Turismo art. 126
+and Terme art. 24 X: the 10% of a Sunday). Every derived decision
 reports `individual_elements` (`included`, `not_included` or `none`); a
 worker with individual elements under a CCNL without the verified rule has
 no derived rate. A CCNL that sets `hourly_divisor_weekly_hours` (Turismo, Pubblici
@@ -351,6 +353,16 @@ back the INPS share as `sickness_inps_item` (outside the contribution base,
 the days are covered by figurative contributions) and the employer share
 and carenza pay as `sickness_item`. TFR keeps the full monthly pay (art.
 2120 c. 3 c.c.).
+
+A CCNL may set only the part of the indemnity for the monthly pay against the
+employer share and withhold the part for the 13th and 14th when it pays them
+(`counted_indemnity: monthly_pay`, Autoscuole art. 23 D cc. 3-6). The run of
+the illness records that part in the window of each extra month
+(`ExtraMonthWindow.insurer_ratei`); the run that pays the extra month, or the
+last one of the employment, withholds it in one line (`insurer_ratei_<run>`),
+out of the INPS and IRPEF bases, not of the TFR. An illness after the extra
+month is paid is withheld by its own run. A part not known is a notice,
+`insurer_ratei_unknown`, and nothing is withheld.
 
 The closing state records each episode up to its last processed day
 (`EmploymentAccrualState.sickness_episodes`); `OpeningBalances` takes the
