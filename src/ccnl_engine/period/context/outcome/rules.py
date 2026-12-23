@@ -12,13 +12,14 @@ the fund).
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import timedelta
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.inputs import DISCIPLINARY_SUSPENSION, AbsenceEvent
 from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
 from ccnl_engine.sickness.day.rules import SickDayKind
-from ccnl_engine.sickness.models import SicknessEpisode
+from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
 from ccnl_engine.sickness.pay.handlers import episode_pay
 from ccnl_engine.sickness.services import sickness_terms
 
@@ -39,6 +40,22 @@ def _days(first: date, last: date) -> frozenset[date]:
     return frozenset(
         first + timedelta(days=step) for step in range((last - first).days + 1)
     )
+
+
+def _with_earlier(
+    terms: SicknessTerms, event: WorkEvent, events: tuple[WorkEvent, ...]
+) -> SicknessTerms:
+    """Return ``terms`` with the episodes of the run ``event`` can continue.
+
+    Returns:
+        The terms, the earlier episodes of ``events`` in their history, as
+        when the run pays them in order.
+    """
+    history = terms.history
+    for other in events:
+        if isinstance(other, SicknessEpisode) and other.event_date < event.event_date:
+            history = SicknessHistory(history.with_episode(other))
+    return replace(terms, history=history)
 
 
 def _leave_days(
@@ -82,7 +99,11 @@ def in_unpaid_leave(ctx: RunContext, *, without_pay: bool) -> bool:
         return False
     month = _days(*terms.employed)
     found = [e for e in ctx.request.events if isinstance(e, UNPAID_KINDS)]
-    held = [_leave_days(e, terms.employed, terms) & month for e in found]
+    held = [
+        _leave_days(e, terms.employed, _with_earlier(terms, e, ctx.request.events))
+        & month
+        for e in found
+    ]
     if month <= frozenset().union(*held):
         return True
     return without_pay and all(held)

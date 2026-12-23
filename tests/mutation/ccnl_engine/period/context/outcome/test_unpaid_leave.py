@@ -199,6 +199,18 @@ def test_a_sickness_suspends_the_fund_past_the_comporto() -> None:
     assert _shares(_run(sick)) == _SUSPENDED
 
 
+def test_a_relapse_of_the_same_run_continues_its_episode() -> None:
+    """Two episodes past the comporto in one month: the second is a relapse.
+
+    Sick from 1 January to 14 August and again from the 15th: the relapse adds to
+    the 180 days, so August is past them as with a single episode.
+    """
+    first = SicknessEpisode("s", date(2026, 1, 1), date(2026, 8, 14))
+    again = SicknessEpisode("r", date(2026, 8, 15), date(2026, 8, 31), relapse_of="s")
+    assert _shares(_run(first, again, month=8)) == _SUSPENDED
+    assert _shares(_run(again, first, month=8)) == _SUSPENDED
+
+
 def test_a_sickness_unpaid_within_the_comporto_leaves_the_fund_due() -> None:
     """Ortofrutticoli, fixed term: INPS pays the days worked before, 30 here.
 
