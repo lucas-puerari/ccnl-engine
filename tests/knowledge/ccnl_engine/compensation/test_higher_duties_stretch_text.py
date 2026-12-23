@@ -28,8 +28,9 @@ salaries, the minimum each clause sets.
 The worker does the higher duties from the 10th to the 20th of the month.
 The month is paid in three stretches (``month_segments``), each at the CCNL
 daily quota and rounded to the cent. The quota is 1/26 per day from Monday
-to Saturday, and 1/22 per weekday in Chimica and Logistica. For March 2026
-that is 7, 10 and 9 days (6, 9 and 7 by weekday); for September 2026
+to Saturday, and 1/22 per weekday in Chimica, Logistica and Gomma plastica
+(art. 20 c. 8: the working hours of the month, 22 weekdays in March). For March
+2026 that is 7, 10 and 9 days (6, 9 and 7 by weekday); for September 2026
 (Asstel) 8, 9 and 9.
 Bancari: 2479.45 x 7/26 + 2742.34 x 10/26 + 2479.45 x 9/26 = 667.54 +
 1054.75 + 858.27 = 2580.56.
@@ -122,7 +123,7 @@ def _base(
             "I",
             "H",
             3,
-            ("1614.73", "1796.11", "1684.50"),
+            ("1614.73", "1796.11", "1688.93"),
         ),
         (
             "legno-arredamento-federlegno",
