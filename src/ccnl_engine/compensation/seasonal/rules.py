@@ -8,7 +8,9 @@ allowances) and joins the chain as one more element: a raised pay, it is
 paid with the extra months and counts in the INPS and TFR bases and in the
 monthly pay of the indemnities.  The length is the one agreed, from the hire
 to ``FixedTerm.term_ends_on``: a month is a calendar month, so a contract of
-one month and some days is in the band up to two months.
+one month and some days is in the band up to two months.  The sub-sectors
+whose special part leaves art. 95 out (art. 240 c. 3: the stabilimenti
+balneari) are not paid it.
 
 Turismo arts. 209 and 260 leave the shares to the territorial agreements: the
 employer states the one of its own (``EmployerProfile.seasonal_rate``), taken
@@ -142,10 +144,11 @@ def with_seasonal_supplement(
     Returns:
         ``chain`` with one more element, the rate of the engagement or of
         the territorial agreement on its base, seniority and allowances,
-        for a worker the supplement of the CCNL covers; ``chain`` otherwise.
+        for a worker the supplement of the CCNL covers; ``chain`` otherwise,
+        also in the sub-sectors the supplement excludes.
     """
     rule = ccnl.parameters.seasonal_supplement
-    if rule is None:
+    if rule is None or request.employer.subsector in rule.excluded_subsectors:
         return chain
     rate = _rate(rule, ccnl, request)
     if not rate:

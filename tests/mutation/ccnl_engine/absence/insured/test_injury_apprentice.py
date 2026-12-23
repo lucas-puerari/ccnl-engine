@@ -110,7 +110,7 @@ def test_apprentice_bands_need_general_bands_in_day_order() -> None:
     late = InjuryIntegrationBand(day_from=20, rate=Decimal("0.9"))
     with pytest.raises(ValueError, match="replace integration bands"):
         InjuryRules(apprentice_bands=(band,), provenance=provenance)
-    with pytest.raises(ValueError, match="day order"):
+    with pytest.raises(ValueError, match="must be in order"):
         InjuryRules(
             integration_bands=(band,),
             apprentice_bands=(late, band),

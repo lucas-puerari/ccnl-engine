@@ -4950,7 +4950,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "7af6f0ae92dd3b9a56cd18c6bc8ea153a8727fe3cb92df993f676d531f944fea",
+    "source_hash": "db16f21bddb822867da0004c78633a29b7926f80659e329c225cb7c00dca543c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6513,14 +6513,19 @@
         },
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-12T09:38:51Z",
-          "verification_status": "unverified",
-          "effective_from": "2023-05-01"
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-22T22:17:43Z",
+          "verification_status": "verified",
+          "effective_from": "2023-05-01",
+          "verified_at": "2026-12-22T22:17:43Z",
+          "review_id": "2026-12-22-ai-logistica-indemnity-share",
+          "verified_by": "claude-opus-5-6"
         },
-        "transformation": "Up to 5 years of seniority: job kept 245 days (c. 7), counted over the 24 months before the day (c. 8), 3 months in full and 5 at half (c. 12): 90 days at 100%, days 91-240 at 50%, then unpaid. Above 5 years: 365 days over 30 months, 5 months in full and 7 at half: 150 days at 100%, days 151-360 at 50%. Months of 30 days; the band from 60 months reads 'superiore ai 5 anni' as five completed years and any further day. The CCNL treatment tops up the INPS indemnity to these shares of the retribuzione globale (c. 13).",
+        "transformation": "Up to 5 years of seniority: job kept 245 days (c. 7), counted over the 24 months before the day (c. 8), 3 months in full and 5 at half (c. 12): 90 days at 100%, days 91-240 at 50%, then unpaid. Above 5 years: 365 days over 30 months, 5 months in full and 7 at half: 150 days at 100%, days 151-360 at 50%. Months of 30 days; the band from 60 months reads 'superiore ai 5 anni' as five completed years and any further day. The CCNL treatment tops up the INPS indemnity to these shares of the retribuzione globale (c. 13). Art. 63 A c. 14 (p. 88) sets against the top-up 'unicamente la parte di indennità afferente la normale retribuzione globale mensile di cui all'art.61 del CCNL comma 1 punti 1, 2, 3, 4 e 6 aumentata figurativamente dell'incidenza contributiva a carico del dipendente': a gross target, with that part of the indemnity divided by one less the worker's INPS rate, IRPEF left out. The ratei of the extra months in the INPS daily base and the shares of the elements of points 5 and 7 to 10 (second level, mensa, function allowance, EDR of 2011, EPA) stay with the worker: letter A has no clause that withholds them, and only letter B c. 8 withholds the ratei of an injury.",
         "note": "Malattie particolarmente gravi (INPS circ. 95/2016): left out of the comporto count (c. 8: 'ad esclusione di quelli per malattie particolarmente gravi') and paid 'con la corresponsione dell'intera retribuzione globale mensile per 18 mesi' (c. 12): 540 days of 30-day months from the first day of the episode, stated by SicknessEpisode.serious_illness."
-      }
+      },
+      "net_basis": true,
+      "normal_pay_indemnity": true
     },
     "notice": {
       "bands": [
@@ -6979,7 +6984,7 @@
         "next_integration_rate": "0.5",
         "next_integration_days": 30,
         "parental_sixth_month": true,
-        "net_basis": false,
+        "net_basis": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -6994,18 +6999,19 @@
             "section": "Parte speciale, sezione prima, Art. 64, comma 1(b)",
             "quote": "corrispondere ad ogni fine mese, mediante integrazione con gli stessi criteri previsti dal precedente art.63 di quanto le lavoratrici percepiscono per atti di previdenza a cui l'azienda è tenuta per disposizioni di legge, l'intera retribuzione globale mensile per i primi 5 mesi della sua assenza ed il 50% di essa per il 6° mese."
           },
-          "transformation": "First 150 calendar days from the recorded leave start target the full monthly global pay; the following 30 calendar days target 50% of that pay. Both targets include the INPS indemnity, so employer integration cannot be negative. Thirty-day months are the existing engine convention for five months = 150 days; the source itself specifies months, not a calendar-day conversion. When the following 30 days after compulsory maternity leave are parental leave, those days also target 50% of global pay net of the INPS parental indemnity. The clause does not say net pay.",
+          "transformation": "First 150 calendar days from the recorded leave start target the full monthly global pay; the following 30 calendar days target 50% of that pay. Both targets include the INPS indemnity, so employer integration cannot be negative. Thirty-day months are the existing engine convention for five months = 150 days; the source itself specifies months, not a calendar-day conversion. When the following 30 days after compulsory maternity leave are parental leave, those days also target 50% of global pay net of the INPS parental indemnity. The integration follows 'gli stessi criteri previsti dal precedente art.63': art. 63 A c. 14 (p. 88) sets against the top-up 'unicamente la parte di indennità afferente la normale retribuzione globale mensile di cui all'art.61 del CCNL comma 1 punti 1, 2, 3, 4 e 6 aumentata figurativamente dell'incidenza contributiva a carico del dipendente': a gross target, with that part of the indemnity divided by one less the worker's INPS rate, IRPEF left out. The ratei of the extra months in the INPS daily base are not set against the top-up and stay with the worker; the 50% of the sixth month is of a thirtieth of the monthly pay for each day.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-08T15:07:07Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-22T22:17:43Z",
             "effective_from": null,
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-08T15:07:07Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-22T22:17:43Z",
             "verification_status": "verified",
-            "review_id": "2026-11-08-ai-confetra-parental-sixth-month"
+            "review_id": "2026-12-22-ai-logistica-indemnity-share"
           }
-        }
+        },
+        "normal_pay_indemnity": true
       },
       "injury": {
         "holiday": {
@@ -7095,16 +7101,16 @@
             "section": "Parte speciale, sezione prima, Art. 63, lettera B), commi 5 bis, 9-10, and lettera A) c. 12",
             "quote": "Durante il periodo di infortunio o malattia professionale l’Azienda riconoscerà al lavoratore il trattamento complessivo di cui comma 12 della precedente lettera A)."
           },
-          "transformation": "Section one: the total treatment of the sickness, INAIL included, on the gross retribuzione globale: 100% for 3 months (90 days) then 50% for 5 (to day 240); 5 and 7 months (150 and 360 days) beyond 5 years of service, the month as 30 days as in the sickness rules; the waiting days in full. The employer advances the INAIL indemnity and may recover it (B c. 10). Section two (art. 77) and the cooperative section are not modelled here.",
+          "transformation": "Section one: the total treatment of the sickness, INAIL included, on the gross retribuzione globale: 100% for 3 months (90 days) then 50% for 5 (to day 240); 5 and 7 months (150 and 360 days) beyond 5 years of service, the month as 30 days as in the sickness rules; the waiting days in full. The employer advances the INAIL indemnity and may recover it (B c. 10). Section two (art. 77) and the cooperative section are not modelled here. Two readings of the INAIL share set against the top-up. (1) The whole indemnity: B c. 5 bis recalls only 'il trattamento complessivo di cui comma 12' and letter B has its own rules on the indemnity (cc. 8 and 9). (2) Only the part of A c. 14, grossed up by the worker's contributions: B c. 9 speaks of 'la parte d'indennità dovuta dall'INAIL utilizzata per determinare le quote d'integrazione', without naming the contribution increase. The text is ambiguous: reading (1) is applied, the more favourable to the worker (general criterion of 2026-12-06). Top-up of a full month, level 3 in March 2026, INAIL 1436.95: 509.89 on the whole indemnity, 383.69 under c. 14.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-18T21:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-22T23:02:00Z",
             "effective_from": null,
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-18T21:00:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-22T23:02:00Z",
             "verification_status": "verified",
-            "review_id": "2026-12-18-ai-logistica-staff-injury"
+            "review_id": "2026-12-23-ai-logistica-injury-indemnity"
           }
         }
       },
@@ -8539,6 +8545,52 @@
           "The study permits of art. 22 (30 hours a year, 200 in three years) and the two months art. 48 c. 5 adds to the 90 statutory days of the gender-violence leave had no data.",
           "A cooperative was offered Priamo alone: art. 50 c. 2 gives it Previdenza Cooperativa, 1% a side on the same base.",
           "An artisan firm was charged the Sanilog and the Ebilog: the artisan section gives it EBNA (11.65 a month, or 30 on 13 payments) and SAN.ARTI. (10.42 a month, or 25 on 14)."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-logistica-indemnity-share",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The part of the INPS indemnity set against the top-up of sickness and maternity: arts. 61 c. 1, 63 A cc. 12-15, 64 c. 1 b) of the testo unico (pp. 85-90).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The whole INPS indemnity was subtracted from the top-up, with no gross-up. Art. 63 A c. 14 subtracts only the part for the minimum, the scatti and the individual increases, grossed up by the worker's INPS rate: the ratei of the 13th and 14th and the share of the EPA, the EDR of 2011 and the function allowance are no longer subtracted.",
+          "The 50% of the sixth month of maternity was measured on the INPS daily base, ratei included; art. 64 c. 1 b) measures it on the retribuzione globale mensile.",
+          "Open: whether the ratei share of a sickness or maternity indemnity stays with the worker or is withheld as B c. 8 says for an injury. Letter A and art. 64 state no withholding: the worker keeps it (worker-favourable reading)."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-logistica-injury-indemnity",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The INAIL indemnity set against the top-up of a work injury: art. 63 B cc. 5 bis, 8 and 9, with A cc. 12 and 14 (pp. 88-89).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The whole INAIL indemnity stays set against the top-up, with no gross-up: B c. 5 bis recalls c. 12 of letter A and not c. 14. The text is ambiguous (B c. 9 speaks of the part of the indemnity used for the top-up): the reading that favours the worker applies, under the general criterion of 2026-12-06. Top-up of a full month, level 3 in March 2026, INAIL 1436.95: 509.89 on the whole indemnity, 383.69 under c. 14.",
+          "Open: B c. 9 leaves the whole INAIL indemnity to the worker when it exceeds the treatment; the ratei part of the INAIL daily pay is not computed."
         ]
       }
     ],

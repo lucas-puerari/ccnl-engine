@@ -28,6 +28,10 @@ class MaternityRules(BaseModel):
             leave immediately after the compulsory maternity leave.
         net_basis: Whether the measure is of the net pay (the INPS share,
             free of contributions, is grossed up by the worker's INPS rate).
+        normal_pay_indemnity: Whether only the part of the INPS share for the
+            normal pay is set against the top-up (Logistica art. 63 A c. 14,
+            recalled by art. 64;
+            :mod:`~ccnl_engine.sickness.base.normal.rules`).
         holiday: The target of a national holiday in the compulsory leave
             (Studi art. 110 c. 8: "in modo da raggiungere complessivamente il
             100%"), net of the INPS share and of the top-up of the day.
@@ -51,6 +55,7 @@ class MaternityRules(BaseModel):
     next_integration_days: int | None = Field(default=None, ge=1)
     parental_sixth_month: bool = False
     net_basis: bool = False
+    normal_pay_indemnity: bool = False
     holiday: MaternityHoliday | None = None
     paternity_holiday: MaternityHoliday | None = None
     parental_holiday: MaternityHoliday | None = None

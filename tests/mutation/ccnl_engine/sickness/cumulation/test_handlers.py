@@ -110,7 +110,7 @@ def test_each_doubt_of_a_year_count_is_a_missing_fact(
     flags = dict.fromkeys(
         ("history_reach", "seniority_reach", "exemption_reach"), False
     )
-    year = cast("YearTreatment", SimpleNamespace(**{**flags, flag: True}))
+    year = cast("YearTreatment", SimpleNamespace(**{**flags, flag: True}, band=None))
 
     (issue,) = year_issues(_EPISODE, year)
     assert (issue.code, issue.fact, issue.status, issue.capability) == (
