@@ -52,7 +52,7 @@ amounts are `Decimal` values in EUR, validated on construction.
 | `TerminationTFREvent` | `amount`, `separate_tax_rate` (both optional) | TFR settlement at cessazione (art. 19 TUIR); see [TFR settlement](pay-components.md#settlement-at-the-termination) |
 | `PresenceWorkEvent` | `hours`, `night_hours`, `level_code`, `rest_day_or_holiday` | Work asked for in a night of presence, at the hourly pay of its level (`work_rules.presence_work`), with one premium; income for IRPEF, INPS and TFR; see [Night care and relief carers](domestic-work.md#night-care-and-relief-carers) |
 | `TfrAdvanceEvent` | `amount` | TFR paid in advance by an employer that withholds no tax; see [TFR advance](pay-components.md#advance-during-the-employment) |
-| `LeaveTakenEvent` | `bucket` (`LeaveBucket`: `ferie`, `rol`, `ex_festivita`), `quantity` (days of ferie, hours of a permit) | Paid leave taken: no pay of its own (the monthly pay holds it), it consumes the balance of its bucket; see [Paid leave](#paid-leave-ferie-rol-and-ex-festivita) |
+| `LeaveTakenEvent` | `bucket` (`LeaveBucket`: `ferie`, `rol`, `ex_festivita`, `banca_ore`), `quantity` (days of ferie, hours of a permit) | Paid leave taken: no pay of its own (the monthly pay holds it), it consumes the balance of its bucket; see [Paid leave](#paid-leave-ferie-rol-and-ex-festivita) |
 | `StudyPermitEvent` | `kind` (`StudyPermitKind`: `exam_preparation`, `right_to_study`), `hours`, `hours_taken_before` | Paid study permit: the monthly pay holds it; hours past the CCNL allowance, in proportion for a part-time worker when the CCNL says so, are refused |
 | `PollingDutyEvent` | `days`, `compensatory_rest` | Electoral duty on rest days, non-working days or holidays (L. 69/1992 art. 1): one daily quota of the monthly pay each, on top of it, or a compensatory rest that changes nothing |
 
@@ -283,7 +283,7 @@ it continues for a relapse. The index sets:
 | Days | INPS (INPS page on the sickness indemnity) | Worker receives |
 |---|---|---|
 | 1-3 (carenza) | nothing | CCNL `carenza_integration_rate`, only past `carenza_min_days` of sickness when the CCNL sets it |
-| 4-20 | 50% | the higher of the CCNL tier rate and the INPS rate |
+| 4-20 | 50% | the CCNL tier rate of the pay, or the INPS indemnity when it is higher: a tier below INPS, such as a half pay, then has no top-up |
 | 21-180 | 66.66% | the same |
 | past the comporto | its band, within its 180 days a year | the INPS share alone, deducted like the other sick days, no CCNL top-up, `provisional` issue: the comporto ends the CCNL treatment and the protection of the job, not the INPS indemnity (art. 2110 c.c.) |
 
@@ -480,7 +480,8 @@ only when it could change a day the run pays:
 | `inps_seasonal_payer_unknown` (a notice, it does not block) | a seasonal contract of a CCNL whose clause was not read, or a contract not stated of a CCNL that leaves the payment to INPS | `FixedTerm.peak_period`, or not modelled |
 | `sickness_hospital_stay_not_modelled` | a reduced day of a CCNL whose hospital rule is not in the bundle | not modelled |
 | `sickness_serious_illness_unknown` | a reduced day of a CCNL that treats a particularly serious illness apart (Logistica art. 63: 18 months in full, outside the comporto; Concia art. 60 B: comporto 2, 3, 4 months longer) | `SicknessEpisode.serious_illness` |
-| `sickness_fixed_term_proportion` | a fixed-term contract (periods scaled to its length) | not modelled |
+| `sickness_fixed_term_proportion` | a fixed-term contract (periods scaled to its length) of a CCNL whose clause is not in the bundle | not modelled |
+| `sickness_contract_months_unknown` | a fixed-term contract of a CCNL that scales the days in direct proportion (Federmeccanica: up to 24 months, over 24), past the days of a contract of one month | `FixedTerm.planned_months` |
 
 An import without `sickness_known_from` lists the sickness of its tax year
 only, from 1 January; the engine's own chained state lists every sick day
@@ -541,6 +542,15 @@ inexact; incomplete with nothing paid when the CCNL accrues no leave
 (`termination_basis_not_sourced`, `permit_basis_not_sourced`), a bucket is
 overdrawn (`leave_taken_beyond_accrual`: the recovery is not sourced) or
 imported balances miss the leave (`missing_fact leave_balances`).
+
+The hours a worker banks (`OvertimeEvent.banked`) go to the account named by
+`leave_rules.banked_overtime`: a permit bucket, used and paid as its permits
+(Confapi, `rol`), or `banca_ore`, an account of its own whose hours left are
+paid with the December pay of their year (`year_end`, Autoscuole art. 16
+c. 14). A run takes the events of its own month alone: for overtime worked
+after the December pay was prepared, calculate December again from the same
+opening state. Hours of an earlier year left open in the opening balances are
+paid by the first run, with the notice `banked_overtime_paid_late`.
 
 A CCNL may let the employer withhold the ferie taken beyond the accrual
 (`leave_rules.termination.excess_recovery`, Autoscuole art. 22 c. 7). The

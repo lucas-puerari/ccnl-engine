@@ -81,6 +81,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | The taxes of the TFR a household pays: art. 41 c. 1 of the signed CCNL of 28 October 2025 (PDF p. 47), art. 11 D.Lgs. 47/2000 and art. 23 D.P.R. 600/1973 on Normattiva, text in force on 2026-06-01. | corrected | The TFR settlement asked for the facts of a separate taxation the household does not withhold, and blocked.<br>It took 17% off the revaluation of the year: art. 11 c. 4 D.Lgs. 47/2000 has the worker pay it with the tax return. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The advance on the TFR of art. 41 c. 2, against the signed CCNL of 28 October 2025 (PDF p. 47) and art. 2120 c.c. on Normattiva. | confirmed | Open: the text does not say how the revaluation of the year treats an advance; the general criterion favourable to the worker gives it the months before its payment. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The work asked for in a night of presence: arts. 11 c. 2, 13 c. 4, 14 c. 6 and 16 c. 3 and Tabella C of the signed CCNL of 28 October 2025 (PDF pp. 22, 23, 26, 28 and 59). | corrected | The work was not computed: an OvertimeEvent on level PRESENZA_NOTTE paid it at the pay of the presence with the premiums of overtime, outside the TFR, against art. 11 c. 2.<br>Open: the text does not name the premiums due; the reading favourable to the worker pays the 20% of the hours between 22 and 6 (17.88 EUR for two hours at level BS, 14.90 without it). |
+| 2026-12-23 | claude-opus-5-6 (ai) | Overtime and premiums in the TFR base: art. 41 c. 1 of the signed CCNL of 28 October 2025 (PDF p. 47). | corrected | Every overtime and premium stayed out of the TFR base, with a notice, while art. 41 c. 1 takes the whole pay received in the year. |
 
 ## Salary table
 
@@ -179,11 +180,11 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Resolved: the sick pay leaves the value in kind out, and BoardLodgingEvent pays it for the sick days outside hospital and the employer's home.
 
 !!! warning "lavoro-domestico-convivente/annual_minimi_not_updated · base_salary · impact yes · awaiting_publication"
-    ANNUAL MINIMI: the minimi of the CCNL are updated every year from 1 January by the Commissione nazionale (Art. 38, ISTAT variation of the consumer prices); the bundle holds the table of 2026. From 1 January 2027 the amounts are those of 2026 until the 2027 table is published and added, so a 2027 run is not payable.
+    ANNUAL MINIMI: the minimi of the CCNL are updated every year from 1 January by the Commissione nazionale (Art. 38, ISTAT variation of the consumer prices); the bundle holds the table of 2026. From 1 January 2027 the amounts are those of 2026 until the 2027 table is published and added, so a 2027 run is not payable. The hourly values of work_rules.presence_work (Tabella C, art. 11 c. 2) are those of the 2026 table too.
 
     **Applies when:** `base_salary` applies; from 2027-01-01.
 
-    **Remediation:** Add the minimi of 2027 set by the Commissione nazionale with their source, then remove this note.
+    **Remediation:** Add the minimi of 2027 set by the Commissione nazionale with their source, and the 2027 hourly values of Tabella C in work_rules.presence_work, then remove this note.
 
 !!! note "lavoro-domestico-convivente/art34_role_conditions · base_salary · impact yes · resolved"
     Art. 34 cc. 3, 4, 7: the engine pays the level-specific allowances only while the caller states the qualifying roles. It cannot independently verify a child's age, the number of persons assisted, or certification validity, written notice and delivery of its copy. When the caller states the individual elements (an absorbable superminimo, or the better treatment received overall), the engine offsets the allowances against them as art. 34 allows (cc. 3-4 against an absorbable individual superminimo, c. 7 against any individual element); it does not infer a better treatment the caller does not state.

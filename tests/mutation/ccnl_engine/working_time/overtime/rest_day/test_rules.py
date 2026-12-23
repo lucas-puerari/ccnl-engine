@@ -176,19 +176,24 @@ def _terme(threshold: dict[str, object]) -> CCNLOvertimeBands:
     )).placing((), Weekday.SUNDAY)
 
 
+@pytest.mark.parametrize("count", list(DailyCount), ids=str)
 @pytest.mark.parametrize(
     ("before", "hours", "notices"),
     [(0, 10, 1), (0, 8, 0), (4, 5, 1), (4, 4, 0)],
     ids=["ten", "eight", "second-event-past-eight", "second-event-within"],
 )
 def test_the_tiers_of_the_day_are_compared(
-    before: int, hours: int, notices: int
+    before: int, hours: int, notices: int, count: DailyCount
 ) -> None:
-    """Ten hours: 55% as sent, (8 x 55% + 2 x 100%) / 10 = 64% as due."""
+    """Ten hours: 55% as sent, (8 x 55% + 2 x 100%) / 10 = 64% as due.
+
+    On the rest day nothing is worked before the overtime: the hours worked in
+    the day and the overtime hours are the same.
+    """
     event = OvertimeEvent(_SUNDAY, Decimal(hours), kind=OvertimeKind.NIGHT_SUNDAY)
     first = OvertimeEvent(_SUNDAY, Decimal(4), kind=OvertimeKind.NIGHT_HOLIDAY)
     events = (first, event) if before else (event,)
-    bands = _terme({"hour_threshold_per_day": 8})
+    bands = _terme({"hour_threshold_per_day": 8, "daily_count": count})
     bands = replace(bands, day=replace(bands.day, overtime=events))
     rate = resolve_overtime_rate(event, bands)
     assert rate.multiplier == Decimal("1.55")
@@ -198,11 +203,10 @@ def test_the_tiers_of_the_day_are_compared(
 @pytest.mark.parametrize(
     "threshold",
     [
-        {"hour_threshold_per_day": 8, "daily_count": DailyCount.WORKED},
         {"hour_threshold_per_week": Decimal(48)},
         {"hour_threshold_per_year": Decimal(200)},
     ],
-    ids=["day", "week", "year"],
+    ids=["week", "year"],
 )
 def test_a_tier_without_a_position_is_told(threshold: dict[str, object]) -> None:
     """The hours before are not known: the tier may pay more."""

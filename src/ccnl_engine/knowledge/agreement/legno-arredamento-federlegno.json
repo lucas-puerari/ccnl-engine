@@ -6258,7 +6258,7 @@
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "0711153f94acc18d32861ec30dcf645ea939c9c1b6a0707fc52e763d8c29056b",
+    "source_hash": "3d02fd9976e96fe40d733727183657bfa15952ed25e9d93a8eb4f58922f801c7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6731,10 +6731,10 @@
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-23T15:38:56Z",
+              "extraction_timestamp": "2026-12-23T17:41:57Z",
               "effective_from": "2026-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T15:38:56Z",
+              "verified_at": "2026-12-23T17:41:57Z",
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-legno-arredamento-federlegno-sunday-rest"
             },

@@ -10,7 +10,8 @@ from typing import TYPE_CHECKING
 import pytest
 
 from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.absence.policies import resolve_absence, tfr_beside_deduction
+from ccnl_engine.absence.policies import resolve_absence
+from ccnl_engine.absence.tfr.rules import tfr_beside_deduction
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.errors import InvalidInputError, MissingRuleError
@@ -190,9 +191,11 @@ def test_the_value_in_kind_of_the_days_leaves(
     """
     terms = _housed(_with_method(method), *allowances)
 
-    assert tfr_beside_deduction(_absence(days), terms) == Decimal(value)
+    absence = _absence(days)
+    assert tfr_beside_deduction(absence, absence, terms) == Decimal(value)
 
 
 def test_no_rule_takes_no_value_in_kind_off() -> None:
     """Terms without a CCNL state no daily quota."""
-    assert tfr_beside_deduction(_absence(2), HourlyTerms()) == Decimal(0)
+    absence = _absence(2)
+    assert tfr_beside_deduction(absence, absence, HourlyTerms()) == Decimal(0)

@@ -2443,7 +2443,7 @@
     "effective_until": null,
     "source": "https://geps.it/rinnovo-ccnl-metalmeccanica-cooperative-2025-2028-10377/",
     "verification_status": "unverified",
-    "source_hash": "7c1dda1ddf5dce06d8b33181be59e9c9ff2471de90a0a19ff27ddaf880e402be",
+    "source_hash": "2d595a275004f884ef3cc9c208f7bebfb71e4ad4c9c75c36e477b0b1795aa07e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2920,11 +2920,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T15:38:56Z",
+              "extraction_timestamp": "2026-12-23T17:41:57Z",
               "verification_status": "verified",
               "effective_from": "2024-11-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T15:38:56Z",
+              "verified_at": "2026-12-23T17:41:57Z",
               "review_id": "2026-12-23-ai-metalmeccanica-cooperative-sunday-rest"
             }
           }
@@ -2966,11 +2966,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T15:38:56Z",
+              "extraction_timestamp": "2026-12-23T17:41:57Z",
               "verification_status": "verified",
               "effective_from": "2024-11-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T15:38:56Z",
+              "verified_at": "2026-12-23T17:41:57Z",
               "review_id": "2026-12-23-ai-metalmeccanica-cooperative-sunday-rest"
             }
           }
@@ -3012,11 +3012,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T15:38:56Z",
+              "extraction_timestamp": "2026-12-23T17:41:57Z",
               "verification_status": "verified",
               "effective_from": "2024-11-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T15:38:56Z",
+              "verified_at": "2026-12-23T17:41:57Z",
               "review_id": "2026-12-23-ai-metalmeccanica-cooperative-sunday-rest"
             }
           }

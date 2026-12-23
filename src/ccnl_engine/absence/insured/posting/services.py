@@ -19,6 +19,7 @@ from ccnl_engine.pay_item.facade import (
     PayItem,
     WorkInjuryItem,
 )
+from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pay_item.services import (
     _ZERO,
     _require_resolution,
@@ -63,6 +64,19 @@ def _item(
     return item, AccountKind.CASH_EARNINGS
 
 
+def _never_in_tfr(amount: Decimal, ctx: _EventHandlerCtx) -> Decimal:
+    """Return the part of a deduction the TFR base never had.
+
+    Returns:
+        The share of the elements out of the TFR in ``amount``, negative
+        like it; 0 for a line that pays.
+    """
+    pay = None if ctx.insured is None else ctx.insured.pay
+    if pay is None or amount > _ZERO:
+        return _ZERO
+    return money(amount * pay.outside_tfr)
+
+
 def post_lines(
     lines: tuple[tuple[str, Decimal, str, Decimal], ...], ctx: _EventHandlerCtx
 ) -> EventEffect:
@@ -72,7 +86,8 @@ def post_lines(
     the deduction of the days, treated as ``kind`` says: like the employer
     pay (``absence_integration_item``) or like an unpaid absence
     (``absence_deduction``).  A worker paid by the hour is not paid the
-    absent hours, so their deduction is not posted.
+    absent hours, so their deduction is not posted.  A deduction does not
+    take off the TFR base the elements the CCNL keeps out of it.
 
     Returns:
         The effect with its items, intents and deltas.
@@ -104,5 +119,7 @@ def post_lines(
         treatment = _treatment_from_resolution(resolution)
         for axis, delta in enumerate(_treatment_deltas(treatment, amount)):
             deltas[axis] += delta
+        if treatment.tfr:
+            deltas[1] -= _never_in_tfr(amount, ctx)
     effect.inps_delta, effect.tfr_delta, effect.irpef_delta = deltas
     return effect
